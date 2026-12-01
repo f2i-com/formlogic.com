@@ -12,7 +12,7 @@ publish = false
 base64 = "0.23"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 ed25519-dalek = { version = "2.2", default-features = false, features = ["std", "fast", "zeroize"] }
-getrandom = "0.3"
+getrandom = "0.4"
 # The vault's own primitives, pinned to a commit: a backup's key must come out the same for as long
 # as there are backups sealed to it.
 oaiy-crypto = { git = "https://github.com/f2i-com/oaiy.com", rev = "1cc3b80e17716f263f152cd2b572572efd2c28b0" }
