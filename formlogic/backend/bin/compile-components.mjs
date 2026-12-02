@@ -20,7 +20,13 @@ async function run() {
     if (createHash('sha256').update(data).digest('hex') !== checksums[path]) throw new Error(unavailable);
     return data.toString('utf8');
   }
-  const manifest = JSON.parse(await checked('.vite/manifest.json'));
+  const manifest = typeof checksums['.vite/manifest.json'] === 'string'
+    ? JSON.parse(await checked('.vite/manifest.json'))
+    : null;
+  const compilerIndex = !manifest
+    ? Object.keys(checksums).find(path => /^assets\/webSourceCompiler-[A-Za-z0-9_.-]+\.js$/.test(path))
+    : undefined;
+  const compilerIndexCode = compilerIndex ? await checked(compilerIndex) : null;
   const context = vm.createContext({}, { codeGeneration: { strings: false, wasm: false } });
   const loaded = new Map();
   async function load(path) {
@@ -30,23 +36,57 @@ async function run() {
     }
     return loaded.get(path);
   }
+  async function evaluateModule(path) {
+    const module = await load(path);
+    await module.link((specifier, from) => {
+      if (!/^\.\/[A-Za-z0-9_.-]+\.js$/.test(specifier)) throw new Error(unavailable);
+      return load(dirname(from.identifier) + '/' + specifier.slice(2));
+    });
+    await module.evaluate();
+    return module;
+  }
+  async function resolveCompiler(format) {
+    if (manifest) {
+      const suffix = '/editor-shared/src/sourceCompilers/' + format + '.ts';
+      const entry = Object.entries(manifest).find(([key]) => key.endsWith(suffix))?.[1];
+      if (!entry?.file) throw new Error(unavailable);
+      const module = await evaluateModule(entry.file);
+      if (typeof module.namespace.compile !== 'function') throw new Error(unavailable);
+      return module.namespace.compile;
+    }
+    if (compilerIndexCode) {
+      const match = new RegExp(
+        format + '\\s*:\\s*\\(\\)\\s*=>[^};]*?import\\s*\\(\\s*[\'"`]\\.\\/(' + format + '-[A-Za-z0-9_.-]+\\.js)[\'"`]\\s*\\)'
+      ).exec(compilerIndexCode);
+      if (match) {
+        const module = await evaluateModule('assets/' + match[1]);
+        if (typeof module.namespace.compile === 'function') return module.namespace.compile;
+      }
+    }
+    const candidates = Object.keys(checksums).filter(path => new RegExp('^assets/' + format + '-[A-Za-z0-9_.-]+\\.js$').test(path));
+    let found = null;
+    for (const candidate of candidates) {
+      let module;
+      try {
+        module = await evaluateModule(candidate);
+      } catch {
+        continue;
+      }
+      if (typeof module.namespace.compile === 'function' && typeof module.namespace.frameworkSource === 'function') {
+        if (found) throw new Error(unavailable);
+        found = module.namespace.compile;
+      }
+    }
+    if (!found) throw new Error(unavailable);
+    return found;
+  }
   const compiled = {};
   const parsers = new Map();
   const input = JSON.parse(await readFile(process.argv[2], 'utf8'));
   for (const [path, source] of Object.entries(input)) {
     const format = /\.jsx$/i.test(path) ? 'jsx' : 'vue';
     if (!parsers.has(format)) {
-      const suffix = '/editor-shared/src/sourceCompilers/' + format + '.ts';
-      const entry = Object.entries(manifest).find(([key]) => key.endsWith(suffix))?.[1];
-      if (!entry?.file) throw new Error(unavailable);
-      const module = await load(entry.file);
-      await module.link((specifier, from) => {
-        if (!/^\.\/[A-Za-z0-9_.-]+\.js$/.test(specifier)) throw new Error(unavailable);
-        return load(dirname(from.identifier) + '/' + specifier.slice(2));
-      });
-      await module.evaluate();
-      if (typeof module.namespace.compile !== 'function') throw new Error(unavailable);
-      parsers.set(format, module.namespace.compile);
+      parsers.set(format, await resolveCompiler(format));
     }
     try {
       const code = parsers.get(format)(source, path);
