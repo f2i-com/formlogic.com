@@ -144,19 +144,20 @@ pub fn due(enabled: bool, every_hours: u32, last: Option<&Value>, now: DateTime<
     now.signed_duration_since(at.with_timezone(&Utc)) >= chrono::Duration::hours(wait)
 }
 
+struct Hashing(Sha256);
+impl Write for Hashing {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        self.0.update(bytes);
+        Ok(bytes.len())
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
 /// Decrypts a sealed file through a hash, writing nothing: this is how a backup is known to be
 /// whole and openable with the key here, before it is filed as one.
 pub fn sha256_of_opened(path: &Path, key: &SecretKey) -> Result<String, String> {
-    struct Hashing(Sha256);
-    impl Write for Hashing {
-        fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
-            self.0.update(bytes);
-            Ok(bytes.len())
-        }
-        fn flush(&mut self) -> std::io::Result<()> {
-            Ok(())
-        }
-    }
     let mut reader = std::io::BufReader::new(std::fs::File::open(path).map_err(|e| format!("Could not read the backup: {e}"))?);
     let mut hashing = Hashing(Sha256::new());
     envelope::open(&mut reader, &mut hashing, key)?;
@@ -310,9 +311,9 @@ pub fn restore(data: &Path, confirmed: &Account, id: &str) -> Result<Value, Stri
 
 fn sha256_of_file(path: &Path) -> Result<String, String> {
     let mut file = std::fs::File::open(path).map_err(|e| format!("Could not read the backup: {e}"))?;
-    let mut hash = Sha256::new();
+    let mut hash = Hashing(Sha256::new());
     std::io::copy(&mut file, &mut hash).map_err(|e| format!("Could not read the backup: {e}"))?;
-    Ok(hash.finalize().iter().map(|b| format!("{b:02x}")).collect())
+    Ok(hash.0.finalize().iter().map(|b| format!("{b:02x}")).collect())
 }
 
 /// The schedule. It reads the link and the settings each time, so nothing need start or stop it.

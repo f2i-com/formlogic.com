@@ -1,11 +1,11 @@
 {
   "kind": "formlogic.ecosystemCompatibilityManifest",
   "formatVersion": 1,
-  "generatedAt": "2026-11-27T04:52:54.614Z",
+  "generatedAt": "2026-12-02T13:47:09.056Z",
   "note": "Source revisions and digests of files present in the tree at generation time. Release workflows must recompute digests of the artifacts they actually ship; provenance is not verification of downloaded bytes.",
   "components": {
     "formlogic": {
-      "revision": "238455dc039c5e090ee90712f4e88e5ca204e331",
+      "revision": "416779eb9c2a9eaf9e20f54a3a2f05830a9b11f3",
       "backupFormat": {
         "current": 2,
         "importable": [
@@ -17,9 +17,9 @@
     },
     "softn": {
       "pinnedBy": "latest GitHub release of f2i-com/softn.com (scripts/fetch-softn-release.mjs); SOFTN_RELEASE pins a tag; a release run freezes one record (--resolve-only) that every job installs (--frozen) and the release gate checks with --exact",
-      "release": "v0.0.54",
-      "revision": "075bce3cf1bd4db1a1f315cb4cd2008e42f850d4",
-      "archiveSha256": "a9c6724345c440fbdac0aa58c5075cc04af4e777475bcda0e2eeab4d46b819b8",
+      "release": "v0.0.57",
+      "revision": "4f4153d5229c26c10248baae95ef061b735114c3",
+      "archiveSha256": "74c1dca6f56b52b6bf37596ffd022415e5031c6eb40c8cef1a12b2251e48391b",
       "frozen": null,
       "nativeProtocol": 1,
       "recordEvents": 1,
@@ -39,45 +39,45 @@
     },
     "zipp": {
       "pinnedBy": "the installed Softn release (softn-release.json zipp), installed at formlogic/ui/vendor/zipp-wasm (generated)",
-      "release": "v0.0.42",
-      "version": "0.0.42",
-      "revision": "5ccb7a968dc77f816af95db126031203cc6c7be1",
+      "release": "v0.0.45",
+      "version": "0.0.45",
+      "revision": "9de074ecc0291e808204785c415cfbc67919d597",
       "build": "release",
-      "bundle": "zipp-0.0.42-javascript-python-base.wasm",
-      "bundleSha256": "ea489ddf6f19c49db5972c1bedfd971e384b10952aa0a34afc8586174907cd57",
-      "sumsSha256": "e1daf99c16e52e1ee14cb01846a1b84b2a947a340c458ff988a0c0ec349da0d9",
+      "bundle": "zipp-0.0.45-javascript-python-base.wasm",
+      "bundleSha256": "c67bc69f9deb5373506c3c77d43878613bbc8db03e2801b6dd0f51506200650f",
+      "sumsSha256": "d30bc601339f2a5ac73b47dd9b8f6463c6cffe7c496df36ac422c2588be45708",
       "variant": "javascript-python-base",
       "languages": [
         "javascript",
         "python"
       ],
       "artifact": "zipp_wasm_bg.wasm",
-      "sha256": "ea489ddf6f19c49db5972c1bedfd971e384b10952aa0a34afc8586174907cd57",
+      "sha256": "c67bc69f9deb5373506c3c77d43878613bbc8db03e2801b6dd0f51506200650f",
       "rustc": null,
       "wasmBindgen": null,
       "variants": {
         "web": {
-          "bundle": "zipp-0.0.42-javascript.wasm",
-          "bundleSha256": "4c5d276ca8b13d77c4804b3698f412c1f9ec5ae4f6cf09947cb6f2a05415281e",
-          "sha256": "4c5d276ca8b13d77c4804b3698f412c1f9ec5ae4f6cf09947cb6f2a05415281e",
-          "glueSha256": "c55eb68990dcf413b503d58c26d6d0eb0b6c252d76d0bdac6a631e1625e28fd7",
+          "bundle": "zipp-0.0.45-javascript.wasm",
+          "bundleSha256": "e1828d626b12fbf6c53c37affea0b07ce782261b6e3fdbcba2391858c87fa096",
+          "sha256": "e1828d626b12fbf6c53c37affea0b07ce782261b6e3fdbcba2391858c87fa096",
+          "glueSha256": "3ae85cc588b28eb6eca76cce30bf0cb1e6e5bfc63cacd77ecb5f638b581e8a39",
           "variant": "javascript",
           "languages": [
             "javascript"
           ],
           "stackBytes": 1048576,
-          "commit": "5ccb7a968dc77f816af95db126031203cc6c7be1"
+          "commit": "9de074ecc0291e808204785c415cfbc67919d597"
         }
       },
       "packages": {
         "torch": {
-          "bundle": "zipp-0.0.42-torch-package.wasm",
-          "bundleSha256": "608f66afc3d0f020c56114e6904a0d847c28b930c2f566bbcb290fbbe750a9b6",
-          "sha256": "608f66afc3d0f020c56114e6904a0d847c28b930c2f566bbcb290fbbe750a9b6",
+          "bundle": "zipp-0.0.45-torch-package.wasm",
+          "bundleSha256": "f7a54c3e80780cc97b387d3a239938e160f5573d029780176efc00270ed61c4a",
+          "sha256": "f7a54c3e80780cc97b387d3a239938e160f5573d029780176efc00270ed61c4a",
           "loaderSha256": "cbb4c7d0109506f3d837e62c9ac2cd60ad90570ff4e32df025777ae73621b22c",
           "variant": "torch-package",
-          "pairsWith": "zipp-0.0.42-javascript-python-base.wasm",
-          "commit": "5ccb7a968dc77f816af95db126031203cc6c7be1",
+          "pairsWith": "zipp-0.0.45-javascript-python-base.wasm",
+          "commit": "9de074ecc0291e808204785c415cfbc67919d597",
           "engineAbi": "9f9069f9efbe68f5"
         }
       }
@@ -89,23 +89,23 @@
     },
     "siteZipp": {
       "pinnedBy": "the installed Softn release's ZIPP, copied to formlogic/ui/vendor/zipp (generated)",
-      "release": "v0.0.42",
-      "revision": "5ccb7a968dc77f816af95db126031203cc6c7be1",
-      "sumsSha256": "e1daf99c16e52e1ee14cb01846a1b84b2a947a340c458ff988a0c0ec349da0d9",
-      "sha256": "ea489ddf6f19c49db5972c1bedfd971e384b10952aa0a34afc8586174907cd57"
+      "release": "v0.0.45",
+      "revision": "9de074ecc0291e808204785c415cfbc67919d597",
+      "sumsSha256": "d30bc601339f2a5ac73b47dd9b8f6463c6cffe7c496df36ac422c2588be45708",
+      "sha256": "c67bc69f9deb5373506c3c77d43878613bbc8db03e2801b6dd0f51506200650f"
     }
   },
   "nativeRuntime": {
     "nativeProtocol": 1,
     "zipp": {
       "repository": "https://github.com/f2i-com/zipp.org",
-      "release": "v0.0.42",
-      "version": "0.0.42",
-      "revision": "5ccb7a968dc77f816af95db126031203cc6c7be1",
+      "release": "v0.0.45",
+      "version": "0.0.45",
+      "revision": "9de074ecc0291e808204785c415cfbc67919d597",
       "build": "release",
-      "bundle": "zipp-0.0.42-javascript-python-base.wasm",
-      "bundleSha256": "ea489ddf6f19c49db5972c1bedfd971e384b10952aa0a34afc8586174907cd57",
-      "sumsSha256": "e1daf99c16e52e1ee14cb01846a1b84b2a947a340c458ff988a0c0ec349da0d9",
+      "bundle": "zipp-0.0.45-javascript-python-base.wasm",
+      "bundleSha256": "c67bc69f9deb5373506c3c77d43878613bbc8db03e2801b6dd0f51506200650f",
+      "sumsSha256": "d30bc601339f2a5ac73b47dd9b8f6463c6cffe7c496df36ac422c2588be45708",
       "variant": "javascript-python-base",
       "languages": [
         "javascript",
@@ -114,11 +114,11 @@
       "stackBytes": 16777216,
       "license": "Apache-2.0",
       "artifact": "zipp_wasm_bg.wasm",
-      "sha256": "ea489ddf6f19c49db5972c1bedfd971e384b10952aa0a34afc8586174907cd57",
-      "glueSha256": "121c4a528eb8221a986bd72b8e99f032f945f04ca43db9416b8aef1d9adc57d5",
+      "sha256": "c67bc69f9deb5373506c3c77d43878613bbc8db03e2801b6dd0f51506200650f",
+      "glueSha256": "165c0fab12db7c721588ebf879de5bc5d6d6977b77205de64eec3037925b9d26",
       "kit": {
-        "bundle": "zipp-0.0.42-wasm-embed-kit.zip",
-        "bundleSha256": "8f30cf49f0b91d48ed443976afa30dbdafda2fc0171a2746f1aab6e7df51b553",
+        "bundle": "zipp-0.0.45-wasm-embed-kit.zip",
+        "bundleSha256": "35a2ae6e92677d6d07e60ef96dbee1b4020d7118007a12a32eba94571bd1826d",
         "files": {
           "zipp_wasm.d.ts": {
             "from": "zipp-engine.d.ts",
@@ -137,27 +137,27 @@
       },
       "variants": {
         "web": {
-          "bundle": "zipp-0.0.42-javascript.wasm",
-          "bundleSha256": "4c5d276ca8b13d77c4804b3698f412c1f9ec5ae4f6cf09947cb6f2a05415281e",
-          "sha256": "4c5d276ca8b13d77c4804b3698f412c1f9ec5ae4f6cf09947cb6f2a05415281e",
-          "glueSha256": "c55eb68990dcf413b503d58c26d6d0eb0b6c252d76d0bdac6a631e1625e28fd7",
+          "bundle": "zipp-0.0.45-javascript.wasm",
+          "bundleSha256": "e1828d626b12fbf6c53c37affea0b07ce782261b6e3fdbcba2391858c87fa096",
+          "sha256": "e1828d626b12fbf6c53c37affea0b07ce782261b6e3fdbcba2391858c87fa096",
+          "glueSha256": "3ae85cc588b28eb6eca76cce30bf0cb1e6e5bfc63cacd77ecb5f638b581e8a39",
           "variant": "javascript",
           "languages": [
             "javascript"
           ],
           "stackBytes": 1048576,
-          "commit": "5ccb7a968dc77f816af95db126031203cc6c7be1"
+          "commit": "9de074ecc0291e808204785c415cfbc67919d597"
         }
       },
       "packages": {
         "torch": {
-          "bundle": "zipp-0.0.42-torch-package.wasm",
-          "bundleSha256": "608f66afc3d0f020c56114e6904a0d847c28b930c2f566bbcb290fbbe750a9b6",
-          "sha256": "608f66afc3d0f020c56114e6904a0d847c28b930c2f566bbcb290fbbe750a9b6",
+          "bundle": "zipp-0.0.45-torch-package.wasm",
+          "bundleSha256": "f7a54c3e80780cc97b387d3a239938e160f5573d029780176efc00270ed61c4a",
+          "sha256": "f7a54c3e80780cc97b387d3a239938e160f5573d029780176efc00270ed61c4a",
           "loaderSha256": "cbb4c7d0109506f3d837e62c9ac2cd60ad90570ff4e32df025777ae73621b22c",
           "variant": "torch-package",
-          "pairsWith": "zipp-0.0.42-javascript-python-base.wasm",
-          "commit": "5ccb7a968dc77f816af95db126031203cc6c7be1",
+          "pairsWith": "zipp-0.0.45-javascript-python-base.wasm",
+          "commit": "9de074ecc0291e808204785c415cfbc67919d597",
           "engineAbi": "9f9069f9efbe68f5"
         }
       }
@@ -167,7 +167,7 @@
       "request-worker.mjs": "035aa0944acd984f26ec24f05bfb01ecb1d67c140efba72aa0da2b6ee541b908",
       "request-hook.mjs": "a697c6bd8be7d9333b1b95d1d6ff0c31d0b9e056a4b9e80c4314737e742c8da0",
       "wasm-host.mjs": "0b263503678e1f0aab22f4b219b0e031ffaf2a91d48003472c4fbc94d5b69ddc",
-      "container-backend.mjs": "f6ed86e91c7c17bb2d962fb78adafe424a1c08bd8e3eeb8815be10f32fa36830",
+      "container-backend.mjs": "cdc2d6608ec8192656675a72661e06babf9a484e19316ffcc9726a833f7e588e",
       "migrations.mjs": "a85a59b04c7b61420ddfc4b11144d015ae3cf1207818b3551473b06b2f1b856e",
       "sql.mjs": "571dbec27043ee421393a8c8c8e4981f64bfc7b3046787f31c58432da90b662c",
       "crypto.mjs": "67ad9af301365e6538873a7a873b9d5284dcddcc3409de9ebe054f5f6a87e66b",
