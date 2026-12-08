@@ -40,7 +40,7 @@
     "dagre": "^0.8.5",
     "esbuild-wasm": "^0.28.2",
     "fflate": "^0.8.3",
-    "framer-motion": "^14.14.0",
+    "framer-motion": "^15.0.1",
     "libsodium-wrappers-sumo": "^0.8.4",
     "lucide-react": "^1.83.0",
     "monaco-editor": "^0.58.0",
