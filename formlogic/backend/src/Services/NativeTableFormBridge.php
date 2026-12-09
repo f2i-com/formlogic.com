@@ -891,7 +891,7 @@ class NativeTableFormBridge
             finally { $store->close(); }
         });
         if ($ids !== null) {
-            $ids = array_map(static fn (array $key): string => self::encodeKey($key, array_keys($key)), $keys ?? []);
+            $ids = array_map(static fn (array $key): string => self::encodeKey($key, array_keys($key)), $keys);
         }
         return $deleted;
     }

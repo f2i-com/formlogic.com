@@ -11,11 +11,11 @@ publish = false
 [dependencies]
 base64 = "0.23"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
-ed25519-dalek = { version = "2.2", default-features = false, features = ["std", "fast", "zeroize"] }
+ed25519-dalek = { version = "3", default-features = false, features = ["fast", "signature", "zeroize"] }
 getrandom = "0.4"
 # The vault's own primitives, pinned to a commit: a backup's key must come out the same for as long
 # as there are backups sealed to it.
-oaiy-crypto = { git = "https://github.com/f2i-com/oaiy.com", rev = "1cc3b80e17716f263f152cd2b572572efd2c28b0" }
+oaiy-crypto = { git = "https://github.com/f2i-com/oaiy.com", rev = "04bc9c48bc071b140765905abe80046d5beef84b" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
@@ -34,7 +34,7 @@ windows-sys = { version = "0.61", features = [
 ] }
 
 [dev-dependencies]
-oaiy-crypto = { git = "https://github.com/f2i-com/oaiy.com", rev = "1cc3b80e17716f263f152cd2b572572efd2c28b0", features = ["test-vectors"] }
+oaiy-crypto = { git = "https://github.com/f2i-com/oaiy.com", rev = "04bc9c48bc071b140765905abe80046d5beef84b", features = ["test-vectors"] }
 
 [features]
 # Answers confirmations from a file instead of a person, for tests/. Never in a package:
