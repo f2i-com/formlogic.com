@@ -165,7 +165,7 @@ export async function appArchiveKind(file: File): Promise<AppArchiveKind> {
     if (entry === root && manifest.kind === 'formlogic.applicationPackage') return 'application-package';
     if (entry === root && ('packMeta' in manifest || ('formatVersion' in manifest && 'forms' in manifest))) return 'pack';
     if (manifest.site) return 'site';
-    if ('main' in manifest || 'server' in manifest || 'engine' in manifest) return 'editable';
+    if ('main' in manifest || 'server' in manifest || 'engine' in manifest || 'applicationRuntime' in manifest) return 'editable';
   }
   // An unsigned application-package archive can omit manifest.json. The server validates its pack.json.
   if (names.has('pack.json') && (names.has('signature.json') || siteRoot === undefined)) return 'application-package';

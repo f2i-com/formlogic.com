@@ -1,6 +1,6 @@
 [package]
 name = "formlogic-backups"
-version = "0.1.1"
+version = "0.1.3"
 edition = "2021"
 description = "FormLogic Backups: sealed backups of a FormLogic account's apps and forms, kept on a computer running OAIY"
 publish = false
@@ -15,7 +15,7 @@ ed25519-dalek = { version = "3", default-features = false, features = ["fast", "
 getrandom = "0.4"
 # The vault's own primitives, pinned to a commit: a backup's key must come out the same for as long
 # as there are backups sealed to it.
-oaiy-crypto = { git = "https://github.com/f2i-com/oaiy.com", rev = "04bc9c48bc071b140765905abe80046d5beef84b" }
+oaiy-crypto = { git = "https://github.com/f2i-com/oaiy.com", rev = "468deb7417612353a17d80d85f411e0149bd1314" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
@@ -34,7 +34,7 @@ windows-sys = { version = "0.61", features = [
 ] }
 
 [dev-dependencies]
-oaiy-crypto = { git = "https://github.com/f2i-com/oaiy.com", rev = "04bc9c48bc071b140765905abe80046d5beef84b", features = ["test-vectors"] }
+oaiy-crypto = { git = "https://github.com/f2i-com/oaiy.com", rev = "468deb7417612353a17d80d85f411e0149bd1314", features = ["test-vectors"] }
 
 [features]
 # Answers confirmations from a file instead of a person, for tests/. Never in a package:

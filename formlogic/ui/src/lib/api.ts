@@ -974,7 +974,7 @@ export interface AppFormRelations {
 const ACTING_PASSTHROUGH = [
   '/admin', '/auth', '/notices', '/ai', '/packs', '/billing', '/api-keys',
   '/desktop-connections', '/oauth', '/health', '/mcp', '/sample-apps',
-  '/application-packages', '/demo',
+  '/application-packages', '/demo', '/runtime-extensions',
 ];
 
 /** Record-data surfaces: refused while acting (the backend mirror has no variants). */
@@ -6070,6 +6070,80 @@ class ApiClient {
     return this.request('/admin/engine-policy', { method: 'PUT', body: JSON.stringify(policy) });
   }
 
+  /** Commercial ZIPP Runtime Extension licensing overview (keys, active/revoked licences, acceptances). */
+  async adminGetRuntimeLicenses(): Promise<ApiResponse<RuntimeLicenseOverview>> {
+    return this.request('/admin/runtime-licenses');
+  }
+
+  /** Installed ZIPP Runtime Extensions status, licence acceptance state, and optional GitHub update check. */
+  async adminGetRuntimeExtensions(checkRemote = false): Promise<ApiResponse<RuntimeExtensionsStatus>> {
+    return this.request(`/admin/runtime-extensions${checkRemote ? '?check=1' : ''}`);
+  }
+
+  /** Download, Ed25519-verify, and install/update selected ZIPP Runtime Extension packs from f2i-com/zipp-extensions. */
+  async adminInstallRuntimeExtensions(input: InstallRuntimeExtensionsInput): Promise<ApiResponse<{ installed: Array<{ runtimeId: ZippExtensionRuntimeId; version: string; tag: string }>; status: RuntimeExtensionsStatus }>> {
+    return this.request('/admin/runtime-extensions/install', { method: 'POST', body: JSON.stringify(input) });
+  }
+
+  /** Remove one or all installed ZIPP Runtime Extension packs (empty/omitted restores core-only Apache-2.0 state). */
+  async adminRemoveRuntimeExtensions(runtimes?: ZippExtensionRuntimeId[]): Promise<ApiResponse<{ removed: string[]; status: RuntimeExtensionsStatus }>> {
+    return this.request('/admin/runtime-extensions/remove', {
+      method: 'POST',
+      body: JSON.stringify(runtimes && runtimes.length > 0 ? { runtimes } : {}),
+    });
+  }
+
+  /** Update site runtime extension settings (auto-update on upgrade, experimental zipp-ios, or site entitlement token). */
+  async adminUpdateRuntimeExtensionsSettings(input: UpdateRuntimeExtensionSettingsInput): Promise<ApiResponse<RuntimeExtensionsStatus>> {
+    return this.request('/admin/runtime-extensions/settings', { method: 'PUT', body: JSON.stringify(input) });
+  }
+
+  /** Public runtime-safe ZIPP Runtime Extension configuration for sandboxed SoftN container frames. */
+  async getRuntimeExtensionsConfig(): Promise<ApiResponse<RuntimeExtensionsPublicConfig>> {
+    return this.request('/runtime-extensions/config');
+  }
+
+  /** Issue and Ed25519-sign a new commercial ZIPP Runtime Extension entitlement token. */
+  async adminIssueRuntimeLicense(input: IssueRuntimeLicenseInput): Promise<ApiResponse<{ license: RuntimeLicenseRecord }>> {
+    return this.request('/admin/runtime-licenses', { method: 'POST', body: JSON.stringify(input) });
+  }
+
+  /** Suspend or revoke a previously issued ZIPP Runtime Extension licence (§9.1 / §9.2). */
+  async adminRevokeRuntimeLicense(licenseId: string, reason: string): Promise<ApiResponse<{ license: RuntimeLicenseRecord }>> {
+    return this.request(`/admin/runtime-licenses/${encodeURIComponent(licenseId)}/revoke`, {
+      method: 'POST',
+      body: JSON.stringify({ reason }),
+    });
+  }
+
+  /** Lift suspension / reinstate a ZIPP Runtime Extension licence (§9.2). */
+  async adminReinstateRuntimeLicense(licenseId: string): Promise<ApiResponse<{ license: RuntimeLicenseRecord }>> {
+    return this.request(`/admin/runtime-licenses/${encodeURIComponent(licenseId)}/reinstate`, { method: 'POST' });
+  }
+
+  /** Verify a pasted Ed25519 commercial entitlement token against the active public key & revocation list. */
+  async adminVerifyRuntimeLicense(input: {
+    token: string;
+    runtimeId?: string;
+    audience?: string;
+    hostname?: string;
+    offline?: boolean;
+  }): Promise<ApiResponse<RuntimeLicenseVerifyResult>> {
+    return this.request('/admin/runtime-licenses/verify', { method: 'POST', body: JSON.stringify(input) });
+  }
+
+  /** Record a server-side commercial licence acceptance entry (§16). */
+  async adminRecordRuntimeLicenseAcceptance(input: {
+    customerId: string;
+    runtimeId: ZippExtensionRuntimeId;
+    licenseId?: string;
+    runtimeVersion?: string;
+    hostKind?: RuntimeLicenseAudience;
+    authorityConfirmed: boolean;
+  }): Promise<ApiResponse<{ acceptance: RuntimeLicenseAcceptanceRecord }>> {
+    return this.request('/admin/runtime-licenses/acceptances', { method: 'POST', body: JSON.stringify(input) });
+  }
+
   /** Set (or generate) a user's password; their sessions are revoked. The temp password is shown ONCE. */
   async adminResetPassword(id: string): Promise<ApiResponse<{ success: boolean; emailed?: boolean; tempPassword?: string }>> {
     return this.request(`/admin/users/${encodeURIComponent(id)}/password`, {
@@ -6201,8 +6275,24 @@ class ApiClient {
   }
 
   /** Apply is bound to the EXACT reviewed package (review FL-008): id + digest ride along. */
-  async adminUpgradeApply(packageId: string, digest: string, keepMaintenanceOn = false, allowDowngrade = false): Promise<ApiResponse<{ ok: boolean; fromVersion: string; toVersion: string; backupId: string; journal: string[] }>> {
-    return this.request('/admin/upgrade/apply', { method: 'POST', body: JSON.stringify({ confirm: true, keepMaintenanceOn, packageId, digest, allowDowngrade }) });
+  async adminUpgradeApply(
+    packageId: string,
+    digest: string,
+    keepMaintenanceOn = false,
+    allowDowngrade = false,
+    extensionOptions?: { syncExtensions?: boolean; acceptExtensionLicense?: boolean; extensionRuntimes?: ZippExtensionRuntimeId[] }
+  ): Promise<ApiResponse<{ ok: boolean; fromVersion: string; toVersion: string; backupId: string; journal: string[] }>> {
+    return this.request('/admin/upgrade/apply', {
+      method: 'POST',
+      body: JSON.stringify({
+        confirm: true,
+        keepMaintenanceOn,
+        packageId,
+        digest,
+        allowDowngrade,
+        ...(extensionOptions ?? {}),
+      }),
+    });
   }
 
   async adminUpgradeRollback(backupId: string, allowDowngrade = false): Promise<ApiResponse<{ ok: boolean; restoredVersion: string; journal: string[] }>> {
@@ -6370,6 +6460,21 @@ export interface AdminUpgradeStatus {
   backups: Array<{ id: string; at?: string | null; version?: string | null; manual: boolean; hasCode: boolean; hasDatabase: boolean; sizeBytes: number; rollbackWarning?: string | null }>;
   history: Array<{ action: string; at: string; by?: string; fromVersion?: string; toVersion?: string; backupId?: string }>;
   maintenance: MaintenanceStatus;
+  extensions?: {
+    supported: boolean;
+    installedCount: number;
+    installedRuntimes: ZippExtensionRuntimeId[];
+    licenseAccepted: boolean;
+    autoUpdateOnUpgrade: boolean;
+    license: {
+      identifier: string;
+      version: string;
+      sha256: string;
+      url: string;
+      licensor: string;
+      abn: string;
+    };
+  };
 }
 
 interface FormResponse {
@@ -7629,3 +7734,236 @@ interface AppPluginAttachment {
 
 // Export types
 export type { User, FormResponse, FormAnalytics, ApiResponse, AIStatus, AIGeneratedField, AIFormGenerationResult, AIScriptGenerationResult, FormField, LinkedRecord, RelatedRecordGroup, Webhook, WebhookDelivery, FormVersion, PackData, PackImportResult, PackInstallation, PackUninstallResult, PackDescribeResult, PackCapabilitySummary, ApplicationPackageImportResult, CsvParseResult, CsvImportResult, AuditVerifyResult, ApiKey, ApiKeyCreated, DesktopConnection, AppDatabaseState, CatalogPack, PackScreenshot, PackVersionInfo, PackCatalogBrowseResult, PackFacet, PackFacets, PackRatingEntry, PackRatingsResult, UploadedFileMetadata, MarketplaceDemoSession, MarketplaceDemoField, MarketplaceDemoFieldOption, MarketplaceDemoColumn, MarketplaceDemoTable, MarketplaceDemoTablesResult, MarketplaceLicense, MarketplaceSellerStats, MemberPlugin, AppPluginAttachment };
+
+export type ZippExtensionRuntimeId =
+  | 'zipp-dotnet'
+  | 'zipp-flash'
+  | 'zipp-android'
+  | 'zipp-ios'
+  | 'zipp-bi'
+  | 'zipp-office';
+export type ZippExtensionModuleId = 'vb6' | 'zbc' | 'access' | 'excel';
+export type RuntimeLicenseAudience = 'formlogic' | 'self-hosted' | 'softn' | 'oaiy' | 'oem';
+export type RuntimeLicenseUsageClass =
+  | 'formlogic-hosted'
+  | 'commercial-self-hosted'
+  | 'commercial-dev'
+  | 'enterprise'
+  | 'oem';
+
+export interface RuntimeLicenseKeyStatus {
+  configured: boolean;
+  source: 'env' | 'file' | 'override' | 'unconfigured';
+  algorithm: 'Ed25519';
+  keyId: string;
+  issuer: string;
+  publicKeyBase64Url: string;
+  sodiumAvailable: boolean;
+  error: string | null;
+  licenseIdentifier: string;
+  licenseVersion: string;
+  licenseSha256: string;
+  licenseUrl: string;
+  licensor: string;
+  abn: string;
+  acn: string;
+}
+
+export interface RuntimeEntitlementTokenEnvelope {
+  tokenVersion: 1;
+  algorithm: 'Ed25519';
+  keyId: string;
+  payloadBase64Url: string;
+  signature: string;
+}
+
+export interface RuntimeLicenseRecord {
+  licenseId: string;
+  customerId: string;
+  licenseeName: string | null;
+  audience: RuntimeLicenseAudience;
+  usageClass: RuntimeLicenseUsageClass;
+  allowedRuntimes: ZippExtensionRuntimeId[];
+  allowedModules: ZippExtensionModuleId[];
+  allowedDomains: string[];
+  offlineGraceSeconds: number;
+  licenseIdentifier: string;
+  licenseVersion: string;
+  licenseSha256: string;
+  keyId: string;
+  issuedAt: string;
+  expiresAt: string;
+  iat: number;
+  exp: number;
+  issuedBy: string;
+  notes: string | null;
+  revokedAt: string | null;
+  revokedBy: string | null;
+  revocationReason: string | null;
+  reinstatedAt: string | null;
+  reinstatedBy: string | null;
+  status: 'active' | 'revoked' | 'expired';
+  token: RuntimeEntitlementTokenEnvelope;
+}
+
+export interface RuntimeLicenseAcceptanceRecord {
+  id: string;
+  schemaVersion: 1;
+  licenseId: string | null;
+  customerId: string;
+  runtimeId: ZippExtensionRuntimeId;
+  runtimeVersion: string | null;
+  hostKind: RuntimeLicenseAudience;
+  usageMode: string;
+  license: string;
+  licenseVersion: string;
+  licenseSha256: string;
+  acceptedAt: string;
+  acceptedBy: string;
+  authorityConfirmed: boolean;
+}
+
+export interface RuntimeLicenseOverview {
+  key: RuntimeLicenseKeyStatus;
+  counts: { total: number; active: number; revoked: number; expired: number };
+  licenses: RuntimeLicenseRecord[];
+  acceptances: RuntimeLicenseAcceptanceRecord[];
+  options: {
+    runtimes: ZippExtensionRuntimeId[];
+    modules: ZippExtensionModuleId[];
+    audiences: RuntimeLicenseAudience[];
+    usageClasses: RuntimeLicenseUsageClass[];
+    maxOfflineGraceSeconds: number;
+  };
+}
+
+export interface IssueRuntimeLicenseInput {
+  customerId: string;
+  licenseeName?: string;
+  audience: RuntimeLicenseAudience;
+  usageClass: RuntimeLicenseUsageClass;
+  allowedRuntimes: ZippExtensionRuntimeId[];
+  allowedModules?: ZippExtensionModuleId[];
+  allowedDomains?: string[];
+  validDays: number;
+  offlineGraceSeconds: number;
+  notes?: string;
+  recordLicenseAcceptance?: boolean;
+}
+
+export interface RuntimeLicenseVerifyResult {
+  valid: boolean;
+  revoked?: boolean;
+  inOfflineGrace?: boolean;
+  reason: string;
+  claims?: Record<string, unknown>;
+}
+
+export interface RuntimeExtensionPackInfo {
+  runtimeId: ZippExtensionRuntimeId;
+  displayName: string;
+  description: string;
+  formats: string[];
+  optionalModules: string[];
+  experimental: boolean;
+  installed: boolean;
+  installedVersion: string | null;
+  installedTag: string | null;
+  installedAt: string | null;
+  latestVersion: string | null;
+  latestTag: string | null;
+  latestArchiveBytes: number | null;
+  updateAvailable: boolean;
+}
+
+export type RuntimeExtensionAuthorizationMode =
+  | 'commercial-token'
+  | 'server-key-auto'
+  | 'license-accepted'
+  | 'unlicensed';
+
+export interface RuntimeExtensionTrustedKey {
+  keyId: string;
+  algorithm: 'Ed25519';
+  publicKeyBase64Url: string;
+  status: 'active';
+}
+
+export interface RuntimeExtensionsStatus {
+  supported: boolean;
+  webRootResolved: boolean;
+  sodiumAvailable: boolean;
+  curlAvailable: boolean;
+  zipAvailable: boolean;
+  installedCount: number;
+  installedRuntimes: ZippExtensionRuntimeId[];
+  catalogueReady: boolean;
+  catalogueUrl: string;
+  active?: boolean;
+  authorizationMode?: RuntimeExtensionAuthorizationMode;
+  updatesAvailable: number;
+  checkedRemote: boolean;
+  remoteRegistrySequence: number | null;
+  remoteError: string | null;
+  license: {
+    identifier: string;
+    version: string;
+    sha256: string;
+    url: string;
+    repository: string;
+    licensor: string;
+    abn: string;
+    acn: string;
+    summaryPoints: string[];
+  };
+  licenseAcceptance: {
+    schemaVersion: 1;
+    license: string;
+    licenseVersion: string;
+    licenseSha256: string;
+    acceptedAt: string;
+    acceptedBy: string;
+    authorityConfirmed: boolean;
+    source: string;
+  } | null;
+  licenseAccepted: boolean;
+  settings: {
+    autoUpdateOnUpgrade: boolean;
+    allowExperimental: boolean;
+    entitlementConfigured: boolean;
+    entitlementSource: 'env' | 'admin' | 'none';
+    entitlementValid: boolean;
+    entitlementReason: string | null;
+    entitlementClaims: Record<string, unknown> | null;
+  };
+  packs: RuntimeExtensionPackInfo[];
+}
+
+export interface InstallRuntimeExtensionsInput {
+  runtimes?: ZippExtensionRuntimeId[];
+  acceptLicense: boolean;
+  authorityConfirmed: boolean;
+  autoUpdateOnUpgrade?: boolean;
+  allowExperimental?: boolean;
+  entitlementToken?: string | RuntimeEntitlementTokenEnvelope;
+  replaceAll?: boolean;
+}
+
+export interface UpdateRuntimeExtensionSettingsInput {
+  autoUpdateOnUpgrade?: boolean;
+  allowExperimental?: boolean;
+  entitlementToken?: string | RuntimeEntitlementTokenEnvelope;
+  clearEntitlementToken?: boolean;
+}
+
+export interface RuntimeExtensionsPublicConfig {
+  installed: boolean;
+  active?: boolean;
+  authorizationMode?: RuntimeExtensionAuthorizationMode;
+  catalogueUrl: string;
+  installedRuntimes: ZippExtensionRuntimeId[];
+  allowExperimental: boolean;
+  preAcceptedLicense: boolean;
+  entitlementToken: RuntimeEntitlementTokenEnvelope | null;
+  trustedEntitlementKeys?: RuntimeExtensionTrustedKey[] | null;
+}

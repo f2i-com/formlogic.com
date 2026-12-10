@@ -175,8 +175,8 @@ const fail = (m) => { console.error('✗ security-invariant: ' + m); process.exi
   // is an HTML "script" a CDN keeps under the script's name, in the trees as much as in assets/. The
   // rule names them from the root: /app/assets/ is the route of an app with that slug. A file of a
   // ZIPP the site no longer has is the same: a frame imports the glue as a script.
-  if (!/^\s*RewriteRule \^\(assets\|hosted-runtime\/assets\|app-editors\/\[\^\/\]\+\/assets\|zipp\)\/ - \[R=404,L\]$/m.test(htaccess.replace(/\r\n/g, '\n'))) {
-    fail('.htaccess must answer 404 for a missing build file in assets/, hosted-runtime/assets/, app-editors/*/assets/ and zipp/');
+  if (!/^\s*RewriteRule \^\(assets\|hosted-runtime\/assets\|app-editors\/\[\^\/\]\+\/assets\|zipp\|extensions\)\/ - \[R=404,L\]$/m.test(htaccess.replace(/\r\n/g, '\n'))) {
+    fail('.htaccess must answer 404 for a missing build file in assets/, hosted-runtime/assets/, app-editors/*/assets/, zipp/ and extensions/');
   }
   // The ZIPP folder answers the opaque-origin frame's module and fetch requests (CORS), types the
   // glue as JavaScript (a module is refused under any other type) and is never sniffed.

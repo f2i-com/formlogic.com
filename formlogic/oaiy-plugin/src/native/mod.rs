@@ -1,11 +1,9 @@
-//! Windows of the plugin's own, which only the person at this computer can answer.
+//! Native OS helpers: file/folder pickers and browser opening.
 //!
-//! OAIY's commands can come from a flow, an app script or the agent as well as the plugin's page,
-//! so a command can't tell who is asking. A confirmation here can: nothing a caller sends can press
-//! its button. The twelve words are shown here too, so they are never in a command's answer.
-//!
-//! One window at a time, so a caller can't stack them up. Where no window can be shown (OAIY gives a
-//! plugin on Linux no display) what needs one is refused, and says so.
+//! Confirmations and the twelve-word recovery seed are shown directly inside the plugin's UI in
+//! OAIY Desktop (no native message-box popups). Only native file/folder pickers (`save_as`,
+//! `choose_folder`) use OS windows, one at a time so callers cannot stack them up. Where no
+//! display is available (OAIY gives a plugin on Linux no display), file/folder pickers refuse.
 
 use std::path::PathBuf;
 use std::sync::{Mutex, MutexGuard, TryLockError};
@@ -37,22 +35,9 @@ fn one_window() -> Result<MutexGuard<'static, ()>, String> {
     }
 }
 
-/// Whether this computer can show the plugin's windows.
+/// Whether this computer can show native file/folder picker windows.
 pub fn can_ask() -> bool {
     system::CAN_ASK
-}
-
-/// Asks the person. `true` only if they said yes. A window can open with nothing on the screen
-/// to explain it, when it was a flow or a script that asked, so each one says what to do then.
-pub fn confirm(text: &str) -> Result<bool, String> {
-    let _held = one_window()?;
-    system::confirm(&format!("{text}\n\nIf you didn't ask for this, cancel it."))
-}
-
-/// Shows the twelve words. `true` once the person says they have them.
-pub fn show_words(words: &str) -> Result<bool, String> {
-    let _held = one_window()?;
-    system::show_words(words)
 }
 
 /// Asks where to save a file. `None` if the person closes the window.

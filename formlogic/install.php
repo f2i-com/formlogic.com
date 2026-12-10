@@ -128,13 +128,16 @@ if ($installToken !== '') {
     }
 }
 
-// The session that has just finished the install may delete install.php: from the server itself,
-// or as the holder of the token it installed with (a first install over the network).
+// The session that has just finished the install may delete install.php (or run the opted-in
+// post-install ZIPP Runtime Extensions fetch): from the server itself, or as the holder of the
+// token it installed with (a first install over the network).
 $canDeleteAfterInstall = $alreadyInstalled
     && ($isLocalRequest || $installEnabled || $tokenProven)
     && (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST')
-    && (($_POST['action'] ?? '') === 'delete_installer')
-    && !empty($_SESSION['fl_install_completed']);
+    && (
+        ((($_POST['action'] ?? '') === 'delete_installer') && !empty($_SESSION['fl_install_completed']))
+        || ((($_POST['action'] ?? '') === 'install_extensions') && !empty($_SESSION['fl_install_extensions_allowed']))
+    );
 
 $installerDenied = null;
 $installerDeniedExtraHtml = '';
@@ -225,7 +228,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 
     $action = is_string($_POST['action']) ? $_POST['action'] : '';
-    if (!flInstallerActionAllowed($action, $alreadyInstalled, $isLocalRequest, $installToken !== '')) {
+    $allowedPostInstallExt = ($action === 'install_extensions') && !empty($_SESSION['fl_install_extensions_allowed']);
+    if (!$allowedPostInstallExt && !flInstallerActionAllowed($action, $alreadyInstalled, $isLocalRequest, $installToken !== '')) {
         http_response_code(403);
         echo json_encode(['success' => false, 'message' => 'This site is already installed, and the wizard only inspects and '
             . 'upgrades it. To change its configuration, edit ' . $backendRelName . '/.env on the server; or set the '
@@ -251,6 +255,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     $result = flInstallerAction($action, $_POST);
     if ($action === 'run_install' && !empty($result['success'])) {
         $_SESSION['fl_install_completed'] = true;
+        $_SESSION['fl_install_extensions_allowed'] = true;
+    }
+    if ($action === 'install_extensions') {
+        unset($_SESSION['fl_install_extensions_allowed']);
     }
     ob_end_clean();
     $completed = true;
@@ -281,6 +289,7 @@ function flInstallerAction(string $action, array $data): array
             'check_requirements' => checkRequirements(),
             'test_database' => testDatabase($data),
             'run_install' => runInstall($data),
+            'install_extensions' => installZippExtensions($data),
             'detect_install' => detectExistingInstall(),
             'run_upgrade' => runUpgrade(),
             'delete_installer' => deleteInstallerSelf(),
@@ -300,6 +309,67 @@ function deleteInstallerSelf(): array
         return ['success' => false, 'message' => 'Could not delete install.php automatically — delete it manually from your web root.'];
     }
     return ['success' => true, 'message' => 'install.php has been deleted from the server.'];
+}
+
+/**
+ * Post-install optional step: download, Ed25519-verify, and stage selected
+ * ZIPP Runtime Extension packs from https://github.com/f2i-com/zipp-extensions
+ * after explicit operator acceptance of LicenseRef-ZIPP-Runtime-Proprietary v1.1.
+ */
+function installZippExtensions(array $data): array
+{
+    $backendDir = flBackendDir();
+    $autoload = $backendDir . '/vendor/autoload.php';
+    if (!is_file($autoload)) {
+        return [
+            'success' => false,
+            'message' => 'PHP dependencies are not installed yet — install ZIPP Runtime Extensions from Admin → Platform → Runtime extensions after running composer install.',
+        ];
+    }
+    require_once $autoload;
+    if (!class_exists(\FormLogic\Services\ZippExtensionInstallerService::class)) {
+        return ['success' => false, 'message' => 'ZIPP Runtime Extensions installer service is unavailable in this build.'];
+    }
+    $acceptLicense = !empty($data['ext_accept_license']);
+    $authority = !empty($data['ext_accept_license']);
+    if (!$acceptLicense) {
+        return ['success' => false, 'message' => 'You must accept the ZIPP Runtime Extensions Proprietary Licence (v1.1) before installing.'];
+    }
+    $rawRuntimes = trim((string) ($data['ext_runtimes'] ?? ''));
+    $runtimes = $rawRuntimes !== ''
+        ? array_values(array_filter(array_map('trim', explode(',', $rawRuntimes)), static fn (string $s): bool => $s !== ''))
+        : null;
+    $tokenRaw = trim((string) ($data['ext_entitlement_token'] ?? ''));
+    $uiDir = flUiDir();
+    $webRoot = $uiDir !== null ? ($uiDir . '/public') : __DIR__;
+    try {
+        $installer = new \FormLogic\Services\ZippExtensionInstallerService($backendDir, $webRoot);
+        $res = $installer->install(
+            $runtimes,
+            $acceptLicense,
+            $authority,
+            'installer',
+            'install.php',
+            true,
+            null,
+            $tokenRaw !== '' ? $tokenRaw : null,
+            true
+        );
+        $labels = array_map(
+            static fn (array $r): string => "{$r['runtimeId']} {$r['version']}",
+            $res['installed'] ?? []
+        );
+        return [
+            'success' => true,
+            'installed' => $res['installed'] ?? [],
+            'message' => 'Installed and verified ' . count($labels) . ' ZIPP Runtime Extension pack(s): ' . implode(', ', $labels),
+        ];
+    } catch (\Throwable $e) {
+        return [
+            'success' => false,
+            'message' => 'ZIPP Runtime Extensions install did not finish: ' . $e->getMessage() . ' (You can install or retry anytime in Admin → Platform → Runtime extensions.)',
+        ];
+    }
 }
 
 /** A .env that carries a real JWT secret is what marks the site as installed. */
@@ -1540,6 +1610,33 @@ function runUpgrade(): array
     $steps[] = flScriptRuntimeStep();
     $steps[] = flCheckEnvExposure();
 
+    // Refresh already-installed ZIPP Runtime Extensions if the operator previously accepted v1.1.
+    if (class_exists(\FormLogic\Services\ZippExtensionInstallerService::class)) {
+        try {
+            $uiDir = flUiDir();
+            $webRoot = $uiDir !== null ? ($uiDir . '/public') : __DIR__;
+            $extInstaller = new \FormLogic\Services\ZippExtensionInstallerService($backendDir, $webRoot);
+            $extRes = $extInstaller->refreshInstalledIfAccepted('installer-upgrade', false);
+            if (($extRes['skipped'] ?? true) === false) {
+                $labels = array_map(
+                    static fn (array $r): string => "{$r['runtimeId']} {$r['version']}",
+                    $extRes['updated'] ?? []
+                );
+                $steps[] = [
+                    'label' => 'Refresh ZIPP Runtime Extensions',
+                    'status' => 'ok',
+                    'message' => 'Verified and updated from f2i-com/zipp-extensions: ' . implode(', ', $labels),
+                ];
+            }
+        } catch (\Throwable $e) {
+            $steps[] = [
+                'label' => 'Refresh ZIPP Runtime Extensions',
+                'status' => 'warn',
+                'message' => 'Could not refresh extensions now (' . trim(substr($e->getMessage(), 0, 220)) . ') — retry in Admin → Platform → Runtime extensions.',
+            ];
+        }
+    }
+
     $hasErrors = false;
     foreach ($steps as $step) {
         if ($step['status'] === 'error') {
@@ -1802,6 +1899,63 @@ if ($isBundle && !empty($_SERVER['HTTP_HOST'])) {
       <label for="overwrite_env" style="font-size:13px;">Overwrite existing <code>backend/.env</code> file</label>
     </div>
     <?php endif; ?>
+
+    <!-- Optional proprietary ZIPP Runtime Extensions (fetched from f2i-com/zipp-extensions after licence acceptance) -->
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0;">
+      <div class="checkbox-group">
+        <input type="checkbox" id="install_zipp_extensions" onchange="toggleZippExtensionsBox()" />
+        <label for="install_zipp_extensions" style="font-size:13px;font-weight:600;color:#1e293b;">
+          Install optional ZIPP Runtime Extensions (Flash, .NET/VB6, Android, Office, BI)
+        </label>
+      </div>
+      <p class="help-text" style="margin-top:6px;">
+        Optional. Downloads Ed25519-signed WebAssembly runtime packs from
+        <a href="https://github.com/f2i-com/zipp-extensions" target="_blank" rel="noopener noreferrer">f2i-com/zipp-extensions</a>
+        into <code>/extensions/</code> so SoftN containers can run Flash (<code>.swf</code>/<code>.zbc</code>), .NET/VB6, Android, Office, and BI apps.
+        Leave unchecked for a pure Apache-2.0 core install (you can install them anytime later in Admin &rarr; Platform &rarr; Runtime extensions).
+      </p>
+
+      <div id="zipp-ext-panel" class="hidden" style="margin-top:12px;padding:14px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;">
+        <div style="font-size:13px;font-weight:600;color:#0f172a;margin-bottom:6px;">
+          Proprietary Licence Agreement — <code>LicenseRef-ZIPP-Runtime-Proprietary</code> v1.1
+        </div>
+        <div style="font-size:12px;color:#334155;line-height:1.5;max-height:140px;overflow-y:auto;padding:10px;border-radius:8px;border:1px solid #e2e8f0;background:#fff;margin-bottom:10px;">
+          <p style="margin-bottom:6px;"><strong>Licensor:</strong> Website Live Pty Ltd (ABN 71 656 677 280, ACN 656 677 280) &middot;
+            <a href="https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt" target="_blank" rel="noopener noreferrer">Read full LICENSE-RUNTIMES.txt</a>
+          </p>
+          <ul style="padding-left:18px;margin:0;">
+            <li><strong>Apache-2.0 core stays free:</strong> ZIPP Core, SoftN Core, and FormLogic remain open source without installing these packs.</li>
+            <li><strong>Proprietary binaries:</strong> Compiled runtime packs (ZIPP-.NET/VB6, ZIPP-Flash, ZIPP-Android, ZIPP-Office, ZIPP-BI, ZIPP-iOS) are proprietary to Website Live Pty Ltd.</li>
+            <li><strong>Free local non-commercial dev &amp; 30-day evaluation:</strong> Free for personal/educational local development in SoftN &amp; OAIY, plus one 30-day internal non-production commercial evaluation.</li>
+            <li><strong>Public / production hosting requires a licence:</strong> Public or production hosting (commercial or non-commercial) requires an appropriate licence and signed entitlement token from <a href="https://formlogic.com" target="_blank" rel="noopener noreferrer">https://formlogic.com</a>.</li>
+            <li><strong>You own your apps &amp; data:</strong> Applications, source code, and data remain yours with no royalties.</li>
+          </ul>
+          <p style="margin-top:6px;font-family:monospace;font-size:11px;color:#64748b;">Licence SHA-256: ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec</p>
+        </div>
+
+        <div class="checkbox-group" style="align-items:flex-start;margin-bottom:10px;">
+          <input type="checkbox" id="ext_accept_license" style="margin-top:3px;" />
+          <label for="ext_accept_license" style="font-size:12px;font-weight:600;color:#0f172a;">
+            I have read and accept the ZIPP Runtime Extensions Proprietary Licence (<code>LicenseRef-ZIPP-Runtime-Proprietary</code> v1.1) and confirm I have authority to bind my organisation.
+          </label>
+        </div>
+
+        <div style="font-size:12px;font-weight:600;color:#475569;margin-bottom:6px;">Select runtime packs to install:</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;font-size:12px;margin-bottom:10px;">
+          <label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" class="ext-rt" value="zipp-dotnet" checked /> ZIPP-.NET / VB6</label>
+          <label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" class="ext-rt" value="zipp-flash" checked /> ZIPP-Flash (.swf/.zbc)</label>
+          <label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" class="ext-rt" value="zipp-android" checked /> ZIPP-Android (.apk/.dex)</label>
+          <label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" class="ext-rt" value="zipp-office" checked /> ZIPP-Office (VBA/Access/Excel)</label>
+          <label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" class="ext-rt" value="zipp-bi" checked /> ZIPP-BI (PBIP/DAX)</label>
+          <label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" class="ext-rt" value="zipp-ios" /> ZIPP-iOS (Experimental)</label>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="ext_entitlement_token" style="font-size:12px;">Commercial Entitlement Token JSON (optional — can also be added later in Admin)</label>
+          <textarea id="ext_entitlement_token" rows="2" placeholder='Paste signed Ed25519 entitlement token JSON from formlogic.com (optional)' style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:8px;font-family:monospace;font-size:11px;"></textarea>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Step 4: Install -->
@@ -2194,11 +2348,34 @@ function testDb() {
   });
 }
 
+function toggleZippExtensionsBox() {
+  const cb = document.getElementById('install_zipp_extensions');
+  const panel = document.getElementById('zipp-ext-panel');
+  if (cb && panel) panel.classList.toggle('hidden', !cb.checked);
+}
+
 function runInstall() {
   const btn = document.getElementById('btn-install');
   const progressDiv = document.getElementById('install-progress');
   const stepsList = document.getElementById('install-steps');
   const resultDiv = document.getElementById('install-result');
+
+  const wantExtensions = !!(document.getElementById('install_zipp_extensions') && document.getElementById('install_zipp_extensions').checked);
+  const extAccepted = !!(document.getElementById('ext_accept_license') && document.getElementById('ext_accept_license').checked);
+  const selectedExtRuntimes = wantExtensions
+    ? [...document.querySelectorAll('.ext-rt:checked')].map(el => el.value)
+    : [];
+  const extToken = (document.getElementById('ext_entitlement_token')?.value || '').trim();
+  if (wantExtensions && !extAccepted) {
+    resultDiv.classList.remove('hidden');
+    resultDiv.innerHTML = '<div class="alert alert-error">Please read and check the ZIPP Runtime Extensions Licence Agreement (v1.1) box before installing extensions, or uncheck optional extensions to install Apache-2.0 core only.</div>';
+    return;
+  }
+  if (wantExtensions && selectedExtRuntimes.length === 0) {
+    resultDiv.classList.remove('hidden');
+    resultDiv.innerHTML = '<div class="alert alert-error">Select at least one ZIPP Runtime Extension pack, or uncheck optional extensions.</div>';
+    return;
+  }
 
   btn.disabled = true;
   btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px;"></div> Installing...';
@@ -2218,11 +2395,37 @@ function runInstall() {
     seed_demo: document.getElementById('seed_demo') && document.getElementById('seed_demo').checked ? '1' : '',
     dev_mode: document.getElementById('dev_mode') && document.getElementById('dev_mode').checked ? '1' : '',
     beta_mode: document.getElementById('beta_mode') && document.getElementById('beta_mode').checked ? '1' : '',
-  }).then(result => {
+  }).then(async result => {
+    const steps = [...(result.steps || [])];
+    if (result.success && wantExtensions) {
+      renderStepList(stepsList, steps);
+      const extRow = document.createElement('li');
+      extRow.innerHTML = '<div class="spinner step-icon"></div> Downloading &amp; verifying ZIPP Runtime Extensions from GitHub...';
+      stepsList.appendChild(extRow);
+      try {
+        const extRes = await post('install_extensions', {
+          ext_accept_license: '1',
+          ext_runtimes: selectedExtRuntimes.join(','),
+          ext_entitlement_token: extToken,
+        });
+        steps.push({
+          label: 'Install ZIPP Runtime Extensions',
+          status: extRes.success ? 'ok' : 'warn',
+          message: extRes.message || (extRes.success ? 'Installed' : 'Skipped — retry in Admin → Platform → Runtime extensions'),
+        });
+      } catch (extErr) {
+        steps.push({
+          label: 'Install ZIPP Runtime Extensions',
+          status: 'warn',
+          message: (extErr && extErr.message ? extErr.message : 'Download failed') + ' — retry in Admin → Platform → Runtime extensions.',
+        });
+      }
+    }
+
     btn.disabled = false;
     btn.innerHTML = 'Run Installation';
 
-    const flags = renderStepList(stepsList, result.steps || []);
+    const flags = renderStepList(stepsList, steps);
 
     // Show result
     resultDiv.classList.remove('hidden');

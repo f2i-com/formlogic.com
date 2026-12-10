@@ -79,7 +79,124 @@ class NativeAppService
      * under assets/, held to MAX_MEDIA_FILE_BYTES and the project's MAX_PROJECT_BYTES, sent to the
      * page in its media pack, never source, never unpacked and never run by this server.
      */
-    public const MEDIA_PATH = '~^assets/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+\.(?:png|jpe?g|gif|webp|avif|ico|bmp|svg|hdr|exr|mp3|wav|ogg|opus|aac|flac|m4a|mp4|webm|woff2?|ttf|otf|glb|gltf|obj|stl|fbx|bin|wgsl|txt|md|wasm|softn)$~Di';
+    public const MEDIA_PATH = '~^assets/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+\.(?:png|jpe?g|gif|webp|avif|ico|bmp|svg|hdr|exr|mp3|wav|ogg|opus|aac|flac|m4a|mp4|webm|woff2?|ttf|otf|glb|gltf|obj|stl|fbx|bin|wgsl|txt|md|wasm|softn|swf|zbc)$~Di';
+    /** Allowlisted binary guest extensions per proprietary ZIPP Runtime Extension (only valid when manifest.applicationRuntime declares that runtime). */
+    public const EXTENSION_RUNTIME_EXTENSIONS = [
+        'zipp-dotnet' => ['exe', 'dll'],
+        'zipp-flash' => ['swf', 'zbc'],
+        'zipp-android' => ['apk', 'dex', 'jar'],
+        'zipp-ios' => ['ipa'],
+        'zipp-office' => ['xlsx', 'xlsm', 'xlsb', 'xls', 'mdb', 'accdb', 'bas', 'cls', 'vba'],
+        'zipp-bi' => ['pbix', 'pbit', 'zip'],
+    ];
+
+    /** Safe non-private media + Flash extensions permitted outside `assets/` in SoftN v2 container apps (`engine: 2` / `container: true`). */
+    private const CONTAINER_MEDIA_EXTENSIONS = [
+        'png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'ico', 'bmp', 'svg', 'hdr', 'exr',
+        'mp3', 'wav', 'ogg', 'opus', 'aac', 'flac', 'm4a', 'mp4', 'webm',
+        'woff', 'woff2', 'ttf', 'otf', 'glb', 'gltf', 'obj', 'stl', 'fbx', 'wgsl', 'wasm', 'softn',
+        'swf', 'zbc',
+    ];
+    /** Additional payload extensions permitted in SoftN v2 container apps when explicitly listed in `manifest.files.assets`. */
+    private const CONTAINER_DECLARED_ASSET_EXTENSIONS = [
+        'txt', 'md', 'bin',
+        'exe', 'dll', 'swf', 'zbc', 'apk', 'dex', 'jar', 'ipa',
+        'xlsx', 'xlsm', 'xlsb', 'xls', 'mdb', 'accdb', 'bas', 'cls', 'vba', 'pbix', 'pbit', 'zip',
+    ];
+
+    /**
+     * Validated relative entry path for a standalone `manifest.applicationRuntime` bundle
+     * (e.g. `app/SoftNBudgetStudio.exe` for `zipp-dotnet`), or null when absent or invalid.
+     *
+     * @param array<string, mixed>|null $manifest
+     */
+    public static function applicationRuntimeEntry(?array $manifest): ?string
+    {
+        if (!is_array($manifest) || !is_array($manifest['applicationRuntime'] ?? null)) return null;
+        $ar = $manifest['applicationRuntime'];
+        $id = $ar['id'] ?? null;
+        $entry = $ar['entry'] ?? null;
+        if (
+            !is_string($id) || !isset(self::EXTENSION_RUNTIME_EXTENSIONS[$id])
+            || ($ar['adapterApiVersion'] ?? null) !== 1
+            || !is_string($entry) || $entry === '' || strlen($entry) > 240 || str_contains($entry, '..')
+            || preg_match('~^(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+$~D', $entry) !== 1
+            || preg_match('~^(?:private|server|backend|site)/~i', $entry) === 1
+        ) {
+            return null;
+        }
+        $ext = strtolower((string) pathinfo($entry, PATHINFO_EXTENSION));
+        if ($ext === '' || !in_array($ext, self::EXTENSION_RUNTIME_EXTENSIONS[$id], true)) {
+            return null;
+        }
+        return $entry;
+    }
+
+    /**
+     * Whether `$path` is an allowed binary/media asset for either:
+     *  - a standalone `manifest.applicationRuntime` bundle (matches its declared runtime + entry folder), or
+     *  - a SoftN v2 web container bundle (`engine: 2` or `container: true`) carrying non-private media/Flash
+     *    assets (e.g. `icon.svg`, `games/*.swf`) or extension guest binaries declared in `manifest.files.assets`.
+     *
+     * Always returns false for ordinary v1 apps without `applicationRuntime`, `engine: 2`, or `container: true`.
+     *
+     * @param array<string, mixed>|null $manifest
+     */
+    public static function isExtensionRuntimeAsset(mixed $path, ?array $manifest): bool
+    {
+        if (!is_string($path) || $path === '' || strlen($path) > 240 || str_contains($path, '..')) return false;
+        if (preg_match('~^(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+$~D', $path) !== 1) return false;
+        if (preg_match('~^(?:private|server|backend|site)/~i', $path) === 1) return false;
+        if (!is_array($manifest)) return false;
+
+        $ext = strtolower((string) pathinfo($path, PATHINFO_EXTENSION));
+        if ($ext === '') return false;
+
+        // 1. Standalone manifest.applicationRuntime bundle
+        if (is_array($manifest['applicationRuntime'] ?? null)) {
+            $ar = $manifest['applicationRuntime'];
+            $id = $ar['id'] ?? null;
+            $entry = $ar['entry'] ?? null;
+            if (
+                is_string($id) && isset(self::EXTENSION_RUNTIME_EXTENSIONS[$id]) &&
+                ($ar['adapterApiVersion'] ?? null) === 1 &&
+                is_string($entry) && $entry !== '' && strlen($entry) <= 240 && !str_contains($entry, '..') &&
+                preg_match('~^(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+$~D', $entry) === 1 &&
+                preg_match('~^(?:private|server|backend|site)/~i', $entry) !== 1 &&
+                in_array($ext, self::EXTENSION_RUNTIME_EXTENSIONS[$id], true)
+            ) {
+                if ($path === $entry) return true;
+                $entryDir = dirname($entry);
+                if ($entryDir !== '.' && str_starts_with($path, $entryDir . '/')) return true;
+            }
+        }
+
+        // 2. SoftN v2 web container bundle: allow safe non-private media or extension-runtime payloads
+        //    explicitly declared in `manifest.files.assets` (or `manifest.icon`), e.g. FlashArcade.softn.
+        $isV2Container = ($manifest['engine'] ?? null) === 2
+            || ($manifest['container'] ?? null) === true
+            || is_array($manifest['applicationRuntime'] ?? null);
+        if (!$isV2Container) return false;
+
+        $icon = is_string($manifest['icon'] ?? null) ? ltrim(str_replace('\\', '/', $manifest['icon']), './') : null;
+        if ($icon !== null && $icon === $path && in_array($ext, self::CONTAINER_MEDIA_EXTENSIONS, true)) {
+            return true;
+        }
+        if (
+            in_array($ext, self::CONTAINER_MEDIA_EXTENSIONS, true)
+            || in_array($ext, self::CONTAINER_DECLARED_ASSET_EXTENSIONS, true)
+        ) {
+            $declared = $manifest['files']['assets'] ?? null;
+            if (is_array($declared)) {
+                foreach ($declared as $item) {
+                    if (is_string($item) && ltrim(str_replace('\\', '/', $item), './') === $path) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
     /**
      * A JavaScript app's built files, by path: someone's compiled front end (the dist or build
      * folder of their project), kept whole under site/ whatever its layout. Unlike everything
@@ -2009,12 +2126,14 @@ class NativeAppService
         $assets = $project['assets'] ?? null;
         if (!is_array($assets)) return [$project, null];
         $wanted = [];
+        $manifestJson = is_string($project['files']['manifest.json'] ?? null) ? json_decode($project['files']['manifest.json'], true) : null;
+        $manifestArr = is_array($manifestJson) ? $manifestJson : null;
         foreach ($assets as $path => $value) {
             if (!is_array($value)) continue;
             $plain = is_string($path) && preg_match('~^[\w./@+\~-]{1,240}$~', $path) === 1;
             if (!is_string($path) || !is_string($value['kept'] ?? null) || preg_match('/^[a-f0-9]{64}$/D', $value['kept']) !== 1) throw new InvalidArgumentException('The content of ' . ($plain ? $path : 'a media file') . ' is neither base64 nor a file this app already has.');
             // Held to validateProject's rules for a name now, before anything is read for it.
-            if (!(preg_match(self::MEDIA_PATH, $path) && !str_contains($path, '..')) && !self::isSitePath($path)) throw new InvalidArgumentException($plain ? "Invalid media file: {$path}" : 'Invalid media file');
+            if (!(preg_match(self::MEDIA_PATH, $path) && !str_contains($path, '..')) && !self::isSitePath($path) && !self::isExtensionRuntimeAsset($path, $manifestArr)) throw new InvalidArgumentException($plain ? "Invalid media file: {$path}" : 'Invalid media file');
             $wanted[$path] = $value['kept'];
         }
         if ($wanted === []) return [$project, null];
@@ -2698,14 +2817,20 @@ class NativeAppService
         }
         $assets = $project['assets'] ?? [];
         if (!is_array($assets) || count($assets) > self::MAX_MEDIA_FILES) throw new InvalidArgumentException('Include at most ' . self::MAX_MEDIA_FILES . ' media files');
+        $manifestForAssets = json_decode((string) ($files['manifest.json'] ?? ''), true);
+        $manifestArrForAssets = is_array($manifestForAssets) ? $manifestForAssets : null;
         $decoded = [];
         foreach ($assets as $path => $encoded) {
             // The media the SoftN frame serves an app's page (from Softn v0.0.28): pictures, sound,
             // video, fonts, 3D models, and WGSL, text and Markdown files. Nothing that runs in the
-            // page: a WebAssembly module (SoftN v0.0.41) runs only in a worker of its own.
+            // page: a WebAssembly module (SoftN v0.0.41) or ZIPP runtime extension guest binary runs
+            // only in a worker of its own.
             // A built site's files (SITE_PATH) are kept beside the media and are never the frame's:
             // SiteAppController serves them, each under a sandbox.
-            $media = is_string($path) && preg_match(self::MEDIA_PATH, $path) && !str_contains($path, '..');
+            $media = is_string($path) && (
+                (preg_match(self::MEDIA_PATH, $path) === 1 && !str_contains($path, '..'))
+                || self::isExtensionRuntimeAsset($path, $manifestArrForAssets)
+            );
             // A site file whose name is right and whose content is not text: said as that, not as a bad name.
             if (!$media && is_string($path) && self::isSitePath($path) && !is_string($encoded)) throw new InvalidArgumentException("The content of {$path} is not base64 text.");
             if ((!$media && !self::isSitePath($path)) || !is_string($encoded)) {
@@ -2773,9 +2898,18 @@ class NativeAppService
         } elseif ($siteFiles) {
             throw new InvalidArgumentException('The project has built site files (site/…) but manifest.json has no site block to name their first page. Add "site": {"entry": "index.html"}.');
         }
+        $runtimeEntry = self::applicationRuntimeEntry($manifest);
+        if (array_key_exists('applicationRuntime', $manifest) && $runtimeEntry === null) {
+            throw new InvalidArgumentException('manifest.json\'s applicationRuntime must declare an allowlisted runtime id, adapterApiVersion 1, and a safe relative entry file.');
+        }
+        if ($runtimeEntry !== null && !isset($decoded[$runtimeEntry])) {
+            throw new InvalidArgumentException('manifest.json\'s applicationRuntime.entry names ' . $runtimeEntry . ', which is not among the app\'s assets.');
+        }
         $main = $manifest['main'] ?? null;
-        // A site needs no SoftN page; one that names a page all the same is held to the usual rules.
-        if ($site === null || $main !== null) {
+        // A site or standalone applicationRuntime bundle needs no SoftN HTML/UI page; when one names
+        // a page all the same (other than the applicationRuntime binary entry), it is held to the usual rules.
+        $isRuntimeEntryMain = $runtimeEntry !== null && ($main === null || $main === '' || $main === $runtimeEntry);
+        if (!$isRuntimeEntryMain && ($site === null || $main !== null)) {
         if (!is_string($main) || $main === '') throw new InvalidArgumentException('manifest.json names no first page: give it "main", the path of a page in the app (such as "index.html" or "ui/main.ui").');
         if (!preg_match('/\.(?:ui|html)$/D', $main)) throw new InvalidArgumentException('manifest.json\'s main must be a page (a .html or .ui file): it names ' . (preg_match('~^[\w./-]{1,200}$~', $main) ? $main : 'something else') . '.');
         if (!isset($files[$main])) throw new InvalidArgumentException('manifest.json\'s main names ' . (preg_match('~^[\w./-]{1,200}$~', $main) ? $main : 'a page') . ', which is not among the app\'s files.');
@@ -5157,6 +5291,8 @@ JS;
                     $assets[$norm] = base64_encode($bytes);
                 } elseif (preg_match(self::HTACCESS_PATH, $norm) === 1) {
                     $rules[$norm] = $bytes;
+                } else {
+                    $extCandidates[$norm] = $bytes;
                 }
             }
         } finally {
@@ -5164,6 +5300,13 @@ JS;
         }
         if (!isset($files['manifest.json'])) {
             throw new InvalidArgumentException('This .softn archive is missing manifest.json.');
+        }
+        $parsedArchiveManifest = json_decode($files['manifest.json'], true);
+        $archiveManifestArr = is_array($parsedArchiveManifest) ? $parsedArchiveManifest : null;
+        foreach ($extCandidates ?? [] as $candPath => $candBytes) {
+            if (self::isExtensionRuntimeAsset($candPath, $archiveManifestArr)) {
+                $assets[$candPath] = base64_encode($candBytes);
+            }
         }
         // A container backend's app keeps its `.htaccess` files, which the host applies. Any other
         // archive's is the one a static package carries for the server it was made for, and is

@@ -472,6 +472,7 @@ class SoftnSeoService
                 'Allow: /',
                 'Disallow: /api/',
                 'Disallow: /hosted-runtime/',
+                'Disallow: /extensions/',
                 'Disallow: /app-editors/',
                 'Disallow: /zipp/',
                 'Sitemap: ' . $base . '/sitemap.xml',
@@ -486,6 +487,7 @@ class SoftnSeoService
             'Disallow: /apps/',
             'Disallow: /builder/',
             'Disallow: /hosted-runtime/',
+            'Disallow: /extensions/',
             'Disallow: /app-editors/',
             'Disallow: /zipp/',
         ]) . "\n";

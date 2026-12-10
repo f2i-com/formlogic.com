@@ -15,6 +15,7 @@ use base64::Engine as _;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
+use zeroize::{Zeroize as _, Zeroizing};
 
 use crate::{client, native, run, secret_file};
 
@@ -28,7 +29,7 @@ const MAX_REQUEST_BYTES: usize = 65_536;
 
 const URL_SAFE: base64::engine::general_purpose::GeneralPurpose = base64::engine::general_purpose::URL_SAFE_NO_PAD;
 
-/// The linked account. Deliberately not `Debug`: it holds the key.
+/// The linked account. Deliberately not `Debug`: it holds the key, and zeroises it on drop.
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Account {
@@ -40,17 +41,26 @@ pub struct Account {
     pub linked_at: String,
 }
 
+impl Drop for Account {
+    fn drop(&mut self) {
+        self.credential.zeroize();
+    }
+}
+
 pub fn load(data: &Path) -> Result<Option<Account>, String> {
     match std::fs::read(data.join(FILE)) {
-        Ok(bytes) => serde_json::from_slice(&bytes).map(Some).map_err(|_| "This computer's link to FormLogic is damaged. Forget it and connect again.".to_string()),
+        Ok(bytes) => {
+            let bytes = Zeroizing::new(bytes);
+            serde_json::from_slice(&bytes).map(Some).map_err(|_| "This computer's link to FormLogic is damaged. Forget it and connect again.".to_string())
+        }
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
         Err(e) => Err(format!("Could not read this computer's link to FormLogic: {e}")),
     }
 }
 
 pub fn save(data: &Path, account: &Account) -> Result<(), String> {
-    let bytes = serde_json::to_vec_pretty(account).map_err(|e| e.to_string())?;
-    secret_file::write(&data.join(FILE), bytes).map_err(|e| format!("Could not save the link: {e}"))
+    let bytes = Zeroizing::new(serde_json::to_vec_pretty(account).map_err(|e| e.to_string())?);
+    secret_file::write(&data.join(FILE), &*bytes).map_err(|e| format!("Could not save the link: {e}"))
 }
 
 /// Saves a link FormLogic has just made, or ends it there. Until it is saved the key is in this
@@ -192,8 +202,25 @@ fn read_callback(request_line: &str, state: &str) -> Callback {
 }
 
 fn answer_browser(stream: &mut TcpStream, status: &str, words: &str) {
-    let page = format!("<!doctype html><meta charset=utf-8><title>FormLogic Backups</title><p style=\"font:16px system-ui;margin:3em;text-align:center\">{words}</p>");
-    let _ = write!(stream, "HTTP/1.1 {status}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\nCache-Control: no-store\r\n\r\n{page}", page.len());
+    let ok = words == CONNECTED;
+    let badge_bg = if ok { "rgba(16,185,129,.16)" } else { "rgba(245,158,11,.16)" };
+    let badge_fg = if ok { "#10b981" } else { "#f59e0b" };
+    let icon = if ok {
+        "<svg viewBox=\"0 0 24 24\" width=22 height=22 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg>"
+    } else {
+        "<svg viewBox=\"0 0 24 24\" width=22 height=22 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><circle cx=12 cy=12 r=10/><line x1=12 y1=8 x2=12 y2=12/><line x1=12 y1=16 x2=12.01 y2=16/></svg>"
+    };
+    let heading = if ok { "Connected" } else { "FormLogic Backups" };
+    let page = format!(
+        "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>FormLogic Backups</title>\
+        <style>:root{{color-scheme:light dark;--bg:#ecefe9;--card:#f8faf6;--border:#d0d7cd;--ink:#14171a;--muted:#525d69;--shadow:0 12px 32px rgba(20,23,26,.08)}}@media(prefers-color-scheme:dark){{:root{{--bg:#101216;--card:#161a21;--border:#2a3140;--ink:#f3f5f8;--muted:#98a2b3;--shadow:0 16px 40px rgba(0,0,0,.45)}}}}*{{box-sizing:border-box}}body{{margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);padding:24px}}.c{{max-width:420px;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:14px;padding:28px 26px;text-align:center;box-shadow:var(--shadow)}}.b{{width:44px;height:44px;border-radius:12px;background:{badge_bg};color:{badge_fg};display:inline-flex;align-items:center;justify-content:center;margin:0 auto 14px}}h1{{margin:0 0 8px;font-size:19px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}}p{{margin:0;font-size:14px;color:var(--muted)}}</style>\
+        <main class=c><div class=b>{icon}</div><h1>{heading}</h1><p>{words}</p></main></html>"
+    );
+    let _ = write!(
+        stream,
+        "HTTP/1.1 {status}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'none'; style-src 'unsafe-inline'\r\n\r\n{page}",
+        page.len()
+    );
     let _ = stream.flush();
     // Closed from this end first, and only then let go: closing with bytes unread resets the
     // connection, the browser loses the page, and its retry finds nobody listening.

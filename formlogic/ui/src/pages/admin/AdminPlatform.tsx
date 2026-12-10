@@ -16,12 +16,13 @@ import { AdminPluginsCard } from './AdminPluginsCard';
 import { AdminSoftnDirectoryCard } from './AdminSoftnDirectoryCard';
 import { AdminAppAiCard } from './AdminAppAiCard';
 import { AdminAppPaymentsCard } from './AdminAppPaymentsCard';
+import { AdminRuntimeLicensesCard } from './AdminRuntimeLicensesCard';
 import { AdminError, AdminSpinner } from './adminUi';
 import { HELP, ROW_BOX } from '../../components/ui/listLook';
 import { useAdminQuery } from './useAdminQuery';
 
 const GROUPS = [
-  { label: 'Plans & billing', parts: [['plans', 'Plans & AI'], ['allowances', 'Usage limits'], ['app-payments', 'App payments']] },
+  { label: 'Plans & billing', parts: [['plans', 'Plans & AI'], ['allowances', 'Usage limits'], ['app-payments', 'App payments'], ['runtime-licenses', 'Runtime extensions']] },
   { label: 'App hosting', parts: [['app-engine', 'App engine'], ['app-ai', 'AI for apps'], ['plugins', 'Plugins'], ['app-directory', 'App directory']] },
   { label: 'Site operations', parts: [['availability', 'Site availability'], ['notices', 'Notices'], ['backups', 'Backups']] },
 ] as const;
@@ -215,6 +216,7 @@ export function AdminPlatform() {
         </nav>
         <div className="min-w-0">
         <PlatformPane id="plans" active={active}><AdminPlansCard /></PlatformPane>
+        <PlatformPane id="runtime-licenses" active={active}><AdminRuntimeLicensesCard /></PlatformPane>
         <PlatformPane id="app-engine" active={active}><AdminEnginePolicyCard /></PlatformPane>
         <PlatformPane id="plugins" active={active}><AdminPluginsCard /></PlatformPane>
         <PlatformPane id="app-directory" active={active}><span id="softn-directory" /><AdminSoftnDirectoryCard /></PlatformPane>

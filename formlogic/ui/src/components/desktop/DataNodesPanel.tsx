@@ -112,7 +112,7 @@ export function DataNodesPanel({ desktops = [] }: { desktops?: LinkedComputer[] 
    */
   const setUpBackups = async (desktop: LinkedComputer) => {
     const ended = (text: string) => setSetup({ id: desktop.id, text, ended: true });
-    setSetup({ id: desktop.id, text: `Answer the window on ${desktop.deviceName}.`, ended: false });
+    setSetup({ id: desktop.id, text: `Open FormLogic Backups in OAIY on ${desktop.deviceName} to accept.`, ended: false });
     const started = await api.startBackupLink(desktop.id);
     if (!started.ok) {
       ended((started.body as { message?: string } | null)?.message ?? 'That could not be started.');
@@ -140,7 +140,7 @@ export function DataNodesPanel({ desktops = [] }: { desktops?: LinkedComputer[] 
     if (showing.current) {
       ended(connected
         ? 'That computer is connected, but hasn\'t told FormLogic who it is yet. Reload this page in a moment to approve it.'
-        : 'Nothing has come back from that computer yet. If you answer its window, reload this page to approve it.');
+        : 'Nothing has come back from that computer yet. Once you accept in FormLogic Backups in OAIY, reload this page to approve it.');
     }
   };
 

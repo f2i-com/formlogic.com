@@ -144,6 +144,30 @@ pub fn due(enabled: bool, every_hours: u32, last: Option<&Value>, now: DateTime<
     now.signed_duration_since(at.with_timezone(&Utc)) >= chrono::Duration::hours(wait)
 }
 
+/// When the next scheduled run is expected (RFC 3339 UTC), or `None` when scheduling is off.
+pub fn next_scheduled_at(enabled: bool, every_hours: u32, last: Option<&Value>, now: DateTime<Utc>) -> Option<String> {
+    if !enabled {
+        return None;
+    }
+    let due_at = match last.and_then(|v| v.get("at")).and_then(Value::as_str).and_then(|at| DateTime::parse_from_rfc3339(at).ok()) {
+        Some(at) => {
+            let at_utc = at.with_timezone(&Utc);
+            if at_utc > now {
+                now
+            } else {
+                let wait = if last.is_some_and(|v| v.get("stopped").is_some_and(|s| !s.is_null())) {
+                    RETRY_HOURS
+                } else {
+                    i64::from(every_hours)
+                };
+                (at_utc + chrono::Duration::hours(wait)).max(now)
+            }
+        }
+        None => now,
+    };
+    Some(due_at.to_rfc3339_opts(SecondsFormat::Secs, true))
+}
+
 struct Hashing(Sha256);
 impl Write for Hashing {
     fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
@@ -362,6 +386,8 @@ mod tests {
         let last = json!({"at": "2026-10-31T00:00:00Z", "stopped": null});
         assert!(!due(true, 24, Some(&last), at(23)));
         assert!(due(true, 12, Some(&last), at(12)));
+        assert_eq!(next_scheduled_at(false, 24, Some(&last), at(12)), None);
+        assert_eq!(next_scheduled_at(true, 24, Some(&last), at(12)).as_deref(), Some("2026-11-01T00:00:00Z"));
     }
 
     #[test]

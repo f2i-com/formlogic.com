@@ -5,15 +5,7 @@ use std::path::PathBuf;
 
 pub const CAN_ASK: bool = false;
 
-const REFUSED: &str = "FormLogic Backups can't show a confirmation window on this computer, so it won't do this. It works on Windows and macOS.";
-
-pub fn confirm(_text: &str) -> Result<bool, String> {
-    Err(REFUSED.to_string())
-}
-
-pub fn show_words(_words: &str) -> Result<bool, String> {
-    Err(REFUSED.to_string())
-}
+const REFUSED: &str = "FormLogic Backups can't open a file picker window on this computer, so it won't do this. File pickers work on Windows and macOS.";
 
 pub fn save_as(_prompt: &str, _name: &str) -> Result<Option<PathBuf>, String> {
     Err(REFUSED.to_string())

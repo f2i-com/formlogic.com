@@ -1063,13 +1063,27 @@ class AdminController
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Send the packageId of the reviewed staged package'], 400);
         }
         $digest = is_string($body['digest'] ?? null) && $body['digest'] !== '' ? (string) $body['digest'] : null;
+        $extensionOptions = [];
+        if (array_key_exists('syncExtensions', $body) && is_bool($body['syncExtensions'])) {
+            $extensionOptions['syncExtensions'] = $body['syncExtensions'];
+        }
+        if (($body['acceptExtensionLicense'] ?? null) === true) {
+            $extensionOptions['acceptExtensionLicense'] = true;
+        }
+        if (isset($body['extensionRuntimes']) && is_array($body['extensionRuntimes'])) {
+            $extensionOptions['extensionRuntimes'] = array_values(array_filter(
+                $body['extensionRuntimes'],
+                static fn (mixed $v): bool => is_string($v)
+            ));
+        }
         try {
             $result = $this->upgrade->apply(
                 (string) $request->getAttribute('userId'),
                 ($body['keepMaintenanceOn'] ?? null) === true,
                 $packageId,
                 $digest,
-                ($body['allowDowngrade'] ?? null) === true
+                ($body['allowDowngrade'] ?? null) === true,
+                $extensionOptions
             );
         } catch (\FormLogic\Services\DowngradeNotConfirmedException $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => $e->getMessage(), 'code' => 'downgrade_not_confirmed'], 409);

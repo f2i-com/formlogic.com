@@ -128,4 +128,56 @@ final class NativeAppNestedAppMediaTest extends TestCase
         $this->assertSame(self::archive(), base64_decode($project['assets']['assets/widgets/clock.softn'], true));
         $this->assertArrayNotHasKey('assets/widgets/clock.softn', $project['files']);
     }
+
+    public function testStandaloneApplicationRuntimeBundleIsAcceptedWithoutHtmlPage(): void
+    {
+        $exe = "MZ\x90\x00\x03\x00\x00\x00";
+        $icon = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
+        $manifest = [
+            'engine' => 2,
+            'name' => 'Budget & Sketch Studio',
+            'version' => '1.0.0',
+            'main' => 'app/SoftNBudgetStudio.exe',
+            'icon' => 'icon.svg',
+            'applicationRuntime' => [
+                'id' => 'zipp-dotnet',
+                'adapterApiVersion' => 1,
+                'entry' => 'app/SoftNBudgetStudio.exe',
+                'format' => 'pe-managed',
+            ],
+        ];
+        [$files, $media] = NativeAppService::validateProject([
+            'files' => [
+                'manifest.json' => json_encode($manifest, JSON_THROW_ON_ERROR),
+                'permission.json' => '{"permissions":{}}',
+            ],
+            'assets' => [
+                'app/SoftNBudgetStudio.exe' => base64_encode($exe),
+                'icon.svg' => base64_encode($icon),
+            ],
+        ]);
+        $this->assertArrayHasKey('manifest.json', $files);
+        $this->assertSame($exe, $media['app/SoftNBudgetStudio.exe']);
+        $this->assertSame($icon, $media['icon.svg']);
+
+        // Missing entry asset must be refused
+        $this->assertStringContainsString(
+            'applicationRuntime.entry names app/SoftNBudgetStudio.exe, which is not among the app\'s assets',
+            self::refusal([
+                'files' => ['manifest.json' => json_encode($manifest, JSON_THROW_ON_ERROR)],
+                'assets' => [],
+            ])
+        );
+
+        // Unknown runtime id must be refused
+        $badManifest = $manifest;
+        $badManifest['applicationRuntime']['id'] = 'zipp-unknown';
+        $this->assertStringContainsString(
+            'allowlisted runtime id',
+            self::refusal([
+                'files' => ['manifest.json' => json_encode($badManifest, JSON_THROW_ON_ERROR)],
+                'assets' => [],
+            ])
+        );
+    }
 }

@@ -343,8 +343,12 @@ impl Store {
             "kind": about.kind, "sourceId": about.source_id, "name": about.name, "createdAt": created_at,
             "counts": about.counts, "keyId": about.key_id, "server": about.server, "accountEmail": about.account_email, "scheduled": about.scheduled,
         });
-        secret_file::write(&path.with_extension("json"), serde_json::to_vec_pretty(&details).map_err(|e| e.to_string())?).map_err(|e| format!("Could not save the backup's details: {e}"))?;
-        secret_file::move_file(staged, &path).map_err(|e| format!("Could not file the backup: {e}"))?;
+        let sidecar = path.with_extension("json");
+        secret_file::write(&sidecar, serde_json::to_vec_pretty(&details).map_err(|e| e.to_string())?).map_err(|e| format!("Could not save the backup's details: {e}"))?;
+        if let Err(e) = secret_file::move_file(staged, &path) {
+            let _ = std::fs::remove_file(&sidecar);
+            return Err(format!("Could not file the backup: {e}"));
+        }
         Ok(LocalBackup {
             id: format!("{}/{folder_name}/{time}", about.scope),
             scope: about.scope.to_string(),
@@ -431,6 +435,17 @@ impl Store {
         let path = self.path_of(id)?;
         std::fs::remove_file(&path).map_err(|e| format!("Could not delete the backup: {e}"))?;
         let _ = std::fs::remove_file(path.with_extension("json"));
+        // Tidy empty source and scope directories inside the backups root without touching anything above it.
+        let root = self.backups();
+        if let Some(source_dir) = path.parent() {
+            if source_dir != root && std::fs::remove_dir(source_dir).is_ok() {
+                if let Some(scope_dir) = source_dir.parent() {
+                    if scope_dir != root {
+                        let _ = std::fs::remove_dir(scope_dir);
+                    }
+                }
+            }
+        }
         Ok(())
     }
 
@@ -504,6 +519,9 @@ mod tests {
         assert_eq!(store.find(&backup.id), Some(backup.clone()));
         assert_eq!(backup.bytes, 6);
         assert_eq!(backup.server.as_deref(), Some("https://example.test"));
+        store.remove(&backup.id).unwrap();
+        assert!(store.list().is_empty());
+        assert!(!store.backups().join(SCOPE).exists(), "empty source and scope folders are tidied up");
         let _ = std::fs::remove_dir_all(dir);
     }
 

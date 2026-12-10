@@ -7,32 +7,12 @@ use windows_sys::Win32::System::Com::{CoInitializeEx, CoTaskMemFree, CoUninitial
 use windows_sys::Win32::System::SystemInformation::{ComputerNameDnsHostname, GetComputerNameExW};
 use windows_sys::Win32::UI::Controls::Dialogs::{GetSaveFileNameW, OFN_EXPLORER, OFN_NOCHANGEDIR, OFN_OVERWRITEPROMPT, OFN_PATHMUSTEXIST, OPENFILENAMEW};
 use windows_sys::Win32::UI::Shell::{SHBrowseForFolderW, SHGetPathFromIDListW, ShellExecuteW, BIF_NEWDIALOGSTYLE, BIF_RETURNONLYFSDIRS, BROWSEINFOW};
-use windows_sys::Win32::UI::WindowsAndMessaging::{MessageBoxW, IDOK, MB_DEFBUTTON2, MB_ICONWARNING, MB_OKCANCEL, MB_SETFOREGROUND, MB_TOPMOST, SW_SHOWNORMAL};
+use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
 
 pub const CAN_ASK: bool = true;
 
-const TITLE: &str = "FormLogic Backups";
-
 fn wide(text: &str) -> Vec<u16> {
     text.encode_utf16().chain(std::iter::once(0)).collect()
-}
-
-/// A box in front of everything else, with Cancel as the button Enter presses.
-fn ask(text: &str) -> bool {
-    let (text, title) = (wide(text), wide(TITLE));
-    // SAFETY: both strings end in a nul and outlive the call, and a null owner is allowed.
-    let answer = unsafe { MessageBoxW(std::ptr::null_mut(), text.as_ptr(), title.as_ptr(), MB_OKCANCEL | MB_ICONWARNING | MB_DEFBUTTON2 | MB_TOPMOST | MB_SETFOREGROUND) };
-    answer == IDOK
-}
-
-pub fn confirm(text: &str) -> Result<bool, String> {
-    Ok(ask(text))
-}
-
-pub fn show_words(words: &str) -> Result<bool, String> {
-    Ok(ask(&format!(
-        "Write these twelve words down and keep them safe.\n\n{words}\n\nThey are the only way to open your backups on another computer. They won't be shown again, and they are not saved anywhere.\n\nPress OK once you have written them down. Cancel keeps nothing."
-    )))
 }
 
 pub fn save_as(prompt: &str, name: &str) -> Result<Option<PathBuf>, String> {
@@ -150,27 +130,6 @@ mod tests {
             }
         });
         (thread, found)
-    }
-
-    #[test]
-    #[ignore = "opens real windows on the desktop"]
-    fn windows_a_confirmation_says_yes_only_to_ok() {
-        let (thread, found) = press(TITLE, IDOK);
-        assert!(confirm("A test of FormLogic Backups. It closes itself.").unwrap());
-        thread.join().unwrap();
-        assert!(found.load(Ordering::SeqCst));
-
-        let (thread, _) = press(TITLE, IDCANCEL);
-        assert!(!confirm("A test of FormLogic Backups. It closes itself.").unwrap());
-        thread.join().unwrap();
-    }
-
-    #[test]
-    #[ignore = "opens real windows on the desktop"]
-    fn windows_closing_the_words_window_keeps_nothing() {
-        let (thread, _) = press(TITLE, IDCANCEL);
-        assert!(!show_words("not real words").unwrap());
-        thread.join().unwrap();
     }
 
     #[test]

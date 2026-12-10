@@ -57,6 +57,11 @@ export function usesWebContainer(client: Record<string, string>): boolean {
   if (typeof rawManifest === 'string' && rawManifest.trim() !== '') {
     try {
       const manifest = JSON.parse(rawManifest);
+      // Proprietary ZIPP Runtime Extension bundles (Flash, .NET/VB6, Android, iOS, Office, BI)
+      // always run inside the SoftN v2 web container (matches apps/formlogic-host/src/containerBridge.ts).
+      if (manifest?.applicationRuntime && typeof manifest.applicationRuntime === 'object' && !Array.isArray(manifest.applicationRuntime)) {
+        return true;
+      }
       const hasContainerFlag = manifest?.engine === 2 || manifest?.container === true || (manifest?.backend && typeof manifest.backend === 'object' && !Array.isArray(manifest.backend));
       return Boolean(hasContainerFlag) &&
         (typeof manifest.main !== 'string' || !manifest.main || /\.html?$/i.test(manifest.main));

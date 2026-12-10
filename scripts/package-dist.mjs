@@ -558,13 +558,17 @@ step('Staging the built UI at the zip root');
 rmSync(staging, { recursive: true, force: true });
 mkdirSync(staging, { recursive: true });
 const distApi = path.join(distDir, 'api');
+const distExtensions = path.join(distDir, 'extensions');
 cpSync(distDir, staging, {
   recursive: true,
-  // NEVER descend into dist/api: on dev machines it is a junction/symlink into the
-  // backend (the dist-api-junction convenience) — the real backend is staged below.
-  filter: (src) => path.resolve(src) !== path.resolve(distApi),
+  // NEVER descend into dist/api (dev junction) or dist/extensions (proprietary runtime
+  // packs installed locally — public FormLogic zips stay 100% Apache-2.0 core-only).
+  filter: (src) => {
+    const abs = path.resolve(src);
+    return abs !== path.resolve(distApi) && abs !== path.resolve(distExtensions);
+  },
 });
-info(`copied ui/dist -> staging/ (excluding dist/api)`);
+info(`copied ui/dist -> staging/ (excluding dist/api and dist/extensions)`);
 
 // [3] Stage the production-filtered backend under api/ --------------------------
 step('Staging the backend under api/ (production filter)');
@@ -696,7 +700,7 @@ const mustExist = [
   'api/storage/uploads/.htaccess',
   'api/storage/native-app-uploads/.htaccess',
 ];
-const mustNotExist = ['api/.env', 'api/tests', 'api/scripts', 'api/phpunit.xml', 'api/.phpunit.cache'];
+const mustNotExist = ['extensions', 'api/.env', 'api/tests', 'api/scripts', 'api/phpunit.xml', 'api/.phpunit.cache'];
 for (const p of mustExist) {
   if (!existsSync(path.join(staging, p))) fail(`staged tree is missing: ${p}`);
 }
@@ -732,7 +736,7 @@ step('Writing manifest.json (admin-panel upgrade import)');
     layout: 'single-domain-v1',
     builtAt: new Date().toISOString(),
     fileCount: Object.keys(files).length,
-    protectedPaths: ['api/.env', 'api/storage/', 'api/logs/'],
+    protectedPaths: ['api/.env', 'api/storage/', 'api/logs/', 'extensions/'],
     files,
   };
   writeFileSync(path.join(staging, 'manifest.json'), JSON.stringify(manifest, null, 2));

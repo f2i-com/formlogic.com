@@ -105,12 +105,43 @@ it('the twelve words leave the box as soon as they are used', async () => {
   start(NOT_LINKED, { 'key.recover': () => ({ jobId: 'j1' }), 'jobs.get': () => ({ state: 'done', result: { keyId: 'key-one' } }) });
   await settle();
   const typed = byId('fb-words') as HTMLTextAreaElement;
-  typed.value = '  Abandon   ABOUT\n zoo ';
+  typed.value = '  Abandon   ABOUT\n able above absent absorb abstract absurd abuse access accident account ';
   byId('fb-recover-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
   expect(typed.value).toBe('');
   await settle();
-  expect(calls.find((call) => call.name === 'key.recover')?.payload).toEqual({ words: 'abandon about zoo' });
-  await vi.waitFor(() => expect(byId('fb-said').textContent).toBe('Your key is ready.'));
+  expect(calls.find((call) => call.name === 'key.recover')?.payload).toEqual({
+    words: 'abandon about able above absent absorb abstract absurd abuse access accident account',
+  });
+  await vi.waitFor(() => expect(byId('fb-said-text').textContent).toBe('Your backup key is ready.'));
+});
+
+it('generating twelve words renders inline with copy and clears DOM on activation', async () => {
+  const words = 'abandon ability able about above absent absorb abstract absurd abuse access accident';
+  start(NOT_LINKED, {
+    'key.setup': (payload) => ({ jobId: payload.action === 'confirm' ? 'j-confirm' : 'j-begin' }),
+    'jobs.get': (payload) =>
+      payload.id === 'j-begin'
+        ? { state: 'done', result: { setupId: 'seed-1', keyId: 'key-seed-1', words } }
+        : { state: 'done', result: { keyId: 'key-seed-1' } },
+  });
+  await settle();
+  byId('fb-setup').click();
+  await vi.waitFor(() => expect(isShown('fb-key-seed')).toBe(true));
+  expect(byId('fb-seed-grid').children.length).toBe(12);
+  expect((byId('fb-seed-confirm') as HTMLButtonElement).disabled).toBe(true);
+
+  (byId('fb-seed-saved') as HTMLInputElement).checked = true;
+  byId('fb-seed-saved').dispatchEvent(new Event('change', { bubbles: true }));
+  expect((byId('fb-seed-confirm') as HTMLButtonElement).disabled).toBe(false);
+
+  byId('fb-seed-confirm').click();
+  await settle();
+  expect(calls.find((call) => call.name === 'key.setup' && call.payload.action === 'confirm')?.payload).toEqual({
+    action: 'confirm',
+    setupId: 'seed-1',
+  });
+  await vi.waitFor(() => expect(byId('fb-said-text').textContent).toBe('Your backup key is ready.'));
+  expect(byId('fb-seed-grid').children.length).toBe(0);
 });
 
 it('names from FormLogic go on the page as text', async () => {
@@ -127,19 +158,23 @@ it('names from FormLogic go on the page as text', async () => {
   expect(byId('fb-sources').textContent).not.toContain('In an app');
 });
 
-it('a backup can be restored, saved and deleted, each through its own window', async () => {
-  const backup = { id: 'x/app-a1/1', kind: 'app', sourceId: 'a1', name: 'Bookings', createdAt: '2026-10-31T00:00:00Z', bytes: 2048, keyId: 'other-key' };
+it('a backup can be restored through an in-UI confirmation modal without OS confirm boxes', async () => {
+  const backup = { id: 'x/app-a1/1', kind: 'app', sourceId: 'a1', name: 'Bookings', createdAt: '2026-10-31T00:00:00Z', bytes: 2048, keyId: 'other-key', scope: 'scope-a' };
   start(READY, {
+    'link.get': () => ({ linked: true, server: 'https://forms.example.test', accountEmail: 'owner@example.test', scope: 'scope-a' }),
     'backups.list': () => ({ backups: [backup], total: 1, lastRun: null }),
     'backup.restore': () => ({ jobId: 'j1' }),
     'jobs.get': () => ({ state: 'failed', message: 'Nothing was changed.' }),
   });
   await vi.waitFor(() => expect(byId('fb-backups').textContent).toContain('Bookings'));
-  expect(byId('fb-backups').textContent).toContain('sealed to other words');
-  clickNamed('Restore…');
+  expect(byId('fb-backups').textContent).toContain('Other key');
+  clickNamed('Restore');
   await settle();
-  expect(calls.find((call) => call.name === 'backup.restore')?.payload).toEqual({ id: backup.id });
-  await vi.waitFor(() => expect(byId('fb-said').textContent).toBe('Nothing was changed.'));
+  expect(isShown('fb-modal')).toBe(true);
+  byId('fb-modal-confirm').click();
+  await settle();
+  expect(calls.find((call) => call.name === 'backup.restore')?.payload).toEqual({ id: backup.id, allowOtherAccount: false });
+  await vi.waitFor(() => expect(byId('fb-said-text').textContent).toBe('Nothing was changed.'));
   expect(byId('fb-said').className).not.toContain('is-bad');
 });
 
@@ -164,23 +199,23 @@ it('more backups than one answer can hold come a page at a time', async () => {
   expect(isShown('fb-backups-more')).toBe(false);
 });
 
-it('a backup nobody scheduled says it stays', async () => {
+it('a backup nobody scheduled says it stays pinned', async () => {
   start(READY, { 'backups.list': () => ({ backups: [{ id: 'x/app-a1/1', kind: 'app', sourceId: 'a1', name: 'Bookings', createdAt: '2026-10-31T00:00:00Z', bytes: 1, keyId: 'key-one', scheduled: false }], total: 1, lastRun: null }) });
-  await vi.waitFor(() => expect(byId('fb-backups').textContent).toContain('kept until you delete it'));
+  await vi.waitFor(() => expect(byId('fb-backups').textContent).toContain('Pinned'));
 });
 
 it('a failed job says why', async () => {
   start(READY, { 'backup.run': () => ({ jobId: 'j1' }), 'jobs.get': () => ({ state: 'failed', message: 'A backup is already running.' }) });
   await settle();
   byId('fb-run-all').click();
-  await vi.waitFor(() => expect(byId('fb-said').textContent).toBe('A backup is already running.'));
+  await vi.waitFor(() => expect(byId('fb-said-text').textContent).toBe('A backup is already running.'));
   expect(byId('fb-said').className).toContain('is-bad');
 });
 
 it('a plugin OAIY has not started says what to do', async () => {
   start(NOT_LINKED, { 'status.get': () => { throw new Error('The connector is not available: its plugin is Installed.'); } });
   await settle();
-  expect(byId('fb-said').textContent).toContain('On the Plugins page, start it');
+  expect(byId('fb-said-text').textContent).toContain('Open Plugins in OAIY');
 });
 
 it('the schedule saves what the form says', async () => {
@@ -198,7 +233,7 @@ it('backups in the plugin\'s own folder come with a warning', async () => {
   start(READY);
   await settle();
   expect(isShown('fb-where-plugin')).toBe(true);
-  expect(byId('fb-where-plugin').textContent).toContain('Uninstalling this plugin deletes them');
+  expect(byId('fb-where-plugin').textContent).toContain('uninstalling FormLogic Backups deletes everything in it');
   expect(isShown('fb-use-own-folder')).toBe(false);
 });
 
@@ -224,5 +259,5 @@ it('choosing a folder asks the plugin, which asks the person: the page names no 
   byId('fb-choose-folder').click();
   await settle();
   expect(calls.find((call) => call.name === 'backups.move')?.payload).toEqual({ to: 'chosen' });
-  await vi.waitFor(() => expect(byId('fb-said').textContent).toBe('Your backups are in the new folder.'));
+  await vi.waitFor(() => expect(byId('fb-said-text').textContent).toBe('Moved backups to the new folder.'));
 });

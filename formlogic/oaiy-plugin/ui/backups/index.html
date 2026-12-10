@@ -1,121 +1,338 @@
 <main class="fb" id="fb">
-  <header class="fb-head">
-    <div>
-      <h1>FormLogic Backups</h1>
-      <p class="fb-hint">Sealed copies of your FormLogic apps and forms, kept on this computer. FormLogic seals each one to a key made from twelve words you write down, so they mean nothing to anyone else, and they open on any computer that has the words.</p>
+  <!-- Hero header -->
+  <header class="fb-hero">
+    <div class="fb-hero-main">
+      <div class="fb-hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="fb-hero-copy">
+        <div class="fb-hero-title-row">
+          <h1>FormLogic Backups</h1>
+          <span class="fb-pill" id="fb-state"><i class="fb-dot"></i><b>Checking…</b></span>
+        </div>
+        <p class="fb-hint">End-to-end sealed snapshots of your FormLogic apps and forms on this computer. Sealed to your twelve recovery words so only you can open them.</p>
+      </div>
     </div>
-    <span class="fb-pill" id="fb-state"><i></i><b>Checking…</b></span>
+    <div class="fb-hero-actions">
+      <button type="button" class="fb-button is-primary" id="fb-hero-run" disabled>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Back up everything</span>
+      </button>
+    </div>
   </header>
 
-  <p class="fb-said" id="fb-said" role="status" hidden></p>
-  <p class="fb-note is-danger" id="fb-no-windows" hidden>This computer can't show the plugin's confirmation windows, so connecting, restoring and deleting are off. It works on Windows and macOS.</p>
-
-  <section class="fb-card" aria-labelledby="fb-link-title">
-    <div class="fb-card-head">
-      <span class="fb-step">1</span>
-      <h2 id="fb-link-title">Connect to FormLogic</h2>
+  <!-- Live feedback / activity banner -->
+  <div class="fb-banner" id="fb-said" role="status" hidden>
+    <span class="fb-spinner" id="fb-said-spin" hidden aria-hidden="true"></span>
+    <span class="fb-banner-text" id="fb-said-text"></span>
+    <div class="fb-banner-actions">
+      <button type="button" class="fb-button is-sm" id="fb-open-plugins" hidden>Open Plugins</button>
+      <button type="button" class="fb-icon-btn" id="fb-said-close" aria-label="Dismiss message" title="Dismiss">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
-    <form id="fb-connect" hidden>
-      <label for="fb-server">Your FormLogic address</label>
-      <div class="fb-row">
-        <input id="fb-server" type="text" placeholder="https://your-formlogic.example" autocomplete="off" spellcheck="false">
-        <button type="submit" class="fb-button is-primary">Connect…</button>
+  </div>
+
+  <!-- Global warning banners -->
+  <div class="fb-note is-warn" id="fb-no-windows" hidden>
+    <strong>Native file pickers unavailable.</strong> This computer cannot open OS file or folder pickers, so choosing a custom backup folder and saving a plain ZIP copy are disabled. Supported on Windows and macOS.
+  </div>
+  <div class="fb-note is-warn" id="fb-reach-error" hidden>
+    <strong>Could not reach FormLogic right now.</strong> <span id="fb-reach-error-text"></span> The plugin will keep checking automatically.
+  </div>
+  <div class="fb-note is-warn" id="fb-link-damaged" hidden>
+    <strong>Your saved FormLogic link file was damaged.</strong> Reconnect to FormLogic below to create a fresh link; your existing local backups are unaffected.
+  </div>
+
+  <!-- Summary KPI tiles -->
+  <section class="fb-stats" aria-label="Backup overview">
+    <div class="fb-stat">
+      <span class="fb-stat-label">Connection</span>
+      <strong class="fb-stat-value" id="fb-stat-conn">—</strong>
+      <small class="fb-stat-sub" id="fb-stat-conn-sub">Checking link…</small>
+    </div>
+    <div class="fb-stat">
+      <span class="fb-stat-label">Encryption key</span>
+      <strong class="fb-stat-value fb-mono" id="fb-stat-key">—</strong>
+      <small class="fb-stat-sub" id="fb-stat-key-sub">Twelve-word vault key</small>
+    </div>
+    <div class="fb-stat">
+      <span class="fb-stat-label">Local vault</span>
+      <strong class="fb-stat-value" id="fb-stat-vault">0 backups</strong>
+      <small class="fb-stat-sub" id="fb-stat-vault-sub">0 KB · Plugin folder</small>
+    </div>
+    <div class="fb-stat">
+      <span class="fb-stat-label">Auto schedule</span>
+      <strong class="fb-stat-value" id="fb-stat-sched">Off</strong>
+      <small class="fb-stat-sub" id="fb-stat-sched-sub">Manual backups only</small>
+    </div>
+  </section>
+
+  <!-- Setup strip: Step 1 (Link) + Step 2 (Recovery words) -->
+  <div class="fb-grid-2" id="fb-setup-grid">
+    <section class="fb-card" id="fb-card-link" aria-labelledby="fb-link-title">
+      <div class="fb-card-head">
+        <span class="fb-step" id="fb-step-1">1</span>
+        <div class="fb-card-title-wrap">
+          <h2 id="fb-link-title">Connect to FormLogic</h2>
+          <span class="fb-chip" id="fb-link-badge" hidden></span>
+        </div>
       </div>
-      <p class="fb-hint">A window asks you to confirm, then your browser opens so you can sign in. This sign-in is the plugin's own: it can take and restore backups and do nothing else. OAIY's own link to FormLogic isn't touched.</p>
-    </form>
-    <div id="fb-linked" hidden>
-      <dl class="fb-facts">
-        <dt>Server</dt><dd id="fb-linked-server"></dd>
-        <dt>Account</dt><dd id="fb-linked-account"></dd>
-        <dt>Fingerprint</dt><dd id="fb-fingerprint" class="fb-mono"></dd>
-      </dl>
-      <p class="fb-note is-warn" id="fb-approve" hidden>Approve this computer in FormLogic, under Settings, Linked Desktops, Data nodes. Check that the fingerprint there matches the one here. Approving needs your encryption vault, which you can set up under Settings, Security.</p>
-      <p class="fb-note is-warn" id="fb-relink" hidden>FormLogic no longer accepts this link, as it won't after a password reset. Forget it and connect again.</p>
-      <p class="fb-note is-warn" id="fb-not-offered" hidden>This FormLogic doesn't offer backups. Its administrator can turn on PRIVATE_FORMS and DATA_NODES.</p>
-      <div class="fb-actions"><button type="button" class="fb-button" id="fb-forget">Forget this link…</button></div>
-    </div>
-  </section>
 
-  <section class="fb-card" aria-labelledby="fb-words-title">
-    <div class="fb-card-head">
-      <span class="fb-step">2</span>
-      <h2 id="fb-words-title">Your twelve words</h2>
-    </div>
-    <div id="fb-key-none" hidden>
-      <p>These make the key your backups are sealed to. Without them a backup can't be opened by anyone, and that includes FormLogic.</p>
-      <div class="fb-actions"><button type="button" class="fb-button is-primary" id="fb-setup">Make my words…</button></div>
-      <p class="fb-hint">They appear in a window of their own. Write them down: they are not saved, and they won't be shown again.</p>
-    </div>
-    <div id="fb-key-set" hidden>
-      <p>This computer has your key. <span class="fb-mono" id="fb-key-id"></span></p>
-    </div>
-    <details id="fb-recover" class="fb-details">
-      <summary>I already have my words</summary>
-      <form id="fb-recover-form">
-        <label for="fb-words">Your twelve words</label>
-        <textarea id="fb-words" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-        <div class="fb-actions"><button type="submit" class="fb-button">Use these words…</button></div>
+      <div id="fb-pending-offer" class="fb-offer-box" hidden>
+        <p class="fb-offer-title">Incoming connection request from FormLogic</p>
+        <dl class="fb-facts">
+          <dt>Account</dt><dd id="fb-offer-account"></dd>
+          <dt>Server</dt><dd id="fb-offer-server" class="fb-mono"></dd>
+        </dl>
+        <p class="fb-hint">Only accept if you just clicked <b>Set up backups</b> in FormLogic for this computer.</p>
+        <div class="fb-actions">
+          <button type="button" class="fb-button is-primary" id="fb-offer-accept">Accept &amp; connect</button>
+          <button type="button" class="fb-button" id="fb-offer-decline">Decline</button>
+        </div>
+      </div>
+
+      <form id="fb-connect" hidden>
+        <label for="fb-server">Your FormLogic address</label>
+        <div class="fb-row">
+          <input id="fb-server" type="text" placeholder="https://your-formlogic.example" autocomplete="off" spellcheck="false">
+          <button type="submit" class="fb-button is-primary" id="fb-connect-submit">Connect</button>
+        </div>
+        <p class="fb-hint">Opens your browser so you can sign in and approve access. This backup key is isolated to backups only — OAIY's own link isn't touched.</p>
       </form>
-    </details>
-  </section>
 
-  <section class="fb-card" aria-labelledby="fb-sources-title">
+      <div id="fb-linked" hidden>
+        <dl class="fb-facts">
+          <dt>Server</dt><dd id="fb-linked-server" class="fb-mono"></dd>
+          <dt>Account</dt><dd id="fb-linked-account"></dd>
+          <dt>Fingerprint</dt>
+          <dd class="fb-fp-row">
+            <code id="fb-fingerprint" class="fb-mono fb-fp-code"></code>
+            <button type="button" class="fb-button is-xs" id="fb-copy-fp" title="Copy fingerprint">Copy</button>
+          </dd>
+        </dl>
+        <p class="fb-note is-warn" id="fb-approve" hidden>
+          <strong>Approval required:</strong> In FormLogic open <b>Settings → Linked Desktops → Data nodes</b> and approve this computer after matching the fingerprint above. Approving requires your encryption vault (Settings → Security).
+        </p>
+        <p class="fb-note is-warn" id="fb-relink" hidden>
+          <strong>Link no longer accepted.</strong> FormLogic revoked this sign-in (for example after a password reset). Forget this link and connect again.
+        </p>
+        <p class="fb-note is-warn" id="fb-not-offered" hidden>
+          <strong>Backups not enabled on this server.</strong> Ask its administrator to enable <code>PRIVATE_FORMS</code> and <code>DATA_NODES</code>.
+        </p>
+        <div class="fb-actions">
+          <button type="button" class="fb-button is-danger-ghost" id="fb-forget">Forget this link</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="fb-card" id="fb-card-key" aria-labelledby="fb-words-title">
+      <div class="fb-card-head">
+        <span class="fb-step" id="fb-step-2">2</span>
+        <div class="fb-card-title-wrap">
+          <h2 id="fb-words-title">Your twelve words</h2>
+          <span class="fb-chip" id="fb-key-badge" hidden></span>
+        </div>
+      </div>
+
+      <div id="fb-key-none" hidden>
+        <p>Your twelve words derive the X25519 key every backup is sealed to. Nobody — not even FormLogic — can read a sealed backup without them.</p>
+        <div class="fb-actions">
+          <button type="button" class="fb-button is-primary" id="fb-setup">Make my words</button>
+        </div>
+        <p class="fb-hint">Your twelve words appear right here once so you can copy or write them down — they are never stored anywhere.</p>
+      </div>
+
+      <div id="fb-key-seed" class="fb-seed-box" hidden>
+        <div class="fb-seed-head">
+          <div class="fb-seed-head-copy">
+            <strong>Save your twelve recovery words</strong>
+            <small class="fb-hint">Key fingerprint: <code class="fb-mono" id="fb-seed-key-id"></code></small>
+          </div>
+          <div class="fb-seed-tools">
+            <button type="button" class="fb-button is-xs" id="fb-seed-toggle">Hide</button>
+            <button type="button" class="fb-button is-xs is-primary" id="fb-seed-copy">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="fb-seed-copy-label">Copy seed</span>
+            </button>
+          </div>
+        </div>
+        <ol class="fb-seed-grid" id="fb-seed-grid" aria-label="Twelve recovery words"></ol>
+        <p class="fb-note is-warn fb-seed-warn">
+          <strong>Shown once only.</strong> Copy these twelve words to a password manager or write them down in order. Nobody can reset or recover them if lost.
+        </p>
+        <label class="fb-check-row">
+          <input type="checkbox" id="fb-seed-saved">
+          <span>I have saved all twelve words in order</span>
+        </label>
+        <div class="fb-actions">
+          <button type="button" class="fb-button is-primary" id="fb-seed-confirm" disabled>Activate backup key</button>
+          <button type="button" class="fb-button" id="fb-seed-cancel">Cancel</button>
+        </div>
+      </div>
+
+      <div id="fb-key-set" hidden>
+        <p class="fb-key-ready">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>This computer holds your derived backup key.</span>
+        </p>
+        <p class="fb-hint">Key fingerprint: <code class="fb-mono" id="fb-key-id"></code>. Backups sealed to this key open automatically on this machine.</p>
+      </div>
+
+      <details id="fb-recover" class="fb-details">
+        <summary id="fb-recover-summary">I already have my words</summary>
+        <form id="fb-recover-form">
+          <div class="fb-label-row">
+            <label for="fb-words">Enter your twelve recovery words</label>
+            <span class="fb-word-count" id="fb-word-count">0 / 12 words</span>
+          </div>
+          <textarea id="fb-words" rows="2" placeholder="word1 word2 word3 …" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          <div class="fb-actions">
+            <button type="submit" class="fb-button" id="fb-recover-submit">Use these words</button>
+          </div>
+        </form>
+      </details>
+    </section>
+  </div>
+
+  <!-- Step 3: Sources -->
+  <section class="fb-card" id="fb-card-sources" aria-labelledby="fb-sources-title">
     <div class="fb-card-head">
-      <span class="fb-step">3</span>
-      <h2 id="fb-sources-title">Your apps and forms</h2>
+      <span class="fb-step" id="fb-step-3">3</span>
+      <div class="fb-card-title-wrap">
+        <h2 id="fb-sources-title">Your apps and forms</h2>
+        <span class="fb-chip" id="fb-sources-count" hidden>0</span>
+      </div>
       <div class="fb-card-side">
+        <input id="fb-sources-filter" class="fb-search" type="search" placeholder="Filter apps & forms…" aria-label="Filter apps and forms" hidden>
         <button type="button" class="fb-button" id="fb-sources-refresh">Refresh</button>
         <button type="button" class="fb-button is-primary" id="fb-run-all">Back up everything</button>
       </div>
     </div>
-    <p class="fb-hint" id="fb-sources-empty">Once this computer is approved, your apps and forms appear here.</p>
+    <p class="fb-hint fb-empty" id="fb-sources-empty">Once this computer is approved in FormLogic, your apps and standalone forms appear here.</p>
     <ul class="fb-list" id="fb-sources"></ul>
   </section>
 
-  <section class="fb-card" aria-labelledby="fb-backups-title">
+  <!-- Backups vault -->
+  <section class="fb-card" id="fb-card-backups" aria-labelledby="fb-backups-title">
     <div class="fb-card-head">
-      <h2 id="fb-backups-title">Backups on this computer</h2>
-    </div>
-    <p class="fb-hint" id="fb-backups-empty">No backups yet.</p>
-    <ul class="fb-list" id="fb-backups"></ul>
-    <div class="fb-actions"><button type="button" class="fb-button" id="fb-backups-more" hidden>Show more</button></div>
-    <p class="fb-note" id="fb-last-run" hidden></p>
-  </section>
-
-  <section class="fb-card" aria-labelledby="fb-where-title">
-    <div class="fb-card-head">
-      <h2 id="fb-where-title">Where they are kept</h2>
-    </div>
-    <div id="fb-where-plugin">
-      <p>In the plugin's own folder, which OAIY's backup leaves out. <b>Uninstalling this plugin deletes them.</b> Choose a folder of your own to keep them through an uninstall.</p>
-    </div>
-    <div id="fb-where-chosen" hidden>
-      <p>In <span class="fb-mono" id="fb-folder"></span>, in a folder called FormLogic Backups.</p>
-      <p class="fb-note is-warn" id="fb-folder-missing" hidden>That folder isn't there. Connect its drive, or choose another. Backups can't run until then.</p>
-      <p class="fb-hint">Uninstalling the plugin leaves this folder alone, but your key goes with it. To open these backups again, install the plugin, choose this folder, and enter your twelve words.</p>
-    </div>
-    <div class="fb-actions">
-      <button type="button" class="fb-button" id="fb-choose-folder">Choose a folder…</button>
-      <button type="button" class="fb-button" id="fb-use-own-folder" hidden>Move back to the plugin's folder…</button>
-    </div>
-    <p class="fb-hint">What is in a backup is sealed. Beside each one is a small file with its name, its date, your email address and the server, so a folder that syncs somewhere shows those.</p>
-  </section>
-
-  <section class="fb-card" aria-labelledby="fb-schedule-title">
-    <div class="fb-card-head">
-      <h2 id="fb-schedule-title">Schedule</h2>
-    </div>
-    <form id="fb-schedule">
-      <label class="fb-check"><input type="checkbox" id="fb-enabled"> Back up everything on a schedule while OAIY is running</label>
-      <div class="fb-row">
-        <label for="fb-every">Every</label>
-        <input id="fb-every" type="number" min="1" max="720" step="1">
-        <span>hours, keeping</span>
-        <input id="fb-keep" type="number" min="1" max="365" step="1" aria-label="How many backups to keep of each app or form">
-        <span>of each. Backups you start yourself stay until you delete them.</span>
-        <button type="submit" class="fb-button">Save</button>
+      <div class="fb-card-title-wrap">
+        <h2 id="fb-backups-title">Backups on this computer</h2>
+        <span class="fb-chip" id="fb-backups-count" hidden>0</span>
       </div>
-    </form>
+      <div class="fb-card-side" id="fb-backups-controls" hidden>
+        <input id="fb-backups-search" class="fb-search" type="search" placeholder="Search backups…" aria-label="Search backups">
+      </div>
+    </div>
+
+    <div class="fb-filter-bar" id="fb-backups-filters" role="group" aria-label="Filter backups" hidden>
+      <button type="button" class="fb-filter-chip is-active" data-filter="all">All</button>
+      <button type="button" class="fb-filter-chip" data-filter="app">Apps</button>
+      <button type="button" class="fb-filter-chip" data-filter="form">Forms</button>
+      <button type="button" class="fb-filter-chip" data-filter="manual">Pinned</button>
+      <button type="button" class="fb-filter-chip" data-filter="scheduled">Scheduled</button>
+    </div>
+
+    <p class="fb-hint fb-empty" id="fb-backups-empty">No backups saved on this computer yet.</p>
+    <p class="fb-hint fb-empty" id="fb-backups-nomatch" hidden>No backups match your current filter.</p>
+    <ul class="fb-list" id="fb-backups"></ul>
+    <div class="fb-actions">
+      <button type="button" class="fb-button" id="fb-backups-more" hidden>Show more</button>
+    </div>
+
+    <div class="fb-last-run" id="fb-last-run" hidden>
+      <div class="fb-last-run-head">
+        <strong id="fb-last-run-title">Last backup run</strong>
+        <span class="fb-hint" id="fb-last-run-meta"></span>
+      </div>
+      <p class="fb-last-run-stopped" id="fb-last-run-stopped" hidden></p>
+      <ul class="fb-failure-list" id="fb-last-run-failures" hidden></ul>
+    </div>
   </section>
 
+  <!-- Bottom row: Storage location + Schedule -->
+  <div class="fb-grid-2">
+    <section class="fb-card" aria-labelledby="fb-where-title">
+      <div class="fb-card-head">
+        <div class="fb-card-title-wrap">
+          <h2 id="fb-where-title">Storage location</h2>
+          <span class="fb-chip" id="fb-where-badge">Plugin folder</span>
+        </div>
+      </div>
+      <div id="fb-where-plugin">
+        <p class="fb-note is-warn">
+          <strong>Inside the plugin folder:</strong> OAIY's own backup skips this folder, and <b>uninstalling FormLogic Backups deletes everything in it</b>. Choose a folder of your own to keep backups safe across reinstalls.
+        </p>
+      </div>
+      <div id="fb-where-chosen" hidden>
+        <p>Stored inside <code class="fb-mono fb-path" id="fb-folder"></code> in a subfolder named <b>FormLogic Backups</b>.</p>
+        <p class="fb-note is-danger" id="fb-folder-missing" hidden>
+          <strong>Folder unavailable.</strong> Connect its drive or choose another folder — backups are paused until then.
+        </p>
+        <p class="fb-hint">Uninstalling the plugin leaves this folder untouched (your derived key stays in the plugin folder). To reopen backups on a new machine, install the plugin, select this folder, and enter your twelve words.</p>
+      </div>
+      <div class="fb-actions">
+        <button type="button" class="fb-button" id="fb-choose-folder" data-needs-window="1">Choose a folder…</button>
+        <button type="button" class="fb-button is-danger-ghost" id="fb-use-own-folder" hidden>Move back to plugin folder</button>
+      </div>
+      <p class="fb-hint">Backup contents are encrypted (<code>.flbk</code>). Each snapshot also keeps a small unencrypted <code>.json</code> sidecar with its name, date, email, and server so listings stay instant.</p>
+    </section>
+
+    <section class="fb-card" aria-labelledby="fb-schedule-title">
+      <div class="fb-card-head">
+        <div class="fb-card-title-wrap">
+          <h2 id="fb-schedule-title">Automatic schedule</h2>
+          <span class="fb-chip" id="fb-sched-badge">Off</span>
+        </div>
+      </div>
+      <form id="fb-schedule">
+        <label class="fb-switch-row">
+          <input type="checkbox" class="fb-switch-input" id="fb-enabled">
+          <span class="fb-switch-track" aria-hidden="true"><span class="fb-switch-thumb"></span></span>
+          <span class="fb-switch-text">Back up everything automatically while OAIY is running</span>
+        </label>
+        <div class="fb-sched-fields">
+          <div class="fb-field">
+            <label for="fb-every">Interval (hours)</label>
+            <input id="fb-every" type="number" min="1" max="720" step="1">
+          </div>
+          <div class="fb-field">
+            <label for="fb-keep">Keep latest per item</label>
+            <input id="fb-keep" type="number" min="1" max="365" step="1" aria-label="How many scheduled backups to keep of each app or form">
+          </div>
+        </div>
+        <p class="fb-hint" id="fb-sched-next">Backups you start manually are pinned and stay until you delete them.</p>
+        <div class="fb-actions">
+          <button type="submit" class="fb-button is-primary" id="fb-sched-save">Save schedule</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- In-UI confirmation dialog (replaces native OS confirm boxes) -->
+  <div class="fb-modal-backdrop" id="fb-modal" hidden>
+    <div class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="fb-modal-title" aria-describedby="fb-modal-body">
+      <div class="fb-modal-head">
+        <h3 id="fb-modal-title">Confirm</h3>
+        <button type="button" class="fb-icon-btn" id="fb-modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="fb-modal-body" id="fb-modal-body"></p>
+      <dl class="fb-facts fb-modal-facts" id="fb-modal-facts" hidden></dl>
+      <ul class="fb-modal-list" id="fb-modal-list" hidden></ul>
+      <div class="fb-note is-warn" id="fb-modal-warn" hidden></div>
+      <label class="fb-check-row" id="fb-modal-check-row" hidden>
+        <input type="checkbox" id="fb-modal-check">
+        <span id="fb-modal-check-label"></span>
+      </label>
+      <div class="fb-modal-actions">
+        <button type="button" class="fb-button" id="fb-modal-cancel">Cancel</button>
+        <button type="button" class="fb-button is-primary" id="fb-modal-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
 </main>

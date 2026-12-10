@@ -322,7 +322,7 @@ dependencies = [
 
 [[package]]
 name = "formlogic-backups"
-version = "0.1.1"
+version = "0.1.3"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -623,7 +623,7 @@ dependencies = [
 [[package]]
 name = "oaiy-crypto"
 version = "0.1.0"
-source = "git+https://github.com/f2i-com/oaiy.com?rev=04bc9c48bc071b140765905abe80046d5beef84b#04bc9c48bc071b140765905abe80046d5beef84b"
+source = "git+https://github.com/f2i-com/oaiy.com?rev=468deb7417612353a17d80d85f411e0149bd1314#468deb7417612353a17d80d85f411e0149bd1314"
 dependencies = [
  "argon2",
  "blake2",

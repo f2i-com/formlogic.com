@@ -160,7 +160,7 @@ describe('setting a computer up through its link', () => {
 
     await press('Set up backups on Office PC');
     expect(api.startBackupLink).toHaveBeenCalledWith('dc-1');
-    expect(said()).toContain('Answer the window on Office PC');
+    expect(said()).toContain('Open FormLogic Backups in OAIY on Office PC');
     await look();
     expect(container.querySelector('[role="dialog"]')).toBeNull();
 
@@ -212,7 +212,7 @@ describe('setting a computer up through its link', () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(125_000); });
 
     expect(said()).toContain('Nothing has come back');
-    expect(said()).toContain('If you answer its window');
+    expect(said()).toContain('Once you accept in FormLogic Backups in OAIY');
   });
 
   it('points to the vault when there is none to approve with', async () => {

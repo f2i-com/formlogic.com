@@ -620,7 +620,7 @@ function Workspace({ app }: { app: App }) {
                     compact
                   />
                 ) : (
-                  <NativeAppView slug={app.slug} onSiteProblem={onSiteProblem} onConsole={onConsole} />
+                  <NativeAppView slug={app.slug} onSiteProblem={onSiteProblem} onConsole={onConsole} showExtensionLicenseNotice />
                 )}
               </div>
             </div>

@@ -25,9 +25,13 @@ interface Reply {
   nodeStatus: string;
   fingerprint: string;
   keyId: string;
+  setupId: string;
+  words: string;
   endedAtServer: boolean;
   moved: number;
   total: number;
+  verified: boolean;
+  sha256Prefix: string;
   apps: { name: string }[];
   forms: { title: string }[];
   backups: { id: string; kind: string; sourceId: string; keyId: string }[];
@@ -168,11 +172,10 @@ test('the plugin links, is approved, backs up, restores and lets go', async ({ p
   try {
     expect((await plugin.command('status.get')).state).toBe('needs-link');
 
-    // The window names the server, and only then does a browser open.
-    plugin.answer('yes');
+    // Connecting opens the browser directly without a native confirm popup.
     const { jobId } = await plugin.command('link.connect', { server: baseURL });
     await expect.poll(() => plugin.opened()).toContain('/oauth/authorize?');
-    expect(plugin.asked()).toContain(baseURL!);
+    expect(plugin.asked()).toBe('');
 
     // The consent page says what this is, and offers no app limit: the server would refuse one.
     await page.goto(plugin.opened());
@@ -209,11 +212,12 @@ test('the plugin links, is approved, backs up, restores and lets go', async ({ p
       return (await plugin.command('status.get')).state;
     }, { timeout: 30_000 }).toBe('needs-words');
 
-    // The words appear in the window and nowhere else.
-    plugin.answer('yes');
-    const { keyId } = await plugin.done('key.setup');
-    const words = plugin.asked().split('\n').find((line) => line.startsWith('WORDS '))!.slice(6);
-    expect(words.split(' ')).toHaveLength(12);
+    // The twelve words are generated in memory for the UI (no OS popup), and saved only once confirmed.
+    const begun = await plugin.done('key.setup', { action: 'begin' });
+    expect(begun.words.split(' ')).toHaveLength(12);
+    expect(plugin.asked()).toBe('');
+    expect((await plugin.command('status.get')).hasKey).toBe(false);
+    const { keyId } = await plugin.done('key.setup', { action: 'confirm', setupId: begun.setupId });
     expect((await plugin.command('status.get')).state).toBe('ready');
 
     const sources = await plugin.done('sources.list');
@@ -246,9 +250,7 @@ test('the plugin links, is approved, backs up, restores and lets go', async ({ p
 
     // A backup started by a command is kept, however few the schedule keeps: a flow can start
     // as many as it likes, and they must not push out an older copy.
-    plugin.answer('yes');
     await plugin.done('settings.set', { enabled: false, everyHours: 24, keep: 1 });
-    expect(plugin.asked()).toContain('Keep 1 of each');
     await plugin.done('backup.run', { only: [{ kind: 'form', id: form.sourceId, name: planted }] });
     expect((await plugin.command('backups.list')).total).toBe(3);
     expect(everyFile(path.join(ownFolder, 'FormLogic Backups')).filter((file) => file.endsWith('.flbk'))).toHaveLength(3);
@@ -259,6 +261,11 @@ test('the plugin links, is approved, backs up, restores and lets go', async ({ p
     await plugin.done('backup.save', { id: form.id });
     expect(readFileSync(chosen).subarray(0, 2).toString()).toBe('PK');
 
+    // Verifying decrypts and checks the sealed file in memory without writing plaintext to disk.
+    const checked = await plugin.done('backup.verify', { id: form.id });
+    expect(checked.verified).toBe(true);
+    expect(checked.sha256Prefix).toMatch(/^[0-9a-f]{16}$/);
+
     // The sign-in alone can't ask for a backup sealed to a key of the thief's.
     const stolen = await context.request.post('/api/v1/data-node/source-backups', {
       headers: bearer,
@@ -266,21 +273,15 @@ test('the plugin links, is approved, backs up, restores and lets go', async ({ p
     });
     expect(stolen.status()).toBe(403);
 
-    // Restoring says where everything is going, and adds a copy.
-    plugin.answer('no');
-    expect((await plugin.job('backup.restore', { id: form.id })).message).toBe('Nothing was changed.');
-    expect(plugin.asked()).toContain(email);
-    plugin.answer('yes');
+    // Restoring adds a new copy without a native OS confirm box.
     await plugin.done('backup.restore', { id: form.id });
     const after = await plugin.done('sources.list');
     expect(after.forms.filter((source) => source.title.includes(planted)).length).toBeGreaterThan(1);
 
-    plugin.answer('yes');
     await plugin.done('backup.delete', { id: form.id });
     expect((await plugin.command('backups.list')).total).toBe(2);
 
     // Letting go ends the key at the server, and the owner can clear the record.
-    plugin.answer('yes');
     expect((await plugin.done('link.forget')).endedAtServer).toBe(true);
     expect((await context.request.get('/api/v1/data-node/self', { headers: bearer })).status()).toBe(401);
     expect(existsSync(path.join(plugin.folder, 'data', 'link.json'))).toBe(false);

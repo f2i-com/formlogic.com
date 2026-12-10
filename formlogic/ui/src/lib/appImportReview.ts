@@ -21,6 +21,42 @@ const textExtensions = /\.(ui|logic|json)$/i;
 const isTextSource = (path: string) => textExtensions.test(path) || path.endsWith('.py');
 const metadata = /^(README|LICENSE|NOTICE)(\.|$)/i;
 const privatePath = /^(server|backend|private)\//i;
+const EXTENSION_RUNTIME_EXTENSIONS: Readonly<Record<string, readonly string[]>> = {
+  'zipp-dotnet': ['exe', 'dll'],
+  'zipp-flash': ['swf', 'zbc'],
+  'zipp-android': ['apk', 'dex', 'jar'],
+  'zipp-ios': ['ipa'],
+  'zipp-office': ['xlsx', 'xlsm', 'xlsb', 'xls', 'mdb', 'accdb', 'bas', 'cls', 'vba'],
+  'zipp-bi': ['pbix', 'pbit', 'zip'],
+};
+const SAFE_RUNTIME_ENTRY = /^(?!private\/|server\/|backend\/|site\/)(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+$/i;
+
+/**
+ * Whether `manifest` declares a valid standalone `applicationRuntime` bundle (e.g. a `.exe` for
+ * `zipp-dotnet`, `.swf` for `zipp-flash`, `.apk` for `zipp-android`, etc.) whose binary entry file
+ * is present in the archive, so it does not require a `.html` or `.ui` page as `main`.
+ */
+function hasStandaloneRuntimeEntry(
+  manifest: Record<string, unknown>,
+  archive: Record<string, Uint8Array>,
+  root: string,
+): boolean {
+  const ar = object(manifest.applicationRuntime);
+  const id = typeof ar.id === 'string' ? ar.id : '';
+  const allowedExts = EXTENSION_RUNTIME_EXTENSIONS[id];
+  if (!allowedExts || ar.adapterApiVersion !== 1) return false;
+  const entry = typeof ar.entry === 'string' ? ar.entry : '';
+  if (!entry || entry.length > 240 || entry.includes('..') || !SAFE_RUNTIME_ENTRY.test(entry)) return false;
+  const dot = entry.lastIndexOf('.');
+  if (dot <= 0 || !allowedExts.includes(entry.slice(dot + 1).toLowerCase())) return false;
+  if (!archive[root + entry]) return false;
+  if (manifest.main !== undefined && manifest.main !== null && manifest.main !== '') {
+    if (typeof manifest.main !== 'string') return false;
+    const isPage = /\.(ui|html)$/.test(manifest.main) && Boolean(archive[root + manifest.main]);
+    if (manifest.main !== entry && !isPage) return false;
+  }
+  return true;
+}
 
 /** Inspect only; never execute app source, strip a private backend, or mutate a draft. */
 export function reviewAppArchive(bytes: Uint8Array): { review: AppImportReview; files: Record<string, Uint8Array> } {
@@ -45,8 +81,10 @@ export function reviewAppArchive(bytes: Uint8Array): { review: AppImportReview; 
     try {
       const manifest = object(JSON.parse(strFromU8(archive[path])));
       const root = path.slice(0, -'manifest.json'.length);
-      // A SoftN app's first page: .html, or .ui in an app made before SoftN's HTML pages.
-      return typeof manifest.main === 'string' && /\.(ui|html)$/.test(manifest.main) && archive[root + manifest.main] ? [{ manifest, root }] : [];
+      // A SoftN app's first page: .html, .ui in an app made before SoftN's HTML pages, or a
+      // standalone `applicationRuntime` binary entry (e.g. .exe / .swf / .apk / .xlsx / .pbix).
+      const hasPageMain = typeof manifest.main === 'string' && /\.(ui|html)$/.test(manifest.main) && Boolean(archive[root + manifest.main]);
+      return hasPageMain || hasStandaloneRuntimeEntry(manifest, archive, root) ? [{ manifest, root }] : [];
     } catch { return []; }
   });
   if (candidates.length !== 1) throw new Error(candidates.length ? 'This archive contains several apps. Export one app per project ZIP.' : 'No app manifest that names a page of the app as its main (a .html or .ui file) was found.');

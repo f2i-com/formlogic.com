@@ -1866,6 +1866,17 @@ $app->get('/api/health', function ($request, $response) use ($container) {
     return $response->withHeader('Content-Type', 'application/json');
 });
 
+// Public runtime-safe ZIPP Runtime Extension configuration for sandboxed SoftN container frames
+// (reports whether `/extensions/catalogue.json` is installed plus any public Ed25519 entitlement
+// envelope; never exposes private keys, internal paths, or admin notes).
+$app->get('/api/runtime-extensions/config', function ($request, $response) {
+    $installer = new \FormLogic\Services\ZippExtensionInstallerService();
+    $response->getBody()->write((string) json_encode($installer->runtimeConfig()));
+    return $response
+        ->withHeader('Content-Type', 'application/json')
+        ->withHeader('Cache-Control', 'no-store');
+});
+
 // Deep diagnostics ("Doctor") — platform admins only. Infrastructure internals (filesystem
 // paths, worker staleness, store drift, billing config) are operator concerns; the Doctor
 // page now lives inside the admin panel. AdminGateMiddleware also subsumes the old
@@ -2045,6 +2056,44 @@ $app->group('/api/admin', function (RouteCollectorProxy $group) use ($container,
     // (audited as admin.engine_policy_update, which commits with the policy or not at all).
     $group->get('/engine-policy', function ($request, $response) use ($ctrl) { return $ctrl()->getEnginePolicy($request, $response); });
     $group->put('/engine-policy', function ($request, $response) use ($ctrl) { return $ctrl()->putEnginePolicy($request, $response); });
+
+    // Proprietary ZIPP Runtime Extensions installer & commercial licences
+    // (LicenseRef-ZIPP-Runtime-Proprietary v1.1; Website Live Pty Ltd ABN 71 656 677 280).
+    $licCtrl = fn () => new \FormLogic\Controllers\ZippExtensionLicenseController(
+        new \FormLogic\Services\ZippExtensionLicenseService(),
+        $container->get(AuditService::class),
+        $container->get(LoggerInterface::class),
+    );
+    $group->get('/runtime-extensions', function ($request, $response) use ($licCtrl) {
+        return $licCtrl()->extensionsStatus($request, $response);
+    });
+    $group->post('/runtime-extensions/install', function ($request, $response) use ($licCtrl) {
+        return $licCtrl()->installExtensions($request, $response);
+    });
+    $group->post('/runtime-extensions/remove', function ($request, $response) use ($licCtrl) {
+        return $licCtrl()->removeExtensions($request, $response);
+    });
+    $group->put('/runtime-extensions/settings', function ($request, $response) use ($licCtrl) {
+        return $licCtrl()->updateExtensionSettings($request, $response);
+    });
+    $group->get('/runtime-licenses', function ($request, $response) use ($licCtrl) {
+        return $licCtrl()->overview($request, $response);
+    });
+    $group->post('/runtime-licenses', function ($request, $response) use ($licCtrl) {
+        return $licCtrl()->issue($request, $response);
+    });
+    $group->post('/runtime-licenses/verify', function ($request, $response) use ($licCtrl) {
+        return $licCtrl()->verify($request, $response);
+    });
+    $group->post('/runtime-licenses/acceptances', function ($request, $response) use ($licCtrl) {
+        return $licCtrl()->recordAcceptance($request, $response);
+    });
+    $group->post('/runtime-licenses/{id}/revoke', function ($request, $response) use ($licCtrl, $adminArgs) {
+        return $licCtrl()->revoke($request, $response, $adminArgs($request));
+    });
+    $group->post('/runtime-licenses/{id}/reinstate', function ($request, $response) use ($licCtrl, $adminArgs) {
+        return $licCtrl()->reinstate($request, $response, $adminArgs($request));
+    });
     $group->get('/allowances', function ($request, $response) use ($ctrl) {
         return $ctrl()->listAllowances($request, $response);
     });
@@ -5081,7 +5130,7 @@ $app->group('/api/app/{slug}', function (RouteCollectorProxy $group) use ($conta
 // Clean HTML subpage URLs on custom domains (e.g. https://mysite.com/about.html, /docs/guide.html)
 // registered last and explicitly excluding /api/* and platform runtime prefixes so API/frame routes
 // serving .html files (e.g. /api/app/{slug}/site/{ticket}/index.html) are never hijacked.
-$app->get('/{page:(?!api/|hosted-runtime/|app-editors/|zipp/|\.well-known/).+\.html?}', function ($request, $response) use ($container, $getArgs) {
+$app->get('/{page:(?!api/|hosted-runtime/|extensions/|app-editors/|zipp/|\.well-known/).+\.html?}', function ($request, $response) use ($container, $getArgs) {
     return $container->get(\FormLogic\Controllers\AppLookController::class)->sharePage($request, $response, [
         'page' => (string) ($getArgs($request)['page'] ?? ''),
     ]);

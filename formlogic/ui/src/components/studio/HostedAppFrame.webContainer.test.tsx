@@ -16,9 +16,10 @@ vi.mock('../../lib/formlogic/zipp-bytes', () => ({
   engineNeedsBytes: () => true,
   hostZippFiles: () => ({ glue: {} }),
 }));
-vi.mock('../../lib/api', () => ({ api: { runHostedAction: vi.fn(), runNativeRequest: vi.fn(), runNativeContainerRequest: vi.fn(), getHostedRuntime: vi.fn(), getNativeRuntime: vi.fn() } }));
+vi.mock('../../lib/api', () => ({ api: { runHostedAction: vi.fn(), runNativeRequest: vi.fn(), runNativeContainerRequest: vi.fn(), getHostedRuntime: vi.fn(), getNativeRuntime: vi.fn(), getRuntimeExtensionsConfig: vi.fn() } }));
 vi.mock('../../lib/softn/workspaceBridge', () => ({ workspaceBridge: vi.fn() }));
 import { HostedAppFrame } from './HostedAppFrame';
+import { invalidateRuntimeExtensionsConfigCache } from '../../lib/runtimeExtensionsConfig';
 import { NATIVE_PROTOCOL } from '../../lib/softn/protocol';
 import { HOSTED_ACTOR_ERROR } from '../../lib/hostedActor';
 import type { NativeHost } from '../../lib/nativeHost';
@@ -46,9 +47,20 @@ const page = () => ({
 
 beforeEach(() => {
   vi.clearAllMocks();
+  invalidateRuntimeExtensionsConfigCache();
   localStorage.clear();
   channels.length = 0;
   getBytes.mockResolvedValue(new ArrayBuffer(8));
+  vi.mocked(api.getRuntimeExtensionsConfig).mockResolvedValue({
+    data: {
+      installed: false,
+      catalogueUrl: '/extensions/catalogue.json',
+      installedRuntimes: [],
+      allowExperimental: false,
+      preAcceptedLicense: false,
+      entitlementToken: null,
+    },
+  });
   vi.stubGlobal('MessageChannel', class {
     port1 = { postMessage: vi.fn(), close: vi.fn(), onmessage: null };
     port2 = { postMessage: vi.fn(), close: vi.fn(), onmessage: null };
@@ -131,4 +143,70 @@ it('reads an offered app\'s files from a container backend in the shape that bac
   vi.mocked(api.runNativeContainerRequest).mockResolvedValueOnce({ error: 'Not found', status: 404 } as never);
   expect(await read('/api/projects/8/export')).toEqual({ error: 'Not found', status: 404 });
   await expect(read('https://elsewhere.example/api/projects/7/export')).rejects.toThrow('not part of the app backend');
+});
+
+it('passes extensionRuntime configuration into formlogic:init for applicationRuntime apps when extensions are installed', async () => {
+  const token = { tokenVersion: 1 as const, algorithm: 'Ed25519' as const, keyId: 'formlogic-local-acceptance-abcd1234', payloadBase64Url: 'e30', signature: 'sig' };
+  const trustedKeys = [{ keyId: 'formlogic-local-acceptance-abcd1234', algorithm: 'Ed25519' as const, publicKeyBase64Url: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', status: 'active' as const }];
+  vi.mocked(api.getRuntimeExtensionsConfig).mockResolvedValue({
+    data: {
+      installed: true,
+      active: true,
+      authorizationMode: 'license-accepted',
+      catalogueUrl: '/extensions/catalogue.json',
+      installedRuntimes: ['zipp-flash', 'zipp-dotnet'],
+      allowExperimental: false,
+      preAcceptedLicense: true,
+      entitlementToken: token,
+      trustedEntitlementKeys: trustedKeys,
+    },
+  });
+  const flashClient = {
+    'manifest.json': JSON.stringify({
+      name: 'Retro Flash',
+      main: 'index.html',
+      applicationRuntime: { id: 'zipp-flash', adapterApiVersion: 1, entry: 'assets/game.swf' },
+    }),
+    'index.html': '<div>Flash app</div>',
+  };
+  await mount({ client: flashClient, native: board() });
+  const init = sentToFrame.mock.calls.map(([message]) => message).find(message => message?.type === 'formlogic:init');
+  expect(init.engine).toBe('web-container');
+  expect(init.extensionRuntime).toEqual({
+    catalogueUrl: '/extensions/catalogue.json',
+    usageMode: 'commercial-production',
+    hostname: window.location.hostname,
+    allowExperimental: false,
+    preAcceptedLicense: true,
+    requireLicenseAcceptance: false,
+    showLicenseNotice: false,
+    entitlementToken: token,
+    trustedEntitlementKeys: trustedKeys,
+  });
+});
+
+it('shows the runtime extension licence notice banner only when showExtensionLicenseNotice is enabled (editor previews)', async () => {
+  vi.mocked(api.getRuntimeExtensionsConfig).mockResolvedValue({
+    data: {
+      installed: true,
+      active: true,
+      authorizationMode: 'license-accepted',
+      catalogueUrl: '/extensions/catalogue.json',
+      installedRuntimes: ['zipp-dotnet'],
+      allowExperimental: false,
+      preAcceptedLicense: true,
+      entitlementToken: null,
+      trustedEntitlementKeys: null,
+    },
+  });
+  const dotnetClient = {
+    'manifest.json': JSON.stringify({
+      name: 'Budget Studio',
+      main: 'app/Budget.exe',
+      applicationRuntime: { id: 'zipp-dotnet', adapterApiVersion: 1, entry: 'app/Budget.exe' },
+    }),
+  };
+  await mount({ client: dotnetClient, native: board(), showExtensionLicenseNotice: true });
+  const init = sentToFrame.mock.calls.map(([message]) => message).find(message => message?.type === 'formlogic:init');
+  expect(init.extensionRuntime.showLicenseNotice).toBe(true);
 });

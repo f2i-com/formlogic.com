@@ -386,7 +386,13 @@ FormLogic database upgrade CLI
 
 Usage:
   php bin/upgrade.php [--app-version=<v>]  Ensure schema + run all migrations, verify core tables,
-                                           stamp schema_meta. Idempotent — safe to re-run.
+                                           stamp schema_meta, and refresh installed ZIPP Runtime
+                                           Extensions (if previously accepted). Idempotent.
+  php bin/upgrade.php --sync-extensions    Also refresh installed ZIPP Runtime Extensions from
+                                           f2i-com/zipp-extensions (use --no-sync-extensions to skip).
+  php bin/upgrade.php --sync-extensions --accept-extensions-license [--extensions=zipp-dotnet,zipp-flash]
+                                           Accept LicenseRef-ZIPP-Runtime-Proprietary v1.1 and
+                                           install/update selected packs (defaults to the 5 stable packs).
   php bin/upgrade.php --check              Read-only: report whether this code's migrations have run,
                                            and which core tables / recently-migrated columns and
                                            indexes exist. Writes nothing.
@@ -428,6 +434,9 @@ $args = array_slice($argvSafe, 1);
 $check = false;
 $rollbackId = null;
 $allowDowngrade = false;
+$syncExtensions = null;
+$acceptExtensionsLicense = false;
+$extensionRuntimes = null;
 foreach ($args as $arg) {
     if ($arg === '--check') {
         $check = true;
@@ -439,6 +448,22 @@ foreach ($args as $arg) {
     }
     if ($arg === '--allow-downgrade') {
         $allowDowngrade = true;
+        continue;
+    }
+    if ($arg === '--sync-extensions') {
+        $syncExtensions = true;
+        continue;
+    }
+    if ($arg === '--no-sync-extensions') {
+        $syncExtensions = false;
+        continue;
+    }
+    if ($arg === '--accept-extensions-license') {
+        $acceptExtensionsLicense = true;
+        continue;
+    }
+    if (preg_match('/^--extensions=(.+)$/', $arg, $m)) {
+        $extensionRuntimes = array_values(array_filter(array_map('trim', explode(',', $m[1])), static fn (string $s): bool => $s !== ''));
         continue;
     }
     if ($arg === '--help' || $arg === '-h') {
@@ -513,4 +538,30 @@ if ($rollbackId !== null) {
 }
 
 [$version, $versionSource] = formlogicUpgradeResolveVersion($args, __DIR__ . '/../VERSION');
-exit(formlogicUpgradeRun($mysql, $version, $versionSource, $out));
+$code = formlogicUpgradeRun($mysql, $version, $versionSource, $out);
+if ($code === 0 && $syncExtensions !== false) {
+    try {
+        $extInstaller = new \FormLogic\Services\ZippExtensionInstallerService(
+            \FormLogic\Services\UpgradeService::defaultApiRoot()
+        );
+        if ($syncExtensions === true && $acceptExtensionsLicense) {
+            $res = $extInstaller->install($extensionRuntimes, true, true, 'cli-upgrade', 'cli-upgrade');
+            $labels = array_map(static fn (array $r): string => "{$r['runtimeId']} {$r['version']}", $res['installed']);
+            $out('ZIPP Runtime Extensions installed/updated: ' . implode(', ', $labels));
+        } else {
+            $res = $extInstaller->refreshInstalledIfAccepted('cli-upgrade', $syncExtensions === true);
+            if (($res['skipped'] ?? true) === false) {
+                $labels = array_map(static fn (array $r): string => "{$r['runtimeId']} {$r['version']}", $res['updated'] ?? []);
+                $out('ZIPP Runtime Extensions refreshed: ' . implode(', ', $labels));
+            } elseif ($syncExtensions === true) {
+                $out('ZIPP Runtime Extensions skipped: ' . ($res['reason'] ?? 'none installed'));
+            }
+        }
+    } catch (\Throwable $e) {
+        $out('WARNING: ZIPP Runtime Extensions sync did not complete: ' . $e->getMessage());
+        if ($syncExtensions === true) {
+            $code = 1;
+        }
+    }
+}
+exit($code);

@@ -298,4 +298,100 @@ describe('importNativeProject', () => {
       await expect(importNativeProject(withRoot(root)), JSON.stringify(root)).rejects.toThrow(refused);
     }
   });
+
+  it('keeps Flash (.swf/.zbc) media and standalone applicationRuntime guest binaries while rejecting .exe on plain apps', async () => {
+    const swfBytes = new Uint8Array([0x46, 0x57, 0x53, 0x09, 0x00]);
+    const flashProject = await importNativeProject(softn({ ...client, 'assets/movie.swf': swfBytes, 'assets/compiled.zbc': swfBytes }));
+    expect(Object.keys(flashProject.assets).sort()).toEqual(['assets/compiled.zbc', 'assets/movie.swf']);
+
+    const dotnetBundle = {
+      'manifest.json': JSON.stringify({
+        id: 'test.inventory',
+        name: 'Inventory Desktop',
+        main: 'index.html',
+        applicationRuntime: { id: 'zipp-dotnet', adapterApiVersion: 1, entry: 'app/Inventory.exe' },
+      }),
+      'index.html': '<div>Inventory</div>',
+      'app/Inventory.exe': new Uint8Array([0x4d, 0x5a, 0x90, 0x00]),
+      'app/Helper.dll': new Uint8Array([0x4d, 0x5a, 0x00, 0x00]),
+    };
+    const importedDotnet = await importNativeProject(softn(dotnetBundle));
+    expect(Object.keys(importedDotnet.assets).sort()).toEqual(['app/Helper.dll', 'app/Inventory.exe']);
+
+    // SoftN v2 container app embedding multiple SWF files outside assets/ plus root icon.svg (e.g. FlashArcade.softn)
+    const flashArcade = {
+      'manifest.json': JSON.stringify({
+        engine: 2,
+        name: 'Flash Arcade',
+        version: '1.0.0',
+        main: 'index.html',
+        icon: 'icon.svg',
+        files: {
+          ui: ['index.html'],
+          logic: ['app.js'],
+          assets: ['styles.css', 'icon.svg', 'games/as3_particles.swf', 'games/starfield_shooter.swf'],
+        },
+      }),
+      'index.html': '<!doctype html><embed src="games/as3_particles.swf">',
+      'app.js': 'console.log("arcade");',
+      'styles.css': 'body {}',
+      'permission.json': '{"permissions":{}}',
+      'icon.svg': '<svg xmlns="http://www.w3.org/2000/svg"></svg>',
+      'games/as3_particles.swf': swfBytes,
+      'games/starfield_shooter.swf': swfBytes,
+    };
+    const importedArcade = await importNativeProject(softn(flashArcade));
+    expect(Object.keys(importedArcade.files).sort()).toEqual(['app.js', 'index.html', 'manifest.json', 'permission.json', 'styles.css']);
+    expect(Object.keys(importedArcade.assets).sort()).toEqual(['games/as3_particles.swf', 'games/starfield_shooter.swf', 'icon.svg']);
+
+    // Standalone applicationRuntime bundle with NO .html/.ui page (e.g. DotnetBudgetStudio.softn)
+    const standaloneDotnet = {
+      'manifest.json': JSON.stringify({
+        engine: 2,
+        name: 'Budget & Sketch Studio',
+        version: '1.0.0',
+        main: 'app/SoftNBudgetStudio.exe',
+        icon: 'icon.svg',
+        applicationRuntime: {
+          id: 'zipp-dotnet',
+          adapterApiVersion: 1,
+          entry: 'app/SoftNBudgetStudio.exe',
+          format: 'pe-managed',
+        },
+      }),
+      'permission.json': '{"permissions":{}}',
+      'icon.svg': '<svg xmlns="http://www.w3.org/2000/svg"></svg>',
+      'app/SoftNBudgetStudio.exe': new Uint8Array([0x4d, 0x5a, 0x90, 0x00]),
+    };
+    const importedStandalone = await importNativeProject(softn(standaloneDotnet));
+    expect(Object.keys(importedStandalone.files).sort()).toEqual(['manifest.json', 'permission.json']);
+    expect(Object.keys(importedStandalone.assets).sort()).toEqual(['app/SoftNBudgetStudio.exe', 'icon.svg']);
+
+    // Standalone applicationRuntime bundle omitting manifest.main altogether
+    const omittedMainDotnet = {
+      'manifest.json': JSON.stringify({
+        engine: 2,
+        name: 'Budget Studio',
+        applicationRuntime: { id: 'zipp-dotnet', adapterApiVersion: 1, entry: 'app/SoftNBudgetStudio.exe' },
+      }),
+      'permission.json': '{"permissions":{}}',
+      'app/SoftNBudgetStudio.exe': new Uint8Array([0x4d, 0x5a, 0x90, 0x00]),
+    };
+    const importedOmittedMain = await importNativeProject(softn(omittedMainDotnet));
+    expect(Object.keys(importedOmittedMain.assets).sort()).toEqual(['app/SoftNBudgetStudio.exe']);
+
+    // Invalid applicationRuntime (disallowed runtime id or missing entry) still fails review
+    await expect(importNativeProject(softn({
+      'manifest.json': JSON.stringify({
+        engine: 2,
+        name: 'Bad Runtime',
+        main: 'app/tool.exe',
+        applicationRuntime: { id: 'zipp-unknown', adapterApiVersion: 1, entry: 'app/tool.exe' },
+      }),
+      'app/tool.exe': new Uint8Array([0x4d, 0x5a]),
+    }))).rejects.toThrow('names a page of the app as its main');
+
+    // Plain apps without applicationRuntime or engine: 2 still refuse executable binaries.
+    await expect(importNativeProject(softn({ ...client, 'assets/tool.exe': 'MZ' }))).rejects.toThrow('assets/tool.exe cannot be hosted with this app');
+  });
 });

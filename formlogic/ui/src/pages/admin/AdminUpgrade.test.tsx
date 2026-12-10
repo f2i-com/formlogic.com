@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({ status: vi.fn(), latest: vi.fn(), download: vi.fn(), apply: vi.fn(), rollback: vi.fn() }));
@@ -107,4 +108,55 @@ it('shows an up-to-date state without offering an older release', async () => {
   await click('Check for updates');
   expect(container.textContent).toContain('Your installation is up to date');
   expect([...container.querySelectorAll('button')].some(el => el.textContent === 'Download and verify')).toBe(false);
+});
+
+it('requires accepting the ZIPP Runtime Extensions licence before installing extensions during an upgrade', async () => {
+  const staged = { version: '2.0.0', currentVersion: '1.0.0', packageId: 'pkg-ext', digest: release.digest,
+    integrity: 'github-release', verifiedFiles: 100, isDowngrade: false };
+  const extStatus = {
+    ...status,
+    staged,
+    extensions: {
+      supported: true,
+      installedCount: 0,
+      installedRuntimes: [],
+      licenseAccepted: false,
+      autoUpdateOnUpgrade: true,
+      license: {
+        identifier: 'LicenseRef-ZIPP-Runtime-Proprietary',
+        version: '1.1',
+        sha256: 'ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec',
+        url: 'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt',
+        licensor: 'Website Live Pty Ltd',
+        abn: '71 656 677 280',
+      },
+    },
+  };
+  mocks.status.mockResolvedValue({ data: extStatus });
+  mocks.apply.mockResolvedValue({ data: { ok: true, fromVersion: '1.0.0', toVersion: '2.0.0', backupId: 'b1', journal: ['Applied v2.0.0'] } });
+
+  await act(async () => root.render(<MemoryRouter><AdminUpgrade /></MemoryRouter>));
+  expect(container.textContent).toContain('ZIPP Runtime Extensions:');
+  expect(container.textContent).toContain('Not installed');
+
+  const installBtn = () => [...container.querySelectorAll('button')].find(el => el.textContent?.includes('Install v2.0.0')) as HTMLButtonElement;
+  expect(installBtn().disabled).toBe(false);
+
+  // Opt in to installing extensions during upgrade -> requires licence acceptance before installing
+  const checkboxes = () => [...container.querySelectorAll('input[type="checkbox"]')] as HTMLInputElement[];
+  await act(async () => checkboxes()[0].click());
+  expect(container.textContent).toContain('LicenseRef-ZIPP-Runtime-Proprietary');
+  expect(installBtn().disabled).toBe(true);
+
+  await act(async () => checkboxes()[1].click());
+  expect(installBtn().disabled).toBe(false);
+
+  await act(async () => installBtn().click());
+  const confirm = [...document.querySelectorAll('[role="dialog"] button, [role="alertdialog"] button')].find(el => el.textContent === 'Install upgrade') as HTMLButtonElement;
+  await act(async () => confirm.click());
+
+  expect(mocks.apply).toHaveBeenCalledWith('pkg-ext', release.digest, false, false, {
+    syncExtensions: true,
+    acceptExtensionLicense: true,
+  });
 });

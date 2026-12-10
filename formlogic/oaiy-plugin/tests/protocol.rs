@@ -289,84 +289,110 @@ fn a_new_plugin_says_what_comes_first_and_names_nothing() {
     let folder = plugin.data_dir().to_string_lossy().replace('\\', "\\\\");
     assert!(!status.to_string().contains(&folder), "no path in what the relay can read");
     assert_eq!(plugin.data("settings.get", json!({})), json!({"enabled": false, "everyHours": 24, "keep": 7}));
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
     assert_eq!(plugin.data("backups.list", json!({}))["total"], 0);
 }
 
+/// Helper: wait until `link.get` exposes a pending offer and return its `offerId`.
+fn wait_for_pending_offer(plugin: &mut Plugin) -> Value {
+    let until = Instant::now() + IN_TIME;
+    loop {
+        let link = plugin.data("link.get", json!({}));
+        if link["pendingOffer"].is_object() {
+            return link["pendingOffer"].clone();
+        }
+        assert!(Instant::now() < until, "no pending offer appeared: {link}");
+        std::thread::sleep(Duration::from_millis(20));
+    }
+}
+
 #[test]
-fn the_twelve_words_appear_in_the_window_and_nowhere_else() {
+fn the_twelve_words_are_shown_in_ui_and_purged_once_confirmed() {
     let mut plugin = Plugin::start();
-    plugin.answer(&["yes"]);
-    let started = plugin.data("key.setup", json!({}));
-    let job = plugin.wait_for_job(started["jobId"].as_str().unwrap());
-    assert_eq!(job["state"], "done", "{job}");
+    let started = plugin.data("key.setup", json!({"action": "begin"}));
+    let begin_job_id = started["jobId"].as_str().unwrap().to_string();
+    let begin = plugin.wait_for_job(&begin_job_id);
+    assert_eq!(begin["state"], "done", "{begin}");
+    assert_eq!(plugin.asked(), "", "no native popup opens for the twelve words");
 
-    let asked = plugin.asked();
-    let words = asked.lines().find_map(|line| line.strip_prefix("WORDS ")).expect("the window showed them").to_string();
+    let words = begin["result"]["words"].as_str().unwrap().to_string();
+    let setup_id = begin["result"]["setupId"].as_str().unwrap().to_string();
+    let expected_key_id = begin["result"]["keyId"].as_str().unwrap().to_string();
     assert_eq!(words.split_whitespace().count(), 12);
-    let first = words.split_whitespace().next().unwrap();
-    let everything_said = format!("{started} {job} {}", plugin.data("status.get", json!({})));
-    assert!(!everything_said.contains(&words), "the words are never in an answer");
-    assert_eq!(job["result"]["keyId"].as_str().unwrap().len(), 16);
+    assert_eq!(expected_key_id.len(), 16);
+    assert_eq!(plugin.data("status.get", json!({}))["hasKey"], false, "nothing is saved before confirmation");
 
+    let confirmed = plugin.job("key.setup", json!({"action": "confirm", "setupId": setup_id}));
+    assert_eq!(confirmed["state"], "done", "{confirmed}");
+    assert_eq!(confirmed["result"]["keyId"], expected_key_id);
+    assert!(plugin.refused("jobs.get", json!({"id": begin_job_id})).contains("gone"), "begin job holding the words is purged from RAM");
+    assert_eq!(plugin.job("key.setup", json!({"action": "confirm", "setupId": setup_id}))["state"], "failed", "setupId cannot be replayed");
+
+    let first = words.split_whitespace().next().unwrap();
     let mut files = Vec::new();
     all_files(&plugin.data_dir(), &mut files);
     assert!(!files.is_empty());
     for file in files {
         let text = String::from_utf8_lossy(&std::fs::read(&file).unwrap()).to_string();
-        assert!(!text.contains(&words), "the words are not stored: {}", file.display());
+        assert!(!text.contains(&words), "the words are not stored on disk: {}", file.display());
         assert!(!text.split_whitespace().any(|word| word == first && text.split_whitespace().count() > 1), "{}", file.display());
     }
     assert_eq!(plugin.data("status.get", json!({}))["hasKey"], true);
 }
 
 #[test]
-fn closing_the_words_window_keeps_nothing() {
+fn cancelling_seed_setup_keeps_nothing_and_purges_words() {
     let mut plugin = Plugin::start();
-    plugin.answer(&["no"]);
-    let job = plugin.job("key.setup", json!({}));
-    assert_eq!(job["state"], "failed");
-    assert_eq!(job["message"], "Nothing was changed.");
+    let started = plugin.data("key.setup", json!({"action": "begin"}));
+    let begin_job_id = started["jobId"].as_str().unwrap().to_string();
+    let begin = plugin.wait_for_job(&begin_job_id);
+    let setup_id = begin["result"]["setupId"].as_str().unwrap().to_string();
+
+    let cancelled = plugin.job("key.setup", json!({"action": "cancel", "setupId": setup_id}));
+    assert_eq!(cancelled["state"], "done");
     assert_eq!(plugin.data("status.get", json!({}))["hasKey"], false);
+    assert!(plugin.refused("jobs.get", json!({"id": begin_job_id})).contains("gone"));
+    assert_eq!(plugin.job("key.setup", json!({"action": "confirm", "setupId": setup_id}))["state"], "failed");
 }
 
 #[test]
 fn a_second_key_is_refused_while_one_is_here() {
     let mut plugin = Plugin::start();
-    plugin.answer(&["yes"]);
-    assert_eq!(plugin.job("key.setup", json!({}))["state"], "done");
-    let job = plugin.job("key.setup", json!({}));
+    let begin = plugin.job("key.setup", json!({"action": "begin"}));
+    let setup_id = begin["result"]["setupId"].as_str().unwrap().to_string();
+    assert_eq!(plugin.job("key.setup", json!({"action": "confirm", "setupId": setup_id}))["state"], "done");
+    let job = plugin.job("key.setup", json!({"action": "begin"}));
     assert_eq!(job["state"], "failed");
     assert!(job["message"].as_str().unwrap().contains("already"));
 }
 
 #[test]
-fn a_request_sent_twice_is_one_job_and_one_window() {
+fn a_request_sent_twice_is_one_job() {
     let mut plugin = Plugin::start();
-    plugin.answer(&["slow 300", "no"]);
-    let first = plugin.request("key.setup", json!({}), "retried");
-    let second = plugin.request("key.setup", json!({}), "retried");
+    let first = plugin.request("key.setup", json!({"action": "begin"}), "retried");
+    let second = plugin.request("key.setup", json!({"action": "begin"}), "retried");
     assert_eq!(first["data"]["jobId"], second["data"]["jobId"]);
     let id = first["data"]["jobId"].as_str().unwrap().to_string();
     assert_eq!(plugin.wait_for_job(&id)["state"], "done");
-    assert_eq!(plugin.asked().matches("WORDS").count(), 1, "{}", plugin.asked());
 }
 
 #[test]
-fn health_is_answered_while_a_window_waits_and_a_second_window_is_refused() {
+fn health_is_answered_while_a_picker_waits_and_a_second_picker_is_refused() {
     let mut plugin = Plugin::start();
-    plugin.answer(&["slow 4000", "yes"]);
-    let started = plugin.data("key.setup", json!({}));
-    std::thread::sleep(Duration::from_millis(100));
+    let chosen = plugin.folder.join("picked");
+    std::fs::create_dir_all(&chosen).unwrap();
+    plugin.answer(&["slow 3000", &format!("folder {}", chosen.display())]);
+    let started = plugin.data("backups.move", json!({"to": "chosen"}));
+    std::thread::sleep(Duration::from_millis(120));
 
     let began = Instant::now();
     assert_eq!(plugin.rpc("plugin.health", json!({}))["result"]["status"], "ok");
-    assert!(began.elapsed() < Duration::from_secs(1), "health must not wait for a person");
+    assert!(began.elapsed() < Duration::from_secs(1), "health must not wait for a file picker");
 
-    let second = plugin.job("key.recover", json!({"words": WORDS}));
+    let second = plugin.job("backups.move", json!({"to": "chosen"}));
     assert_eq!(second["state"], "failed");
     assert!(second["message"].as_str().unwrap().contains("already asking"), "{second}");
-    assert_eq!(plugin.wait_for_job(started["jobId"].as_str().unwrap())["state"], "done");
+    assert_eq!(plugin.wait_for_job(started["jobId"].as_str().unwrap())["state"], "failed");
 }
 
 #[test]
@@ -378,42 +404,29 @@ fn the_words_are_not_taken_while_the_folder_that_checks_them_is_missing() {
     assert_eq!(job["state"], "failed");
     assert!(job["message"].as_str().unwrap().contains("isn't there"), "{job}");
     assert_eq!(plugin.data("status.get", json!({}))["hasKey"], false);
-    assert_eq!(plugin.asked(), "", "and nobody was asked");
+    assert_eq!(plugin.asked(), "");
 }
 
 #[test]
-fn the_words_make_the_known_key_and_saying_no_changes_nothing() {
+fn the_words_make_the_known_key_without_native_popups() {
     let mut plugin = Plugin::start();
-    plugin.answer(&["no"]);
-    assert_eq!(plugin.job("key.recover", json!({"words": WORDS}))["message"], "Nothing was changed.");
-    assert_eq!(plugin.data("status.get", json!({}))["hasKey"], false);
-
-    plugin.answer(&["yes"]);
     let job = plugin.job("key.recover", json!({"words": WORDS}));
     assert_eq!(job["state"], "done", "{job}");
     let key_id = job["result"]["keyId"].as_str().unwrap().to_string();
     assert_eq!(plugin.data("status.get", json!({}))["keyId"], key_id);
 
-    plugin.answer(&["yes"]);
     let wrong = plugin.job("key.recover", json!({"words": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon"}));
     assert_eq!(wrong["state"], "failed");
     assert_eq!(plugin.data("status.get", json!({}))["keyId"], key_id);
 
-    plugin.answer(&["no"]);
-    assert_eq!(plugin.job("key.recover", json!({"words": OTHER_WORDS}))["message"], "Nothing was changed.");
-    let asked = plugin.asked();
-    assert!(asked.contains("Replace the key") && asked.contains(&format!("Now: {key_id}")), "the window says what it replaces: {asked}");
-    assert!(asked.contains("If you didn't ask for this, cancel it."), "{asked}");
-
-    plugin.answer(&["yes"]);
     assert_eq!(plugin.job("key.recover", json!({"words": OTHER_WORDS}))["state"], "done", "with no backups here, any valid words are taken");
     assert_ne!(plugin.data("status.get", json!({}))["keyId"], key_id);
+    assert_eq!(plugin.asked(), "", "no native confirm popups opened");
 }
 
 #[test]
 fn words_that_are_not_words_open_no_window() {
     let mut plugin = Plugin::start();
-    plugin.answer(&["yes"]);
     assert_eq!(plugin.job("key.recover", json!({"words": "not twelve words"}))["state"], "failed");
     assert_eq!(plugin.asked(), "");
 }
@@ -422,8 +435,9 @@ fn words_that_are_not_words_open_no_window() {
 fn a_damaged_link_offers_connect_again() {
     let mut plugin = Plugin::start();
     std::fs::write(plugin.data_dir().join("link.json"), "not json").unwrap();
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
     assert_eq!(plugin.data("status.get", json!({}))["state"], "needs-link");
+    assert_eq!(plugin.data("status.get", json!({}))["linkDamaged"], true);
 }
 
 #[test]
@@ -436,20 +450,9 @@ fn a_server_that_could_not_be_meant_opens_no_window() {
 }
 
 #[test]
-fn saying_no_to_a_server_opens_no_browser() {
-    let mut plugin = Plugin::start();
-    plugin.answer(&["no"]);
-    let job = plugin.job("link.connect", json!({"server": "https://forms.example.com"}));
-    assert_eq!(job["message"], "Nothing was changed.");
-    assert!(plugin.asked().contains("https://forms.example.com"), "the window names the server: {}", plugin.asked());
-    assert!(!plugin.windows().join("opened.txt").exists());
-}
-
-#[test]
 fn the_browser_opens_and_the_sign_in_comes_back_through_the_plugin() {
     let mut plugin = Plugin::start();
     let formlogic = fake_formlogic(&[("/api/oauth/authorize-info", 200, json!({"clientName": "FormLogic Backups"}))]);
-    plugin.answer(&["yes"]);
     let started = plugin.data("link.connect", json!({"server": formlogic.base}));
     let opened = plugin.windows().join("opened.txt");
     let until = Instant::now() + IN_TIME;
@@ -465,6 +468,7 @@ fn the_browser_opens_and_the_sign_in_comes_back_through_the_plugin() {
     assert!(url.starts_with(&format!("{}/oauth/authorize?", formlogic.base)), "{url}");
     assert!(url.contains("device=Test%20Computer"), "{url}");
     assert!(!started.to_string().contains("oauth/authorize"), "the address is not in an answer");
+    assert_eq!(plugin.asked(), "", "no native confirm box before opening browser");
 
     // The browser says no: this is the answer that ends the wait.
     let field = |name: &str| url.trim().split(['?', '&']).find_map(|pair| pair.strip_prefix(&format!("{name}=")).map(str::to_string)).unwrap();
@@ -474,7 +478,7 @@ fn the_browser_opens_and_the_sign_in_comes_back_through_the_plugin() {
     let job = plugin.wait_for_job(started["jobId"].as_str().unwrap());
     assert_eq!(job["state"], "failed");
     assert!(job["message"].as_str().unwrap().contains("refused"), "{job}");
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
 }
 
 /// The port a sign-in's address says the plugin listens on, and its state.
@@ -493,7 +497,6 @@ fn sign_in_in(url: &str) -> (u16, String) {
 fn on_windows_an_oaiy_that_opens_the_browser_is_asked_to_and_the_plugin_opens_none_itself() {
     let mut plugin = Plugin::start_answering(&["flow.run", "oaiy.browser.open"]);
     let formlogic = fake_formlogic(&[("/api/oauth/authorize-info", 200, json!({"clientName": "FormLogic Backups"}))]);
-    plugin.answer(&["yes"]);
     let started = plugin.data("link.connect", json!({"server": formlogic.base}));
     let asked = plugin.asked_of_oaiy("oaiy.browser.open");
     let url = asked["params"]["url"].as_str().unwrap().to_string();
@@ -517,7 +520,6 @@ fn on_windows_an_oaiy_that_opens_the_browser_is_asked_to_and_the_plugin_opens_no
 fn on_windows_an_oaiy_that_does_not_open_the_browser_leaves_the_plugin_to_open_it_itself() {
     let mut plugin = Plugin::start_answering(&["oaiy.browser.open"]);
     let formlogic = fake_formlogic(&[("/api/oauth/authorize-info", 200, json!({"clientName": "FormLogic Backups"}))]);
-    plugin.answer(&["yes"]);
     let started = plugin.data("link.connect", json!({"server": formlogic.base}));
     let asked = plugin.asked_of_oaiy("oaiy.browser.open");
     let refused = json!({"code": -32601, "message": "formlogic-backups does not declare the oaiy.browser.open capability", "data": {"code": "capability_denied"}});
@@ -558,7 +560,6 @@ fn a_sign_in_whose_link_cannot_be_saved_connects_nothing_and_ends_it_at_formlogi
     ]);
     // A folder has the link's name, so no file can take it.
     std::fs::create_dir(plugin.data_dir().join("link.json")).unwrap();
-    plugin.answer(&["yes"]);
     let started = plugin.data("link.connect", json!({"server": formlogic.base}));
     let (port, state) = sign_in_opened(&plugin);
 
@@ -576,7 +577,7 @@ fn a_sign_in_whose_link_cannot_be_saved_connects_nothing_and_ends_it_at_formlogi
     assert!(formlogic.saw("POST /api/oauth/token"), "the code was swapped");
     assert!(formlogic.saw("DELETE /api/v1/data-node/self"), "the key it got is ended");
     assert!(!formlogic.saw("/api/v1/data-node/register"), "and FormLogic is not told of a computer that kept nothing");
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
 }
 
 /// The same for a link FormLogic offered: the key the code was swapped for is ended, not left.
@@ -588,16 +589,19 @@ fn an_offered_link_that_cannot_be_saved_is_ended_at_formlogic() {
         ("/api/v1/data-node/self", 200, json!({"data": {"ok": true}})),
     ]);
     std::fs::create_dir(plugin.data_dir().join("link.json")).unwrap();
-    plugin.answer(&["yes"]);
 
-    let job = plugin.job("link.accept", offer(&formlogic.base));
+    let started = plugin.data("link.accept", offer(&formlogic.base));
+    let pending = wait_for_pending_offer(&mut plugin);
+    let offer_job = plugin.job("link.offer", json!({"action": "accept", "offerId": pending["id"]}));
+    let job = plugin.wait_for_job(started["jobId"].as_str().unwrap());
 
+    assert_eq!(offer_job["state"], "failed", "{offer_job}");
     assert_eq!(job["state"], "failed", "{job}");
     let said = job["message"].as_str().unwrap();
     assert!(said.starts_with("Could not save the link: ") && said.ends_with(". Nothing was connected."), "{job}");
     assert!(formlogic.saw("DELETE /api/v1/data-node/self"), "the key it got is ended");
     assert!(!formlogic.saw("/api/v1/data-node/register"));
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
     assert_eq!(plugin.data("status.get", json!({}))["detail"], "That didn't connect. Start again from FormLogic", "the plugin's page says so too");
 }
 
@@ -667,17 +671,29 @@ fn offer(server: &str) -> Value {
 fn a_code_through_the_link_becomes_the_plugins_own_key_once_the_person_agrees() {
     let mut plugin = Plugin::start();
     let formlogic = formlogic_that_takes_a_code();
-    plugin.answer(&["yes"]);
 
-    let job = plugin.job("link.accept", offer(&formlogic.base));
+    let started = plugin.data("link.accept", offer(&formlogic.base));
+    let pending = wait_for_pending_offer(&mut plugin);
+    assert_eq!(pending["server"], formlogic.base);
+    assert_eq!(pending["accountEmail"], OWNER);
+    assert!(pending.get("code").is_none(), "code is never returned to the UI");
+    let st = plugin.data("status.get", json!({}));
+    assert_eq!(st["pendingOffer"], true);
+    assert!(!st.to_string().contains(OWNER), "no PII in unjournalled status.get");
 
+    let accepted = plugin.job("link.offer", json!({"action": "accept", "offerId": pending["id"]}));
+    assert_eq!(accepted["state"], "done", "{accepted}");
+    let job = plugin.wait_for_job(started["jobId"].as_str().unwrap());
     assert_eq!(job["state"], "done", "{job}");
-    assert!(plugin.asked().contains(&formlogic.base), "the window names the server: {}", plugin.asked());
-    assert!(plugin.asked().contains(OWNER), "and the account: {}", plugin.asked());
-    assert!(plugin.asked().contains("If you didn't ask for this, cancel it."));
+    assert_eq!(plugin.asked(), "", "no native confirm popup opened");
     assert!(formlogic.saw(&format!("code={A_CODE}")));
     assert!(formlogic.saw("/api/v1/data-node/register"), "and it tells FormLogic who it is");
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": true, "server": formlogic.base, "accountEmail": "owner@example.test"}));
+    let link = plugin.data("link.get", json!({}));
+    assert_eq!(link["linked"], true);
+    assert_eq!(link["server"], formlogic.base);
+    assert_eq!(link["accountEmail"], "owner@example.test");
+    assert!(link["scope"].as_str().is_some_and(|s| s.len() == 16));
+    assert!(link["pendingOffer"].is_null());
     assert_eq!(plugin.data("status.get", json!({}))["nodeStatus"], "pending");
 }
 
@@ -685,7 +701,6 @@ fn a_code_through_the_link_becomes_the_plugins_own_key_once_the_person_agrees() 
 fn what_the_relay_is_told_is_a_job_and_nothing_else() {
     let mut plugin = Plugin::start();
     let formlogic = formlogic_that_takes_a_code();
-    plugin.answer(&["slow 200"]);
     let answer = plugin.data("link.accept", offer(&formlogic.base));
     assert_eq!(answer.as_object().unwrap().keys().collect::<Vec<_>>(), ["jobId"]);
 }
@@ -694,12 +709,14 @@ fn what_the_relay_is_told_is_a_job_and_nothing_else() {
 fn saying_no_to_the_offer_spends_nothing() {
     let mut plugin = Plugin::start();
     let formlogic = formlogic_that_takes_a_code();
-    plugin.answer(&["no"]);
 
-    assert_eq!(plugin.job("link.accept", offer(&formlogic.base))["message"], "Nothing was changed.");
+    let started = plugin.data("link.accept", offer(&formlogic.base));
+    let pending = wait_for_pending_offer(&mut plugin);
+    assert_eq!(plugin.job("link.offer", json!({"action": "decline", "offerId": pending["id"]}))["state"], "done");
+    assert_eq!(plugin.wait_for_job(started["jobId"].as_str().unwrap())["message"], "Nothing was changed.");
 
     assert!(!formlogic.saw("backup-link"));
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
 }
 
 #[test]
@@ -730,7 +747,6 @@ fn an_offer_that_could_not_be_meant_opens_no_window() {
 fn an_offer_does_not_cut_in_on_a_sign_in() {
     let mut plugin = Plugin::start();
     let formlogic = fake_formlogic(&[("/api/oauth/authorize-info", 200, json!({"clientName": "FormLogic Backups"}))]);
-    plugin.answer(&["yes"]);
     plugin.data("link.connect", json!({"server": formlogic.base}));
     let opened = plugin.windows().join("opened.txt");
     let until = Instant::now() + IN_TIME;
@@ -740,22 +756,17 @@ fn an_offer_does_not_cut_in_on_a_sign_in() {
     }
 
     assert!(plugin.refused("link.accept", offer(&formlogic.base)).contains("already waiting"));
-    assert!(!plugin.asked().contains("Keep FormLogic backups"), "{}", plugin.asked());
+    assert!(plugin.data("link.get", json!({}))["pendingOffer"].is_null());
 }
 
 #[test]
-fn a_second_offer_while_the_window_is_open_is_refused_where_formlogic_can_hear() {
+fn a_second_offer_while_one_is_waiting_is_refused_where_formlogic_can_hear() {
     let mut plugin = Plugin::start();
     let formlogic = formlogic_that_takes_a_code();
-    plugin.answer(&["slow 1500"]);
     plugin.data("link.accept", offer(&formlogic.base));
-    let until = Instant::now() + IN_TIME;
-    while !plugin.asked().contains("Keep FormLogic backups") {
-        assert!(Instant::now() < until, "the window never opened");
-        std::thread::sleep(Duration::from_millis(20));
-    }
+    let _pending = wait_for_pending_offer(&mut plugin);
 
-    assert!(plugin.refused("link.accept", offer(&formlogic.base)).contains("Answer its window first"));
+    assert!(plugin.refused("link.accept", offer(&formlogic.base)).contains("already waiting"));
 }
 
 #[test]
@@ -765,13 +776,16 @@ fn a_code_from_another_account_is_given_back_whatever_the_offer_said() {
         ("/api/oauth/backup-link", 200, json!({"formlogic_api_key": "flk_test", "api_key_id": "k1", "account_id": "u2", "account_email": "someone-else@example.test"})),
         ("/api/v1/data-node/self", 200, json!({})),
     ]);
-    plugin.answer(&["yes"]);
 
-    let job = plugin.job("link.accept", offer(&formlogic.base));
+    let started = plugin.data("link.accept", offer(&formlogic.base));
+    let pending = wait_for_pending_offer(&mut plugin);
+    let accepted = plugin.job("link.offer", json!({"action": "accept", "offerId": pending["id"]}));
+    let job = plugin.wait_for_job(started["jobId"].as_str().unwrap());
 
+    assert!(accepted["message"].as_str().unwrap().contains("different account"), "{accepted}");
     assert!(job["message"].as_str().unwrap().contains("different account"), "{job}");
     assert!(formlogic.saw("DELETE /api/v1/data-node/self"), "the key it got is ended");
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
     assert!(!plugin.data_dir().join("link.json").exists());
     assert_eq!(plugin.data("status.get", json!({}))["detail"], "That didn't connect. Start again from FormLogic");
 }
@@ -780,31 +794,35 @@ fn a_code_from_another_account_is_given_back_whatever_the_offer_said() {
 fn the_account_may_differ_only_in_how_it_is_written() {
     let mut plugin = Plugin::start();
     let formlogic = formlogic_that_takes_a_code();
-    plugin.answer(&["yes"]);
-    let job = plugin.job("link.accept", json!({"server": formlogic.base, "code": A_CODE, "account": "Owner@Example.test"}));
+    let started = plugin.data("link.accept", json!({"server": formlogic.base, "code": A_CODE, "account": "Owner@Example.test"}));
+    let pending = wait_for_pending_offer(&mut plugin);
+    assert_eq!(plugin.job("link.offer", json!({"action": "accept", "offerId": pending["id"]}))["state"], "done");
+    let job = plugin.wait_for_job(started["jobId"].as_str().unwrap());
     assert_eq!(job["state"], "done", "{job}");
 }
 
 #[test]
-fn offers_can_not_fill_the_screen_with_windows() {
+fn offers_are_rate_limited() {
     let mut plugin = Plugin::start();
     let formlogic = formlogic_that_takes_a_code();
-    plugin.answer(&["no", "no"]);
-    assert_eq!(plugin.job("link.accept", offer(&formlogic.base))["message"], "Nothing was changed.");
+    let started = plugin.data("link.accept", offer(&formlogic.base));
+    let pending = wait_for_pending_offer(&mut plugin);
+    assert_eq!(plugin.job("link.offer", json!({"action": "decline", "offerId": pending["id"]}))["state"], "done");
+    assert_eq!(plugin.wait_for_job(started["jobId"].as_str().unwrap())["message"], "Nothing was changed.");
 
     assert!(plugin.refused("link.accept", offer(&formlogic.base)).contains("too soon"));
-
-    assert_eq!(plugin.asked().matches("Keep FormLogic backups").count(), 1, "{}", plugin.asked());
 }
 
 #[test]
 fn a_code_formlogic_refuses_says_so_in_its_words() {
     let mut plugin = Plugin::start();
     let formlogic = fake_formlogic(&[("/api/oauth/backup-link", 400, json!({"message": "That code is not valid. Start again from FormLogic."}))]);
-    plugin.answer(&["yes"]);
-    let job = plugin.job("link.accept", offer(&formlogic.base));
+    let started = plugin.data("link.accept", offer(&formlogic.base));
+    let pending = wait_for_pending_offer(&mut plugin);
+    let _ = plugin.job("link.offer", json!({"action": "accept", "offerId": pending["id"]}));
+    let job = plugin.wait_for_job(started["jobId"].as_str().unwrap());
     assert_eq!(job["message"], "That code is not valid. Start again from FormLogic.");
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
     assert_eq!(plugin.data("status.get", json!({}))["detail"], "That didn't connect. Start again from FormLogic", "the plugin's page says so too");
 }
 
@@ -812,17 +830,18 @@ fn a_code_formlogic_refuses_says_so_in_its_words() {
 fn an_answer_without_a_key_links_nothing() {
     let mut plugin = Plugin::start();
     let formlogic = fake_formlogic(&[("/api/oauth/backup-link", 200, json!({"api_key_id": "k1", "account_id": "u1"}))]);
-    plugin.answer(&["yes"]);
-    let job = plugin.job("link.accept", offer(&formlogic.base));
+    let started = plugin.data("link.accept", offer(&formlogic.base));
+    let pending = wait_for_pending_offer(&mut plugin);
+    let _ = plugin.job("link.offer", json!({"action": "accept", "offerId": pending["id"]}));
+    let job = plugin.wait_for_job(started["jobId"].as_str().unwrap());
     assert_eq!(job["message"], "FormLogic did not finish connecting. Try again.", "{job}");
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
 }
 
 #[test]
 fn a_server_too_old_for_the_plugin_says_so_before_any_browser_opens() {
     let mut plugin = Plugin::start();
     let formlogic = fake_formlogic(&[("/api/oauth/authorize-info", 400, json!({"error": "invalid_client"}))]);
-    plugin.answer(&["yes"]);
     let job = plugin.job("link.connect", json!({"server": formlogic.base}));
     assert!(job["message"].as_str().unwrap().contains("needs updating"), "{job}");
     assert!(!plugin.windows().join("opened.txt").exists());
@@ -832,7 +851,6 @@ fn a_server_too_old_for_the_plugin_says_so_before_any_browser_opens() {
 fn a_server_that_is_not_formlogic_says_so_before_any_browser_opens() {
     let mut plugin = Plugin::start();
     let formlogic = fake_formlogic(&[]);
-    plugin.answer(&["yes"]);
     let job = plugin.job("link.connect", json!({"server": formlogic.base}));
     assert!(job["message"].as_str().unwrap().contains("Check the address"), "{job}");
     assert!(!plugin.windows().join("opened.txt").exists());
@@ -859,29 +877,14 @@ fn forgetting_needs_a_link_and_running_needs_one_too() {
 }
 
 #[test]
-fn any_change_to_the_schedule_is_asked_and_saving_the_same_again_is_not() {
+fn schedule_settings_save_and_clamp_without_native_popups() {
     let mut plugin = Plugin::start();
-    plugin.answer(&["no"]);
-    assert_eq!(plugin.job("settings.set", json!({"enabled": true, "everyHours": 1, "keep": 7}))["message"], "Nothing was changed.");
-    assert!(plugin.asked().contains("every 1 hours"), "more often pushes old backups out sooner: {}", plugin.asked());
-    assert_eq!(plugin.data("settings.get", json!({})), json!({"enabled": false, "everyHours": 24, "keep": 7}));
-
-    plugin.answer(&["yes"]);
     assert_eq!(plugin.job("settings.set", json!({"enabled": true, "everyHours": 12, "keep": 10}))["state"], "done");
     assert_eq!(plugin.data("settings.get", json!({})), json!({"enabled": true, "everyHours": 12, "keep": 10}));
 
-    plugin.answer(&["no"]);
-    assert_eq!(plugin.job("settings.set", json!({"enabled": true, "everyHours": 12, "keep": 2}))["message"], "Nothing was changed.");
-    assert_eq!(plugin.data("settings.get", json!({}))["keep"], 10);
-    assert!(plugin.asked().contains("Keep 2 of each"), "{}", plugin.asked());
-
-    plugin.answer(&["no"]);
-    assert_eq!(plugin.job("settings.set", json!({"enabled": false, "everyHours": 12, "keep": 10}))["state"], "failed");
-    assert_eq!(plugin.data("settings.get", json!({}))["enabled"], true);
-
-    let asked = plugin.asked();
-    assert_eq!(plugin.job("settings.set", json!({"enabled": true, "everyHours": 12, "keep": 10}))["state"], "done");
-    assert_eq!(plugin.asked(), asked, "nothing changed, so nothing to ask");
+    assert_eq!(plugin.job("settings.set", json!({"enabled": false, "everyHours": 9999, "keep": 0}))["state"], "done");
+    assert_eq!(plugin.data("settings.get", json!({})), json!({"enabled": false, "everyHours": 720, "keep": 1}));
+    assert_eq!(plugin.asked(), "", "no native confirm popups opened");
 }
 
 #[test]
@@ -901,7 +904,7 @@ fn a_list_of_backups_comes_in_pages() {
 }
 
 #[test]
-fn deleting_is_asked_and_names_what_goes() {
+fn deleting_removes_backup_and_sidecar_without_native_popup() {
     let mut plugin = Plugin::start();
     let id = "0123456789abcdef/app-a1-00000000/20261031T000000000Z";
     let folder = plugin.data_dir().join("backups").join("0123456789abcdef").join("app-a1-00000000");
@@ -909,21 +912,15 @@ fn deleting_is_asked_and_names_what_goes() {
     std::fs::write(folder.join("20261031T000000000Z.flbk"), b"sealed").unwrap();
     std::fs::write(folder.join("20261031T000000000Z.json"), json!({"name": "Bookings", "sourceId": "a1"}).to_string()).unwrap();
 
-    plugin.answer(&["no"]);
-    assert_eq!(plugin.job("backup.delete", json!({"id": id}))["message"], "Nothing was changed.");
-    assert!(plugin.asked().contains("Bookings"), "{}", plugin.asked());
-    assert_eq!(plugin.data("backups.list", json!({}))["total"], 1);
-
-    plugin.answer(&["yes"]);
     assert_eq!(plugin.job("backup.delete", json!({"id": id}))["state"], "done");
     assert_eq!(plugin.data("backups.list", json!({}))["total"], 0);
     assert!(!folder.join("20261031T000000000Z.json").exists());
+    assert_eq!(plugin.asked(), "", "no native confirm popup opened");
 }
 
 #[test]
 fn a_plain_copy_goes_where_the_window_says() {
     let mut plugin = Plugin::start();
-    plugin.answer(&["yes"]);
     assert_eq!(plugin.job("key.recover", json!({"words": WORDS}))["state"], "done");
 
     // Not sealed to this key, so nothing is written where the person chose.
@@ -952,20 +949,15 @@ fn linked(plugin: &Plugin) {
 }
 
 #[test]
-fn forgetting_is_asked_and_still_forgets_when_the_server_is_gone() {
+fn forgetting_still_forgets_when_the_server_is_gone() {
     let mut plugin = Plugin::start();
     linked(&plugin);
 
-    plugin.answer(&["no"]);
-    assert_eq!(plugin.job("link.forget", json!({}))["message"], "Nothing was changed.");
-    assert!(plugin.asked().contains("http://127.0.0.1:9 (owner@example.test)"), "{}", plugin.asked());
-    assert_eq!(plugin.data("link.get", json!({}))["linked"], true);
-
-    plugin.answer(&["yes"]);
     let job = plugin.job("link.forget", json!({}));
     assert_eq!(job["result"]["endedAtServer"], false, "the page then says where to finish the job: {job}");
-    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false}));
+    assert_eq!(plugin.data("link.get", json!({})), json!({"linked": false, "pendingOffer": null}));
     assert!(!plugin.data_dir().join("link.json").exists());
+    assert_eq!(plugin.asked(), "", "no native confirm popup opened");
 }
 
 #[test]
@@ -979,10 +971,9 @@ fn a_second_link_is_refused_until_the_first_is_forgotten() {
 }
 
 #[test]
-fn restoring_names_where_it_goes_and_another_accounts_backup_is_asked_about_twice() {
+fn restoring_another_accounts_backup_requires_explicit_opt_in() {
     let mut plugin = Plugin::start();
     linked(&plugin);
-    plugin.answer(&["yes"]);
     assert_eq!(plugin.job("key.recover", json!({"words": WORDS}))["state"], "done");
     let id = "0123456789abcdef/app-a1-00000000/20261031T000000000Z";
     let folder = plugin.data_dir().join("backups").join("0123456789abcdef").join("app-a1-00000000");
@@ -990,14 +981,15 @@ fn restoring_names_where_it_goes_and_another_accounts_backup_is_asked_about_twic
     std::fs::write(folder.join("20261031T000000000Z.flbk"), b"sealed").unwrap();
     std::fs::write(folder.join("20261031T000000000Z.json"), json!({"name": "Bookings", "sourceId": "a1", "server": "https://other.example", "accountEmail": "else@example.test"}).to_string()).unwrap();
 
-    plugin.answer(&["no"]);
-    assert_eq!(plugin.job("backup.restore", json!({"id": id}))["message"], "Nothing was changed.");
-    assert!(plugin.asked().contains("http://127.0.0.1:9 (owner@example.test)"), "{}", plugin.asked());
-    assert!(!plugin.asked().contains("another account"), "no second window after a no");
+    let blocked = plugin.job("backup.restore", json!({"id": id}));
+    assert_eq!(blocked["state"], "failed");
+    assert!(blocked["message"].as_str().unwrap().contains("another account"), "{blocked}");
 
-    plugin.answer(&["yes", "no"]);
-    assert_eq!(plugin.job("backup.restore", json!({"id": id}))["message"], "Nothing was changed.");
-    assert!(plugin.asked().contains("https://other.example (else@example.test)"), "{}", plugin.asked());
+    // With allowOtherAccount: true, it proceeds to opening the sealed file (which fails here since bytes are dummy).
+    let opted = plugin.job("backup.restore", json!({"id": id, "allowOtherAccount": true}));
+    assert_eq!(opted["state"], "failed");
+    assert!(!opted["message"].as_str().unwrap().contains("another account"), "{opted}");
+    assert_eq!(plugin.asked(), "", "no native confirm popups opened");
 }
 
 fn a_backup_in(folder: &Path) -> String {
@@ -1035,7 +1027,7 @@ fn backups_move_to_a_folder_only_the_person_can_name() {
 }
 
 #[test]
-fn moving_back_is_asked_about_because_an_uninstall_would_take_them() {
+fn moving_back_to_plugin_folder_works_without_native_popup() {
     let mut plugin = Plugin::start();
     let id = a_backup_in(&plugin.data_dir().join("backups"));
     let chosen = plugin.folder.join("mine");
@@ -1043,12 +1035,6 @@ fn moving_back_is_asked_about_because_an_uninstall_would_take_them() {
     plugin.answer(&[&format!("folder {}", chosen.display())]);
     assert_eq!(plugin.job("backups.move", json!({"to": "chosen"}))["state"], "done");
 
-    plugin.answer(&["no"]);
-    assert_eq!(plugin.job("backups.move", json!({"to": "plugin"}))["message"], "Nothing was changed.");
-    assert!(plugin.asked().contains("Uninstalling the plugin deletes"), "{}", plugin.asked());
-    assert!(chosen.join("FormLogic Backups").join(&id).with_extension("flbk").is_file());
-
-    plugin.answer(&["yes"]);
     assert_eq!(plugin.job("backups.move", json!({"to": "plugin"}))["state"], "done");
     assert!(plugin.data_dir().join("backups").join(&id).with_extension("flbk").is_file());
     assert!(plugin.data("backups.list", json!({}))["folder"].is_null());
@@ -1067,7 +1053,6 @@ fn a_folder_inside_the_plugins_own_is_refused_and_a_gone_drive_stops_a_run() {
     plugin.answer(&[&format!("folder {}", chosen.display())]);
     assert_eq!(plugin.job("backups.move", json!({"to": "chosen"}))["state"], "done");
     linked(&plugin);
-    plugin.answer(&["yes"]);
     assert_eq!(plugin.job("key.recover", json!({"words": WORDS}))["state"], "done");
     std::fs::remove_dir_all(&chosen).unwrap();
 
@@ -1076,4 +1061,38 @@ fn a_folder_inside_the_plugins_own_is_refused_and_a_gone_drive_stops_a_run() {
     assert_eq!(status["state"], "folder-missing");
     let run = plugin.job("backup.run", json!({}));
     assert!(run["result"]["stopped"].as_str().unwrap().contains("isn't there"), "it stops before asking FormLogic for anything: {run}");
+}
+
+#[test]
+fn backup_verify_checks_sealed_integrity_without_writing_plaintext() {
+    let mut plugin = Plugin::start();
+    assert_eq!(plugin.job("key.recover", json!({"words": WORDS}))["state"], "done");
+
+    let id = "0123456789abcdef/app-a1/20261031T000000000Z";
+    let folder = plugin.data_dir().join("backups").join("0123456789abcdef").join("app-a1");
+    std::fs::create_dir_all(&folder).unwrap();
+    // Write a corrupt payload — verify must reject cleanly with no dialog opened.
+    std::fs::write(folder.join("20261031T000000000Z.flbk"), b"not a valid FLBK1 file").unwrap();
+
+    let bad = plugin.job("backup.verify", json!({"id": id}));
+    assert_eq!(bad["state"], "failed");
+    assert!(bad["message"].as_str().unwrap().contains("not a sealed backup"), "{bad}");
+    assert_eq!(plugin.asked(), "", "verify opens no native window");
+
+    // Listing reports aggregate totalBytes too.
+    let listed = plugin.data("backups.list", json!({}));
+    assert_eq!(listed["total"], 1);
+    assert_eq!(listed["totalBytes"], 22);
+}
+
+#[test]
+fn restore_without_a_key_fails_before_opening_a_dialog() {
+    let mut plugin = Plugin::start();
+    linked(&plugin);
+    let id = a_backup_in(&plugin.data_dir().join("backups"));
+
+    let job = plugin.job("backup.restore", json!({"id": id}));
+    assert_eq!(job["state"], "failed");
+    assert!(job["message"].as_str().unwrap().contains("twelve words"), "{job}");
+    assert_eq!(plugin.asked(), "", "no dialog opened when key is missing");
 }

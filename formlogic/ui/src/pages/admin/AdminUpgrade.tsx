@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, Database, DownloadCloud, History, Package, UploadCloud } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AlertTriangle, Database, DownloadCloud, ExternalLink, History, Package, UploadCloud } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { Panel } from '../../components/ui/Panel';
+import { invalidateRuntimeExtensionsConfigCache } from '../../lib/runtimeExtensionsConfig';
 import { api, type AdminOfficialRelease, type AdminUpgradeStatus } from '../../lib/api';
 import { reloadOntoNewRelease } from '../../lib/newRelease';
 import { formatDateTimeInZone, useAdminTimezone } from '../../lib/timezone';
@@ -29,14 +31,27 @@ export function AdminUpgrade() {
   const [restoreDbId, setRestoreDbId] = useState<string | null>(null);
   const [journal, setJournal] = useState<string[] | null>(null);
   const [upgradedTo, setUpgradedTo] = useState<string | null>(null);
+  const [syncExtensions, setSyncExtensions] = useState<boolean>(false);
+  const [syncExtensionsTouched, setSyncExtensionsTouched] = useState<boolean>(false);
+  const [acceptExtensionLicense, setAcceptExtensionLicense] = useState<boolean>(false);
 
   const [loadError, setLoadError] = useState<string | null>(null);
   const load = useCallback(() => {
     api.adminUpgradeStatus().then((r) => {
-      if (r.data) { setStatus(r.data); setLoadError(null); }
+      if (r.data) {
+        setStatus(r.data);
+        if (!syncExtensionsTouched && r.data.extensions) {
+          setSyncExtensions(
+            r.data.extensions.installedCount > 0 &&
+              r.data.extensions.licenseAccepted &&
+              r.data.extensions.autoUpdateOnUpgrade
+          );
+        }
+        setLoadError(null);
+      }
       else { setLoadError(r.error || 'Could not load the upgrade status'); }
     });
-  }, []);
+  }, [syncExtensionsTouched]);
   useEffect(() => { load(); }, [load]);
 
   const upload = async (file: File) => {
@@ -82,11 +97,21 @@ export function AdminUpgrade() {
     setJournal(null);
     // Bind the apply to the exact reviewed package (id + digest) so a
     // concurrent re-stage 409s instead of silently applying other bytes.
-    const r = await api.adminUpgradeApply(staged.packageId, staged.digest, false, staged.isDowngrade);
+    const ext = status.extensions;
+    const extOpts = ext?.supported
+      ? {
+          syncExtensions,
+          ...(syncExtensions && !ext.licenseAccepted ? { acceptExtensionLicense } : {}),
+        }
+      : undefined;
+    const r = extOpts
+      ? await api.adminUpgradeApply(staged.packageId, staged.digest, false, staged.isDowngrade, extOpts)
+      : await api.adminUpgradeApply(staged.packageId, staged.digest, false, staged.isDowngrade);
     setApplying(false);
     if (r.error || !r.data) {
       toast.error('Upgrade failed', r.error || 'Unexpected empty server response.');
     } else {
+      invalidateRuntimeExtensionsConfigCache();
       setJournal(r.data.journal);
       setUpgradedTo(r.data.toVersion);
       toast.success(`Upgraded to v${r.data.toVersion}`, 'Reload to load the new interface cleanly.');
@@ -153,6 +178,22 @@ export function AdminUpgrade() {
             then let you review it before installing. Installation automatically backs up your database and code.
             Your settings, uploads and app databases are preserved.
           </p>
+          {status.extensions && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800/60">
+              <span className="text-gray-700 dark:text-slate-300">
+                <strong>ZIPP Runtime Extensions:</strong>{' '}
+                {status.extensions.installedCount > 0
+                  ? `${status.extensions.installedCount} installed (${status.extensions.installedRuntimes.join(', ')})`
+                  : 'Not installed (Apache-2.0 core only)'}
+              </span>
+              <Link
+                to="/admin/platform#runtime-licenses"
+                className="font-medium text-primary-600 hover:underline dark:text-primary-400"
+              >
+                Manage extensions
+              </Link>
+            </div>
+          )}
           <Button variant="outline" size="sm" onClick={() => void checkForUpdates()} isLoading={checking}
             disabled={uploading || applying} leftIcon={<DownloadCloud className="h-4 w-4" />}>
             {checking ? 'Checking GitHub…' : 'Check for updates'}
@@ -203,8 +244,68 @@ export function AdminUpgrade() {
                   <AlertTriangle className="h-4 w-4 flex-none" /> This package is OLDER than the running version.
                 </p>
               )}
+              {status.extensions?.supported && (
+                <div className="space-y-2 rounded-lg border border-gray-200 bg-white/80 p-2.5 text-xs dark:border-slate-700 dark:bg-slate-900/60">
+                  <label className="flex cursor-pointer items-start gap-2 text-gray-800 dark:text-slate-200">
+                    <input
+                      type="checkbox"
+                      checked={syncExtensions}
+                      onChange={(e) => {
+                        setSyncExtensionsTouched(true);
+                        setSyncExtensions(e.target.checked);
+                      }}
+                      className="mt-0.5"
+                    />
+                    <span>
+                      {status.extensions.installedCount > 0 && status.extensions.licenseAccepted
+                        ? `Also refresh installed ZIPP Runtime Extensions (${status.extensions.installedRuntimes.join(', ')}) from GitHub`
+                        : 'Also install ZIPP Runtime Extensions (Flash, .NET, Android, Office, BI) from f2i-com/zipp-extensions'}
+                    </span>
+                  </label>
+                  {syncExtensions && !status.extensions.licenseAccepted && (
+                    <div className="space-y-1.5 rounded-md border border-amber-300 bg-amber-50/70 p-2 text-xs text-gray-900 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-slate-100">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span>
+                          <strong>{status.extensions.license.identifier}</strong> v{status.extensions.license.version} ·{' '}
+                          {status.extensions.license.licensor} (ABN {status.extensions.license.abn})
+                        </span>
+                        <a
+                          href={status.extensions.license.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-medium text-primary-600 hover:underline dark:text-primary-400"
+                        >
+                          Read licence <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                      <label className="flex cursor-pointer items-start gap-2">
+                        <input
+                          type="checkbox"
+                          checked={acceptExtensionLicense}
+                          onChange={(e) => setAcceptExtensionLicense(e.target.checked)}
+                          className="mt-0.5"
+                        />
+                        <span>
+                          I have read and accept {status.extensions.license.identifier} v{status.extensions.license.version} and confirm authority to accept it for this installation.
+                        </span>
+                      </label>
+                    </div>
+                  )}
+                </div>
+              )}
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" onClick={() => setConfirmApply(true)} isLoading={applying} disabled={!status.layout.supported || uploading || checking} leftIcon={<Package className="h-4 w-4" />}>
+                <Button
+                  size="sm"
+                  onClick={() => setConfirmApply(true)}
+                  isLoading={applying}
+                  disabled={
+                    !status.layout.supported ||
+                    uploading ||
+                    checking ||
+                    Boolean(status.extensions?.supported && syncExtensions && !status.extensions.licenseAccepted && !acceptExtensionLicense)
+                  }
+                  leftIcon={<Package className="h-4 w-4" />}
+                >
                   {applying ? 'Applying…' : `Install v${status.staged.version}`}
                 </Button>
                 <Button size="sm" variant="outline" disabled={uploading || applying} onClick={async () => { const result = await api.adminUpgradeDiscard(); if (result.error) toast.error('Could not discard package', result.error); load(); }}>Discard</Button>

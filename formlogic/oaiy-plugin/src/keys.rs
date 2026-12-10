@@ -97,9 +97,18 @@ pub fn save_recovered(root: &Path, key: &SecretKey, backups: &[PathBuf]) -> Resu
     save(root, key)
 }
 
+/// Saves a newly generated key when this computer does not have one yet.
+pub fn save_new(root: &Path, key: &SecretKey) -> Result<(), String> {
+    if exists(root) {
+        return Err("This computer already has a backup key.".to_string());
+    }
+    save(root, key)
+}
+
 /// The key the words make, saved here. Words that fail their checksum change nothing. Their
 /// checksum is only four bits, so one mistyped word can pass it: when there are backups here the
 /// key must open one of them, or nothing changes.
+#[cfg(test)]
 pub fn recover(root: &Path, words: &str, backups: &[PathBuf]) -> Result<SecretKey, String> {
     let key = derive_from_words(words)?;
     save_recovered(root, &key, backups)?;

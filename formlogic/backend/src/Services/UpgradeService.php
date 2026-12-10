@@ -34,8 +34,10 @@ class UpgradeService
 
     /** Web-root entries never touched when applying the zip-root files (the api
      *  dir is handled by the api-side copy; on dev machines webRoot/api is a junction).
-     *  `.well-known` is operator data (ACME challenges etc.) — never managed. */
-    private const PROTECTED_WEB_PATHS = ['api', '.well-known'];
+     *  `.well-known` is operator data (ACME challenges etc.) — never managed.
+     *  `extensions` holds operator-installed proprietary ZIPP Runtime Extensions
+     *  fetched from f2i-com/zipp-extensions after licence acceptance. */
+    private const PROTECTED_WEB_PATHS = ['api', '.well-known', 'extensions'];
 
     /** Package files that live OUTSIDE the manifest inventory (the manifest
      *  cannot list itself; the signature envelope signs the manifest bytes). */
@@ -78,6 +80,7 @@ class UpgradeService
         ?bool $allowUnsigned = null,
         ?bool $isProduction = null,
         private ?GitHubReleaseService $githubReleases = null,
+        private ?ZippExtensionInstallerService $extensionInstaller = null,
     ) {
         $this->pdo = $mysql->getConnection();
         $keyB64 = $releasePublicKeyB64 ?? (string) ($_ENV['UPGRADE_RELEASE_PUBKEY'] ?? '');
@@ -158,7 +161,17 @@ class UpgradeService
             'backups' => $this->listBackups(),
             'history' => $this->history(),
             'maintenance' => $this->maintenance->status(),
+            'extensions' => $this->extensions()->upgradeSummary(),
         ];
+    }
+
+    private function extensions(): ZippExtensionInstallerService
+    {
+        if ($this->extensionInstaller === null) {
+            $layout = $this->layout();
+            $this->extensionInstaller = new ZippExtensionInstallerService($this->apiRoot, $layout['webRoot']);
+        }
+        return $this->extensionInstaller;
     }
 
     private function github(): GitHubReleaseService
@@ -547,10 +560,14 @@ class UpgradeService
      *
      * @throws \RuntimeException with the journal context on failure
      */
-    public function apply(string $actingUserId, bool $keepMaintenanceOn = false, ?string $packageId = null, ?string $expectedDigest = null, bool $allowDowngrade = false): array
+    /**
+     * @param array{syncExtensions?:?bool,acceptExtensionLicense?:bool,extensionRuntimes?:?list<string>} $extensionOptions
+     * @throws \RuntimeException with the journal context on failure
+     */
+    public function apply(string $actingUserId, bool $keepMaintenanceOn = false, ?string $packageId = null, ?string $expectedDigest = null, bool $allowDowngrade = false, array $extensionOptions = []): array
     {
         @set_time_limit(600);
-        return $this->withUpgradeLock(function () use ($actingUserId, $keepMaintenanceOn, $packageId, $expectedDigest, $allowDowngrade): array {
+        return $this->withUpgradeLock(function () use ($actingUserId, $keepMaintenanceOn, $packageId, $expectedDigest, $allowDowngrade, $extensionOptions): array {
             $staged = $this->stagedInfo();
             if ($staged === null) {
                 throw new \RuntimeException('No validated package is staged — upload one first');
@@ -676,6 +693,46 @@ class UpgradeService
                     $journal[] = 'Maintenance mode left ON (turn it off from the Maintenance tab)';
                 }
                 $journal[] = 'Schema migrations will run automatically on the next request';
+
+                // 6. Optional/automatic ZIPP Runtime Extensions refresh (non-fatal: a transient
+                //    GitHub outage never leaves a completed FormLogic upgrade in maintenance mode).
+                $syncExtensions = $extensionOptions['syncExtensions'] ?? null;
+                $acceptExtLicense = ($extensionOptions['acceptExtensionLicense'] ?? false) === true;
+                $extRuntimes = isset($extensionOptions['extensionRuntimes']) && is_array($extensionOptions['extensionRuntimes'])
+                    ? array_values($extensionOptions['extensionRuntimes'])
+                    : null;
+                if ($syncExtensions !== false) {
+                    try {
+                        $installer = $this->extensions();
+                        if ($syncExtensions === true && $acceptExtLicense) {
+                            $extRes = $installer->install(
+                                $extRuntimes,
+                                true,
+                                true,
+                                $actingUserId,
+                                'admin-upgrade'
+                            );
+                            $labels = array_map(
+                                static fn (array $r): string => "{$r['runtimeId']} {$r['version']}",
+                                $extRes['installed']
+                            );
+                            $journal[] = 'ZIPP Runtime Extensions installed/updated (' . implode(', ', $labels) . ')';
+                        } else {
+                            $extRes = $installer->refreshInstalledIfAccepted($actingUserId, $syncExtensions === true);
+                            if (($extRes['skipped'] ?? true) === false) {
+                                $labels = array_map(
+                                    static fn (array $r): string => "{$r['runtimeId']} {$r['version']}",
+                                    $extRes['updated'] ?? []
+                                );
+                                $journal[] = 'ZIPP Runtime Extensions refreshed (' . implode(', ', $labels) . ')';
+                            } elseif ($syncExtensions === true) {
+                                $journal[] = 'ZIPP Runtime Extensions skipped: ' . ($extRes['reason'] ?? 'not installed');
+                            }
+                        }
+                    } catch (\Throwable $extErr) {
+                        $journal[] = 'ZIPP Runtime Extensions refresh deferred (' . $extErr->getMessage() . ') — retry from Admin → Platform → Runtime extensions';
+                    }
+                }
 
                 return [
                     'ok' => true,

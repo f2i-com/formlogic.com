@@ -7,7 +7,6 @@ use std::process::{Command, Output};
 
 pub const CAN_ASK: bool = true;
 
-const TITLE: &str = "FormLogic Backups";
 /// How `osascript` says the person cancelled, as against anything else going wrong.
 const CANCELLED: &str = "-128";
 /// UTF-8. OAIY's environment for a plugin leaves this out, and without it the script and what comes
@@ -39,27 +38,6 @@ fn finished(output: &Output) -> Result<bool, String> {
     } else {
         Err(format!("Could not show a window: {}", said.trim()))
     }
-}
-
-fn ask(text: &str, yes: &str) -> Result<bool, String> {
-    let script = format!(
-        "activate\ndisplay dialog {} with title {} buttons {{\"Cancel\", {}}} default button \"Cancel\" cancel button \"Cancel\" with icon caution\n",
-        quoted(text),
-        quoted(TITLE),
-        quoted(yes),
-    );
-    finished(&run(&script)?)
-}
-
-pub fn confirm(text: &str) -> Result<bool, String> {
-    ask(text, "Continue")
-}
-
-pub fn show_words(words: &str) -> Result<bool, String> {
-    ask(
-        &format!("Write these twelve words down and keep them safe.\n\n{words}\n\nThey are the only way to open your backups on another computer. They won't be shown again, and they are not saved anywhere."),
-        "I have written them down",
-    )
 }
 
 pub fn save_as(prompt: &str, name: &str) -> Result<Option<PathBuf>, String> {

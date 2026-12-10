@@ -95,29 +95,54 @@ export default defineConfig(({ mode }) => {
     ? undefined
     : env.VITE_API_PROXY_TARGET || (mode === 'development' ? 'http://127.0.0.1:8080' : undefined)
   return {
-  server: apiProxyTarget ? {
-    proxy: { '/api': { target: apiProxyTarget, changeOrigin: false, cookieDomainRewrite: '' } },
-  } : undefined,
+  server: {
+    watch: { ignored: ['**/public/extensions/**'] },
+    ...(apiProxyTarget ? {
+      proxy: { '/api': { target: apiProxyTarget, changeOrigin: false, cookieDomainRewrite: '' } },
+    } : {}),
+  },
   plugins: [
     react(),
     { name: 'hosted-runtime-cors', configureServer(server) {
       const publicDir = resolvePath(fileURLToPath(new URL('./public', import.meta.url)));
       server.middlewares.use((req, res, next) => {
         const pathname = req.url?.split('?')[0] ?? '';
-        if (pathname.startsWith('/hosted-runtime/')) res.setHeader('Access-Control-Allow-Origin', '*');
-        // Mirror production .htaccess: missing files under /hosted-runtime/ or /app-editors/
-        // must answer 404 rather than falling through to Vite's SPA index.html (which makes
-        // missing .wasm/.glue.js files fail with cryptic WebAssembly magic-word or CSP errors).
-        if (pathname.startsWith('/hosted-runtime/') || pathname.startsWith('/app-editors/')) {
+        if (pathname.startsWith('/hosted-runtime/') || pathname.startsWith('/extensions/')) res.setHeader('Access-Control-Allow-Origin', '*');
+        // Mirror production .htaccess: missing files under /hosted-runtime/, /extensions/, or
+        // /app-editors/ must answer 404 rather than falling through to Vite's SPA index.html
+        // (which makes missing .wasm/.glue.js/catalogue.json files fail with cryptic errors).
+        if (pathname.startsWith('/hosted-runtime/') || pathname.startsWith('/extensions/') || pathname.startsWith('/app-editors/')) {
           let decoded: string;
           try { decoded = decodeURIComponent(pathname.slice(1)); } catch { res.statusCode = 400; res.end('Bad Request'); return; }
           const candidate = resolvePath(publicDir, decoded.endsWith('/') ? `${decoded}index.html` : decoded);
           if (!candidate.startsWith(publicDir + pathSep)) { res.statusCode = 403; res.end('Forbidden'); return; }
-          const exists = existsSync(candidate) && (statSync(candidate).isFile() || existsSync(resolvePath(candidate, 'index.html')));
+          const isFile = existsSync(candidate) && statSync(candidate).isFile();
+          const exists = isFile || (existsSync(candidate) && existsSync(resolvePath(candidate, 'index.html')));
           if (!exists) {
             res.statusCode = 404;
             res.setHeader('Content-Type', 'text/plain; charset=utf-8');
             res.end(`Not Found: ${pathname}`);
+            return;
+          }
+          // Serve /extensions/* directly from disk so runtime-installed packs (and paths excluded
+          // from server.watch.ignored) never fall through Vite's publicFiles cache to index.html.
+          if (pathname.startsWith('/extensions/') && isFile) {
+            const lower = candidate.toLowerCase();
+            const contentType = lower.endsWith('.json')
+              ? 'application/json; charset=utf-8'
+              : lower.endsWith('.js') || lower.endsWith('.mjs')
+                ? 'text/javascript; charset=utf-8'
+                : lower.endsWith('.wasm')
+                  ? 'application/wasm'
+                  : lower.endsWith('.css')
+                    ? 'text/css; charset=utf-8'
+                    : lower.endsWith('.txt') || lower.endsWith('.md') || lower.endsWith('.d.ts')
+                      ? 'text/plain; charset=utf-8'
+                      : 'application/octet-stream';
+            res.setHeader('Content-Type', contentType);
+            res.setHeader('X-Content-Type-Options', 'nosniff');
+            res.setHeader('Cache-Control', 'no-cache');
+            res.end(readFileSync(candidate));
             return;
           }
         }
@@ -204,6 +229,7 @@ export default defineConfig(({ mode }) => {
         globIgnores: [
           'bot/**',
           'hosted-runtime/**',
+          'extensions/**',
           // The site's ZIPP folder: a frame's and an editor's, fetched on their own.
           'zipp/**',
           'app-editors/**',
@@ -226,7 +252,7 @@ export default defineConfig(({ mode }) => {
         // shell now that scope is '/'.
         // Public forms have a route of their own below: this fallback would answer
         // them from the precache even online, and an embed needs the network's headers.
-        navigateFallbackAllowlist: [/^\/(?!api\/|app-editors\/|form\/|hosted-runtime\/|zipp\/|screen-host\.html|\.well-known\/|manifest\.json$|robots\.txt$|sitemap\.xml$)/i],
+        navigateFallbackAllowlist: [/^\/(?!api\/|app-editors\/|extensions\/|form\/|hosted-runtime\/|zipp\/|screen-host\.html|\.well-known\/|manifest\.json$|robots\.txt$|sitemap\.xml$)/i],
 
         runtimeCaching: [
           // SECURITY: authenticated, tenant-scoped GET responses (/api/app/{slug},

@@ -43,6 +43,10 @@ formlogic/backend/storage/booking-test/
 
 /formlogic/ui/public/app-editors/
 /formlogic/ui/public/.app-editors-*/
+# Optional proprietary ZIPP Runtime Extension packs installed after licence acceptance
+# (https://github.com/f2i-com/zipp-extensions); never committed to the Apache-2.0 repository.
+/formlogic/ui/public/extensions/
+/formlogic/ui/public/.extensions-*/
 
 # Generated browser engine (the installed Softn release's zipp/ tree, with its
 # staging and .previous siblings); scripts/engine-provenance-guard.mjs fails on

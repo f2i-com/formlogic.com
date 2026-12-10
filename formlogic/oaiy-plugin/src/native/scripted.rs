@@ -38,16 +38,6 @@ fn next_answer() -> Result<String, String> {
     Ok(answer)
 }
 
-pub fn confirm(text: &str) -> Result<bool, String> {
-    note("asked.txt", text)?;
-    Ok(next_answer()? == "yes")
-}
-
-pub fn show_words(words: &str) -> Result<bool, String> {
-    note("asked.txt", &format!("WORDS {words}"))?;
-    Ok(next_answer()? == "yes")
-}
-
 pub fn save_as(prompt: &str, name: &str) -> Result<Option<PathBuf>, String> {
     note("asked.txt", &format!("SAVE {prompt} {name}"))?;
     Ok(next_answer()?.strip_prefix("save ").map(PathBuf::from))

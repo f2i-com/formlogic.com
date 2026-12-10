@@ -112,6 +112,15 @@ impl Jobs {
     pub fn get(&self, id: &str) -> Option<Job> {
         self.0.lock().ok()?.jobs.get(id).cloned()
     }
+
+    /// Removes a finished job from memory (used to purge a one-time seed response once confirmed or cancelled).
+    pub fn remove(&self, id: &str) {
+        if let Ok(mut table) = self.0.lock() {
+            table.jobs.remove(id);
+            table.by_request.retain(|_, job_id| job_id != id);
+            table.order.retain(|job_id| job_id != id);
+        }
+    }
 }
 
 #[cfg(test)]

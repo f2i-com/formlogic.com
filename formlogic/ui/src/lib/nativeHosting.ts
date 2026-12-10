@@ -136,7 +136,7 @@ export function readMediaPackBytes(buffer: ArrayBuffer): Record<string, Uint8Arr
   for (const entry of files) {
     const file = record(entry);
     const path = file?.path, offset = file?.offset, size = file?.size;
-    if (typeof path !== 'string' || !HOSTED_MEDIA.test(path) || path.includes('..') || !Number.isSafeInteger(offset) || !Number.isSafeInteger(size) || (offset as number) < 0 || (size as number) < 0) throw bad('a file in it is not one an app may have');
+    if (typeof path !== 'string' || (!HOSTED_MEDIA.test(path) && !CONTAINER_PACK_ASSET_PATH.test(path)) || path.includes('..') || !Number.isSafeInteger(offset) || !Number.isSafeInteger(size) || (offset as number) < 0 || (size as number) < 0) throw bad('a file in it is not one an app may have');
     const start = body + (offset as number), end = start + (size as number);
     if (end > bytes.length) throw bad(`${path} runs past its end`);
     assets[path] = bytes.subarray(start, end);
@@ -258,7 +258,82 @@ const PRIVATE_TREE = /^(server|backend|private)\//i;
  * the SoftN release after v0.0.52. One is bytes kept with the app, held to a media file's limits,
  * never a source file and never run by the server.
  */
-export const HOSTED_MEDIA = /^assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:png|jpe?g|gif|webp|avif|ico|bmp|svg|hdr|exr|mp3|wav|ogg|opus|aac|flac|m4a|mp4|webm|woff2?|ttf|otf|glb|gltf|obj|stl|fbx|bin|wgsl|txt|md|wasm|softn)$/i;
+export const HOSTED_MEDIA = /^assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:png|jpe?g|gif|webp|avif|ico|bmp|svg|hdr|exr|mp3|wav|ogg|opus|aac|flac|m4a|mp4|webm|woff2?|ttf|otf|glb|gltf|obj|stl|fbx|bin|wgsl|txt|md|wasm|softn|swf|zbc)$/i;
+
+/** Safe relative asset path pattern accepted in server-built media packs for v2 container & `applicationRuntime` apps. */
+const CONTAINER_PACK_ASSET_PATH = /^(?!private\/|server\/|backend\/|site\/)(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:png|jpe?g|gif|webp|avif|ico|bmp|svg|hdr|exr|mp3|wav|ogg|opus|aac|flac|m4a|mp4|webm|woff2?|ttf|otf|glb|gltf|obj|stl|fbx|bin|wgsl|txt|md|wasm|softn|swf|zbc|exe|dll|apk|dex|jar|ipa|xlsx|xlsm|xlsb|xls|mdb|accdb|bas|cls|vba|pbix|pbit|zip)$/i;
+
+const SAFE_RELATIVE_ASSET_PATH = /^(?!private\/|server\/|backend\/|site\/)(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+$/i;
+
+const CONTAINER_MEDIA_EXTENSIONS = new Set([
+  'png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'ico', 'bmp', 'svg', 'hdr', 'exr',
+  'mp3', 'wav', 'ogg', 'opus', 'aac', 'flac', 'm4a', 'mp4', 'webm',
+  'woff', 'woff2', 'ttf', 'otf', 'glb', 'gltf', 'obj', 'stl', 'fbx', 'wgsl', 'wasm', 'softn',
+  'swf', 'zbc',
+]);
+
+const CONTAINER_DECLARED_ASSET_EXTENSIONS = new Set([
+  'txt', 'md', 'bin',
+  'exe', 'dll', 'swf', 'zbc', 'apk', 'dex', 'jar', 'ipa',
+  'xlsx', 'xlsm', 'xlsb', 'xls', 'mdb', 'accdb', 'bas', 'cls', 'vba', 'pbix', 'pbit', 'zip',
+]);
+
+const EXTENSION_RUNTIME_EXTENSIONS: Readonly<Record<string, readonly string[]>> = {
+  'zipp-dotnet': ['exe', 'dll'],
+  'zipp-flash': ['swf', 'zbc'],
+  'zipp-android': ['apk', 'dex', 'jar'],
+  'zipp-ios': ['ipa'],
+  'zipp-office': ['xlsx', 'xlsm', 'xlsb', 'xls', 'mdb', 'accdb', 'bas', 'cls', 'vba'],
+  'zipp-bi': ['pbix', 'pbit', 'zip'],
+};
+
+/**
+ * Whether `path` is an allowlisted binary/media asset for either a standalone
+ * `manifest.applicationRuntime` bundle or a SoftN v2 web container bundle
+ * (`engine: 2` / `container: true`). Mirrors `NativeAppService::isExtensionRuntimeAsset`.
+ */
+export function isExtensionRuntimeAsset(path: string, manifest: Record<string, unknown> | null): boolean {
+  if (!path || path.length > 240 || path.includes('..') || !SAFE_RELATIVE_ASSET_PATH.test(path)) return false;
+  if (!manifest) return false;
+  const dot = path.lastIndexOf('.');
+  if (dot <= 0) return false;
+  const ext = path.slice(dot + 1).toLowerCase();
+
+  // 1. Standalone manifest.applicationRuntime bundle
+  const ar = record(manifest.applicationRuntime);
+  if (ar && ar.adapterApiVersion === 1 && typeof ar.id === 'string') {
+    const allowedExts = EXTENSION_RUNTIME_EXTENSIONS[ar.id];
+    const entry = ar.entry;
+    if (
+      allowedExts &&
+      allowedExts.includes(ext) &&
+      typeof entry === 'string' &&
+      entry.length > 0 &&
+      entry.length <= 240 &&
+      !entry.includes('..') &&
+      SAFE_RELATIVE_ASSET_PATH.test(entry)
+    ) {
+      if (path === entry) return true;
+      const slash = entry.lastIndexOf('/');
+      if (slash > 0 && path.startsWith(entry.slice(0, slash + 1))) return true;
+    }
+  }
+
+  // 2. SoftN v2 web container bundle: allow safe non-private media or extension-runtime payloads
+  //    explicitly declared in `manifest.files.assets` (or `manifest.icon`), e.g. FlashArcade.softn.
+  const isV2Container = manifest.engine === 2 || manifest.container === true || ar !== null;
+  if (!isV2Container) return false;
+  const icon = typeof manifest.icon === 'string' ? manifest.icon.replace(/\\/g, '/').replace(/^(?:\.\/|\/)+/, '') : null;
+  if (icon && icon === path && CONTAINER_MEDIA_EXTENSIONS.has(ext)) return true;
+  if (CONTAINER_MEDIA_EXTENSIONS.has(ext) || CONTAINER_DECLARED_ASSET_EXTENSIONS.has(ext)) {
+    const filesObj = record(manifest.files);
+    const declared = filesObj?.assets;
+    if (Array.isArray(declared)) {
+      return declared.some((item) => typeof item === 'string' && item.replace(/\\/g, '/').replace(/^(?:\.\/|\/)+/, '') === path);
+    }
+  }
+  return false;
+}
 
 /** An app a page nests, by its ending: kept under assets/ with the app's other media (HOSTED_MEDIA). */
 const NESTED_APP = /\.softn$/i;
@@ -370,6 +445,13 @@ export async function importNativeProject(file: File): Promise<NativeProjectByte
   const sourceDecoder = new TextDecoder('utf-8', { fatal: true });
   // The project's .htaccess files, whose place is decided once the manifest is read (below).
   const rules: Record<string, Uint8Array> = {};
+  // Pre-parse manifest.json so valid `applicationRuntime` guest binaries (e.g. .exe, .swf, .apk,
+  // .xlsx) declared in the manifest can be accepted alongside normal assets without weakening the
+  // strict media allowlist on ordinary apps.
+  let earlyManifest: Record<string, unknown> | null = null;
+  if (files['manifest.json']) {
+    try { earlyManifest = record(JSON.parse(sourceDecoder.decode(files['manifest.json']))); } catch { earlyManifest = null; }
+  }
   // The server's limits, read here first so a file it would refuse makes no app.
   let total = 0;
   for (const [path, bytes] of Object.entries(files)) {
@@ -389,9 +471,9 @@ export async function importNativeProject(file: File): Promise<NativeProjectByte
       } catch {
         throw new Error(`${path} is not UTF-8 text. Save the source file as UTF-8 and import it again.`);
       }
-    } else if (path.startsWith('assets/')) {
+    } else if (path.startsWith('assets/') || isExtensionRuntimeAsset(path, earlyManifest)) {
       if (path.includes('..')) throw new Error(`${path}: this host keeps file names without two dots together. Rename it and try again.`);
-      if (!HOSTED_MEDIA.test(path)) throw new Error(`${path} cannot be hosted with this app: its media can be pictures (PNG, JPEG, GIF, WebP, AVIF, ICO, BMP, SVG, HDR, EXR), sound (MP3, WAV, Ogg, Opus, AAC, FLAC, M4A), video (MP4, WebM), fonts (WOFF, WOFF2, TTF, OTF), 3D models (glTF, GLB, BIN, OBJ, STL, FBX), WebAssembly modules (WASM), apps its page nests (SOFTN), and WGSL, text and Markdown files.`);
+      if (!HOSTED_MEDIA.test(path) && !isExtensionRuntimeAsset(path, earlyManifest)) throw new Error(`${path} cannot be hosted with this app: its media can be pictures (PNG, JPEG, GIF, WebP, AVIF, ICO, BMP, SVG, HDR, EXR), sound (MP3, WAV, Ogg, Opus, AAC, FLAC, M4A), video (MP4, WebM), fonts (WOFF, WOFF2, TTF, OTF), 3D models (glTF, GLB, BIN, OBJ, STL, FBX), WebAssembly modules (WASM), Flash movies (SWF, ZBC), apps its page nests (SOFTN), and WGSL, text and Markdown files.`);
       if (bytes.length > NATIVE_LIMITS.mediaFileBytes) throw new Error(`${path} is larger than this host keeps (${NATIVE_LIMITS.mediaFileBytes / 1024 / 1024} MB per media file).`);
       let binary = '';
       for (let offset=0;offset<bytes.length;offset+=8192) binary += String.fromCharCode(...bytes.subarray(offset,offset+8192));

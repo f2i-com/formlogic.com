@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalS
 import { AppSplash } from "./AppSplash";
 import { readLook, type NativeLook } from "../../lib/appLook";
 import { api } from "../../lib/api";
+import { loadRuntimeExtensionsConfig } from "../../lib/runtimeExtensionsConfig";
 import { workspaceBridge } from "../../lib/softn/workspaceBridge";
 import { NATIVE_PROTOCOL } from "../../lib/softn/protocol";
 import { engineIdentity, engineNeedsBytes, getEngineBytes, hostZippFiles } from "../../lib/formlogic/zipp-bytes";
@@ -179,6 +180,7 @@ export function HostedAppFrame({
   onPlace,
   onProblem,
   onConsole,
+  showExtensionLicenseNotice = false,
 }: {
   /**
    * Where in the app to start, when the page that shows it knows (its address names a place in
@@ -235,6 +237,8 @@ export function HostedAppFrame({
    * when this frame goes (`gone`), so nothing stays open for a frame that is no longer there.
    */
   host?: NativeHost;
+  /** Only show proprietary ZIPP runtime extension licence notice banner in editor/studio previews, never to end users. */
+  showExtensionLicenseNotice?: boolean;
   /** The app IS the page: no card around it, and no minimum height to overflow a short screen. */
   bare?: boolean;
   /**
@@ -630,6 +634,10 @@ export function HostedAppFrame({
           return;
         }
       }
+      if (!isCurrentMount() || expired) return;
+      const extConfig = webContainer && typeof api.getRuntimeExtensionsConfig === "function"
+        ? await loadRuntimeExtensionsConfig()
+        : null;
       if (!isCurrentMount() || expired) return;
       const acknowledgedStorage = !!storage && event.data.storageProtocol === 1;
       let savedStorage: Record<string, string> | undefined;
@@ -1031,6 +1039,23 @@ export function HostedAppFrame({
           engine: chosen,
           ...(webContainer ? { python: !engineId || engineId === "zipp-web-python" } : {}),
           ...(webContainer && mountNative?.containerBackend === "host" ? { containerBackend: "host" } : {}),
+          ...(webContainer && extConfig?.installed
+            ? {
+                extensionRuntime: {
+                  catalogueUrl: extConfig.catalogueUrl || "/extensions/catalogue.json",
+                  usageMode: "commercial-production",
+                  hostname: window.location.hostname,
+                  allowExperimental: extConfig.allowExperimental === true,
+                  preAcceptedLicense: extConfig.preAcceptedLicense === true,
+                  requireLicenseAcceptance: extConfig.preAcceptedLicense !== true,
+                  showLicenseNotice: showExtensionLicenseNotice,
+                  ...(extConfig.entitlementToken ? { entitlementToken: extConfig.entitlementToken } : {}),
+                  ...(extConfig.trustedEntitlementKeys && extConfig.trustedEntitlementKeys.length > 0
+                    ? { trustedEntitlementKeys: extConfig.trustedEntitlementKeys }
+                    : {}),
+                },
+              }
+            : {}),
           // Clone the public bytes; never transfer/detach the page's cache. The key is ABSENT,
           // not undefined, for an engine that needs none: a structured clone carries an explicit
           // undefined across, and the host document must not be sent an engine field at all.
@@ -1068,7 +1093,7 @@ export function HostedAppFrame({
       if (invalidateMount.current === invalidate) invalidateMount.current = null;
       if (recovery.current?.key === frameKey) recovery.current = null;
     };
-  }, [slug, mountClient, mountVersion, mountNative, webContainer, storageEpoch, engineId, engineRevision, admission, blocked, decided, frameKey, mountBase, hosted, workspaceOnly, actorRefused, hostedAdmissionId, plugin]);
+  }, [slug, mountClient, mountVersion, mountNative, webContainer, storageEpoch, engineId, engineRevision, admission, blocked, decided, frameKey, mountBase, hosted, workspaceOnly, actorRefused, hostedAdmissionId, plugin, showExtensionLicenseNotice]);
   // Forward browser Back/Forward navigation from the parent page into the running SoftN frame.
   useEffect(() => {
     if (!navigateTo || blocked || actorRefused || !port.current) return;
