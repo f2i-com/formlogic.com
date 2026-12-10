@@ -166,9 +166,9 @@ const fail = (m) => { console.error('✗ security-invariant: ' + m); process.exi
   for (const line of htaccess.split('\n')) {
     const rule = line.trim();
     if (!/^(Redirect(Match|Permanent|Temp)?|RewriteRule)\s/i.test(rule)) continue;
-    // The site's ZIPP folder is in the app frame's connect-src and script-src too (Softn v0.0.36 on).
-    if (/\/?(hosted-runtime|app-editors|zipp)\//.test(rule) && !/^RewriteRule\s+\S+\s+-\s+\[R=404,L\]$/.test(rule)) {
-      fail(`ui/public/.htaccess must not redirect or rewrite under the frame trees or the ZIPP folder: ${rule}`);
+    // The site's ZIPP folder (Softn v0.0.36+) and extensions folder (v0.0.58+) are in the app frame's connect-src and script-src too.
+    if (/\/?(hosted-runtime|app-editors|zipp|extensions)\//.test(rule) && !/^RewriteRule\s+\S+\s+-\s+\[R=404,L\]$/.test(rule)) {
+      fail(`ui/public/.htaccess must not redirect or rewrite under the frame trees, ZIPP folder, or extensions folder: ${rule}`);
     }
   }
   // A frame open across an update asks for chunks that have gone. Answered with the app shell, that

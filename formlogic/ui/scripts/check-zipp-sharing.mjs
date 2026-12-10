@@ -149,16 +149,25 @@ try {
       // whose torch package it fetches, each checked against its digest), and in script-src too.
       // From v0.0.41 it names `blob:` as well, no network either: an address the frame made from
       // bytes it holds, which an opaque origin alone can read (three.js reads a `.glb`'s pictures
-      // that way). Nothing else may join them.
+      // that way). From SoftN v0.0.58 it also names the site's static ZIPP extensions folder
+      // (`/extensions/`, opt-in runtime packs such as Flash/.NET/BI) in `connect-src` and
+      // `script-src`. Nothing else may join them.
       const runtimeDirectory = `${origin}/hosted-runtime/`;
       const zippFolder = `${origin}/zipp/`;
+      const extensionsFolder = `${origin}/extensions/`;
       for (const [document, policy] of [['index.html', index], ['host.html', host]]) {
         const sources = Object.fromEntries(policy.split(';').map(d => d.trim()).filter(Boolean).map(d => { const [name, ...rest] = d.split(/\s+/); return [name, rest]; }));
         assert.deepEqual(sources['default-src'], ["'none'"], `${document} must write default-src 'none': ${policy}`);
         assert.equal(sources['connect-src']?.[0], runtimeDirectory, `${document} must write connect-src as its runtime directory ${runtimeDirectory} first: ${policy}`);
-        assert.ok([[runtimeDirectory], [runtimeDirectory, 'data:'], [runtimeDirectory, zippFolder, 'data:'], [runtimeDirectory, zippFolder, 'data:', 'blob:']].some(allowed => JSON.stringify(allowed) === JSON.stringify(sources['connect-src'])), `${document} must write connect-src as exactly its runtime directory ${runtimeDirectory}, the site's ZIPP folder, data: and blob: at most, with no other source: ${policy}`);
-        // script-src likewise: the runtime directory, the ZIPP folder from v0.0.36, and the WebAssembly (and, in host.html, eval) tokens.
-        assert.ok(sources['script-src']?.filter(source => !source.startsWith("'")).every(source => source === runtimeDirectory || source === zippFolder), `${document} must load scripts from its runtime directory and the site's ZIPP folder alone: ${policy}`);
+        assert.ok([
+          [runtimeDirectory],
+          [runtimeDirectory, 'data:'],
+          [runtimeDirectory, zippFolder, 'data:'],
+          [runtimeDirectory, zippFolder, 'data:', 'blob:'],
+          [runtimeDirectory, zippFolder, extensionsFolder, 'data:', 'blob:'],
+        ].some(allowed => JSON.stringify(allowed) === JSON.stringify(sources['connect-src'])), `${document} must write connect-src as exactly its runtime directory ${runtimeDirectory}, the site's ZIPP/extensions folders, data: and blob: at most, with no other source: ${policy}`);
+        // script-src likewise: the runtime directory, the ZIPP folder from v0.0.36, the extensions folder from v0.0.58, and the WebAssembly (and, in host.html, eval) tokens.
+        assert.ok(sources['script-src']?.filter(source => !source.startsWith("'")).every(source => source === runtimeDirectory || source === zippFolder || source === extensionsFolder), `${document} must load scripts from its runtime directory and the site's ZIPP/extensions folders alone: ${policy}`);
         assert.deepEqual(sources['form-action'], ["'none'"], `${document} must write form-action 'none': ${policy}`);
         assert.deepEqual(sources['frame-src'], ["'none'"], `${document} must write frame-src 'none': ${policy}`);
         assert.deepEqual(sources['base-uri'], ["'none'"], `${document} must write base-uri 'none': ${policy}`);
