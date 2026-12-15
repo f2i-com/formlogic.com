@@ -6463,7 +6463,15 @@ export interface AdminStagedPackage {
 
 export interface AdminUpgradeStatus {
   currentVersion: string;
-  layout: { apiRoot: string; webRoot: string | null; mode: string; supported: boolean };
+  layout: {
+    apiRoot: string;
+    webRoot: string | null;
+    mode: string;
+    supported: boolean;
+    /** Older servers omit this flag, including when using a custom web root. */
+    split?: boolean;
+    error?: string | null;
+  };
   staged: AdminStagedPackage | null;
   /** rollbackWarning: what going back to this snapshot would break, to be confirmed. Absent from a server before it. */
   backups: Array<{ id: string; at?: string | null; version?: string | null; manual: boolean; hasCode: boolean; hasDatabase: boolean; sizeBytes: number; rollbackWarning?: string | null }>;

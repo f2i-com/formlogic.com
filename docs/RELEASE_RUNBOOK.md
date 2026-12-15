@@ -39,8 +39,11 @@ local review checks, not proof that a production deployment has been validated.
       encrypted can never be read.
 - [ ] HTTPS terminated (direct TLS or reverse proxy); port 80 → 443 redirect in place. Cookies are
       `Secure` in production and won't survive plain HTTP.
-- [ ] Web server exposes only `ui/dist` and `backend/public` (`/api`). `backend/storage`,
-      `backend/logs`, and `.env` are **not** web-reachable.
+- [ ] On a [packaged site](PUBLIC_FOLDER.md), serve `public/` and route API requests to
+      `api/public/index.php`. On a source build use `ui/dist` and `backend/public/index.php`.
+      Confirm the wizard is gone and storage, logs and `.env` are inaccessible over HTTP.
+- [ ] Check the layout under Admin → Updates. Review the [Apache include](PUBLIC_FOLDER.md#refresh-server-managed-routes)
+      if the release changes routes or headers. Verify the package job installs the actual ZIP before signing.
 - [ ] `CORS_ORIGIN` matches the production frontend origin.
 - [ ] AI: `AI_ENABLED` / `AI_BASE_URL` set intentionally (or intentionally disabled).
 - [ ] Billing: `PAYPAL_ENV`/creds set for live if the optional paid plan is on. Plan limits are off in

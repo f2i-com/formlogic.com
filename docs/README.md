@@ -68,6 +68,7 @@ OAIY replaces the retired FormLogic Desktop host. Its default local API is `http
 | Task | Guide |
 |---|---|
 | Configure production hosting, secrets, workers and backups | [Deployment](../DEPLOYMENT.md) |
+| Install a release with a public document root and private API, or migrate a flat site | [Public folder installation](PUBLIC_FOLDER.md) |
 | Upgrade an existing installation and plan rollback | [Upgrading](UPGRADING.md) |
 | Run local backend, frontend and browser checks | [Developer checks](../formlogic/README.md#tests-and-checks), [browser/device matrix](BROWSER_DEVICE_MATRIX.md) |
 | Prepare a packaged release and launch smoke checks | [Release runbook](RELEASE_RUNBOOK.md), [launch checklist](../LAUNCH_CHECKLIST.md) |

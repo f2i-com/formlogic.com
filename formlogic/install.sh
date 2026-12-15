@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # =============================================================================
-# FormLogic Installer
+# FormLogic source checkout installer
+# For a packaged deployment with a public/ document root, extract a release
+# outside the live site and use php api/bin/install-public.php NEW_SITE_DIRECTORY.
+# See docs/PUBLIC_FOLDER.md for Apache configuration and upgrade steps.
 # =============================================================================
 # Sets up the FormLogic application: backend API, frontend UI, and the ZIPP
 # scripting runtime (the browser engine and Softn runtime installed from the

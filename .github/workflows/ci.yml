@@ -101,6 +101,10 @@ jobs:
         with:
           node-version-file: '.node-version'
 
+      - name: Check release installer and public folder layout
+        working-directory: ${{ github.workspace }}
+        run: node --test scripts/installer-browser.test.mjs scripts/installer-shell.test.mjs scripts/installer-public.test.mjs
+
       - name: Prepare native app runtime
         uses: ./.github/actions/prepare-hosted-runtime
         with:

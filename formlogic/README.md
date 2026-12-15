@@ -32,6 +32,11 @@ Use the Node version in [`.node-version`](../.node-version) for source builds an
 
 ## Install
 
+For a release ZIP, use the [public folder guide](../docs/PUBLIC_FOLDER.md). Run
+`php api/bin/install-public.php /srv/formlogic --wizard` from the extracted release
+and serve only `/srv/formlogic/public`. The backend is its sibling `api/`.
+The options below cover local source checkouts.
+
 ### Option 1: Web install wizard (Windows / WAMP / XAMPP)
 
 For a source checkout, complete the [frontend dependency setup](#4-frontend) and [hosted runtime build](#5-hosted-app-runtime) before building the UI. The runtime is required; the wizard does not generate it. A packaged release already includes the built runtime assets.
@@ -194,7 +199,8 @@ The workspace is free by default and does not need AI for manual editing or star
 
 ### Production
 
-Build the frontend, then serve two directories from your web server:
+For packaged sites, use the [generated Apache include](../docs/PUBLIC_FOLDER.md#configure-apache).
+For a source build, prepare the frontend and serve two directories from your web server.
 
 ```bash
 cd ui
@@ -479,7 +485,12 @@ Custom app domains (running an app on a customer's own domain) additionally use 
 ### Distributable zip (packaged release)
 
 `node scripts/package-dist.mjs` (from the repo root) builds a ready-to-upload release zip in the single-domain layout: the built UI at the zip root, the production-filtered backend under `api/`, plus the `install.php` wizard, `INSTALL.txt`, `UPGRADE.txt`, and `VERSION` — output at `dist-package/formlogic-<version>.zip` (flags: `--skip-ui-build`, `--no-install`, `--out <dir>`, `--keep-staging`).
-The [package workflow](../.github/workflows/package.yml) is **manual-only**. Use Actions → **Package (distributable zip)** → **Run workflow**. Selecting a `v*` tag attaches the zip to that tag's GitHub release after its verification jobs pass; selecting a branch creates an artifact without publishing a release. Pushing a tag alone does not start this workflow. Prepare the [hosted runtime](#5-hosted-app-runtime) and matching [server sandbox](#6-form-scripting-runtime) before packaging from source. Packaging checks the three files in `ui/dist/bot/` even with `--skip-ui-build`.
+The packager checks the release inventory with `php api/bin/install-public.php --check`.
+If a new public asset type fails that check, review its destination in
+`backend/src/Support/DeploymentLayout.php` and add a test in `scripts/installer-public.test.mjs`.
+The original archive layout keeps existing updaters compatible.
+
+The [package workflow](../.github/workflows/package.yml) is **manual-only**. Use Actions → **Package (distributable zip)** → **Run workflow**. Selecting a `v*` tag attaches the zip to that tag's GitHub release after its verification jobs pass. Selecting a branch creates an artifact without publishing a release. Pushing a tag alone does not start this workflow. Prepare the [hosted runtime](#5-hosted-app-runtime) and matching [server sandbox](#6-form-scripting-runtime) before packaging from source. Packaging checks the three files in `ui/dist/bot/` even with `--skip-ui-build`.
 
 ## Tests and checks
 

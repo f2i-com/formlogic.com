@@ -29,7 +29,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && !defined('FORMLOGIC_UPGRADE_NO_RUN')) {
  *   - --check: READ-ONLY drift report (schema_stamp against this code, core tables,
  *     recently-migrated columns/indexes), exit 0/1.
  *
- * Usage (deployed zip layout — the backend lives at <web-root>/api):
+ * Usage from the site directory (api/ is beside public/ on split installs):
  *   php api/bin/upgrade.php --app-version=1.4.0    # migrate + stamp this version
  *   php api/bin/upgrade.php                        # version falls back to the VERSION file (api/VERSION)
  *   php api/bin/upgrade.php --check                # read-only drift report; writes nothing

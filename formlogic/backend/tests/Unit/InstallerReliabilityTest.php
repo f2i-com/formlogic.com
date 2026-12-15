@@ -52,6 +52,15 @@ final class InstallerReliabilityTest extends TestCase
         copy(dirname(__DIR__, 2) . '/.env.example', $root . '/api/.env.example');
         return $root;
     }
+    private function moveWizardToPublic(string $root): string
+    {
+        mkdir($root . '/public');
+        touch($root . '/public/index.html');
+        mkdir($root . '/api/public');
+        touch($root . '/api/public/index.php');
+        rename($root . '/install.php', $root . '/public/install.php');
+        return $root . '/public';
+    }
     /**
      * Run the copy's runInstall() in its own PHP process (this one already holds the real file's
      * functions) and return what it answered.
@@ -145,6 +154,50 @@ final class InstallerReliabilityTest extends TestCase
             self::assertSame($sourceLayout, array_key_exists('node', $result['checks']));
             self::assertSame($sourceLayout, array_key_exists('npm', $result['checks']));
             self::assertFileDoesNotExist($root . '/' . $backend . '/.env');
+        }
+    }
+
+    public function testPublicLayoutRejectsServingTheParentAndMissingPrivateBackend(): void
+    {
+        $root = $this->installerCopy();
+        $web = $this->moveWizardToPublic($root);
+        self::assertSame($root . '/api', \flResolveInstallerBackend($web, $web));
+        foreach ([$root, $web] as $wizardDir) {
+            try {
+                \flResolveInstallerBackend($wizardDir, $root);
+                self::fail('The private backend is still under the document root.');
+            } catch (\RuntimeException $e) {
+                self::assertStringContainsString('public/', $e->getMessage());
+            }
+        }
+        // If Apache specifically asked for this layout, a misplaced copy must not look flat.
+        rename($root . '/api', $web . '/api');
+        $this->expectException(\RuntimeException::class);
+        \flResolveInstallerBackend($web, $web, true);
+    }
+
+    public function testInstallerWillNotWriteStorageThroughALinkIntoPublic(): void
+    {
+        $root = $this->installerCopy();
+        $web = $this->moveWizardToPublic($root);
+        if (PHP_OS_FAMILY === 'Windows') {
+            // Directory junctions do not require the elevated Windows symlink privilege.
+            $made = \flRunInstallerCommand(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command',
+                'New-Item -ItemType Junction -Path api/storage -Target (Resolve-Path public).Path -ErrorAction Stop'], $root);
+            self::assertSame(0, $made['exitCode'], $made['output']);
+        } elseif (!@symlink($web, $root . '/api/storage')) {
+            self::markTestSkipped('This host does not allow directory symlinks.');
+        }
+        try {
+            $this->expectException(\RuntimeException::class);
+            $this->expectExceptionMessage('symbolic links');
+            \flResolveInstallerBackend($web);
+        } finally {
+            if (PHP_OS_FAMILY === 'Windows') {
+                rmdir($root . '/api/storage');
+            } else {
+                unlink($root . '/api/storage');
+            }
         }
     }
 
@@ -414,6 +467,7 @@ final class InstallerReliabilityTest extends TestCase
         self::assertMatchesRegularExpression('/^APP_ENV=production$/m', $env);
         self::assertMatchesRegularExpression('/^DB_HOST=db\.internal$/m', $env);
         self::assertMatchesRegularExpression('/^AUDIT_HMAC_KEY=[0-9a-f]{64}$/m', $env);
+        self::assertDoesNotMatchRegularExpression('/^FORMLOGIC_WEB_ROOT=/m', $env);
         self::assertMatchesRegularExpression('/^DATA_ENCRYPTION_KEY=[0-9a-f]{64}$/m', $env);
         self::assertContains('warn:Data encryption key', self::steps($result), 'the operator is told to keep a copy');
     }
@@ -498,25 +552,31 @@ final class InstallerReliabilityTest extends TestCase
             for ($i = 0; $i < 100 && @fsockopen('127.0.0.1', $port) === false; $i++) {
                 usleep(50000);
             }
-            $check = function (string $host) use ($root, $port): array {
+            $check = function (string $host, string $web) use ($port): array {
                 $server = ['SERVER_ADDR' => '127.0.0.1', 'SERVER_PORT' => (string) $port, 'HTTP_HOST' => $host, 'SCRIPT_NAME' => '/install.php'];
                 $code = 'define("FORMLOGIC_INSTALL_NO_RUN", true); require $argv[1];'
                     . ' echo json_encode(flCheckEnvExposure(json_decode(base64_decode($argv[2]), true)));';
-                $out = \flRunInstallerCommand([PHP_BINARY, '-d', 'xdebug.mode=off', '-r', $code, $root . '/install.php', base64_encode((string) json_encode($server))], $root, 30.0);
+                $out = \flRunInstallerCommand([PHP_BINARY, '-d', 'xdebug.mode=off', '-r', $code, $web . '/install.php', base64_encode((string) json_encode($server))], $web, 30.0);
                 self::assertSame(0, $out['exitCode'], $out['output']);
                 return json_decode($out['output'], true);
             };
 
             // A Host naming another machine: the request still comes here, carrying that Host.
-            $denied = $check('169.254.169.254:6379');
+            $denied = $check('169.254.169.254:6379', $root);
             self::assertSame('ok', $denied['status'], json_encode($denied));
             self::assertSame("/api/.env 169.254.169.254:6379\n", file_get_contents($log));
 
             // And it still tells a .env that is served apart from one that is not.
             touch($docroot . '/serve');
-            $served = $check('forms.example.com');
+            $served = $check('forms.example.com', $root);
             self::assertSame('warn', $served['status'], json_encode($served));
             self::assertStringContainsString('http://forms.example.com/api/.env is publicly readable', $served['message']);
+
+            // A misconfigured alias can expose a private backend through the same API URL.
+            $split = $check('forms.example.com', $this->moveWizardToPublic($root));
+            self::assertSame('warn', $split['status'], json_encode($split));
+            self::assertStringContainsString('http://forms.example.com/api/.env is publicly readable', $split['message']);
+            self::assertStringContainsString('api/public/index.php', $split['message']);
         } finally {
             proc_terminate($server);
             proc_close($server);

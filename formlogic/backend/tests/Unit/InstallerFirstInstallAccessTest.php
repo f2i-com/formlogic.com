@@ -59,12 +59,20 @@ final class InstallerFirstInstallAccessTest extends TestCase
      *
      * @param array<string, string> $environment what `SetEnv` would give the wizard
      */
-    private static function start(string $name, array $environment): void
+    private static function start(string $name, array $environment, bool $split = false): void
     {
         $root = sys_get_temp_dir() . '/fl-first-install-' . bin2hex(random_bytes(6));
         mkdir($root . '/api/database', 0700, true);
         mkdir($root . '/sessions', 0700, true);
-        copy(dirname(__DIR__, 3) . '/install.php', $root . '/install.php');
+        $web = $root;
+        if ($split) {
+            $web .= '/public';
+            mkdir($web, 0700);
+            mkdir($root . '/api/public', 0700);
+            touch($web . '/index.html');
+            touch($root . '/api/public/index.php');
+        }
+        copy(dirname(__DIR__, 3) . '/install.php', $web . '/install.php');
         copy(dirname(__DIR__, 2) . '/.env.example', $root . '/api/.env.example');
 
         $probe = stream_socket_server('tcp://127.0.0.1:0');
@@ -74,7 +82,7 @@ final class InstallerFirstInstallAccessTest extends TestCase
         $pipes = [];
         $nowhere = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
         $process = proc_open(
-            [PHP_BINARY, '-d', 'variables_order=EGPCS', '-d', 'xdebug.mode=off', '-d', 'session.save_path=' . $root . '/sessions', '-S', "127.0.0.1:{$port}", '-t', $root],
+            [PHP_BINARY, '-d', 'variables_order=EGPCS', '-d', 'xdebug.mode=off', '-d', 'session.save_path=' . $root . '/sessions', '-S', "127.0.0.1:{$port}", '-t', $web],
             [1 => ['file', $nowhere, 'a'], 2 => ['file', $nowhere, 'a']],
             $pipes,
             $root,
@@ -121,6 +129,57 @@ final class InstallerFirstInstallAccessTest extends TestCase
         self::assertTrue(self::isTheWizard(self::ask('plain', '/install.php')), 'http://127.0.0.1:<port>/install.php');
         self::assertTrue(self::isTheWizard(self::ask('plain', '/install.php', ['Host: localhost'])));
         self::assertTrue(self::isTheWizard(self::ask('plain', '/install.php', ['Host: localhost:8080'])));
+    }
+
+    public function testPublicFolderInstallsPrivatelyAndDeletesOnlyThePublicWizard(): void
+    {
+        self::start('split', [], true);
+        $root = self::$sites['split']['root'];
+        $page = self::ask('split', '/install.php');
+        self::assertTrue(self::isTheWizard($page), $page['body']);
+        self::assertStringContainsString('Public folder detected', $page['body']);
+        preg_match('/CSRF_TOKEN = "([a-f0-9]{64})"/', $page['body'], $token);
+        $post = static function (string $action) use ($page, $token): array {
+            $answer = self::ask('split', '/install.php', ['Cookie: ' . $page['cookie']], [
+                'action' => $action, 'csrf' => $token[1], 'db_user' => 'formlogic', 'db_pass' => '',
+            ]);
+            self::assertSame(200, $answer['status'], $answer['body']);
+            return json_decode($answer['body'], true, 512, JSON_THROW_ON_ERROR);
+        };
+
+        $checks = $post('check_requirements')['checks'];
+        self::assertTrue($checks['dir_api_storage_forms']['pass']);
+        self::assertTrue($checks['create_config']['pass']);
+        self::assertDirectoryExists($root . '/api/storage/forms');
+        self::assertDirectoryExists($root . '/api/logs');
+        self::assertDirectoryDoesNotExist($root . '/public/api');
+        self::assertTrue($post('run_install')['success']);
+        $env = (string) file_get_contents($root . '/api/.env');
+        $vars = \Dotenv\Dotenv::parse($env);
+        self::assertSame(str_replace('\\', '/', (string) realpath($root . '/public')), $vars['FORMLOGIC_WEB_ROOT']);
+        self::assertFileDoesNotExist($root . '/public/.env');
+        self::assertDirectoryDoesNotExist($root . '/public/api');
+        self::assertDirectoryDoesNotExist($root . '/public/backend');
+        self::assertSame(403, self::ask('split', '/install.php')['status']);
+        self::assertTrue($post('delete_installer')['success']);
+        self::assertFileDoesNotExist($root . '/public/install.php');
+        self::assertFileExists($root . '/public/index.html');
+        self::assertSame($env, file_get_contents($root . '/api/.env'));
+    }
+
+    public function testPublicWizardRefusesAnApiAccidentallyUnpackedOverTheFrontend(): void
+    {
+        self::start('mixed', ['FORMLOGIC_SPLIT_ROOT' => '1'], true);
+        $root = self::$sites['mixed']['root'];
+        $env = "JWT_SECRET=" . str_repeat('a', 64) . "\n";
+        file_put_contents($root . '/api/.env', $env);
+        mkdir($root . '/public/api', 0700);
+        $answer = self::ask('mixed', '/install.php');
+        self::assertSame(403, $answer['status']);
+        self::assertStringContainsString('single private api/', $answer['body']);
+        self::assertStringNotContainsString('CSRF_TOKEN', $answer['body']);
+        self::assertSame($env, file_get_contents($root . '/api/.env'));
+        self::assertFileDoesNotExist($root . '/public/api/.env');
     }
 
     public function testUnderTheSitesOwnNameAFirstInstallIsRefusedAndSaysWhatItTakes(): void

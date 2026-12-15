@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FormLogic\Services;
 
+use FormLogic\Support\DeploymentLayout;
 use FormLogic\Support\Environment;
 
 /**
@@ -189,11 +190,8 @@ class ZippExtensionInstallerService
             return $this->webRootOverride;
         }
         $override = $this->readEnv('FORMLOGIC_WEB_ROOT');
-        if ($override !== '' && is_dir($override)) {
-            return realpath($override) ?: rtrim($override, '/\\');
-        }
-        if (strtolower(basename($this->apiRoot)) === 'api' && is_file(dirname($this->apiRoot) . DIRECTORY_SEPARATOR . 'index.html')) {
-            return dirname($this->apiRoot);
+        if ($override !== '' || strtolower(basename($this->apiRoot)) === 'api') {
+            return DeploymentLayout::detect($this->apiRoot, $override)['webRoot'];
         }
         $uiPublic = dirname($this->apiRoot) . DIRECTORY_SEPARATOR . 'ui' . DIRECTORY_SEPARATOR . 'public';
         if (is_dir($uiPublic)) {

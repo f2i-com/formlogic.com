@@ -2,12 +2,12 @@
 /**
  * FormLogic — distributable zip packager.
  *
- * Builds the single-domain release zip that `formlogic/ui/public/.htaccess` documents:
+ * Build one release ZIP for both private-backend and legacy flat sites.
  *
  *   <zip root>/            the BUILT ui (contents of formlogic/ui/dist: index.html, assets/, .htaccess, ...)
  *   <zip root>/api/        the backend (front controller api/public/index.php), production-filtered
- *   <zip root>/install.php the browser install/upgrade wizard (formlogic/install.php; it detects
- *                          the bundle layout via the api/ folder beside it — delete after installing)
+ *   <zip root>/api/bin/install-public.php prepares sibling public/ and api/ trees
+ *   <zip root>/install.php the optional browser install/upgrade wizard (delete after installing)
  *   <zip root>/INSTALL.txt fresh-install steps (wizard first, manual fallback)
  *   <zip root>/UPGRADE.txt existing-install steps (wizard upgrade mode / api/bin/upgrade.php + docs/UPGRADING.md)
  *   <zip root>/VERSION     version string (also copied to <zip root>/api/VERSION)
@@ -16,7 +16,7 @@
  *
  * Used by BOTH CI (.github/workflows/package.yml) and local devs (Windows Git Bash + Linux).
  * Node builtins only — no npm deps at the repo root. External tools it shells out to:
- * npm (UI build), composer (backend prod vendor/), git (version), zip OR PowerShell (archive).
+ * npm (UI build), Composer, PHP (layout check), git (version), zip OR PowerShell (archive).
  *
  * Usage:
  *   node scripts/package-dist.mjs [--release] [--require-signature] [--skip-ui-build] [--no-install] [--out <dir>] [--keep-staging] [--version <v>]
@@ -211,7 +211,9 @@ function installTxt(version) {
   return `FormLogic ${version} — fresh install
 ====================================
 
-This zip contains the complete app in the single-domain layout:
+This ZIP supports two layouts on a single domain. Extract it outside the
+live site and verify the release digest before running any scripts.
+The archive contains:
 
   /            the built web app (index.html, assets/, .htaccess, ...)
   /api         the PHP backend (front controller: api/public/index.php)
@@ -220,9 +222,9 @@ This zip contains the complete app in the single-domain layout:
 
 Requirements
 ------------
-- Apache with mod_rewrite enabled and "AllowOverride All" for the web root
-  (the shipped .htaccess does the /api routing AND the security hardening —
-  it must be honoured).
+- Apache 2.4 with rewrite, headers, alias, env, setenvif, mime and dir enabled.
+  The public layout uses a server-managed include with AllowOverride None.
+  Only the legacy flat layout needs AllowOverride All for .htaccess.
 - PHP 8.2+ (8.3 recommended) with pdo_mysql, pdo_sqlite, sodium, mbstring, curl, gd, zip.
 - Native apps run on softn-runner (api/resources/softn-native/bin/) when this
   zip carries it for the server (Softn v0.0.26 on, Linux or Windows x86-64):
@@ -235,11 +237,30 @@ Requirements
 - MySQL 8.
 - HTTPS in production: auth uses Secure cookies, so login FAILS over plain HTTP.
 
-EASIEST: the install wizard
----------------------------
-1. Upload the CONTENTS of this zip to your site's web root (DocumentRoot).
-   (Upload what is INSIDE the zip — index.html must end up at the web root,
-   not inside a subfolder.)
+Recommended layout with a private backend
+-----------------------------------------
+From the extracted release, choose a NEW site directory under an existing
+parent. The command refuses an existing destination. For example:
+
+  php api/bin/install-public.php /srv/formlogic --wizard
+
+Omit --wizard for manual setup. Serve only /srv/formlogic/public, keeping
+/srv/formlogic/api private. Review /srv/formlogic/apache-formlogic.conf,
+copy it into a root-owned location and Include that copy in the HTTPS vhost.
+It expects mod_php by default. For PHP-FPM, configure the handler as described
+in api/resources/PUBLIC_FOLDER.md. Set permissions, run apachectl configtest
+and reload Apache. Keep the web root and backend separate on every update.
+
+All paths below are relative to the site directory (/srv/formlogic).
+The optional wizard is public/install.php. The public layout ignores
+.htaccess, so set INSTALL_TOKEN temporarily in the vhost and reload Apache.
+For the older flat layout only, the site directory is the document root.
+
+Browser install
+---------------
+1. For the public layout, run the preparation command above with --wizard.
+   For the legacy flat layout only, copy the original ZIP contents, including
+   .htaccess, to the document root.
 2. Open the wizard in a browser and follow it. Whoever finishes it owns the
    site, so a first install is open in one of two ways only:
    - On the server itself, at the machine's own address:
@@ -247,7 +268,7 @@ EASIEST: the install wizard
      the site's own name, or reaches it through a proxy or tunnel on the
      same machine (nginx, cloudflared, ngrok), counts as remote.
    - Over the network (a remote server, or one behind such a proxy): add
-     this line at the TOP of the web-root .htaccess, with a long random
+     this line to the vhost (flat layout can use .htaccess), with a long random
      secret of your own in place of the last word,
        SetEnv INSTALL_TOKEN replace-this-with-a-long-random-secret
      and open https://your-domain/install.php?token=<that secret>. Remove
@@ -262,14 +283,13 @@ EASIEST: the install wizard
    connection, writes api/.env with generated secrets, creates the database
    + schema, verifies api/.env is not web-readable, and finishes with
    copy-paste cron lines for the maintenance jobs.
-4. DELETE install.php from the web root and remove the SetEnv line from
-   .htaccess again. (The wizard also hard-disables itself once installed,
-   but deleting the file is the guarantee.)
+4. DELETE install.php from the web root and remove the SetEnv line and
+   temporary wizard handler. Test and reload the vhost after editing it.
 
 Manual install (no wizard)
 --------------------------
-1. Upload the CONTENTS of this zip to your site's web root (as above) and
-   delete install.php if you won't use it.
+1. Prepare the public layout without --wizard. On legacy flat sites only,
+   copy the ZIP contents to the document root and remove install.php.
 2. Create the backend config: copy api/.env.example to api/.env, then set
      APP_ENV=production and APP_DEBUG=false          — the example is for development: it shows
                                                        errors to visitors and trusts any domain claim
@@ -312,37 +332,38 @@ Manual install (no wizard)
 
 Scheduled tasks (optional but recommended)
 ------------------------------------------
+Replace <site> with the full site directory, such as /srv/formlogic.
 The wizard prints these ready-to-paste; the crontab lines are (use the full
 path to your PHP 8.2+ CLI binary if plain "php" isn't on cron's PATH). Add them
 to the crontab of the web server user: a job whose log it can't open never starts.
   # webhook retry delivery (lock-guarded; or run --loop as a service that restarts it)
-  * * * * *  php <web-root>/api/bin/webhook-worker.php >> <web-root>/api/logs/formlogic-webhooks.log 2>&1
+  * * * * *  php <site>/api/bin/webhook-worker.php >> <site>/api/logs/formlogic-webhooks.log 2>&1
   # retry record events after an interrupted delivery
-  * * * * *  php <web-root>/api/bin/native-record-dispatch.php >> <web-root>/api/logs/formlogic-native-records.log 2>&1
+  * * * * *  php <site>/api/bin/native-record-dispatch.php >> <site>/api/logs/formlogic-native-records.log 2>&1
   # apps' AI requests: sends them and delivers the results (each run works for about a minute)
-  * * * * *  php <web-root>/api/bin/app-ai-worker.php >> <web-root>/api/logs/formlogic-app-ai.log 2>&1
+  * * * * *  php <site>/api/bin/app-ai-worker.php >> <site>/api/logs/formlogic-app-ai.log 2>&1
   # every 5 min: revert flow runs stuck 'running' >10min (crashed claimant) to 'error'
-  0-59/5 * * * * php <web-root>/api/bin/flow-runs-reclaim.php >> <web-root>/api/logs/formlogic-flow-runs-reclaim.log 2>&1
+  0-59/5 * * * * php <site>/api/bin/flow-runs-reclaim.php >> <site>/api/logs/formlogic-flow-runs-reclaim.log 2>&1
   # every 5 min: finish flow outcome events a crash left pending
-  0-59/5 * * * * php <web-root>/api/bin/flow-outcome-dispatch.php >> <web-root>/api/logs/formlogic-flow-outcomes.log 2>&1
+  0-59/5 * * * * php <site>/api/bin/flow-outcome-dispatch.php >> <site>/api/logs/formlogic-flow-outcomes.log 2>&1
   # hourly: remove expired flow artifacts
-  11 * * * * php <web-root>/api/bin/artifact-sweep.php >> <web-root>/api/logs/formlogic-artifacts.log 2>&1
+  11 * * * * php <site>/api/bin/artifact-sweep.php >> <site>/api/logs/formlogic-artifacts.log 2>&1
   # nightly: account and site backups, recycle-bin purge, upload cleanup, record retention, webhook log prune
-  15 2 * * * php <web-root>/api/bin/backup-accounts.php >> <web-root>/api/logs/formlogic-backup.log 2>&1
+  15 2 * * * php <site>/api/bin/backup-accounts.php >> <site>/api/logs/formlogic-backup.log 2>&1
   # nightly offline-sync ledger prune (rows older than 30 days)
-  17 3 * * * php <web-root>/api/bin/idempotency-cleanup.php >> <web-root>/api/logs/formlogic-idempotency.log 2>&1
+  17 3 * * * php <site>/api/bin/idempotency-cleanup.php >> <site>/api/logs/formlogic-idempotency.log 2>&1
   # nightly desktop-command relay prune (rows older than 7 days; also expires crashed/claimed rows)
-  23 3 * * * php <web-root>/api/bin/desktop-commands-cleanup.php >> <web-root>/api/logs/formlogic-desktop-commands.log 2>&1
+  23 3 * * * php <site>/api/bin/desktop-commands-cleanup.php >> <site>/api/logs/formlogic-desktop-commands.log 2>&1
   # nightly: clear respondent addresses on private forms after 30 days
-  41 3 * * * php <web-root>/api/bin/privacy-sweep.php >> <web-root>/api/logs/formlogic-privacy-sweep.log 2>&1
+  41 3 * * * php <site>/api/bin/privacy-sweep.php >> <site>/api/logs/formlogic-privacy-sweep.log 2>&1
   # weekly read-only MySQL<->SQLite drift report (--fix applies safe repairs)
-  0 4 * * 1  php <web-root>/api/bin/reconcile.php >> <web-root>/api/logs/formlogic-reconcile.log 2>&1
+  0 4 * * 1  php <site>/api/bin/reconcile.php >> <site>/api/logs/formlogic-reconcile.log 2>&1
 
 Troubleshooting
 ---------------
-- Every /api request returns 500 (Apache "internal redirect" errors in the
-  log): mod_rewrite is off or AllowOverride is not All for the web root —
-  the shipped .htaccess is being ignored. Fix the vhost and reload Apache.
+- API routing fails. Check mod_rewrite, the PHP handler and the Apache
+  error log. For public/ verify the vhost Include and exact AliasMatch.
+  Only the flat layout needs AllowOverride All and the shipped .htaccess.
 - "Database connection failed": check the DB_* values in api/.env, that the
   MySQL server is reachable from the web server, and that the database in
   DB_DATABASE actually exists.
@@ -383,6 +404,13 @@ function upgradeTxt(version) {
 
 Full guide: docs/UPGRADING.md in the source repository.
 
+If the document root is public/, NEVER extract the ZIP there. Admin Updates
+uses the same original ZIP for both layouts. The private backend stays in
+api/ beside public/. Run CLI commands from their parent. For a first upgrade
+from an older updater, a manual deployment or a move from a flat web root,
+follow api/resources/PUBLIC_FOLDER.md. Keep the existing vhost routing and
+review any rule changes before updating the root-owned include.
+
 EASIEST — the ADMIN PANEL (no shell access needed): sign in as a platform
 administrator, open Admin → Updates, choose Check for updates, then Download
 and verify, then Install. It checks the release against GitHub and its
@@ -399,7 +427,7 @@ where <id> is the newest folder in api/storage/backups that has a
 backup-info.json. One without it was never finished, and the site's files
 hadn't been touched yet.
 
-Manual path:
+Manual path for legacy flat sites only:
 
 1. Back up your database AND your api/.env file.
 2. Replace ALL files in the web root with the contents of this zip,
@@ -637,7 +665,8 @@ step('Staging the install wizard (install.php) at the zip root');
 const installerSrc = path.join(repoRoot, 'formlogic', 'install.php');
 if (!existsSync(installerSrc)) fail('formlogic/install.php not found');
 copyFileSync(installerSrc, path.join(staging, 'install.php'));
-info('copied formlogic/install.php -> install.php (the wizard resolves the bundle layout via the api/ folder beside it)');
+copyFileSync(path.join(repoRoot, 'docs/PUBLIC_FOLDER.md'), path.join(apiDst, 'resources/PUBLIC_FOLDER.md'));
+info('staged browser wizard and public folder deployment guide');
 
 // [6] VERSION + INSTALL.txt + UPGRADE.txt ---------------------------------------
 step('Writing VERSION, INSTALL.txt, UPGRADE.txt, zipp-licenses.txt, engine-identity.json');
@@ -660,6 +689,10 @@ writeFileSync(path.join(staging, 'engine-identity.json'), JSON.stringify({ ...en
 // [7] Sanity checks on the staged tree ------------------------------------------
 step('Verifying the staged tree');
 const mustExist = [
+  'api/bin/install-public.php',
+  'api/src/Support/DeploymentLayout.php',
+  'api/resources/apache-public.conf',
+  'api/resources/PUBLIC_FOLDER.md',
   'app-editors/builder/index.html',
   'app-editors/studio/index.html',
   'app-editors/manifest.json',
@@ -744,6 +777,8 @@ step('Writing manifest.json (admin-panel upgrade import)');
   writeFileSync(path.join(staging, 'manifest.json'), JSON.stringify(manifest, null, 2));
   info(`manifest.json covers ${manifest.fileCount} files`);
 }
+// Prevent a new category of build output from being silently omitted on split sites.
+run('php', ['api/bin/install-public.php', '--check'], { cwd: staging });
 
 // [7.6] Release signature (review FL-006) -----------------------------------------
 // manifest.sig.json = Ed25519 over the EXACT manifest.json bytes. Servers pin the

@@ -1,10 +1,15 @@
 # Deploying FormLogic to production
 
-This guide covers the production launch checklist, backups, the webhook worker, and the
-health/diagnostics endpoint. For first-time setup see the installer in
-[`formlogic/install.php`](formlogic/README.md) or the manual steps in the README.
-**Upgrading an existing install to a new release?** Follow [docs/UPGRADING.md](docs/UPGRADING.md) —
-back up, replace files (keep `api/.env` + `api/storage/`), then run the `api/bin/upgrade.php` migration CLI.
+For a new production site, use the [public folder installer](docs/PUBLIC_FOLDER.md).
+The document root is `<site>/public/`. The private backend, including configuration,
+data and commands, is in `<site>/api/`. Where this checklist uses the source path
+`backend/`, substitute that private directory for a release installation.
+Keep the Apache include root-owned. Only the API front controller and the temporary
+setup wizard need PHP handlers.
+
+For an existing installation, see [upgrades and rollback](docs/UPGRADING.md).
+Both layouts use the same release ZIP. A manually separated site running an older
+updater needs a [one-time manual upgrade](docs/PUBLIC_FOLDER.md#manual-upgrade-or-move-from-a-flat-site).
 
 > FormLogic runs the same codebase self-hosted or as a hosted multi-tenant service. Neither has
 > plan limits at present (see Billing below). The hosted-only bits below are clearly marked.
@@ -96,7 +101,7 @@ Work top to bottom before exposing the app publicly. Most of these live in
       overhead.
 
 **Installer & files**
-- [ ] **Delete `formlogic/install.php`** (it hard-disables itself once installed, but delete it anyway)
+- [ ] Delete the installer (`public/install.php` on a split site), remove its temporary handler and token, then test and reload Apache.
 - [ ] `formlogic/backend/storage/` and `logs/` are **not** web-readable (serve only `public/`)
 - [ ] `formlogic/backend/.env` is not web-readable
 

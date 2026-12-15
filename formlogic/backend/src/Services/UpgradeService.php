@@ -6,6 +6,7 @@ namespace FormLogic\Services;
 
 use FormLogic\Database\MySQLConnection;
 use FormLogic\Support\DataEncryption;
+use FormLogic\Support\DeploymentLayout;
 use PDO;
 
 /**
@@ -42,6 +43,9 @@ class UpgradeService
     /** Package files that live OUTSIDE the manifest inventory (the manifest
      *  cannot list itself; the signature envelope signs the manifest bytes). */
     private const MANIFEST_EXEMPT_FILES = ['manifest.json', 'manifest.sig.json', '.staged-info.json'];
+
+    /** ZIP-root metadata kept beside api/VERSION on a split site. */
+    private const PRIVATE_METADATA = ['manifest.json', 'manifest.sig.json', 'engine-identity.json'];
 
     /** Where the web server is another user than PHP, it has to be able to enter a new folder of assets. */
     private const WEB_DIR_MODE = 0755;
@@ -107,28 +111,10 @@ class UpgradeService
 
     // ── layout + status ─────────────────────────────────────────────────────
 
-    /**
-     * Where this installation lives. 'deployed' = the packaged single-domain
-     * layout (web root with index.html, backend under api/). 'dev' = a source
-     * checkout (web root = ui/dist). Anything else is unsupported for apply.
-     */
+    /** Resolve the live layout for both apply and rollback, independently of the ZIP layout. */
     public function layout(): array
     {
-        $apiRoot = rtrim($this->apiRoot, '/\\');
-        $webRoot = null;
-        $mode = 'unknown';
-        $override = (string) ($_ENV['FORMLOGIC_WEB_ROOT'] ?? '');
-        if ($override !== '' && is_dir($override)) {
-            $webRoot = realpath($override) ?: $override;
-            $mode = 'env-override';
-        } elseif (strtolower(basename($apiRoot)) === 'api' && is_file(dirname($apiRoot) . '/index.html')) {
-            $webRoot = dirname($apiRoot);
-            $mode = 'deployed';
-        } elseif (is_file(dirname($apiRoot) . '/ui/dist/index.html')) {
-            $webRoot = dirname($apiRoot) . '/ui/dist';
-            $mode = 'dev';
-        }
-        return ['apiRoot' => $apiRoot, 'webRoot' => $webRoot, 'mode' => $mode, 'supported' => $webRoot !== null];
+        return DeploymentLayout::detect($this->apiRoot, $_ENV['FORMLOGIC_WEB_ROOT'] ?? null);
     }
 
     /** The running app version: api/VERSION (written by the packager) → schema_meta stamp → 'dev'. */
@@ -583,7 +569,7 @@ class UpgradeService
             }
             $layout = $this->layout();
             if (!$layout['supported']) {
-                throw new \RuntimeException('This installation layout is not recognized — set FORMLOGIC_WEB_ROOT in .env to the folder holding index.html');
+                throw new \RuntimeException($layout['error'] ?? 'This installation layout is not recognized');
             }
             $staging = $this->packagesDir() . '/' . $staged['packageId'];
 
@@ -635,7 +621,7 @@ class UpgradeService
                 ], JSON_PRETTY_PRINT));
 
                 // Read now: the copy below replaces the manifest that says what this install shipped.
-                $shipped = $this->shippedFiles($layout['webRoot']);
+                $shipped = $this->shippedFiles($layout);
 
                 // 3. Apply: backend first, then the web root. Protected paths are
                 //    excluded on the DESTINATION side, and the package's own (empty)
@@ -655,15 +641,14 @@ class UpgradeService
                 // is laid down where there is none; an operator's own is left alone.
                 $storageRules = "{$staging}/api/storage/.htaccess";
                 $installedRules = $this->apiRoot . '/storage/.htaccess';
-                if (is_file($storageRules) && !file_exists($installedRules) && is_dir(dirname($installedRules))) {
+                if (is_file($storageRules) && !file_exists($installedRules) && is_dir(dirname($installedRules))
+                    && !$this->hasLink($this->apiRoot, 'storage/.htaccess')) {
                     $journal[] = @copy($storageRules, $installedRules)
                         ? 'storage/.htaccess added (nothing under storage/ is served over HTTP)'
                         : 'storage/.htaccess could NOT be written: copy it from the release into api/storage';
                 }
-                $webExclude = array_merge(self::PROTECTED_WEB_PATHS, ['.staged-info.json']);
-                $counts = $this->copyTree($staging, $layout['webRoot'], $webExclude, self::WEB_DIR_MODE);
+                [$counts, $removed] = $this->installWebFiles($staging, $layout, $shipped);
                 $journal[] = "Frontend files applied ({$counts} files)";
-                $removed = $this->deleteStale($layout['webRoot'], $staging, $webExclude, $shipped['web']);
                 $journal[] = "Stale frontend files removed ({$removed})";
                 if ($shipped['api'] === [] && $shipped['web'] === []) {
                     $journal[] = 'This install has no manifest.json, so no old files were removed';
@@ -777,7 +762,7 @@ class UpgradeService
         $backupDir = $this->backupDirFor($backupId);
         $layout = $this->layout();
         if (!$layout['supported']) {
-            throw new \RuntimeException('This installation layout is not recognized');
+            throw new \RuntimeException($layout['error'] ?? 'This installation layout is not recognized');
         }
         if (!is_dir("{$backupDir}/api") || !is_dir("{$backupDir}/web")) {
             throw new \RuntimeException('This backup has no code snapshot to restore');
@@ -799,15 +784,14 @@ class UpgradeService
         }
         $journal = ['Maintenance mode enabled'];
         $fromVersion = $this->currentVersion();
-        $shipped = $this->shippedFiles($layout['webRoot']);
+        $shipped = $this->shippedFiles($layout);
 
         $counts = $this->copyTree("{$backupDir}/api", $this->apiRoot, self::PROTECTED_API_PATHS);
         $journal[] = "Backend restored ({$counts} files)";
         $removed = $this->deleteStale($this->apiRoot, "{$backupDir}/api", self::PROTECTED_API_PATHS, $shipped['api']);
         $journal[] = "Backend files not in the snapshot removed ({$removed})";
-        $counts = $this->copyTree("{$backupDir}/web", $layout['webRoot'], self::PROTECTED_WEB_PATHS, self::WEB_DIR_MODE);
+        [$counts, $removed] = $this->installWebFiles("{$backupDir}/web", $layout, $shipped, "{$backupDir}/api");
         $journal[] = "Frontend restored ({$counts} files)";
-        $removed = $this->deleteStale($layout['webRoot'], "{$backupDir}/web", self::PROTECTED_WEB_PATHS, $shipped['web']);
         $journal[] = "Frontend files not in the snapshot removed ({$removed})";
         $this->dropCachedCode();
 
@@ -1121,28 +1105,116 @@ class UpgradeService
     }
 
     /**
-     * What the installed release shipped, from the manifest.json it put in the web root: the
-     * backend's files relative to api/, the rest relative to the web root. Nothing without one:
-     * with no record of what is ours, nothing here can be called stale.
+     * Read the previous inventory before replacing it. A site converted by hand may still
+     * have the old release inventory under public/. Do not mistake a host's PWA manifest
+     * for that inventory, or consult it in preference to the private copy.
      *
-     * @return array{api: list<string>, web: list<string>}
+     * @return array{api:list<string>,web:list<string>,hashes:array<string,string>,legacy:list<string>}
      */
-    private function shippedFiles(string $webRoot): array
+    private function shippedFiles(array $layout): array
     {
-        $manifest = json_decode((string) @file_get_contents("{$webRoot}/manifest.json"), true);
-        $shipped = ['api' => [], 'web' => []];
-        foreach (is_array($manifest['files'] ?? null) ? array_keys($manifest['files']) : [] as $rel) {
+        $legacy = $layout['split'] && !is_file($layout['apiRoot'] . '/manifest.json');
+        $root = $layout['split'] && !$legacy ? $layout['apiRoot'] : $layout['webRoot'];
+        $path = "{$root}/manifest.json";
+        $manifest = is_link($path) ? null : json_decode((string) @file_get_contents($path), true);
+        $shipped = ['api' => [], 'web' => [], 'hashes' => [], 'legacy' => []];
+        if (!is_array($manifest['files'] ?? null)) {
+            return $shipped;
+        }
+        if ($legacy) {
+            if (!isset($manifest['files']['index.html'], $manifest['files']['api/public/index.php'], $manifest['version'])) {
+                return $shipped;
+            }
+            $shipped['legacy'][] = 'manifest.json';
+            $sigPath = "{$root}/manifest.sig.json";
+            $sig = is_link($sigPath) ? null : json_decode((string) @file_get_contents($sigPath), true);
+            if (($sig['algorithm'] ?? null) === 'ed25519' && ($sig['signedFile'] ?? null) === 'manifest.json') {
+                $shipped['legacy'][] = 'manifest.sig.json';
+            }
+            foreach (['engine-identity.json', 'VERSION', 'install.php', 'INSTALL.txt', 'UPGRADE.txt'] as $name) {
+                if ($this->matchesReleaseFile($root, $name, $manifest['files'])) {
+                    $shipped['legacy'][] = $name;
+                }
+            }
+        }
+        foreach ($manifest['files'] as $rel => $hash) {
             $rel = str_replace('\\', '/', (string) $rel);
-            if ($rel === '' || str_starts_with($rel, '/') || str_contains($rel, '../') || str_contains($rel, ':') || str_contains($rel, "\0")) {
+            if (!is_string($hash) || preg_match('~(?:^|/)[.]{0,2}(?:/|$)|[:\x00]~', $rel)) {
                 continue;
             }
             if (str_starts_with($rel, 'api/')) {
                 $shipped['api'][] = substr($rel, 4);
             } else {
                 $shipped['web'][] = $rel;
+                $shipped['hashes'][$rel] = $hash;
             }
         }
         return $shipped;
+    }
+
+    private function matchesReleaseFile(string $root, string $name, array $hashes): bool
+    {
+        return is_string($hashes[$name] ?? null) && !$this->hasLink($root, $name)
+            && is_file("{$root}/{$name}") && hash_file('sha256', "{$root}/{$name}") === $hashes[$name];
+    }
+
+    /**
+     * Apply and rollback use the same public boundary. A snapshot from a flat install
+     * can contain private files even when the current site uses a separate public/.
+     * Only replace routing rules installed by a previous release, never local edits.
+     *
+     * @return array{int,int} files copied and removed
+     */
+    private function installWebFiles(string $src, array $layout, array $shipped, ?string $snapshotApi = null): array
+    {
+        $web = $layout['webRoot'];
+        $exclude = array_merge(self::PROTECTED_WEB_PATHS, ['.staged-info.json']);
+        $include = null;
+        if ($layout['split']) {
+            $include = fn (string $rel): bool => DeploymentLayout::isPublicFile($rel)
+                || (in_array($rel, DeploymentLayout::ROUTING_FILES, true) && (
+                    !file_exists("{$web}/{$rel}") || $this->matchesReleaseFile($web, $rel, $shipped['hashes'])
+                ));
+        }
+        $copied = $this->copyTree($src, $web, $exclude, self::WEB_DIR_MODE, $include);
+        $removed = $this->deleteStale($web, $src, $exclude, $shipped['web'], $include);
+        if ($layout['split']) {
+            // A split snapshot restores private metadata in the backend copy. For an older
+            // snapshot migrate only recognized release files. A rollback to a site without
+            // a manifest must not keep the inventory of the version we just rolled back.
+            $legacy = $snapshotApi === null ? [] : $this->shippedFiles([
+                'split' => true, 'apiRoot' => $snapshotApi, 'webRoot' => $src,
+            ])['legacy'];
+            foreach (self::PRIVATE_METADATA as $name) {
+                if ($snapshotApi !== null && is_file("{$snapshotApi}/{$name}")) {
+                    continue;
+                }
+                $dest = $this->apiRoot . '/' . $name;
+                if ($snapshotApi === null ? is_file("{$src}/{$name}") : in_array($name, $legacy, true)) {
+                    $this->copyEntry("{$src}/{$name}", $dest, 0750);
+                } elseif (!is_link($dest) && is_file($dest) && !@unlink($dest)) {
+                    throw new \RuntimeException("Cannot remove obsolete metadata {$dest}");
+                }
+            }
+            foreach ($shipped['legacy'] as $name) {
+                if (!is_link("{$web}/{$name}") && !@unlink("{$web}/{$name}")) {
+                    throw new \RuntimeException("Cannot remove old release metadata from public/{$name}");
+                }
+            }
+        }
+        return [$copied, $removed];
+    }
+
+    /** Checking the leaf alone still permits deletion through a linked directory. */
+    private function hasLink(string $root, string $relative): bool
+    {
+        foreach (explode('/', $relative) as $part) {
+            $root .= '/' . $part;
+            if (DeploymentLayout::isLinkedPath($root)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -1154,16 +1226,17 @@ class UpgradeService
      *
      * @param list<string> $shipped paths relative to $dst
      */
-    private function deleteStale(string $dst, string $src, array $excludeTopLevel, array $shipped): int
+    private function deleteStale(string $dst, string $src, array $excludeTopLevel, array $shipped, ?callable $include = null): int
     {
         $exclude = array_map('strtolower', $excludeTopLevel);
         $removed = 0;
         foreach ($shipped as $rel) {
-            if (in_array(strtolower(explode('/', $rel, 2)[0]), $exclude, true) || is_file("{$src}/{$rel}")) {
+            if (in_array(strtolower(explode('/', $rel, 2)[0]), $exclude, true) || is_file("{$src}/{$rel}")
+                || ($include !== null && !$include($rel))) {
                 continue;
             }
             $path = "{$dst}/{$rel}";
-            if (is_link($path) || !is_file($path) || !@unlink($path)) {
+            if ($this->hasLink($dst, $rel) || !is_file($path) || !@unlink($path)) {
                 continue;
             }
             $removed++;
@@ -1245,9 +1318,10 @@ class UpgradeService
     /**
      * Recursive copy with top-level exclusions applied to BOTH sides: an entry
      * whose top-level name is protected is neither read from the source nor
-     * written over at the destination. Returns the number of files copied.
+     * written over at the destination. A per-file predicate receives the
+     * forward-slash path within the tree. Returns the number of files copied.
      */
-    private function copyTree(string $src, string $dst, array $excludeTopLevel, int $dirMode = 0750): int
+    private function copyTree(string $src, string $dst, array $excludeTopLevel, int $dirMode = 0750, ?callable $include = null): int
     {
         if (!is_dir($src)) {
             throw new \RuntimeException("Source directory missing: {$src}");
@@ -1262,18 +1336,22 @@ class UpgradeService
             if (in_array(strtolower(rtrim($entry, '/\\')), $exclude, true)) {
                 continue;
             }
-            $count += $this->copyEntry("{$src}/{$entry}", "{$dst}/{$entry}", $dirMode);
+            $count += $this->copyEntry("{$src}/{$entry}", "{$dst}/{$entry}", $dirMode, $include, $entry);
         }
         return $count;
     }
 
-    private function copyEntry(string $src, string $dst, int $dirMode): int
+    private function copyEntry(string $src, string $dst, int $dirMode, ?callable $include = null, string $relative = ''): int
     {
-        if (is_link($src)) {
+        if (DeploymentLayout::isLinkedPath($src) || ($include !== null && !is_dir($src) && !$include($relative))) {
             return 0; // never follow links out of the tree
         }
+        if (DeploymentLayout::isLinkedPath($dst)) {
+            throw new \RuntimeException("Refusing to overwrite a symbolic link: {$dst}");
+        }
         if (is_dir($src)) {
-            if (!is_dir($dst)) {
+            // Filtered trees create directories only for files actually published.
+            if ($include === null && !is_dir($dst)) {
                 if (!@mkdir($dst, $dirMode, true)) {
                     throw new \RuntimeException("Cannot create directory {$dst}");
                 }
@@ -1284,13 +1362,16 @@ class UpgradeService
                 if ($entry === '.' || $entry === '..') {
                     continue;
                 }
-                $count += $this->copyEntry("{$src}/{$entry}", "{$dst}/{$entry}", $dirMode);
+                $count += $this->copyEntry("{$src}/{$entry}", "{$dst}/{$entry}", $dirMode, $include, "{$relative}/{$entry}");
             }
             return $count;
         }
         $dir = dirname($dst);
-        if (!is_dir($dir) && !@mkdir($dir, $dirMode, true)) {
-            throw new \RuntimeException("Cannot create directory {$dir}");
+        if (!is_dir($dir)) {
+            if (!@mkdir($dir, $dirMode, true)) {
+                throw new \RuntimeException("Cannot create directory {$dir}");
+            }
+            @chmod($dir, $dirMode);
         }
         if (!@copy($src, $dst)) {
             throw new \RuntimeException("Cannot copy {$src} → {$dst}");
@@ -1307,13 +1388,16 @@ class UpgradeService
     }
 
     /**
-     * Whether an upgrade copies this file to a sandbox launcher's place
-     * (bin/runtime/formlogic-runtime-*), which must be executable. Its
+     * Whether an upgrade copies a sandbox launcher or native app runner,
+     * both of which must be executable. The
      * SOURCE.json provenance beside it is data and stays as copied.
      */
     public static function isSandboxLauncher(string $path): bool
     {
-        return (bool) preg_match('#/bin/runtime/formlogic-runtime-[^/]+$#', str_replace('\\', '/', $path));
+        return (bool) preg_match(
+            '#/(?:bin/runtime/formlogic-runtime-[^/]+|resources/softn-native/bin/softn-runner-linux-x86_64)$#D',
+            str_replace('\\', '/', $path)
+        );
     }
 
     /**
@@ -1512,7 +1596,7 @@ class UpgradeService
 
     private function rrmdir(string $dir): void
     {
-        if (!is_dir($dir)) {
+        if (!is_dir($dir) || DeploymentLayout::isLinkedPath($dir)) {
             return;
         }
         foreach (scandir($dir) ?: [] as $entry) {
@@ -1520,7 +1604,7 @@ class UpgradeService
                 continue;
             }
             $path = "{$dir}/{$entry}";
-            if (is_dir($path) && !is_link($path)) {
+            if (is_dir($path) && !DeploymentLayout::isLinkedPath($path)) {
                 $this->rrmdir($path);
             } else {
                 @unlink($path);
@@ -1537,7 +1621,9 @@ class UpgradeService
                 continue;
             }
             $path = "{$dir}/{$entry}";
-            $size += is_dir($path) ? $this->dirSize($path) : (int) @filesize($path);
+            if (!DeploymentLayout::isLinkedPath($path)) {
+                $size += is_dir($path) ? $this->dirSize($path) : (int) @filesize($path);
+            }
         }
         return $size;
     }

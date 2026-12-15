@@ -2,11 +2,12 @@
 /**
  * FormLogic Installation Wizard
  *
- * A browser-based installer AND upgrader for FormLogic. It runs from either layout:
+ * A browser-based installer AND upgrader for FormLogic. It runs from these layouts:
  *   - source checkout (WAMP/XAMPP/LAMP): http://localhost/<your-folder>/formlogic/install.php
  *     (default checkout: http://localhost/formlogic-app/formlogic/install.php)
- *   - deployed release zip: this file ships at the zip root, beside api/ —
- *     https://your-domain/install.php
+ *   - public document root: public/install.php and public/index.html, with api/ beside public/
+ *   - flat release zip: install.php beside api/ at the web root
+ * Both deployed layouts use https://your-domain/install.php.
  *
  * Fresh install: checks requirements and file permissions (fixing what it can and printing the
  * exact commands for what it can't — including the execute bit on the Linux sandbox binary, which zip
@@ -49,21 +50,104 @@ if (!headers_sent()) {
     header('Cache-Control: no-store');
 }
 
-// FormLogic installs from either layout:
-//   - source checkout: this file sits beside backend/ and ui/
-//   - deployed bundle:  this file sits beside api/ (the backend); the SPA is already built at the web root
-// Resolve the backend accordingly. ui/ only exists in the source layout (the bundle ships a prebuilt SPA).
+/** Writable paths are relative to the backend, even when that directory is outside the web root. */
+function flStorageDirs(): array
+{
+    return [
+        'storage/forms', 'storage/hosted-apps', 'storage/native-apps', 'storage/native-app-uploads',
+        'storage/packs', 'storage/uploads', 'storage/pack-screenshots', 'logs',
+    ];
+}
+
+/** PHP's is_link() can miss Windows directory junctions. */
+function flInstallerLinkedPath(string $path): bool
+{
+    if (is_link($path)) return true;
+    if (PHP_OS_FAMILY !== 'Windows') return false;
+    $resolved = realpath($path);
+    if ($resolved === false) return false;
+    $expected = rtrim((string) realpath(dirname($path)), '\\/') . DIRECTORY_SEPARATOR . basename($path);
+    return strcasecmp($resolved, $expected) !== 0;
+}
+
+/**
+ * Resolve the backend before checking for an existing installation. In particular, a second
+ * api/ accidentally unpacked into public/ must never hide a configured private api/.env.
+ * This file also runs standalone, before Composer is available.
+ */
+function flResolveInstallerBackend(string $root, string $documentRoot = '', bool $expectSplit = false): string
+{
+    $api = $root . '/api';
+    $source = $root . '/backend';
+    $sibling = dirname($root) . '/api';
+    $hasApi = file_exists($api) || is_link($api);
+    $hasSource = file_exists($source) || is_link($source);
+    if ($expectSplit || (basename($root) === 'public' && (@file_exists($sibling) || @is_link($sibling)))) {
+        if (basename($root) !== 'public' || $hasApi || $hasSource || !@is_dir($sibling)
+            || flInstallerLinkedPath($sibling) || flInstallerLinkedPath($root)
+            || is_link($root . '/index.html') || !is_file($root . '/index.html')
+            || flInstallerLinkedPath($sibling . '/public') || is_link($sibling . '/public/index.php')
+            || !is_file($sibling . '/public/index.php')
+            || (!is_file($sibling . '/.env.example') && !is_file($sibling . '/.env'))
+            || ($documentRoot !== '' && realpath($documentRoot) !== realpath($root))) {
+            throw new RuntimeException('Serve only public/ as the document root. Keep index.html and install.php there and a single private api/ beside public/. Check that the release is complete and uses real directories.');
+        }
+        $backend = $sibling;
+    } elseif ($hasApi && !$hasSource && !is_file($root . '/public/index.html')) {
+        $backend = $api;
+    } elseif ($hasSource && !$hasApi && is_dir($root . '/ui')
+        && !flInstallerLinkedPath($root . '/ui') && !is_link($root . '/ui/.env')) {
+        $backend = $source;
+    } else {
+        throw new RuntimeException('Cannot identify a single FormLogic backend. For a public/ installation, put install.php in public/ and api/ beside public/.');
+    }
+    foreach (['', '.env', '.env.example', 'storage', ...flStorageDirs(), 'logs/installer.log'] as $path) {
+        if (flInstallerLinkedPath($path === '' ? $backend : $backend . '/' . $path)) {
+            throw new RuntimeException('The installer requires a real backend directory, configuration files and storage paths. Remove symbolic links before continuing.');
+        }
+    }
+    $env = $backend . '/.env';
+    if (!is_dir($backend) || !is_readable($backend) || (file_exists($env) && (!is_file($env) || !is_readable($env)))) {
+        throw new RuntimeException('Check that PHP can read the backend directory and any existing .env before continuing.');
+    }
+    return $backend;
+}
+
 function flBackendDir(): string
 {
-    return is_dir(__DIR__ . '/api') ? __DIR__ . '/api' : __DIR__ . '/backend';
+    static $backend;
+    return $backend ??= flResolveInstallerBackend(
+        __DIR__,
+        $_SERVER['DOCUMENT_ROOT'] ?? '',
+        ($_SERVER['FORMLOGIC_SPLIT_ROOT'] ?? $_SERVER['REDIRECT_FORMLOGIC_SPLIT_ROOT'] ?? getenv('FORMLOGIC_SPLIT_ROOT')) === '1'
+    );
+}
+function flUsesPublicFolder(): bool
+{
+    return flBackendDir() === dirname(__DIR__) . '/api';
 }
 function flUiDir(): ?string
 {
-    return is_dir(__DIR__ . '/ui') ? __DIR__ . '/ui' : null;
+    return flBackendDir() === __DIR__ . '/backend' ? __DIR__ . '/ui' : null;
 }
 
 // Prevent running if already installed and .env exists with a real JWT secret
-$envPath = flBackendDir() . '/.env';
+try {
+    if (is_link($_SERVER['SCRIPT_FILENAME'] ?? '')) {
+        throw new RuntimeException('Copy install.php into the web root instead of linking to the installer.');
+    }
+    $envPath = flBackendDir() . '/.env';
+} catch (RuntimeException $e) {
+    http_response_code(403);
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    } else {
+        header('Content-Type: text/plain; charset=utf-8');
+        echo $e->getMessage();
+    }
+    exit;
+}
 $alreadyInstalled = flEnvIsConfigured($envPath);
 
 // ---------------------------------------------------------------------------
@@ -150,13 +234,15 @@ if ($installerRefusal === 'installed') {
     // The GET page gets the full upgrade story so an operator who lands here knows every path forward.
     $installerDeniedExtraHtml =
         '<h2 style="font-size:1.1rem;margin-top:1.5rem">Upgrading an existing installation?</h2>'
+        . (flUsesPublicFolder() ? '<p>Run commands from the site directory above <code>public/</code>. Keep <code>api/</code> beside <code>public/</code> when updating.</p>' : '')
         . '<p>After replacing the files with a new release (keep <code>' . htmlspecialchars($backendRelName, ENT_QUOTES) . '/.env</code>'
         . ' and <code>' . htmlspecialchars($backendRelName, ENT_QUOTES) . '/storage/</code>!), any of these works:</p><ol>'
         . '<li>Recommended — the upgrade CLI, from a shell on the server:<br>'
         . '<code>php ' . htmlspecialchars($backendRelName, ENT_QUOTES) . '/bin/upgrade.php</code></li>'
         . '<li>Or just load the site once — pending schema migrations run automatically on the first request.</li>'
-        . '<li>Or this wizard&#8217;s upgrade mode: temporarily add <code>SetEnv INSTALL_ENABLE 1</code> at the top of the'
-        . ' web-root <code>.htaccess</code> (Apache), reload this page, run the upgrade — then'
+        . '<li>To use this wizard, temporarily set <code>INSTALL_ENABLE=1</code> in the server environment.'
+        . ' On Apache use <code>SetEnv INSTALL_ENABLE 1</code> in the virtual host or, where enabled, the web-root'
+        . ' <code>.htaccess</code>. Reload this page and run the upgrade. Then'
         . ' <strong>remove that line and delete install.php</strong>.</li></ol>';
 } elseif ($installerRefusal === 'not_local') {
     $installerDenied = 'For security, a first install is run from the server itself: open this page there as '
@@ -168,7 +254,7 @@ if ($installerRefusal === 'installed') {
         . ($installEnabled ? ' INSTALL_ENABLE=1 is set, and does not open a first install: it re-opens the wizard on a site that is already installed.' : '');
     $installerDeniedExtraHtml =
         '<p style="margin-top:1rem">Installing over the network (e.g. a release zip uploaded to a remote host, or a'
-        . ' server behind a proxy)? Temporarily add this line at the top of the web-root <code>.htaccess</code> (Apache),'
+        . ' server behind a proxy)? Temporarily add this line in the Apache virtual host or, where enabled, the web-root <code>.htaccess</code>,'
         . ' with a long random secret of your own in place of the last word:</p>'
         . '<pre style="background:#f1f5f9;padding:8px 12px;border-radius:8px"><code>SetEnv INSTALL_TOKEN replace-this-with-a-long-random-secret</code></pre>'
         . '<p>Then open <code>install.php?token=</code> followed by that secret. Whoever finishes this wizard owns the'
@@ -627,7 +713,7 @@ function envEncode(string $value): string
  * development install mode — so a deployment can never silently inherit
  * .env.example's development defaults.
  *
- * @param array{devMode:bool,betaMode?:bool,dbHost:string,dbPort:string,dbName:string,dbUser:string,dbPass:string,corsOrigin:string,jwtSecret:string,auditKey:string,dataKey?:string} $values
+ * @param array{devMode:bool,betaMode?:bool,dbHost:string,dbPort:string,dbName:string,dbUser:string,dbPass:string,corsOrigin:string,jwtSecret:string,auditKey:string,dataKey?:string,webRoot?:?string} $values
  */
 function flRenderEnvContent(string $template, array $values): string
 {
@@ -651,6 +737,13 @@ function flRenderEnvContent(string $template, array $values): string
     ];
     foreach ($replacements as $pattern => $replacement) {
         $template = preg_replace_callback($pattern, static fn () => $replacement, $template, 1);
+    }
+    if (isset($values['webRoot'])) {
+        $setting = 'FORMLOGIC_WEB_ROOT=' . envEncode($values['webRoot']);
+        $template = preg_replace_callback('/^#?\h*FORMLOGIC_WEB_ROOT=.*/m', static fn () => $setting, $template, 1, $count);
+        if (!$count) {
+            $template = rtrim($template, "\r\n") . "\n" . $setting . "\n";
+        }
     }
     return $template;
 }
@@ -721,31 +814,33 @@ function checkRequirements(): array
     ];
 
     // Composer dependencies
-    $vendorExists = is_dir(flBackendDir() . '/vendor');
+    $backendDir = flBackendDir();
+    $backendRel = basename($backendDir);
+    $vendorExists = is_dir($backendDir . '/vendor');
     $checks['composer'] = [
         'label' => 'Composer Dependencies',
         'required' => 'Installed',
         'current' => $vendorExists ? 'Installed' : 'Not installed',
         'pass' => $vendorExists,
-        'help' => $vendorExists ? '' : 'Run: cd backend && composer install',
+        'help' => $vendorExists ? '' : "Run: cd {$backendRel} && composer install",
     ];
 
     // Write permissions — the wizard tries to FIX what it can first (create missing dirs, loosen
     // the mode when PHP owns the dir) and prints the exact commands for anything it can't.
-    $backendRel = basename(flBackendDir()); // 'api' (deployed) or 'backend' (source)
     $isWin = stripos(PHP_OS, 'WIN') === 0;
-    $dirsToCheck = [
-        $backendRel . '/storage/forms',
-        $backendRel . '/storage/hosted-apps',
-        $backendRel . '/storage/native-apps',
-        $backendRel . '/storage/native-app-uploads',
-        $backendRel . '/storage/packs',
-        $backendRel . '/storage/uploads',
-        $backendRel . '/storage/pack-screenshots',
-        $backendRel . '/logs',
-    ];
-    foreach ($dirsToCheck as $dir) {
-        $fullPath = __DIR__ . '/' . $dir;
+    if (!is_file($backendDir . '/.env')) {
+        $canCreateConfig = is_writable($backendDir);
+        $checks['create_config'] = [
+            'label' => "Create $backendRel/.env",
+            'required' => 'Writable during setup',
+            'current' => $canCreateConfig ? 'Writable' : 'Not writable',
+            'pass' => $canCreateConfig,
+            'help' => $canCreateConfig ? '' : "Grant the PHP user temporary write access to $backendDir so the wizard can save the configuration.",
+        ];
+    }
+    foreach (flStorageDirs() as $path) {
+        $dir = $backendRel . '/' . $path;
+        $fullPath = $backendDir . '/' . $path;
         $fixed = false;
         if (!is_dir($fullPath) && @mkdir($fullPath, 0750, true)) {
             $fixed = true;
@@ -876,12 +971,12 @@ function checkRequirements(): array
     }
 
     $allPass = true;
-    // Only PHP + extensions are hard requirements for the wizard itself
+    // A fresh install must be able to create its private configuration.
     $criticalPass = true;
     foreach ($checks as $key => $check) {
         if (!$check['pass']) {
             $allPass = false;
-            if (str_starts_with($key, 'php_') || str_starts_with($key, 'ext_')) {
+            if ($key === 'create_config' || str_starts_with($key, 'php_') || str_starts_with($key, 'ext_')) {
                 $criticalPass = false;
             }
         }
@@ -961,17 +1056,8 @@ function runInstall(array $data): array
     $uiDir = flUiDir(); // null in the deployed bundle (SPA is already built at the web root)
 
     // 1. Create storage directories
-    $dirs = [
-        $backendDir . '/storage/forms',
-        $backendDir . '/storage/hosted-apps',
-        $backendDir . '/storage/native-apps',
-        $backendDir . '/storage/native-app-uploads',
-        $backendDir . '/storage/packs',
-        $backendDir . '/storage/uploads',
-        $backendDir . '/storage/pack-screenshots',
-        $backendDir . '/logs',
-    ];
-    foreach ($dirs as $dir) {
+    foreach (flStorageDirs() as $path) {
+        $dir = $backendDir . '/' . $path;
         if (!is_dir($dir)) {
             if (!mkdir($dir, 0750, true)) {
                 $steps[] = ['label' => 'Create ' . basename($dir), 'status' => 'error', 'message' => 'Failed to create directory. Check permissions.'];
@@ -1021,7 +1107,7 @@ function runInstall(array $data): array
 
     $envTemplate = file_get_contents($backendDir . '/.env.example');
     if ($envTemplate === false) {
-        $steps[] = ['label' => 'Read .env.example', 'status' => 'error', 'message' => 'Could not read backend/.env.example'];
+        $steps[] = ['label' => 'Read .env.example', 'status' => 'error', 'message' => 'Could not read ' . basename($backendDir) . '/.env.example'];
         return ['success' => false, 'steps' => $steps, 'message' => 'Missing .env.example file'];
     }
 
@@ -1101,7 +1187,7 @@ function runInstall(array $data): array
                     . 'Correct the database settings and run the installation again.'];
         }
     } else {
-        $steps[] = ['label' => 'Database setup', 'status' => 'skip', 'message' => 'No password provided — set DB_PASSWORD in backend/.env and the schema will auto-create on first request'];
+        $steps[] = ['label' => 'Database setup', 'status' => 'skip', 'message' => 'No password provided — set DB_PASSWORD in ' . basename($backendDir) . '/.env and the schema will auto-create on first request'];
     }
 
     // 5. Create backend .env
@@ -1117,6 +1203,7 @@ function runInstall(array $data): array
         'jwtSecret' => $jwtSecret,
         'auditKey' => $auditKey,
         'dataKey' => $dataKey,
+        'webRoot' => flUsesPublicFolder() ? str_replace('\\', '/', __DIR__) : null,
     ]);
     $steps[] = $devMode
         ? ['label' => 'Application mode', 'status' => 'warn',
@@ -1143,7 +1230,7 @@ function runInstall(array $data): array
             }
         }
         if (!flWriteEnvFile($envPath, $envContent)) {
-            $steps[] = ['label' => 'Create backend .env', 'status' => 'error', 'message' => 'Could not write to backend/.env'];
+            $steps[] = ['label' => 'Create backend .env', 'status' => 'error', 'message' => 'Could not write to ' . basename($backendDir) . '/.env'];
             return ['success' => false, 'steps' => $steps, 'message' => 'Failed to create .env file. Check write permissions.'];
         }
         $steps[] = $backupName === null
@@ -1172,7 +1259,7 @@ function runInstall(array $data): array
 
     // 7. Check composer dependencies
     if (!is_dir($backendDir . '/vendor')) {
-        $steps[] = ['label' => 'Composer dependencies', 'status' => 'warn', 'message' => 'Not installed. Run: cd backend && composer install'];
+        $steps[] = ['label' => 'Composer dependencies', 'status' => 'warn', 'message' => 'Not installed. Run: cd ' . basename($backendDir) . ' && composer install'];
     } else {
         $steps[] = ['label' => 'Composer dependencies', 'status' => 'ok'];
     }
@@ -1300,9 +1387,8 @@ function flEnvProbeTarget(array $server, string $backendRel): ?array
 }
 
 /**
- * Post-install probe: is <backend>/.env fetchable over HTTP? The shipped web-root .htaccess denies
- * it on Apache (FilesMatch ^\.env plus a rewrite [F] rule), but that only holds when AllowOverride
- * is honoured — so where a self-request is possible, VERIFY instead of assuming. Non-conclusive
+ * Probe the HTTP path even for a private backend, in case a server alias exposes all of api/.
+ * The shipped web-root .htaccess can only deny it when overrides are honoured. Non-conclusive
  * results are reported as 'skip' with the manual check to run. The request goes to this server
  * only (flEnvProbeTarget).
  *
@@ -1319,12 +1405,12 @@ function flCheckEnvExposure(?array $server = null): array
     if (PHP_SAPI === 'cli-server') {
         // php -S is single-threaded — a self-request would deadlock (and it ignores .htaccess anyway).
         return ['label' => $label, 'status' => 'skip',
-            'message' => 'Not testable under the PHP built-in server — on Apache the shipped .htaccess denies .env; re-verify after deploying'];
+            'message' => "After deployment, verify that /{$backendRel}/.env returns 403 or 404. The PHP built-in server cannot test itself."];
     }
     $target = flEnvProbeTarget($server, $backendRel);
     if ($target === null || !function_exists('file_get_contents') || ini_get('allow_url_fopen') != '1') {
         return ['label' => $label, 'status' => 'skip',
-            'message' => 'Could not self-test here — verify manually that /' . $backendRel . '/.env returns 403/404 (the shipped .htaccess denies it on Apache)'];
+            'message' => "Could not self-test here. Verify manually that /{$backendRel}/.env returns 403 or 404."];
     }
     $url = $target['url'];
     $ctx = stream_context_create([
@@ -1341,12 +1427,17 @@ function flCheckEnvExposure(?array $server = null): array
     }
     if ($body === false && $status === 0) {
         return ['label' => $label, 'status' => 'skip',
-            'message' => "Self-test request failed — verify manually that {$target['shown']} is NOT served (the shipped .htaccess denies it on Apache)"];
+            'message' => "Self-test request failed. Verify manually that {$target['shown']} returns 403 or 404."];
     }
-    if ($status === 200 && is_string($body) && (str_contains($body, 'JWT_SECRET') || str_contains($body, 'DB_PASSWORD'))) {
+    if (is_string($body) && (str_contains($body, 'JWT_SECRET=') || str_contains($body, 'DB_PASSWORD='))) {
         return ['label' => $label, 'status' => 'warn',
-            'message' => "SECURITY: {$target['shown']} is publicly readable! The .htaccess deny rules are not being honoured — "
-                . 'enable AllowOverride All for the web root (Apache) or replicate the deny rules on your web server, then re-run this check'];
+            'message' => "SECURITY: {$target['shown']} is publicly readable! " . (flUsesPublicFolder()
+                ? 'Serve only public/ and route API requests to api/public/index.php. Remove any alias exposing the private api/ directory and rotate exposed secrets.'
+                : 'Enable the shipped .htaccess deny rules or replicate them on your web server, then rotate exposed secrets.')];
+    }
+    if (!in_array($status, [403, 404], true)) {
+        return ['label' => $label, 'status' => 'skip',
+            'message' => "Unexpected HTTP {$status}. Verify manually that {$target['shown']} returns 403 or 404."];
     }
     return ['label' => $label, 'status' => 'ok', 'message' => "HTTP {$status} — not served"];
 }
@@ -1762,6 +1853,14 @@ if ($isBundle && !empty($_SERVER['HTTP_HOST'])) {
     <p>Installation Wizard</p>
   </div>
 
+  <?php if (flUsesPublicFolder()): ?>
+  <div class="alert alert-info">
+    <strong>Public folder detected.</strong> Serve only <code>public/</code> and route <code>/api</code>
+    requests to <code>api/public/index.php</code>. Run the commands below from the site directory
+    containing both <code>public/</code> and the private <code>api/</code>.
+  </div>
+  <?php endif; ?>
+
   <?php if ($alreadyInstalled): ?>
   <!-- Mode chooser: an existing installation was detected -->
   <div class="card" id="mode-chooser">
@@ -1896,7 +1995,7 @@ if ($isBundle && !empty($_SERVER['HTTP_HOST'])) {
     <?php if ($alreadyInstalled): ?>
     <div class="checkbox-group">
       <input type="checkbox" id="overwrite_env" />
-      <label for="overwrite_env" style="font-size:13px;">Overwrite existing <code>backend/.env</code> file</label>
+      <label for="overwrite_env" style="font-size:13px;">Overwrite existing <code><?= $backendRelHtml ?>/.env</code> file</label>
     </div>
     <?php endif; ?>
 
@@ -1987,7 +2086,7 @@ if ($isBundle && !empty($_SERVER['HTTP_HOST'])) {
       <ol>
         <li id="ns-composer" class="hidden">
           Install PHP dependencies:<br>
-          <code>cd backend && composer install</code>
+          <code>cd <?= $backendRelHtml ?> && composer install</code>
         </li>
         <li id="ns-npm" class="hidden">
           Install frontend dependencies:<br>
@@ -2113,8 +2212,9 @@ if ($isBundle && !empty($_SERVER['HTTP_HOST'])) {
       that setup is complete. The wizard also hard-disables itself once a configured
       <code><?= $backendRelHtml ?>/.env</code> exists (re-running it then requires deliberately setting
       <code>INSTALL_ENABLE=1</code>), but deleting the file is the guarantee. If you added a
-      <code>SetEnv INSTALL_TOKEN</code> or <code>SetEnv INSTALL_ENABLE</code> line to your <code>.htaccess</code>
-      for this session, remove that line too.
+      <code>SetEnv INSTALL_TOKEN</code> or <code>SetEnv INSTALL_ENABLE</code> line for this session,
+      remove it too. On a public folder installation, remove the temporary wizard handler from
+      the virtual host configuration, test it and reload Apache.
       <div style="margin-top:12px;">
         <button class="btn btn-secondary" onclick="deleteInstaller()" id="btn-delete-installer">Delete install.php now</button>
         <span id="delete-installer-status" style="margin-left:10px;font-size:13px;"></span>
@@ -2295,7 +2395,7 @@ function checkRequirements() {
 
     const msgDiv = document.getElementById('req-message');
     if (!result.criticalPass) {
-      msgDiv.innerHTML = '<div class="alert alert-error">Some critical requirements are not met. Please install the missing PHP extensions before continuing.</div>';
+      msgDiv.innerHTML = '<div class="alert alert-error">Resolve the required PHP or configuration access checks above before continuing.</div>';
     } else if (!result.allPass) {
       msgDiv.innerHTML = '<div class="alert alert-info">Some optional requirements are missing. You can continue with the installation and address them later.</div>';
     } else {

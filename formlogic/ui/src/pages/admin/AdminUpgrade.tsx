@@ -149,6 +149,8 @@ export function AdminUpgrade() {
       : <AdminSpinner label="Loading upgrade status" />;
   }
   const rollbackWarning = status.backups.find((b) => b.id === rollbackId)?.rollbackWarning;
+  const { layout } = status;
+  const split = layout.supported && (layout.split ?? layout.mode === 'split');
 
   return (
     <>
@@ -158,16 +160,40 @@ export function AdminUpgrade() {
       <Panel
         title={`Current version: ${status.currentVersion}`}
         icon={<Package className="h-4 w-4" />}
-        actions={<Badge variant={status.layout.supported ? 'success' : 'warning'}>layout: {status.layout.mode}</Badge>}
+        actions={
+          <Badge variant={layout.supported ? 'success' : 'warning'}>
+            {!layout.supported ? 'Check folders' : split ? 'Split layout' : `layout: ${layout.mode}`}
+          </Badge>
+        }
       >
         <div className="space-y-3">
-          {!status.layout.supported && (
-            <p className="text-sm text-amber-600 dark:text-amber-400 flex items-start gap-2">
-              <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
-              This installation&apos;s folder layout wasn&apos;t recognized — set FORMLOGIC_WEB_ROOT in the backend .env to the folder holding index.html to enable in-place upgrades.
-            </p>
+          {!layout.supported && (
+            <div role="alert" className="flex items-start gap-2 text-sm text-amber-800 dark:text-amber-300">
+              <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+              <div className="min-w-0 space-y-1 [overflow-wrap:anywhere]">
+                <p className="font-medium">Upgrades and code rollbacks are paused.</p>
+                {layout.error && <p>{layout.error}</p>}
+                <p>
+                  Check <code>FORMLOGIC_WEB_ROOT</code> in the backend <code>.env</code>. It should point to the
+                  folder containing <code>index.html</code>, such as <code>/var/www/site/public</code>. Reload this page after correcting the path.
+                </p>
+              </div>
+            </div>
           )}
-          {status.layout.mode === 'dev' && (
+          {split && (
+            <div className="space-y-2">
+              <dl className={ROW_BOX}>
+                {([['Public web root', layout.webRoot], ['Private backend', layout.apiRoot]] as const).map(([label, path]) => (
+                  <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-3 py-2 text-xs">
+                    <dt className="font-medium text-gray-700 dark:text-slate-200">{label}</dt>
+                    <dd className="min-w-0 text-gray-600 [overflow-wrap:anywhere] dark:text-slate-300"><code>{path}</code></dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={HELP}>Upgrades and code rollbacks keep the backend outside the public web root.</p>
+            </div>
+          )}
+          {layout.mode === 'dev' && (
             <p className={HELP}>
               Dev checkout detected — applying here overwrites <code className="fl-mono">ui/dist</code> and the backend source (both recoverable via git/rebuild).
             </p>
@@ -299,7 +325,7 @@ export function AdminUpgrade() {
                   onClick={() => setConfirmApply(true)}
                   isLoading={applying}
                   disabled={
-                    !status.layout.supported ||
+                    !layout.supported ||
                     uploading ||
                     checking ||
                     Boolean(status.extensions?.supported && syncExtensions && !status.extensions.licenseAccepted && !acceptExtensionLicense)
@@ -363,7 +389,7 @@ export function AdminUpgrade() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {b.hasCode && (
-                      <Button size="sm" variant="outline" onClick={() => setRollbackId(b.id)} leftIcon={<History className="h-3.5 w-3.5" />}>
+                      <Button size="sm" variant="outline" disabled={!layout.supported} onClick={() => setRollbackId(b.id)} leftIcon={<History className="h-3.5 w-3.5" />}>
                         Roll back code
                       </Button>
                     )}

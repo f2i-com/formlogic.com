@@ -1,7 +1,9 @@
 # ============================================================================
 # FormLogic — single-domain Apache configuration (ships inside the built SPA).
 #
-# Deploy everything under ONE web root (DocumentRoot):
+# For a public/ document root use the release's api/bin/install-public.php.
+# It embeds these routes in a vhost include with private sibling api/ paths.
+# The original rules below also support the older flat deployment:
 #
 #   <web-root>/
 #     index.html, assets/, sw.js, ...   <- the built UI (copy the contents of ui/dist/ here)

@@ -1,16 +1,24 @@
 # Upgrading an existing FormLogic install
 
 How to move a deployed FormLogic instance (an existing client install) to a new release **without
-losing data**. For first-time setup see the [developer guide](../formlogic/README.md); for the
+losing data**. For first-time setup see the [public folder installer](PUBLIC_FOLDER.md). For the
 production checklist, full backup/restore detail, and health checks see
 [DEPLOYMENT.md](../DEPLOYMENT.md).
+
+**Already serving `public/` with a manually separated backend?** If the running updater
+predates public folder support (including 0.1.53), use the [manual upgrade](PUBLIC_FOLDER.md#manual-upgrade-or-move-from-a-flat-site)
+once to avoid copying the installer or inventory into the document root. Existing flat
+installations can continue updating in place.
 
 ## The easiest path: the admin panel
 
 A platform administrator can update from **Admin → Updates → Check for updates**.
 FormLogic checks the latest published stable release in `f2i-com/formlogic.com` and shows its
 version, size and release-notes link. Choose **Download and verify**, review the staged version,
-then choose **Install** and confirm. Downloading alone never changes the running installation.
+then choose **Install** and confirm. Before installing, verify the displayed web and backend
+paths. If both `index.html` and `public/index.html` exist, set `FORMLOGIC_WEB_ROOT` in
+`api/.env` to the active absolute document root. Remove any accidental `public/api` copy
+or link after confirming which backend holds your data. Downloading alone leaves the site unchanged.
 
 No GitHub token or release-signing key is required for this official online update path. The wizard:
 
@@ -26,8 +34,10 @@ No GitHub token or release-signing key is required for this official online upda
    uploads, packs), `api/logs/` and `.well-known/` are **never written**, by construction —
    and removes the files the installed release shipped that the new one doesn't (obsolete endpoints
    don't stay deployed; rollback does the same the other way). Only those: a `.user.ini`, a
-   `robots.txt` or another folder you added stays. A file the release ships, such as the web-root
-   `.htaccess`, is replaced, so keep host-specific changes to it somewhere you can reapply them. Applying is
+   `robots.txt` or another folder you added stays. Operator-installed `extensions/` are preserved.
+   On split sites routing files are only installed if missing or still identical to the
+   previous release. On flat sites, preserve your edits to shipped `.htaccess` files separately.
+   [Review server-managed route changes](PUBLIC_FOLDER.md#refresh-server-managed-routes) after an update. Applying is
    bound to the exact reviewed package (id + content digest) under a cross-process lock, and
    the immutable staged tree is fully re-verified immediately before any file is copied,
 5. stamps the version and reopens; schema migrations run automatically on the next request.
@@ -45,8 +55,9 @@ If the server kills an upgrade part way, the site stays in maintenance mode and 
 not load. From a shell, as the web server's user, `php api/bin/upgrade.php --rollback=<id>` puts the
 code back, where `<id>` is the newest folder in `api/storage/backups` that has a `backup-info.json`.
 A folder without one was never finished, and the upgrade hadn't touched the site's files yet, so only
-maintenance mode needs turning off. Without a shell, copy the folder's `api` and `web` contents back
-over the site by hand.
+maintenance mode needs turning off. For manual recovery, restore the backend snapshot
+to `api/` and the web files to the actual document root. On split sites, keep older
+snapshots' wizard, release metadata and backend files out of `public/`.
 
 ### Rolling back below v0.1.18
 
@@ -187,11 +198,23 @@ fixtures; no test installs a remote release over the development checkout.
 
 ## The deployed layout
 
-A FormLogic release zip is laid out for a single web root (this is the layout the shipped
-`.htaccess` routes — the UI at the root, the whole backend under `api/`):
+One release ZIP serves both layouts. Keep the original ZIP intact for the updater.
+All shell commands below run from the **site directory**, which contains `api/`.
+
+| Installation | Web root | Private configuration | Release inventory |
+|---|---|---|---|
+| Public folder | `<site>/public/` | `<site>/api/.env` | `<site>/api/manifest.json` |
+| Legacy flat | `<site>/` | `<site>/api/.env` | `<site>/manifest.json` |
+
+The public folder installer and the updater map browser files to `public/` and backend
+files to the sibling `api/`. Code rollback follows the same boundary. The wizard is
+only copied on a new install with `--wizard`. Apache routes `/api/` to the private
+front controller. Never extract the ZIP into `public/`.
+
+The **archive** still follows the older flat structure.
 
 ```
-<web-root>/
+<archive>/
   index.html, assets/, .htaccess, ...   <- the built UI
   api/                                  <- the PHP backend (front controller: api/public/index.php)
     .env                                <- YOUR configuration + secrets  (never replaced on upgrade)
@@ -225,8 +248,11 @@ ways to apply it:
    `initializeSchema()` + `runMigrations()` path, verifies the core tables, and stamps
    `schema_meta` with `upgrade_source=installer` (version from the shipped `api/VERSION`). It
    also re-checks file permissions and the execute bit on the Linux sandbox launcher. Once installed the wizard
-   locks itself: temporarily add `SetEnv INSTALL_ENABLE 1` at the top of the web-root `.htaccess`
-   to allow the run, then remove the line and delete `install.php`.
+   locks itself. A flat site can temporarily use `SetEnv INSTALL_ENABLE 1` in the web-root `.htaccess`.
+   On a split site prefer the CLI. A deliberate browser upgrade requires placing the wizard in
+   `public/`, temporarily enabling its scoped PHP handler and setting the variable in the
+   virtual host. Restrict access during the upgrade. Remove the setting, handler and
+   `install.php` afterwards, test the Apache configuration and reload it.
 
 ## Upgrade steps
 
@@ -236,32 +262,39 @@ Non-negotiable. A FormLogic backup is the **database plus the on-disk data** (se
 [DEPLOYMENT.md §2](../DEPLOYMENT.md#2-backup--restore) for the full detail):
 
 ```bash
-mysqldump -u USER -p formlogic | gzip > backups/db-$(date +%F).sql.gz
-tar czf backups/storage-$(date +%F).tar.gz -C <web-root>/api storage
-cp <web-root>/api/.env backups/env-$(date +%F)     # secrets — store securely
+umask 077
+backup=/srv/backups/formlogic/$(date +%F-%H%M%S)  # outside all document roots
+mkdir -p "$backup"
+mysqldump -u USER -p formlogic | gzip > "$backup/db.sql.gz"
+tar czf "$backup/storage.tar.gz" -C api storage
+cp api/.env "$backup/env"
 ```
 
 Stop the site for this `tar`, as [DEPLOYMENT.md §2](../DEPLOYMENT.md#2-backup--restore) says: a copy
 of a SQLite database and its `-wal` file made while the site runs can miss records or be damaged. If
-the site has to stay up, run `php <web-root>/api/bin/backup-accounts.php` instead, which takes a
+the site has to stay up, run `php api/bin/backup-accounts.php` instead, which takes a
 consistent snapshot of each database into `api/storage/backups/scheduled/`.
 
 ### 2. Replace the files — except `api/.env` and `api/storage/`
 
-Unpack the new release zip over the web root, replacing everything **except**:
+For a **public folder site**, follow the [manual cutover instructions](PUBLIC_FOLDER.md#manual-upgrade-or-move-from-a-flat-site).
+Prepare the release at a separate path, preserve private data and local web files, and
+switch to the new tree during the maintenance window.
+
+For a **legacy flat site only**, replace release files at the document root, preserving:
 
 - `api/.env` — your configuration and secrets (the release ships `api/.env.example` for reference;
   compare it against your `.env` for any new settings)
 - `api/storage/` — your data: per-form SQLite response databases, uploads, pack archives
+- `api/logs/`, `extensions/`, `.well-known/` and other operator-managed files
 
-Everything else (the UI at the root, `api/src`, `api/vendor`, `api/public`, `api/bin`, …) should be
-replaced wholesale. If you're cautious, move the old files aside rather than deleting them until
-the upgrade is verified.
+Replace the application code and built UI as a complete set. Keep the previous version
+outside served directories until verification succeeds. Remove `install.php` if using the CLI.
 
 ### 3. Run the upgrade CLI
 
 ```bash
-php <web-root>/api/bin/upgrade.php --app-version=<new version>
+php api/bin/upgrade.php
 ```
 
 Without `--app-version` it falls back to the shipped `api/VERSION` file (else stamps `unknown` —
@@ -281,7 +314,7 @@ observable, pre-traffic way to do the same thing.
 ### 4. Verify
 
 ```bash
-php <web-root>/api/bin/upgrade.php --check     # read-only drift report; writes nothing; exit 0 = good
+php api/bin/upgrade.php --check     # read-only drift report, exit 0 = good
 curl -fsS https://your-domain/api/health       # public heartbeat: {"status":"ok",...}
 ```
 

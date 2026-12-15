@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  * The wizard's upgrade, as a browser reaches it. bin/upgrade.php gained a guard that ended any web
  * request, and the wizard requires that file, so from v0.1.18 its upgrade steps answered an empty
  * 404. No test saw it: they listed the action names, or required the file from the command line.
- * So this runs a real web server on a site laid out as a release is: install.php beside api/.
+ * Run a real web server against both the flat release and public/ with a private sibling api/.
  */
 final class InstallerUpgradeOverHttpTest extends TestCase
 {
@@ -48,11 +48,14 @@ final class InstallerUpgradeOverHttpTest extends TestCase
         } catch (\Throwable $e) {
             self::markTestSkipped('No test database available: ' . $e->getMessage());
         }
-        self::layOutSite($backend);
-        self::startSite();
     }
 
     public static function tearDownAfterClass(): void
+    {
+        self::$pdo?->exec("DELETE FROM schema_meta WHERE meta_key IN ('app_version', 'last_upgrade_at', 'upgrade_source')");
+    }
+
+    protected function tearDown(): void
     {
         if (is_resource(self::$site)) {
             proc_terminate(self::$site);
@@ -61,7 +64,6 @@ final class InstallerUpgradeOverHttpTest extends TestCase
         if (self::$root !== '') {
             self::removeTree(self::$root);
         }
-        self::$pdo?->exec("DELETE FROM schema_meta WHERE meta_key IN ('app_version', 'last_upgrade_at', 'upgrade_source')");
     }
 
     private static function removeTree(string $path): void
@@ -76,13 +78,22 @@ final class InstallerUpgradeOverHttpTest extends TestCase
     }
 
     /** The real wizard and upgrade script, with the backend's code reached from the site's api/. */
-    private static function layOutSite(string $backend): void
+    private static function startSite(bool $split = false): void
     {
+        $backend = dirname(__DIR__, 2);
         self::$root = sys_get_temp_dir() . '/fl-wizard-' . bin2hex(random_bytes(6));
         foreach (['/api/bin', '/api/config', '/api/vendor', '/sessions'] as $folder) {
             mkdir(self::$root . $folder, 0777, true);
         }
-        copy(dirname($backend) . '/install.php', self::$root . '/install.php');
+        $web = self::$root;
+        if ($split) {
+            $web .= '/public';
+            mkdir($web);
+            mkdir(self::$root . '/api/public');
+            touch($web . '/index.html');
+            touch(self::$root . '/api/public/index.php');
+        }
+        copy(dirname($backend) . '/install.php', $web . '/install.php');
         copy($backend . '/bin/upgrade.php', self::$root . '/api/bin/upgrade.php');
         file_put_contents(self::$root . '/api/vendor/autoload.php', '<?php return require ' . var_export($backend . '/vendor/autoload.php', true) . ';');
         file_put_contents(self::$root . '/api/config/settings.php', '<?php return require ' . var_export($backend . '/config/settings.php', true) . ';');
@@ -94,11 +105,8 @@ final class InstallerUpgradeOverHttpTest extends TestCase
             'DB_DATABASE=' . self::$config['database'],
             'DB_USERNAME=' . self::$config['username'],
             'DB_PASSWORD=' . self::$config['password'],
-        ]) . "\n");
-    }
+        ]) . "\n" . ($split ? 'FORMLOGIC_WEB_ROOT="' . str_replace('\\', '/', $web) . "\"\n" : ''));
 
-    private static function startSite(): void
-    {
         $probe = stream_socket_server('tcp://127.0.0.1:0');
         $port = (int) substr(strrchr((string) stream_socket_get_name($probe, false), ':'), 1);
         fclose($probe);
@@ -107,7 +115,7 @@ final class InstallerUpgradeOverHttpTest extends TestCase
         $pipes = [];
         $nowhere = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
         self::$site = proc_open(
-            [PHP_BINARY, '-d', 'variables_order=EGPCS', '-d', 'xdebug.mode=off', '-d', 'session.save_path=' . self::$root . '/sessions', '-S', "127.0.0.1:{$port}", '-t', self::$root],
+            [PHP_BINARY, '-d', 'variables_order=EGPCS', '-d', 'xdebug.mode=off', '-d', 'session.save_path=' . self::$root . '/sessions', '-S', "127.0.0.1:{$port}", '-t', $web],
             [1 => ['file', $nowhere, 'a'], 2 => ['file', $nowhere, 'a']],
             $pipes,
             self::$root,
@@ -154,6 +162,7 @@ final class InstallerUpgradeOverHttpTest extends TestCase
 
     public function testTheWizardSeesAnExistingInstallation(): void
     {
+        self::startSite();
         self::assertNotSame('', self::$token, 'the page carries its token');
 
         $answer = self::request('/install.php', 'detect_install');
@@ -167,6 +176,25 @@ final class InstallerUpgradeOverHttpTest extends TestCase
     }
 
     public function testTheWizardRunsTheUpgrade(): void
+    {
+        self::startSite();
+        $this->assertWizardUpgradeSucceeds();
+    }
+
+    public function testThePublicWizardUpgradesThePrivateBackendAndPreservesConfiguration(): void
+    {
+        self::startSite(true);
+        $env = file_get_contents(self::$root . '/api/.env');
+        $detected = json_decode(self::request('/install.php', 'detect_install')['body'], true, 512, JSON_THROW_ON_ERROR);
+        self::assertTrue($detected['isUpgrade']);
+        self::assertSame('api', $detected['backendRel']);
+        $this->assertWizardUpgradeSucceeds();
+        self::assertSame($env, file_get_contents(self::$root . '/api/.env'));
+        self::assertDirectoryDoesNotExist(self::$root . '/public/api');
+        self::assertFileDoesNotExist(self::$root . '/public/.env');
+    }
+
+    private function assertWizardUpgradeSucceeds(): void
     {
         $answer = self::request('/install.php', 'run_upgrade');
 
@@ -182,6 +210,7 @@ final class InstallerUpgradeOverHttpTest extends TestCase
 
     public function testAVisitorStillCannotRunTheScript(): void
     {
+        self::startSite();
         $before = self::$pdo->query('SELECT COUNT(*) FROM schema_meta')->fetchColumn();
 
         foreach ([self::request('/api/bin/upgrade.php'), self::request('/api/bin/upgrade.php?FORMLOGIC_UPGRADE_NO_RUN=1', 'run_upgrade')] as $answer) {

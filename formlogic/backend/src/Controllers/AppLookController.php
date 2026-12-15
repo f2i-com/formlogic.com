@@ -9,6 +9,7 @@ use FormLogic\Services\AppDomainService;
 use FormLogic\Services\AppLookService;
 use FormLogic\Services\AppService;
 use FormLogic\Services\SoftnSeoService;
+use FormLogic\Support\DeploymentLayout;
 use InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -325,8 +326,9 @@ final class AppLookController
     private function sitePage(Response $response, ?array $head = null, ?array $seoPage = null): Response
     {
         $html = false;
-        // The web root, or in the package (api/src/Controllers) the folder above the API, where the UI is.
-        foreach ([(string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), dirname(__DIR__, 3), dirname(__DIR__, 3) . '/ui/dist'] as $root) {
+        // A proxied API can have a different DOCUMENT_ROOT from its frontend.
+        $layout = DeploymentLayout::detect(dirname(__DIR__, 2), $_ENV['FORMLOGIC_WEB_ROOT'] ?? null);
+        foreach ([(string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), $layout['webRoot'] ?? ''] as $root) {
             $file = $root !== '' ? rtrim($root, '/\\') . '/index.html' : '';
             $html = $file !== '' && is_file($file) ? @file_get_contents($file) : false;
             if (is_string($html)) break;

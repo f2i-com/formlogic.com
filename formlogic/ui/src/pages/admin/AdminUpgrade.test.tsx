@@ -36,6 +36,44 @@ async function click(label: string) {
   await act(async () => button!.click());
 }
 
+describe('upgrade destinations', () => {
+  it.each([
+    { mode: 'split', webRoot: '/var/www/site/public' },
+    { mode: 'env-override', webRoot: '/srv/www/site-assets' },
+  ])('shows the actual public and private folders for $mode', async ({ mode, webRoot }) => {
+    const layout = { mode, split: true, supported: true, webRoot, apiRoot: '/var/www/site/api' };
+    mocks.status.mockResolvedValue({ data: { ...status, layout } });
+    await mount();
+    expect(container.textContent).toContain('Split layout');
+    expect([...container.querySelectorAll('dt')].map(dt => [dt.textContent, dt.nextElementSibling?.textContent])).toEqual([
+      ['Public web root', webRoot], ['Private backend', layout.apiRoot],
+    ]);
+    expect(container.textContent).toContain('keep the backend outside the public web root');
+  });
+
+  it('does not promise a private backend for an older server with an override', async () => {
+    mocks.status.mockResolvedValue({ data: { ...status, layout: { mode: 'env-override', supported: true } } });
+    await mount();
+    expect(container.textContent).not.toContain('Private backend');
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+  });
+
+  it('shows the server reason and blocks both code actions when the layout is unsafe', async () => {
+    const layout = { mode: 'unknown', supported: false, error: 'Both public/index.html and index.html exist.' };
+    const staged = { version: '2.0.0', currentVersion: '1.0.0', integrity: 'github-release', verifiedFiles: 10 };
+    const backups = [{ id: 'snapshot', hasCode: true, hasDatabase: true, sizeBytes: 1024 }];
+    mocks.status.mockResolvedValue({ data: { ...status, layout, staged, backups } });
+    await mount();
+    const alert = container.querySelector('[role="alert"]');
+    expect(alert?.textContent).toContain(layout.error);
+    expect(alert?.textContent).toContain('FORMLOGIC_WEB_ROOT');
+    const button = (name: string) => [...container.querySelectorAll('button')].find(el => el.textContent === name);
+    expect(button('Install v2.0.0')?.disabled).toBe(true);
+    expect(button('Roll back code')?.disabled).toBe(true);
+    expect(button('Export database now')?.disabled).toBe(false);
+  });
+});
+
 it('checks and stages the reviewed release without automatically installing it', async () => {
   mocks.latest.mockResolvedValue({ data: { release } });
   const staged = { version: '2.0.0', currentVersion: '1.0.0', packageId: 'pkg-test', digest: release.digest,

@@ -321,6 +321,20 @@ FormLogic defaults to **free access**. Payments are **off by default**. Administ
 
 ## Self-host FormLogic
 
+### Install a packaged release
+
+For a production site, follow the [public folder installation guide](docs/PUBLIC_FOLDER.md).
+Verify the built release ZIP and extract it outside the web root. From the extracted directory,
+prepare a new site with the optional browser installer.
+
+```sh
+php api/bin/install-public.php /srv/formlogic --wizard
+```
+
+Serve only `/srv/formlogic/public` and keep `/srv/formlogic/api` private. The guide covers the
+generated Apache configuration, PHP access and removal of the wizard. Existing flat sites can
+keep their layout. Both layouts use the same ZIP in [Admin → Updates](docs/UPGRADING.md).
+
 ### Requirements
 
 | Requirement | Version / notes |
@@ -334,7 +348,7 @@ Node.js builds the web client. Native app hosting runs on `softn-runner`, which 
 
 The frontend test suite uses jsdom 31. Node 20 and older Node 22/24 releases cannot run it. Check `node --version` before `npm ci`; use the version in `.node-version` for the same environment as the manual build and release checks. The release installer separately reports the server Node minimum from `api/resources/softn-native/host-protocol.json` and prepares `api/storage/native-apps`. Native hosting remains optional for forms-only installations; before publishing a native app, run its native panel preflight to verify the actual worker, SQLite and storage capabilities.
 
-### Assisted CLI install
+### Assisted CLI install from source
 
 ```bash
 git clone git@github.com:f2i-com/formlogic.com.git
@@ -345,9 +359,9 @@ bash install.sh
 
 The installer creates environment files, generates security keys, prepares the database and builds the web client. It runs `npm ci` and fetches the app runtime and guide assets. To use the SoftN release recorded in this checkout, run `SOFTN_RELEASE=v0.0.61 bash install.sh`.
 
-### Browser installer
+### Browser installer for a local checkout
 
-Serve the repository from your web root and open:
+On a local development server, open the wizard at the checkout path.
 
 ```text
 http://localhost/<your-folder>/formlogic/install.php
@@ -356,7 +370,7 @@ http://localhost/<your-folder>/formlogic/install.php
 A first install opens at the server's own `localhost` address, as above. To install over the network (a remote server, or one behind a proxy or tunnel), set `INSTALL_TOKEN` to a long random secret in the server environment (`SetEnv INSTALL_TOKEN <secret>` in the web-root `.htaccess`) and open `install.php?token=<secret>`: whoever finishes the wizard owns the site.
 
 > [!WARNING]
-> Delete `install.php` after setup, serve only the backend `public/` directory and use HTTPS in production.
+> Delete `install.php` after setup. For a production release, serve only the site's `public/` folder over HTTPS and route API requests to `api/public/index.php`.
 
 For manual development setup, production web-server examples, environment variables, tests and troubleshooting, see [formlogic/README.md](formlogic/README.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
 
