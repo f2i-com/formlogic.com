@@ -98,11 +98,10 @@ function ActionButton({
 }
 
 /**
- * `placement`: where its trigger is drawn. 'sidebar' is a line at the foot of the workspace's
- * sidebar, beside the storage line, where it covers nothing; 'floating' is a chip over the page's
- * bottom-left corner, which is what a phone has (it has no sidebar).
+ * The trigger sits in the sidebar on desktop and in the demo banner on phones.
+ * A phone with a linked desktop and no banner gets a floating trigger.
  */
-export function DesktopConnectionPopover({ placement = 'floating' }: { placement?: 'floating' | 'sidebar' } = {}) {
+export function DesktopConnectionPopover({ placement = 'floating' }: { placement?: 'floating' | 'sidebar' | 'banner' } = {}) {
   const user = useAuthStore((s) => s.user);
   const isDemo = !!user?.isDemo;
   const [open, setOpen] = useState(false);
@@ -282,7 +281,7 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
   // stays available on Flows and in Settings. Nor is it with no desktop at all: on a
   // phone it floats over the page's own fields to say only that nothing is linked.
   const docked = placement === 'sidebar';
-  if (!docked && isMobile && (view.kind === 'none' || pathClaimsBottomEdge(location.pathname))) return null;
+  if (placement === 'floating' && isMobile && (view.kind === 'none' || pathClaimsBottomEdge(location.pathname))) return null;
 
   return (
     <>
@@ -295,7 +294,9 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
         title={docked && sidebarCollapsed ? `Desktop connection: ${view.label}` : undefined}
         data-placement={placement}
         onClick={() => setOpen((v) => !v)}
-        className={docked
+        className={placement === 'banner'
+          ? '-mx-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-indigo-700 hover:bg-indigo-100 dark:text-violet-300 dark:hover:bg-violet-400/10'
+          : docked
           ? cn(
             // A line of the sidebar's foot, as the storage line under it: it lies over nothing.
             'relative flex items-center gap-2 rounded-md text-xs text-gray-500 transition-colors cursor-pointer',
@@ -307,17 +308,18 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
             'border-gray-200 bg-white/95 text-gray-700 transition-colors hover:bg-gray-50',
             'dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:bg-slate-800',
             isMobile
-              ? 'left-4 bottom-[var(--fl-mobile-float)]'
+              ? 'left-4 bottom-[var(--fl-mobile-float)] size-11 justify-center p-0'
               : cn('bottom-4', sidebarCollapsed ? 'left-[4.75rem]' : 'left-[16.75rem]')
           )}
       >
-        {docked ? (
+        {docked || isMobile ? (
           <>
             <span className="relative flex-shrink-0">
-              <Monitor className={sidebarCollapsed ? 'h-5 w-5' : 'h-3.5 w-3.5'} aria-hidden="true" />
+              <Monitor className={sidebarCollapsed || isMobile ? 'h-5 w-5' : 'h-3.5 w-3.5'} aria-hidden="true" />
               <span className={cn('absolute -right-1 -top-1 h-2 w-2 rounded-full ring-2 ring-white dark:ring-slate-950', connectionDotClass(view.kind))} aria-hidden="true" />
             </span>
-            {!sidebarCollapsed && <span className="min-w-0 truncate">{view.label}</span>}
+            {isMobile && <span className="sr-only">{view.label}</span>}
+            {!sidebarCollapsed && !isMobile && <span className="min-w-0 truncate">{view.label}</span>}
           </>
         ) : (
           <>
@@ -332,9 +334,9 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
         isOpen={open}
         onClose={() => setOpen(false)}
         anchorRef={triggerRef}
-        placement="top-start"
+        placement={placement === 'banner' ? 'bottom-start' : 'top-start'}
         ariaLabel="Desktop connection"
-        className="w-80 sm:w-96"
+        className="w-80 max-w-[calc(100vw-1rem)] sm:w-96"
       >
         <div className="space-y-4 p-4">
           <div className="flex items-start gap-2.5">

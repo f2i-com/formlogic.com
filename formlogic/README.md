@@ -11,7 +11,7 @@ The web application lives in this directory:
 
 OAIY is the separate desktop host for local AI, services, plugins and background flows. Aokie runs as an OAIY plugin and connects its call, message and appointment records to FormLogic. Their source lives in the sibling `oaiy.com` and `aokie.com` repositories; the optional `native-runtime/` shell here is not OAIY. See [connected apps](../docs/CONNECTED_APPS.md) for pairing, account linking and app bindings.
 
-Hosted app interfaces use Softn. Their browser runtime, embedded editors and native backend modules are installed from Softn's latest GitHub release by `scripts/fetch-softn-release.mjs` (no sibling checkout needed); developers working on Softn itself can still build them from a sibling checkout with `SOFTN_REPO`. The native app backend also requires a compatible Node runtime on the server; OAIY is optional and supplies local AI/device services rather than the hosted backend.
+The web build uses [SoftN](../docs/ecosystem/SOFTN_RELEASE.md) for hosted apps and editors, and [bot.computer](../DEPLOYMENT.md#optional-interactive-guide) for the optional guide. Both run from local assets after installation. The standard setup downloads verified release files without a sibling checkout.
 
 ## Prerequisites
 
@@ -25,7 +25,10 @@ Hosted app interfaces use Softn. Their browser runtime, embedded editors and nat
 | npm | any | `npm -v` |
 | Git | any | `git --version` |
 
-Node.js builds the UI. Native app hosting runs on `softn-runner`, which a Softn release from v0.0.26 carries for Linux and Windows x86-64 (`backend/resources/softn-native/bin/`): no Node on the API server. With an older release, on another platform, or with `FORMLOGIC_NATIVE_RUNNER=node`, **native app hosting uses Node on the API server** instead, with `node:sqlite`, to run the trusted ZIPP backend host; use the pinned Node version for this path and set `FORMLOGIC_NODE_BIN` when it is not on the PHP process PATH. Standard form scripts and named hosted actions use the ZIPP guest and wasmtime launcher under `backend/bin/runtime/`, which are built, not committed (see the [runtime README](runtime/README.md)). When building from a fresh source checkout, prepare the hosted runtime below before the first UI build, including builds started by an installer, then build the sandbox (`scripts/build-runtime.sh all`, which needs Rust) or install a CI build.
+Use the Node version in [`.node-version`](../.node-version) for source builds and the server’s Node fallback. The supported UI range above applies to the frontend only.
+
+- **Native app backends.** The SoftN release includes `softn-runner` for Linux and Windows x86-64 in `backend/resources/softn-native/bin/`. The server needs Node with `node:sqlite` when using the Node fallback, including when `FORMLOGIC_NATIVE_RUNNER=node`. Set `FORMLOGIC_NODE_BIN` if PHP cannot find it on its PATH.
+- **Form scripts and named hosted actions.** These use a separate ZIPP guest embedded in a Wasmtime launcher under `backend/bin/runtime/`. Source installations need a matching launcher from a release or a local Rust build. See [Form scripting runtime](#6-form-scripting-runtime).
 
 ## Install
 
@@ -51,21 +54,19 @@ The wizard checks requirements and file permissions (fixing what it can — incl
 
 ### Option 2: Install script (Linux / macOS / Git Bash)
 
-The script runs `npm run build`, whose prebuild check requires the generated hosted runtime. **Install that runtime before invoking the installer.** For a clean source install:
+The installer handles the frontend dependencies and both runtime downloads before building the UI. Run it from a source checkout with access to npm and GitHub Releases.
 
 ```bash
 git clone git@github.com:f2i-com/formlogic.com.git
-cd formlogic.com/formlogic/ui
-npm install
-node ../../scripts/fetch-softn-release.mjs   # latest Softn release; SOFTN_RELEASE=v0.0.13 pins one
-cd ..
-chmod +x install.sh
-./install.sh
+cd formlogic.com/formlogic
+bash install.sh
 ```
 
-The fetch downloads Softn's `softn-formlogic-runtime-<tag>.zip`, verifies it (checksum, every file digest, identical ZIPP engine bytes, protocol versions, the vendored adapter) and installs the hosted runtime, the embedded editors and the native backend modules. See [docs/ecosystem/SOFTN_RELEASE.md](../docs/ecosystem/SOFTN_RELEASE.md).
+For the SoftN version recorded in this checkout, use `SOFTN_RELEASE=v0.0.61 bash install.sh`. With no override, the script resolves the latest published SoftN release.
 
-The script verifies prerequisites, runs `composer install`, creates `backend/.env` with generated `JWT_SECRET` + `AUDIT_HMAC_KEY`, creates the MySQL database and imports the schema (when a DB password is provided), runs `npm install`, creates `ui/.env`, installs the Softn release runtime, builds the server sandbox launcher from ZIPP source when Rust is installed (and otherwise says where a built one comes from) and makes it executable, and builds the frontend. Afterwards, set your database password in `backend/.env` if you skipped it.
+The installer runs Composer, creates missing configuration files and generates `JWT_SECRET`, `AUDIT_HMAC_KEY` and `DATA_ENCRYPTION_KEY` for a new backend. It sets up the MySQL database when a password is provided. If you skip that step, configure the database and credentials in `backend/.env` before starting the API.
+
+The frontend setup runs `npm ci`, fetches SoftN and runs `npm run build`, which also prepares the guide's voice files. For server scripting, the installer checks any existing launcher against the selected ZIPP release. If needed, it tries to build one with Cargo or explains how to install a matching release artifact. A successful UI build alone does not verify the server launcher.
 
 `backend/.env` holds the secrets, so the script creates it readable by its owner only (mode 600), as the wizard does; an existing `.env` is left as it is. If the web server runs PHP as another user (`www-data`, `apache`, `nginx`), make that user its owner (`sudo chown www-data backend/.env`). The script reads the database settings as the backend does (quoted values and values holding `=` or `#` included) and gives the password to the `mysql` client in a temporary option file only it can read, never on its command line.
 
@@ -89,28 +90,31 @@ cp .env.example .env
 Edit `backend/.env` and set at minimum:
 
 ```ini
+DB_DATABASE=formlogic
+DB_USERNAME=formlogic
 DB_PASSWORD=your_password_here
 
 # Generate each with: php -r "echo bin2hex(random_bytes(32));"
 JWT_SECRET=your_generated_secret_here
 AUDIT_HMAC_KEY=your_generated_key_here
+DATA_ENCRYPTION_KEY=your_separate_encryption_key_here
 ```
 
 Create the storage directories:
 
 ```bash
-mkdir -p storage/forms storage/hosted-apps storage/packs storage/uploads logs
+mkdir -p storage/forms storage/hosted-apps storage/native-apps storage/native-app-uploads storage/packs storage/uploads storage/pack-screenshots logs
 ```
 
 #### 3. Database
 
-**Option A: auto-create** — the app creates all tables on the first request; just create an empty database:
+Create the database and give the MySQL user from `backend/.env` access to it. The API can create its tables on the first request.
 
 ```bash
 mysql -u root -p -e "CREATE DATABASE formlogic CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 ```
 
-**Option B: import the schema** directly:
+To import the schema yourself before the first request, run this from `backend/`.
 
 ```bash
 mysql -u root -p formlogic < database/schema.sql
@@ -120,7 +124,7 @@ mysql -u root -p formlogic < database/schema.sql
 
 ```bash
 cd ../ui
-npm install
+npm ci
 cp .env.example .env
 ```
 
@@ -128,44 +132,55 @@ Keep the default `VITE_API_URL=/api` for development and same-domain production.
 
 #### 5. Hosted app runtime
 
-Install the shared assets from Softn's release:
+From `formlogic/ui/`, install SoftN before running Vite, tests or a production build. The [compatibility manifest](../docs/ecosystem/compatibility-manifest.json) records SoftN **v0.0.61** with ZIPP **v0.0.50**. The command below selects that release for a POSIX shell or Git Bash.
 
 ```bash
-# From formlogic.com/formlogic/ui
-node ../../scripts/fetch-softn-release.mjs            # latest release
-node ../../scripts/fetch-softn-release.mjs --check    # verify an install offline
+SOFTN_RELEASE=v0.0.61 node ../../scripts/fetch-softn-release.mjs
+node ../../scripts/fetch-softn-release.mjs --check
 ```
 
-The fetch installs `ui/public/hosted-runtime/`, `ui/public/app-editors/` and `backend/resources/softn-native/` as one verified generation. Generated runtime assets are ignored by Git. To build them from a Softn source checkout instead (Softn development only), set `SOFTN_REPO` to the checkout and run `npm run build:hosted-runtime`, `npm run build:app-editors` and `node ../../scripts/prepare-native-runtime.mjs`. A normal UI build checks runtime and editor assets exist; deploy them with the UI, or restore a compatible build artifact when the Softn source is unavailable. See [hosted app deployment](../docs/HOSTED_APPS.md#build-and-operate) for the iframe's static-asset CORS requirements.
+In PowerShell, set `$env:SOFTN_RELEASE = 'v0.0.61'` on its own line, then run `node ../../scripts/fetch-softn-release.mjs` and repeat with `--check`. Leave `SOFTN_RELEASE` unset to follow the latest published release.
+
+The fetcher verifies the archive, engine, protocols and adapter. It installs the browser engine under `ui/vendor/`, hosted runtime and editors under `ui/public/`, native backend modules under `backend/resources/softn-native/` and the generated AI reference under `backend/resources/`. The check runs offline.
+
+**Guide assets.** Both `npm run dev` and `npm run build` verify the local bot.computer **v1.6.0** SDK and fetch missing or mismatched voice assets from GitHub. The [release record](ui/src/lib/botRelease.json) pins all three SHA-256 digests. To prepare an offline build, run the first command while connected and the second to check the local copies.
+
+```bash
+node ../../scripts/fetch-bot-release.mjs
+node ../../scripts/fetch-bot-release.mjs --check
+```
+
+Keep `bot-embed.js`, `tts.wasm` and `neural.ttsn` together in `ui/public/bot/`. The SDK is tracked in Git. The build copies the complete directory into `ui/dist/bot/`. The guide is optional for visitors.
+
+See [SoftN release and source workflows](../docs/ecosystem/SOFTN_RELEASE.md) for development with a sibling checkout and [hosted app deployment](../docs/HOSTED_APPS.md#build-and-operate) for the iframe’s static asset headers.
 
 When editing the canonical workspace or Aokie client templates in Softn, also run `node scripts/sync-workspace-project.mjs` from `ui/` to refresh the UI and PHP resource copies. See [maintaining shared clients](../docs/CONNECTED_APPS.md#maintain-the-shared-clients).
 
 #### 6. Form scripting runtime
 
-Form expressions and `onSubmit` scripts run in a **zipp** sandbox on both sides, sharing one standard-library prelude (`ui/src/lib/formlogic/prelude.js`):
+The browser and server use ZIPP with a shared prelude in `ui/src/lib/formlogic/prelude.js`. Vite bundles the worker’s engine from `ui/vendor/zipp/`. The UI build copies the prelude to `backend/resources/formlogic-prelude.js`.
 
-- **Browser:** the site's ZIPP, `ui/vendor/zipp/` (with `zipp-web/` and `zipp-torch/`), runs in a Web Worker; Vite bundles its WASM and the prelude. It is not in git: `node scripts/fetch-softn-release.mjs` installs it with the Softn release, as a copy of that release's own ZIPP (`ui/vendor/zipp-wasm/`) unless `zipp-release.json` pins another (below). The page hands the same engine to hosted apps and the editors.
-- **Server:** the PHP API invokes a per-OS launcher under `backend/bin/runtime/`, which runs zipp as a WebAssembly guest under wasmtime. It is not in git: CI builds it every run, and `scripts/build-runtime.sh all` builds it locally, from the source of the site's ZIPP release, so the server and the browser run one ZIPP release; `backend/bin/runtime/SOURCE.json` records how. See the [runtime README](runtime/README.md). The UI build's `prebuild` step syncs the prelude into `backend/resources/formlogic-prelude.js`.
+The server launcher is a separate build. After installing SoftN, use a matching release artifact or run the following from the **repository root** with Rust, Cargo and Bash. On Linux, the static launcher build uses `musl-gcc` or Docker. The [runtime guide](runtime/README.md#building) covers Windows, supported targets and the checks for each platform.
 
-**A newer ZIPP without a new Softn.** To run a ZIPP release other than the one the installed Softn release was built with, pin it in `zipp-release.json` at the repository root, with the sha256 of that release's `SHA256SUMS`, and run `node scripts/fetch-softn-release.mjs` (or `node scripts/site-zipp.mjs`):
-
-```json
-{ "release": "v0.0.34", "sumsSha256": "<sha256 of the release's SHA256SUMS>" }
+```bash
+bash scripts/build-runtime.sh all
 ```
 
-The release is installed by the ZIPP installer the Softn release carries (Softn v0.0.38 on), with every check Softn makes of a ZIPP release, and only where the Softn runtime and editors can run it (`host-zipp/1`) and its JavaScript exports every name they call; otherwise nothing changes and the reason is printed. The site's forms, its server sandbox, hosted apps' pages and Builder and Studio then run that ZIPP; a hosted app's backend runs on the Softn release's own native runtime and its ZIPP. CI is the gate: with the pin committed, every job installs that ZIPP and runs the engine tests on it (`npm run test:zipp-sharing`, `npm test`, the end-to-end suite, the server sandbox built from its source, the expression parity between the two); its OAIY parity job needs an OAIY release on the same ZIPP. Remove the file to go back to the Softn release's ZIPP.
+The launchers and their `SOURCE.json` record go in `formlogic/backend/bin/runtime/`. The Linux launcher must be executable. The installers set that permission when the file is present.
 
-On Linux/macOS ensure the launcher is executable (`chmod +x backend/bin/runtime/formlogic-runtime-linux-x86_64`); `install.sh` and `install.php` both do this for you.
+By default the site follows the ZIPP version supplied by SoftN. For a separate site-wide ZIPP release, see [the site’s ZIPP settings](../docs/ecosystem/SOFTN_RELEASE.md#the-sites-zipp-softn-v0038-on). Rebuild the server launcher when changing that release. Hosted app backends continue to use the ZIPP shipped in the native SoftN runtime.
 
 ## Running
 
 ### Development (two terminals)
 
+Start both terminals in `formlogic/`. The API address below matches Vite’s default proxy target. You can also use `composer start` if `localhost:8080` is reachable through that target.
+
 ```bash
 # Terminal 1: backend API
 cd backend
-composer start
-# API at http://localhost:8080/api
+php -S 127.0.0.1:8080 -t public public/index.php
+# API at http://127.0.0.1:8080/api
 
 # Terminal 2: frontend dev server (hot reload)
 cd ui
@@ -186,7 +201,7 @@ cd ui
 npm run build     # output: ui/dist/
 ```
 
-- Serve `ui/dist/` as the document root (SPA fallback to `index.html`)
+- Serve the full `ui/dist/` tree as the document root, including `bot/` and `app-editors/`. Use `index.html` for SPA routes.
 - Route `/api/*` to `backend/public/index.php`
 - Serve `/hosted-runtime/*` as real static files, with `Access-Control-Allow-Origin: *` and `X-Content-Type-Options: nosniff` for the sandboxed app frame. Missing assets must return 404, not the SPA HTML. Apply these headers only to this static directory, not authenticated API routes.
 - Send `Content-Security-Policy: sandbox allow-scripts allow-downloads; frame-ancestors 'self'; base-uri 'self'; object-src 'none'`, `X-Frame-Options: SAMEORIGIN` and `Cache-Control: no-cache, no-transform` on the two runtime documents, `/hosted-runtime/index.html` and `/hosted-runtime/host.html`. They run other people's code: without this, a page elsewhere could frame them and run that code at your origin. The examples below do it, and the bundled `.htaccess` does it for you.
@@ -464,7 +479,7 @@ Custom app domains (running an app on a customer's own domain) additionally use 
 ### Distributable zip (packaged release)
 
 `node scripts/package-dist.mjs` (from the repo root) builds a ready-to-upload release zip in the single-domain layout: the built UI at the zip root, the production-filtered backend under `api/`, plus the `install.php` wizard, `INSTALL.txt`, `UPGRADE.txt`, and `VERSION` — output at `dist-package/formlogic-<version>.zip` (flags: `--skip-ui-build`, `--no-install`, `--out <dir>`, `--keep-staging`).
-The [package workflow](../.github/workflows/package.yml) is **manual-only**. Use Actions → **Package (distributable zip)** → **Run workflow**. Selecting a `v*` tag attaches the zip to that tag's GitHub release after its verification jobs pass; selecting a branch creates an artifact without publishing a release. Pushing a tag alone does not start this workflow. Prepare the generated hosted-runtime assets before packaging from source.
+The [package workflow](../.github/workflows/package.yml) is **manual-only**. Use Actions → **Package (distributable zip)** → **Run workflow**. Selecting a `v*` tag attaches the zip to that tag's GitHub release after its verification jobs pass; selecting a branch creates an artifact without publishing a release. Pushing a tag alone does not start this workflow. Prepare the [hosted runtime](#5-hosted-app-runtime) and matching [server sandbox](#6-form-scripting-runtime) before packaging from source. Packaging checks the three files in `ui/dist/bot/` even with `--skip-ui-build`.
 
 ## Tests and checks
 
@@ -487,16 +502,25 @@ npm run test           # vitest run (unit tests, single pass)
 npm run test:unit      # vitest in watch mode
 npm run typecheck:test # type-check test files
 npm run lint           # eslint
-npm run build          # tsc -b + vite build (type-checks everything)
+npm run build          # type-check and build the production SPA
+npx playwright install chromium
+npm run test:zipp-sharing
+npm run test:ui        # isolated production preview on 127.0.0.1:4173
 ```
 
 ### End-to-end (Playwright)
 
-E2E tests run against a **live deployment** — no dev server is started for you:
+The full suite needs a running frontend and API, a disposable test database and a provisioned demo. To serve the built UI and API together, build with `VITE_API_URL=/api`, free port 8080 and run the [CI router](ci/router.php) from `formlogic/`.
+
+```bash
+php -S 127.0.0.1:8080 -t ui/dist ci/router.php
+```
+
+In a second terminal, start in `formlogic/` and point both variables to that server.
 
 ```bash
 cd ui
-E2E_BASE_URL=http://your-local-host npm run test:e2e
+E2E_BASE_URL=http://127.0.0.1:8080 E2E_API_URL=http://127.0.0.1:8080 npm run test:e2e
 ```
 
 The default `E2E_BASE_URL` is `http://formlogic.local` (see `ui/playwright.config.ts`). Tests use the system-installed Chrome (`channel: 'chrome'`), so no Playwright browser download is needed.
@@ -517,7 +541,7 @@ The default `E2E_BASE_URL` is `http://formlogic.local` (see `ui/playwright.confi
 | Animation | Framer Motion |
 | Icons | Lucide React |
 | PWA | vite-plugin-pwa |
-| Scripting (browser) | Vendored zipp WASM in a Web Worker |
+| Scripting (browser) | ZIPP WASM in a Web Worker |
 | Hosted app UI | Softn shared runtime in a sandboxed frame |
 
 ### Backend
@@ -534,9 +558,9 @@ The default `E2E_BASE_URL` is `http://formlogic.local` (see `ui/playwright.confi
 
 ### Scripting engine
 
-FormLogic runs user expressions and `onSubmit` scripts inside a **zipp** sandbox, with a shared standard-library prelude on both sides. The browser engine is the ZIPP release the installed Softn release ships (recorded in the generated `ui/vendor/zipp-wasm/SOURCE.json`); the server build is compiled from the source of that same ZIPP release, by CI every run or by `scripts/build-runtime.sh`, and nothing in the tree pins it (the generated `backend/bin/runtime/SOURCE.json` records which release and commit; see `runtime/README.md`). A shared expression corpus checks browser/server behavior, and the parity comparator requires both legs to have run that one ZIPP release:
+The [form scripting runtime](#6-form-scripting-runtime) uses a shared expression corpus to check browser and server behavior. The parity check requires both sides to run the same ZIPP release.
 
-- **Browser** — the `ui/vendor/zipp-wasm/` module (installed from the Softn release) runs in a dedicated Web Worker for validation, conditional logic and calculated fields. Engine limits and the worker watchdog bound evaluation.
+- **Browser** — the `ui/vendor/zipp/` module runs in a dedicated Web Worker for validation, conditional logic and calculated fields. Engine limits and the worker watchdog bound evaluation.
 - **Server** — a launcher (under `backend/bin/runtime/`, selected per-OS, built from ZIPP source by CI or `scripts/build-runtime.sh`) invoked by `SandboxRunner` via `proc_open`; inside it the [zipp](https://github.com/f2i-com/zipp.org) engine runs as a WASI guest under wasmtime, behind a hard memory ceiling, a fuel budget and no filesystem or network capability. `onSubmit` `ctx.db`/`ctx.http`/`ctx.utils` calls are handled in PHP over a synchronous RPC, keeping the SSRF/DNS-pinning guards on the trusted side.
 
 Host access is denied by default; each evaluation receives only its permitted bindings, and runaway scripts are stopped by the sandbox budgets or watchdog. The same sandbox also runs app-level and form-level **custom logic** (effect + permission model — see [custom app platform](../docs/CUSTOM_APP_PLATFORM.md#app-logic-zipp-sandbox)).
@@ -575,7 +599,10 @@ formlogic/
 │   ├── .env.example               # Frontend environment template
 │   ├── e2e/                       # Playwright specs (run against a live deploy)
 │   ├── public/hosted-runtime/      # Generated Softn runtime assets (not tracked)
-│   ├── vendor/zipp-wasm/           # Browser scripting engine (generated from the Softn release; not tracked)
+│   ├── public/app-editors/         # Generated SoftN editors
+│   ├── public/bot/                 # Guide SDK and generated voice assets
+│   ├── vendor/zipp-wasm/           # Engine shipped by SoftN
+│   ├── vendor/zipp/                # Engine selected for the browser worker
 │   ├── scripts/                   # Prelude/template sync, runtime build, marketplace and QA tooling
 │   └── src/
 │       ├── pages/                 # Top-level pages + pages/apps/ (app admin)
@@ -707,11 +734,16 @@ Three ways in, all documented elsewhere:
 Keep `VITE_API_URL=/api`; confirm the PHP server is running and Vite's proxy target reaches it. Restart Vite after editing `.env`. In production, route `/api` to PHP before the SPA fallback. If you deliberately use a separate API origin, configure `CORS_ORIGIN`/`CORS_ALLOWED_ORIGINS` for the frontend and verify cookie policy.
 
 ### Hosted preview is blank or a build reports a missing hosted runtime
-Run `npm run build:hosted-runtime` and `npm run build:app-editors` with the sibling Softn dependencies installed, then rebuild the UI. For native backend hosting, also run `node ../../scripts/prepare-native-runtime.mjs` from `ui/` and verify `FORMLOGIC_NODE_BIN`. Check that `/hosted-runtime/index.html` and its JS/WASM assets are deployed. The static runtime needs the CORS headers above; missing files must not return the landing page. See [hosting troubleshooting](../docs/HOSTED_APPS.md#troubleshooting).
+From `formlogic/ui/`, run `node ../../scripts/fetch-softn-release.mjs --check`. If files are missing or the inventory fails, repeat the [runtime installation](#5-hosted-app-runtime) and rebuild the UI. Verify that the deployed `/hosted-runtime/index.html` and its JS/WASM files load with the required static asset headers. See [hosting troubleshooting](../docs/HOSTED_APPS.md#troubleshooting).
+
+### Guide download or checksum failure
+
+From `formlogic/ui/`, run `node ../../scripts/fetch-bot-release.mjs --check` to identify the failing file. Rerun without `--check` to fetch the two voice assets as needed. If the SDK fails, compare `public/bot/bot-embed.js` with the tracked file for this checkout. The fetcher never overwrites the SDK.
 
 ### Scripting (form logic / validation / calculations) not running
-- **Browser:** ensure `ui/vendor/zipp-wasm/` is installed (`node scripts/fetch-softn-release.mjs`; `--check` verifies it) and the built WASM asset loads successfully in the worker. It is bundled by Vite; no `quickjs-emscripten` download is required.
-- **Server:** ensure the launcher exists under `backend/bin/runtime/` for your OS. It is not committed: the release zip ships both, and a source checkout builds them with `scripts/build-runtime.sh all` (needs Rust, and an installed Softn release) or installs a CI build (see the [runtime README](runtime/README.md)). On macOS/Linux it must be executable (`chmod +x backend/bin/runtime/formlogic-runtime-linux-x86_64`; `install.sh` and `install.php` do this). The prelude is synced to `backend/resources/` by the `prebuild` step of `npm run build`.
+
+- **Browser** — run `node scripts/fetch-softn-release.mjs --check` at the repository root. Confirm the worker can load the WASM bundled from `formlogic/ui/vendor/zipp/`.
+- **Server** — check the [launcher for your platform](runtime/README.md#building) under `backend/bin/runtime/` and make sure its ZIPP release matches the browser. On Linux, run `chmod +x backend/bin/runtime/formlogic-runtime-linux-x86_64` from `formlogic/` if the executable bit is missing.
 
 ### MySQL connection refused
 - Verify MySQL is running: `mysql -u root -p -e "SELECT 1"`

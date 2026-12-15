@@ -78,10 +78,10 @@ describe('Home for an owner who hosts apps and has no forms', () => {
     expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe('1 of 2 apps is live. 11 tables across your apps (1.9 MB).');
   });
 
-  it('lists the apps as the Apps page does, with what each holds, and no way to remove one from here', async () => {
+  it('shows each app’s status and data alongside its shortcuts without a removal action', async () => {
     await show();
     expect(heading('Your apps')).toBeDefined();
-    const rows = Array.from(container.querySelectorAll('table tbody tr')).map((row) => row.textContent ?? '');
+    const rows = Array.from(container.querySelectorAll('[aria-labelledby="home-apps"] ul > li')).map((row) => row.textContent ?? '');
     expect(rows).toHaveLength(2);
     expect(rows[0]).toContain('App 1');
     expect(rows[0]).toContain('Live v2');

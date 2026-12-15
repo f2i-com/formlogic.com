@@ -79,6 +79,7 @@ export function LandingNav({ onMenuOpen }: { onMenuOpen?: () => void } = {}) {
             </button>
             <div id="fl-explore-links">
               <a href="/#sample" onClick={close}><Play size={16} aria-hidden="true" />Field Ops</a>
+              <a href="/#live-demo" onClick={close}><LayoutGrid size={16} aria-hidden="true" />Demo apps</a>
               <a href="/#portable-apps" onClick={close}><Braces size={16} aria-hidden="true" />Build apps</a>
               <a href="/#aokie" onClick={close}><PhoneCall size={16} aria-hidden="true" />Aokie</a>
               <a href="/#desktop" onClick={close}><Monitor size={16} aria-hidden="true" />OAIY</a>

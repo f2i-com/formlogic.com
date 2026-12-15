@@ -72,9 +72,10 @@ test.describe('launch golden paths', () => {
     await page.context().clearCookies();
     await page.evaluate(() => { try { localStorage.clear(); } catch { /* ignore */ } });
     await page.goto('/');
-    // The landing hero heading ("Build the system that runs your business.") — proves logout landed on the
-    // signed-out landing page. Keep in sync with Landing.tsx's <h1>.
-    await expect(page.getByRole('heading', { name: /build the system that runs your business/i })).toBeVisible({ timeout: 20_000 });
+    // The headline is editable per installation. The hero's signup link proves the session ended.
+    const hero = page.getByRole('group', { name: 'FormLogic overview', exact: true });
+    await expect(hero.getByRole('heading', { level: 1, name: /\S/ })).toBeVisible({ timeout: 20_000 });
+    await expect(hero.getByRole('link', { name: 'Start building free' })).toHaveAttribute('href', '/signup');
   });
 
   test('build → publish → submit public response → view', async ({ page }) => {

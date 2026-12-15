@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  ArrowRight, Menu, X, BookOpen, Rocket, LayoutGrid, ListChecks,
+  ArrowRight, X, BookOpen, Rocket, LayoutGrid, ListChecks, Keyboard, MessageSquare, FolderOpen,
   GitBranch, Palette, Code2, Share2, Inbox, Download, BarChart3, Boxes,
   Package, Server, Shield, Lightbulb, Check, Terminal, Cloud, Plug, Workflow, Search, Phone, LifeBuoy, Bot,
 } from 'lucide-react';
@@ -9,6 +9,7 @@ import { LandingNav } from '../components/landing-v2/LandingNav';
 import { LandingFooter } from '../components/landing-v2/LandingFooter';
 import { useLandingFonts } from '../components/landing-v2/hooks';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { productScreenshot } from '../lib/productScreenshots';
 import '../styles/landing-v2.css';
 import '../styles/landing-refresh.css';
 import '../styles/docs.css';
@@ -40,7 +41,10 @@ function useDocsChrome() {
 const SECTIONS = [
   { id: 'introduction', title: 'Introduction', icon: BookOpen },
   { id: 'quick-start', title: 'Quick start', icon: Rocket },
+  { id: 'workspace', title: 'Workspace & shortcuts', icon: Keyboard },
   { id: 'connect-ai', title: 'Connect your AI', icon: Plug },
+  { id: 'workspace-chat', title: 'Workspace chat', icon: MessageSquare },
+  { id: 'manage-forms', title: 'Manage forms', icon: FolderOpen },
   { id: 'builder', title: 'The form builder', icon: LayoutGrid },
   { id: 'field-types', title: 'Field types', icon: ListChecks },
   { id: 'logic', title: 'Validation & logic', icon: GitBranch },
@@ -66,12 +70,165 @@ const SECTIONS = [
 ];
 
 const START_PATHS = [
-  { id: 'quick-start', title: 'Create your first form', description: 'Build, publish and collect a response.', icon: Rocket },
-  { id: 'connect-ai', title: 'Bring your own AI', description: 'Use OAIY, a provider API or your AI client.', icon: Plug },
-  { id: 'hosted-apps', title: 'Build a connected app', description: 'An editable interface, private logic and data.', icon: Code2 },
-  { id: 'native-records', title: 'Manage app database records', description: 'Browse tables and edit individual records.', icon: Inbox },
-  { id: 'aokie', title: 'Set up a front desk', description: 'Connect calls, messages and appointments.', icon: Phone },
+  { id: 'quick-start', title: 'Create a form', description: 'Publish and collect your first response.', icon: Rocket },
+  { id: 'apps', title: 'Build an app', description: 'Start with forms, code or a ZIP file.', icon: Boxes },
+  { id: 'responses', title: 'Review responses', description: 'Find, edit and export submissions.', icon: Inbox },
+  { id: 'analytics', title: 'Explore analytics', description: 'See trends and open the records behind them.', icon: BarChart3 },
+  { id: 'flows', title: 'Automate a task', description: 'Set up a trigger and check its run history.', icon: Workflow },
+  { id: 'connect-ai', title: 'Connect your AI', description: 'Set up OAIY, a provider or an AI client.', icon: Plug },
 ];
+
+const TOPICS: Record<string, string> = {
+  introduction: 'Getting started',
+  'manage-forms': 'Building forms',
+  responses: 'Data and integrations',
+  apps: 'Apps and automation',
+  'self-hosting': 'Hosting and help',
+};
+
+type DocsPassage = { text: string; target: string; heading: boolean };
+
+// Index the article itself once, on first search. A passage belongs to the
+// closest preceding linked heading, including subheadings in the longer guides.
+function readPassages() {
+  const passages = new Map<string, DocsPassage[]>();
+  for (const { id } of SECTIONS) {
+    const section = document.getElementById(id)?.closest('section');
+    if (!section) continue;
+    let target = id;
+    const content = Array.from(section.children, element => {
+      const heading = element.matches('h3[id]');
+      if (heading) target = element.id;
+      return { target, heading, text: (element as HTMLElement).innerText.replace(/\s+/g, ' ').trim() };
+    });
+    passages.set(id, content.sort((a, b) => Number(b.heading) - Number(a.heading)));
+  }
+  return passages;
+}
+
+function matchesTerms(text: string, terms: string[]) {
+  // A short acronym like AI should not pull in every mention of email.
+  return terms.every(term => term === 'ai' ? /\bai\b/.test(text) : text.includes(term));
+}
+
+function findPassage(terms: string[], passages: DocsPassage[]) {
+  for (const passage of passages) {
+    const text = passage.text.toLowerCase();
+    if (!matchesTerms(text, terms)) continue;
+    const position = text.indexOf(terms[0]);
+    const offset = position <= 30 ? 0 : text.lastIndexOf(' ', position - 24) + 1;
+    return {
+      target: passage.target,
+      priority: passage.heading ? 1 : 2,
+      preview: (offset ? '…' : '') + passage.text.slice(offset, offset + 100).trim() + (text.length > offset + 100 ? '…' : ''),
+    };
+  }
+}
+
+function DocsSections({ activeId, mobileNav, onClose }: { activeId: string; mobileNav: boolean; onClose: () => void }) {
+  const [query, setQuery] = useState('');
+  const search = useRef<HTMLInputElement>(null);
+  const menu = useRef<HTMLElement>(null);
+  const index = useRef<ReturnType<typeof readPassages> | null>(null);
+  const [results, setResults] = useState(() => SECTIONS.map(section => ({ ...section, target: section.id, preview: '', priority: 0 })));
+  const filtering = !!query.trim();
+
+  function updateQuery(value: string) {
+    setQuery(value);
+    const terms = value.trim().toLowerCase().split(/\s+/);
+    if (value.trim()) index.current ??= readPassages();
+    const matches = SECTIONS.flatMap(section => {
+      const inTitle = matchesTerms(section.title.toLowerCase(), terms);
+      const passages = index.current?.get(section.id) ?? [];
+      // "Analytics data table" can mention the section by name and a feature in its text.
+      const details = terms.filter(term => !matchesTerms(section.title.toLowerCase(), [term]));
+      const match = inTitle ? { target: section.id, preview: '', priority: 0 }
+        : findPassage(terms, passages) ?? findPassage(details, passages);
+      return match ? [{ ...section, ...match }] : [];
+    });
+    // Heading hits come first, then article hits in their reading order.
+    setResults(matches.sort((a, b) => a.priority - b.priority));
+    if (menu.current) menu.current.scrollTop = 0;
+  }
+
+  useEffect(() => {
+    const list = menu.current;
+    const current = list?.querySelector('[aria-current]');
+    if (!list || !current || filtering || list.contains(document.activeElement)) return;
+    const bounds = list.getBoundingClientRect();
+    const row = current.getBoundingClientRect();
+    // Scroll only this list. scrollIntoView would also move the reader's page.
+    if (row.top < bounds.top || row.bottom > bounds.bottom) list.scrollTop += row.top - bounds.top - bounds.height / 2;
+  }, [activeId, filtering, mobileNav]);
+
+  return (
+    <aside id="docs-sections" data-bot-showcase="docs-toc" aria-label="Table of contents" className={`fl-docs__sections ${mobileNav ? 'fl-docs__sections--open' : ''}`}
+      onKeyDown={event => {
+        if (event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const links = Array.from(menu.current?.querySelectorAll('a') ?? []);
+        const position = links.indexOf(event.target as HTMLAnchorElement);
+        if (event.key === 'Escape' && query) {
+          event.preventDefault();
+          event.stopPropagation();
+          updateQuery('');
+          search.current?.focus();
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const next = event.key === 'ArrowDown' ? links[position + 1] : position < 0 ? links.at(-1) : links[position - 1];
+          (next ?? search.current)?.focus();
+        } else if (event.key === 'Enter' && event.target === search.current && filtering) {
+          event.preventDefault();
+          links[0]?.click();
+        }
+      }}>
+      <div className="px-1 pb-3">
+        <div className="flex items-center gap-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 focus-within:ring-2 focus-within:ring-primary-500/50">
+          <Search className="size-4 shrink-0 text-gray-500 dark:text-slate-400" aria-hidden="true" />
+          <input ref={search} id="docs-search" type="search" value={query} onChange={event => updateQuery(event.target.value)} aria-label="Find a docs section" placeholder="Search guides…" aria-keyshortcuts="/" className="min-w-0 w-full bg-transparent py-3 text-base lg:text-sm text-gray-900 dark:text-slate-100 outline-none" />
+          {!filtering && <kbd aria-hidden="true" className="hidden rounded border border-gray-200 px-1.5 text-xs text-gray-500 dark:border-slate-700 dark:text-slate-400 lg:block">/</kbd>}
+        </div>
+        <p role="status" className={filtering ? 'mt-3 px-1 text-xs text-gray-600 dark:text-slate-300' : 'sr-only'}>
+          {filtering && (results.length ? `${results.length} matching ${results.length === 1 ? 'section' : 'sections'}` : 'No matching section. Try “AI”, “app” or “form”.')}
+          {filtering && <button type="button" className="ml-2 cursor-pointer font-semibold text-primary-700 dark:text-primary-300" onClick={() => { updateQuery(''); search.current?.focus(); }}>Clear</button>}
+        </p>
+      </div>
+      <nav ref={menu} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-1 pb-6" aria-label="Docs sections">
+        {results.map(section => {
+          const isActive = activeId === section.id;
+          return <div key={section.id}>
+            {!filtering && TOPICS[section.id] && <p className="fl-mono mb-1 px-3 pt-4 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">{TOPICS[section.id]}</p>}
+            <a href={`#${section.target}`} onClick={event => {
+              if (event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+              event.preventDefault();
+              // Commit the deep match before clearing the search changes this link's href.
+              // A delayed clear could erase the next query when using / in quick succession.
+              window.location.hash = section.target;
+              updateQuery('');
+              onClose();
+              requestAnimationFrame(() => {
+                const heading = document.getElementById(section.target);
+                if (!heading || heading.closest('[inert]') || search.current?.value) return;
+                heading.scrollIntoView({ behavior: 'instant' });
+                heading.focus({ preventScroll: true });
+              });
+            }}
+              aria-current={isActive ? 'true' : undefined}
+              className={`flex min-h-11 items-center gap-2.5 px-3 py-2 lg:min-h-9 rounded-lg text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 motion-safe:transition-colors ${
+                isActive
+                  ? 'bg-primary-50/80 dark:bg-primary-500/[0.12] text-primary-700 dark:text-primary-300 font-medium'
+                  : 'text-gray-600 dark:text-slate-400 hover:text-primary-700 dark:hover:text-primary-300 hover:bg-primary-50/70 dark:hover:bg-primary-500/[0.08]'
+              }`}>
+              <section.icon aria-hidden="true" className={`h-4 w-4 shrink-0 ${isActive ? 'opacity-100' : 'opacity-70'}`} />
+              <span className="min-w-0 [overflow-wrap:anywhere]">{section.title}
+                {section.preview && <span aria-hidden="true" className="mt-1 block text-xs font-normal leading-5 text-gray-500 dark:text-slate-400">{section.preview}</span>}
+              </span>
+            </a>
+          </div>;
+        })}
+      </nav>
+    </aside>
+  );
+}
 
 function GuideLink({ file, children }: { file: string; children: React.ReactNode }) {
   return <a href={`https://github.com/f2i-com/formlogic.com/blob/main/${file}`} className="text-primary-700 dark:text-primary-300 underline decoration-primary-300/50 underline-offset-4 hover:decoration-current">{children}</a>;
@@ -92,6 +249,10 @@ function P({ children }: { children: React.ReactNode }) {
   return <p className="text-[15px] leading-relaxed text-gray-600 dark:text-slate-300 mb-4">{children}</p>;
 }
 
+function H3({ id, children }: { id: string; children: React.ReactNode }) {
+  return <h3 id={id} tabIndex={-1} className="mt-7 mb-3 text-lg font-semibold text-gray-900 dark:text-white">{children}</h3>;
+}
+
 function C({ children }: { children: React.ReactNode }) {
   return <code className="fl-mono text-[0.85em] bg-gray-100 dark:bg-slate-800 text-primary-700 dark:text-primary-300 px-1.5 py-0.5 rounded">{children}</code>;
 }
@@ -110,20 +271,22 @@ function CodeBlock({ title, children }: { title?: string; children: React.ReactN
   );
 }
 
-// Bump when the /screenshots images are replaced: Apache serves them without Cache-Control,
-// so browsers heuristically cache by Last-Modified and would keep showing the old captures.
-const SCREENSHOT_VERSION = '2026-11-22';
 const SCREENSHOT_SIZES: Record<string, [number, number]> = {
   '/images/dashboard-demo/desktop-dark.jpg': [2880, 2000],
   '/images/hosted-app/desktop-dark.jpg': [1776, 1350],
   '/images/docs/connect-ai.jpg': [2880, 2000],
+  '/images/docs/builder.png': [1440, 900],
+  '/images/docs/public-form.png': [1440, 900],
+  '/images/docs/responses.jpg': [1440, 900],
+  '/images/docs/analytics.jpg': [1440, 900],
+  '/images/docs/flows.jpg': [1440, 900],
   '/images/docs/aokie-front-desk.png': [1440, 1000],
   '/images/docs/starter-apps.jpg': [2880, 1800],
   '/images/docs/marketplace-sandbox.jpg': [2880, 1800],
-  '/images/docs/unified-sqlite-db.jpg': [2400, 1200],
-  '/images/docs/admin-crud-builder.jpg': [2880, 1800],
-  '/images/docs/pottery-live-home.jpg': [2880, 1600],
-  '/images/docs/app-studio-steps.jpg': [1136, 423],
+  '/images/docs/unified-sqlite-db.jpg': [2880, 1986],
+  '/images/docs/admin-crud-builder.jpg': [2880, 1920],
+  '/images/docs/pottery-live-home.jpg': [2880, 1800],
+  '/images/docs/app-studio-steps.jpg': [1136, 200],
   '/images/docs/softn-app-page.jpg': [1184, 900],
   '/images/docs/softn-source-editor.jpg': [1376, 756],
   '/images/docs/javascript-app-create.jpg': [1184, 900],
@@ -131,14 +294,18 @@ const SCREENSHOT_SIZES: Record<string, [number, number]> = {
   '/images/docs/native-backend.jpg': [896, 990],
   '/images/docs/native-screens.jpg': [896, 990],
   '/images/docs/native-records.jpg': [1024, 970],
-  '/images/docs/native-record-editor-mobile.jpg': [358, 629],
+  '/images/docs/native-record-editor.jpg': [1024, 552],
+  '/images/docs/native-record-editor-mobile.jpg': [358, 576],
 };
 
 function Figure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  const url = productScreenshot(src);
   return (
     <figure className="my-6">
       <div className="rounded-xl overflow-hidden border border-gray-200/80 dark:border-slate-800 shadow-xl shadow-gray-900/[0.06] dark:shadow-black/30 bg-gray-50 dark:bg-slate-900">
-        <a href={`${src}?v=${SCREENSHOT_VERSION}`} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size screenshot: ${alt}`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500"><img src={`${src}?v=${SCREENSHOT_VERSION}`} alt={alt} width={SCREENSHOT_SIZES[src]?.[0]} height={SCREENSHOT_SIZES[src]?.[1]} loading="lazy" decoding="async" className="w-full h-auto block" /></a>
+        <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size screenshot: ${alt}`} className="block focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary-500">
+          <img src={url} alt={alt} width={SCREENSHOT_SIZES[src]?.[0]} height={SCREENSHOT_SIZES[src]?.[1]} loading="lazy" decoding="async" className="w-full h-auto block" />
+        </a>
       </div>
       <figcaption className="fl-mono text-xs text-gray-500 dark:text-slate-400 mt-2.5 text-center">{caption}</figcaption>
     </figure>
@@ -203,12 +370,31 @@ export function Docs() {
   useDocumentTitle('Documentation');
   const { hash } = useLocation();
   const [mobileNav, setMobileNav] = useState(false);
-  const [activeId, setActiveId] = useState<string>(SECTIONS[0].id);
-  const [sectionQuery, setSectionQuery] = useState('');
-  const visibleSections = SECTIONS.filter((section) => section.title.toLowerCase().includes(sectionQuery.trim().toLowerCase()));
+  const [activeId, setActiveId] = useState('');
+  const currentTitle = SECTIONS.find(section => section.id === activeId)?.title ?? 'Documentation';
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeOverlay = () => setMobileNav(false);
+    const focusSearch = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.isComposing ||
+        (event.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]') ||
+        document.querySelector('[aria-modal="true"]')) return;
+      event.preventDefault();
+      if (!desktop.matches) setMobileNav(true);
+      requestAnimationFrame(() => document.getElementById('docs-search')?.focus({ preventScroll: true }));
+    };
+    desktop.addEventListener('change', closeOverlay);
+    document.addEventListener('keydown', focusSearch);
+    return () => {
+      desktop.removeEventListener('change', closeOverlay);
+      document.removeEventListener('keydown', focusSearch);
+    };
+  }, []);
 
   useEffect(() => {
     if (!mobileNav) return;
+    document.getElementById('docs-search')?.focus({ preventScroll: true });
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileNav(false);
@@ -235,7 +421,7 @@ export function Docs() {
         const heading = document.getElementById(section.id);
         return heading && heading.getBoundingClientRect().top <= 180;
       });
-      setActiveId(current?.id ?? SECTIONS[0].id);
+      setActiveId(current?.id ?? '');
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     window.addEventListener('scroll', schedule, { passive: true });
@@ -253,86 +439,81 @@ export function Docs() {
       <a href="#docs-content" onClick={() => setMobileNav(false)} className="fl-skip">Skip to documentation</a>
       <LandingNav onMenuOpen={() => setMobileNav(false)} />
       <div className="fl-docs__toolbar lg:hidden">
-        <span className="text-sm font-semibold">Documentation</span>
-        <button id="docs-menu-toggle" type="button" onClick={() => setMobileNav((v) => !v)} aria-label={mobileNav ? 'Close docs sections' : 'Browse docs sections'} aria-controls="docs-sections" aria-expanded={mobileNav} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 cursor-pointer">
-          {mobileNav ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          <span>{mobileNav ? 'Close sections' : 'On this page'}</span>
+        <a href="#docs-content" onClick={() => setMobileNav(false)} aria-label="Back to documentation start" className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary-500">
+          <BookOpen className="size-4 shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
+          <span className="truncate">{currentTitle}</span>
+        </a>
+        <button id="docs-menu-toggle" type="button" onClick={() => setMobileNav((v) => !v)} aria-label={mobileNav ? 'Close docs sections' : 'Search docs and browse sections'} aria-controls="docs-sections" aria-expanded={mobileNav} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-2 text-sm font-medium text-primary-700 dark:text-primary-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 cursor-pointer">
+          {mobileNav ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
+          <span>{mobileNav ? 'Close' : 'Search docs'}</span>
         </button>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
-          {/* Sidebar TOC — inline column on desktop, full-height overlay panel under the nav on mobile */}
-          <aside id="docs-sections" data-bot-showcase="docs-toc" aria-label="Table of contents" className={`fl-docs__sections ${mobileNav ? 'fl-docs__sections--open' : ''} py-6 lg:py-8`}>
-            <p className="fl-mono text-[11px] uppercase tracking-[0.2em] text-gray-500 dark:text-slate-400 mb-3 px-3">On this page</p>
-            <label className="mb-4 mx-1 flex items-center gap-2 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-900 px-3 focus-within:ring-2 focus-within:ring-primary-500/50">
-              <Search className="h-4 w-4 shrink-0 text-gray-500" />
-              <input type="search" value={sectionQuery} onChange={(event) => setSectionQuery(event.target.value)} aria-label="Find a docs section" placeholder="Find a section…" className="min-w-0 w-full bg-transparent py-3 text-sm text-gray-900 dark:text-slate-100 outline-none" />
-            </label>
-            <nav className="space-y-0.5" aria-label="Docs sections">
-              {visibleSections.map((s) => {
-                const isActive = activeId === s.id;
-                return (
-                  <a key={s.id} href={`#${s.id}`} onClick={() => { setActiveId(s.id); setMobileNav(false); setSectionQuery(''); requestAnimationFrame(() => document.getElementById(s.id)?.focus({ preventScroll: true })); }}
-                    aria-current={isActive ? 'true' : undefined}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 motion-safe:transition-colors ${
-                      isActive
-                        ? 'bg-primary-50/80 dark:bg-primary-500/[0.12] text-primary-700 dark:text-primary-300 font-medium'
-                        : 'text-gray-600 dark:text-slate-400 hover:text-primary-700 dark:hover:text-primary-300 hover:bg-primary-50/70 dark:hover:bg-primary-500/[0.08]'
-                    }`}>
-                    <s.icon className={`h-4 w-4 shrink-0 ${isActive ? 'opacity-100' : 'opacity-70'}`} />
-                    <span className="min-w-0 truncate">{s.title}</span>
-                  </a>
-                );
-              })}
-              {visibleSections.length === 0 && <p role="status" className="px-3 py-4 text-sm text-gray-500 dark:text-slate-400">No matching section. Try “AI”, “app” or “form”.</p>}
-            </nav>
-          </aside>
+          <DocsSections activeId={activeId} mobileNav={mobileNav} onClose={() => setMobileNav(false)} />
 
           {/* Content */}
-          <main id="docs-content" data-bot-showcase="docs-content" tabIndex={-1} className="min-w-0 py-8 lg:py-12 max-w-3xl scroll-mt-24 outline-none [overflow-wrap:anywhere]">
-            <div className="mb-12">
-              <h1 className="fl-display text-4xl sm:text-5xl text-gray-900 dark:text-white mb-4">FormLogic documentation</h1>
-              <p className="text-lg text-gray-500 dark:text-slate-400 leading-relaxed">
-                Choose a guide to build a form, host an app or connect the tools in your workspace.
+          <main id="docs-content" inert={mobileNav} data-bot-showcase="docs-content" tabIndex={-1} className="min-w-0 py-6 lg:py-12 max-w-3xl scroll-mt-24 outline-none [overflow-wrap:anywhere]">
+            <div className="fl-docs__start">
+              <h1 className="fl-display text-[clamp(2rem,4.4vw,3rem)] text-gray-900 dark:text-white">FormLogic documentation</h1>
+              <p className="mt-3 text-base leading-relaxed text-gray-600 dark:text-slate-300">
+                Start with a task or <button type="button" className="fl-docs__inline" onClick={() => {
+                  if (window.matchMedia('(min-width: 1024px)').matches) document.getElementById('docs-search')?.focus();
+                  else setMobileNav(true);
+                }}>search all guides</button>.
               </p>
-              <div className="grid sm:grid-cols-2 gap-3 mt-7">
-                {START_PATHS.map((path) => <a key={path.id} href={`#${path.id}`} className="group rounded-2xl border border-gray-200 dark:border-slate-800 bg-gray-50/70 dark:bg-slate-900/50 p-5 hover:border-primary-400 dark:hover:border-primary-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 motion-safe:transition-colors">
-                  <path.icon className="h-5 w-5 text-primary-600 dark:text-primary-400 mb-3" />
-                  <span className="flex items-center justify-between gap-2 font-semibold text-gray-900 dark:text-white">{path.title}<ArrowRight className="h-4 w-4 shrink-0 text-gray-400 group-hover:text-primary-500" /></span>
-                  <span className="block mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-400">{path.description}</span>
+              <nav aria-label="Popular guides" className="fl-docs__paths">
+                {START_PATHS.map((path) => <a key={path.id} href={`#${path.id}`} className="group">
+                  <span className="fl-docs__path-icon"><path.icon aria-hidden="true" /></span>
+                  <strong>{path.title}</strong>
+                  <ArrowRight className="size-4 text-gray-400 group-hover:text-primary-500" aria-hidden="true" />
+                  <span className="fl-docs__path-detail">{path.description}</span>
                 </a>)}
-              </div>
-              <p className="text-sm text-gray-500 dark:text-slate-400 mt-5">New here? <Link to="/packs" className="text-primary-700 dark:text-primary-300 underline underline-offset-4">Explore starter apps</Link> or <Link to="/ai-setup" className="text-primary-700 dark:text-primary-300 underline underline-offset-4">follow the guided setup</Link>. Free access, with your own AI when you need it.</p>
+              </nav>
+              <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+                <a href="#shortcuts">Keyboard shortcuts</a>
+                <a href="#interactive-guide">Guided tour</a>
+                <a href="#troubleshooting">Troubleshooting</a>
+              </p>
             </div>
 
             {/* Introduction */}
             <section className="mb-14">
               <H2 id="introduction" icon={BookOpen}>Introduction</H2>
-              <P>FormLogic brings forms, dashboards, records, roles and automations into one workspace. Forms define the data. Apps give that data a home for a team or customer. A form can appear in several apps while keeping the same records and server-enforced permissions.</P>
-              <div className="flex flex-wrap items-center gap-2 my-5 fl-mono text-xs">
-                <span className="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-slate-900 border border-gray-200 dark:border-slate-800">a visitor submits</span>
-                <ArrowRight className="h-3.5 w-3.5 text-primary-500" />
-                <span className="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-slate-900 border border-gray-200 dark:border-slate-800">onSubmit(ctx) runs</span>
-                <ArrowRight className="h-3.5 w-3.5 text-primary-500" />
-                <span className="px-3 py-1.5 rounded-full bg-primary-50 dark:bg-primary-500/10 border border-primary-200 dark:border-primary-500/25 text-primary-700 dark:text-primary-300">data is stored</span>
-              </div>
-              <P>Host a SoftN, JavaScript, React, Vue, PHP, Rust or Python app with its own private API and SQLite database — or connect forms and hosted apps bidirectionally over a single shared SQLite database. FormLogic can also serve a site you have already built, and includes an optional <a href="#interactive-guide" className="text-primary-600 dark:text-primary-400 underline underline-offset-4">bot.computer 3D/2D interactive guide</a> for live page tours and Q&amp;A. OAIY connects local AI, services and devices; Aokie adds calls, messages and appointment workflows. You can start with the visual builders and connect these when you need them.</P>
-              <P>This guide covers the current workspace. For deployment or API details, use the linked developer guides or jump to <a href="#self-hosting" className="text-primary-600 dark:text-primary-400 underline underline-offset-4">Self-hosting</a>.</P>
+              <P>Use a form to collect information, an app to give people access to it, and an automation to act on a submission. A single form can appear in several apps. Each app has its own permissions, and all of them use the same records.</P>
+              <P>You can build a form or a forms app without AI. You can also <a href="#hosted-apps">host a web app</a>, <a href="#native-records">manage its database</a> or <a href="#aokie">connect a phone with Aokie</a>. For a working example, <Link to="/packs?tab=browse">browse the Marketplace</Link>.</P>
             </section>
 
             {/* Quick start */}
             <section className="mb-14">
               <H2 id="quick-start" icon={Rocket}>Quick start</H2>
-              <P>Start with one form and a test response. No AI connection is needed for the visual builder.</P>
+              <P>Collect one test response before you send a form to anyone else. Use a signed-in account for a public link. A form stored only in your browser stays on that device.</P>
               <Steps items={[
-                <><strong className="text-gray-900 dark:text-white">Create an account</strong> on the <Link to="/signup" className="text-primary-600 dark:text-primary-400 underline underline-offset-4">sign-up page</Link>, then sign in. You land on Home.</>,
-                <><strong className="text-gray-900 dark:text-white">Choose “Create a form”</strong> and start blank or from a template. To generate one with AI, <a href="#connect-ai" className="text-primary-700 dark:text-primary-300 underline underline-offset-4">connect your AI</a> first; available generation tools depend on that connection.</>,
-                <><strong className="text-gray-900 dark:text-white">Add fields</strong> from the palette and arrange them in the builder.</>,
-                <><strong className="text-gray-900 dark:text-white">Save the form to your account and Publish</strong>, then share its public link or embed it. Browser-local forms stay on this device.</>,
-                <><strong className="text-gray-900 dark:text-white">Submit a test response</strong>, check it under <C>Responses</C>, then add the form to an app when you want a dashboard or member access.</>,
+                <><Link to="/signup">Create an account</Link> or <Link to="/login">sign in</Link>. On Home choose <strong>Create a form</strong> (shown as <strong>Form</strong> on small screens). You can also open <Link to="/forms">Forms</Link> and use <strong>New form</strong> in the header.</>,
+                <>Choose <strong>Blank form</strong> or search the templates. Give it a name, choose a style and select <strong>Create form</strong>.</>,
+                <>Select <strong>Add field</strong>. For a feedback form, add a rating and a long text question. Select each field to set its label and decide whether an answer is required.</>,
+                <>Check the layout in <strong>Preview</strong>. Once the form is saved to your account, choose <strong>Publish</strong>, then <strong>Share</strong> to copy the link.</>,
+                <>Open that link in a private window and submit a sample answer. In <strong>Forms</strong>, open <a href="#responses">Responses</a> for the same form and check the answer arrived.</>,
               ]} />
-              <Figure src="/images/dashboard-demo/desktop-dark.jpg" alt="FormLogic Home showing three fictional studio apps in a list, the forms and their recent activity" caption="Home, shown with fictional studio data." />
+            </section>
+
+            <section className="mb-14">
+              <H2 id="workspace" icon={Keyboard}>Workspace &amp; shortcuts</H2>
+              <P>Home shows recent activity and shortcuts to your work. Use <strong>Apps</strong> to open an app, <strong>Forms</strong> to manage individual forms, and <strong>Automations</strong> to build or review flows. In the sidebar, <strong>More tools</strong> includes Import database, Diagrams and the Recycle bin.</P>
+              <P>On a phone, the centre <strong>+</strong> in the bottom bar opens <strong>Create app</strong>. To create an individual form, choose <strong>Forms</strong> and use the plus in its header. The top menu opens the rest of the workspace.</P>
+              <Figure src="/images/dashboard-demo/desktop-dark.jpg" alt="Home with apps, forms and recent activity" caption="Home in a sample workspace." />
+              <H3 id="shortcuts">Keyboard shortcuts</H3>
+              <P>On Mac, use Command in place of Ctrl. For navigation shortcuts, move focus out of any text box first.</P>
+              <dl className="fl-docs__keys">
+                <div><dt><kbd>Ctrl</kbd> + <kbd>K</kbd></dt><dd>Search workspace pages, apps and forms from the main workspace. Use the arrow keys to move, Enter to open and Esc to close.</dd></div>
+                <div><dt><kbd>/</kbd></dt><dd>Search these docs, Apps, Forms, Responses or App Studio. In the docs, Enter opens the first result and Esc clears the search.</dd></div>
+                <div><dt><kbd>Alt</kbd> + <kbd>1</kbd> to <kbd>6</kbd></dt><dd>Jump between App Studio sections, from Overview to Review &amp; publish. Use Option on Mac.</dd></div>
+                <div><dt><kbd>Ctrl</kbd> + <kbd>/</kbd></dt><dd>Show all keyboard shortcuts in the form builder.</dd></div>
+                <div><dt><kbd>Ctrl</kbd> + <kbd>S</kbd> or <kbd>P</kbd></dt><dd>Save the form with Ctrl + S or open its preview with Ctrl + P.</dd></div>
+                <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Select a field in the builder. Hold Ctrl to move the selected field up or down.</dd></div>
+                <div><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo a builder change. Add Shift to redo it.</dd></div>
+              </dl>
             </section>
 
             <section className="mb-14">
@@ -348,18 +529,38 @@ export function Docs() {
               <P>Operator-funded Site AI is off by default. Some specialised generation tools still require it and are unavailable when it is off. <GuideLink file="docs/FREE_PLANS_AND_AI_SETUP.md">Connection options, feature coverage and administrator setup</GuideLink>.</P>
             </section>
 
+            <section className="mb-14">
+              <H2 id="workspace-chat" icon={MessageSquare}>Workspace chat</H2>
+              <P>Use the chat bubble or <strong>Chat</strong> on the phone’s bottom bar to talk to your assistant. If you need a provider, <Link to="/connect-ai">connect your AI</Link> and test it first. The <a href="#interactive-guide">interactive guide</a> has its own controls for tours and help.</P>
+              <Steps items={[
+                <>Describe one task and name the form or app. For example, “Suggest three questions for a post-event survey.” Press Enter to send or Shift + Enter for a new line.</>,
+                <>To work with an existing app, check the target and proposed changes before approving them. When offered, <strong>Ask first</strong> lets you approve or deny actions. <strong>Auto</strong> allows tools to act automatically. The actions available depend on your provider and permissions.</>,
+                <>Open <strong>Chat history</strong> to return to a conversation. On wide screens you can dock chat beside your work or float it over the page. Minimise chat to keep working.</>,
+              ]} />
+              <Tip>If chat can suggest changes but cannot make them, check <Link to="/settings#ai">Settings → AI &amp; devices → AI assistant</Link>. For supported providers you can also <a href="#mcp">connect MCP</a> and choose the access you grant.</Tip>
+            </section>
+
+            <section className="mb-14">
+              <H2 id="manage-forms" icon={FolderOpen}>Manage forms</H2>
+              <P>Open <Link to="/forms">Forms</Link> and search for a form or its app. When browsing without a search, choose <strong>Include app forms</strong> to see them alongside standalone forms. To add a form inside a specific app, open that app’s group and choose <strong>Add app form</strong>.</P>
+              <Bullets items={[
+                <>Switch between cards and a list. Sort by last modified, name or most responses. Check <strong>Published</strong>, <strong>Drafts</strong> and <strong>Archived</strong> when a form seems missing.</>,
+                <>Open a form to edit it, or choose <strong>Responses</strong> or <strong>Analytics</strong> to work with its data. Check the form’s actions menu for renaming, duplicating and sharing.</>,
+                <>Use <strong>Reset filters</strong> to widen the search. If you deleted the form, look in the <Link to="/trash">Recycle bin</Link>.</>,
+              ]} />
+            </section>
+
             {/* Builder */}
             <section className="mb-14">
               <H2 id="builder" icon={LayoutGrid}>The form builder</H2>
-              <P><C>Create new form</C> offers a blank form or a starter from the site’s template folder. Form names are optional; rename an untitled form later in the builder or forms list. The catalogue refreshes each time the picker opens.</P>
-              <Tip>Self-hosting operators can add JSON files to <C>backend/storage/form-templates/</C> to extend or override the bundled starters without rebuilding the website. Categories come from the files. Existing forms stay unchanged. <GuideLink file="docs/FORM_TEMPLATES.md">Template format and setup</GuideLink>.</Tip>
-              <P>The builder has three areas: the <strong className="text-gray-900 dark:text-white">field palette</strong> on the left, the <strong className="text-gray-900 dark:text-white">canvas</strong> in the middle, and a contextual <strong className="text-gray-900 dark:text-white">settings panel</strong> on the right.</P>
+              <P>On a wide screen, the field palette sits to the left of the canvas. Select a field to open its settings on the right. On a phone or with a narrower workspace, use <strong>Add field</strong> to open the picker and <strong>More options</strong> for tools that no longer fit in the header.</P>
+              <Figure src="/images/docs/builder.png" alt="Form builder showing the field palette, form canvas and field settings" caption="Select a question to edit its settings." />
               <Bullets items={[
-                <>Click <C>Add Field</C> (or a palette item) to add a field; drag the handle to reorder.</>,
-                <>Select any field to edit it in the settings panel — its <strong className="text-gray-900 dark:text-white">Basic</strong> info (label, description, placeholder, required), <strong className="text-gray-900 dark:text-white">Validation</strong> rules, and conditional <strong className="text-gray-900 dark:text-white">Logic</strong>.</>,
-                <>Use the header to open <C>Theme</C>, <C>Script</C>, <C>Preview</C>, <C>Share</C>, and <C>Publish</C>. Undo / redo is always one click away.</>,
+                <>Choose a field type to insert it. Drag its handle or use the <a href="#shortcuts">keyboard shortcuts</a> to reorder it.</>,
+                <>Set the label, description and required answers. Use <strong>Validation</strong> for accepted values and <strong>Logic</strong> to show questions conditionally.</>,
+                <>Check <strong>Preview</strong> after changing the theme or logic. Use <strong>Version history</strong> in the options menu to see earlier versions.</>,
               ]} />
-
+              <Tip>Self-hosting operators can add JSON files to <C>backend/storage/form-templates/</C> to extend or override the bundled starters. See the <GuideLink file="docs/FORM_TEMPLATES.md">template format and setup</GuideLink>.</Tip>
             </section>
 
             {/* Field types */}
@@ -401,7 +602,7 @@ export function Docs() {
             {/* Scripts */}
             <section className="mb-14">
               <H2 id="scripts" icon={Code2}>Backend scripts (onSubmit)</H2>
-              <P>This is what makes FormLogic different. Click <C>Script</C> in the builder to write an <C>onSubmit(ctx)</C> function that runs <strong className="text-gray-900 dark:text-white">on the server</strong> every time the form is submitted — to validate, score, tag, compute fields, set a status, or call an external API.</P>
+              <P>Choose <C>Script</C> in the form builder to write an <C>onSubmit(ctx)</C> function that runs <strong className="text-gray-900 dark:text-white">on the server</strong> every time the form is submitted — to validate, score, tag, compute fields, set a status, or call an external API.</P>
               <CodeBlock title="onSubmit — lead scoring">{`function onSubmit(ctx) {
   // Replace these field IDs with those shown in Form Fields.
   // Add a hidden lead_score field to keep the computed result.
@@ -419,7 +620,7 @@ export function Docs() {
     return { reject: true, message: "Please use a work email." };
   }
 }`}</CodeBlock>
-              <h3 id="ctx-api" className="scroll-mt-24 text-[15px] text-gray-700 dark:text-slate-200 font-semibold mt-6 mb-3">What's available on <C>ctx</C></h3>
+              <H3 id="ctx-api">What's available on <C>ctx</C></H3>
               <Bullets items={[
                 <><C>ctx.answers.fieldId</C> — every submitted answer.</>,
                 <><C>ctx.db.getField(name)</C> — read a field from the record (a submitted answer, or one this script set).</>,
@@ -443,21 +644,23 @@ export function Docs() {
             <section className="mb-14">
               <H2 id="publishing" icon={Share2}>Publishing &amp; sharing</H2>
               <Steps items={[
-                <>Save your form to the account backend, then click <C>Publish</C>. A hosted form gets a public link; a browser-local form only publishes locally and has no public URL.</>,
-                <>Open <C>Share</C> to copy the link or grab an <strong className="text-gray-900 dark:text-white">embed</strong> snippet for your website.</>,
-                <>Edits to an already-published hosted form autosave and become live; they are not held for a separate republish. Close the form or change its response limit in <C>Settings</C> when you are done collecting.</>,
+                <>Save the form to your account and choose <strong>Publish</strong>. Publishing a browser-local form only makes it available on that device.</>,
+                <>Open <strong>Share</strong> to copy the public URL or get the embed code for a website. On a narrow screen, look under <strong>More options</strong>.</>,
+                <>Test the public link before sharing it. Changes to a published hosted form go live when they autosave. You can close the form or change the response limit in <strong>Settings</strong>.</>,
               ]} />
+              <Figure src="/images/docs/public-form.png" alt="A published form as it appears to a visitor" caption="Open the public link to test what visitors can submit." />
               <Tip>Uploads are private by default. Access requires the owner, an app member with the relevant response permission, or a short-lived per-file receipt token for a standalone submission. Publishing a form does not make its uploads public. Explicitly configured public-record screens can expose selected file fields, so review those settings before sharing.</Tip>
             </section>
 
             {/* Responses */}
             <section className="mb-14">
               <H2 id="responses" icon={Inbox}>Collecting &amp; viewing responses</H2>
-              <P>Open <C>Responses</C> on any form to see submissions in a table that adapts to your screen — it shows as many columns as fit and stacks into cards on narrow screens. Click a row to see the full response, including computed fields, tags, and status.</P>
+              <P>In <Link to="/forms">Forms</Link>, choose <strong>Responses</strong> for the form you want to review. On wide screens, select a row in the table. On a phone, open the response card. The detail view includes the full answers, files, tags and status.</P>
+              <Figure src="/images/docs/responses.jpg" alt="Responses with search, submission dates, status filters and individual answers" caption="Narrow the list before opening a record or exporting a selection." />
               <Bullets items={[
-                <>Edit or delete individual responses; calculated fields recompute on save.</>,
-                <>Filter by status (submitted, reviewed, approved, rejected…) and search across answers.</>,
-                <>File uploads appear as download links; choice answers show their human labels.</>,
+                <>Search answers, tags or a response ID. Combine the search with a status and a submission date. Dates follow your device’s time zone.</>,
+                <>Sort by submission date or, where available, completion time. Open an individual response to review it. Use the edit or delete action for the specific record you intend to change.</>,
+                <>Switch to <a href="#analytics">Analytics</a> to inspect trends. Returning to the list keeps your filters while you stay on the same form.</>,
               ]} />
 
             </section>
@@ -465,34 +668,37 @@ export function Docs() {
             {/* Exporting & Importing */}
             <section className="mb-14">
               <H2 id="exporting" icon={Download}>Importing &amp; exporting your data</H2>
-              <P>Your data is always yours — both coming in and going out. Use <C>Import database</C> (<C>/import</C>) in the workspace sidebar to bring existing <strong className="text-gray-900 dark:text-white">MySQL, PostgreSQL, SQL Server (MSSQL), SQLite, Oracle, or Prisma</strong> schemas directly into linked FormLogic CRUD forms:</P>
+              <P>In the sidebar choose <strong>More tools → <Link to="/import">Import database</Link></strong>, or select <strong>Import from database</strong> on the Create app screen. You can turn MySQL, PostgreSQL, SQL Server, SQLite, Oracle or Prisma schemas into linked forms.</P>
               <Bullets items={[
                 <><strong className="text-gray-900 dark:text-white">Strictly local schema &amp; connections</strong> — paste or drop <C>.sql</C>, <C>.sqlite / .db</C>, <C>.prisma</C>, <C>.csv</C>, <C>.json</C>, or <C>.zip</C> dumps parsed in your browser, or connect through a tiny local <C>127.0.0.1</C> loopback bridge (with live database browser and MSSQL Windows Integrated Auth) so database credentials never touch FormLogic&apos;s server.</>,
                 <><strong className="text-gray-900 dark:text-white">Automatic CRUD generation &amp; FK select boxes</strong> — tables become CRUD forms, explicit and auto-matched foreign keys become searchable <C>linked_record</C> select boxes (editable across live apps and workspace responses), and existing rows upload in pauseable batches (parents first, with Pass-2 linking for self-referencing tables).</>,
               ]} />
-              <P>From any form&apos;s analytics or responses view you can export back out to:</P>
-              <Bullets items={[
-                <><strong className="text-gray-900 dark:text-white">CSV</strong> — for spreadsheets (choice labels resolved, formula-injection safe).</>,
-                <><strong className="text-gray-900 dark:text-white">JSON</strong> — for programmatic use.</>,
-                <><strong className="text-gray-900 dark:text-white">SQLite</strong> — the form&apos;s entire database file, queryable with any SQLite tool.</>,
-              ]} />
-              <Tip>Each form has its own SQLite database. For an encrypted private form, that database contains encrypted envelopes, not readable answers. Plaintext CSV/JSON downloads in Analytics are unavailable; use the decrypted spreadsheet export in Responses after unlocking the form.</Tip>
+              <H3 id="export-responses">Export all responses or just the filtered rows</H3>
+              <P>To download a subset, apply the search, date and status filters in <strong>Responses</strong>. Choose <strong>Export → Filtered CSV</strong> and check the record count. This includes matches across pages.</P>
+              <P>For a full export of a hosted form, use <strong>Export</strong> in Responses or Analytics. Choose a spreadsheet (.csv), a data file (.json) for another program or the form database (.sqlite). Changing the chart range does not limit a full export.</P>
+              <Tip>For a private form, unlock your vault and use the decrypted spreadsheet option in Responses. The SQLite download stays encrypted. Analytics cannot export the decrypted answers.</Tip>
             </section>
 
             {/* Analytics */}
             <section className="mb-14">
               <H2 id="analytics" icon={BarChart3}>Analytics</H2>
-              <P>For a hosted form, Analytics shows <strong className="text-gray-900 dark:text-white">views → starts → responses</strong>, completion rate, average completion time and response trends. Field breakdowns may use a sample of recent responses; check the sample-size label. Encrypted answer contents are unavailable to server-side field analytics.</P>
+              <P>Open <strong>Analytics</strong> from Forms or from the response list. For hosted forms, views count visits and completion measures the share of starts that led to submissions.</P>
+              <Steps items={[
+                <>Under <strong>Responses over time</strong>, choose 7, 14 or 30 days. The total next to the chart reflects that range.</>,
+                <>Choose <strong>Show data table</strong> to compare daily counts. Select a day with submissions to see that day’s responses, or use <strong>View responses</strong> with the range total to open the whole period.</>,
+                <>Review the field breakdowns and recent responses below. A sample notice tells you how many recent responses the breakdowns use. Private forms keep encrypted answers out of these breakdowns.</>,
+              ]} />
+              <Figure src="/images/docs/analytics.jpg" alt="Analytics with response totals and a chart of daily submissions" caption="Use the chart for trends and the data table for individual days." />
 
             </section>
 
             {/* API access */}
             <section className="mb-14">
               <H2 id="api" icon={Terminal}>API access</H2>
-              <P>Every form has a REST API, so you can use it programmatically — submit responses from your own app, script, or device, and read or manage the data. A submission made through the API runs the <strong className="text-gray-900 dark:text-white">same pipeline as filling out the form</strong>: server-side validation, calculated fields, and your <a href="#scripts" className="text-primary-600 dark:text-primary-400 underline underline-offset-4">backend <C>onSubmit</C> script</a> (including reject, set status, and add tags). Full scripting, over HTTP.</P>
+              <P>Use the REST API for hosted forms. With the right permissions you can submit, read and manage responses from another application. A submission runs server validation, calculated fields and the form’s backend script.</P>
               <P>Create a key, then send it as a Bearer token on every request:</P>
               <Steps items={[
-                <>Open <C>Settings → API keys</C> and choose <strong className="text-gray-900 dark:text-white">Create API Key</strong>.</>,
+                <>Open <Link to="/settings#api-keys">Settings → Security → API keys</Link> and choose <strong>Create API key</strong>.</>,
                 <>Choose its <strong className="text-gray-900 dark:text-white">scopes</strong> (grant only what's needed), and optionally restrict it to specific forms or set an expiry. A key restricted to forms reaches those forms and no other part of the API.</>,
                 <>Copy the key (<C>flk_…</C>) — it's shown <strong className="text-gray-900 dark:text-white">once</strong> and stored hashed. Keep it secret.</>,
               ]} />
@@ -532,14 +738,14 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
               <H2 id="mcp" icon={Plug}>Build with your AI (MCP)</H2>
               <P>To use MCP in FormLogic’s own Create app chat, choose <C>Connect MCP</C>, review the access you want to grant, and choose <C>Use in workspace chat</C>. Tool-capable Site AI and compatible custom providers can use this connection. Custom providers also need workspace tools enabled in AI settings.</P>
               <P>Connect an AI client that supports remote HTTP <strong className="text-gray-900 dark:text-white">MCP</strong> (Model Context Protocol) to create and edit forms, screens, dashboards, reports, flows and hosted app projects. Every connection is scoped and revocable. The client can only use tools granted by your token and account permissions.</P>
-              <h3 className="scroll-mt-24 text-[15px] text-gray-700 dark:text-slate-200 font-semibold mt-6 mb-3">Connect with OAuth</h3>
+              <H3 id="mcp-oauth">Connect with OAuth</H3>
               <Steps items={[
-                <>Open <C>Settings → External AI access → Manage AI connections</C> and copy your MCP URL: <C>https://&lt;your-host&gt;/api/mcp</C>.</>,
+                <>Open <Link to="/settings#mcp">Settings → AI &amp; devices → External AI access</Link>. Choose <strong>Manage AI connections</strong> and copy your MCP URL, usually <C>https://&lt;your-host&gt;/api/mcp</C>.</>,
                 <>Add that URL as a remote MCP server in your AI client and choose OAuth if the client supports it.</>,
                 <>Your browser opens FormLogic&apos;s consent page: check who&apos;s asking, optionally <strong className="text-gray-900 dark:text-white">limit the connection to one app</strong>, and approve.</>,
               ]} />
-              <h3 className="scroll-mt-24 text-[15px] text-gray-700 dark:text-slate-200 font-semibold mt-6 mb-3">Or generate a manual token (other clients)</h3>
-              <P>Open <C>Manage AI connections</C> in Settings, or <C>Connect an AI</C> on the Apps page. For a connection limited to an existing app, use that app&apos;s <C>Manage → Connect an AI</C> action. Choose <strong className="text-gray-900 dark:text-white">Generate connection</strong> and use the supplied settings in your client. Its exact configuration format may differ; a URL and bearer-header configuration looks like:</P>
+              <H3 id="mcp-token">Or generate a manual token (other clients)</H3>
+              <P>Select <strong>Manage AI connections</strong> in Settings, or open <strong>More app actions → Connect an AI</strong> on the Apps page. For one app, use <strong>Manage → Connect an AI</strong> in its settings. Choose <strong>Generate connection</strong> and use the supplied details in your client. The example below shows a URL and bearer token.</P>
               <CodeBlock title="client config — add as a remote/HTTP MCP server">{`{
   "mcpServers": {
     "formlogic": {
@@ -560,7 +766,7 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
                 <li><strong className="text-gray-900 dark:text-white">OAIY</strong> — <C>desktop_status</C> and <C>connector_command</C> operate approved connectors, including the Aokie phone bridge; command access is off by default</li>
               </ul>
               <Tip>Start with app-scoped access and grant only the capabilities needed. Read the current project and version before replacing it. Signup, email verification, OAuth consent and native device pairing still require the person using the account; MCP does not bypass them.</Tip>
-              <h3 className="scroll-mt-24 text-[15px] text-gray-700 dark:text-slate-200 font-semibold mt-6 mb-3">Zero-account public form filling &amp; in-MCP login</h3>
+              <H3 id="mcp-public">Zero-account public form filling &amp; in-MCP login</H3>
               <P>Anyone filling out a published standalone form — including multi-section medical or intake forms with <C>Save .json</C> / <C>Load .json</C> progress — can connect an AI assistant directly to <C>https://&lt;your-host&gt;/api/mcp/forms/&lt;formId&gt;</C> (or <C>/api/mcp/public</C>) <strong className="text-gray-900 dark:text-white">without creating a FormLogic account</strong>. The AI can inspect sections (<C>get_public_form</C>), check partial progress (<C>validate_form_answers</C>), save a reviewable draft link &amp; portable <C>.json</C> (<C>save_form_draft</C>), or submit once confirmed (<C>submit_public_form</C>).</P>
               <P>If the user wants the AI to sign in to their FormLogic account from inside an MCP session, the AI calls <C>start_mcp_login</C>, gives the user the <C>/oauth/device?code=XXXX-XXXX</C> approval link, and then exchanges the approved code via <C>complete_mcp_login</C> for a scoped <C>flm_oauth_…</C> Bearer token.</P>
               <P><GuideLink file="docs/MCP.md">MCP setup, scopes and tool reference</GuideLink> · <Link to="/ai-setup" className="text-primary-700 dark:text-primary-300 underline">Guided setup</Link> · <a href="/llms.txt" className="text-primary-700 dark:text-primary-300 underline">Machine-readable starting point</a></P>
@@ -574,7 +780,7 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
                 <>Open <Link to="/connect-ai" className="text-primary-700 dark:text-primary-300 underline underline-offset-4">Connect your AI</Link> and choose OAIY desktop or your own API provider.</>,
                 <>For OAIY, use its Getting started guide to sign in with Codex, add a provider key, or start a local model. Link your FormLogic account for remote access, or approve the pairing code for direct access on the same computer.</>,
                 <>For a direct API, save and test your provider in this browser. Select it as your default in the final wizard step.</>,
-                <>After signing in, open your account menu and choose <C>Cloud &amp; billing</C> to reach <strong>Your plan</strong>. Payments are disabled by default; if enabled, support is optional and prepaid, with no auto-renewal.</>,
+                <>Open <Link to="/billing">Cloud &amp; billing</Link> from Settings or your account menu. If your site offers paid support, it is optional and prepaid, with no automatic renewal.</>,
                 <>Administrators can edit plan names, descriptions and prices in <C>Admin → Platform → Plans &amp; AI</C>. PayPal credentials alone never enable checkout. Free access continues regardless of support expiry.</>,
               ]} />
             </section>
@@ -582,19 +788,21 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
             {/* Apps */}
             <section className="mb-14">
               <H2 id="apps" icon={Boxes}>Apps &amp; permissions</H2>
-              <P>An app brings forms, screens, dashboards and members together. Open its <strong className="text-gray-900 dark:text-white">App Studio</strong> to shape the experience: manage forms and records, choose screens, configure automations, then review people and roles before sharing.</P>
-              <Steps items={[
-                <>Go to <C>Apps → Create app</C> and add the forms it should contain.</>,
-                <>Define <strong className="text-gray-900 dark:text-white">roles</strong> and set per-form <strong className="text-gray-900 dark:text-white">permissions</strong> (submit, view own, view all, edit, delete, export).</>,
-                <>Invite <strong className="text-gray-900 dark:text-white">members</strong> by email and assign roles. They sign in to the app's runtime — a clean data-table interface scoped to what they're allowed to see.</>,
-                <>Use <strong className="text-gray-900 dark:text-white">linked records</strong> to relate responses across forms (e.g. an interview linked to a candidate).</>,
+              <P>Open <Link to="/apps/new">Create app</Link> in the workspace or use the centre plus button on your phone. If you see the AI prompt, select <strong>Choose a starter</strong> to open the manual options.</P>
+              <Bullets items={[
+                <><Link to="/apps/new?type=forms">Forms app</Link> collects and manages records. Enter a name and choose <strong>Create and add a form</strong> or <strong>Create and open workspace</strong>.</>,
+                <><Link to="/apps/new?type=web">Web app</Link> opens a Vanilla JS, React or Vue starter in Studio or Builder. See <a href="#web-starters">editable web apps</a>.</>,
+                <><Link to="/apps/new?type=upload">Upload ZIP / SoftN</Link> accepts an existing project. For a site you already built, see <a href="#javascript-apps">website uploads</a>.</>,
               ]} />
-              <Figure src="/images/docs/app-studio-steps.jpg" alt="App Studio’s Overview showing the app’s sections and readiness across Data, Screens, Automations, Access, and Publish" caption="App Studio’s Overview summarizes what the app holds and links straight into each section. Fictional Service desk app." />
-
-              <h3 className="scroll-mt-24 text-[15px] text-gray-900 dark:text-white font-semibold mt-8 mb-3">No-code dashboards</h3>
+              <H3 id="app-studio">Find and manage an app</H3>
+              <P>In <Link to="/apps">Apps</Link>, search by name, address or template. Select <strong>Filters</strong> to narrow the list by status, your access or <strong>Starred only</strong>. The app name opens the workspace for owners. Use <strong>Open live app</strong> to see the published version.</P>
+              <P>For a forms app, the <strong>App contents</strong> links on Overview open the relevant tools. Choose <strong>Forms</strong> for Data &amp; forms, <strong>Records</strong> for submitted records, <strong>Screens</strong> for the member experience or <strong>Automations</strong> to connect a flow.</P>
+              <Figure src="/images/docs/app-studio-steps.jpg" alt="App contents with links to Forms, Records, Screens, Automations, Members and Publishing" caption="Use App contents to jump to a specific part of the app." />
+              <P>Choose <strong>Members</strong> to open Users &amp; roles. Set permissions for each form and invite people. Choose <strong>Publishing</strong> to open Review &amp; publish and resolve any checks before sharing the address.</P>
+              <H3 id="app-dashboards">No-code dashboards</H3>
               <P>Use a widget dashboard as an app home or form section. Add KPIs, charts, tables and recent-record lists backed by your forms. Click <C>Edit dashboard</C> to rearrange, resize or configure widgets. For an editable app interface that opens the same tools, use <a href="#hosted-apps" className="text-primary-700 dark:text-primary-300 underline underline-offset-4">Create connected dashboard</a>.</P>
 
-              <P>Two more ways to shape an app:</P>
+              <P>You can also customise an app with these tools.</P>
               <Bullets items={[
                 <><strong className="text-gray-900 dark:text-white">Reports</strong> — build cross-form queries (bar, pie, KPI, table) and export them to PDF, with no SQL to write.</>,
                 <><strong className="text-gray-900 dark:text-white">Custom screens</strong> — for total control, drop in a sandboxed HTML/CSS/JS screen (hand-written or AI-generated) as an app home or a form section — the same SDK powers public form links and embeds.</>,
@@ -606,10 +814,17 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
             <section className="mb-14">
               <H2 id="hosted-apps" icon={Code2}>Host an editable app</H2>
               <P>Build a SoftN or web app in FormLogic or upload a ZIP. An editable project includes its source and manifest (supporting SoftN <C>.logic</C>, JavaScript, React, Vue, PHP, Rust or Python backends). A website build includes <C>index.html</C> and the browser-ready files it uses. Both can have private API routes and a SQLite database.</P>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Build or import an editable web app</h3>
+              <nav aria-label="App hosting guides" className="fl-docs__jumps">
+                <a href="#web-starters">Editable projects</a>
+                <a href="#javascript-apps">Website ZIPs</a>
+                <a href="#shared-sqlite">Shared databases</a>
+                <a href="#host-a-backend">Backend hosting</a>
+                <a href="#record-flows">Record triggers</a>
+              </nav>
+              <H3 id="web-starters">Build or import an editable web app</H3>
               <P>The app’s workspace brings together its preview, source, records, members and publication settings. History keeps earlier published versions. Restoring one preserves the app’s records.</P>
               <Steps items={[
-                <>Open <C>Create app</C>. With AI connected, describe your app in chat or select <C>Choose a starter</C>. Pick Vanilla JS, React or Vue and open it in Studio or Builder to edit and preview. To bring your own editable project, upload its <C>.zip</C> from the creation screen or use <C>Apps → More app actions → Import an app</C>.</>,
+                <>In <Link to="/apps/new?type=web">Create app → Web app</Link>, choose Vanilla JS, React or Vue and select <strong>Open in Studio</strong> for source editing or <strong>Open in Builder</strong> for visual editing. For an existing project, choose <strong>Upload ZIP / SoftN</strong>.</>,
                 <><C>Edit</C> shows the app running at desktop or phone width. Describe a change for AI Studio, edit it visually, edit the source code, upload a new version or download it. Until you publish, only you can open it, and each change you keep is installed at once.</>,
                 <><C>Data</C> lists every table the app keeps: add, edit and delete records, and the app sees the changes at once. To add a table or a column, ask AI Studio.</>,
                 <><C>Settings</C> chooses who can use it (only people you invite, or anyone with the link) and whether it opens at the app&apos;s address. Then <C>Publish</C>. Once it is live, changes wait as a draft until you choose <C>Publish changes</C>.</>,
@@ -617,11 +832,11 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
               <Figure src="/images/docs/softn-app-page.jpg" alt="Studio jobs running in a web app preview beside the visual editor and source editor controls" caption="Use Edit to preview the app or open its source. Studio jobs is a fictional example." />
               <P><C>Edit the source code</C> opens every file of the app in one editor: its pages, logic, styles, backend and database changes in a list, grouped by what they are for, beside the file that is open. Changes are kept as a draft until you choose <C>Save changes</C>.</P>
               <Figure src="/images/docs/softn-source-editor.jpg" alt="Source code: the app’s files listed under Pages, Logic, Styles, Backend, Database changes and Project, with index.html open in the editor" caption="Source code: every file of the app beside the editor." />
-              <Tip>Ask the chat to build one: &ldquo;Make me a recipe box with favourites and a shopping list.&rdquo; It creates the app and takes you to AI Studio, which builds it from your words.</Tip>
-              <h3 id="javascript-apps" tabIndex={-1} className="scroll-mt-24 text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3 outline-none">Host a web app you have already built</h3>
+              <Tip>With a supported AI connection, use <strong>Create with AI</strong> to describe a project. Try “Build a recipe box with favourites and a shopping list.” Review the proposed changes and preview the result before publishing.</Tip>
+              <H3 id="javascript-apps">Host a web app you have already built</H3>
               <P>For plain JavaScript, zip your HTML, scripts, styles and assets together. For React, Vue or another framework that uses a build step, build locally and zip the contents of <C>dist</C> or <C>build</C>. Include <C>index.html</C> and use local copies of your dependencies. FormLogic serves these files as uploaded. Keep the original framework project for future builds.</P>
               <Steps items={[
-                <>Choose <C>Create app → Upload ZIP</C>. Select the ZIP containing <C>index.html</C> and review the files before creating the app.</>,
+                <>Choose <Link to="/apps/new?type=upload">Create app → Upload ZIP / SoftN</Link>. Select the ZIP containing <C>index.html</C> and review its files before creating the app.</>,
                 <>The app opens on its own page, running. <C>Upload a new build (.zip)</C> replaces its files and keeps its backend and records; <C>Edit the backend code</C> opens its API routes, server code and database changes in the editor.</>,
                 <>In <C>Settings</C>, choose who can use it, then <C>Publish</C>. Visitors open it at <C>/app/&lt;its address&gt;</C>, or at a domain you connect.</>,
               ]} />
@@ -629,23 +844,23 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
               <Figure src="/images/docs/pottery-live-home.jpg" alt="Live embedded Kiln & Wheel Pottery Studio SoftN app running directly on the FormLogic homepage with a real SQLite backend" caption="A live embedded FormLogic app (Kiln & Wheel Pottery Studio) backed by an isolated real SQLite database." />
               <P>In a website build, <C>fetch(&apos;/api/…&apos;)</C> reaches the app’s own backend and a path such as <C>/assets/app.js</C> loads from its files. FormLogic keeps local storage separate for each visitor and app. To use an external API or font service, add its origin under <C>Settings → Outside sites</C>. Hash routing works across supported browsers, including Safari. <GuideLink file="docs/JAVASCRIPT_APPS.md">Website hosting and browser limits</GuideLink>.</P>
 
-              <h3 id="shared-sqlite" tabIndex={-1} className="scroll-mt-24 text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3 outline-none">Unified SQLite databases, shared backends &amp; 1-click Admin Panels</h3>
-              <P>Forms and SoftN apps in FormLogic work seamlessly in <strong className="text-gray-900 dark:text-white">both directions</strong> over the exact same live SQLite database (WAL mode):</P>
+              <H3 id="shared-sqlite">Shared SQLite databases and admin panels</H3>
+              <P>Use a shared database when edits in a form and an app should update the same records. The setup depends on which one you already have.</P>
               <Bullets items={[
-                <><strong className="text-gray-900 dark:text-white">Forms first → Unified SQLite → SoftN App</strong> — in any Form App&apos;s <C>App Studio → Data</C> (or <C>Settings → Manage</C>), turn on <C>Unified SQLite Database</C>. Every form becomes a live SQLite table that stays synced as you add or edit fields, and you can spin up a connected SoftN app or external API backend on top of those tables in one click.</>,
-                <><strong className="text-gray-900 dark:text-white">SoftN App first → 1-Click Admin Panel CRUD Builder</strong> — open any hosted SoftN app and click <C>Build Admin Panel (CRUD)</C> on Overview or Data. Check the SQLite tables you want to manage and FormLogic generates live Create / Edit / Delete forms, KPI cards, charts, and a dedicated Admin Panel synced directly to SQLite.</>,
-                <><strong className="text-gray-900 dark:text-white">Share one SQLite DB across multiple apps &amp; API backends</strong> — link sibling SoftN apps or spin up a dedicated <C>+ API Backend</C> sharing the same database, then invoke its routes externally from third-party apps with scoped API keys (<C>POST /api/v1/apps/&lt;slug&gt;/invoke</C>).</>,
+                <><strong>Start with a forms app.</strong> Open <strong>Data &amp; forms</strong> in App Studio or <strong>Manage</strong> in app settings. Select <strong>Enable Unified SQLite Database</strong> to create tables from the forms. You can then connect a SoftN app or an API backend.</>,
+                <><strong>Start with a hosted SoftN app.</strong> On Overview or Data, select <strong>Build Admin Panel (CRUD)</strong>. Select the tables you want to manage and review the generated forms and dashboard.</>,
+                <><strong>Share the database.</strong> Link another SoftN app or add an API backend. Use <a href="#api">scoped API keys</a> to call its routes from an external service.</>,
               ]} />
-              <Figure src="/images/docs/unified-sqlite-db.jpg" alt="Unified SQLite Database panel inside Form App Studio Data showing form tables synced to SQLite with one-click SoftN App creation" caption="Unified SQLite Database: turn any Form App's forms into live SQLite tables shared with SoftN apps." />
-              <Figure src="/images/docs/admin-crud-builder.jpg" alt="1-Click Admin Panel CRUD Builder showing SQLite table checkbox cards, row counts, and Build Admin Panel action" caption="1-Click Admin Panel CRUD Builder: select SQLite tables and generate live CRUD forms & charts in one click." />
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Use your existing forms and records</h3>
+              <Figure src="/images/docs/unified-sqlite-db.jpg" alt="Unified SQLite database settings and tables shared with a SoftN app" caption="Enable sharing in the forms app that owns the data." />
+              <Figure src="/images/docs/admin-crud-builder.jpg" alt="Admin panel builder with selectable database tables and row counts" caption="Select only the tables the admin panel needs." />
+              <H3 id="app-forms">Use your existing forms and records</H3>
               <Steps items={[
                 <>Open your app&apos;s <C>App Studio → Screens</C> and choose <C>Create connected dashboard</C>.</>,
                 <>Preview the starter. It lists the app&apos;s forms and tools, reads permitted recent records and opens existing form screens.</>,
                 <>Choose <C>Use as app home</C> when ready. The original home is retained so you can restore it.</>,
                 <>Use <C>Download starter</C> to edit the portable client further. Existing chart widgets are not automatically converted into this starter.</>,
               ]} />
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Build custom screens and private actions</h3>
+              <H3 id="custom-screens">Build custom screens and private actions</H3>
               <Steps items={[
                 <>In <C>Screens → App hosting</C>, start from the working notes project or import a client project ZIP. Review the imported interface and its backend requirements.</>,
                 <>Define named private actions with <C>onRequest(ctx)</C>. Set each action&apos;s access to owner or member and its database mode to read or write.</>,
@@ -654,8 +869,8 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
               ]} />
               <P>Private actions use bounded <C>ctx.db.get</C>, <C>list</C>, <C>put</C> and <C>remove</C> operations inside a transaction. They do not expose arbitrary SQL or network access. A member action must check <C>ctx.user.id</C> itself when records need finer ownership rules.</P>
               <Tip><strong>Choose the right export.</strong> Download client contains public interface files. Save project copy includes private action source. Download database includes the deployment and records. Downloaded clients need a compatible authenticated FormLogic host for live records; they contain neither credentials nor an offline database.</Tip>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Host an existing app with its own backend</h3>
-              <P>Open <C>Data &amp; forms → Records</C> for direct access to <C>Backend code</C> and <C>Database records</C>. Backend edits publish a new source version while preserving the app’s SQLite records.</P>
+              <H3 id="host-a-backend">Host an existing app with its own backend</H3>
+              <P>Under <strong>Screens → Hosting &amp; app tools</strong>, choose <strong>Backend code</strong> or <strong>Database records</strong> for an installed native app. Backend edits publish a new source version while preserving the app’s SQLite records.</P>
               <P>Use <C>Screens → Hosting &amp; app tools → Native app hosting</C> for a complete app with private <C>.logic</C> handlers and SQLite migrations. Its backend runs on FormLogic&apos;s bundled <C>softn-runner</C> (executing ZIPP logic inside Wasmtime, with optional Node fallback), the Source tab lists every file of the project beside a highlighted editor, and the Records tab shows the same database used by the app. For a standalone web app, choose <C>Edit → Source code</C> to open the same editor.</P>
               <Steps items={[
                 <>Import the project ZIP and review its interface, backend and migrations before installing.</>,
@@ -663,15 +878,15 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
                 <>Choose <C>Use this app as the website home</C> to open it at the normal app address. Connected domains in direct-app mode use this entry point after publication.</>,
                 <>Edit source in Screens and Backend, and browse its SQLite tables in Records. Open Visual Builder for layout changes, or AI Studio for source and AI editing, including on mobile. Studio uses your FormLogic AI settings. Review changes returns a draft; publish it when ready. Download editable project keeps a portable copy.</>,
               ]} />
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Edit the interface and its backend</h3>
+              <H3 id="edit-backend">Edit the interface and its backend</H3>
               <P><C>Source</C> lists every file of the project beside the editor, grouped by what it is for: pages, logic, styles, the backend and its database changes. It highlights interface tags, client logic, styles, private <C>.logic</C> files and SQL, with line numbers, wrapping, light/dark themes and <C>Ctrl/Cmd+F</C> search. A database change that has already run is read-only; <C>New database change</C> adds the next one. Switch files without losing your draft, then choose <C>Publish changes</C>. Existing records are preserved.</P>
               <Figure src="/images/docs/native-backend.jpg" alt="Native app hosting with the backend code open, syntax-highlighted, and Publish changes" caption="Private backend source in the running app. Fictional Service desk project; select any screenshot to open it full size." />
               <P><C>Open Visual Builder</C> edits layouts and components. <C>Open AI Studio</C> provides source and AI tools using your FormLogic AI settings. Choose <C>Review changes</C> to bring edits back into a draft, then publish. Builder is best on a larger screen; use Studio or the Source tab on mobile. Publish and open the hosted app to test its backend; an editor preview does not run the hosted database.</P>
               <Figure src="/images/docs/native-screens.jpg" alt="A page open in the source editor: highlighted interface markup and client logic together" caption="Interface and client logic stay together in the editable project." />
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Run a flow when a record changes</h3>
+              <H3 id="record-flows">Run a flow when a record changes</H3>
               <P>In <C>Automations → Connect database event</C>, choose a table, a created/updated/deleted change, and a flow. For a signup flow, choose the table where the app creates verified users. The flow receives <C>record</C>, <C>table</C> and <C>operation</C> inputs. Use the trigger editor for conditions, such as checking that an account is verified.</P>
               <P>Only future committed changes on enabled flows and triggers are captured. Failed or rolled-back writes do not trigger a flow. Record previews omit common secret fields and shorten long values. Keep OAIY connected for unattended execution, or open the app’s authenticated FormLogic member runtime. Run history shows whether work is queued or completed.</P>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Clean page URLs, sandboxed file uploads, debug console &amp; SEO</h3>
+              <H3 id="app-uploads">Page URLs, uploads, debugging and SEO</H3>
               <ul className="list-disc pl-5 space-y-2 text-sm text-gray-600 dark:text-slate-300 mb-4">
                 <li><strong className="text-gray-900 dark:text-white">Clean URL bar paths</strong> — navigating between pages inside a SoftN or hosted JavaScript app updates the address bar directly (for example <C>https://mysite.com/about.html</C> or <C>/app/&lt;slug&gt;/about.html</C>) with browser Back/Forward support and direct reload onto that exact page.</li>
                 <li><strong className="text-gray-900 dark:text-white">Sandboxed app file uploads &amp; Files panel</strong> — open the <C>Files</C> section in a SoftN workspace to configure who may upload (<C>Disabled</C>, <C>Owner</C>, <C>Members</C>, or <C>Anyone</C>), per-file &amp; total storage quotas, allowed file categories, and optional quarantine review. Files are verified by magic bytes, stripped of executable/double extensions (<C>.php</C>, <C>.js</C>, <C>.html</C>, <C>.svg</C>), stored outside the webroot under UUID names, and served with <C>nosniff</C> and <C>CSP: default-src &apos;none&apos;; sandbox</C>. Apps upload via <C>formlogic.upload(file)</C> or <C>POST /api/_uploads</C>.</li>
@@ -684,7 +899,7 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
 
             <section className="mb-14">
               <H2 id="native-records" icon={Inbox}>Manage app database records</H2>
-              <P>In <C>App Studio → Data &amp; forms</C>, open a native table, or choose <C>Records → Database records</C>. The owner can manage the same SQLite database used by the hosted app. This is separate from FormLogic form responses.</P>
+              <P>In App Studio, open <strong>Data &amp; forms</strong> and choose a native table. In a hosted web app, choose a table in <strong>Data</strong>. As the owner you can manage the SQLite database the app uses. To review individual form submissions, see <a href="#responses">Responses</a>.</P>
               <Steps items={[
                 <>Choose a table. Browse its rows 25 to a page (or 50, 100 or 250), search every column or add a filter, and open a row by its key.</>,
                 <>Select <C>Add row</C> to create an entry. Enter required fields and leave automatic IDs and defaults to the database. <C>No value (NULL)</C> is different from empty text. The new row opens beside the others once it is added.</>,
@@ -694,7 +909,8 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
               <Figure src="/images/docs/native-records.jpg" alt="The Records tab: the app’s tables beside the rows of one, with search, Add filter, Add row and three fictional service requests" caption="Browse and maintain the app’s real SQLite records from FormLogic." />
               <Tip>Owner edits save directly to SQLite and queue connected record automations. Database constraints apply, but these controls do not call the app’s backend validation functions. Use the app itself when those business rules are required.</Tip>
               <P>List cells preview up to 400 characters. Editing loads full text up to 100 KB per field. Secret columns stay hidden; binary and generated fields remain read-only. Existing records need a complete visible primary key for editing or deletion. If creation requires private or binary fields, create the record through the app.</P>
-              <div className="mx-auto max-w-sm"><Figure src="/images/docs/native-record-editor-mobile.jpg" alt="Mobile row editor with a read-only ID, an editable request title, and Save changes and Delete row controls" caption="The same record editor at phone width. All pictured requests are fictional." /></div>
+              <div className="hidden sm:block"><Figure src="/images/docs/native-record-editor.jpg" alt="The owner editing one app database row" caption="Check the record key before saving changes." /></div>
+              <div className="mx-auto max-w-sm sm:hidden"><Figure src="/images/docs/native-record-editor-mobile.jpg" alt="Mobile row editor with a read-only ID and editable request details" caption="Review the record key and fields before saving." /></div>
               <P><GuideLink file="docs/HOSTED_APPS.md#owner-record-api">Owner record API and database maintenance reference</GuideLink>.</P>
             </section>
 
@@ -703,13 +919,13 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
               <P>The Aokie starter gives your team a front desk for calls, appointments, messages, transcript turns, follow-ups and device logs. Its portable interface uses the same permission-checked FormLogic records as the rest of your app.</P>
               <Figure src="/images/docs/aokie-front-desk.png" alt="Current Aokie front desk with Calls, Appointments, Messages, Transcripts, Follow-ups and Device logs" caption="The running Aokie app, shown with fictional call records." />
               <Steps items={[
-                <>Find <strong>Aokie Receptionist</strong> in <Link to="/packs" className="text-primary-700 dark:text-primary-300 underline underline-offset-4">Starter apps</Link>, review its forms and capabilities, then install it in your account.</>,
+                <>Search the <Link to="/packs?tab=browse">Marketplace</Link> for Aokie Receptionist, review its forms and capabilities, then install it in your account.</>,
                 <>Install Aokie in OAIY, connect a supported Bluetooth dongle and pair your phone. Follow <Link to="/aokie" className="text-primary-700 dark:text-primary-300 underline underline-offset-4">the Aokie setup guide</Link> for the hardware steps.</>,
                 <>In OAIY, load a model in <strong>Engines</strong> and start OAIY Voice: on the OAIY route, the default, OAIY&apos;s Front desk agent answers the calls. In the app&apos;s <strong>Receptionist Settings</strong>, keep <C>Where calls go → OAIY (this computer)</C>, write the greeting and the receptionist brief, then choose <strong>Save &amp; apply now</strong>. Link FormLogic and select the destination app in Device Setup.</>,
                 <>Make a controlled test call. Check the call record and transcript in the app, then verify an appointment request reaches the Appointments view. Review it before treating it as confirmed.</>,
               ]} />
               <P>Use <strong>Open call controls</strong>, <strong>Manage appointments</strong> and <strong>Manage messages</strong> to reach the relevant tools. Outbound calls, interruption handling, SMS and missed-call callbacks depend on the configured phone, runtime and flows. On the OAIY route, OAIY calls back missed calls when that is switched on in <C>OAIY → Agent → Phone</C>, and the app&apos;s follow-ups then leave callbacks to it. Auto-answer is off by default.</P>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Add Aokie to an app you already use</h3>
+              <H3 id="aokie-setup">Add Aokie to an app you already use</H3>
               <Steps items={[
                 <>Open the destination app&apos;s <C>App Studio → Screens → Add from another app</C> and select Aokie.</>,
                 <>Share Calls and Appointments to add a <strong>Front desk</strong> view alongside your existing home. Include the other receptionist forms for transcripts, logs, messages and follow-ups.</>,
@@ -722,22 +938,34 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
             {/* Packs & Marketplace */}
             <section className="mb-14">
               <H2 id="packs" icon={Package}>Marketplace, SoftN packs &amp; modular plugins</H2>
-              <P>The FormLogic Marketplace brings together <strong className="text-gray-900 dark:text-white">58+ ready-to-use packs and full-stack SoftN apps</strong> — including 29 free business SoftN apps paired with schema-matched FormLogic Forms &amp; Charts, 29 classic Forms Packs, and modular sellable Plugins.</P>
-              <Bullets items={[
-                <><strong className="text-gray-900 dark:text-white">Private Source-Hidden Live Sandboxes</strong> — publish or sell any <C>.softn</C> app or plugin with private source hosting. Visitors launch an isolated live sandbox (including a real temporary SQLite backend with 1-click Reset) while only the live page DOM is served and your source code and backend stay protected.</>,
-                <><strong className="text-gray-900 dark:text-white">3 Install Modes for SoftN + Forms Packs</strong> — install the complete <C>SoftN App + Linked Forms</C> sharing one live SQLite database, install <C>SoftN App Only</C>, or choose <C>Link Forms Only</C> to attach the forms to an existing app&apos;s database.</>,
-                <><strong className="text-gray-900 dark:text-white">Modular Plugins (including SoftN Apps as Plugins)</strong> — publish reusable SoftN extensions on the Marketplace, manage installed plugins under <C>My Plugins &amp; Licenses</C>, and attach them to any app from <C>App Settings → Manage → Modular Plugins</C>.</>,
+              <P>You can <Link to="/packs?tab=browse">browse Marketplace listings</Link> without signing in. Search by name, narrow by category or tag, and filter by product type or price. A <strong>SoftN app</strong> includes a working interface. A <strong>Form pack</strong> adds forms and related resources. A <strong>Plugin</strong> extends an app.</P>
+              <Figure src="/images/docs/starter-apps.jpg" alt="Marketplace with search and filters for apps, plugins and form packs" caption="Filter the Marketplace by product type and price." />
+              <Steps items={[
+                <>Open a listing to check what it contains. If a live sandbox is available, use sample data to try it. A sandbox can be reset, and its records stay separate from the installed app.</>,
+                <>Sign in to install. For a bundle choose <strong>SoftN App + Forms</strong> for a new app with linked forms, <strong>SoftN App Only</strong> for the app on its own, or <strong>Link Forms Only</strong> to select an existing app. Check the target database before continuing.</>,
+                <>Review the requested access and any licence terms before you confirm. Open the installed app from <strong>Apps</strong>. Manage installed plugins in <strong>My Plugins &amp; Licenses</strong>.</>,
               ]} />
-              <Figure src="/images/docs/starter-apps.jpg" alt="FormLogic Marketplace gallery showing SoftN Apps, Modular Plugins, and Forms Packs with type and pricing filters" caption="Browse SoftN apps, modular plugins, and forms packs in the FormLogic Marketplace." />
-              <Figure src="/images/docs/marketplace-sandbox.jpg" alt="Marketplace SoftN pack detail page with live interactive sandbox running an isolated SQLite backend and three install modes" caption="Test any SoftN app live in an isolated SQLite sandbox before installing with linked forms." />
+              <Figure src="/images/docs/marketplace-sandbox.jpg" alt="A Marketplace listing with a live sandbox and installation options" caption="Installation options vary by listing." />
               <Tip>Operators can add or edit <C>backend/storage/pack-projects/&lt;id&gt;/</C> or <C>backend/resources/softn-packs/&lt;id&gt;/</C> without rebuilding the frontend. <GuideLink file="docs/PACK_PROJECTS.md">Folder format, backend options and examples</GuideLink>.</Tip>
             </section>
 
             {/* Flows & Desktop */}
             <section className="mb-14">
-              <H2 id="flows" icon={Workflow}>Automations, database triggers &amp; OAIY</H2>
-              <P>Flows connect your forms, SQLite databases, sibling apps, and paired OAIY computers. Trigger a flow automatically from <C>form.submitted</C> or any SoftN SQLite table event (<C>record.created</C>, <C>record.updated</C>, <C>record.deleted</C>), invoke flows programmatically via API key (<C>POST /api/v1/flows/&lt;flowId&gt;/run</C> or <C>POST /api/v1/apps/&lt;appSlug&gt;/flows/&lt;flowSlug&gt;/run</C>), or chain steps across multiple apps in the same account using the <C>Call App API</C> node.</P>
-              <P>Saved flows can also run on an OAIY computer linked to your account, even when you use FormLogic on another device. Choose <strong>Desktop relay</strong> and select the <strong>Linked computer</strong> in the test panel. Inputs and final results are encrypted end to end; flow definitions and routing status remain on FormLogic.</P>
+              <H2 id="flows" icon={Workflow}>Automations &amp; OAIY</H2>
+              <P>A flow runs a series of steps. A trigger decides when it runs. Start with a test flow and sample inputs before you connect it to a live form.</P>
+              <Steps items={[
+                <>Open <Link to="/flows">Automations</Link> and choose <strong>Create a flow</strong>. Name the flow. Under <strong>Create in</strong>, choose Workspace for a standalone flow or the app whose forms and connectors you need.</>,
+                <>Choose a starting point such as <strong>Form submission</strong> or <strong>Blank flow</strong>. Review the starting steps, select <strong>Create flow</strong> and open each step to configure it. Use <strong>Add step</strong> to search for another action.</>,
+                <>Open <strong>Test run</strong> and check the execution target. Test runs can call real services, so use test destinations and sample inputs. For browser-compatible steps, choose <strong>Run in browser</strong> and inspect the result.</>,
+                <>Open <strong>Triggers</strong> and connect the form and event, such as <C>form.submitted</C>. Check that both the flow and its trigger are enabled. Submit a test record and open <strong>History</strong> to verify the run.</>,
+              ]} />
+              <Figure src="/images/docs/flows.jpg" alt="Flow editor with a form submission trigger, a condition, two reply templates and an output" caption="This flow chooses a reply based on when the customer wants to start." />
+              <H3 id="existing-flows">Find a flow and check its status</H3>
+              <P>Choose <Link to="/flows?view=existing">Existing flows</Link>. Combine a name, app, slug or description in the search. For example, “billing overdue” can find an overdue reminder inside a Billing app. Choose a location, then <strong>Enabled</strong> or <strong>Disabled</strong>. If only one result remains, press Enter in search to open it.</P>
+              <P>Check <strong>Lives in</strong> before editing a similarly named flow. <strong>Starts on</strong> describes its triggers and <strong>Last run</strong> shows the latest result found in recent runs. Open the history icon to see older attempts. <strong>Back to flows</strong> returns to the same filters and page.</P>
+              <Tip>An enabled flow with no active trigger will not start automatically from a form event. Disabling a flow stops its triggers. Check the flow name and app in the confirmation before changing its status.</Tip>
+              <H3 id="flow-runtime">Choose a runtime</H3>
+              <P>For a saved flow that should run on another computer, choose <strong>Desktop relay</strong>, select the <strong>Linked computer</strong> in the test panel and choose <strong>Run via Desktop relay</strong>. See <a href="#record-flows">record triggers</a> to start a flow from a database change or <a href="#api">API access</a> to run it from your own code.</P>
 
               <Bullets items={[
                 <><strong className="text-gray-900 dark:text-white">Browser runs</strong> execute while the workspace is open. Check the selected execution target when testing.</>,
@@ -751,31 +979,27 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
             {/* Interactive guide (bot.computer) */}
             <section className="mb-14">
               <H2 id="interactive-guide" icon={Bot}>Interactive guide (bot.computer)</H2>
-              <P>FormLogic includes an optional speaking 3D/2D avatar guide powered by <a href="https://github.com/f2i-com/bot" target="_blank" rel="noreferrer" className="text-primary-600 dark:text-primary-400 underline underline-offset-4">bot.computer</a>. It is <strong className="text-gray-900 dark:text-white">off by default</strong> — no guide script or speech assets load until you opt in.</P>
+              <P>The optional <a href="https://github.com/f2i-com/bot" target="_blank" rel="noreferrer">bot.computer</a> guide can point out controls on the page and answer questions about FormLogic. It is off by default. You can use the guide independently of <a href="#workspace-chat">workspace chat</a>.</P>
               <Steps items={[
-                <><strong className="text-gray-900 dark:text-white">Turn it on anytime</strong> — select the bot icon in the navigation bar, workspace header or Form Builder, or open <C>Settings → Workspace → Interactive guide</C>.</>,
-                <><strong className="text-gray-900 dark:text-white">Take a guided tour</strong> — ask the bot for a tour (or press <C>Tour</C> in its chat drawer) on the Landing page, Form Builder, App Studio, App Settings, Flows Workspace, Marketplace, Import Database, Apps, Home, or Settings. The avatar walks through the real controls on screen using a transparent full-body 3D cutout so gestures and waving arms are never clipped.</>,
-                <><strong className="text-gray-900 dark:text-white">Ask about any FormLogic topic</strong> — the built-in AIML 2.0 knowledge base answers questions about forms, fields, <C>onSubmit</C> scripts, SoftN apps, Unified SQLite, 1-Click Admin Panels, Database Import, Marketplace sandboxes, modular plugins, API keys, MCP, Flows, Aokie/OAIY, self-hosting, and troubleshooting.</>,
-                <><strong className="text-gray-900 dark:text-white">Move or hide floating controls</strong> — drag either the avatar or its chat box anywhere on screen (or click its <C>×</C> Hide button to dismiss it immediately). The floating Site AI Chat launcher can also be dragged anywhere on screen; both positions are saved per browser and can be reset in <C>Settings → Workspace → Interactive guide</C>.</>,
+                <>Select the bot icon or <strong>Guided tour</strong> when available. You can also enable the guide in <Link to="/settings#interactive-guide">Settings → Workspace → Interactive guide</Link>.</>,
+                <>On a supported page, choose <strong>Tour</strong> in the guide’s chat or ask for a tour. Try the form builder, App Studio, Automations or Marketplace.</>,
+                <>Drag the avatar or chat box to move it. Use <strong>Hide</strong> to dismiss it. In Settings you can reset positions, select a 2D or 3D avatar, customise answers and mute speech.</>,
               ]} />
-              <Bullets items={[
-                <><strong className="text-gray-900 dark:text-white">3D &amp; 2D avatars</strong> — switch between 3D full-body/half-body/bust transparent cutouts and 2D avatars, choose from 6 avatar presets and 5 voice/personality personas, or mute speech while keeping text captions.</>,
-                <><strong className="text-gray-900 dark:text-white">Custom AIML 2.0 rules</strong> — append your own <C>&lt;category&gt;</C> rules in <C>Settings → Workspace → Interactive guide</C> to teach the guide about your team&apos;s apps and workflows.</>,
-                <><strong className="text-gray-900 dark:text-white">Speech</strong> — Neural is the default voice engine. It runs in your browser and falls back to Classic if the model is unavailable. Choose Classic under <C>Settings → Workspace → Interactive guide</C> to skip the model download.</>,
-                <><strong className="text-gray-900 dark:text-white">Self-hosting</strong> — FormLogic serves the guide from <C>/bot/</C>. If you override the URLs, use <C>bot-embed.js</C>, <C>tts.wasm</C> and <C>neural.ttsn</C> from the same release. Keep the model beside the WASM file.</>,
-              ]} />
+              <P>Neural speech runs in your browser. Choose Classic to skip the model download. Self-hosted sites serve the guide from <C>/bot/</C>. If you override the paths, use <C>bot-embed.js</C>, <C>tts.wasm</C> and <C>neural.ttsn</C> from the same release and keep the model beside the WASM file.</P>
             </section>
 
             {/* Self-hosting */}
             <section className="mb-14">
               <H2 id="self-hosting" icon={Server}>Self-hosting</H2>
-              <P>FormLogic runs on PHP 8.2+, MySQL 8+, SQLite (per-form responses and hosted apps), and a static frontend. Use the Node.js version pinned in <C>.node-version</C> (24.19 LTS) to build the frontend. Native app hosting runs on the bundled <C>softn-runner</C> Wasmtime engine (no Node required on the API server for Linux/Windows x86-64; set <C>FORMLOGIC_NATIVE_RUNNER=node</C> with Node 24.19+ only when falling back to the Node host). Standard form scripts and named hosted actions use their packaged sandbox launcher.</P>
-              <P><strong>Prepare the runtime before building from source.</strong> Install the matching sandbox, browser editors and backend modules using the <GuideLink file="docs/ecosystem/SOFTN_RELEASE.md">runtime setup guide</GuideLink>. Then run <C>npm run build</C> in <C>formlogic/ui</C>. The build checks the prepared assets before compiling the frontend.</P>
-              <P><strong>Updates after installation:</strong> open <C>Admin → Updates</C>, choose <C>Check for updates</C>, then <C>Download and verify</C>. Review the release before selecting <C>Install</C>. FormLogic verifies the official GitHub release digest and backs up your database and code before applying it. No signing-key setup is needed for official downloads; signed ZIP uploads remain available for offline or custom releases. See the <GuideLink file="docs/UPGRADING.md">upgrade guide</GuideLink>.</P>
-              <P>Then choose an assisted installer in <C>formlogic/</C>:</P>
+              <H3 id="requirements">System requirements</H3>
+              <P>Use PHP 8.2 or later, MySQL 8 and SQLite. Enable the PHP extensions listed in the <GuideLink file="formlogic/README.md">setup guide</GuideLink>, including <C>pdo_mysql</C>, <C>pdo_sqlite</C> and <C>sqlite3</C>. Updating an installed native app requires the SQLite backup support in <C>sqlite3</C>.</P>
+              <P>When building from source, use the Node.js version pinned in <C>.node-version</C>. Prepare the matching sandbox, browser editors and backend modules with the <GuideLink file="docs/ecosystem/SOFTN_RELEASE.md">SoftN runtime setup guide</GuideLink> before building the frontend.</P>
+              <P>For native apps on Linux or Windows x86-64, the bundled <C>softn-runner</C> runs the backend in Wasmtime. Install Node.js on the API host if you use the Node fallback. Standard form scripts and named hosted actions use their packaged sandbox launcher.</P>
+              <H3 id="install">Installation and updates</H3>
               <Bullets items={[
-                <><strong className="text-gray-900 dark:text-white">Web wizard</strong> — serve the repo and open <C>.../formlogic/install.php</C>. It checks requirements, tests the database, writes config, and (optionally) seeds the marketplace with the ready-made app packs plus a no-signup demo.</>,
-                <><strong className="text-gray-900 dark:text-white">CLI</strong> — run <C>./install.sh</C> from <C>formlogic/</C>. Same seeding; skip it with <C>SEED_DEMO=0 ./install.sh</C>.</>,
+                <><strong>Web wizard.</strong> Serve the application and open <C>formlogic/install.php</C>. It checks requirements, tests the database connection, writes configuration and offers optional sample data.</>,
+                <><strong>Command line.</strong> Run <C>./install.sh</C> from <C>formlogic/</C>. To skip demo data, run <C>SEED_DEMO=0 ./install.sh</C>.</>,
+                <><strong>After installation.</strong> Open <strong>Admin → Updates</strong> and choose <strong>Check for updates</strong>, then <strong>Download and verify</strong>. Review the release and your backups before installing. See the <GuideLink file="docs/UPGRADING.md">upgrade guide</GuideLink>.</>,
               ]} />
               <P><strong>Production hardening &amp; diagnostics:</strong> open <C>Admin → System health</C> (<C>GET /api/health/deep</C>) after every install or update to verify database connectivity, writable storage, encryption at rest (<C>DATA_ENCRYPTION_KEY</C> + <C>bin/encrypt-data.php</C>), sealed nightly backups (<C>BACKUP_PUBLIC_KEY</C> + <C>bin/open-backup.php</C>), optional <C>libreoffice</C> document conversion, scheduled cron workers (<C>bin/webhook-worker.php</C>, <C>bin/backup-accounts.php</C>, <C>bin/native-record-dispatch.php</C>), and dual-store consistency (<C>bin/reconcile.php</C>).</P>
               <P>Use the <GuideLink file="formlogic/README.md">developer setup guide</GuideLink> for database initialization, environment variables and local servers. The CLI builds the web client. For a manual setup, run <C>npm run build</C> from <C>formlogic/ui</C> after preparing the runtime.</P>

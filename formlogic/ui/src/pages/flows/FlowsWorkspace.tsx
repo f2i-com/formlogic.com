@@ -42,6 +42,7 @@ import { reduceNodeStatus, type NodeStatusMap } from '../../components/flows/run
 import { NewFlowDialog } from '../../components/flows/NewFlowDialog';
 import { useReturnTo } from '../../hooks/useReturnTo';
 import { FlowsOverview, type FlowGroup } from '../../components/flows/FlowsOverview';
+import { DEFAULT_FLOW_VIEW } from '../../components/flows/flowListFacts';
 import { useFlowsDesktopPresence } from '../../components/flows/useFlowsDesktopPresence';
 import type { FlowStarterTemplate } from '../../components/flows/starterTemplates';
 import type { AppListItem } from '../../types/app';
@@ -53,7 +54,8 @@ const AiServicesDialog = lazyWithRetry(() => import('../../components/flows/AiSe
 const SIDE_PANEL_TITLE = { triggers: 'Triggers', history: 'Run history', test: 'Test run' } as const;
 
 function bindingReferencesFlow(binding: FlowBinding, flow: FlowDefinition): boolean {
-  return binding.flowDefinitionId === flow.id || binding.flow === flow.slug;
+  return (binding.appId ?? null) === (flow.appId ?? null)
+    && (binding.flowDefinitionId ? binding.flowDefinitionId === flow.id : binding.flow === flow.slug);
 }
 
 /**
@@ -83,6 +85,8 @@ export function FlowsWorkspace() {
   const backTo = useReturnTo('');
   const desktopPresence = useFlowsDesktopPresence(true);
   const [groups, setGroups] = useState<FlowGroup[]>([]);
+  // The list unmounts in the editor. Keep its filters, page and return target here.
+  const [listView, setListView] = useState(DEFAULT_FLOW_VIEW);
   const [apps, setApps] = useState<AppListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -298,9 +302,7 @@ export function FlowsWorkspace() {
         for (const group of nextGroups) {
           for (const flow of group.flows) {
             // Match each flow's own scope so workspace slugs never collide with app slugs.
-            hydratedBindings[flow.id] = allBindings.filter((binding) => (
-              (binding.appId ?? null) === (flow.appId ?? null) && bindingReferencesFlow(binding, flow)
-            ));
+            hydratedBindings[flow.id] = allBindings.filter((binding) => bindingReferencesFlow(binding, flow));
           }
         }
         setFlowBindingsById(hydratedBindings);
@@ -345,7 +347,10 @@ export function FlowsWorkspace() {
   }, []);
 
   const selectFlow = (id: string | null) => {
-
+    if (id) {
+      if (libraryVisible) setListView((view) => ({ ...view, focusId: id }));
+      else setListView(DEFAULT_FLOW_VIEW);
+    }
     setRightPanel(null);
     setNodeStatus({}); // clear stale run pills when switching flows
     setSearchParams((prev) => {
@@ -551,6 +556,11 @@ export function FlowsWorkspace() {
     }
   };
 
+  const flowLabel = (flow: FlowDefinition) => {
+    const location = flow.appId ? apps.find((app) => app.id === flow.appId)?.name : 'Workspace';
+    return location ? `"${flow.name}" in ${location}` : `"${flow.name}"`;
+  };
+
   return (
     // On a phone the height is the screen less AppShell's own padding at its foot (--fl-mobile-reserve:
     // the bar and the room kept for the floating chat button), so the workspace fills the screen
@@ -573,13 +583,11 @@ export function FlowsWorkspace() {
             actions={
               <div className="flex items-center gap-2">
                 <AiServicesChip onClick={() => setShowAiServices(true)} />
-                <Button
-                  size="sm"
-                  onClick={() => openNewFlow()}
-                  leftIcon={<Plus className="h-4 w-4" />}
-                >
-                  New flow
-                </Button>
+                {libraryVisible && (
+                  <Button size="sm" onClick={() => openNewFlow()} aria-label="New flow" title="New flow" leftIcon={<Plus className="h-4 w-4" />}>
+                    <span className="hidden min-[380px]:inline">New flow</span>
+                  </Button>
+                )}
               </div>
             }
           />
@@ -692,6 +700,8 @@ export function FlowsWorkspace() {
               {libraryVisible && (
                 <FlowsOverview
                   groups={groups}
+                  view={listView}
+                  onViewChange={setListView}
                   desktopPresence={desktopPresence}
                   availableConnectorIds={availableConnectorIds}
                   onNewFlow={openNewFlow}
@@ -733,8 +743,8 @@ export function FlowsWorkspace() {
         onConfirm={confirmDelete}
         title="Delete flow"
         message={pendingDelete ? (api.isDemoMode()
-          ? `Delete the flow "${pendingDelete.name}"? Its bindings and run history are kept but it will stop running.`
-          : `Delete the flow "${pendingDelete.name}"? It moves to the recycle bin (bindings included), restorable for 30 days.`) : ''}
+          ? `Delete the flow ${flowLabel(pendingDelete)}? Its bindings and run history are kept but it will stop running.`
+          : `Delete the flow ${flowLabel(pendingDelete)}? It moves to the recycle bin (bindings included), restorable for 30 days.`) : ''}
         confirmLabel="Delete"
         variant="danger"
       />
@@ -745,8 +755,8 @@ export function FlowsWorkspace() {
         title={pendingToggle?.enabled ? 'Disable flow' : 'Enable flow'}
         message={pendingToggle
           ? pendingToggle.enabled
-            ? `Disable "${pendingToggle.name}"? Its triggers stop running until you enable it again.`
-            : `Enable "${pendingToggle.name}"? Its triggers start running immediately.`
+            ? `Disable ${flowLabel(pendingToggle)}? Its triggers stop running until you enable it again.`
+            : `Enable ${flowLabel(pendingToggle)}? Enabled triggers can start the flow immediately.`
           : ''}
         confirmLabel={pendingToggle?.enabled ? 'Disable' : 'Enable'}
         variant={pendingToggle?.enabled ? 'danger' : 'default'}

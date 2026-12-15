@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState, useMemo, useCallback, useRef, typ
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  ChevronDown,
   Eye,
   Settings,
   Plus,
@@ -168,18 +169,36 @@ interface BuilderHeaderAction {
 // The bar's labels give way one group at a time as the bar narrows: first how the form looks,
 // then how it behaves, then what happens to it, and Publish last. The widths are the bar's own
 // (`@container/bar`), not the window's: a docked chat takes 384 px of the window, and a window
-// query would show the labels exactly when the bar has least room. Each step is the width at
-// which that group's labels fit beside a title of 15rem with all three look controls shown
-// (measured: the controls take 418 px as icons and 479, 567, 698 and 856 px as each group's
-// labels come in; what stands left of the title and right of it takes 148 px, and the bar's
-// own padding, which a container's width leaves out, 24 px more). Below the last step the
-// first two groups move into the menu (see builderChrome).
+// query would show the labels exactly when the bar has least room. Leave space for the
+// editable title and the guided tour even on a small laptop.
 const BAR_LABEL = {
-  look: 'hidden @[78rem]/bar:inline',
-  behave: 'hidden @[68rem]/bar:inline',
-  act: 'hidden @[60rem]/bar:inline',
-  publish: 'hidden @[55rem]/bar:inline',
+  look: 'hidden @[91rem]/bar:inline',
+  behave: 'hidden @[80rem]/bar:inline',
+  act: 'hidden @[70rem]/bar:inline',
+  publish: 'hidden @[61rem]/bar:inline',
 } as const;
+
+function FieldNavigator({ fields, onJump }: { fields: FormField[]; onJump: (id: string) => void }) {
+  const count = fields.length + (fields.length === 1 ? ' field' : ' fields');
+  if (fields.length < 2) return <span className="whitespace-nowrap text-xs text-gray-500 dark:text-slate-400">{count}</span>;
+  return (
+    <label title="Jump to field" className="relative flex h-11 min-w-0 items-center justify-center gap-1 rounded-lg px-1.5 text-xs font-medium whitespace-nowrap text-slate-700 hover:bg-slate-100 focus-within:ring-2 focus-within:ring-primary-500 md:h-8 dark:text-slate-200 dark:hover:bg-slate-800">
+      <span aria-hidden="true">{count}</span>
+      <ChevronDown aria-hidden="true" className="size-3.5 shrink-0" />
+      <select
+        aria-label="Jump to field"
+        value=""
+        className="absolute inset-0 h-full w-full cursor-pointer text-base opacity-0 dark:bg-slate-900"
+        onChange={e => onJump(e.target.value)}
+      >
+        <option value="" disabled>Jump to field</option>
+        {fields.map((field, i) => (
+          <option key={field.id} value={field.id}>{i + 1}. {field.label || FIELD_TYPE_INFO[field.type]?.label || 'Untitled field'}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
 
 /** Controls that belong together, drawn as one piece of the bar. */
 function BuilderToolbarGroup({ label, children }: { label: string; children: ReactNode }) {
@@ -732,30 +751,44 @@ export default function FormBuilder() {
     setSettingsCollapsed(false);
   }, [setSelectedField, setSettingsCollapsed]);
 
-  // Open the Fields palette inline when the measured width allows it, otherwise as a sheet.
+  const jumpToField = (id: string) => {
+    handleSelectField(id);
+    requestAnimationFrame(() => {
+      document.getElementById('field-select-' + id)?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+  };
+
   const paletteSearch = useRef<HTMLInputElement>(null);
   const openPalette = useCallback(() => {
+    // A narrow desktop can hide a palette whose saved preference is still open.
+    // The Add field button always opens it, including when settings are docked.
+    const placement = resolveBuilderLayout({
+      builderWidth: builderWidthRef.current,
+      belowMd,
+      paletteOpenPref: true,
+      settingsWanted: rightDockWanted,
+      rightDockWidth: flowsOpen ? BUILDER_FLOWS_W : BUILDER_SETTINGS_W,
+    });
     setPaletteOpenPref(true);
-    if (builderLayout.palette === 'hidden') setPaletteSheetOpen(true);
-    else paletteSearch.current?.focus();
-  }, [builderLayout.palette, setPaletteOpenPref]);
+    setPaletteSheetOpen(placement.palette === 'hidden');
+    if (!belowMd) requestAnimationFrame(() => paletteSearch.current?.focus());
+  }, [belowMd, flowsOpen, rightDockWanted, setPaletteOpenPref]);
 
-  // Toolbar dock toggles — flip a panel and, on a narrow desktop, keep at most two
-  // columns so the canvas stays usable (768–1023px would otherwise crush it).
-  const toggleDock = useCallback((which: 'palette' | 'settings') => {
-    if (which === 'palette') {
-      const opening = !paletteOpenPref;
-      setPaletteOpenPref(opening);
-      setPaletteSheetOpen(opening && builderLayout.palette === 'hidden');
-    } else {
-      const opening = settingsCollapsed;
-      setSettingsCollapsed(!settingsCollapsed);
-      if (opening) {
-        setFlowsOpen(false);
-        setPaletteSheetOpen(false);
-      }
-    }
-  }, [builderLayout.palette, paletteOpenPref, setPaletteOpenPref, setSettingsCollapsed, settingsCollapsed]);
+  // Adding from the palette may replace it with settings or open a sheet.
+  // Wait for the resulting layout before selecting the new label for editing.
+  const pendingLabel = useRef<string | null>(null);
+  useEffect(() => {
+    const id = pendingLabel.current;
+    if (!id || id !== selectedFieldId || !fieldSettingsWanted || builderLayout.settings === 'hidden') return;
+    const frame = requestAnimationFrame(() => {
+      pendingLabel.current = null;
+      document.getElementById('field-select-' + id)?.scrollIntoView?.({ block: 'center' });
+      const label = document.getElementById('field-label-' + id) as HTMLTextAreaElement | null;
+      label?.focus();
+      label?.select();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selectedFieldId, fieldSettingsWanted, builderLayout.settings]);
 
   // Add field handler (defined first for use in shortcuts). `preset` is a
   // palette variant of a base type (e.g. 'camera' = file_upload preconfigured
@@ -787,6 +820,7 @@ export default function FormBuilder() {
       scale: 'Rate on a scale',
       file_upload: 'Upload a file',
       signature: 'Your signature',
+      section: 'New section',
       statement: 'Information',
       welcome_screen: 'Welcome',
       thank_you: 'Thank you!',
@@ -825,13 +859,9 @@ export default function FormBuilder() {
       },
     });
 
-    setSelectedField(field.id);
-
-    // Close the add-field sheet; the selected field's settings reopen through the resolver.
-    setPaletteSheetOpen(false);
-    setFlowsOpen(false);
-    setSettingsCollapsed(false);
-  }, [form, addField, setSelectedField, setSettingsCollapsed, isPrivateForm]);
+    pendingLabel.current = field.id;
+    handleSelectField(field.id);
+  }, [form, addField, handleSelectField, isPrivateForm]);
 
   // Keyboard shortcuts
   const handleSave = useCallback(() => {
@@ -856,17 +886,19 @@ export default function FormBuilder() {
     setPendingDeleteId(selectedFieldId);
   }, [form, selectedFieldId]);
 
+  const [fieldAnnouncement, setFieldAnnouncement] = useState('');
   const handleDuplicateFieldById = useCallback((id: string) => {
     if (!form || !duplicateField) return;
-    duplicateField(form.id, id);
-    toast.success('Duplicated', 'Field duplicated');
-  }, [form, duplicateField]);
+    const copy = duplicateField(form.id, id);
+    if (!copy) return;
+    pendingLabel.current = copy.id;
+    handleSelectField(copy.id);
+    setFieldAnnouncement('Duplicated ' + copy.label + ' at position ' + (copy.order + 1));
+  }, [form, duplicateField, handleSelectField]);
 
   const handleDuplicateSelected = useCallback(() => {
-    if (!form || !selectedFieldId || !duplicateField) return;
-    duplicateField(form.id, selectedFieldId);
-    toast.success('Duplicated', 'Field duplicated');
-  }, [form, selectedFieldId, duplicateField]);
+    if (selectedFieldId) handleDuplicateFieldById(selectedFieldId);
+  }, [selectedFieldId, handleDuplicateFieldById]);
 
   // After undo/redo the focused field card may unmount — move focus to the (possibly
   // new) selected card so keyboard focus isn't stranded on document.body.
@@ -896,19 +928,18 @@ export default function FormBuilder() {
     requestAnimationFrame(() => document.getElementById(`field-select-${targetId}`)?.focus());
   }, [formFields, selectedFieldId, selectedFieldIndex, handleSelectField]);
 
-  const handleMoveField = useCallback((direction: 'up' | 'down') => {
-    if (!form || !selectedFieldId || formFields.length < 2) return;
+  const [draggingField, setDraggingField] = useState(false);
+  const moveField = useCallback((index: number, destination: number) => {
+    const field = formFields[index];
+    if (!form || !field || !formFields[destination] || index === destination) return;
+    reorderFields(form.id, arrayMove(formFields.map(item => item.id), index, destination));
+    setFieldAnnouncement((field.label || 'Field') + ' moved to position ' + (destination + 1) + ' of ' + formFields.length);
+    requestAnimationFrame(() => document.getElementById('field-select-' + field.id)?.scrollIntoView?.({ block: 'nearest' }));
+  }, [form, formFields, reorderFields]);
 
-    const newIndex = direction === 'up'
-      ? Math.max(0, selectedFieldIndex - 1)
-      : Math.min(formFields.length - 1, selectedFieldIndex + 1);
-
-    if (newIndex !== selectedFieldIndex) {
-      const newOrder = [...formFields.map(f => f.id)];
-      [newOrder[selectedFieldIndex], newOrder[newIndex]] = [newOrder[newIndex], newOrder[selectedFieldIndex]];
-      reorderFields(form.id, newOrder);
-    }
-  }, [form, formFields, selectedFieldId, selectedFieldIndex, reorderFields]);
+  const moveSelectedField = useCallback((destination: number) => {
+    moveField(selectedFieldIndex, destination);
+  }, [moveField, selectedFieldIndex]);
 
   const shortcuts: KeyboardShortcut[] = useMemo(() => [
     { key: 's', ctrl: true, description: 'Save form', action: handleSave },
@@ -924,15 +955,16 @@ export default function FormBuilder() {
     { key: 'Backspace', description: 'Delete selected field', action: handleDeleteSelected },
     { key: 'ArrowUp', description: 'Select previous field', action: () => handleNavigateFields('up') },
     { key: 'ArrowDown', description: 'Select next field', action: () => handleNavigateFields('down') },
-    { key: 'ArrowUp', ctrl: true, description: 'Move field up', action: () => handleMoveField('up') },
-    { key: 'ArrowDown', ctrl: true, description: 'Move field down', action: () => handleMoveField('down') },
+    { key: 'ArrowUp', ctrl: true, description: 'Move field up', action: () => moveSelectedField(selectedFieldIndex - 1), suppressInInput: true },
+    { key: 'ArrowDown', ctrl: true, description: 'Move field down', action: () => moveSelectedField(selectedFieldIndex + 1), suppressInInput: true },
     { key: 't', description: 'Add text field', action: () => handleAddField('short_text') },
     { key: 'e', description: 'Add email field', action: () => handleAddField('email') },
     { key: 'n', description: 'Add number field', action: () => handleAddField('number') },
     { key: 'r', description: 'Add rating field', action: () => handleAddField('rating') },
-  ], [handleSave, handlePreview, handleDuplicateSelected, handleDeleteSelected, handleUndo, handleRedo, handleNavigateFields, handleMoveField, handleAddField, setSelectedField]);
+  ], [handleSave, handlePreview, handleDuplicateSelected, handleDeleteSelected, handleUndo, handleRedo, handleNavigateFields, moveSelectedField, selectedFieldIndex, handleAddField, setSelectedField]);
 
-  useKeyboardShortcuts({ shortcuts, enabled: editable });
+  // While a handle is picked up the drag sensor owns arrows and Escape.
+  useKeyboardShortcuts({ shortcuts, enabled: editable && !draggingField });
 
   const closeOverflowMenu = useCallback((restoreFocus = true) => {
     setShowOverflowMenu(false);
@@ -1118,18 +1150,13 @@ export default function FormBuilder() {
   }
 
   const handleDragEnd = (event: DragEndEvent) => {
+    setDraggingField(false);
     const { active, over } = event;
 
     if (over && active.id !== over.id) {
       const oldIndex = form.fields.findIndex((f) => f.id === active.id);
       const newIndex = form.fields.findIndex((f) => f.id === over.id);
-      if (oldIndex === -1 || newIndex === -1) return;
-      const newOrder = arrayMove(
-        form.fields.map((f) => f.id),
-        oldIndex,
-        newIndex
-      );
-      reorderFields(form.id, newOrder);
+      moveField(oldIndex, newIndex);
     }
   };
 
@@ -1351,7 +1378,7 @@ export default function FormBuilder() {
       {/* Header */}
       <header ref={observeHeader} className="@container/bar relative z-30 flex h-14 flex-shrink-0 items-center gap-2 border-b border-gray-200/80 bg-white/95 px-2 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/80 sm:px-3">
         <div data-bot-showcase="builder-header" className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2">
-          <Button variant="ghost" size="sm" className="flex-none px-2.5" onClick={() => navigate(backTo.path)} title={backTo.label ? `Back to ${backTo.label}` : 'Back to Forms'} aria-label={backTo.label ? `Back to ${backTo.label}` : 'Back to Forms'}>
+          <Button variant="ghost" size="sm" className="flex-none px-2.5" onClick={() => navigate(backTo.path, { state: backTo.state })} title={backTo.label ? `Back to ${backTo.label}` : 'Back to Forms'} aria-label={backTo.label ? `Back to ${backTo.label}` : 'Back to Forms'}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
           {/* Hidden on phones so the title input keeps usable width (the header is
@@ -1376,7 +1403,7 @@ export default function FormBuilder() {
               onBlur={flushTitle}
               onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
               aria-label="Form title"
-              title="Rename form — click to edit"
+              title={localTitle || 'Rename form'}
               placeholder="Untitled Form"
               maxLength={120}
               onFocus={(e) => { if (localTitle === 'Untitled Form') e.target.select(); }}
@@ -1529,7 +1556,7 @@ export default function FormBuilder() {
           </Button>
           {/* A save that failed takes the count's place, in words: it matters more. */}
           <span className="flex min-w-0 flex-1 items-center justify-center gap-1 text-xs tabular-nums text-gray-500 dark:text-slate-400">
-            {!(hasSaveError && !isSaving) && <span>{formFields.length} field{formFields.length === 1 ? '' : 's'}</span>}
+            {!(hasSaveError && !isSaving) && <FieldNavigator fields={formFields} onJump={jumpToField} />}
             <BuilderSaveIndicator isSaving={isSaving} hasSaveError={hasSaveError} onRetry={retrySaves} storageMode={storageMode} browserLocal={browserLocalForm} compact={!(hasSaveError && !isSaving)} />
           </span>
           <div className="flex items-center gap-0.5 flex-shrink-0">
@@ -1559,16 +1586,18 @@ export default function FormBuilder() {
               }}
             />
             {/* Own scroll, independent of the canvas */}
-            <div className="flex-1 overflow-y-auto">
+            <div className="min-h-0 flex-1">
               <FieldPalette onAddField={handleAddField} isPrivate={isPrivateForm} inputRef={paletteSearch} />
             </div>
           </aside>
         )}
 
+        <span role="status" className="sr-only">{fieldAnnouncement}</span>
+
         {/* Canvas */}
         <div data-bot-showcase="builder-canvas" className="flex-1 flex flex-col overflow-hidden">
             {/* Desktop builder toolbar: dock toggles + field count (always reachable) */}
-            <div className="hidden h-11 md:flex items-center justify-between gap-3 px-4 border-b border-gray-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 backdrop-blur flex-shrink-0">
+            <div className="@container/canvas hidden h-11 md:flex items-center justify-between gap-2 px-3 border-b border-gray-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 backdrop-blur flex-shrink-0">
               <div className="flex items-center gap-2">
                 {/* Redundant while the palette sidebar is showing (it has its own X) — the
                     button reappears the moment the palette closes. Mobile keeps its own
@@ -1578,7 +1607,7 @@ export default function FormBuilder() {
                     ref={addFieldToggleRef}
                     size="sm"
                     variant="outline"
-                    onClick={() => toggleDock('palette')}
+                    onClick={openPalette}
                     leftIcon={<Plus className="h-4 w-4" />}
                     className="whitespace-nowrap"
                   >
@@ -1594,9 +1623,7 @@ export default function FormBuilder() {
                   </Button>
                 </div>
               </div>
-              <span className="whitespace-nowrap text-xs tabular-nums text-gray-500 dark:text-slate-400">
-                {formFields.length} field{formFields.length === 1 ? '' : 's'}
-              </span>
+              <FieldNavigator fields={formFields} onJump={jumpToField} />
               <Button
                 ref={settingsToggleRef}
                 size="sm"
@@ -1604,12 +1631,9 @@ export default function FormBuilder() {
                 variant={fieldSettingsWanted && builderLayout.settings === 'inline' ? 'secondary' : 'ghost'}
                 onClick={() => {
                   if (!selectedField) return;
-                  if (flowsOpen) {
-                    setFlowsOpen(false);
-                    setSettingsCollapsed(false);
-                    return;
-                  }
-                  toggleDock('settings');
+                  setSettingsCollapsed(!flowsOpen && !settingsCollapsed);
+                  setFlowsOpen(false);
+                  setPaletteSheetOpen(false);
                 }}
                 disabled={!selectedField}
                 aria-pressed={fieldSettingsWanted && builderLayout.settings === 'inline'}
@@ -1618,14 +1642,14 @@ export default function FormBuilder() {
               >
                 <SlidersHorizontal className="h-4 w-4" />
                 {/* Named for what it opens: "Settings" alone is the form's, in the bar above. */}
-                <span>Field settings</span>
+                <span className="hidden @[31rem]/canvas:inline">Field settings</span>
               </Button>
             </div>
 
             {/* Own scroll, independent of the side panels. The fields are a list: it starts at the
                 left and takes the width the canvas has, and its last row scrolls clear of the
                 chat button in the corner. */}
-            <div className="flex-1 overflow-y-auto p-3 pb-24 md:p-4 md:pb-24">
+            <div className="flex-1 overflow-y-auto p-3 pb-32 md:p-4 md:pb-24">
               <div>
                 {form.fields.length === 0 ? (
                   <section aria-labelledby="first-question-title" className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white px-4 py-6 shadow-sm sm:p-7 dark:border-slate-700 dark:bg-slate-900">
@@ -1672,7 +1696,7 @@ export default function FormBuilder() {
                                 document.querySelector(`[data-builder-field-id="${CSS.escape(sec.id)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                               }}
                               className={cn(
-                                'cursor-pointer rounded-lg border px-2 py-1 text-xs font-medium transition-colors',
+                                'min-h-8 max-w-full cursor-pointer truncate rounded-lg border px-2 py-1 text-xs font-medium transition-colors max-md:min-h-11',
                                 selectedFieldId === sec.id
                                   ? 'border-primary-500 bg-primary-600 text-primary-foreground'
                                   : 'border-gray-200 bg-white text-gray-700 hover:border-primary-300 hover:text-primary-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-primary-500/50',
@@ -1687,7 +1711,21 @@ export default function FormBuilder() {
                     <DndContext
                       sensors={sensors}
                       collisionDetection={closestCenter}
+                      onDragStart={() => setDraggingField(true)}
+                      onDragCancel={() => setDraggingField(false)}
                       onDragEnd={handleDragEnd}
+                      accessibility={{
+                        announcements: {
+                          onDragStart: ({ active }) => 'Picked up ' + (form.fields.find(field => field.id === active.id)?.label || 'field'),
+                          onDragOver: ({ over }) => {
+                            const index = form.fields.findIndex(field => field.id === over?.id);
+                            return index >= 0 ? 'Position ' + (index + 1) + ' of ' + form.fields.length : undefined;
+                          },
+                          // moveField announces the new position for keyboard, pointer and menu moves.
+                          onDragEnd: ({ active, over }) => !over || active.id === over.id ? 'Position unchanged' : undefined,
+                          onDragCancel: () => 'Move canceled',
+                        },
+                      }}
                     >
                       <SortableContext
                         items={form.fields.map((f) => f.id)}
@@ -1696,12 +1734,13 @@ export default function FormBuilder() {
                         <div className="space-y-1.5">
                           {(() => {
                             let secCounter = 0;
-                            return form.fields.map((field) => {
+                            return form.fields.map((field, index) => {
                               const secNum = field.type === 'section' ? ++secCounter : undefined;
                               return (
                                 <SortableFieldCard
                                   key={field.id}
                                   field={field}
+                                  position={index + 1}
                                   sectionNumber={secNum}
                                   isSelected={field.id === selectedFieldId}
                                   onSelect={handleSelectField}
@@ -1746,7 +1785,9 @@ export default function FormBuilder() {
           <aside data-bot-showcase="builder-properties" aria-label="Field settings" className="w-full md:w-80 bg-white dark:bg-slate-900 border-l border-gray-200 dark:border-slate-800 flex flex-col flex-shrink-0 md:animate-scale-in md:origin-right motion-safe:transition-[width] motion-safe:duration-200">
             <BuilderDockHeader
               title="Field settings"
-              note={selectedField ? FIELD_TYPE_INFO[selectedField.type]?.label : undefined}
+              note={selectedField?.type === 'file_upload' && selectedField.properties?.captureMode === 'camera'
+                ? 'Camera'
+                : selectedField && FIELD_TYPE_INFO[selectedField.type]?.label}
               closeLabel="Collapse settings panel"
               onClose={() => { setSettingsCollapsed(true); settingsToggleRef.current?.focus(); }}
             />
@@ -1758,6 +1799,7 @@ export default function FormBuilder() {
                   field={selectedField}
                   allFields={form.fields}
                   onUpdate={handleUpdateField}
+                  onMove={moveSelectedField}
                 />
               ) : (
                 <div className="p-6 text-center text-gray-500">
@@ -1783,9 +1825,9 @@ export default function FormBuilder() {
         )}
       </div>
 
-      <BottomSheet title="Add a field" open={paletteSheetOpen} onClose={() => setPaletteSheetOpen(false)}>
-        <div className="h-full min-h-0 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))]">
-          <FieldPalette onAddField={handleAddField} isPrivate={isPrivateForm} />
+      <BottomSheet title="Add a field" expanded open={paletteSheetOpen} onClose={() => setPaletteSheetOpen(false)}>
+        <div className="flex min-h-0 flex-col">
+          <FieldPalette onAddField={handleAddField} isPrivate={isPrivateForm} inputRef={paletteSearch} />
         </div>
       </BottomSheet>
 
@@ -1795,7 +1837,7 @@ export default function FormBuilder() {
           open={fieldSettingsWanted && builderLayout.settings === 'sheet' && !paletteSheetOpen}
           onClose={() => {
             setSettingsCollapsed(true);
-            settingsToggleRef.current?.focus();
+            requestAnimationFrame(() => document.getElementById('field-select-' + selectedField.id)?.focus());
           }}
         >
           <div className="h-full min-h-0 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom))] [&_[role=tabpanel]]:pb-[calc(1rem+env(safe-area-inset-bottom))]">
@@ -1804,6 +1846,7 @@ export default function FormBuilder() {
               field={selectedField}
               allFields={form.fields}
               onUpdate={handleUpdateField}
+              onMove={moveSelectedField}
             />
           </div>
         </BottomSheet>

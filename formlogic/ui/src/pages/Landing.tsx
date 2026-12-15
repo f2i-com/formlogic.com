@@ -4,7 +4,7 @@ import '../styles/landing-guides.css';
 import { LiveDemoSection } from '../components/landing/LiveDemoSection';
 import { FormExamplesSection } from '../components/landing/FormExamplesSection';
 import { AokieSpotlight } from '../components/landing-v2/AokieSpotlight';
-import { CapabilityBento } from '../components/landing-v2/CapabilityBento';
+import { ProductTour } from '../components/landing-v2/ProductTour';
 import { DesktopSpotlight } from '../components/landing-v2/DesktopSpotlight';
 import { LandingFooter } from '../components/landing-v2/LandingFooter';
 import { LandingHero } from '../components/landing-v2/LandingHero';
@@ -27,6 +27,7 @@ export function Landing() {
       <LandingNav />
       <main id="main-content">
         <LandingHero beta={beta} />
+        <div id="platform" data-bot-showcase="platform"><ProductTour /></div>
         <SampleWorkspace />
         <div id="live-demo" data-bot-showcase="live-demo" className="lv2-band--alt lv2-demo-band">
           <LiveDemoSection />
@@ -35,7 +36,6 @@ export function Landing() {
           <FormExamplesSection />
         </div>
         <div data-bot-showcase="portable-apps"><PortableAppsSpotlight /></div>
-        <div id="platform" data-bot-showcase="platform"><CapabilityBento /></div>
         <div data-bot-showcase="aokie"><AokieSpotlight /></div>
         <div data-bot-showcase="desktop"><DesktopSpotlight /></div>
         <div data-bot-showcase="pricing"><PricingSection beta={beta} /></div>

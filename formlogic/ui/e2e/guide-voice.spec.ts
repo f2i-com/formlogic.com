@@ -45,6 +45,9 @@ for (const mode of ['neural', 'classic', 'missing model', 'captions']) {
     await expect(page.locator('.bc-guide-answer')).toContainText('Welcome to FormLogic');
     if (mode === 'captions' || !webAudio) {
       await controls.getByRole('button', { name: 'Next' }).click();
+      await expect(page.locator('.bc-guide-answer')).toContainText('workspace preview');
+      await expect(page.getByRole('tablist', { name: 'Product tour' })).toBeInViewport();
+      await controls.getByRole('button', { name: 'Next' }).click();
       await expect(page.locator('.bc-guide-answer')).toContainText('Field Ops');
       await expect(page.locator('html')).not.toHaveAttribute('data-guide-audio');
     } else {

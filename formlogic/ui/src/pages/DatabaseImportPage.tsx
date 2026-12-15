@@ -66,10 +66,10 @@ export function DatabaseImportPage() {
         }
       />
       <PageBody>
-        <div className="mx-auto max-w-6xl space-y-5 pb-20">
-          <p className="text-sm text-gray-600 dark:text-slate-400">
-            Connect strictly locally or upload a MySQL, PostgreSQL, MSSQL, SQLite, Oracle, or Prisma schema to generate linked FormLogic CRUD forms and import your data in batches.
-          </p>
+        <div className="mx-auto max-w-6xl space-y-4 pb-20">
+          {step === 1 && <p className="text-sm leading-5 text-slate-600 dark:text-slate-300">
+            Turn database tables into linked forms, then choose which records to import.
+          </p>}
           {/* 4-step progress stepper */}
           <nav
             aria-label="Database import steps"

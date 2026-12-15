@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { useLocation, useParams, useNavigate } from 'react-router-dom';
 import { useReturnTo } from '../../hooks/useReturnTo';
-import { UserPlus, Trash2, Pencil, Users, Check, Copy, Mail } from 'lucide-react';
+import { useCurrentTime } from '../../hooks/useCurrentTime';
+import { UserPlus, Trash2, Pencil, Users, Check, Copy, Mail, Search } from 'lucide-react';
 import { useAppUserStore } from '../../stores/appUserStore';
 import { useAppStore } from '../../stores/appStore';
 import { useViewerOwnsApp } from '../../hooks/useViewerOwnsApp';
@@ -12,6 +13,7 @@ import { Header } from '../../components/layout/Header';
 import { PageBody } from '../../components/layout/PageBody';
 import { SectionNav } from '../../components/ui/SectionNav';
 import { Button } from '../../components/ui/Button';
+import { Input } from '../../components/ui/Input';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { Modal } from '../../components/ui/Modal';
 import { DataTable, type Column } from '../../components/ui/DataTable';
@@ -24,10 +26,63 @@ import { OWNER_ONLY_MEMBER_REASON as OWNER_ONLY_REASON, roleGrantsOwnerGuarded, 
 // re-enable). Keeps the UI honest without dropping the built-out group code.
 const GROUPS_ENABLED = false;
 
-// The shared DataTable drawn as the dense table the app pages' lists are: a small uppercase
-// heading row and rows a finger of a mouse high. The table is shared with other pages, so its
-// spacing is tightened from here, for this page's two lists.
-const DENSE_TABLE = '[&_thead_th]:py-2 [&_thead_th]:text-[11px] [&_thead_th]:font-semibold [&_thead_th]:uppercase [&_thead_th]:tracking-wider [&_thead_button]:font-semibold [&_thead_button]:uppercase [&_thead_button]:tracking-wider [&_tbody_td]:py-1';
+// A pending member can have three actions. Give the buttons their own line
+// below the card instead of letting them overlap the name or email.
+const ACCESS_TABLE = cn(
+  '[&_dl+div]:static [&_dl>div:first-child]:pr-0 [&_dl>div:first-child_dt]:sr-only [&_dl>div:first-child_dd]:font-semibold',
+  '[&_dl+div:has(button)]:mt-2 [&_dl+div:has(button)]:border-t [&_dl+div:has(button)]:border-slate-200 dark:[&_dl+div:has(button)]:border-slate-800 [&_dl+div:has(button)]:pt-1',
+  '[&_dl+div_button]:min-h-11 [&_dl+div_button]:w-auto [&_dl+div_button]:gap-1.5 [&_dl+div_button]:px-2 [&_dl+div_button]:text-xs [&_dl+div_button]:font-medium',
+  '[&_thead_th:last-child]:w-40 [&_tbody_td]:whitespace-normal [&_tbody_td]:[overflow-wrap:anywhere] [&_tbody_td]:py-2 [&_table]:bg-white dark:[&_table]:bg-slate-900/60',
+  '[&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-primary-500 [&_table_button>span[data-card-label]]:hidden',
+);
+
+function AccessDirectory<T extends AppUser | AppInvitation>({ entries, columns, actions, loading, invitations = false }: {
+  entries: T[];
+  columns: Column<T>[];
+  actions: (entry: T) => ReactNode;
+  loading: boolean;
+  invitations?: boolean;
+}) {
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('');
+  const search = useRef<HTMLInputElement>(null);
+  const statuses = invitations ? ['pending', 'accepted', 'expired', 'revoked'] : ['active', 'pending', 'suspended'];
+  const term = query.trim().toLowerCase();
+  const matches = entries.filter(entry => {
+    if (status && entry.status !== status) return false;
+    return !term || ['name' in entry ? entry.name : '', entry.email, entry.roleName, entry.status, 'expiresAt' in entry ? entry.expiresAt : '']
+      .some(value => value?.toLowerCase().includes(term));
+  });
+  const filtered = !!(term || status);
+  const noun = invitations ? 'invitations' : 'users';
+
+  return <section aria-label={invitations ? 'App invitations' : 'App users'} className="mt-4">
+    <div className="grid items-center gap-2 @sm/access:grid-cols-[minmax(0,1fr)_auto]">
+      <Input type="search" ref={search} aria-label={`Search ${noun}`} value={query} onChange={event => setQuery(event.target.value)}
+        leftIcon={<Search className="size-4" aria-hidden="true" />} placeholder={invitations ? 'Search by email or role' : 'Search by name, email or role'}
+        className="min-h-11 py-2 text-sm max-sm:text-base" />
+      <select aria-label={invitations ? 'Invitation status' : 'Member status'} value={status} onChange={event => setStatus(event.target.value)}
+        className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+        <option value="">All statuses</option>
+        {statuses.map(value => <option key={value} value={value}>{formatStatusLabel(value)} ({entries.filter(item => item.status === value).length})</option>)}
+      </select>
+    </div>
+    {filtered && <div className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+      <span role="status">{matches.length} of {entries.length} {noun}</span>
+      <button type="button" onClick={() => { setStatus(''); setQuery(''); search.current?.focus(); }}
+        className="min-h-11 rounded px-1 font-semibold text-primary-700 hover:underline focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-primary-300">Clear filters</button>
+    </div>}
+    <DataTable
+      className={cn(ACCESS_TABLE, !invitations && '[&_dl>div:nth-child(2)]:col-span-2 [&_dl>div:nth-child(2)_dt]:sr-only [&_dl>div:nth-child(2)_dd]:text-xs [&_dl>div:nth-child(2)_dd]:text-slate-600 dark:[&_dl>div:nth-child(2)_dd]:text-slate-400', !filtered && 'mt-3')}
+      data={matches as unknown as Record<string, unknown>[]}
+      columns={columns as unknown as Column<Record<string, unknown>>[]}
+      actions={entry => actions(entry as unknown as T)}
+      cardBreakpoint={770}
+      isLoading={loading}
+      emptyMessage={filtered ? `No matching ${noun}` : invitations ? 'No invitations yet — invite a user to get started.' : 'No users yet.'}
+    />
+  </section>;
+}
 
 export function AppUserManager() {
   const { appId } = useParams<{ appId: string }>();
@@ -156,14 +211,22 @@ export function AppUserManager() {
   }, [appId]);
 
   const appUsers = users[appId!] || [];
-  const appInvitations = invitations[appId!] || [];
+  const now = useCurrentTime();
+  // Use the same effective status for sorting, filters and badges. Keep the
+  // server's pending flag for the existing revoke action.
+  const appInvitations = (invitations[appId!] || []).map(invitation => ({
+    ...invitation,
+    canRevoke: invitation.status === 'pending',
+    status: invitation.status === 'pending' && parseServerDate(invitation.expiresAt).getTime() <= now
+      ? 'expired' as const : invitation.status,
+  }));
   const appGroups = groups[appId!] || [];
 
   const userColumns: Column<AppUser>[] = [
-    { key: 'name', label: 'Name', sortable: true },
+    { key: 'name', label: 'Name', sortable: true, render: user => <span className="font-semibold">{user.name || 'Unnamed user'}</span> },
     { key: 'email', label: 'Email', sortable: true },
     { key: 'roleName', label: 'Role', sortable: true },
-    { key: 'status', label: 'Status', sortable: true, render: (u) => (
+    { key: 'status', label: 'Status', className: 'w-32', sortable: true, render: (u) => (
       <Badge variant={statusBadgeVariant(u.status)} className="rounded-full">{formatStatusLabel(u.status)}</Badge>
     )},
   ];
@@ -184,14 +247,14 @@ export function AppUserManager() {
   };
 
   const handleInvite = async () => {
-    if (!appId || !inviteEmail || !inviteRoleId) return;
+    if (!appId || !inviteEmail || !inviteRoleId || inviteLoading) return;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inviteEmail.trim())) {
       setInviteError('Please enter a valid email address.');
       return;
     }
     setInviteLoading(true);
     setInviteError(null);
-    const invitation = await inviteUser(appId, inviteEmail, inviteRoleId);
+    const invitation = await inviteUser(appId, inviteEmail.trim(), inviteRoleId);
     setInviteLoading(false);
     if (invitation) {
       // Surface the one-time token as a shareable accept link so the invitee can
@@ -246,8 +309,9 @@ export function AppUserManager() {
       {/* Left-aligned and as wide as the page. The page's sections are links in a row, each at
           its own address (#invitations), so a link lands on it; the count stands beside the name.
           The way back this page was opened with (useReturnTo) travels with the link. */}
-      <PageBody>
+      <PageBody className="@container/access">
         <SectionNav
+          className="max-sm:[&_nav]:w-full max-sm:[&_nav>a]:flex-1 max-sm:[&_nav>a]:justify-center"
           label="User management sections"
           current={section}
           items={[
@@ -255,19 +319,15 @@ export function AppUserManager() {
             { value: 'invitations', label: 'Invitations', icon: Mail, mark: appInvitations.length, to: { search: location.search, hash: '#invitations' }, replace: true, state: location.state },
             ...(GROUPS_ENABLED ? [{ value: 'groups', label: 'Groups', mark: appGroups.length, to: { search: location.search, hash: '#groups' }, replace: true, state: location.state }] : []),
           ]}
-          end={app ? <p className="py-2 text-xs text-gray-500 dark:text-slate-400"><span className="text-sm font-semibold text-gray-900 dark:text-white">{app.name}</span></p> : undefined}
+          end={app ? <p className="hidden max-w-full truncate py-2 text-sm font-semibold text-gray-900 @xl/access:block dark:text-white">{app.name}</p> : undefined}
         />
 
         {section === 'users' && (
-          <DataTable
-            className={cn('mt-4', DENSE_TABLE)}
-            data={appUsers as unknown as Record<string, unknown>[]}
-            columns={userColumns as unknown as Column<Record<string, unknown>>[]}
-            searchable
-            isLoading={loading}
-            searchPlaceholder="Search users..."
-            actions={(user) => {
-              const u = user as unknown as AppUser;
+          <AccessDirectory
+            entries={appUsers}
+            columns={userColumns}
+            loading={loading}
+            actions={(u) => {
               // The immutable Owner is the SYSTEM role named Owner — matching the display
               // name alone froze every member of a custom role someone happened to call
               // "Owner" (e.g. franchise operators), with no explanation.
@@ -275,19 +335,19 @@ export function AppUserManager() {
               const isOwner = !!ownerRole?.isSystem && ownerRole.name === 'Owner';
               const ownerOnly = ownerOnlyMember(u);
               return (
-              <div className="flex items-center justify-end gap-1">
+              <div role="group" aria-label={`Actions for ${u.name || u.email || 'member'}`} className="flex flex-wrap items-center justify-end gap-1">
                 {u.status === 'pending' && (
-                  <button type="button" onClick={() => handleApprove(u)} disabled={ownerOnly} title={ownerOnly ? OWNER_ONLY_REASON : undefined}
-                    className="inline-flex h-8 w-8 max-sm:h-11 max-sm:w-11 items-center justify-center text-gray-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-400" aria-label={ownerOnly ? `Approve member. ${OWNER_ONLY_REASON}` : 'Approve member'}><Check className="h-4 w-4" /></button>
+                  <button type="button" onClick={() => handleApprove(u)} disabled={ownerOnly} title={ownerOnly ? OWNER_ONLY_REASON : 'Approve member'}
+                    className="inline-flex h-8 w-8 max-sm:h-11 max-sm:w-11 items-center justify-center text-gray-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-400" aria-label={ownerOnly ? `Approve member. ${OWNER_ONLY_REASON}` : 'Approve member'}><Check className="h-4 w-4" /><span data-card-label>Approve</span></button>
                 )}
                 {ownerOnly && <span className="text-xs text-gray-600 dark:text-slate-400" title={OWNER_ONLY_REASON}>Owner only</span>}
                 {!isOwner && (
-                  <button type="button" onClick={() => openEditUser(u)} disabled={ownerOnly} title={ownerOnly ? OWNER_ONLY_REASON : undefined}
-                    className="inline-flex h-8 w-8 max-sm:h-11 max-sm:w-11 items-center justify-center text-gray-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 rounded-lg hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-400" aria-label={ownerOnly ? `Edit member role and status. ${OWNER_ONLY_REASON}` : 'Edit member role and status'}><Pencil className="h-4 w-4" /></button>
+                  <button type="button" onClick={() => openEditUser(u)} disabled={ownerOnly} title={ownerOnly ? OWNER_ONLY_REASON : 'Edit member role and status'}
+                    className="inline-flex h-8 w-8 max-sm:h-11 max-sm:w-11 items-center justify-center text-gray-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 rounded-lg hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-400" aria-label={ownerOnly ? `Edit member role and status. ${OWNER_ONLY_REASON}` : 'Edit member role and status'}><Pencil className="h-4 w-4" /><span data-card-label>Edit</span></button>
                 )}
                 {!isOwner && (
-                  <button type="button" onClick={() => setConfirmAction({ type: 'removeUser', id: u.id, label: String(u.name || u.email) })} disabled={ownerOnly} title={ownerOnly ? OWNER_ONLY_REASON : undefined}
-                    className="inline-flex h-8 w-8 max-sm:h-11 max-sm:w-11 items-center justify-center text-gray-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-400" aria-label={ownerOnly ? `Remove user. ${OWNER_ONLY_REASON}` : 'Remove user'}><Trash2 className="h-4 w-4" /></button>
+                  <button type="button" onClick={() => setConfirmAction({ type: 'removeUser', id: u.id, label: String(u.name || u.email) })} disabled={ownerOnly} title={ownerOnly ? OWNER_ONLY_REASON : 'Remove user'}
+                    className="inline-flex h-8 w-8 max-sm:h-11 max-sm:w-11 items-center justify-center text-gray-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-400" aria-label={ownerOnly ? `Remove user. ${OWNER_ONLY_REASON}` : 'Remove user'}><Trash2 className="h-4 w-4" /><span data-card-label>Remove</span></button>
                 )}
               </div>
               );
@@ -296,32 +356,23 @@ export function AppUserManager() {
         )}
 
         {section === 'invitations' && (
-          <DataTable
-            className={cn('mt-4', DENSE_TABLE)}
-            data={appInvitations as unknown as Record<string, unknown>[]}
+          <AccessDirectory
+            entries={appInvitations}
+            invitations
             columns={[
               { key: 'email', label: 'Email', sortable: true },
               { key: 'roleName', label: 'Role', sortable: true },
-              { key: 'status', label: 'Status', sortable: true, render: (inv) => {
-                const invitation = inv as unknown as AppInvitation;
-                const s = String(invitation.status);
-                // A pending invitation past its expiry can never be accepted — showing it
-                // as "Pending" had owners waiting instead of re-inviting.
-                const expired = s === 'pending' && parseServerDate(invitation.expiresAt).getTime() < Date.now();
-                return expired
-                  ? <Badge variant="error" size="sm">Expired</Badge>
-                  : <Badge variant={statusBadgeVariant(s)} size="sm">{formatStatusLabel(s)}</Badge>;
-              } },
+              { key: 'status', label: 'Status', sortable: true, render: inv => (
+                <Badge variant={inv.status === 'expired' ? 'error' : statusBadgeVariant(inv.status)} size="sm">{formatStatusLabel(inv.status)}</Badge>
+              ) },
               // Zone-less server timestamps are UTC; `new Date()` reads them as LOCAL,
               // shifting the shown expiry by the viewer's offset (a whole day near midnight).
-              { key: 'expiresAt', label: 'Expires', sortable: true, render: (inv) => formatDate(String((inv as unknown as AppInvitation).expiresAt)) },
-            ] as Column<Record<string, unknown>>[]}
-            searchable
-            isLoading={loading}
-            emptyMessage="No invitations yet — invite a user to get started."
+              { key: 'expiresAt', label: 'Expires', sortable: true, render: inv => formatDate(inv.expiresAt) },
+            ]}
+            loading={loading}
             actions={(inv) => (
-              (inv as unknown as AppInvitation).status === 'pending' ? (
-                <button type="button" onClick={() => setConfirmAction({ type: 'revokeInvitation', id: String(inv.id), label: String((inv as unknown as AppInvitation).email) })} className="inline-flex h-8 w-8 max-sm:h-11 max-sm:w-11 items-center justify-center text-gray-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer" aria-label="Revoke invitation"><Trash2 className="h-4 w-4" /></button>
+              inv.canRevoke ? (
+                <button type="button" onClick={() => setConfirmAction({ type: 'revokeInvitation', id: inv.id, label: inv.email })} className="inline-flex min-h-9 w-auto items-center justify-center gap-2 rounded-lg px-2 text-xs font-medium text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/10" aria-label="Revoke invitation" title={`Revoke invitation for ${inv.email}`}><Trash2 className="size-4" /> Revoke</button>
               ) : null
             )}
           />
@@ -384,7 +435,8 @@ export function AppUserManager() {
             </div>
           </div>
         ) : (
-        <div className="p-6 space-y-4">
+        <form noValidate onSubmit={event => { event.preventDefault(); void handleInvite(); }} className="space-y-4 p-4 sm:p-6">
+          <p className="text-sm text-slate-600 dark:text-slate-400">Choose what this person can access in <strong className="font-semibold text-slate-900 dark:text-white">{app?.name || 'this app'}</strong>.</p>
           {inviteError && (
             <div role="alert" className="flex items-center gap-2 p-3 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 rounded-lg border border-red-200 dark:border-red-500/20">
               <span>{inviteError}</span>
@@ -392,22 +444,22 @@ export function AppUserManager() {
           )}
           <div>
             <label htmlFor="invite-user-email" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Email</label>
-            <input id="invite-user-email" type="email" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} placeholder="user@example.com"
+            <input id="invite-user-email" autoFocus autoComplete="email" required disabled={inviteLoading} type="email" value={inviteEmail} onChange={(e) => { setInviteEmail(e.target.value); setInviteError(null); }} placeholder="user@example.com"
               className="w-full px-3.5 py-2.5 border border-gray-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200" />
           </div>
           <div>
             <label htmlFor="invite-user-role" className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Role</label>
-            <select id="invite-user-role" value={inviteRoleId} onChange={(e) => setInviteRoleId(e.target.value)}
+            <select id="invite-user-role" required disabled={inviteLoading} value={inviteRoleId} onChange={(e) => { setInviteRoleId(e.target.value); setInviteError(null); }}
               className="w-full px-3.5 py-2.5 border border-gray-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200">
               <option value="">Select role...</option>
               {roles.filter((r) => !(r.isSystem && r.name === 'Owner')).map((r) => <option key={r.id} value={r.id} disabled={ownerOnlyRole(r)}>{ownerOnlyRole(r) ? `${r.name} (Owner only)` : r.name}</option>)}
             </select>
           </div>
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="ghost" onClick={closeInviteModal} disabled={inviteLoading}>Cancel</Button>
-            <Button onClick={handleInvite} disabled={!inviteEmail || !inviteRoleId || inviteLoading} isLoading={inviteLoading}>Send invitation</Button>
+            <Button type="button" variant="ghost" onClick={closeInviteModal} disabled={inviteLoading}>Cancel</Button>
+            <Button type="submit" disabled={!inviteEmail.trim() || !inviteRoleId || inviteLoading} isLoading={inviteLoading}>Send invitation</Button>
           </div>
-        </div>
+        </form>
         )}
       </Modal>
 

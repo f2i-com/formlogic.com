@@ -13,7 +13,7 @@ import type { TrashItem } from '../lib/api';
 import { useAccountTimezone, formatDateTimeInZone } from '../lib/timezone';
 import { cn, parseServerDate } from '../lib/utils';
 import { LIST_BODY, LIST_BOX, LIST_CELL, LIST_HEAD, LIST_LABEL, LIST_ROW, LIST_TABLE, LIST_TH } from '../components/ui/listLook';
-import { ChevronRight, FileText, LayoutGrid, Workflow, RotateCcw, Trash2, Recycle } from 'lucide-react';
+import { ChevronRight, FileText, LayoutGrid, Workflow, RotateCcw, Trash2, Recycle, Search } from 'lucide-react';
 
 const KIND_META: Record<TrashItem['kind'], { label: string; icon: typeof FileText; iconColor: string }> = {
   form: { label: 'Form', icon: FileText, iconColor: 'text-primary-600 dark:text-primary-400' },
@@ -83,6 +83,14 @@ export function TrashPage() {
   useDocumentTitle('Recycle bin');
   const tz = useAccountTimezone();
   const [items, setItems] = useState<TrashItem[] | null>(null);
+  const [query, setQuery] = useState('');
+  const [kind, setKind] = useState('all');
+  const [sort, setSort] = useState('recent');
+  const matches = (items ?? []).filter(item =>
+    (kind === 'all' || item.kind === kind) &&
+    [item.name, item.meta?.slug].some(text => text?.toLowerCase().includes(query.trim().toLowerCase()))
+  );
+  if (sort === 'expiring') matches.sort((a, b) => a.daysRemaining - b.daysRemaining);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [purgeTarget, setPurgeTarget] = useState<TrashItem | null>(null);
@@ -151,18 +159,17 @@ export function TrashPage() {
               `excluded` list (AccountBackupService::exportScoped) is the authority; name the
               entries an owner would otherwise have to rediscover by hand. They are a press
               away, so the list itself starts under one line. */}
-          <div className="text-sm text-gray-500 dark:text-slate-400">
+          <div className="space-y-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
             <p>
               Deleted forms, apps and flows stay here for 30 days. Restoring brings back their records, files,
               screens and automations.
             </p>
             <details className="group">
-              <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-xs font-medium text-primary-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-300 max-sm:min-h-11 [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-primary-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-300 max-sm:min-h-11 [&::-webkit-details-marker]:hidden">
                 <ChevronRight className="h-3.5 w-3.5 transition-transform group-open:rotate-90" aria-hidden="true" />What is not kept
               </summary>
               <p className="max-w-3xl pb-1 text-xs leading-5">
-                Some things are deliberately left out of the snapshot and will need setting up again: the people
-                you had invited, custom domains, API keys and webhook secrets.
+                After restoring, invite people again and reconfigure custom domains, API keys and webhook secrets.
               </p>
             </details>
           </div>
@@ -184,15 +191,42 @@ export function TrashPage() {
             </p>
           )}
 
+          {items && items.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative min-w-0 basis-full @2xl/list:max-w-sm @2xl/list:flex-1">
+                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                <input type="search" aria-label="Search deleted items" placeholder="Search deleted items" value={query}
+                  onChange={event => setQuery(event.target.value)}
+                  className="h-11 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-base text-slate-900 outline-none focus:ring-2 focus:ring-primary-500 sm:h-10 sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
+              </div>
+              <select aria-label="Deleted item type" value={kind} onChange={event => setKind(event.target.value)}
+                className="h-11 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-800 sm:h-10 @2xl/list:max-w-36 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                <option value="all">All types</option>
+                {Object.entries(KIND_META).map(([id, meta]) => <option key={id} value={id}>{meta.label}s</option>)}
+              </select>
+              <select aria-label="Sort deleted items" value={sort} onChange={event => setSort(event.target.value)}
+                className="h-11 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-800 sm:h-10 @2xl/list:max-w-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                <option value="recent">Newest first</option>
+                <option value="expiring">Expiring first</option>
+              </select>
+            </div>
+          )}
+          {items && items.length > 0 && !matches.length && (
+            <div className={cn(LIST_BOX, 'flex flex-wrap items-center gap-3 p-4 text-sm text-slate-600 dark:text-slate-300')}>
+              <p role="status">No deleted items match these filters.</p>
+              <Button variant="secondary" size="sm" onClick={() => { setQuery(''); setKind('all'); }}>Clear filters</Button>
+            </div>
+          )}
+
           {/* Wide: a row per item, with what to do about it at the right. Narrow: the same rows
               as cards, the name on top and the buttons a finger tall underneath. */}
-          {items !== null && items.length > 0 && (
+          {items !== null && matches.length > 0 && (
             <div className={LIST_BOX}>
               <table className={LIST_TABLE}>
                 <caption className="sr-only">Deleted items</caption>
                 <thead className={LIST_HEAD}>
                   <tr>
-                    <th scope="col" className={cn(LIST_TH, 'w-20 pl-3')}>What</th>
+                    <th scope="col" className={cn(LIST_TH, 'w-20 pl-3')}>Type</th>
                     <th scope="col" className={LIST_TH}>Name</th>
                     <th scope="col" className={cn(LIST_TH, 'w-36', WHEN_WIDER)}>Deleted</th>
                     <th scope="col" className={cn(LIST_TH, 'w-28')}>Time left</th>
@@ -200,12 +234,12 @@ export function TrashPage() {
                   </tr>
                 </thead>
                 <tbody className={LIST_BODY}>
-                  {items.map((item) => {
+                  {matches.map((item) => {
                     const expiresSoon = item.daysRemaining <= 5;
                     return (
                       <tr key={item.id} className={cn(LIST_ROW, 'grid grid-cols-2 gap-x-3 gap-y-1.5')}>
                         <td className={cn(LIST_CELL, 'hidden @xl/list:pl-3')}><Kind kind={item.kind} /></td>
-                        <th scope="row" className={cn(LIST_CELL, 'col-span-2 font-normal @xl/list:py-0.5')}>
+                        <th scope="row" className={cn(LIST_CELL, 'col-span-2 font-normal @xl/list:py-2.5')}>
                           <span className="flex flex-wrap items-center gap-x-2">
                             <span className="font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white max-sm:text-[15px]">{item.name}</span>
                             {/* A card has no "What" column: the kind stands beside the name. */}
@@ -216,7 +250,7 @@ export function TrashPage() {
                         <td className={cn(LIST_CELL, 'whitespace-nowrap tabular-nums text-gray-600 dark:text-slate-300', WHEN_WIDER)} title={formatDateTimeInZone(item.deletedAt, tz)}>
                           <span className={LIST_LABEL}>Deleted</span>{shortWhen(item.deletedAt, tz)}
                         </td>
-                        <td className={cn(LIST_CELL, 'whitespace-nowrap tabular-nums', expiresSoon ? 'font-medium text-amber-600 dark:text-amber-400' : 'text-gray-600 dark:text-slate-300')}>
+                        <td className={cn(LIST_CELL, 'whitespace-nowrap tabular-nums', expiresSoon ? 'font-semibold text-amber-800 dark:text-amber-300' : 'text-gray-600 dark:text-slate-300')}>
                           <span className={LIST_LABEL}>Time left</span>
                           {item.daysRemaining === 0 ? 'Expires today' : `${item.daysRemaining} day${item.daysRemaining === 1 ? '' : 's'}`}
                         </td>
@@ -252,8 +286,8 @@ export function TrashPage() {
                   })}
                 </tbody>
               </table>
-              <p className="border-t border-gray-200 px-3 py-1.5 text-xs text-gray-500 dark:border-slate-700 dark:text-slate-400">
-                {items.length.toLocaleString()} item{items.length === 1 ? '' : 's'}
+              <p role="status" className="border-t border-gray-200 px-3 py-2 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-400">
+                {matches.length < items.length && matches.length.toLocaleString() + ' of '}{items.length.toLocaleString()} item{items.length === 1 ? '' : 's'}
               </p>
             </div>
           )}

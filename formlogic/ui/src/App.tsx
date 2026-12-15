@@ -66,6 +66,7 @@ const AppHomeStudio = lazyWithRetry(() => import('./pages/AppHomeStudio'));
 const DomainLaunchRouter = lazyWithRetry(() => import('./pages/DomainLaunchRouter').then(m => ({ default: m.DomainLaunchRouter })));
 const FormResponse = lazyWithRetry(() => import('./pages/FormResponse'));
 const FormResponses = lazyWithRetry(() => import('./pages/FormResponses'));
+const ResponseWorkspace = lazyWithRetry(() => import('./components/responses/ResponseWorkspace'));
 const FormResponseView = lazyWithRetry(() => import('./pages/FormResponseView'));
 const Login = lazyWithRetry(() => import('./pages/Login').then(m => ({ default: m.Login })));
 const AppDomainSignIn = lazyWithRetry(() => import('./pages/AppDomainSignIn').then(m => ({ default: m.AppDomainSignIn })));
@@ -251,8 +252,15 @@ function AuthRedirector() {
   return null;
 }
 
-/** Auto-start the public no-signup demo session and open the live demo workspace. */
+// Landing cards open a new tab immediately. Limit its destination to a single
+// app slug, both for a new demo session and when one already exists.
+function demoDestination(search: string) {
+  const slug = new URLSearchParams(search).get('app');
+  return slug && /^[a-z0-9][a-z0-9_-]*$/i.test(slug) ? '/app/' + slug : '/dashboard';
+}
+
 function DemoEntry() {
+  const destination = demoDestination(useLocation().search);
   const navigate = useNavigate();
   const [failed, setFailed] = useState<string | null>(null);
   useEffect(() => {
@@ -260,13 +268,13 @@ function DemoEntry() {
     void useAuthStore.getState().startDemo().then((res) => {
       if (cancelled) return;
       if (res.success) {
-        navigate('/dashboard', { replace: true });
+        navigate(destination, { replace: true });
       } else {
         setFailed(res.error || 'The live demo is not available right now.');
       }
     });
     return () => { cancelled = true; };
-  }, [navigate]);
+  }, [navigate, destination]);
   if (failed) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 p-6 text-center dark:bg-slate-950">
@@ -320,9 +328,11 @@ const workspacePages = <>
   <Route path="/diagrams/all" element={<DiagramsIndex />} />
   <Route path="/diagrams/:diagramId" element={<DiagramPage />} />
   <Route path="/billing" element={<Billing />} />
-  <Route path="/analytics/:formId" element={<FormAnalytics />} />
-  <Route path="/responses/:formId" element={<FormResponses />} />
-  <Route path="/responses/:formId/:responseId" element={<FormResponseView />} />
+  <Route element={<ResponseWorkspace />}>
+    <Route path="/analytics/:formId" element={<FormAnalytics />} />
+    <Route path="/responses/:formId" element={<FormResponses />} />
+    <Route path="/responses/:formId/:responseId" element={<FormResponseView />} />
+  </Route>
   <Route path="/apps" element={<AppsDashboard />} />
   <Route path="/apps/new" element={<AppCreateStart />} />
   <Route path="/apps/:appId/web/*" element={<SoftnAppWorkspace />} />
@@ -348,6 +358,7 @@ const editorPages = <>
 </>;
 
 function AppRoutes() {
+  const { search } = useLocation();
   const user = useAuthStore((state) => state.user);
 
   // Signed-out visitors get the public marketing site (landing + marketplace + docs/legal), plus the
@@ -421,7 +432,7 @@ function AppRoutes() {
       <Routes>
         {/* Marketing landing stays at "/" for the demo so a refresh is landing, not the app */}
         <Route path="/" element={<Landing />} />
-        <Route path="/demo" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/demo" element={<Navigate to={demoDestination(search)} replace />} />
         {/* Leaving the demo for a real account (Login/Signup log the demo out, then show the form) */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />

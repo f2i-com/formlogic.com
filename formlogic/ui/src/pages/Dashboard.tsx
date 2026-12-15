@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 
 import { logger } from '../lib/logger';
 import { readDashboardActivity } from '../lib/dashboardActivity';
+import { returnToState } from '../hooks/useReturnTo';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useCurrentTime } from '../hooks/useCurrentTime';
 import { deferEffect } from '../lib/deferredEffect';
@@ -22,6 +23,8 @@ import {
   Share2,
   Clock,
   ArrowRight,
+  TrendingDown,
+  TrendingUp,
   Inbox,
   Package,
   Boxes,
@@ -31,9 +34,12 @@ import {
   X,
   Workflow,
   KeyRound,
+  ChevronDown,
 } from 'lucide-react';
+import { Popover } from '../components/ui/Popover';
 import { Header } from '../components/layout/Header';
 import { PageBody } from '../components/layout/PageBody';
+import { useStarredApps, starredFirst } from '../hooks/useStarredApps';
 import { AppsTable } from '../components/apps/AppsTable';
 import { Card, CardContent } from '../components/ui/Card';
 import { ListRowSkeleton, Skeleton } from '../components/ui/Skeleton';
@@ -125,6 +131,7 @@ const NO_PACK_NAMES: Record<string, string> = {};
 // ---------------------------------------------------------------------------
 
 const PULSE_DAYS = 14;
+const HOME_ORIGIN = returnToState('/dashboard', 'Home');
 
 interface PulseDay {
   /** Local calendar date, 'YYYY-MM-DD'. */
@@ -360,17 +367,26 @@ function ActivitySummary({ forms, pulses, totalResponses }: {
 }) {
   const [period, setPeriod] = useState(7);
   const summary = useMemo(() => {
-    const keys = lastNDayKeys(period);
+    const windowKeys = lastNDayKeys(PULSE_DAYS);
+    const keys = windowKeys.slice(-period);
     const counts = new Map(keys.map(key => [key, 0]));
     let active = 0;
     let total = 0;
+    let previous = 0;
+    let comparable = period === 7;
     for (const form of forms) {
       const days = pulses[form.id];
       if (!days) return null;
+      // Both sources zero-fill the last fortnight, oldest first. Skip the
+      // comparison if a midnight rollover left a form with stale dates.
+      if (days.length !== windowKeys.length || days.some((d, i) => d.key !== windowKeys[i])) comparable = false;
       let sum = 0;
       for (const { key, count } of days) {
         const current = counts.get(key);
-        if (current === undefined) continue;
+        if (current === undefined) {
+          previous += count;
+          continue;
+        }
         counts.set(key, current + count);
         sum += count;
       }
@@ -378,7 +394,7 @@ function ActivitySummary({ forms, pulses, totalResponses }: {
       total += sum;
     }
     const days = keys.map((key, i) => ({ key, count: counts.get(key) ?? 0, isToday: i === period - 1 }));
-    return { active, total, days };
+    return { active, total, days, change: comparable && (total || previous) ? total - previous : null };
   }, [period, forms, pulses]);
 
   if (!summary) return null;
@@ -408,6 +424,13 @@ function ActivitySummary({ forms, pulses, totalResponses }: {
         {summary.active > 0
           ? <span>across {summary.active} form{summary.active === 1 ? '' : 's'}</span>
           : <span>{totalResponses.toLocaleString()} all time</span>}
+        {summary.change !== null && (
+          <span className="mt-1 flex w-full items-center gap-1.5">
+            {summary.change > 0 && <TrendingUp className="size-4 text-teal-700 dark:text-teal-300" aria-hidden="true" />}
+            {summary.change < 0 && <TrendingDown className="size-4" aria-hidden="true" />}
+            {summary.change === 0 ? 'Same as' : `${Math.abs(summary.change).toLocaleString()} ${summary.change > 0 ? 'more' : 'fewer'} than`} the previous 7 days
+          </span>
+        )}
       </p>
       <ResponseChart key={period} days={summary.days} />
     </div>
@@ -821,7 +844,7 @@ function QuickFind({
                         </button>
                         <button
                           type="button"
-                          onClick={() => { setOpen(false); navigate(`/builder/${form.id}`); }}
+                          onClick={() => { setOpen(false); navigate(`/builder/${form.id}`, { state: HOME_ORIGIN }); }}
                           title="Edit form"
                           aria-label={`Edit ${form.title}`}
                           className={shortcut}
@@ -908,6 +931,8 @@ export function Dashboard() {
   const { openNewForm: handleCreateForm, newFormPicker } = useCreateFormFlow();
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; title: string } | null>(null);
   const [showPackImport, setShowPackImport] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
+  const shortcutsButton = useRef<HTMLButtonElement>(null);
 
   // Apps panel (cloud mode only — apps live on the server). Reuses the app store, which
   // persists across visits, so the section renders instantly on revisit.
@@ -925,13 +950,12 @@ export function Dashboard() {
   }, [storageMode, fetchApps]);
   const hasApps = storageMode === 'api' && apps.length > 0;
   const appsKnown = storageMode !== 'api' || appsAsked || hasApps;
+  const stars = useStarredApps(user?.id);
   const recentApps = useMemo(
     () => storageMode === 'api'
-      ? [...apps]
-        .sort((a, b) => parseServerDate(b.updatedAt).getTime() - parseServerDate(a.updatedAt).getTime())
-        .slice(0, HOME_APPS)
+      ? starredFirst([...apps].sort((a, b) => parseServerDate(b.updatedAt).getTime() - parseServerDate(a.updatedAt).getTime()), stars.starred).slice(0, HOME_APPS)
       : [],
-    [apps, storageMode]
+    [apps, storageMode, stars]
   );
   // What the apps list shows beside each app (its data, who can use it), as the Apps page has it.
   // A server from before the summary answers 404: the rows then show what the apps say themselves.
@@ -983,7 +1007,7 @@ export function Dashboard() {
     const form = await createForm('Untitled Form');
     if (!form) return;
     setActiveForm(form.id);
-    navigate(`/builder/${form.id}?ai=1`);
+    navigate(`/builder/${form.id}?ai=1`, { state: HOME_ORIGIN });
   };
 
   // Calculate stats from local responses
@@ -1435,19 +1459,25 @@ export function Dashboard() {
                 appOfForm={appOfForm}
               />
             )}
-            <div className="flex flex-wrap items-center gap-0.5 @xs/dash:gap-1 @3xl/dash:ml-auto @3xl/dash:gap-2">
-              <Button variant="ghost" size="sm" className="min-h-10 px-2 max-sm:min-w-11" aria-label="Automations" title="Automations" onClick={() => navigate('/flows')}>
-                <Workflow className="size-4" />
-                <span className="hidden @5xl/dash:inline">Automations</span>
+            <div className="flex flex-wrap items-center gap-1.5 @3xl/dash:ml-auto @3xl/dash:gap-2">
+              <Button ref={shortcutsButton} variant="ghost" className="min-h-10 gap-1 px-2" aria-expanded={showShortcuts}
+                aria-haspopup="dialog" onClick={() => setShowShortcuts(value => !value)}>
+                <span className="hidden @md/dash:inline">Shortcuts</span><span className="@md/dash:hidden">More</span>
+                <ChevronDown className="size-4" aria-hidden="true" />
               </Button>
-              <Button variant="ghost" size="sm" className="min-h-10 px-2 max-sm:min-w-11" aria-label="API keys" title="API keys" onClick={() => navigate('/settings#api-keys')}>
-                <KeyRound className="size-4" />
-                <span className="hidden @5xl/dash:inline">API keys</span>
-              </Button>
-              <Button variant="ghost" size="sm" className="min-h-10 px-2 max-sm:min-w-11" aria-label="Start from a template" title="Start from a template" onClick={() => setShowPackImport(true)}>
-                <Package className="size-4" />
-                <span className="hidden @md/dash:inline">Template</span>
-              </Button>
+              <Popover isOpen={showShortcuts} onClose={() => setShowShortcuts(false)} anchorRef={shortcutsButton}
+                placement="bottom-start" ariaLabel="Home shortcuts" className="w-60 p-1.5">
+                {([
+                  [Package, 'Start from a template', () => setShowPackImport(true)],
+                  [Workflow, 'Automations', () => navigate('/flows')],
+                  [KeyRound, 'API keys', () => navigate('/settings#api-keys')],
+                ] as const).map(([Icon, label, run]) => (
+                  <button key={label} type="button" onClick={() => { setShowShortcuts(false); run(); }}
+                    className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-sm font-medium text-slate-800 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+                    <Icon className="size-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />{label}
+                  </button>
+                ))}
+              </Popover>
               <Button variant={appsOnly ? 'primary' : 'secondary'} className="ml-auto min-h-10 gap-1.5 px-1.5 @xs/dash:px-2.5 @md/dash:px-4" onClick={() => navigate('/apps/new')} aria-label="Create an app" leftIcon={<Plus className="size-4" />}>
                 <span className="hidden @md/dash:inline">Create an app</span><span className="@md/dash:hidden">App</span>
               </Button>
@@ -1522,9 +1552,7 @@ export function Dashboard() {
 
         <div className={cn('grid items-start gap-6', showFormPanels && '@min-[900px]/dash:grid-cols-[minmax(0,1fr)_minmax(19rem,30%)]')}>
           <div className={cn('min-w-0', activePanel === 'activity' && 'hidden @min-[900px]/dash:block')}>
-            {/* The apps changed most recently, as the Apps page lists them: one compact row each with
-                its state, what it holds and the ways into it (open, data, settings). Removing an app
-                is done from the Apps page, not from here. */}
+            {/* Starred apps lead the shortcuts, then the most recently changed apps. */}
             {recentApps.length > 0 && (
               <section aria-labelledby="home-apps" className={cn('mb-6', activePanel !== 'apps' && 'hidden @min-[900px]/dash:block')}>
                 <div className="mb-2 min-h-9 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 @3xl/dash:flex">
@@ -1547,7 +1575,8 @@ export function Dashboard() {
                   summaries={appSummaries}
                   packNames={NO_PACK_NAMES}
                   userId={user?.id}
-                  sortable={false}
+                  layout="shortcuts"
+                  stars={stars}
                   footer={null}
                 />
               </section>
@@ -1630,7 +1659,7 @@ export function Dashboard() {
                           // (menu, actions) is a nested-interactive violation, and a screen
                           // reader announced one giant button whose inner controls were
                           // unreachable. The title link below is the accessible action.
-                          onClick={() => navigate(`/builder/${form.id}`)}
+                          onClick={() => navigate(`/builder/${form.id}`, { state: HOME_ORIGIN })}
                           className="@container/formcard group cursor-pointer overflow-hidden border-slate-200 dark:border-slate-700 dark:bg-slate-900/60 motion-safe:transition-all duration-300 hover:border-primary-300/80 hover:shadow-md hover:shadow-gray-900/[0.05] focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 dark:hover:border-primary-500/30 dark:hover:shadow-black/20 dark:focus-within:ring-offset-slate-950"
                         >
                           <CardContent className="p-0 sm:p-0">
@@ -1649,6 +1678,7 @@ export function Dashboard() {
                                     <h3 className="min-w-0 max-w-full break-words font-semibold text-gray-900 motion-safe:transition-colors group-hover:text-primary-600 dark:text-white dark:group-hover:text-primary-400" title={form.title || 'Untitled Form'}>
                                       <Link
                                         to={`/builder/${form.id}`}
+                                        state={HOME_ORIGIN}
                                         aria-label={`Open ${form.title || 'Untitled Form'} in the builder`}
                                         onClick={(e) => e.stopPropagation()}
                                         className="focus-visible:outline-none"
@@ -1711,7 +1741,7 @@ export function Dashboard() {
                                     formId={form.id}
                                     formTitle={form.title}
                                     onDelete={() => setDeleteTarget({ id: form.id, title: form.title })}
-                                    onEdit={() => navigate(`/builder/${form.id}`)}
+                                    onEdit={() => navigate(`/builder/${form.id}`, { state: HOME_ORIGIN })}
                                     onPreview={() => previewForm(form.id)}
                                     onAnalytics={() => navigate(`/analytics/${form.id}`)}
                                     onViewData={() => navigate(`/responses/${form.id}`)}
@@ -1741,10 +1771,11 @@ export function Dashboard() {
                                   {statsPending ? (
                                     <Skeleton className="h-3 w-20" />
                                   ) : (
-                                    <span className="flex items-center gap-1.5 tabular-nums">
-                                      <Inbox className="h-3.5 w-3.5 flex-none" />
-                                      {n === undefined ? 'Response count unavailable' : `${n} total response${n === 1 ? '' : 's'}`}
-                                    </span>
+                                    <Link to={`/responses/${form.id}`} onClick={e => e.stopPropagation()}
+                                      className="inline-flex min-h-7 items-center gap-1.5 rounded-md px-1 font-medium text-primary-700 tabular-nums hover:bg-primary-50 hover:underline focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-primary-300 dark:hover:bg-primary-400/10">
+                                      <Inbox className="size-3.5 flex-none" aria-hidden="true" />
+                                      {n === undefined ? 'View responses' : `${n.toLocaleString()} total response${n === 1 ? '' : 's'}`}
+                                    </Link>
                                   )}
                                 </div>
                               </div>

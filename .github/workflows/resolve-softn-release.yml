@@ -15,7 +15,7 @@ on:
   workflow_call:
     inputs:
       softn-release:
-        description: Softn release tag to freeze (for example v0.0.13); empty resolves the latest release
+        description: SoftN release tag to freeze (e.g. v0.0.61). Leave blank to resolve the latest release.
         required: false
         default: ''
         type: string

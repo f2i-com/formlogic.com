@@ -1,12 +1,13 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { forwardReturnTo, useReturnTo } from '../../hooks/useReturnTo';
-import { ArrowRight, Plus, Trash2, Link2, ExternalLink, X } from 'lucide-react';
+import { ArrowRight, Plus, Trash2, Link2, ExternalLink, Search, X } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { useResourcePaths } from '../../components/admin/AdminActingContext';
 import { Header } from '../../components/layout/Header';
 import { PageBody, PAGE_GUTTER } from '../../components/layout/PageBody';
 import { Button } from '../../components/ui/Button';
+import { Input } from '../../components/ui/Input';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { RelationFormModal } from './RelationFormModal';
 import { cn } from '../../lib/utils';
@@ -35,6 +36,8 @@ export function AppRelationsManager() {
 
   const [appForms, setAppForms] = useState<AppForm[]>([]);
   const [relations, setRelations] = useState<Relation[]>([]);
+  const [query, setQuery] = useState('');
+  const search = useRef<HTMLInputElement>(null);
   // Forms that could not be read: their relations are unknown, not absent.
   const [unreadableForms, setUnreadableForms] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -159,6 +162,11 @@ export function AppRelationsManager() {
   }
 
   const kind = (rel: Relation) => rel.field.properties.allowMultiple ? '1 : N' : '1 : 1';
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  const matching = relations.filter(rel => {
+    const labels = [rel.field.label, rel.sourceFormName, rel.targetFormName].join(' ').toLowerCase();
+    return terms.every(term => labels.includes(term));
+  });
   const shows = (rel: Relation) => {
     const count = rel.field.properties.displayFieldIds?.length ?? 0;
     return count > 0 ? `${count} display field${count !== 1 ? 's' : ''} configured` : '';
@@ -200,7 +208,7 @@ export function AppRelationsManager() {
       {/* Left-aligned and as wide as the page: the relations as one table, a row each, with the
           forms it joins in columns of their own. On a phone the same rows are cards. */}
       <PageBody>
-        <p className="mb-3 text-sm text-gray-500 dark:text-slate-400">A relation is a linked-record field: it lets a record in one form point at a record in another.</p>
+        <p className="mb-3 text-sm text-gray-600 dark:text-slate-400">A linked field connects records in two forms, such as an order and its customer.</p>
         {deleteError && (
           <div role="alert" className="mb-3 flex items-center justify-between rounded-lg border border-red-100 bg-red-50 px-4 py-2 text-sm text-red-600 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
             <span>{deleteError}</span>
@@ -224,29 +232,45 @@ export function AppRelationsManager() {
                 ? 'A relation links records between two forms. Add at least two forms to this app first.'
                 : 'Relations link records between forms. Create one to connect your data.'}
             </p>
-            <Button size="sm" aria-label="Add relation" onClick={handleAdd} disabled={appForms.length < 2} leftIcon={<Plus className="h-4 w-4" />}>
+            {appForms.length < 2 ? <Button size="sm" onClick={() => navigate(paths.appSub(`${appId}`, 'forms'), {
+              state: forwardReturnTo(location.pathname, 'Relations', backTo),
+            })}>Manage forms</Button> :
+            <Button size="sm" aria-label="Add relation" onClick={handleAdd} leftIcon={<Plus className="h-4 w-4" />}>
               Add relation
-            </Button>
+            </Button>}
           </div>
         ) : relations.length > 0 && (
           <div className="@container/list">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <div className="min-w-0 flex-1 basis-64">
+                <Input ref={search} type="search" aria-label="Search relations" placeholder="Search by field or form" value={query}
+                  onChange={event => setQuery(event.target.value)} leftIcon={<Search className="size-4" aria-hidden="true" />}
+                  className="min-h-11 py-2 text-sm max-sm:text-base" />
+              </div>
+              <p role="status" className="text-sm tabular-nums text-slate-600 dark:text-slate-400">
+                {query.trim() && `${matching.length} of `}{relations.length.toLocaleString()} relation{relations.length === 1 ? '' : 's'} across {appForms.length.toLocaleString()} form{appForms.length === 1 ? '' : 's'}
+              </p>
+            </div>
+            {!matching.length ? <div className="rounded-xl border border-dashed border-slate-300 p-4 dark:border-slate-700">
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">No matching relations</p>
+              <Button className="mt-2" size="sm" variant="outline" onClick={() => { setQuery(''); search.current?.focus(); }}>Clear search</Button>
+            </div> : <>
             {/* A phone: a card per relation. Nothing scrolls sideways, and every action is a finger wide. */}
             <ul className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm @xl/list:hidden dark:border-slate-700 dark:bg-slate-900/60">
-              {relations.map((rel) => (
-                <li key={`${rel.sourceFormId}-${rel.field.id}`} className="flex items-center gap-2 border-b border-gray-100 py-1.5 pl-3 pr-1 last:border-b-0 dark:border-slate-800">
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2">
-                      <span className="min-w-0 truncate text-[15px] font-semibold text-gray-900 dark:text-white">{rel.field.label}</span>
-                      <span className="flex-none rounded bg-primary-50 px-1.5 py-0.5 text-[10px] font-semibold text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">{kind(rel)}</span>
-                    </p>
-                    <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400">
-                      <span className="min-w-0 truncate">{rel.sourceFormName}</span>
-                      <ArrowRight className="h-3.5 w-3.5 flex-none text-gray-400 dark:text-slate-500" aria-hidden="true" />
-                      <span className="min-w-0 truncate">{rel.targetFormName}</span>
-                    </p>
-                    {shows(rel) && <p className="mt-0.5 text-xs text-gray-500 dark:text-slate-400">{shows(rel)}</p>}
+              {matching.map((rel) => (
+                <li key={`${rel.sourceFormId}-${rel.field.id}`} className="border-b border-gray-100 px-3 pb-3 pt-1.5 [overflow-wrap:anywhere] last:border-b-0 dark:border-slate-800">
+                  <div className="flex items-center gap-1">
+                    <h3 className="min-w-0 flex-1 text-sm font-semibold text-gray-900 dark:text-white">{rel.field.label}</h3>
+                    <span role="group" aria-label={`Actions for ${rel.field.label}`} className="flex flex-none items-center">{actions(rel, true)}</span>
                   </div>
-                  <span className="flex flex-none items-center">{actions(rel, true)}</span>
+                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-lg bg-slate-50 p-2.5 text-xs font-medium leading-5 text-slate-700 dark:bg-white/5 dark:text-slate-200">
+                    <span><span className="sr-only">From </span>{rel.sourceFormName}</span>
+                    <span className="flex flex-col items-center text-primary-700 dark:text-primary-300">
+                      <ArrowRight className="size-4" aria-hidden="true" />{kind(rel)}
+                    </span>
+                    <span><span className="sr-only">To </span>{rel.targetFormName}</span>
+                  </div>
+                  {shows(rel) && <p className="mt-1.5 text-xs text-gray-500 dark:text-slate-400">{shows(rel)}</p>}
                 </li>
               ))}
             </ul>
@@ -266,17 +290,17 @@ export function AppRelationsManager() {
                   </tr>
                 </thead>
                 <tbody>
-                  {relations.map((rel) => (
+                  {matching.map((rel) => (
                     <tr key={`${rel.sourceFormId}-${rel.field.id}`} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50 dark:border-slate-800 dark:hover:bg-white/[0.03]">
-                      <th scope="row" className="py-1 pl-3 pr-2 font-normal">
+                      <th scope="row" className="py-3 pl-3 pr-2 font-normal">
                         <div className="flex min-w-0 items-center gap-2">
                           <Link2 className="h-4 w-4 flex-none text-primary-600 dark:text-primary-400" aria-hidden="true" />
-                          <span className="min-w-0 truncate font-semibold text-gray-900 dark:text-white">{rel.field.label}</span>
+                          <span className="min-w-0 font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{rel.field.label}</span>
                         </div>
                       </th>
-                      <td className="truncate px-2 text-gray-700 dark:text-slate-300">{rel.sourceFormName}</td>
+                      <td className="px-2 text-gray-700 [overflow-wrap:anywhere] dark:text-slate-300">{rel.sourceFormName}</td>
                       <td className="px-2 text-gray-700 dark:text-slate-300">
-                        <span className="flex min-w-0 items-center gap-1.5"><ArrowRight className="h-3.5 w-3.5 flex-none text-gray-400 dark:text-slate-500" aria-hidden="true" /><span className="truncate">{rel.targetFormName}</span></span>
+                        <span className="flex min-w-0 items-center gap-1.5"><ArrowRight className="h-3.5 w-3.5 flex-none text-primary-600 dark:text-primary-300" aria-hidden="true" /><span className="[overflow-wrap:anywhere]">{rel.targetFormName}</span></span>
                       </td>
                       <td className="px-2 tabular-nums text-gray-700 dark:text-slate-300">{kind(rel)}</td>
                       <td className="hidden truncate px-2 text-gray-500 @4xl/list:table-cell dark:text-slate-400">{shows(rel)}</td>
@@ -285,10 +309,8 @@ export function AppRelationsManager() {
                   ))}
                 </tbody>
               </table>
-              <div className="border-t border-gray-200 px-3 py-1.5 text-xs text-gray-500 dark:border-slate-700 dark:text-slate-400">
-                {relations.length.toLocaleString()} relation{relations.length === 1 ? '' : 's'} across {appForms.length.toLocaleString()} form{appForms.length === 1 ? '' : 's'}
-              </div>
             </div>
+            </>}
           </div>
         )}
       </PageBody>

@@ -328,13 +328,13 @@ function DraggableChatLauncher({
   );
 }
 
-export function SiteChatWidget({ inlineTarget = null }: { inlineTarget?: HTMLDivElement | null } = {}) {
+export function SiteChatWidget({ inlineTarget = null, launcherInNav = false }: { inlineTarget?: HTMLDivElement | null; launcherInNav?: boolean } = {}) {
   const userId = useAuthStore((s) => s.user?.id ?? 'anonymous');
   // A different account receives a fresh transcript, pending turn and preferences.
-  return <AccountChatWidget key={userId} inlineTarget={inlineTarget} />;
+  return <AccountChatWidget key={userId} inlineTarget={inlineTarget} launcherInNav={launcherInNav} />;
 }
 
-function AccountChatWidget({ inlineTarget }: { inlineTarget: HTMLDivElement | null }) {
+function AccountChatWidget({ inlineTarget, launcherInNav }: { inlineTarget: HTMLDivElement | null; launcherInNav: boolean }) {
   const user = useAuthStore((s) => s.user);
   const isMobile = useUIStore((s) => s.isMobile);
   const chatOpen = useUIStore((s) => s.chatOpen);
@@ -1493,7 +1493,7 @@ function AccountChatWidget({ inlineTarget }: { inlineTarget: HTMLDivElement | nu
           and the mobile nav used to stack there, over whatever control the section
           ended with. Chat is still reachable inside the studio — from its app menu
           and from the command palette — and the chat PANEL still opens normally. */}
-      {!inlineTarget && !panelVisible && !(isMobile && pathClaimsBottomEdge(location.pathname)) && (
+      {!launcherInNav && !inlineTarget && !panelVisible && !(isMobile && pathClaimsBottomEdge(location.pathname)) && (
         <DraggableChatLauncher
           chatOpen={chatOpen}
           isMobile={isMobile}

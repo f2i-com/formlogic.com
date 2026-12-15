@@ -1,13 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useReturnTo, type ReturnToState } from '../../hooks/useReturnTo';
-import { Plus, Trash2, Shield, X, Pencil, Check } from 'lucide-react';
+import { Plus, Trash2, Shield, X, Pencil, Check, ChevronDown, Search, Lock, Save } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { useResourcePaths } from '../../components/admin/AdminActingContext';
 import { Header } from '../../components/layout/Header';
 import { useAppNavigationGuard } from '../../components/layout/useAppSectionSidebar';
 import { PageBody } from '../../components/layout/PageBody';
 import { Button } from '../../components/ui/Button';
+import { Input } from '../../components/ui/Input';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { PermissionMatrix } from '../../components/ui/PermissionMatrix';
 import { cn } from '../../lib/utils';
@@ -30,6 +31,10 @@ function AppRoleEditorContent() {
   const backTo = useReturnTo(paths.appSub(`${appId}`, 'settings?tab=access'));
   const { fetchRoles, createRole, deleteRole, updateRole, fetchAppForms, getApp } = useAppStore();
   const [roles, setRoles] = useState<AppRole[]>([]);
+  const [roleListOpen, setRoleListOpen] = useState(false);
+  const [roleSearch, setRoleSearch] = useState('');
+  const roleToggle = useRef<HTMLButtonElement>(null);
+  const roleSearchInput = useRef<HTMLInputElement>(null);
   const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null);
   const [editingRoleId, setEditingRoleId] = useState<string | null>(null);
   const [editRoleName, setEditRoleName] = useState('');
@@ -57,6 +62,7 @@ function AppRoleEditorContent() {
     setPermsLoaded(false);
     setPermsError(null);
     setDirty(false);
+    setSaveSuccess(false);
   }
 
   const navGuarded = (to: string, state?: ReturnToState) => {
@@ -114,6 +120,20 @@ function AppRoleEditorContent() {
   }, [appId, selectedRoleId, permsReloadToken]);
 
   const selectedRole = roles.find((r) => r.id === selectedRoleId);
+  const matchingRoles = roles.length > 5 ? roles.filter(role => role.name.toLowerCase().includes(roleSearch.trim().toLowerCase())) : roles;
+  const selectRole = (roleId: string) => {
+    if (saving) return;
+    if (dirty && roleId !== selectedRoleId) {
+      setPendingRoleId(roleId);
+      return;
+    }
+    setSelectedRoleId(roleId);
+    setRoleListOpen(false);
+    if (roleListOpen) {
+      setRoleSearch('');
+      roleToggle.current?.focus();
+    }
+  };
   // The immutable Owner role is identified by identity (system role named Owner),
   // not the display string alone — a custom role literally named "Owner" must
   // remain editable.
@@ -149,7 +169,7 @@ function AppRoleEditorContent() {
 
   const handleSavePermissions = async () => {
     // Never POST over a set that was never read — that is the write which destroys grants.
-    if (!appId || !selectedRoleId || !permsLoaded) return;
+    if (!appId || !selectedRoleId || !permsLoaded || saving || !dirty || isOwnerRole) return;
     setSaving(true);
     setSaveSuccess(false);
     setRoleError(null);
@@ -176,12 +196,15 @@ function AppRoleEditorContent() {
       setDirty(false);
       setSelectedRoleId(role.id);
       setNewRoleName('');
+      setRoleSearch('');
+      setRoleListOpen(false);
+      if (roleListOpen) roleToggle.current?.focus();
     }
   };
 
   const handleCreateRole = async () => {
     const trimmed = newRoleName.trim();
-    if (!appId || !trimmed) return;
+    if (!appId || !trimmed || saving) return;
     // Creating a role SWITCHES the selection, which discards an unsaved matrix — confirm
     // with the same styled ConfirmDialog used for role switching.
     if (dirty) {
@@ -229,35 +252,64 @@ function AppRoleEditorContent() {
 
       <div className="grid grid-cols-1 items-start gap-4 @3xl/roles:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] @6xl/roles:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
         {/* Role list */}
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-          <h2 className="mb-2 px-1 text-sm font-semibold text-gray-900 dark:text-white">Roles</h2>
-          <div className="mb-3 space-y-0.5">
+        <div className="min-w-0 rounded-2xl border border-gray-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          <h2 className="mb-3 hidden items-center justify-between px-1 text-sm font-semibold text-gray-900 dark:text-white @3xl/roles:flex">
+            Roles <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{roles.length}</span>
+          </h2>
+          <button type="button" ref={roleToggle} aria-controls="app-role-list" aria-expanded={roleListOpen || !roles.length}
+            disabled={!roles.length} onClick={() => setRoleListOpen(!roleListOpen)}
+            className="flex min-h-11 w-full items-center gap-3 rounded-lg px-1 text-left text-sm font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-white @3xl/roles:hidden">
+            <Shield className="size-5 shrink-0 text-primary-700 dark:text-primary-300" aria-hidden="true" />
+            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{selectedRole?.name ?? 'Roles'}</span>
+            <span className="text-xs font-medium text-primary-700 dark:text-primary-300">{roleListOpen ? 'Hide roles' : 'Manage roles'}</span>
+            <ChevronDown className={cn('size-4 shrink-0', roleListOpen && 'rotate-180')} aria-hidden="true" />
+          </button>
+          <div id="app-role-list" className={cn('mt-3 @3xl/roles:mt-0 @3xl/roles:block', !roleListOpen && roles.length > 0 && 'hidden')}>
+          {roles.length > 5 && <div className="mb-2">
+            <Input ref={roleSearchInput} type="search" value={roleSearch} placeholder="Search roles" aria-label="Search roles"
+              className="min-h-11 py-2 text-sm max-sm:text-base" leftIcon={<Search className="size-4" aria-hidden="true" />}
+              onChange={event => setRoleSearch(event.target.value)}
+              onKeyDown={event => {
+                if (event.key === 'Enter' && !event.nativeEvent.isComposing && matchingRoles.length === 1) {
+                  event.preventDefault();
+                  selectRole(matchingRoles[0].id);
+                }
+              }} />
+          </div>}
+          <div className="mb-3 max-h-[45dvh] space-y-1 overflow-y-auto overscroll-contain @3xl/roles:max-h-[55dvh]">
             {rolesLoading && roles.length === 0 ? (
               <p className="px-2 py-2 text-xs text-gray-500 dark:text-slate-400">Loading roles…</p>
-            ) : roles.map((role) => (
-              <div key={role.id} className={cn('flex min-h-9 cursor-pointer items-center justify-between rounded-lg px-2 transition-colors max-sm:min-h-11',
-                selectedRoleId === role.id ? 'bg-primary-50 dark:bg-primary-500/10 text-primary-700 dark:text-primary-400' : 'hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-300'
+            ) : matchingRoles.map((role) => (
+              <div key={role.id} className={cn('flex min-h-11 items-center justify-between rounded-lg px-2 transition-colors',
+                selectedRoleId === role.id ? 'bg-primary-50 dark:bg-primary-500/15 text-primary-800 dark:text-primary-200' : 'hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-300'
               )}>
                 {editingRoleId === role.id ? (
                   <input
                     autoFocus
                     value={editRoleName}
                     onChange={(e) => setEditRoleName(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') saveRenameRole(role.id); if (e.key === 'Escape') setEditingRoleId(null); }}
-                    onBlur={() => saveRenameRole(role.id)}
+                    onKeyDown={(e) => {
+                      if (e.nativeEvent.isComposing) return;
+                      if (e.key === 'Enter') void saveRenameRole(role.id);
+                      if (e.key === 'Escape') setEditingRoleId(null);
+                    }}
+                    onBlur={event => {
+                      if (event.relatedTarget !== event.currentTarget.nextElementSibling) void saveRenameRole(role.id);
+                    }}
                     aria-label="Role name"
                     className="flex-1 min-w-0 text-sm px-2 py-1 rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:outline-none"
                   />
                 ) : (
                   <button
-                    onClick={() => { if (dirty && role.id !== selectedRoleId) setPendingRoleId(role.id); else setSelectedRoleId(role.id); }}
+                    onClick={() => selectRole(role.id)}
+                    disabled={saving}
                     // Selection was conveyed by background colour only, so a screen-reader
                     // user could not tell which role the matrix on the right belonged to.
                     aria-current={role.id === selectedRoleId ? 'true' : undefined}
-                    className="flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 text-left text-sm max-sm:min-h-11"
+                    className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md py-1 text-left text-sm focus-visible:outline-2 focus-visible:outline-primary-500"
                   >
-                    <Shield className="h-4 w-4 flex-shrink-0" />
-                    <span className="truncate">{role.name}</span>
+                    {selectedRoleId === role.id ? <Check className="size-4 shrink-0" aria-hidden="true" /> : <Shield className="size-4 shrink-0" aria-hidden="true" />}
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{role.name}</span>
                     {role.isSystem && <span className="text-xs text-gray-500 dark:text-slate-400 flex-shrink-0">(system)</span>}
                   </button>
                 )}
@@ -268,23 +320,27 @@ function AppRoleEditorContent() {
                     className="inline-flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-primary-50 hover:text-primary-600 max-sm:h-11 max-sm:w-11 dark:hover:bg-primary-500/10 dark:hover:text-primary-400" aria-label="Rename role"><Pencil className="h-3.5 w-3.5" /></button>
                 )}
                 {!role.isSystem && editingRoleId === role.id && (
-                  <button onMouseDown={(e) => { e.preventDefault(); saveRenameRole(role.id); }} title="Save role name"
+                  <button type="button" onMouseDown={event => event.preventDefault()} onClick={() => void saveRenameRole(role.id)} title="Save role name"
                     className="inline-flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-lg text-green-600 transition-colors hover:bg-gray-100 max-sm:h-11 max-sm:w-11 dark:hover:bg-slate-700" aria-label="Save role name"><Check className="h-3.5 w-3.5" /></button>
                 )}
                 {!role.isSystem && (
-                  <button onClick={() => setDeleteRoleId(role.id)} title="Delete role"
+                  <button onClick={() => setDeleteRoleId(role.id)} disabled={saving} title="Delete role"
                     className="inline-flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600 max-sm:h-11 max-sm:w-11 dark:hover:bg-red-500/10 dark:hover:text-red-400" aria-label="Delete role"><Trash2 className="h-3.5 w-3.5" /></button>
                 )}
               </div>
             ))}
+            {!matchingRoles.length && !!roleSearch && <div className="px-2 text-sm text-slate-600 dark:text-slate-400">
+              <p role="status">No matching roles</p>
+              <button type="button" className="min-h-11 font-medium text-primary-700 hover:underline dark:text-primary-300"
+                onClick={() => { setRoleSearch(''); roleSearchInput.current?.focus(); }}>Clear search</button>
+            </div>}
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 border-t border-slate-200 pt-3 dark:border-slate-700">
             <input type="text" value={newRoleName} onChange={(e) => setNewRoleName(e.target.value)} placeholder="New role" aria-label="New role name"
-              onKeyDown={(e) => { if (e.key === 'Enter' && newRoleName.trim()) handleCreateRole(); }}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && newRoleName.trim()) handleCreateRole(); }}
               className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900 transition-all duration-200 focus:border-transparent focus:ring-2 focus:ring-primary-500 max-sm:min-h-11 max-sm:text-base dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
-            <button type="button" onClick={handleCreateRole} disabled={!newRoleName.trim()} title="Create role" className="inline-flex h-9 w-9 flex-none cursor-pointer items-center justify-center rounded-lg text-primary-600 dark:text-primary-400 transition-colors hover:bg-primary-50 hover:text-primary-700 disabled:opacity-50 max-sm:h-11 max-sm:w-11 dark:hover:bg-primary-500/10 dark:hover:text-primary-300" aria-label="Create role">
-              <Plus className="h-4 w-4" />
-            </button>
+            <Button type="button" size="sm" onClick={handleCreateRole} disabled={!newRoleName.trim() || saving} aria-label="Create role" leftIcon={<Plus className="size-4" />}>Add</Button>
+          </div>
           </div>
         </div>
 
@@ -292,11 +348,16 @@ function AppRoleEditorContent() {
         <div className="min-w-0 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
           {selectedRole ? (
             <>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Permissions for "{selectedRole.name}"</h2>
-                <Button size="sm" onClick={handleSavePermissions} disabled={saving || isOwnerRole || !dirty || !permsLoaded}>
+              <div className={cn('mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white pb-3 dark:border-slate-700 dark:bg-slate-900',
+                dirty && 'sticky top-[calc(var(--fl-workspace-header-h,4rem)+var(--fl-nav-top,0px)+var(--fl-system-top,0px)+var(--fl-demo-banner-h,0px))] z-10 pt-2')}>
+                <div className="min-w-0 flex-1 basis-40">
+                  <h2 className="text-base font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">Permissions for "{selectedRole.name}"</h2>
+                  {dirty && <p className="mt-1 text-xs text-amber-700 dark:text-amber-300" role="status">Unsaved changes</p>}
+                </div>
+                {isOwnerRole ? <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"><Lock className="size-3" />Read only</span> :
+                <Button size="sm" onClick={handleSavePermissions} disabled={saving || !dirty || !permsLoaded} leftIcon={<Save className="size-4" />}>
                   {saving ? 'Saving...' : saveSuccess ? 'Saved!' : 'Save permissions'}
-                </Button>
+                </Button>}
               </div>
               {isOwnerRole ? (
                 <p className="text-sm text-gray-500 dark:text-slate-400">The Owner role has all permissions and cannot be modified.</p>
@@ -317,6 +378,7 @@ function AppRoleEditorContent() {
                 </div>
               ) : (
                 <PermissionMatrix
+                  disabled={saving}
                   permissions={permissions}
                   forms={appForms.map((f) => ({ formId: f.formId, displayName: f.displayName }))}
                   onChange={(p) => { setPermissions(p); setDirty(true); }}
@@ -358,7 +420,7 @@ function AppRoleEditorContent() {
       <ConfirmDialog
         isOpen={pendingRoleId !== null}
         onClose={() => setPendingRoleId(null)}
-        onConfirm={() => { if (pendingRoleId) { setSelectedRoleId(pendingRoleId); setDirty(false); } setPendingRoleId(null); }}
+        onConfirm={() => { if (pendingRoleId) { setSelectedRoleId(pendingRoleId); setDirty(false); setRoleListOpen(false); } setPendingRoleId(null); }}
         title="Discard unsaved changes?"
         message="You have unsaved permission changes for this role. Switch roles and discard them?"
         confirmLabel="Discard changes"

@@ -1,19 +1,21 @@
 <h1 align="center">FormLogic</h1>
 
-<p align="center"><strong>Build forms and business apps with a backend, a database and the AI you choose.</strong></p>
+<p align="center"><strong>Build forms, dashboards and business apps in one workspace.</strong></p>
 
 <p align="center">
-  Create forms, dashboards, portals and automations in one workspace. Import an existing app, edit its interface and backend, and manage its SQLite records without leaving FormLogic. Build or import <strong>SoftN, JavaScript, React, Vue, PHP, Rust or Python</strong> apps, connect <strong>OAIY</strong> for AI and local services, and optionally toggle the <strong>bot.computer</strong> 3D/2D interactive workspace guide. Add <strong>Aokie</strong> when calls, messages and appointments belong in the same app.
+  Collect requests, review answers with your team and automate the next step. Start from a template or import your own app. You can connect a database, add your preferred AI and run FormLogic on your own server.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-public_beta-7657F6?style=for-the-badge&labelColor=090F1D" alt="Public beta" />
   <img src="https://img.shields.io/badge/marketplace-58+_apps_%26_packs-4CC7D8?style=for-the-badge&labelColor=090F1D" alt="58+ marketplace apps and packs" />
-  <img src="https://img.shields.io/badge/form_builder-23_field_types-C9FB68?style=for-the-badge&labelColor=090F1D" alt="23 form field types" />
+  <img src="https://img.shields.io/badge/form_builder-24_field_types-C9FB68?style=for-the-badge&labelColor=090F1D" alt="24 form field types" />
   <img src="https://img.shields.io/badge/deploy-cloud_%7C_self--hosted-8268FF?style=for-the-badge&labelColor=090F1D" alt="Cloud or self-hosted" />
 </p>
 
 <p align="center">
+  <a href="https://formlogic.com/#product"><strong>Tour the workspace</strong></a>
+  ·
   <a href="https://formlogic.com/#live-demo"><strong>Try the live demo</strong></a>
   ·
   <a href="https://formlogic.com/signup"><strong>Build your first app</strong></a>
@@ -26,19 +28,42 @@
 <p align="center">
   <img src="docs/images/dashboard-desktop.jpg" alt="Actual FormLogic dashboard with fictional studio apps, form activity and recent responses" width="100%" />
 </p>
-<p align="center"><sub>Actual running interface, captured November 2026 with fictional studio data. See <a href="docs/images/README.md">screenshot details</a>.</sub></p>
+<p align="center"><sub>FormLogic in December 2026 with fictional studio data. See <a href="docs/images/README.md">screenshot details</a>.</sub></p>
 
 ---
 
 ## From a form to a connected app
 
-**Bidirectional Forms + SoftN SQLite + Marketplace.** FormLogic ships **58+ free marketplace packages** — 29 classic Forms Packs plus **29 full-stack SoftN business apps paired with schema-matched FormLogic Forms & Charts** sharing one live SQLite database. Creators can also publish and sell private, source-hidden `.softn` apps and modular plugins with live ephemeral SQLite sandboxes. [Pack folders and project format](docs/PACK_PROJECTS.md).
+Try the [Field Ops notebook](https://formlogic.com/#sample) in your browser or [open a demo app](https://formlogic.com/#live-demo). In paired examples, **SoftN app** opens the working app and **Forms and charts** opens the team's view of the same data.
 
-1. **Start with Forms or a SoftN App.** Turn any Form App's forms into a **Unified SQLite Database** (syncing form fields to live SQLite tables and spinning up a SoftN app on top in 1 click) — or upload/install a **SoftN App first** and use the **1-Click Admin Panel CRUD Builder** to generate live CRUD forms, KPIs, and charts straight from its SQLite tables.
-2. **Share one database across apps & API backends.** Link multiple SoftN apps, Form Apps, and dedicated external **API Backends** (callable via scoped API keys) to the exact same SQLite database.
-3. **Connect the work with Flows.** Trigger flows from form submissions, SQLite table changes, or programmatically over the API, and call sibling apps in the same account.
-4. **Test privately in the Marketplace.** Launch any SoftN app or modular plugin in a private, source-hidden live sandbox (with its own ephemeral SQLite database and 1-click Reset) before installing or buying.
-5. **Build visually, via MCP, or with an interactive guide.** Use the Form Builder, App Studio, Visual Builder, AI Studio, or connect Claude/Cursor/Codex via FormLogic's 59-tool **MCP server** (`/api/mcp`). Toggle the optional **bot.computer** 3D/2D interactive guide (`Guide` button in the header or `Settings → Workspace → Interactive guide`) for route-aware full-body walkthrough tours and a built-in AIML 2.0 Q&A assistant. Both the guide avatar and the Site AI Chat launcher can be freely dragged anywhere on screen or hidden anytime.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/builder.png"><img src="docs/images/builder.png" alt="Form editor with field types, the form canvas and field settings" width="100%" /></a>
+      <p><a href="https://formlogic.com/docs#builder"><strong>Build a form</strong></a><br />Choose questions, arrange fields and set validation rules.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/responses.jpg"><img src="docs/images/responses.jpg" alt="Response table with review statuses and filters" width="100%" /></a>
+      <p><a href="https://formlogic.com/docs#responses"><strong>Review submissions</strong></a><br />Search the inbox, filter by status and open an individual response.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/analytics.jpg"><img src="docs/images/analytics.jpg" alt="Form analytics showing trends and answer counts" width="100%" /></a>
+      <p><a href="https://formlogic.com/docs#analytics"><strong>Explore results</strong></a><br />Track submissions over time and inspect the answers behind a chart.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/flows.jpg"><img src="docs/images/flows.jpg" alt="Flow editor showing two possible replies to a new enquiry" width="100%" /></a>
+      <p><a href="https://formlogic.com/docs#flows"><strong>Automate follow-up</strong></a><br />Connect a submission to an action, then check the run history.</p>
+    </td>
+  </tr>
+</table>
+
+### Connect a database or an existing app
+
+Turn a Form App into SQLite tables, or start with an existing SoftN app and generate forms and charts from its tables. Multiple apps can [share a database](docs/ONE_BACKEND_MANY_PORTALS.md) and expose selected actions through [scoped API keys](docs/API.md).
+
+Try a [marketplace app](https://formlogic.com/packs) in a private sandbox before installing it. The [pack guide](docs/PACK_PROJECTS.md) covers project folders, editable packs and publishing.
 
 <table>
   <tr>
@@ -71,9 +96,8 @@
     <td width="66%" valign="top">
       <h3>A workspace that fits the screen</h3>
       <p>Forms, apps and automations stay within reach on desktop and mobile. See recent activity, open the relevant tool and move between your apps from the same dashboard.</p>
-      <p><strong>Forms:</strong> validation, conditional logic, linked records, uploads and custom screens.</p>
-      <p><strong>Apps:</strong> branded portals, shared data, role-aware navigation, charts and reports.</p>
-      <p><strong>Automation:</strong> visual flows, private backend actions, scoped APIs and connected devices.</p>
+      <p>On phones, use <strong>Chat</strong> in the bottom bar for your assistant. On desktop, use the chat bubble. The optional <a href="https://formlogic.com/docs#interactive-guide">bot.computer guide</a> offers its own walkthroughs under <strong>Settings → Workspace → Interactive guide</strong>.</p>
+      <p>See the <a href="https://formlogic.com/docs#shortcuts">keyboard shortcuts</a> or <a href="docs/MCP.md">connect an AI client through MCP</a>.</p>
       <p><a href="https://formlogic.com/#live-demo">Explore a populated demo</a> · <a href="docs/CONNECTED_APPS.md">How connected workspaces work</a></p>
     </td>
   </tr>
@@ -186,7 +210,7 @@ The complete model is documented in [One backend, many portals](docs/ONE_BACKEND
 
 ### Forms that grow into software
 
-Build focused public forms or complete data models with short and long text, email, phone, number, date/time, choices, ratings, signatures, uploads, locations, calculated values, hidden values and linked records. Add validation, conditional logic, version history, webhooks and a server-side `onSubmit` script.
+Build focused public forms or complete data models with short and long text, email, phone, number, date/time, choices, ratings, signatures, file uploads, camera capture, locations, calculated values, hidden values and linked records. Add validation, conditional logic, version history, webhooks and a server-side `onSubmit` script.
 
 Form starters load from JSON folders at runtime. Add a custom file or override a bundled template without rebuilding the frontend; categories follow the available files. [Extend the template library](docs/FORM_TEMPLATES.md).
 
@@ -308,27 +332,18 @@ FormLogic defaults to **free access**. Payments are **off by default**. Administ
 
 Node.js builds the web client. Native app hosting runs on `softn-runner`, which a Softn release from v0.0.26 carries for Linux and Windows x86-64: the app's logic in the ZIPP VM under wasmtime, its SQLite migrations and requests, with no Node on the server. With an older release, on another platform, or with `FORMLOGIC_NATIVE_RUNNER=node`, Softn's trusted Node host runs them instead, and the server needs Node. Standard form scripts and named hosted actions use their packaged sandbox launcher. Native hosting also needs PDO SQLite, prepared backend modules and the generated Softn browser runtime and editor assets. Updating an installed native app also needs the `sqlite3` PHP extension: a failed update restores the app's database through SQLite's backup API, and an update is refused, with nothing changed, on a host without it. A first install, serving an app and restoring an account backup do not need it. The native preflight reports a missing `sqlite3` as a warning, shown in the app's native panel, and does not block publishing.
 
-The frontend test suite uses jsdom 30. Node 20 and older Node 22/24 releases cannot run it. Check `node --version` before `npm ci`; use the version in `.node-version` for the same environment as the manual build and release checks. The release installer separately reports the server Node minimum from `api/resources/softn-native/host-protocol.json` and prepares `api/storage/native-apps`. Native hosting remains optional for forms-only installations; before publishing a native app, run its native panel preflight to verify the actual worker, SQLite and storage capabilities.
+The frontend test suite uses jsdom 31. Node 20 and older Node 22/24 releases cannot run it. Check `node --version` before `npm ci`; use the version in `.node-version` for the same environment as the manual build and release checks. The release installer separately reports the server Node minimum from `api/resources/softn-native/host-protocol.json` and prepares `api/storage/native-apps`. Native hosting remains optional for forms-only installations; before publishing a native app, run its native panel preflight to verify the actual worker, SQLite and storage capabilities.
 
 ### Assisted CLI install
 
 ```bash
 git clone git@github.com:f2i-com/formlogic.com.git
 
-cd formlogic.com/formlogic/ui
-npm install
-# The app engine's runtime comes from Softn's latest GitHub release: the
-# hosted runtime, the embedded editors and the native backend runtime,
-# fetched, verified and installed in one step. No Softn checkout or build.
-node ../../scripts/fetch-softn-release.mjs
-
-# The installer can now build the web client.
-cd ..
-chmod +x install.sh
-./install.sh
+cd formlogic.com/formlogic
+bash install.sh
 ```
 
-The installer creates environment files, generates security keys and prepares the database. Install the shared app host first: every frontend build requires its generated assets, including the build performed by the installer.
+The installer creates environment files, generates security keys, prepares the database and builds the web client. It runs `npm ci` and fetches the app runtime and guide assets. To use the SoftN release recorded in this checkout, run `SOFTN_RELEASE=v0.0.61 bash install.sh`.
 
 ### Browser installer
 
@@ -347,16 +362,21 @@ For manual development setup, production web-server examples, environment variab
 
 ### Install the portable app host
 
-FormLogic uses the latest Softn release automatically. From `formlogic/ui`:
+For a manual build, run these commands from `formlogic/ui` after installing the [required tools](#requirements).
 
 ```sh
+npm ci
 node ../../scripts/fetch-softn-release.mjs
 npm run build
 ```
 
-The fetch script looks up Softn's latest GitHub release, downloads its `softn-formlogic-runtime-<tag>.zip`, checks it against its `.sha256` and its own manifest, checks it fits this FormLogic (identical ZIPP engine bytes, the same protocol versions, the adapter this tree has vendored) and installs `public/hosted-runtime/`, the embedded tools in `public/app-editors/`, and the trusted backend modules in `backend/resources/softn-native/`. Generated artifacts stay out of Git; include them in the deployment. The prebuild checks verify browser runtime and editor assets before compiling the UI. `SOFTN_RELEASE=v0.0.13` installs one release instead of the latest; `--check` verifies an install without the network; `--sync-adapter` refreshes the vendored adapter when a release changed it (then commit). A CI run resolves the release once (`--resolve-only --frozen softn-frozen.json`) and every job installs that frozen record (`--frozen`), so no job can pick up a Softn release published mid-run; the install is one generation (staged, verified and promoted whole, recovered whole after an interruption) and `--check` holds every installed file to its recorded inventory. Developers working on Softn itself can still build from a sibling checkout: set `SOFTN_REPO` and run `npm run build:hosted-runtime`, `npm run build:app-editors` and `node ../../scripts/prepare-native-runtime.mjs`. See [docs/ecosystem/SOFTN_RELEASE.md](docs/ecosystem/SOFTN_RELEASE.md). [Hosted apps guide](docs/HOSTED_APPS.md) covers private actions, SQLite storage, static-asset headers and backups.
+The fetch script defaults to the latest SoftN release. It checks the archive, manifest, ZIPP engine, protocols and adapter before installing the browser runtime, editors and native backend modules. These generated files stay out of Git. Include them in the deployment.
 
-The optional [bot.computer guide](DEPLOYMENT.md#optional-interactive-guide) runs locally in the browser. The first development or production build fetches and verifies the speech engine and neural voice model. Include `dist/bot/` when deploying the UI.
+- Use `SOFTN_RELEASE=v0.0.61` to select the version in the [compatibility manifest](docs/ecosystem/compatibility-manifest.json).
+- Run `node ../../scripts/fetch-softn-release.mjs --check` to verify an installation offline.
+- See [SoftN releases](docs/ecosystem/SOFTN_RELEASE.md) for frozen CI installs, adapter updates and local builds. The [hosted apps guide](docs/HOSTED_APPS.md) covers actions, SQLite storage, headers and backups.
+
+The optional [bot.computer guide](DEPLOYMENT.md#optional-interactive-guide) runs in the browser. The first development or production build downloads and verifies the v1.6.0 guide assets, including the speech engine and neural voice model. Deploy `dist/bot/` with the UI.
 
 For local development, Vite keeps requests on `/api` and proxies to `http://127.0.0.1:8080`. Set `VITE_API_PROXY_TARGET` to change that target.
 
@@ -396,7 +416,7 @@ aokie.com/
 
 ## Quality and security gates
 
-Automatic push/PR and scheduled CI checks are currently paused. Run checks locally; retained manual workflows are available from GitHub Actions. Manual packaging still invokes its release verification jobs. OAIY and Aokie maintain their own Rust/Windows checks.
+Automatic push, pull request and scheduled checks are paused. Run checks locally or start a manual workflow in GitHub Actions. Packaging still runs release verification. After [developer setup](formlogic/README.md), start in the repository root.
 
 ```bash
 # Backend
@@ -408,10 +428,17 @@ composer analyse
 cd ../ui
 npm test
 npm run lint
+npm run typecheck:test
 npm run build
-npm run test:e2e
+npx playwright install chromium
+npm run test:ui
+```
 
-# Aokie repository
+The [full end-to-end suite](formlogic/README.md#end-to-end-playwright) also needs the API, a disposable database and seeded demo data.
+
+OAIY and Aokie maintain separate Rust and Windows checks. From the Aokie repository, run the following commands.
+
+```bash
 cargo test --workspace
 cargo check -p aokie-plugin --features voice
 cargo clippy --workspace --all-targets
@@ -437,6 +464,8 @@ Security controls include server-enforced RBAC, HttpOnly session cookies, CSRF p
 
 | Guide | What it covers |
 |---|---|
+| [Workspace guide](https://formlogic.com/docs#workspace) | Navigation, keyboard shortcuts, forms, responses and automations |
+| [Screenshot guide](docs/images/README.md) | Reproduce the product previews with fictional records |
 | [Documentation index](docs/README.md) | Current guides, task-based entry points and historical design references |
 | [Developer setup](formlogic/README.md) | Local development, environment variables, tests and web-server configuration |
 | [Deployment](DEPLOYMENT.md) | Production checklist, backups, workers, health checks and recovery |

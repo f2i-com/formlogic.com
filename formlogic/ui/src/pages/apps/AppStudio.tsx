@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Compass, RotateCcw, Sparkles } from 'lucide-react';
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowRight, Compass, RotateCcw, Sparkles } from 'lucide-react';
 import { AppSectionBar } from '../../components/apps/AppSectionBar';
 import { AppTile } from '../../components/apps/AppTile';
 import { Header } from '../../components/layout/Header';
@@ -180,7 +180,7 @@ export function AppStudio() {
   // holds, this says what is worth doing next. Null = the app is in good shape
   // and the line disappears instead of nagging.
   const nextAction = useMemo(() => {
-    if (!data.app || data.loading) return null;
+    if (!data.app || data.loading || data.formsFailed || data.unreadableFormIds.length) return null;
     return deriveNextAction({
       formCount: data.appForms.length,
       nativeTableCount: nativeDatabase.tables.length,
@@ -195,7 +195,7 @@ export function AppStudio() {
       published: data.app.status === 'published',
       unpublishedCount: changes.everPublished ? changes.count : 0,
     });
-  }, [data.app, data.loading, data.appForms, data.formsById, data.flows.length, data.memberCount, data.membersFailed, changes, nativeDatabase.tables.length]);
+  }, [data.app, data.loading, data.formsFailed, data.unreadableFormIds, data.appForms, data.formsById, data.flows.length, data.memberCount, data.membersFailed, changes, nativeDatabase.tables.length]);
 
   if (!appId) return <Navigate to="/apps" replace />;
 
@@ -257,6 +257,10 @@ export function AppStudio() {
   }
 
   const active = STUDIO_STEPS[activeIndex];
+  const recommendedForm = nextAction?.step === 'data'
+    ? data.appForms.find(af => data.formsById[af.formId]?.fields.length === 0) : undefined;
+  const recommendationQuery = nextAction?.step !== 'data' ? '' : recommendedForm
+    ? `?form=${encodeURIComponent(recommendedForm.formId)}` : '?new=form';
 
   return (
     <div className="min-h-screen">
@@ -324,7 +328,14 @@ export function AppStudio() {
 
         <div className="mb-4 mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <h2 className="sr-only">{active.label}</h2>
-          {nextAction && nextAction.step === activeStep ? (
+          {activeStep === 'plan' && nextAction ? (
+            <Link to={`/apps/${appId}/studio/${nextAction.step}${recommendationQuery}`}
+              className="group flex min-h-11 min-w-0 flex-1 basis-64 items-center gap-2 rounded-xl border border-primary-200 bg-primary-50/70 px-3 py-2 text-sm text-primary-800 transition-colors hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:border-primary-400/25 dark:bg-primary-400/10 dark:text-primary-200 dark:hover:border-primary-400/60">
+              <Compass className="size-4 shrink-0" aria-hidden="true" />
+              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]"><span className="text-primary-700 dark:text-primary-300">Suggested · </span><span className="font-semibold">{nextAction.title}</span></span>
+              <ArrowRight className="size-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+          ) : nextAction && nextAction.step === activeStep ? (
             <p className="flex min-w-0 items-start gap-2 text-sm text-gray-500 dark:text-slate-400">
               <Compass className="mt-0.5 h-4 w-4 shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
               <span className="min-w-0"><span className="font-semibold text-gray-900 dark:text-white">{nextAction.title}.</span> {nextAction.detail}</span>

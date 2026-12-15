@@ -33,7 +33,7 @@ describe('the Overview’s app contents', () => {
   it('links an empty app directly to naming its first form and shows its working sections', async () => {
     await show();
     expect(links().map(link => link.getAttribute('href'))).toEqual([
-      '/apps/a1/studio/data?new=form', '/apps/a1/studio/screens', '/apps/a1/studio/automations',
+      '/apps/a1/studio/data?new=form', '/apps/a1/records', '/apps/a1/studio/screens', '/apps/a1/studio/automations',
       '/apps/a1/studio/access', '/apps/a1/studio/publish',
     ]);
     expect(links()[0].textContent).toContain('Add your first form');
@@ -42,7 +42,7 @@ describe('the Overview’s app contents', () => {
   it('shows the actual contents and release version of a published app', async () => {
     await show({ app: app({ status: 'published', publishedVersion: 4 } as Partial<App>), forms: 2, roles: 3, flows: [true, false], members: 6 });
     expect(links().map(link => link.textContent)).toEqual([
-      'Forms2 forms', 'Screens3 screens', 'Automations2 automations · 1 running',
+      'Forms2 forms', 'RecordsBrowse form records', 'Screens3 screens', 'Automations2 automations · 1 running',
       'Members6 members · 3 roles', 'PublishingLive · version 4',
     ]);
     expect(links()[0].getAttribute('href')).toBe('/apps/a1/studio/data');
@@ -52,7 +52,7 @@ describe('the Overview’s app contents', () => {
     await show({ forms: 0, tables: 3, members: 0, membersKnown: false });
     expect(links()[0].textContent).toContain('0 forms · 3 database tables');
     expect(links()[0].getAttribute('href')).toBe('/apps/a1/studio/data');
-    expect(links()[3].textContent).toContain('Members not loaded');
+    expect(links().find(link => link.pathname.endsWith('/access'))?.textContent).toContain('Members not loaded');
     await show({ formsKnown: false });
     expect(links()[0].textContent).toContain('Forms not loaded');
     expect(links()[0].getAttribute('href')).toBe('/apps/a1/studio/data');

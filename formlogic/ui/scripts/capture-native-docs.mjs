@@ -16,17 +16,24 @@ const output = new URL('../public/images/docs/', import.meta.url);
 const readme = new URL('../../../docs/images/', import.meta.url);
 await mkdir(output, { recursive: true });
 await mkdir(readme, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch();
+async function localContext(options) {
+  const context = await browser.newContext(options);
+  await context.route(/^https?:/, route => new URL(route.request().url()).origin === new URL(origin).origin
+    ? route.continue() : route.abort());
+  return context;
+}
 try {
   // 1088 x 1076: the dialog's picture is then 1024 x 970, the size the Records picture has.
-  const context = await browser.newContext({ baseURL: origin, viewport: { width: 1088, height: 1076 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
+  const context = await localContext({ baseURL: origin, viewport: { width: 1088, height: 1076 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
   const login = await context.request.post('/api/auth/login', { headers: sessionJsonHeaders(origin), data: { email: process.env.FORMLOGIC_REVIEW_EMAIL || 'admin@formlogic.local', password: process.env.FORMLOGIC_REVIEW_PASSWORD } });
   assert(login.ok(), 'The review account must be available.');
-  const headers = { 'X-CSRF-Token': (await context.cookies()).find(cookie => cookie.name === 'formlogic_csrf').value };
+  const headers = { ...sessionJsonHeaders(origin), 'X-CSRF-Token': (await context.cookies()).find(cookie => cookie.name === 'formlogic_csrf').value };
   const apps = (await (await context.request.get('/api/apps')).json()).apps;
-  let app = apps.find(app => app.slug === 'documentation-service-desk');
+  const slug = process.env.FORMLOGIC_REVIEW_SLUG || 'documentation-service-desk';
+  let app = apps.find(app => app.slug === slug);
   if (!app) {
-    const created = await context.request.post('/api/apps', { headers, data: { name: 'Service desk · documentation demo', slug: 'documentation-service-desk' } });
+    const created = await context.request.post('/api/apps', { headers, data: { name: 'Service desk · documentation demo', slug } });
     assert(created.ok(), await created.text()); app = (await created.json()).app;
   }
   const project = JSON.parse(await readFile(new URL('../../backend/resources/native-app-starter.json', import.meta.url), 'utf8'));
@@ -84,7 +91,7 @@ function saveItem() {
   // Source. The file list stands beside the editor once the dialog is 1024 px wide; under that it
   // is stacked over it. The two pictures keep the 896 x 990 they have always had, so the dialog is
   // drawn 1024 wide at seven eighths of its size.
-  const source = await browser.newContext({ baseURL: origin, storageState: await context.storageState(), viewport: { width: 1088, height: 1255 }, deviceScaleFactor: 0.875, reducedMotion: 'reduce', serviceWorkers: 'block' });
+  const source = await localContext({ baseURL: origin, storageState: await context.storageState(), viewport: { width: 1088, height: 1255 }, deviceScaleFactor: 0.875, reducedMotion: 'reduce', serviceWorkers: 'block' });
   const files = await openHosting(source);
   await files.getByRole('navigation', { name: 'Project files' }).getByRole('button', { name: /main\.logic$/ }).click();
   await expect(files.locator('.view-lines')).toContainText('createItem');
@@ -114,19 +121,19 @@ function saveItem() {
   await capture(await openEditor(hosting), 'native-record-editor.jpg');
   // The phone's picture is taken on a phone from the start: a window narrowed with the editor
   // open leaves the row's sheet drawn over it.
-  const phone = await browser.newContext({ baseURL: origin, storageState: await context.storageState(), viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
+  const phone = await localContext({ baseURL: origin, storageState: await context.storageState(), viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
   const small = await openEditor(await openRecords(phone));
   assert(await small.evaluate(element => element.scrollWidth <= element.clientWidth + 1));
   await capture(small, 'native-record-editor-mobile.jpg');
   await phone.close();
-  // The same app's App Studio: the Overview's guide, each step with what the app has of it.
-  const wide = await browser.newContext({ baseURL: origin, storageState: await context.storageState(), viewport: { width: 1440, height: 1100 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
+  // The same app's App Studio: the six links in the Overview's App contents section.
+  const wide = await localContext({ baseURL: origin, storageState: await context.storageState(), viewport: { width: 1440, height: 1100 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
   const studio = await wide.newPage();
   studio.on('pageerror', error => errors.push(error.message));
   await studio.goto(`/apps/${app.id}/studio/plan`);
-  const guide = studio.getByRole('region', { name: 'Build your app in five steps', exact: true });
-  await expect(guide.getByRole('listitem')).toHaveCount(5);
-  await expect(guide).toContainText('Only you so far');
+  const guide = studio.getByRole('region', { name: 'App contents', exact: true });
+  await expect(guide.getByRole('listitem')).toHaveCount(6);
+  await expect(guide).toContainText('Only you');
   await capture(guide, 'app-studio-steps.jpg', false);
   await wide.close();
   assert.deepEqual(errors, []);

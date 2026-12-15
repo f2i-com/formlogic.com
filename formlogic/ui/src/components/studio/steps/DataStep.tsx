@@ -118,7 +118,9 @@ export function DataStep({
   const addFormToApp = useAppStore((s) => s.addFormToApp);
   const isDemo = useAuthStore((s) => !!s.user?.isDemo);
   const isPrivateDefault = app.settings?.defaultFormPrivacy === 'private';
-  const [selectedFormId, setSelectedFormId] = useState<string | null>(null);
+  // An overview suggestion can link directly to the first form that still
+  // needs fields. The selection below still checks membership in this app.
+  const [selectedFormId, setSelectedFormId] = useState<string | null>(() => searchParams.get('form'));
   const [formSearch, setFormSearch] = useState('');
   const matchingForms = appForms.filter(af =>
     [af.displayName, formsById[af.formId]?.title, af.formId].some(value =>

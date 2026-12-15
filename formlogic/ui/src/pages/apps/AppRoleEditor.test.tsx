@@ -85,6 +85,26 @@ describe('role permission loading', () => {
     await act(async () => button!.click());
   }
 
+  it('selects a single search result from the keyboard without saving permissions', async () => {
+    mocks.store.fetchRoles.mockResolvedValue(['Owner', 'Admin', 'Staff', 'Guest', 'Sales', 'Contractor'].map(name => ({
+      id: name.toLowerCase(), name, isSystem: name === 'Owner', appId: 'app',
+    })));
+    mocks.getPermissions.mockResolvedValue({ data: { permissions: [] } });
+    await mount();
+    const toggle = container.querySelector<HTMLButtonElement>('button[aria-controls="app-role-list"]')!;
+    await act(async () => toggle.click());
+    const search = container.querySelector<HTMLInputElement>('[aria-label="Search roles"]')!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(search, '  CONTRACT ');
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await act(async () => { search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); });
+    expect(container.querySelector('button[aria-current="true"]')?.textContent).toBe('Contractor');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(toggle);
+    expect(mocks.savePermissions).not.toHaveBeenCalled();
+  });
+
   it('removes the prior role matrix immediately and keeps save disabled on an unread role', async () => {
     const alpha = deferred<PermissionsReply>();
     const beta = deferred<PermissionsReply>();

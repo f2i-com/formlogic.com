@@ -4,6 +4,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { useFormStore } from '../../stores/formStore';
 import { useUIStore } from '../../stores/uiStore';
 import { workspaceTools } from '../layout/workspaceTools';
+import { useWorkspaceSearch } from '../layout/workspaceSearchAction';
 import { toast } from '../../stores/toastStore';
 import { cn } from '../../lib/utils';
 import { useSignOutWithUnsentCheck } from './useSignOutWithUnsentCheck';
@@ -19,6 +20,7 @@ import {
   Sun,
   Moon,
   ShieldCheck,
+  Search,
 } from 'lucide-react';
 
 interface UserMenuProps {
@@ -28,6 +30,7 @@ interface UserMenuProps {
 
 export function UserMenu({ onOpenAuth, dockEdge }: UserMenuProps) {
   const navigate = useNavigate();
+  const openSearch = useWorkspaceSearch();
   const [isOpen, setIsOpen] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -238,6 +241,15 @@ export function UserMenu({ onOpenAuth, dockEdge }: UserMenuProps) {
             </div>
           </div>
 
+          {openSearch && (
+            <button type="button" className={cn(row, !dockEdge && 'md:hidden')} onClick={() => {
+              close();
+              trigger.current?.focus();
+              openSearch();
+            }}>
+              <Search className="size-4" aria-hidden="true" />Search workspace
+            </button>
+          )}
           <nav aria-label="More tools" className="border-b border-slate-200 py-1.5 dark:border-slate-700 md:hidden">
             {workspaceTools(!!user.isDemo).map(({ path, icon: Icon, label }) =>
               <NavLink key={path} to={path} className={navRow} onClick={close}><Icon className="size-4" aria-hidden="true" />{label}</NavLink>)}

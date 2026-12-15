@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { BadgeCheck, Gauge, Heart, Minus, Plus, Loader2, Info, Sparkles } from 'lucide-react';
+import { ArrowRight, CalendarDays, Cloud, Gauge, Heart, Minus, Plus, Loader2, Info, Sparkles } from 'lucide-react';
 import { api, DEFAULT_PLATFORM_PLANS, type AiUsageInfo, type BillingStatus } from '../lib/api';
 import { parseServerDate } from '../lib/utils';
 import { toast } from '../stores/toastStore';
@@ -9,8 +9,10 @@ import { Header } from '../components/layout/Header';
 import { PageBody } from '../components/layout/PageBody';
 import { Panel } from '../components/ui/Panel';
 import { loadPayPalSdk } from '../lib/paypalSdk';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export function Billing() {
+  useDocumentTitle('Your plan');
   const [status, setStatus] = useState<BillingStatus | null>(null);
   const [loading, setLoading] = useState(true);
   // Site AI usage (Phase 2): undefined = still loading, null = not tracked on this instance.
@@ -125,7 +127,7 @@ export function Billing() {
       <div className="min-h-screen">
         <Header title="Your plan" />
         <PageBody>
-          <p className="flex items-center gap-2.5 py-2 text-sm text-gray-500 dark:text-slate-400"><Loader2 className="h-5 w-5 animate-spin text-primary-500" aria-hidden="true" />Loading your plan…</p>
+          <p role="status" className="flex items-center gap-2.5 py-2 text-sm text-gray-500 dark:text-slate-400"><Loader2 className="h-5 w-5 animate-spin text-primary-500" aria-hidden="true" />Loading your plan…</p>
         </PageBody>
       </div>
     );
@@ -141,7 +143,7 @@ export function Billing() {
           <div className="flex max-w-2xl items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800/50 dark:bg-amber-900/20">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
             <div className="min-w-0">
-              <p className="text-sm font-medium text-gray-900 dark:text-white">Couldn't load billing</p>
+              <p role="alert" className="text-sm font-medium text-gray-900 dark:text-white">Couldn't load billing</p>
               <p className="mt-0.5 text-sm text-gray-600 dark:text-slate-300">{error}</p>
               <button type="button" onClick={reload} className="mt-3 inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-500 max-sm:min-h-11">Try again</button>
             </div>
@@ -157,24 +159,33 @@ export function Billing() {
   return (
     <div className="min-h-screen">
       <Header title="Your plan" />
-      <PageBody>
-      <p className="text-sm text-gray-500 dark:text-slate-400">FormLogic is free. Bring your own AI, or use the visual builders without AI.</p>
-
-      {/* The plan first, then what else this site shows beside it (usage, the paid plan): side by
-          side with room for them, one under the other on a phone. */}
-      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-      <Panel
-        title={`${plans.freeName} workspace`}
-        icon={<BadgeCheck className="h-4 w-4 text-green-600 dark:text-green-400" />}
-        className="border-green-300/70 bg-green-50/60 dark:border-green-500/30 dark:bg-green-500/[0.07]"
-      >
-        <div className="space-y-3">
-          <p className="text-sm text-gray-600 dark:text-slate-300">{plans.freeDescription}</p>
-          <Link to="/connect-ai" className="inline-flex min-h-9 items-center rounded-lg bg-primary-600 px-4 text-sm font-medium text-primary-foreground hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:hover:bg-primary-500 dark:focus-visible:ring-offset-slate-950 max-sm:min-h-11">Set up your AI</Link>
-          {!status?.paypalEnabled && <p className="text-xs leading-5 text-gray-500 dark:text-slate-400">Payments are currently disabled. No card is needed.</p>}
-          {cloudUntilLabel && <p className="text-xs leading-5 text-gray-500 dark:text-slate-400">Your existing account credit is recorded through {cloudUntilLabel}. Free access continues after this date.</p>}
-        </div>
-      </Panel>
+      <PageBody className="@container/plan">
+        <section aria-labelledby="workspace-plan" className="flex flex-col gap-5 rounded-2xl border border-gray-200 bg-white bg-linear-to-br from-primary-500/10 to-transparent p-5 shadow-sm @xl/plan:p-7 @3xl/plan:flex-row @3xl/plan:items-center @3xl/plan:justify-between dark:border-slate-700 dark:bg-slate-900">
+          <div className="min-w-0 max-w-2xl">
+            <div className="flex items-center gap-3">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-primary-700 shadow-sm dark:bg-primary-500/20 dark:text-primary-300">
+                <Cloud className="size-6" aria-hidden="true" />
+              </span>
+              <h2 id="workspace-plan" className="text-xl font-semibold tracking-tight text-gray-950 @xl/plan:text-2xl dark:text-white">{plans.freeName} workspace</h2>
+            </div>
+            <p className="mt-4 text-sm leading-6 text-gray-700 dark:text-slate-300">{plans.freeDescription}</p>
+            {!status?.paypalEnabled && <p className="mt-1 text-sm leading-6 text-gray-600 dark:text-slate-400">Payments are currently disabled. You can use the visual builders without AI.</p>}
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+              <Link to="/connect-ai" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-medium text-primary-foreground hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:hover:bg-primary-500">
+                Set up your AI <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link to="/settings#profile" className="inline-flex min-h-11 items-center rounded-md text-sm font-medium text-primary-700 hover:underline dark:text-primary-300">Account settings</Link>
+            </div>
+          </div>
+          {cloudUntilLabel && (
+            <div className="border-t border-slate-200 pt-5 @3xl/plan:w-72 @3xl/plan:shrink-0 @3xl/plan:border-t-0 @3xl/plan:border-l @3xl/plan:pt-0 @3xl/plan:pl-6 dark:border-slate-700">
+              <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-300"><CalendarDays className="size-4" aria-hidden="true" />Account credit through</p>
+              <p className="mt-1 text-lg font-semibold text-gray-950 dark:text-white">{cloudUntilLabel}</p>
+              <p className="mt-1 text-sm leading-6 text-gray-600 dark:text-slate-400">Free access continues after this date.</p>
+            </div>
+          )}
+        </section>
+      <div className="mt-5 grid items-start gap-4 @3xl/plan:grid-cols-2 @3xl/plan:grid-rows-[auto_1fr]">
 
       {/* Plan usage (only when the hosted instance enforces limits) */}
       {status?.usage?.enforced && (
@@ -202,13 +213,14 @@ export function Billing() {
       {status?.paypalEnabled && (
       <Panel
         title={status?.plans?.paidName ?? 'Supporter'}
+        className={status.usage?.enforced && status.plans?.siteAiEnabled ? '@3xl/plan:col-start-2 @3xl/plan:row-span-2 @3xl/plan:row-start-1' : undefined}
         icon={<Heart className="h-4 w-4" />}
         actions={<span className="whitespace-nowrap"><span className="text-lg font-semibold tabular-nums text-gray-900 dark:text-white">{fmt(price)}</span><span className="text-xs text-gray-500 dark:text-slate-400"> / 30 days</span></span>}
       >
-        <p className="mb-4 text-sm text-gray-500 dark:text-slate-400">{status?.plans?.paidDescription} Optional prepaid support: {fmt(price)} USD per 30 days, with no auto-renewal. AI provider charges are separate.</p>
+        <p className="mb-4 text-sm leading-6 text-gray-600 dark:text-slate-300">{status?.plans?.paidDescription} Prepay in {currency} for 30 days at a time. AI provider charges are separate.</p>
 
         {/* Quantity stepper */}
-        <div className="mb-3 flex items-center justify-between gap-4 rounded-xl bg-gray-50 px-3 py-2 dark:bg-slate-800/60">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-gray-50 px-3 py-2 dark:bg-slate-800/60">
           <span className="text-sm font-medium text-gray-700 dark:text-slate-300">30-day periods</span>
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => setMonths((m) => Math.max(1, m - 1))} disabled={months <= 1}
@@ -223,7 +235,7 @@ export function Billing() {
           </div>
         </div>
 
-        <div className="mb-4 flex items-baseline justify-between px-3">
+        <div aria-live="polite" aria-atomic="true" className="mb-4 flex flex-wrap items-baseline justify-between gap-1 px-3">
           <span className="text-sm text-gray-500 dark:text-slate-400">Total ({months * 30} days)</span>
           <span className="text-lg font-semibold tabular-nums text-gray-900 dark:text-white">{fmt(parseFloat(total))}</span>
         </div>
@@ -233,30 +245,27 @@ export function Billing() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/20 p-3">
             <p className="min-w-0 flex-1 basis-48 text-sm text-amber-800 dark:text-amber-300">A payment was approved but not confirmed. Re-confirm it — you won't be charged again.</p>
             <button type="button" onClick={retryCapture} disabled={capturing}
-              className="shrink-0 inline-flex min-h-9 items-center gap-2 px-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium disabled:opacity-60 cursor-pointer transition-colors max-sm:min-h-11">
+              className="shrink-0 inline-flex min-h-9 items-center gap-2 px-3 rounded-lg bg-amber-800 hover:bg-amber-900 text-white text-sm font-medium disabled:opacity-60 cursor-pointer transition-colors max-sm:min-h-11">
               {capturing ? <Loader2 className="h-4 w-4 animate-spin" /> : null}Confirm payment
             </button>
           </div>
         )}
 
         {/* Payment */}
-        {status?.paypalEnabled ? (
-          paypalError ? (
-            <div className="flex items-start gap-3 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/20 p-3">
-              <Info className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-              <p className="text-sm text-amber-800 dark:text-amber-300">PayPal couldn't load — check your connection or any ad/script blocker, then refresh the page to try again.</p>
-            </div>
-          ) : (
+        {!status.paypalClientId ? (
+          <p role="status" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-900/20 dark:text-amber-300">
+            Payments are unavailable until the site administrator finishes setting up PayPal.
+          </p>
+        ) : paypalError ? (
+          <div role="alert" className="flex items-start gap-3 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/20 p-3">
+            <Info className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-sm text-amber-800 dark:text-amber-300">PayPal couldn't load. Check your connection and browser settings, then refresh the page.</p>
+          </div>
+        ) : (
           <>
             {!paypalReady && <div className="flex items-center py-3 text-sm text-gray-500 dark:text-slate-400"><Loader2 className="h-4 w-4 animate-spin mr-2" /> Loading PayPal…</div>}
             <div id="fl-paypal-buttons" />
           </>
-          )
-        ) : (
-          <div className="flex items-start gap-3 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/20 p-3">
-            <Info className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-            <p className="text-sm text-amber-800 dark:text-amber-300">Cloud billing isn't configured on this instance yet. Set your PayPal credentials in the backend <code className="font-mono text-xs bg-amber-100 dark:bg-amber-900/40 px-1 rounded">.env</code> to enable purchases.</p>
-          </div>
         )}
 
         <p className="mt-3 text-xs leading-5 text-gray-500 dark:text-slate-400">
@@ -282,14 +291,16 @@ function UsageBar({ label, used, limit, format }: { label: string; used: number;
   const near = pct >= 90;
   return (
     <div>
-      <div className="flex items-center justify-between text-sm mb-1.5">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2 text-sm">
         <span className="text-gray-600 dark:text-slate-300">{label}</span>
-        <span className="fl-mono text-xs text-gray-500 dark:text-slate-400">
+        <span className="fl-mono text-xs text-gray-600 dark:text-slate-300">
           {format(used)}{limit !== null ? ` / ${format(limit)}` : ''}
         </span>
       </div>
       {limit !== null && (
-        <div className="h-1.5 rounded-full bg-gray-100 dark:bg-slate-800 overflow-hidden">
+        <div role="meter" aria-label={label} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}
+          aria-valuetext={`${format(used)} of ${format(limit)}`}
+          className="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-slate-800">
           <div className={`h-full rounded-full ${near ? 'bg-amber-500' : 'bg-primary-500'}`} style={{ width: `${pct}%` }} />
         </div>
       )}

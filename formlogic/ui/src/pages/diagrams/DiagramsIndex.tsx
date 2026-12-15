@@ -9,7 +9,7 @@
 // is no room for columns.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Map as MapIcon, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, FileText, Mail, Workflow, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { toast } from '../../stores/toastStore';
 import { cn, parseServerDate } from '../../lib/utils';
@@ -122,13 +122,9 @@ export default function DiagramsIndex() {
 
       <PageBody>
         <div className="@container/list space-y-3">
-          <p className="text-sm text-gray-500 dark:text-slate-400">
-            Sketch what you're building — forms, flows, and what triggers what — before it exists.
-          </p>
-          {api.isDemoMode() && (
-            <p className="text-xs leading-5 text-gray-500 dark:text-slate-400">
-              Demo diagrams stay in this browser — nothing is saved to the server. Sign up free to keep
-              them and turn a diagram into a real app.
+          {diagrams.length > 0 && api.isDemoMode() && (
+            <p className="text-sm leading-5 text-gray-600 dark:text-slate-400">
+              Demo diagrams are saved in this browser only.
             </p>
           )}
 
@@ -161,15 +157,30 @@ export default function DiagramsIndex() {
               onRetry={() => { setLoadError(null); setLoading(true); setReloadToken((n) => n + 1); }}
             />
           ) : diagrams.length === 0 ? (
-            // No diagrams: one line where the list would be, with the way to start one.
-            <p className={cn(LIST_BOX, 'flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 text-sm text-gray-500 dark:text-slate-400')}>
-              <span className="flex items-center gap-2">
-                <MapIcon className="h-4 w-4 flex-none" aria-hidden="true" />No diagrams yet.
-              </span>
-              <Button size="sm" variant="secondary" onClick={() => navigate('/diagrams/new')} leftIcon={<Plus className="h-4 w-4 text-primary-600 dark:text-primary-400" />}>
+            <section className={cn(LIST_BOX, 'flex flex-col items-center px-4 pb-8 text-center sm:pb-10')}>
+              <div aria-hidden="true" className="mb-5 flex w-full items-center justify-center gap-1 py-10 [background-image:radial-gradient(var(--color-slate-300)_1px,transparent_1px)] [background-size:16px_16px] sm:gap-4 dark:[background-image:radial-gradient(var(--color-slate-700)_1px,transparent_1px)]">
+                {[
+                  { label: 'Request', Icon: FileText, color: 'text-primary-700 dark:text-primary-300' },
+                  { label: 'Review', Icon: Workflow, color: 'text-amber-700 dark:text-amber-300' },
+                  { label: 'Reply', Icon: Mail, color: 'text-teal-700 dark:text-teal-300' },
+                ].map(({ label, Icon, color }, i) => (
+                  <div key={label} className="flex items-center gap-1 sm:gap-4">
+                    {i > 0 && <ArrowRight className="size-4 text-slate-500 sm:size-6 dark:text-slate-400" />}
+                    <div className="flex w-[4.25rem] flex-col items-center gap-2 rounded-xl border border-slate-200 bg-white py-4 text-xs font-medium text-slate-800 shadow-sm sm:w-32 sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+                      <Icon className={cn('size-5 sm:size-6', color)} />{label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">No diagrams yet</h2>
+              <p className="mt-2 mb-5 max-w-sm text-sm leading-6 text-slate-600 dark:text-slate-300">
+                Map out how a form starts a flow, who reviews it and what happens next.
+              </p>
+              <Button onClick={() => navigate('/diagrams/new')} leftIcon={<Plus className="size-4" />}>
                 Start a diagram
               </Button>
-            </p>
+              {api.isDemoMode() && <p className="mt-4 text-xs text-slate-600 dark:text-slate-400">Demo diagrams are saved in this browser only.</p>}
+            </section>
           ) : filtered.length === 0 ? (
             <p className={cn(LIST_BOX, 'flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 text-sm text-gray-500 dark:text-slate-400')}>
               <span className="[overflow-wrap:anywhere]">No diagrams match &ldquo;{query.trim()}&rdquo;.</span>

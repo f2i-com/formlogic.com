@@ -19,18 +19,19 @@ import type { AppFormPrivacyDefault, AppKind } from '../../types/app';
 import { SoftnCreateForm } from './SoftnCreateForm';
 import { SiteCreateForm } from '../../components/apps/SiteCreateForm';
 import { WebAppStarter } from './WebAppStarter';
+import type { WebStarterTemplate } from '../../lib/softnApps';
 import { CreateAppChat } from './CreateAppChat';
 
 type Build = 'web' | 'forms' | 'upload';
 const builds = [
-  { type: 'web', label: 'Web app', mobileLabel: 'Web app', hint: 'JavaScript, React or Vue', icon: AppWindow },
-  { type: 'forms', label: 'Forms app', mobileLabel: 'Forms', hint: 'Forms, CRUD & live charts', icon: ClipboardList },
-  { type: 'upload', label: 'Upload ZIP / SoftN', mobileLabel: 'Upload', hint: 'SoftN, PHP, Rust, JS or static', icon: FileUp },
+  { type: 'web', label: 'Web app', mobileLabel: 'Web app', hint: 'Choose a framework', icon: AppWindow },
+  { type: 'forms', label: 'Forms app', mobileLabel: 'Forms', hint: 'Collect and manage data', icon: ClipboardList },
+  { type: 'upload', label: 'Upload ZIP / SoftN', mobileLabel: 'Upload', hint: 'Bring an existing project', icon: FileUp },
 ] as const;
 const headings = {
   web: ['Start with a web app', 'Choose a framework and open a working starter in your editor.'],
-  forms: ['Create a forms app', 'Name your app, then design the first form people will fill out.'],
-  upload: ['Upload a SoftN or web app ZIP', 'Upload a .softn or .zip project (including PHP, Rust, JS, Python, or static builds) — with optional shared database linking.'],
+  forms: ['Create a forms app', 'Name your app, then design your first form or open the workspace.'],
+  upload: ['Upload a SoftN or web app ZIP', 'Choose a .softn or .zip project. You can link a shared database before creating your app.'],
 };
 
 export function AppCreateStart() {
@@ -47,6 +48,9 @@ export function AppCreateStart() {
   const showChat = aiReady && !isDemo && (requested === 'chat' || (!requested && !manualStarted));
   const [rechecking, setRechecking] = useState(false);
   const [name, setName] = useState('');
+  // Keep each method's draft in memory while exploring the other ways to start.
+  const [webName, setWebName] = useState('');
+  const [framework, setFramework] = useState<WebStarterTemplate>('javascript');
   const [description, setDescription] = useState('');
   const [formPrivacy, setFormPrivacy] = useState<AppFormPrivacyDefault>('plain');
   const [creating, setCreating] = useState(false);
@@ -147,35 +151,54 @@ export function AppCreateStart() {
         title="Create app"
         back={{ onClick: () => navigate('/apps'), label: 'Back to apps' }}
       />
-      {showChat ? <CreateAppChat prefs={ai?.prefs} /> : <div className="@container/create mx-auto w-full max-w-5xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6"
+      {showChat ? <CreateAppChat prefs={ai?.prefs} /> : <div className="@container/create mx-auto w-full max-w-4xl px-4 pb-24 pt-4 sm:px-6 sm:pt-6"
         onPointerDownCapture={() => { if (!requested && !ai) setManualStarted(true); }}
         onKeyDownCapture={() => { if (!requested && !ai) setManualStarted(true); }}>
-        <div className="grid items-start gap-3 @3xl/create:grid-cols-[12rem_minmax(0,1fr)] @3xl/create:gap-6">
-        <nav aria-label="App creation methods" className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-900/70 @3xl/create:grid-cols-1 @3xl/create:gap-1.5 @3xl/create:border-0 @3xl/create:bg-transparent @3xl/create:p-0 @3xl/create:dark:bg-transparent">
+        <div className="grid items-start gap-3 @xl/create:gap-4">
+        <nav aria-label="App creation methods" className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-900/70 @xl/create:gap-3 @xl/create:border-0 @xl/create:bg-transparent @xl/create:p-0 @xl/create:dark:bg-transparent"
+          onKeyDown={event => {
+            if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+            const links = Array.from(event.currentTarget.querySelectorAll('a'));
+            const index = links.indexOf(event.target as HTMLAnchorElement);
+            let next;
+            switch (event.key) {
+              case 'ArrowRight': next = links[index + 1] ?? links[0]; break;
+              case 'ArrowLeft': next = links[index - 1] ?? links.at(-1); break;
+              case 'Home': next = links[0]; break;
+              case 'End': next = links.at(-1); break;
+              default: return;
+            }
+            event.preventDefault();
+            next?.focus();
+          }}>
           {builds.map(({type, label, mobileLabel, hint, icon: Icon}) => <Link key={type} to={`?type=${type}`} replace preventScrollReset
+            aria-label={label}
             aria-current={build === type ? 'page' : undefined}
-            className={cn('flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-transparent px-2 text-xs @md/create:text-sm focus-visible:outline-2 focus-visible:outline-primary-500 @3xl/create:justify-start @3xl/create:gap-3 @3xl/create:px-3 @3xl/create:py-3', build === type
-              ? 'border-slate-200 bg-white text-primary-800 shadow-sm dark:border-primary-500/40 dark:bg-primary-500/10 dark:text-primary-200'
-              : 'text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800')}>
-            <Icon className="size-4 shrink-0" aria-hidden="true" />
+            className={cn('group flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-1 text-xs transition-colors @md/create:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 @xl/create:justify-start @xl/create:gap-2.5 @xl/create:rounded-xl @xl/create:px-3 @xl/create:py-4 @3xl/create:px-4', build === type
+              ? 'border-primary-300 bg-white text-primary-800 shadow-sm dark:border-primary-400/70 dark:bg-primary-500/15 dark:text-primary-200 @xl/create:bg-primary-50 @xl/create:ring-1 @xl/create:ring-primary-500/20'
+              : 'border-transparent text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800 @xl/create:border-slate-200 @xl/create:bg-white @xl/create:hover:border-primary-300 @xl/create:dark:border-slate-700 @xl/create:dark:bg-slate-900 @xl/create:dark:hover:border-primary-400/60')}>
+            <span className="grid shrink-0 place-items-center rounded-lg @xl/create:size-9 @xl/create:bg-slate-100 @xl/create:group-aria-[current=page]:bg-primary-600 @xl/create:group-aria-[current=page]:text-white @xl/create:dark:bg-white/5">
+              <Icon className="size-4 @xl/create:size-5" aria-hidden="true" />
+            </span>
             <span className="min-w-0">
-              <span className="block truncate font-semibold @3xl/create:hidden">{mobileLabel}</span>
-              <span className="hidden font-semibold @3xl/create:block">{label}</span>
+              <span className="block font-semibold @xl/create:hidden">{mobileLabel}</span>
+              <span className="hidden text-sm font-semibold @xl/create:block">{label}</span>
               <span className="mt-0.5 hidden text-xs text-slate-600 dark:text-slate-400 @3xl/create:block">{hint}</span>
             </span>
           </Link>)}
         </nav>
         <section aria-labelledby="create-method-title" className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm @xl/create:p-6 dark:border-slate-700 dark:bg-slate-900">
-          <header className="mb-5">
-            <h2 id="create-method-title" className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">{headings[build][0]}</h2>
-            <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">{headings[build][1]}</p>
+          <header className="mb-4 @xl/create:mb-5" aria-live="polite">
+            <h2 id="create-method-title" className="text-xl font-semibold tracking-tight text-slate-950 dark:text-white @xl/create:text-2xl">{headings[build][0]}</h2>
+            <p className="mt-1 text-sm leading-5 text-slate-600 dark:text-slate-400">{headings[build][1]}</p>
           </header>
-          {isDemo && <p className="mb-4 rounded-xl bg-primary-50 p-3 text-sm text-primary-800 dark:bg-primary-500/10 dark:text-primary-200">
-            {build === 'forms' ? 'Demo projects are saved in this browser.' : 'Sign up to host a web app, or try a forms app in this browser.'}
+          {isDemo && <p className="mb-4 flex items-start gap-2 rounded-lg bg-primary-50 px-3 py-2 text-xs leading-5 text-primary-800 dark:bg-primary-500/10 dark:text-primary-200 @xl/create:text-sm">
+            <HardDrive className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            {build === 'forms' ? 'Demo projects are saved in this browser.' : <span>Sign up to host a web app, or <Link to="?type=forms" replace className="font-semibold underline underline-offset-2">try a forms app</Link> in this browser.</span>}
           </p>}
           {requested === 'site' ? <SiteCreateForm disabled={isDemo} /> : build === 'upload' ? <SoftnCreateForm disabled={isDemo} />
-            : build === 'web' ? <WebAppStarter disabled={isDemo} /> : <form className="space-y-5" onSubmit={event => { event.preventDefault(); void create('form'); }}>
-                <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_12rem]">
+            : build === 'web' ? <WebAppStarter disabled={isDemo} name={webName} setName={setWebName} framework={framework} setFramework={setFramework} /> : <form className="space-y-4 @xl/create:space-y-5" onSubmit={event => { event.preventDefault(); void create('form'); }}>
+                <div className="grid gap-4 @lg/create:grid-cols-[minmax(0,1fr)_12rem]">
                   <div>
                     <label htmlFor="new-app-name" className="mb-1.5 block text-xs font-semibold text-gray-600 dark:text-slate-300">
                       App name
@@ -194,7 +217,7 @@ export function AppCreateStart() {
                   <div>
                     <label htmlFor="new-app-kind" className="mb-1.5 block text-xs font-semibold text-gray-600 dark:text-slate-300">App type</label>
                     <select id="new-app-kind" value={appKind} onChange={event => setAppKind(event.target.value as AppKind)} disabled={creating}
-                      className="min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+                      className="min-h-[46px] w-full rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-900 focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white">
                       <option value="internal">Internal tool</option><option value="client">Client portal</option>
                       <option value="public">Public intake</option><option value="custom">Custom app</option>
                     </select>
@@ -223,7 +246,7 @@ export function AppCreateStart() {
                   </summary>
                 <fieldset className="border-t border-slate-200 p-3 dark:border-slate-700">
                   <legend className="sr-only">How should client data be protected?</legend>
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3 @xl/create:grid-cols-2">
                     <label
                       className={cn(
                         'relative flex cursor-pointer gap-3 rounded-xl border p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary-500',
@@ -301,17 +324,17 @@ export function AppCreateStart() {
                     support text and other standard questions. File uploads, camera and linked records require standard forms.
                   </p>
                 )}
-                <div className="flex flex-col gap-2 border-t border-slate-200 pt-4 @xl/create:flex-row @xl/create:items-center @xl/create:justify-end dark:border-slate-700">
-                  <Button type="submit" className="@xl/create:order-last" isLoading={creating && destination === 'form'} disabled={creating || !name.trim()} rightIcon={<ArrowRight className="h-4 w-4" />}>
+                <div className="flex flex-col gap-2 border-t border-slate-200 pt-4 @xl/create:flex-row @xl/create:items-center dark:border-slate-700">
+                  <Button type="submit" className="min-h-11" isLoading={creating && destination === 'form'} disabled={creating || !name.trim()} rightIcon={<ArrowRight className="h-4 w-4" />}>
                     Create and add a form
                   </Button>
-                  <Button type="button" variant="ghost" isLoading={creating && destination === 'studio'} disabled={creating || !name.trim()} onClick={() => void create('studio')}>
+                  <Button type="button" variant="outline" className="min-h-11" isLoading={creating && destination === 'studio'} disabled={creating || !name.trim()} onClick={() => void create('studio')}>
                     Create and open workspace
                   </Button>
                 </div>
               </form>}
         </section>
-        <div className="flex flex-wrap items-start justify-between gap-3 text-sm text-slate-600 @3xl/create:col-start-2 dark:text-slate-400">
+        <div className="flex flex-wrap items-start justify-between gap-3 text-sm text-slate-600 dark:text-slate-400">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/import" className="inline-flex min-h-10 items-center gap-2 font-medium text-primary-700 hover:underline dark:text-primary-300"><Database className="size-4" />Import from database</Link>
             <Link to="/packs" className="inline-flex min-h-10 items-center gap-2 hover:underline"><Package className="size-4" />Browse the Marketplace</Link>

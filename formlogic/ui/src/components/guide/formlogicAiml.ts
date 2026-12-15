@@ -191,17 +191,17 @@ function tourStopsForSection(section: GuideRouteSection): string {
     case 'landing':
       return `
       <stop target="hero">[wave] Welcome to FormLogic! Build a form, connect it to an app, and use the same data in charts and automations.</stop>
+      <stop target="platform">[nod] Choose a workspace preview to see how to build a form, review answers, explore trends or run an automation. Open a picture to zoom in.</stop>
       <stop target="preview">[nod] Add a job note in Field Ops, then switch to Shared SQLite or Charts to see what changed.</stop>
-      <stop target="live-demo">[thumbsup] Launch any of our live demos here! Each demo pairs a custom SoftN app with a full FormLogic Forms workspace sharing the exact same private SQLite sandbox.</stop>
+      <stop target="live-demo">[thumbsup] Pick an example to explore with sample data. Where both options are available, open the SoftN app or see the forms and charts behind it.</stop>
       <stop target="portable-apps">[smile] Build portable apps in SoftN, PHP, Rust, JavaScript, or Python — all wired straight into your forms, auth roles, and APIs.</stop>
-      <stop target="platform">[nod] Under the hood you get linked records, ZIPP sandboxed scripts, end-to-end encrypted forms, webhooks, API keys, and OAuth MCP for Claude and ChatGPT.</stop>
       <stop target="aokie">[wave] Meet Aokie — your local AI phone receptionist that answers calls, writes structured notes into forms, and triggers follow-up flows.</stop>
       <stop target="pricing">[thumbsup] Start free in the cloud or self-host the entire platform on your own PHP, MySQL, and Node server with zero per-seat lock-in.</stop>
       `;
     case 'form-builder':
       return `
       <stop target="builder-header">[wave] Up here is your form header: rename the form, pick a custom Lucide icon, check your save state, and see if this form is live-bound to a shared SQLite table.</stop>
-      <stop target="builder-palette">[nod] This left panel is your Field Palette! Click any of the 23 field types — from text, phone, and choices to linked records, calculated and hidden fields, file uploads, signatures, and GPS location.</stop>
+      <stop target="builder-palette">[nod] This left panel is your Field Palette! Choose one of the 24 field types — from text, phone, and choices to linked records, calculated and hidden fields, file uploads, signatures, and GPS location.</stop>
       <stop target="builder-canvas">[thumbsup] Here is your drag-and-drop canvas! Reorder questions smoothly, duplicate or delete fields, and use Undo or Redo anytime.</stop>
       <stop target="builder-properties">[smile] Selecting any field opens Field Settings on the right: configure labels, placeholders, validation rules, and conditional show-or-hide logic.</stop>
       <stop target="builder-toolbar">[cheerful] Finish up on the top toolbar: customize your Theme, design Custom Screens or Dashboards, write ZIPP Scripts, wire Flows, Preview, Share, and hit Publish!</stop>
@@ -393,7 +393,7 @@ ${tourStops}
   <category>
     <pattern># FIELD TYPE # | # FIELD TYPES # | # PALETTE # | # QUESTIONS # | # SIGNATURE # | # HIDDEN FIELD # | # LOCATION # | # GPS # | # FILE UPLOAD # | # PHONE FIELD #</pattern>
     <template>
-      <showcase target="builder-palette"/>[nod] FormLogic includes 23 field types for every workflow: Short and Long Text, Email, international E.164 Phone with country picker, Number, URL, Dropdown, Multiple Choice, Checkboxes, Rating, Scale, Date, Time, Date and Time, Linked Records, Calculated fields, Hidden fields, File Uploads, Signatures, GPS Location, plus Welcome, Statement, and Thank-You screens!
+      <showcase target="builder-palette"/>[nod] FormLogic includes 24 field types for every workflow: Short and Long Text, Email, international E.164 Phone with country picker, Number, URL, Dropdown, Multiple Choice, Checkboxes, Rating, Scale, Date, Time, Date and Time, Linked Records, Calculated fields, Hidden fields, File Uploads, Camera, Signatures, GPS Location, plus Welcome, Statement, and Thank-You screens!
       <reply>How do linked records work?</reply>
       <reply>How do calculated fields work?</reply>
       <reply>How do scripts and conditional logic work?</reply>

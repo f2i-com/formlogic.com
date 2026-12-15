@@ -27,27 +27,18 @@ async function startDemo(page: Page) {
 test.describe('demo flows (IndexedDB overlay, no server error)', () => {
   test('creating + editing a flow in the demo shows no error and persists locally', async ({ page }) => {
     test.setTimeout(120_000);
-    // Capture any error toast text (the read-only message would surface here).
-    page.on('console', () => {});
-
     await startDemo(page);
     await page.goto('/flows');
     await expect(page).toHaveURL(/\/flows/);
-
-    // Watch for the demo read-only error toast specifically.
-    page.on('domcontentloaded', () => {});
 
     // The page's two sections are links under its header; "Create a flow" holds the form.
     const newFlow = page.getByRole('navigation', { name: 'Automation workspace' }).getByRole('link', { name: 'Create a flow', exact: true });
     await expect(newFlow).toBeVisible({ timeout: 30_000 });
     await newFlow.click();
 
-    await expect(page.getByText(/new flow/i).first()).toBeVisible({ timeout: 15_000 });
-    const nameInput = page.getByLabel('Flow name');
-    if (await nameInput.isVisible().catch(() => false)) {
-      await nameInput.fill('Demo Local Flow');
-    }
-    await page.getByText('Blank flow', { exact: true }).first().click().catch(() => {});
+    await expect(page.getByRole('heading', { name: 'New flow', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: /Blank flow/ }).click();
+    await page.getByLabel('Flow name').fill('Demo Local Flow');
     await page.getByRole('button', { name: 'Create flow', exact: true }).click();
 
     // The editor canvas mounts — creation succeeded (would have errored against the server).

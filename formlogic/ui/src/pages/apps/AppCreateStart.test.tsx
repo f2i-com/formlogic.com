@@ -190,6 +190,30 @@ describe('Create app entry points', () => {
     expect(pathRef.current).toBe('/apps/app-private/web/edit');
   });
 
+  it('keeps the two drafts separate as the keyboard explores creation methods', async () => {
+    await renderPage('/apps/new?type=web');
+    const method = (type: string) => container.querySelector<HTMLAnchorElement>(`nav a[href*="type=${type}"]`)!;
+    const field = (id: string) => container.querySelector<HTMLInputElement>(`#${id}`)!;
+    await act(async () => {
+      setInput(field('softn-app-name'), 'Workshop portal');
+      container.querySelector<HTMLInputElement>('[name="framework"][value="vue"]')!.click();
+      method('web').focus();
+      method('web').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    });
+    expect(document.activeElement).toBe(method('forms'));
+    expect(method('web').getAttribute('aria-current')).toBe('page');
+    await act(async () => method('forms').click());
+    expect(field('new-app-name').value).toBe('');
+    await act(async () => setInput(field('new-app-name'), 'Workshop bookings'));
+    await act(async () => method('web').click());
+    expect(field('softn-app-name').value).toBe('Workshop portal');
+    expect(container.querySelector<HTMLInputElement>('[name="framework"]:checked')?.value).toBe('vue');
+    await act(async () => method('forms').click());
+    expect(field('new-app-name').value).toBe('Workshop bookings');
+    expect(mocks.createApp).not.toHaveBeenCalled();
+    expect(mocks.createStarter).not.toHaveBeenCalled();
+  });
+
   it('keeps a starter being named if the pending connection check finds AI', async () => {
     let finish!: (readiness: {ready: boolean}) => void;
     mocks.readiness.mockReturnValueOnce(new Promise(resolve => { finish = resolve; }));

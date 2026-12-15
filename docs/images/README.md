@@ -1,53 +1,97 @@
 # Product screenshots
 
-These are actual browser captures of the running FormLogic UI, not mockups. The latest
-refresh is 13 November 2026. Screenshots use fictional data and contain no customer
-records, phone numbers, transcripts, provider keys or account credentials.
+Refreshed 16 December 2026. Playwright captures the running FormLogic UI with fictional
+records. The source of those records varies by script. Only the last two scripts below
+require a review account.
 
-| Files | Capture and data source |
-|---|---|
-| `dashboard-desktop.jpg`, `dashboard-mobile.jpg` | Home, rendered with isolated fictional Alex Morgan / studio fixtures. Refreshed 13 November. |
-| `connect-ai-desktop.jpg` | The Connect your AI wizard with the same fixtures; no provider connected. Refreshed 13 November. |
-| `native-backend.jpg`, `native-screens.jpg` | The Source tab of Native app hosting: the project's files beside the editor, on the backend and on a page. |
-| `native-records.jpg` | The Records tab: the real SQLite database in the data manager, with three fictional service requests. |
-| `native-record-editor.jpg`, `native-record-editor-mobile.jpg` | Full-value editing on desktop and at a 390-pixel viewport. |
+Run the commands from `formlogic/ui` with the UI dependencies and Playwright Chromium
+installed. The examples use a local site on port 5192. Change the origin to match your
+server. Output paths beginning with `public/` are relative to `formlogic/ui`.
 
-## Reproduce
+## Home, forms, automation and the catalogue
 
-From `formlogic/ui`:
+Start the UI dev server or serve a local build. This capture works without the API.
 
 ```sh
-node scripts/capture-dashboard-preview.mjs
-FORMLOGIC_REVIEW_PASSWORD=… node scripts/capture-native-docs.mjs
-E2E_BASE_URL=http://127.0.0.1:<port of the built site> FORMLOGIC_REVIEW_PASSWORD=… node scripts/capture-hosted-apps.mjs
+PREVIEW_ORIGIN=http://127.0.0.1:5192 npm run capture:dashboard-preview
 ```
 
-Each opens `http://127.0.0.1:5173`, the dev server, unless told another address: with
-`PREVIEW_ORIGIN` for the first, `E2E_BASE_URL` for the other two.
+[`capture-dashboard-preview.mjs`](../../formlogic/ui/scripts/capture-dashboard-preview.mjs)
+intercepts API calls in isolated browser contexts, blocks other origins and rejects
+writes. The [studio fixture](../../formlogic/ui/scripts/capture-fixtures/studio.mjs)
+sets the clock to 15 December 2026 at 16:30 UTC so relative dates and charts stay
+consistent. Alex Morgan’s fictional studio has three apps and three forms.
 
-The dashboard script needs only the UI dev server. It intercepts API responses in an
-isolated browser context and blocks other origins. Its output is in
-`public/images/dashboard-demo/` and `public/images/docs/connect-ai.jpg`; the dark
-desktop/mobile captures and the wizard are also copied into this directory for the README.
+| Files in this directory | What the screenshots show |
+| --- | --- |
+| `dashboard-desktop.jpg`, `dashboard-mobile.jpg` | Home in dark mode. [Dashboard previews](../../formlogic/ui/public/images/dashboard-demo/README.md) include both themes. |
+| `connect-ai-desktop.jpg` | The first step of Connect your AI with no provider connected. |
+| `builder.png`, `public-form.png` | Editing **Customer enquiries** and answering its first question as a signed-out visitor. |
+| `responses.jpg`, `analytics.jpg`, `flows.jpg` | The same 48 enquiries, including 26 in the last seven days, and the five-step **Route new enquiries** flow. |
+| `marketplace-catalog.jpg` | The public `/packs` catalogue using the bundled starter listings. |
 
-The other two need a running local API and an account kept for these pictures: the isolated
-`admin@formlogic.local` review account, or the one `FORMLOGIC_REVIEW_EMAIL` names. Never use
-an account that holds real apps. They only accept localhost URLs.
+These files are 2× captures. Desktop Home and Connect AI use a 1440 × 1000 CSS
+viewport, mobile Home uses 390 × 1000, and the rest use 1440 × 900. The
+[website copies](../../formlogic/ui/public/images/docs/README.md) of the five form
+and automation views use 1× resolution. The script also writes seven 1× PNGs to
+`public/screenshots/`, including `form-fill.png` for the public form.
 
-The native capture creates or refreshes the draft `documentation-service-desk` project and
-seeds three fictional rows in that project's private database. It photographs dialogs and one
-panel of App Studio, never the sidebar. It does not publish the parent app, call an AI model,
-send a message, or change another project. It writes identical captures here and in
-`public/images/docs/` for the website, and `app-studio-steps.jpg` for the website only.
+## Site pages and demo apps
 
-The hosted-apps capture must run against the built site (`npm run build`, served with the
-API), because a hosted app's frame is not served by the dev server. It removes and remakes
-two apps of its own, from the fictional projects in `scripts/capture-fixtures/`: Pottery
-classes, a small built web app uploaded as a zip, which it publishes for anyone with the
-link; and Studio jobs, a SoftN app. It photographs the page beside the sidebar, never the
-sidebar. Its output is in `public/images/hosted-app/` (the landing page's figure) and
-`public/images/docs/` (`javascript-app-*.jpg`, `softn-*.jpg`).
+Serve a local build with its API and app runtime. Make sure the build includes the
+latest tour images before capturing the landing page. For `--examples` and
+`capture-product-examples.mjs`, use a **seeded local demo**. If it needs provisioning,
+run `php bin/provision-demo.php` from `formlogic/backend` against a disposable local
+database. This creates the demo accounts, publishes sample apps and seeds responses.
 
-The website's image version is maintained in `src/pages/Docs.tsx`. Open any documentation
-screenshot to see it at full size. Older images in this directory are retained for documents
-that still reference them; they are not presented as new captures.
+```sh
+PREVIEW_ORIGIN=http://127.0.0.1:5192 node scripts/capture-site-pages.mjs --landing --docs --doctor --examples
+E2E_BASE_URL=http://127.0.0.1:5192 node scripts/capture-product-examples.mjs
+```
+
+[`capture-site-pages.mjs`](../../formlogic/ui/scripts/capture-site-pages.mjs)
+accepts each flag independently. Omitting the flags captures all four groups at 1×.
+
+- `--landing` writes `landing.png` from the public homepage.
+- `--docs` writes `docs-desktop.png` and `docs-mobile.png` from the public documentation.
+- `--doctor` writes `doctor.png` using fictional administrator and health responses
+  so that the host’s configuration stays private.
+- `--examples` opens `/demo`, captures the **Site photo report** script editor and
+  saves eight sample dashboards in [`packs/`](packs/). It also writes
+  `public/screenshots/script-editor.png` and the Plumbing dashboard as
+  `public/screenshots/app-dashboard.png`.
+
+[`capture-product-examples.mjs`](../../formlogic/ui/scripts/capture-product-examples.mjs)
+saves 2× images. It uses browser fixtures for the **Studio CRM** database panel
+(`unified-sqlite-db.jpg`) and the seven-table **Property Maintenance** admin builder
+(`admin-crud-builder.jpg`). It opens the running Property Maintenance Marketplace
+sandbox (`marketplace-sandbox.jpg`), the embedded pottery demo (`pottery-live-home.jpg`)
+and the **GrillStack** demo dashboard (`app-runtime.png`). It copies the four JPEGs to
+`public/images/docs/`.
+
+## Native and hosted app captures
+
+**These scripts write to the local API.** Use an isolated review account that holds
+only disposable projects. Set `FORMLOGIC_REVIEW_PASSWORD` in the environment and
+`FORMLOGIC_REVIEW_EMAIL` for the account you created. The email defaults to
+`admin@formlogic.local`. Both scripts require localhost or 127.0.0.1.
+
+```sh
+E2E_BASE_URL=http://127.0.0.1:5192 node scripts/capture-native-docs.mjs
+E2E_BASE_URL=http://127.0.0.1:5192 node scripts/capture-hosted-apps.mjs
+```
+
+- [Native capture](../../formlogic/ui/scripts/capture-native-docs.mjs) needs the
+  native runtime. It creates or updates the draft `documentation-service-desk`
+  (override with `FORMLOGIC_REVIEW_SLUG`) and adds three fictional requests to its
+  SQLite database. The five `native-*.jpg` dialog crops show backend code, a page,
+  records and the desktop and mobile row editors. The website gets identical copies
+  plus `app-studio-steps.jpg`, the six links in **App contents**.
+- [Hosted capture](../../formlogic/ui/scripts/capture-hosted-apps.mjs) needs the
+  built site because the dev server cannot serve the hosted app frame. It deletes
+  and recreates the hosted apps named **Pottery classes** and **Studio jobs** using
+  [sample projects](../../formlogic/ui/scripts/capture-fixtures/). It publishes
+  Pottery classes for anyone with the link on that local server. It writes the
+  JavaScript upload, visitor, SoftN workspace and source editor images to
+  `public/images/docs/` and both themes at desktop and phone sizes to
+  `public/images/hosted-app/`.

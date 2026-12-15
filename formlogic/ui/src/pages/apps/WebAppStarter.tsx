@@ -14,10 +14,14 @@ const frameworks = [
   { value: 'vue', name: 'Vue', file: 'App.vue', color: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300' },
 ] as const;
 
-export function WebAppStarter({ disabled }: { disabled: boolean }) {
+export function WebAppStarter({ disabled, name, setName, framework, setFramework }: {
+  disabled: boolean;
+  name: string;
+  setName: (name: string) => void;
+  framework: WebStarterTemplate;
+  setFramework: (framework: WebStarterTemplate) => void;
+}) {
   const navigate = useNavigate();
-  const [framework, setFramework] = useState<WebStarterTemplate>('javascript');
-  const [name, setName] = useState('');
   const [opening, setOpening] = useState<'studio' | 'builder' | null>(null);
   const [error, setError] = useState('');
   const lock = useRef(false);
@@ -47,17 +51,17 @@ export function WebAppStarter({ disabled }: { disabled: boolean }) {
   return <form onSubmit={event => { event.preventDefault(); void open('studio'); }} className="space-y-6">
     <fieldset disabled={disabled || !!opening}>
       <legend className="mb-2 text-sm font-semibold text-slate-800 dark:text-slate-200">Framework</legend>
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+      <div className="grid grid-cols-3 gap-2 @lg/create:gap-3">
         {frameworks.map(item => {
           const active = framework === item.value;
-          return <label key={item.value} className={cn('relative flex min-w-0 cursor-pointer flex-col items-start rounded-xl border p-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary-500 sm:p-4',
+          return <label key={item.value} className={cn('relative flex min-w-0 cursor-pointer flex-col items-start rounded-xl border p-2 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary-500 @lg/create:p-4',
             active ? 'border-primary-500 bg-primary-50/65 ring-1 ring-primary-500 dark:bg-primary-500/10' : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800')}>
             <input type="radio" name="framework" aria-label={item.name} value={item.value} checked={active} onChange={() => setFramework(item.value)} className="absolute inset-0 z-10 m-0 size-full cursor-pointer opacity-0" />
             <span aria-hidden="true" className={cn('mb-3 grid size-9 place-items-center rounded-lg font-mono text-base font-bold', item.color)}>
               {item.value === 'react' ? <Atom className="size-5" /> : item.value === 'vue' ? 'V' : 'JS'}
             </span>
-            <span className="text-sm font-semibold text-slate-900 dark:text-white">{item.name}</span>
-            <code className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{item.file}</code>
+            <span className="text-xs font-semibold text-slate-900 dark:text-white @sm/create:text-sm">{item.name}</span>
+            <code className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 @sm/create:text-xs">{item.file}</code>
             {active && <Check aria-hidden="true" className="absolute right-2 top-2 size-4 text-primary-700 dark:text-primary-300" />}
           </label>;
         })}

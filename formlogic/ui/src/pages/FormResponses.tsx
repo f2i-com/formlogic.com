@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useCurrentTime } from '../hooks/useCurrentTime';
-import { useFloatingPopover } from '../hooks/useFloatingPopover';
+import { useResponseExportMenu } from '../components/responses/useResponseExportMenu';
 import { useParams, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { LinkedRecordChips } from '../components/responses/recordDisplay';
 import { renderEditField } from '../components/responses/renderEditField';
@@ -13,6 +13,7 @@ import { useAccountTimezone, formatDateTimeInZone } from '../lib/timezone';
 import { useVaultStore } from '../stores/vaultStore';
 import {
   Search,
+  X,
   Trash2,
   Eye,
   Edit2,
@@ -42,7 +43,11 @@ import { Lock } from 'lucide-react';
 import { Header } from '../components/layout/Header';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent } from '../components/ui/Card';
-import { PageHeader } from '../components/ui/PageHeader';
+import { ResponseHeading, ResponseMetrics } from '../components/responses/ResponseOverview';
+import { ResponseFields } from '../components/responses/ResponseFields';
+import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
+import { allResponses, chartRanges, useResponseWorkspace, type Period } from '../components/responses/useResponseWorkspace';
+import { averageDuration, dayKey, formatDuration, previewOrder, responseDays } from '../components/responses/responseStats';
 import { Modal } from '../components/ui/Modal';
 import { Skeleton, ListRowSkeleton } from '../components/ui/Skeleton';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -176,29 +181,18 @@ function FormResponses() {
   const [isLoading, setIsLoading] = useState(true);
   // Distinguish "no responses" from "couldn't read them" — see LoadFailure.
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
+  const { view, change } = useResponseWorkspace();
+  const { searchQuery, statusFilter, period, sortField, sortDirection, fieldIds } = view;
   const [selectedResponse, setSelectedResponse] = useState<ResponseWithStatus | null>(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [editedAnswers, setEditedAnswers] = useState<Record<string, unknown>>({});
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [sortField, setSortField] = useState<'submittedAt' | 'completionTime'>('submittedAt');
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
   const [showEmbedModal, setShowEmbedModal] = useState(false);
   const [showCsvImport, setShowCsvImport] = useState(false);
-  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const { exportRef, exportMenuRef, exportMenuOpen, setExportMenuOpen, exportPopover } = useResponseExportMenu();
   const [isExporting, setIsExporting] = useState(false);
-  const exportRef = useRef<HTMLDivElement>(null);
-  const exportMenuRef = useRef<HTMLDivElement>(null);
-  const exportPopover = useFloatingPopover(exportMenuOpen, exportRef, {
-    width: 288,
-    estimatedHeight: 240,
-    maxHeight: 340,
-    align: 'right',
-  });
   // E2EE private-form state: 5000-row list cap info, unlock dialog, decrypted export progress.
   const [privateCapInfo, setPrivateCapInfo] = useState<{ shown: number } | null>(null);
   const [showUnlockDialog, setShowUnlockDialog] = useState(false);
@@ -347,30 +341,6 @@ function FormResponses() {
     setEditedAnswers({});
   }, []));
 
-  // Close the export menu on outside click / Escape (mirrors the Analytics export menu).
-  useEffect(() => {
-    if (!exportMenuOpen) return;
-    const onMouseDown = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (
-        (exportRef.current && exportRef.current.contains(target)) ||
-        (exportMenuRef.current && exportMenuRef.current.contains(target))
-      ) {
-        return;
-      }
-      setExportMenuOpen(false);
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setExportMenuOpen(false);
-    };
-    document.addEventListener('mousedown', onMouseDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', onMouseDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [exportMenuOpen]);
-
   // Deep-link support: /responses/:formId?open=<responseId> (e.g. from Analytics'
   // Recent Responses rows) — redirect to the record's own page (replace, so
   // back returns to wherever the caller came from, not this transient URL).
@@ -383,54 +353,51 @@ function FormResponses() {
     navigate(`/responses/${formId}/${openId}`, { replace: true });
   }, [formId, searchParams, navigate]);
 
-  // Get display fields (first few meaningful fields)
-  const displayFields = useMemo(() => {
-    if (!form) return [];
-    return form.fields
-      .filter((f) => !['welcome_screen', 'thank_you', 'statement', 'section'].includes(f.type))
-      .slice(0, 12);
-  }, [form]);
-
-  // Show as many field columns as actually fit the table's width (no horizontal scroll);
-  // collapse to stacked cards once it's phone-sized. Reserved px ≈ Date+Time+Status+Actions.
+  // Measure the whole results area so filtering down to zero rows keeps the
+  // same controls. Selecting fields affects only the preview, never exports.
+  const displayFields = useMemo(() => (form?.fields ?? [])
+    .filter(f => !['welcome_screen', 'thank_you', 'statement', 'section'].includes(f.type)), [form]);
+  const now = useCurrentTime();
+  const stats = useMemo(() => ({
+    ...responseDays(now, viewResponses),
+    total: viewResponses.length,
+    avgTime: averageDuration(viewResponses),
+  }), [viewResponses, now]);
+  const timed = stats.avgTime > 0;
   const { ref: tableRef, count: visibleFieldCount, cards: cardMode } = useFittedColumns<HTMLDivElement>({
     itemCount: displayFields.length,
     itemMinPx: 150,
-    reservedPx: 456,
+    reservedPx: timed ? 500 : 400,
     cardBelowPx: 640,
   });
-  const visibleFields = displayFields.slice(0, visibleFieldCount);
-
-  // Calculate stats
-  const now = useCurrentTime();
-  const stats = useMemo(() => {
-    const weekAgo = now - 7 * 24 * 60 * 60 * 1000;
-    const twoWeeksAgo = now - 14 * 24 * 60 * 60 * 1000;
-    const today = new Date(now).toDateString();
-
-    let thisWeek = 0;
-    let lastWeek = 0;
-    let todayCount = 0;
-    for (const r of viewResponses) {
-      const d = parseServerDate(r.submittedAt);
-      const t = d.getTime();
-      if (t > weekAgo) thisWeek++;
-      else if (t > twoWeeksAgo) lastWeek++;
-      if (d.toDateString() === today) todayCount++;
-    }
-    const avgTime = viewResponses.length > 0
-      ? viewResponses.reduce((acc, r) => acc + (r.completionTime || 0), 0) / viewResponses.length
-      : 0;
-
-    return {
-      total: viewResponses.length,
-      thisWeek,
-      todayCount,
-      avgTime,
-      // null = no prior week to compare against
-      weeklyPct: lastWeek > 0 ? Math.round(((thisWeek - lastWeek) / lastWeek) * 100) : null,
-    };
-  }, [viewResponses, now]);
+  const capacity = cardMode ? 4 : visibleFieldCount;
+  const chosen = fieldIds.flatMap(id => displayFields.filter(field => field.id === id));
+  const defaults = useMemo(
+    () => isPrivateForm ? displayFields : previewOrder(displayFields, viewResponses),
+    [displayFields, viewResponses, isPrivateForm],
+  );
+  const visibleFields = (chosen.length ? chosen : defaults).slice(0, capacity);
+  const searchInput = useRef<HTMLInputElement>(null);
+  useKeyboardShortcuts({
+    enabled: !isLoading && !vaultLocked && !loadError && stats.total > 0,
+    shortcuts: [{
+      key: '/', description: 'Search responses', action: () => {
+        searchInput.current?.focus();
+        searchInput.current?.select();
+        searchInput.current?.scrollIntoView({ block: 'center' });
+      },
+    }],
+  });
+  const resultsPanel = useRef<HTMLDivElement>(null);
+  const changePage = (page: number) => {
+    change({ page });
+    resultsPanel.current?.focus({ preventScroll: true });
+    resultsPanel.current?.scrollIntoView({ block: 'start' });
+  };
+  const resetFilters = () => {
+    change({ ...allResponses, page: 1 });
+    searchInput.current?.focus();
+  };
 
   // Precompute a lowercased search haystack per response ONCE (keyed on the
   // DECRYPTED rows for private forms), so typing in the search box is a cheap
@@ -453,7 +420,7 @@ function FormResponses() {
       // The raw JSON stays appended so pasting a stored value still matches.
       return {
         r,
-        hay: (displayText + ' ' + JSON.stringify(safeAnswers) + ' ' + r.id + ' ' + linkText).toLowerCase(),
+        hay: (displayText + ' ' + JSON.stringify(safeAnswers) + ' ' + r.id + ' ' + linkText + ' ' + (r.tags ?? []).join(' ')).toLowerCase(),
       };
     }),
     [viewResponses, form, displayTz]
@@ -464,9 +431,16 @@ function FormResponses() {
     let filtered = viewResponses;
 
     // Search filter
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
+    if (searchQuery.trim()) {
+      const query = searchQuery.trim().toLowerCase();
       filtered = searchIndex.filter((x) => x.hay.includes(query)).map((x) => x.r);
+    }
+
+    // Match the chart's local calendar days, including across DST changes.
+    if (period !== 'all') {
+      const days = period.includes('-') ? [period] : stats.series.slice(period === 'today' ? -1 : -Number(period)).map(day => day.date);
+      const dates = new Set(days);
+      filtered = filtered.filter(row => dates.has(dayKey(parseServerDate(row.submittedAt))));
     }
 
     // Status filter (review queue)
@@ -494,18 +468,34 @@ function FormResponses() {
     });
 
     return filtered;
-  }, [viewResponses, searchIndex, searchQuery, statusFilter, sortField, sortDirection]);
+  }, [viewResponses, searchIndex, searchQuery, period, stats.series, statusFilter, sortField, sortDirection]);
 
   // Pagination
   const totalPages = Math.ceil(filteredResponses.length / ITEMS_PER_PAGE);
+  // Do not discard a saved page while the list is still loading on return.
+  const returnIndex = view.recordId ? filteredResponses.findIndex(row => row.id === view.recordId) : -1;
+  const currentPage = returnIndex < 0 ? Math.min(view.page, Math.max(1, totalPages)) : Math.floor(returnIndex / ITEMS_PER_PAGE) + 1;
+  const returnButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!view.recordId || isLoading || loadError || decrypted.decrypting) return;
+    // Wait for the card/table layout to settle and the shell to focus main.
+    const frame = requestAnimationFrame(() => {
+      const button = returnButton.current;
+      if (button) {
+        button.focus({ preventScroll: true });
+        const rect = button.getBoundingClientRect();
+        if (rect.top < 140 || rect.bottom > window.innerHeight - 100) {
+          button.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+      }
+      change({ recordId: null, page: currentPage });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [view.recordId, isLoading, loadError, decrypted.decrypting, currentPage, cardMode, change]);
   const paginatedResponses = useMemo(() => {
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredResponses.slice(start, start + ITEMS_PER_PAGE);
   }, [filteredResponses, currentPage]);
-
-  // Clamp the current page when the result set shrinks (e.g. deleting the only
-  // row on the last page) so the user isn't stranded on an empty page.
-  if (currentPage > Math.max(1, totalPages)) setCurrentPage(Math.max(1, totalPages));
 
   // Open the record's own page (the view modal is retired — records are full pages now).
   // The record's page is handed the list as it stands (searched, filtered, in this order), so it
@@ -515,7 +505,7 @@ function FormResponses() {
     const at = filteredResponses.findIndex((each) => each.id === response.id);
     const from = Math.max(0, at - 250);
     const responseIds = at < 0 ? [] : filteredResponses.slice(from, at + 251).map((each) => each.id);
-    navigate(`/responses/${formId}/${response.id}`, { state: { responseIds } });
+    navigate(`/responses/${formId}/${response.id}`, { state: { responseIds, fromList: true } });
   };
 
   const canEditRow = (response: ResponseWithStatus): boolean => {
@@ -633,12 +623,12 @@ function FormResponses() {
     }
   };
 
-  // Client-side export of exactly what's shown (the search + status filter).
+  // Client-side export of exactly what's shown (search, date and status filters).
   const handleExportFilteredCsv = () => {
     setExportMenuOpen(false);
     if (!form || filteredResponses.length === 0) return;
 
-    // Export all fields, not just displayFields (which is limited to 6 for the table UI)
+    // The preview field selection does not restrict CSV columns.
     const allExportFields = form.fields.filter(
       (f) => !['welcome_screen', 'thank_you', 'statement', 'section'].includes(f.type)
     );
@@ -806,24 +796,9 @@ function FormResponses() {
     });
   };
 
-  // Format duration
-  const formatDuration = (ms: number) => {
-    const seconds = Math.floor(ms / 1000);
-    if (seconds < 60) return `${seconds}s`;
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = seconds % 60;
-    return `${minutes}m ${remainingSeconds}s`;
-  };
-
   // Toggle sort
   const toggleSort = (field: 'submittedAt' | 'completionTime') => {
-    if (sortField === field) {
-      setSortDirection((prev) => (prev === 'asc' ? 'desc' : 'asc'));
-    } else {
-      setSortField(field);
-      setSortDirection('desc');
-    }
-    setCurrentPage(1);
+    change({ sortField: field, sortDirection: sortField === field && sortDirection === 'desc' ? 'asc' : 'desc', page: 1 });
   };
 
   if (isLoading) {
@@ -891,7 +866,7 @@ function FormResponses() {
             )}
             <div className="relative" ref={exportRef}>
               <Button
-                variant="outline"
+                aria-label="Export responses"
                 size="sm"
                 onClick={() => setExportMenuOpen((open) => !open)}
                 disabled={isExporting || responses.length === 0}
@@ -921,11 +896,12 @@ function FormResponses() {
                   {storageMode === 'api' && isPrivateForm && (
                     <button
                       role="menuitem"
+                      tabIndex={-1}
                       type="button"
                       onClick={handleExportPrivateCsv}
                       disabled={vaultLocked}
                       title={vaultLocked ? 'Unlock your vault to export' : 'Fetch and decrypt every record, then export CSV'}
-                      className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                      className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 max-sm:min-h-11 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                     >
                       <Download className="h-4 w-4 text-purple-500 dark:text-purple-400" />
                       Spreadsheet (.csv) — every record, decrypted
@@ -935,18 +911,20 @@ function FormResponses() {
                     <>
                       <button
                         role="menuitem"
+                        tabIndex={-1}
                         type="button"
                         onClick={handleExportServerCsv}
-                        className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
+                        className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 max-sm:min-h-11 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
                       >
                         <Download className="h-4 w-4 text-purple-500 dark:text-purple-400" />
                         Spreadsheet (.csv) — opens in Excel or Sheets
                       </button>
                       <button
                         role="menuitem"
+                        tabIndex={-1}
                         type="button"
                         onClick={handleExportJson}
-                        className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
+                        className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 max-sm:min-h-11 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
                       >
                         <FileJson className="h-4 w-4 text-green-500 dark:text-green-400" />
                         Data file (.json) — for developers
@@ -956,9 +934,10 @@ function FormResponses() {
                   {storageMode === 'api' && (
                     <button
                       role="menuitem"
+                      tabIndex={-1}
                       type="button"
                       onClick={handleExportSqlite}
-                      className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
+                      className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 max-sm:min-h-11 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
                     >
                       <Database className="h-4 w-4 text-blue-500 dark:text-blue-400" />
                       Database file (.sqlite){isPrivateForm ? ' — still encrypted' : ''}
@@ -966,20 +945,21 @@ function FormResponses() {
                   )}
                   <button
                     role="menuitem"
+                    tabIndex={-1}
                     type="button"
                     onClick={handleExportFilteredCsv}
                     disabled={filteredResponses.length === 0 || vaultLocked || (isPrivateForm && decrypted.decrypting)}
-                    title={vaultLocked ? 'Unlock your vault to export' : isPrivateForm && decrypted.decrypting ? 'Wait for responses to finish decrypting' : filteredResponses.length === 0 ? 'No responses match the current search and status filters' : 'Export only the rows matching the current filters'}
-                    className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                    title={vaultLocked ? 'Unlock your vault to export' : isPrivateForm && decrypted.decrypting ? 'Wait for responses to finish decrypting' : filteredResponses.length === 0 ? 'No responses match the current filters' : 'Export only the rows matching the current filters'}
+                    className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 max-sm:min-h-11 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                   >
                     <Filter className="h-4 w-4 text-amber-500 dark:text-amber-400" />
-                    Spreadsheet (.csv) — only what your filters show
+                    Filtered CSV ({filteredResponses.length.toLocaleString()} {filteredResponses.length === 1 ? 'record' : 'records'})
                   </button>
                   {/* Only the last option respects the search/status filters. That was
                       never stated, so an owner who had filtered to 12 rows could get all
                       300 and not notice. */}
-                  <p className="border-t border-gray-100 px-3 py-2 text-[11px] text-gray-500 dark:border-slate-800 dark:text-slate-400">
-                    Everything above downloads all records, ignoring your current filters.
+                  <p role="note" className="border-t border-gray-100 px-3 py-2 text-[11px] text-gray-500 dark:border-slate-800 dark:text-slate-400">
+                    Only the filtered CSV respects your filters. Other exports include all records.
                   </p>
                 </div>,
                 document.body,
@@ -989,13 +969,8 @@ function FormResponses() {
         }
       />
 
-      <div className="flex-1 w-full px-4 pb-24 pt-4 sm:px-6">
-        <PageHeader
-          title={form.title}
-          subtitle={`Responses · ${stats.total} ${stats.total === 1 ? 'record' : 'records'}`}
-          onBack={goBack}
-          backLabel="Back"
-        />
+      <div className="@container flex-1 w-full px-4 pb-24 pt-4 sm:px-6">
+        <ResponseHeading active="responses" title={form.title} id={form.id} onBack={goBack} />
 
         {/* E2EE: locked vault - private data is hidden until unlocked. */}
         {isPrivateForm && vaultLocked && (
@@ -1024,89 +999,89 @@ function FormResponses() {
           </div>
         )}
 
-        {/* The four counts as one strip of facts over the rows, not four tall tiles: on a phone
-            the tiles filled the first screen before a single response showed. The hairlines
-            between the facts are the strip's own background showing through the 1px gaps. */}
-        <dl className="mb-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 dark:border-slate-800 dark:bg-slate-800 lg:grid-cols-4">
-          {([
-            [Users, 'Total responses', stats.total, undefined],
-            [CalendarDays, 'This week', stats.thisWeek, stats.weeklyPct],
-            [Calendar, 'Today', stats.todayCount, undefined],
-            [Timer, 'Average time', formatDuration(stats.avgTime), undefined],
-          ] as const).map(([Icon, label, value, change]) => (
-            <div key={label} className="flex min-w-0 items-center gap-3 bg-white px-3 py-2.5 dark:bg-slate-900">
-              <Icon className="h-4 w-4 flex-none text-gray-400 dark:text-slate-500" aria-hidden="true" />
-              <div className="min-w-0">
-                <dt className="truncate text-[11px] font-medium uppercase tracking-wider text-gray-500 dark:text-slate-400">{label}</dt>
-                <dd className="flex flex-wrap items-baseline gap-x-2 text-lg font-semibold leading-6 tabular-nums text-gray-900 dark:text-white">
-                  {value}
-                  {/* Against the week before; "New" when there was no week before to compare with. */}
-                  {change !== undefined && (
-                    <span className={cn('text-[11px] font-semibold', change === null ? 'text-gray-500 dark:text-slate-400' : change >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400')}>
-                      {change === null ? 'New' : `${change >= 0 ? '+' : ''}${change}%`} <span className="font-normal text-gray-400 dark:text-slate-500">vs last week</span>
-                    </span>
-                  )}
-                </dd>
+        {!loadError && stats.total > 0 && (
+          <div ref={tableRef}>
+            <ResponseMetrics metrics={[
+              { icon: Users, label: 'Total responses', value: stats.total },
+              { icon: Calendar, label: 'Today', value: stats.today },
+              { icon: CalendarDays, label: 'Last 7 days', value: stats.thisWeek, change: stats.pct },
+              { icon: Timer, label: 'Average time', value: formatDuration(stats.avgTime), help: 'Includes only records with a measured duration.' },
+            ]} />
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <div className="relative min-w-0 flex-1">
+                <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                <input ref={searchInput} placeholder="Search answers" aria-label="Search responses" aria-keyshortcuts="/"
+                  value={searchQuery}
+                  disabled={isPrivateForm && vaultLocked}
+                  title={isPrivateForm && vaultLocked ? 'Unlock your vault to search' : 'Search answers, tags and response IDs'}
+                  onChange={e => change({ searchQuery: e.target.value, page: 1 })}
+                  onKeyDown={e => {
+                    if (e.key === 'Escape' && !e.nativeEvent.isComposing) { change({ searchQuery: '', page: 1 }); }
+                  }}
+                  className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 text-slate-900 placeholder:text-slate-500 focus:outline-2 focus:outline-primary-500 disabled:opacity-50 [&:not(:placeholder-shown)]:pr-11 sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400"
+                />
+                {!searchQuery && !vaultLocked && <kbd aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-slate-200 px-1.5 py-0.5 text-xs text-slate-500 @3xl:block dark:border-slate-700 dark:text-slate-400">/</kbd>}
+                {searchQuery && (
+                  <button type="button" aria-label="Clear search" onClick={() => { change({ searchQuery: '', page: 1 }); searchInput.current?.focus(); }}
+                    className="absolute inset-y-0 right-0 grid size-11 cursor-pointer place-items-center rounded-lg text-slate-500 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-slate-400 dark:hover:text-primary-300">
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+              {displayFields.length > 1 && (
+                <ResponseFields fields={displayFields} visible={visibleFields} capacity={capacity} onChange={ids => change({ fieldIds: ids })} />
+              )}
+              <div className="flex w-full flex-wrap gap-2 @2xl:w-auto">
+                <select aria-label="Filter by submission date" value={period} title="Submission dates use your device’s time zone, as in Analytics."
+                  onChange={event => change({ period: event.target.value as Period, page: 1 })}
+                  className={cn('h-11 min-w-0 flex-1 basis-[8.5rem] cursor-pointer rounded-lg border px-2 text-sm font-medium focus:outline-2 focus:outline-primary-500 @2xl:flex-auto',
+                    period === 'all' ? 'border-slate-300 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200' :
+                    'border-primary-500 bg-primary-50 text-primary-800 dark:bg-slate-900 dark:text-primary-300')}>
+                  <option value="all">All dates</option>
+                  <option value="today">Today</option>
+                  {chartRanges.map(days => <option key={days} value={days}>Last {days} days</option>)}
+                  {period.includes('-') && <option value={period}>{stats.series.find(d => d.date === period)?.day ?? period}</option>}
+                </select>
+                <select
+                  value={statusFilter}
+                  onChange={e => change({ statusFilter: e.target.value, page: 1 })}
+                  aria-label="Filter by status"
+                  className="h-11 min-w-0 flex-1 basis-[8.5rem] cursor-pointer rounded-lg border border-slate-300 bg-white px-2 text-sm font-medium @2xl:flex-auto text-slate-700 focus:outline-2 focus:outline-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  <option value="all">All statuses</option>
+                  {STATUS_OPTIONS.map((s) => (
+                    <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>
+                  ))}
+                </select>
+                {/* Desktop sorts from the Date/Time table headers; the card view has no
+                    headers, so keep a compact sort control here for that mode only. */}
+                {cardMode && (
+                  <select
+                    value={`${sortField}-${sortDirection}`}
+                    onChange={(e) => {
+                      const [field, direction] = e.target.value.split('-') as ['submittedAt' | 'completionTime', 'asc' | 'desc'];
+                      change({ sortField: field, sortDirection: direction, page: 1 });
+                    }}
+                    aria-label="Sort responses"
+                    className="h-11 min-w-0 flex-1 basis-[8.5rem] cursor-pointer rounded-lg border border-slate-300 bg-white px-2 text-sm font-medium @2xl:flex-auto text-slate-700 focus:outline-2 focus:outline-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  >
+                    <option value="submittedAt-desc">Newest first</option>
+                    <option value="submittedAt-asc">Oldest first</option>
+                    {timed && <option value="completionTime-desc">Longest time</option>}
+                    {timed && <option value="completionTime-asc">Shortest time</option>}
+                  </select>
+                )}
               </div>
             </div>
-          ))}
-        </dl>
-
-        {/* Filters */}
-        <div className="flex flex-col sm:flex-row gap-2 mb-3">
-          <div className="flex-1">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 dark:text-slate-500" />
-              <input
-                placeholder="Search responses..."
-                aria-label="Search responses"
-                value={searchQuery}
-                disabled={isPrivateForm && vaultLocked}
-                title={isPrivateForm && vaultLocked ? 'Unlock your vault to search' : undefined}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-slate-500 disabled:opacity-50 disabled:cursor-not-allowed"
-              />
-            </div>
-          </div>
-          <div className="flex gap-2">
-            <select
-              value={statusFilter}
-              onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }}
-              aria-label="Filter by status"
-              className="px-3 py-2.5 text-sm rounded-lg border bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 text-gray-600 dark:text-slate-300 font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500"
-            >
-              <option value="all">All statuses</option>
-              {STATUS_OPTIONS.map((s) => (
-                <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>
-              ))}
-            </select>
-            {/* Desktop sorts from the Date/Time table headers; the card view has no
-                headers, so keep a compact sort control here for that mode only. */}
-            {cardMode && (
-              <select
-                value={`${sortField}-${sortDirection}`}
-                onChange={(e) => {
-                  const [field, direction] = e.target.value.split('-') as ['submittedAt' | 'completionTime', 'asc' | 'desc'];
-                  setSortField(field);
-                  setSortDirection(direction);
-                  setCurrentPage(1);
-                }}
-                aria-label="Sort responses"
-                className="px-3 py-2.5 text-sm rounded-lg border bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 text-gray-600 dark:text-slate-300 font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500"
-              >
-                <option value="submittedAt-desc">Newest first</option>
-                <option value="submittedAt-asc">Oldest first</option>
-                <option value="completionTime-desc">Longest time</option>
-                <option value="completionTime-asc">Shortest time</option>
-              </select>
+            {(searchQuery.trim() || period !== 'all' || statusFilter !== 'all') && (
+              <div className="mb-2 flex items-center justify-between text-sm text-slate-600 dark:text-slate-300">
+                <span role="status">{filteredResponses.length.toLocaleString()} of {stats.total.toLocaleString()} responses</span>
+                {filteredResponses.length > 0 && <Button variant="ghost" size="sm" onClick={resetFilters}>Clear filters</Button>}
+              </div>
             )}
           </div>
-        </div>
+        )}
 
-        {/* Responses Table */}
         {loadError ? (
           <LoadFailure
             title="We couldn't load this form's responses"
@@ -1119,8 +1094,13 @@ function FormResponses() {
               <EmptyState
                 icon={Inbox}
                 title="No responses yet"
-                description="Share your form to start collecting responses"
-                action={<Button onClick={() => setShowEmbedModal(true)}>Share form</Button>}
+                description={isPrivateForm ? 'Share this form to start collecting encrypted responses.' : 'Share this form or import existing records from a CSV file.'}
+                action={
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <Button leftIcon={<Share2 className="size-4" />} onClick={() => setShowEmbedModal(true)}>Share form</Button>
+                    {!isPrivateForm && <Button variant="outline" leftIcon={<Upload className="size-4" />} onClick={() => setShowCsvImport(true)}>Import CSV</Button>}
+                  </div>
+                }
               />
             </CardContent>
           </Card>
@@ -1130,67 +1110,62 @@ function FormResponses() {
               <EmptyState
                 icon={Search}
                 title="No responses match your filters"
-                description="Try a different search term or status filter."
-                action={<Button variant="outline" onClick={() => { setSearchQuery(''); setStatusFilter('all'); }}>Clear filters</Button>}
+                description="Try a different search, date or status."
+                action={<Button variant="outline" onClick={resetFilters}>Clear filters</Button>}
               />
             </CardContent>
           </Card>
         ) : (
-          <Card className="overflow-hidden bg-white dark:bg-slate-900/50 border-gray-200 dark:border-slate-800">
-           <div ref={tableRef}>
+          <Card ref={resultsPanel} role="region" aria-label={`Responses, page ${currentPage} of ${totalPages}`} tabIndex={-1}
+            className="scroll-mt-[calc(var(--fl-workspace-header-h,4rem)+var(--fl-nav-top,0px)+var(--fl-system-top,0px)+var(--fl-demo-banner-h,0px)+.5rem)] overflow-clip border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-slate-700 dark:bg-slate-900/50">
             {/* Stacked cards once the table is too narrow for even one field column. */}
             {cardMode ? (
             <ul className="divide-y divide-gray-200 dark:divide-slate-800">
               {paginatedResponses.map((response) => (
-                // The three actions stand at the card's top right, beside the date alone: the
-                // answers under them have the card's whole width. Beside the answers, the
-                // actions left them 190px of a 390px screen and cut every value short.
+                // The whole card opens the record. Keep edit and delete separate.
                 <li key={response.id} className="relative p-3">
                   <div>
-                    <button
-                      type="button"
-                      onClick={() => handleView(response)}
-                      className="block w-full min-w-0 text-left rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                    >
-                      <div className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-1 pr-[8.5rem]">
-                        <p className="text-sm font-medium text-gray-900 dark:text-white">{formatDate(response.submittedAt)}</p>
-                        <Badge variant={statusBadgeVariant(response.status || 'submitted')} className="rounded-full">
-                          {formatStatusLabel(response.status || 'submitted')}
-                        </Badge>
-                      </div>
-                      {response.tags && response.tags.length > 0 && (
-                        <div className="mt-1 flex flex-wrap gap-1">
-                          {response.tags.map((tag) => (
-                            <Badge key={tag} className="max-w-full"><span className="truncate">{tag}</span></Badge>
-                          ))}
-                        </div>
-                      )}
-                      {/* Each answer's name over its value, two to a line, as the rows of an app's table are on a phone. */}
-                      <dl className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1.5">
-                        {displayFields.slice(0, 4).map((field, fieldIndex) => (
-                          <div key={field.id} className="min-w-0">
-                            <dt className="truncate text-[11px] text-gray-400 dark:text-slate-500">{field.label}</dt>
-                            <dd className="truncate text-sm text-gray-700 dark:text-slate-200">
-                              {/* Locked vault: rows render the lock text, never decrypted bytes. */}
-                              {isPrivateForm && vaultLocked
-                                ? (fieldIndex === 0 ? '🔒 Encrypted — unlock to view' : '—')
-                                : (response as { _decryptError?: string })._decryptError
-                                  ? (fieldIndex === 0
-                                    ? <span className="text-red-600 dark:text-red-400">{rowErrorText((response as { _decryptError?: string })._decryptError)}</span>
-                                    : '—')
-                                  : field.type === 'linked_record'
-                                    ? linkedText(linksFor(response, field.id))
-                                    : formatValue(response.answers[field.id], field.type, field.properties?.options, displayTz)}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                      <p className="mt-1.5 text-xs text-gray-400 dark:text-slate-500">{formatDuration(response.completionTime || 0)}</p>
-                    </button>
-                    <div className="absolute right-1.5 top-1.5 flex flex-shrink-0">
-                      <button onClick={() => handleView(response)} className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-primary-50 hover:text-primary-600 cursor-pointer dark:hover:bg-primary-500/10" aria-label="View response details">
-                        <Eye className="h-4 w-4" />
+                    <div className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-1 pr-[5.5rem]">
+                      <button type="button" onClick={() => handleView(response)}
+                        ref={view.recordId === response.id ? returnButton : undefined}
+                        aria-label={`View response details, ${formatDate(response.submittedAt)}`}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded text-left text-sm font-semibold text-slate-900 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-white">
+                        <Eye className="size-3.5 shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
+                        {formatDate(response.submittedAt)}
                       </button>
+                      <Badge variant={statusBadgeVariant(response.status || 'submitted')} className="rounded-full">
+                        {formatStatusLabel(response.status || 'submitted')}
+                      </Badge>
+                    </div>
+                    {response.tags && response.tags.length > 0 && (
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {response.tags.map((tag) => (
+                          <Badge key={tag} className="max-w-full"><span className="truncate">{tag}</span></Badge>
+                        ))}
+                      </div>
+                    )}
+                    {/* Each answer's name over its value, two to a line, as the rows of an app's table are on a phone. */}
+                    <dl className={cn('mt-2 grid gap-x-4 gap-y-1.5', visibleFields.length > 1 && 'grid-cols-2')}>
+                      {visibleFields.map((field, fieldIndex) => (
+                        <div key={field.id} className="min-w-0">
+                          <dt className="truncate text-xs text-slate-500 dark:text-slate-400">{field.label}</dt>
+                          <dd className="line-clamp-2 text-sm text-gray-900 [overflow-wrap:anywhere] dark:text-slate-100">
+                            {/* Locked vault: rows render the lock text, never decrypted bytes. */}
+                            {isPrivateForm && vaultLocked
+                              ? (fieldIndex === 0 ? '🔒 Encrypted — unlock to view' : '—')
+                              : (response as { _decryptError?: string })._decryptError
+                                ? (fieldIndex === 0
+                                  ? <span className="text-red-600 dark:text-red-400">{rowErrorText((response as { _decryptError?: string })._decryptError)}</span>
+                                  : '—')
+                                : field.type === 'linked_record'
+                                  ? linkedText(linksFor(response, field.id))
+                                  : formatValue(response.answers[field.id], field.type, field.properties?.options, displayTz)}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    {timed && <p className="mt-2 text-xs text-gray-500 dark:text-slate-400">Duration {formatDuration(response.completionTime)}</p>}
+                    <div className="absolute right-1.5 top-1.5 flex flex-shrink-0">
                       <button
                         onClick={() => handleEdit(response)}
                         disabled={!canEditRow(response)}
@@ -1211,7 +1186,8 @@ function FormResponses() {
             ) : (
             <div>
               <table className="w-full table-fixed">
-                <thead className="bg-gray-50/50 dark:bg-slate-900/50 border-b border-gray-200 dark:border-slate-800">
+                <caption className="sr-only">Responses to {form.title}</caption>
+                <thead className="sticky top-[calc(var(--fl-workspace-header-h,4rem)+var(--fl-nav-top,0px)+var(--fl-system-top,0px)+var(--fl-demo-banner-h,0px))] z-10 border-b border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
                   <tr>
                     <th
                       aria-sort={sortField === 'submittedAt' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
@@ -1220,9 +1196,9 @@ function FormResponses() {
                       <button
                         type="button"
                         onClick={() => toggleSort('submittedAt')}
-                        className="group inline-flex items-center gap-1 rounded text-[11px] font-semibold text-gray-500 dark:text-slate-500 uppercase tracking-wider hover:text-gray-700 dark:hover:text-slate-300 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                        className="group inline-flex items-center gap-1 rounded text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-gray-700 dark:hover:text-slate-300 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                       >
-                        Date
+                        Submitted
                         {sortField === 'submittedAt' ? (
                           sortDirection === 'asc' ? <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                         ) : (
@@ -1233,34 +1209,34 @@ function FormResponses() {
                     {visibleFields.map((field) => (
                       <th
                         key={field.id}
-                        className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 dark:text-slate-500 uppercase tracking-wider"
+                        className="px-3 py-2 text-left text-xs font-semibold text-slate-600 dark:text-slate-300"
                         title={field.label}
                       >
                         <span className="truncate block">{field.label}</span>
                       </th>
                     ))}
-                    <th
+                    {timed && <th
                       aria-sort={sortField === 'completionTime' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
-                      className="px-3 py-2 text-left w-20"
+                      className="px-3 py-2 text-left w-24"
                     >
                       <button
                         type="button"
                         onClick={() => toggleSort('completionTime')}
-                        className="group inline-flex items-center gap-1 rounded text-[11px] font-semibold text-gray-500 dark:text-slate-500 uppercase tracking-wider hover:text-gray-700 dark:hover:text-slate-300 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                        className="group inline-flex items-center gap-1 rounded text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-gray-700 dark:hover:text-slate-300 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                       >
-                        Time
+                        Duration
                         {sortField === 'completionTime' ? (
                           sortDirection === 'asc' ? <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" /> : <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                         ) : (
                           <ArrowUpDown className="h-3.5 w-3.5 opacity-40 group-hover:opacity-70 transition-opacity" aria-hidden="true" />
                         )}
                       </button>
-                    </th>
-                    <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 dark:text-slate-500 uppercase tracking-wider w-28">
+                    </th>}
+                    <th className="px-3 py-2 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 w-28">
                       Status
                     </th>
                     {/* Three 32px buttons and their gaps: narrower, they ran over the status beside them. */}
-                    <th className="px-3 py-2 text-right text-[11px] font-semibold text-gray-500 dark:text-slate-500 uppercase tracking-wider w-32">
+                    <th className="px-3 py-2 text-right text-xs font-semibold text-slate-600 dark:text-slate-300 w-32">
                       Actions
                     </th>
                   </tr>
@@ -1271,11 +1247,11 @@ function FormResponses() {
                       key={response.id}
                       onClick={() => handleView(response)}
                       title="Open this response"
-                      className="even:bg-gray-50/60 dark:even:bg-slate-800/20 hover:bg-gray-100/80 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                      className="cursor-pointer transition-colors focus-within:bg-primary-50 hover:bg-slate-50 dark:focus-within:bg-primary-400/10 dark:hover:bg-white/[0.04]"
                     >
                       {/* A row is about 40px tall: twice as many responses to a screen as the 77px rows gave. */}
                       <td className="px-3 py-1.5 text-[13px] text-gray-900 dark:text-white">
-                        <span className="whitespace-nowrap">{formatDate(response.submittedAt)}</span>
+                        <span className="block text-slate-600 tabular-nums dark:text-slate-300">{formatDate(response.submittedAt)}</span>
                         {response.tags && response.tags.length > 0 && (
                           <span className="mt-1 flex flex-wrap gap-1">
                             {response.tags.map((tag) => (
@@ -1320,9 +1296,9 @@ function FormResponses() {
                           </td>
                         );
                       })}
-                      <td className="px-3 py-1.5 whitespace-nowrap text-[13px] tabular-nums text-gray-500 dark:text-slate-500">
-                        {formatDuration(response.completionTime || 0)}
-                      </td>
+                      {timed && <td className="px-3 py-1.5 whitespace-nowrap text-[13px] tabular-nums text-gray-600 dark:text-slate-300">
+                        {formatDuration(response.completionTime)}
+                      </td>}
                       <td className="px-3 py-1.5 whitespace-nowrap">
                         <Badge variant={statusBadgeVariant(response.status || 'submitted')} className="rounded-full">
                           {formatStatusLabel(response.status || 'submitted')}
@@ -1334,9 +1310,10 @@ function FormResponses() {
                         <div className="flex justify-end gap-1">
                           <button
                             onClick={(e) => { e.stopPropagation(); handleView(response); }}
+                            ref={view.recordId === response.id ? returnButton : undefined}
                             className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-primary-50 hover:text-primary-600 cursor-pointer dark:hover:bg-primary-500/10"
                             title="View details"
-                            aria-label="View response details"
+                            aria-label={`View response details, ${formatDate(response.submittedAt)}`}
                           >
                             <Eye className="h-4 w-4" />
                           </button>
@@ -1365,11 +1342,10 @@ function FormResponses() {
               </table>
             </div>
             )}
-           </div>
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="px-4 py-3 border-t border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-sm text-gray-500 dark:text-slate-400">
                   Showing <span className="font-medium text-gray-900 dark:text-white">{(currentPage - 1) * ITEMS_PER_PAGE + 1}</span> to{' '}
                   <span className="font-medium text-gray-900 dark:text-white">{Math.min(currentPage * ITEMS_PER_PAGE, filteredResponses.length)}</span> of{' '}
@@ -1379,19 +1355,19 @@ function FormResponses() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    onClick={() => changePage(currentPage - 1)}
                     disabled={currentPage === 1}
                     aria-label="Previous page"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </Button>
-                  <span className="px-3 py-1.5 text-sm text-gray-600 dark:text-slate-300 font-medium bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg">
+                  <span role="status" className="px-3 py-1.5 text-sm text-gray-600 dark:text-slate-300 font-medium bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg">
                     {currentPage} / {totalPages}
                   </span>
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    onClick={() => changePage(currentPage + 1)}
                     disabled={currentPage === totalPages}
                     aria-label="Next page"
                   >

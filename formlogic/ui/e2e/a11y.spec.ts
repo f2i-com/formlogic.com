@@ -235,9 +235,10 @@ test.describe('accessibility smoke (axe)', () => {
     await page.getByRole('main').waitFor();
     // Let the dashboard settle after loading forms and apps.
     await page.waitForLoadState('networkidle');
-    const templateButton = page.getByRole('button', { name: 'Start from a template', exact: true });
-    await expect(templateButton).toBeVisible();
-    await templateButton.click();
+    await page.getByRole('main').getByRole('button', { name: /^(Shortcuts|More)$/ }).click();
+    const shortcuts = page.getByRole('dialog', { name: 'Home shortcuts' });
+    await shortcuts.getByRole('button', { name: 'Start from a template', exact: true }).click();
+    await expect(shortcuts).toBeHidden();
     // The catalog grid is a list of buttons; scan it before switching tabs.
     await page.getByRole('button', { name: /^Installed/ }).first().waitFor({ timeout: 20_000 });
     await expectNoSeriousViolations(page, `packs modal (marketplace, ${theme})`, '[role="dialog"]');

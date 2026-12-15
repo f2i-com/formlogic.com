@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, Suspense } from 'react';
+import { useCallback, useEffect, useRef, useState, Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { pathClaimsBottomEdge } from '../../lib/bottomEdgeClaim';
 import { Wrench, WifiOff } from 'lucide-react';
@@ -17,6 +17,11 @@ import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { useBroadcastNotices } from '../../hooks/useBroadcastNotices';
 import { usePageTopOnNavigation } from '../../hooks/usePageTopOnNavigation';
 import { cn } from '../../lib/utils';
+import { lazyWithRetry } from '../../lib/lazyWithRetry';
+import { WorkspaceSearchAction } from './workspaceSearchAction';
+import { appSectionAt } from './appSectionNavigation';
+
+const WorkspaceSearch = lazyWithRetry(() => import('./WorkspaceSearch'));
 
 export function AppShell() {
   const { sidebarCollapsed, sidebarFloating, sidebarEdge, isMobile, setIsMobile } = useUIStore();
@@ -29,8 +34,28 @@ export function AppShell() {
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const isAdmin = useAuthStore((s) => !!s.user?.isAdmin);
+  const isDemo = useAuthStore((s) => !!s.user?.isDemo);
+  const signedIn = useAuthStore((s) => !!s.user);
+  const chatInNav = isMobile && signedIn && !inlineChatTarget && !pathClaimsBottomEdge(location.pathname);
   // Admin broadcast toasts + live maintenance detection (the poll's 503 path).
   const maintenance = useBroadcastNotices(true);
+  const [searchLocation, setSearchLocation] = useState<string | null>(null);
+  if (searchLocation !== null && searchLocation !== location.key) setSearchLocation(null);
+  const canSearch = !appSectionAt(location.pathname) && !location.pathname.startsWith('/admin');
+  const openSearch = useCallback(() => setSearchLocation(location.key), [location.key]);
+  useEffect(() => {
+    if (!canSearch) return;
+    const handle = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing || event.shiftKey || event.altKey ||
+        !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+      if (document.querySelector('[aria-modal="true"]') ||
+        (event.target instanceof HTMLElement && event.target.closest('input,textarea,select,[contenteditable="true"],[role="textbox"]'))) return;
+      event.preventDefault();
+      openSearch();
+    };
+    window.addEventListener('keydown', handle);
+    return () => window.removeEventListener('keydown', handle);
+  }, [canSearch, openSearch]);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -85,6 +110,7 @@ export function AppShell() {
     // accent-*: a plain radio button, tick box or slider in the workspace takes the product's
     // accent in place of the browser's own blue.
     <AppNavigationProvider>
+    <WorkspaceSearchAction.Provider value={canSearch ? openSearch : null}>
     <div className="fl-workspace min-h-screen bg-gray-50 accent-primary-600 dark:bg-slate-950 dark:accent-primary-500"
       data-dock={sidebarFloating ? 'floating' : sidebarEdge} data-rail-collapsed={sidebarCollapsed} data-chat-rail={chatDockedVisible}
       data-system-banner={!isOnline || (maintenance.active && isAdmin)}>
@@ -143,7 +169,7 @@ export function AppShell() {
         )}
       >
         {/* Live-demo banner (only for the shared Demo account) */}
-        <DemoBanner />
+        <DemoBanner connection={isMobile && <DesktopConnectionPopover placement="banner" />} />
 
         {/* Content-area Suspense so lazy pages load WITHOUT blanking the sidebar/
             nav (the app-level boundary would unmount the whole shell). */}
@@ -161,18 +187,22 @@ export function AppShell() {
       </main>
 
       {/* Mobile Bottom Nav */}
-      {isMobile && <MobileNav />}
+      {isMobile && <MobileNav showChat={chatInNav} />}
 
-      {/* Global Desktop Connection trigger (presence, services/plugins, AI source). On a wide
-          screen it is a line at the sidebar's foot (Sidebar), where it covers nothing. A phone has
-          no sidebar: there it floats, fixed and z-40, under the z-50 banners and the mobile nav. */}
-      {isMobile && <DesktopConnectionPopover />}
+      {/* Desktop has a sidebar trigger. The demo has room in its banner on phones. */}
+      {isMobile && !isDemo && <DesktopConnectionPopover />}
 
       {/* Floating Site Chat (plan Phase 6): launcher bottom-right, draggable panel /
           mobile bottom sheet. Also fixed z-40, under the z-50 banners; renders nothing
           when signed out. */}
-      <SiteChatWidget inlineTarget={inlineChatTarget} />
+      <SiteChatWidget inlineTarget={inlineChatTarget} launcherInNav={chatInNav} />
+      {canSearch && searchLocation === location.key && (
+        <Suspense fallback={null}>
+          <WorkspaceSearch onClose={() => setSearchLocation(null)} />
+        </Suspense>
+      )}
     </div>
+    </WorkspaceSearchAction.Provider>
     </AppNavigationProvider>
   );
 }

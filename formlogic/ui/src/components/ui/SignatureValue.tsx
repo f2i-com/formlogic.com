@@ -13,7 +13,7 @@
  */
 export function SignatureValue({ value }: { value: unknown }) {
   if (typeof value !== 'string' || value.trim() === '') {
-    return <span className="text-gray-400 dark:text-slate-500 italic">No answer</span>;
+    return <span className="text-gray-600 dark:text-slate-400 italic">No answer</span>;
   }
   if (value.startsWith('data:image')) {
     return (
@@ -30,7 +30,7 @@ export function SignatureValue({ value }: { value: unknown }) {
     return name ? (
       <span className="text-lg" style={script}>{name}</span>
     ) : (
-      <span className="text-gray-400 dark:text-slate-500 italic">No answer</span>
+      <span className="text-gray-600 dark:text-slate-400 italic">No answer</span>
     );
   }
   // Legacy/unknown shapes: short strings are almost certainly a typed name from

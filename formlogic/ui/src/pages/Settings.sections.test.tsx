@@ -52,6 +52,77 @@ const shown = () => [...host.querySelectorAll<HTMLElement>('[data-settings-secti
 /** The ids of the elements brought into view, in order. */
 const broughtIntoView = () => scrollIntoView.mock.contexts.map((element) => (element as HTMLElement).id);
 
+async function typeValue(input: HTMLInputElement, value: string) {
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
+describe('account settings', () => {
+  it('discards unsaved profile edits and clears the email confirmation password', async () => {
+    await open('/settings');
+    const name = host.querySelector<HTMLInputElement>('#profile input')!;
+    const email = host.querySelector<HTMLInputElement>('#profile input[type="email"]')!;
+    const password = () => host.querySelector<HTMLInputElement>('#profile input[type="password"]');
+    const button = (label: string) => [...host.querySelectorAll<HTMLButtonElement>('#profile button')].find(b => b.textContent === label);
+    await typeValue(name, 'Unsaved change');
+    await typeValue(email, 'new@example.test');
+    await typeValue(password()!, 'not-a-real-password');
+    await act(async () => button('Discard changes')!.click());
+    expect(document.activeElement).toBe(name);
+    expect(name.value).toBe('');
+    expect(email.value).toBe('a@example.test');
+    expect(password()).toBeNull();
+    expect(button('Save profile')?.disabled).toBe(true);
+    await typeValue(email, 'other@example.test');
+    expect(password()!.value).toBe('');
+  });
+
+  it('supports keyboard navigation and Escape without submitting the first result', async () => {
+    await open('/settings');
+    const field = host.querySelector<HTMLInputElement>('[type="search"][aria-label="Find a setting"]')!;
+    const key = async (key: string) => {
+      await act(async () => {
+        document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      });
+    };
+    field.focus();
+    await typeValue(field, 'email');
+    await key('ArrowDown');
+    expect(document.activeElement?.getAttribute('href')).toBe('/settings#profile');
+    await key('ArrowDown');
+    expect(document.activeElement?.getAttribute('href')).toBe('/settings#notifications');
+    await key('ArrowUp');
+    expect(document.activeElement?.getAttribute('href')).toBe('/settings#profile');
+    await key('Escape');
+    expect(field.value).toBe('');
+    expect(document.activeElement).toBe(field);
+    expect(current()).toEqual(['Account']);
+  });
+
+  it('links directly to security and billing and focuses a selected panel', async () => {
+    await open('/settings');
+    const shortcuts = host.querySelector('nav[aria-label="Account shortcuts"]')!;
+    expect(shortcuts.querySelector('a[href="/billing"]')).toBeTruthy();
+    await act(async () => shortcuts.querySelector<HTMLAnchorElement>('a[href="/settings#two-factor"]')!.click());
+    expect(current()).toEqual(['Security']);
+    expect(document.activeElement?.id).toBe('two-factor');
+  });
+
+  it('finds billing by plan usage and offers suggestions when no setting matches', async () => {
+    await open('/settings');
+    const search = host.querySelector('form[role="search"]')!;
+    const field = search.querySelector('input')!;
+    await typeValue(field, 'plan usage');
+    expect(search.querySelector('a')?.getAttribute('href')).toBe('/billing');
+    await typeValue(field, 'no-such-setting');
+    expect(search.querySelector('a')).toBeNull();
+    expect(search.querySelector('[role="status"]')?.textContent).toBe('No matching settings.');
+    expect(search.textContent).toContain('API keys');
+  });
+});
+
 describe('the sections of Settings', () => {
   it('are five links, each at the address its tab had', async () => {
     await open('/settings');
@@ -135,10 +206,7 @@ describe('the sections of Settings', () => {
   it('moves to the section whose link is pressed, keeping what was typed in the one left', async () => {
     await open('/settings');
     const name = host.querySelector<HTMLInputElement>('#profile input')!;
-    await act(async () => {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(name, 'A draft');
-      name.dispatchEvent(new Event('input', { bubbles: true }));
-    });
+    await typeValue(name, 'A draft');
     await act(async () => { sectionLinks().find((link) => link.textContent === 'Your data')!.click(); });
     expect(current()).toEqual(['Your data']);
     expect(shown()).toEqual(['Your data']);
@@ -157,6 +225,13 @@ describe('the sections of Settings', () => {
 });
 
 describe('the shared demo in Settings', () => {
+  it('omits account shortcuts for a shared session', async () => {
+    await open('/settings', true);
+    expect(host.querySelector('nav[aria-label="Account shortcuts"]')).toBeNull();
+    await typeValue(host.querySelector<HTMLInputElement>('form[role="search"] input')!, 'billing');
+    expect(host.querySelector('form[role="search"] a')).toBeNull();
+  });
+
   it('has none of the panels an account of its own has, nor links to them', async () => {
     await open('/settings#security', true);
     for (const id of ['two-factor', 'support-access', 'passes', 'vault', 'trash']) expect(host.querySelector(`#${id}`), id).toBeNull();

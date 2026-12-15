@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       softn-release:
-        description: Softn release tag to test against (for example v0.0.13); empty resolves the latest release once for both jobs
+        description: SoftN release tag to test (e.g. v0.0.61). Leave blank to resolve the latest release once for both jobs.
         required: false
         default: ''
         type: string
@@ -194,6 +194,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Type-check the UI and its unit tests
+        run: npm run typecheck:test
+
       # The full Vitest suite (client-runtime, flows, packs, connectors, aokie
       # screens) — audit REL-001/C-09: CI previously built without running it.
       - name: Unit tests (Vitest)
@@ -216,7 +219,7 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:zipp-sharing
 
-      - name: Desktop and mobile UI (Home, apps, forms, marketplace, landing page and voice guide)
+      - name: Desktop and mobile UI across the workspace, admin and public pages
         run: npm run test:ui
 
       # Rough bundle budget: reports the initial (critical-path) JS payload and fails only on an

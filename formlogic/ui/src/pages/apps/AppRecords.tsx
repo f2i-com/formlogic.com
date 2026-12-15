@@ -6,11 +6,12 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useReturnTo } from '../../hooks/useReturnTo';
-import { BarChart3, ExternalLink, Search, Table } from 'lucide-react';
+import { BarChart3, ExternalLink, Table } from 'lucide-react';
 import { Header } from '../../components/layout/Header';
 import { PageBody } from '../../components/layout/PageBody';
 import { Button } from '../../components/ui/Button';
-import { Input } from '../../components/ui/Input';
+import { RecordFormFilters } from '../../components/apps/RecordFormFilters';
+import { useRecordForms } from '../../components/apps/useRecordForms';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { DynamicIcon } from '../../components/ui/DynamicIcon';
 import { ExportDataMenu } from '../../components/apps/ExportDataMenu';
@@ -30,6 +31,11 @@ const touch = 'inline-flex h-11 w-11 items-center justify-center rounded-lg text
 
 export function AppRecords() {
   const { appId } = useParams<{ appId: string }>();
+  return <RecordsForApp key={appId} />;
+}
+
+function RecordsForApp() {
+  const { appId } = useParams<{ appId: string }>();
   const navigate = useNavigate();
   const paths = useResourcePaths();
   // Origin-relative Back: opened from the App Studio this returns to its step.
@@ -46,16 +52,6 @@ export function AppRecords() {
   const [loading, setLoading] = useState<boolean>(() => !cachedForms);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
-  const [query, setQuery] = useState('');
-
-  const [loadedAppId, setLoadedAppId] = useState(appId);
-  if (loadedAppId !== appId) {
-    setLoadedAppId(appId);
-    const nextCached = getCachedStudioAppForms(appId);
-    setAppForms(nextCached ? [...nextCached.forms].sort((a, b) => a.sortOrder - b.sortOrder) : []);
-    setLoading(!nextCached);
-    setLoadError(null);
-  }
 
   const app = appId ? getApp(appId) : undefined;
   useDocumentTitle(app ? `${app.name} — Records` : 'App records');
@@ -91,25 +87,30 @@ export function AppRecords() {
   }, [appId, fetchApps, reloadToken]);
 
   // Join app forms with the owner's form records for counts + status.
-  const rows = useMemo(() => {
+  const forms = useMemo(() => {
     const byId = new Map(ownerForms.map((f) => [f.id, f]));
-    const q = query.trim().toLowerCase();
-    return appForms
-      .map((af) => {
-        const f = byId.get(af.formId);
-        return {
-          formId: af.formId,
-          name: af.displayName || f?.title || 'Untitled form',
-          icon: (af.settings?.icon as string | undefined) ?? f?.icon,
-          count: f?.responseCount ?? 0,
-          isVisible: af.isVisible,
-        };
-      })
-      .filter((r) => !q || r.name.toLowerCase().includes(q));
-  }, [appForms, ownerForms, query]);
+    return appForms.map((af) => {
+      const f = byId.get(af.formId);
+      const visibility = !af.isVisible ? 'Off' : af.settings?.hidden === true
+        ? 'Data only' : af.settings?.menuHidden === true ? 'Unlisted' : 'Shown';
+      return {
+        formId: af.formId,
+        name: af.displayName || f?.title || 'Untitled form',
+        title: f?.title,
+        icon: (af.settings?.icon as string | undefined) ?? f?.icon,
+        // A missing owner form is not evidence that it has zero records.
+        count: f?.responseCount ?? null,
+        visibility,
+        canOpen: visibility === 'Shown' || visibility === 'Unlisted',
+      };
+    });
+  }, [appForms, ownerForms]);
+  const { rows, filtered, clear, controls, remember } = useRecordForms(forms);
 
-  const totalRecords = useMemo(() => rows.reduce((sum, r) => sum + r.count, 0), [rows]);
-  const totals = `${rows.length.toLocaleString()} form${rows.length === 1 ? '' : 's'} · ${totalRecords.toLocaleString()} form record${totalRecords === 1 ? '' : 's'}`;
+  const totalRecords = rows.reduce<number | null>((sum, r) => sum === null || r.count === null ? null : sum + r.count, 0);
+  const recordLabel = (count: number | null) => formsHydrating ? 'Loading counts…' : count === null
+    ? 'Count unavailable' : `${count.toLocaleString()} record${count === 1 ? '' : 's'}`;
+  const totals = `${rows.length.toLocaleString()} ${filtered ? 'matching ' : ''}form${rows.length === 1 ? '' : 's'} · ${recordLabel(totalRecords)}`;
 
   /** What can be done with one form's records; `button` is the look for where they are drawn.
       A phone's card opens the records from the form's name, so it leaves that icon out. */
@@ -123,7 +124,7 @@ export function AppRecords() {
       <Link to={`/analytics/${r.formId}`} title="Analytics" aria-label={`Analytics for ${r.name}`} className={button}>
         <BarChart3 className="h-4 w-4" aria-hidden="true" />
       </Link>
-      {app?.slug && (
+      {app?.slug && r.canOpen && (
         <a href={`/app/${app.slug}/form/${r.formId}/responses`} target="_blank" rel="noopener" title="Open in app" aria-label={`Open ${r.name} records in the app`} className={button}>
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </a>
@@ -139,23 +140,14 @@ export function AppRecords() {
   return (
     <div className="min-h-screen">
       <Header title="Records" back={{ onClick: () => navigate(backTo.path, { state: backTo.state }), label: `Back to ${backTo.label ?? "App settings"}` }} />
-      <PageBody>
-        {/* Which app, and what to do with all of its data: one row, then the forms. */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div className="w-full sm:w-72">
-            <Input
-              placeholder="Search..."
-              aria-label="Search forms"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              leftIcon={<Search className="h-4 w-4" />}
-              className="py-2 text-sm max-sm:min-h-11 max-sm:text-base"
-            />
+      <PageBody className="@container/records">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex-1 basis-40">
+            <h2 className="truncate text-lg font-semibold tracking-tight text-slate-950 dark:text-white">{app?.name ?? 'Form records'}</h2>
+            <p role="status" className="mt-0.5 text-sm tabular-nums text-slate-600 dark:text-slate-400">
+              {loading ? 'Loading…' : !loadError && totals}
+            </p>
           </div>
-          <p className="min-w-0 flex-1 truncate text-sm text-gray-500 dark:text-slate-400">
-            <span className="font-medium text-gray-900 dark:text-white">{app?.name ?? 'This app'}</span>
-            {' · '}{loading ? 'Loading…' : totals}
-          </p>
           <div className="flex flex-none items-center gap-2 whitespace-nowrap">
             {!acting && appId && (
               <ExportDataMenu appId={appId} appSlug={app?.slug ?? 'app'} />
@@ -175,7 +167,13 @@ export function AppRecords() {
           </div>
         </div>
 
-        <div className="@container/list mt-3">
+        <div className="mt-4">
+          <RecordFormFilters {...controls} />
+        </div>
+
+        <div className="@container/list mt-3" onClickCapture={(event) => {
+          if ((event.target as Element).closest('a:not([target])')) remember();
+        }}>
           {loading ? (
             <div className="space-y-1" role="status" aria-label="Loading forms">
               {[0, 1, 2].map((i) => <Skeleton key={i} className="h-9 w-full rounded-lg" />)}
@@ -188,10 +186,10 @@ export function AppRecords() {
             </div>
           ) : rows.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-300 p-4 dark:border-slate-700">
-              <p className="text-sm font-semibold text-gray-900 dark:text-white">{query ? 'No forms match your search' : 'No forms in this app yet'}</p>
-              <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">{query ? 'Try a different search term.' : 'Add forms to the app to start collecting data.'}</p>
-              {query
-                ? <Button variant="outline" size="sm" className="mt-3" onClick={() => setQuery('')}>Clear search</Button>
+              <p className="text-sm font-semibold text-gray-900 dark:text-white">{filtered ? 'No forms match these filters' : 'No forms in this app yet'}</p>
+              <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">{filtered ? 'Change the search or include all forms.' : 'Add forms to the app to start collecting data.'}</p>
+              {filtered
+                ? <Button variant="outline" size="sm" className="mt-3" onClick={clear}>Clear filters</Button>
                 : <Button variant="outline" size="sm" className="mt-3" onClick={() => navigate(paths.appSub(`${appId}`, 'forms'))}>Manage forms</Button>}
             </div>
           ) : (
@@ -205,14 +203,14 @@ export function AppRecords() {
                       <div className="min-w-0 flex-1 py-1.5">
                         <span className="block truncate text-[15px] font-semibold text-gray-900 dark:text-white">{r.name}</span>
                         <span className="block text-xs tabular-nums text-gray-500 dark:text-slate-400">
-                          {formsHydrating ? '…' : `${r.count.toLocaleString()} record${r.count === 1 ? '' : 's'}`}{r.isVisible ? '' : ' · hidden in app'}
+                          {recordLabel(r.count)}{r.visibility !== 'Shown' && ` · ${r.visibility}`}
                         </span>
                       </div>
                     ) : (
-                      <Link to={`/responses/${r.formId}`} className="min-w-0 flex-1 py-1.5">
-                        <span className="block truncate text-[15px] font-semibold text-gray-900 dark:text-white">{r.name}</span>
+                      <Link to={`/responses/${r.formId}`} className="min-w-0 flex-1 rounded-lg py-2 focus-visible:outline-2 focus-visible:outline-primary-500">
+                        <span className="block text-sm font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{r.name}</span>
                         <span className="block text-xs tabular-nums text-gray-500 dark:text-slate-400">
-                          {formsHydrating ? '…' : `${r.count.toLocaleString()} record${r.count === 1 ? '' : 's'}`}{r.isVisible ? '' : ' · hidden in app'}
+                          {recordLabel(r.count)}{r.visibility !== 'Shown' && ` · ${r.visibility}`}
                         </span>
                       </Link>
                     )}
@@ -236,9 +234,9 @@ export function AppRecords() {
                   <tbody>
                     {rows.map((r) => (
                       <tr key={r.formId} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50 dark:border-slate-800 dark:hover:bg-white/[0.03]">
-                        <th scope="row" className="py-1 pl-3 pr-2 font-normal">
+                        <th scope="row" className="py-2.5 pl-3 pr-2 font-normal">
                           <div className="flex min-w-0 items-center gap-2">
-                            {formIcon(r, 'h-6 w-6')}
+                            {formIcon(r, 'size-8')}
                             {acting ? (
                               <span className="min-w-0 truncate font-semibold text-gray-900 dark:text-white">{r.name}</span>
                             ) : (
@@ -246,14 +244,15 @@ export function AppRecords() {
                             )}
                           </div>
                         </th>
-                        <td className="px-2 text-right tabular-nums text-gray-700 dark:text-slate-300">{formsHydrating ? '…' : r.count.toLocaleString()}</td>
-                        <td className="truncate px-2 text-gray-500 dark:text-slate-400">{r.isVisible ? 'Shown' : 'Hidden in app'}</td>
+                        <td className="px-2 text-right font-medium tabular-nums text-gray-700 dark:text-slate-300">{formsHydrating ? '…' : r.count?.toLocaleString() ?? <span aria-label="Count unavailable">—</span>}</td>
+                        <td className="truncate px-2 text-gray-500 dark:text-slate-400">
+                          <span className="inline-flex items-center gap-1.5 text-xs"><span aria-hidden="true" className={cn('size-1.5 rounded-full', r.visibility === 'Shown' ? 'bg-emerald-500' : 'bg-slate-400')} />{r.visibility}</span>
+                        </td>
                         <td className="py-0.5 pl-2 pr-2 text-right"><span className="inline-flex items-center justify-end gap-0.5">{actions(r, small)}</span></td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                <div className="border-t border-gray-200 px-3 py-1.5 text-xs text-gray-500 dark:border-slate-700 dark:text-slate-400">{totals}</div>
               </div>
             </>
           )}

@@ -57,6 +57,12 @@ test('Create a forms app, design its first question and reopen the saved form', 
     await page.reload();
     await expect(page.getByRole('button', { name: 'Edit field: Which session would you like?' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Edit field: Email address' })).toBeVisible();
+    const jump = page.getByRole('combobox', { name: 'Jump to field' });
+    await jump.selectOption({ label: '2. Email address' });
+    await expect(label).toHaveValue('Email address');
+    if (await sheet.isVisible()) await page.keyboard.press('Escape');
+    await jump.selectOption({ label: '1. Which session would you like?' });
+    await expect(label).toHaveValue('Which session would you like?');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   } finally {
     if (appId) expect((await context.request.delete(`/api/apps/${appId}`, { headers })).ok()).toBe(true);

@@ -7,14 +7,18 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../../lib/api';
 import { useToastStore } from '../../stores/toastStore';
-import type { FlowDefinition } from '../../types/flows';
+import type { FlowBinding, FlowDefinition } from '../../types/flows';
 import { FlowsWorkspace } from './FlowsWorkspace';
 
-const h = vi.hoisted(() => ({ duplicate: null as ((flow: FlowDefinition) => Promise<void>) | null }));
+const h = vi.hoisted(() => ({
+  duplicate: null as ((flow: FlowDefinition) => Promise<void>) | null,
+  bindings: {} as Record<string, FlowBinding[]>,
+}));
 
 vi.mock('../../components/flows/FlowsOverview', () => ({
-  FlowsOverview: ({ onDuplicate }: { onDuplicate: (flow: FlowDefinition) => Promise<void> }) => {
+  FlowsOverview: ({ onDuplicate, triggersByFlowId }: { onDuplicate: (flow: FlowDefinition) => Promise<void>; triggersByFlowId: Record<string, FlowBinding[]> }) => {
     h.duplicate = onDuplicate;
+    h.bindings = triggersByFlowId;
     return null;
   },
 }));
@@ -30,9 +34,9 @@ const flow = (slug: string, name = slug) =>
 let root: Root | null = null;
 let host: HTMLElement | null = null;
 
-async function renderWorkspace(flows: FlowDefinition[]) {
-  vi.spyOn(api, 'listWorkspaceFlows').mockResolvedValue({ data: { flows } } as never);
-  vi.spyOn(api, 'getApps').mockResolvedValue({ data: { apps: [] } } as never);
+async function renderWorkspace(flows: FlowDefinition[], bindings?: Partial<FlowBinding>[]) {
+  vi.spyOn(api, 'listWorkspaceFlows').mockResolvedValue({ data: { flows, ...(bindings && { scope: 'all', bindings }) } } as never);
+  vi.spyOn(api, 'getApps').mockResolvedValue({ data: { apps: bindings ? [{ id: 'shop', name: 'Shop' }] : [] } } as never);
   vi.spyOn(api, 'getForms').mockResolvedValue({ data: { forms: [] } } as never);
   host = document.createElement('div');
   document.body.appendChild(host);
@@ -54,6 +58,19 @@ afterEach(() => {
   host = null;
   useToastStore.getState().clearToasts();
   vi.restoreAllMocks();
+});
+
+it('only attaches triggers in the right scope and never reassigns a deleted flow’s trigger by slug', async () => {
+  await renderWorkspace(
+    [flow('greet'), { ...flow('greet'), id: 'app-flow', appId: 'shop' }],
+    [
+      { id: 'workspace', appId: null, flow: 'greet', flowDefinitionId: 'greet' },
+      { id: 'app', appId: 'shop', flow: 'greet' },
+      { id: 'stale', appId: 'shop', flow: 'greet', flowDefinitionId: 'old' },
+    ],
+  );
+  expect(h.bindings.greet.map(({ id }) => id)).toEqual(['workspace']);
+  expect(h.bindings['app-flow'].map(({ id }) => id)).toEqual(['app']);
 });
 
 describe('duplicating a flow', () => {

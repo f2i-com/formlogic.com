@@ -17,6 +17,7 @@ import {
   Settings,
   ShieldCheck,
   Store,
+  Star,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { useUIStore } from '../../stores/uiStore';
@@ -28,6 +29,8 @@ import { Logo } from '../ui/Logo';
 import { AppTile } from '../apps/AppTile';
 import { DesktopConnectionPopover } from '../desktop/DesktopConnectionPopover';
 import { workspaceTools } from './workspaceTools';
+import { useStarredApps, starredFirst } from '../../hooks/useStarredApps';
+import { useWorkspaceSearch } from './workspaceSearchAction';
 import { ScopedAppSidebar } from './ScopedAppSidebar';
 import { useScopedAppNavigation } from './useAppSectionSidebar';
 import { appClickPath } from '../../lib/appNavigation';
@@ -47,7 +50,8 @@ const SIDEBAR_APPS = 6;
 export function Sidebar({ floating = false, placementControl }: { floating?: boolean; placementControl?: React.ReactNode }) {
   const sidebarCollapsed = useUIStore(state => state.sidebarCollapsed && !floating);
   const toggleSidebar = useUIStore(state => state.toggleSidebar);
-  const { storageMode } = useFormStore();
+  const storageMode = useFormStore(state => state.storageMode);
+  const openSearch = useWorkspaceSearch();
   const isDemo = useAuthStore((s) => !!s.user?.isDemo);
   const userId = useAuthStore(s => s.user?.id);
   const isAdmin = useAuthStore((s) => !!s.user?.isAdmin);
@@ -63,10 +67,8 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
     } catch { /* private browsing */ }
     return true;
   });
-  // Deriving this as `appsOpen || query` made the collapse control DEAD while a search
-  // was active (exactly the defect already fixed for Advanced tools below): the toggle
-  // wrote its flag but the section stayed open. The stored flag is the single source of
-  // truth; typing a query OPENS the section (see the input's onChange) instead.
+  // Keep the filter inside its own collapsible list. A hidden query must not
+  // prevent the section from closing.
   const appsExpanded = appsOpen;
   const toggleApps = () => {
     const next = !appsOpen;
@@ -106,18 +108,16 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
     matchPath('/apps/:appId/*', location.pathname)?.params.appId ?? null;
   const scoped = useScopedAppNavigation(location.pathname);
 
+  const { starred } = useStarredApps(userId);
   const visibleApps = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
     const list = trimmed
       ? apps.filter((a) => a.name.toLowerCase().includes(trimmed) || a.slug.toLowerCase().includes(trimmed))
       : apps;
     // Archived apps live in Settings/recycle surfaces, not the primary nav.
-    return list.filter((a) => a.status !== 'archived');
-  }, [apps, query]);
-  // With many apps the list used to push "More tools" (Diagrams, the Recycle bin) below the
-  // fold of the navigation, where nobody scrolled to find them. The first few are listed, with
-  // the one that is open always among them, and a row under them shows the rest; a search
-  // lists every match.
+    return starredFirst(list.filter((a) => a.status !== 'archived'), starred);
+  }, [apps, query, starred]);
+  // Keep the open app in the short list unless searching.
   const [allAppsShown, setAllAppsShown] = useState(false);
   const listedApps = useMemo(() => {
     if (allAppsShown || query.trim() || visibleApps.length <= SIDEBAR_APPS + 1) return visibleApps;
@@ -155,7 +155,7 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
 
       {scoped ? <ScopedAppSidebar navigation={scoped.navigation} section={scoped.section} collapsed={sidebarCollapsed} /> : <>
       {/* Create app + search */}
-      <div className={cn('p-3 space-y-3', sidebarCollapsed && 'space-y-0')}>
+      <div className={cn('p-3 pb-2 space-y-2', sidebarCollapsed && 'space-y-1')}>
         <div data-bot-showcase="create-app">
           <Button
             onClick={() => navigate('/apps/new')}
@@ -166,44 +166,18 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
             {!sidebarCollapsed && 'Create app'}
           </Button>
         </div>
-        {!sidebarCollapsed && (
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500 dark:text-slate-400" />
-            <input
-              value={query}
-              onKeyDown={event => {
-                if (event.key === 'Escape' && query) {
-                  event.stopPropagation();
-                  setQuery('');
-                }
-                if (event.key === 'Enter' && !event.nativeEvent.isComposing && query.trim() && listedApps.length === 1) {
-                  openApp(listedApps[0]);
-                  setQuery('');
-                }
-              }}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                // Reveal matches when a search begins, without disabling the toggle.
-                if (e.target.value.trim() && !appsOpen) toggleApps();
-              }}
-              aria-label="Search apps"
-              placeholder="Search apps"
-              className="h-10 w-full rounded-lg border border-gray-200 bg-white px-9 text-sm text-gray-900 outline-none transition focus:border-primary-400 focus:bg-white focus:ring-2 focus:ring-primary-500/15 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-400"
-            />
-            {query && (
-              <button
-                type="button"
-                aria-label="Clear app search"
-                onClick={e => {
-                  e.currentTarget.parentElement?.querySelector('input')?.focus();
-                  setQuery('');
-                }}
-                className="absolute inset-y-0 right-0 grid w-9 cursor-pointer place-items-center rounded-lg text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-              >
-                <X className="size-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
+        {openSearch && (
+          <button type="button" onClick={openSearch} aria-label={sidebarCollapsed ? 'Search workspace' : undefined} aria-keyshortcuts="Control+k Meta+k"
+            title="Search workspace (Ctrl or ⌘ + K)"
+            className={cn('flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 text-sm text-slate-600 hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-primary-400', sidebarCollapsed && 'justify-center px-0')}>
+            <Search className="size-4 shrink-0" aria-hidden="true" />
+            {!sidebarCollapsed && <>
+              Search workspace
+              <kbd className="ml-auto rounded border border-slate-200 px-1.5 py-0.5 font-sans text-[11px] text-slate-500 dark:border-slate-600 dark:text-slate-400">
+                {/Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}
+              </kbd>
+            </>}
+          </button>
         )}
       </div>
 
@@ -222,85 +196,7 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
         <SidebarNavLink to="/flows" icon={Workflow} label="Automations" collapsed={sidebarCollapsed} />
         <SidebarNavLink to="/packs?tab=browse" icon={Store} label="Marketplace" collapsed={sidebarCollapsed} />
 
-        {/* Your apps — published and draft */}
-        {!sidebarCollapsed && (
-          <div className="flex items-center gap-1 px-1 pt-2 pb-1">
-            <button
-              type="button"
-              onClick={toggleApps}
-              aria-expanded={appsExpanded}
-              className="flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
-              <span className="truncate">Your apps</span>
-              <span className="ml-0.5 rounded-full bg-gray-100 px-1.5 py-0.5 text-[11px] font-semibold text-gray-600 dark:bg-white/[0.06] dark:text-slate-400">
-                {visibleApps.length}
-              </span>
-              <ChevronDown className={cn('ml-auto h-4 w-4 shrink-0 text-gray-400 transition-transform', appsExpanded && 'rotate-180')} />
-            </button>
-          </div>
-        )}
-        {appsExpanded && visibleApps.length === 0 && !sidebarCollapsed && (
-          <p className="px-3 py-1.5 text-xs text-gray-500 dark:text-slate-400">
-            {query.trim() ? 'No apps match your search.' : 'No apps yet — create one to get started.'}
-          </p>
-        )}
-        {appsExpanded && listedApps.map((app) => {
-          const active = app.id === activeAppId;
-          return (
-            <button
-              key={app.id}
-              type="button"
-              onClick={() => openApp(app)}
-              title={sidebarCollapsed ? app.name : undefined}
-              aria-current={active ? 'page' : undefined}
-              className={cn(
-                'group flex w-full cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-all duration-200',
-                active
-                  ? 'bg-primary-50 dark:bg-primary-500/10 ring-1 ring-inset ring-primary-200/70 dark:ring-primary-500/20'
-                  : 'hover:bg-gray-100 dark:hover:bg-slate-800',
-                sidebarCollapsed && 'justify-center px-0'
-              )}
-            >
-              {/* One line an app: its name, and its state at the right. Two lines each took the
-                  navigation's height with six apps, and the tools under them went out of view. */}
-              <AppTile app={app} size="sm" className={cn(!sidebarCollapsed && 'h-7 w-7 rounded-md')} />
-              {!sidebarCollapsed && (
-                <>
-                  <span title={app.name} className={cn(
-                    'min-w-0 flex-1 truncate text-sm font-medium',
-                    active ? 'text-primary-700 dark:text-primary-300' : 'text-gray-700 dark:text-slate-300'
-                  )}>
-                    {app.name}
-                  </span>
-                  <span className="flex flex-none items-center gap-1.5 text-[11px] text-gray-500 dark:text-slate-400">
-                    <span
-                      className={cn(
-                        'h-1.5 w-1.5 rounded-full',
-                        app.status === 'published' ? 'bg-emerald-500' : 'bg-amber-500'
-                      )}
-                      aria-hidden="true"
-                    />
-                    {listedStatus(app)}
-                  </span>
-                </>
-              )}
-            </button>
-          );
-        })}
-        {appsExpanded && !sidebarCollapsed && (moreApps > 0 || (allAppsShown && !query.trim() && visibleApps.length > SIDEBAR_APPS + 1)) && (
-          <button
-            type="button"
-            onClick={() => setAllAppsShown((shown) => !shown)}
-            aria-expanded={allAppsShown}
-            className="flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-xs font-medium text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-          >
-            <ChevronDown className={cn('h-3.5 w-3.5 shrink-0 transition-transform', allAppsShown && 'rotate-180')} aria-hidden="true" />
-            {allAppsShown ? 'Show fewer apps' : `Show ${moreApps} more app${moreApps === 1 ? '' : 's'}`}
-          </button>
-        )}
-
         {/* Advanced tools: the shared building blocks behind apps */}
-        <div className="my-3 h-px bg-gray-200/80 dark:bg-white/[0.08]" />
         {sidebarCollapsed ? (
           toolLinks.map((item) => (
             <SidebarNavLink key={item.path} to={item.path} icon={item.icon} label={item.label} collapsed />
@@ -311,12 +207,12 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
               type="button"
               onClick={toggleTools}
               aria-expanded={toolsExpanded}
-              className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-slate-100 transition-all duration-200"
+              className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-slate-100 transition-all duration-200"
             >
               <div className="shrink-0">
-                <Blocks className="h-5 w-5" />
+                <Blocks className="h-5 w-5" aria-hidden="true" />
               </div>
-              <span className="flex-1 text-left text-sm">More tools</span>
+              <span className="flex-1 text-left text-sm font-medium">More tools</span>
               <ChevronDown className={cn('h-4 w-4 transition-transform', toolsExpanded && 'rotate-180')} />
             </button>
             {toolsExpanded && (
@@ -352,6 +248,120 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
         {isAdmin && (
           <SidebarNavLink to="/admin" icon={ShieldCheck} label="Admin" collapsed={sidebarCollapsed} />
         )}
+        <div className="my-2 h-px bg-gray-200 dark:bg-white/10" />
+        {/* Your apps — published and draft */}
+        {!sidebarCollapsed && (
+          <div className="flex items-center gap-1 px-1">
+            <button
+              type="button"
+              onClick={toggleApps}
+              aria-expanded={appsExpanded}
+              className="flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+            >
+              <span className="truncate">Your apps</span>
+              <span className="ml-0.5 rounded-full bg-gray-100 px-1.5 py-0.5 text-[11px] font-semibold text-gray-600 dark:bg-white/[0.06] dark:text-slate-400">
+                {visibleApps.length}
+              </span>
+              <ChevronDown className={cn('ml-auto h-4 w-4 shrink-0 text-gray-400 transition-transform', appsExpanded && 'rotate-180')} />
+            </button>
+          </div>
+        )}
+        {!sidebarCollapsed && appsExpanded && apps.length > 0 && (
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500 dark:text-slate-400" />
+            <input
+              value={query}
+              onKeyDown={event => {
+                if (event.key === 'Escape' && query) {
+                  event.stopPropagation();
+                  setQuery('');
+                }
+                if (event.key === 'Enter' && !event.nativeEvent.isComposing && query.trim() && listedApps.length === 1) {
+                  openApp(listedApps[0]);
+                  setQuery('');
+                }
+              }}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search apps"
+              placeholder="Filter your apps"
+              className="h-9 w-full rounded-lg border border-gray-200 bg-white px-9 text-[13px] text-gray-900 outline-none transition focus:border-primary-400 focus:bg-white focus:ring-2 focus:ring-primary-500/15 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-400"
+            />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear app search"
+                onClick={e => {
+                  e.currentTarget.parentElement?.querySelector('input')?.focus();
+                  setQuery('');
+                }}
+                className="absolute inset-y-0 right-0 grid w-9 cursor-pointer place-items-center rounded-lg text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        )}
+        {appsExpanded && visibleApps.length === 0 && !sidebarCollapsed && (
+          <p className="px-3 py-1.5 text-xs text-gray-500 dark:text-slate-400">
+            {query.trim() ? 'No apps match your search.' : 'No apps yet — create one to get started.'}
+          </p>
+        )}
+        {appsExpanded && listedApps.map((app) => {
+          const active = app.id === activeAppId;
+          return (
+            <button
+              key={app.id}
+              type="button"
+              onClick={() => openApp(app)}
+              title={app.name}
+              aria-current={active ? 'page' : undefined}
+              className={cn(
+                'group flex w-full cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-all duration-200',
+                active
+                  ? 'bg-primary-50 dark:bg-primary-500/10 ring-1 ring-inset ring-primary-200/70 dark:ring-primary-500/20'
+                  : 'hover:bg-gray-100 dark:hover:bg-slate-800',
+                sidebarCollapsed && 'justify-center px-0'
+              )}
+            >
+              {/* One line an app: its name, and its state at the right. Two lines each took the
+                  navigation's height with six apps, and the tools under them went out of view. */}
+              <AppTile app={app} size="sm" className={cn(!sidebarCollapsed && 'h-7 w-7 rounded-md')} />
+              {!sidebarCollapsed && (
+                <>
+                  <span title={app.name} className={cn(
+                    'min-w-0 flex-1 truncate text-sm font-medium',
+                    active ? 'text-primary-700 dark:text-primary-300' : 'text-gray-700 dark:text-slate-300'
+                  )}>
+                    {app.name}
+                  </span>
+                  {starred.has(app.id) && <Star className="size-3.5 shrink-0 fill-current text-amber-700 dark:text-amber-300" aria-label="Starred" />}
+                  <span className="flex flex-none items-center gap-1.5 text-[11px] text-gray-500 dark:text-slate-400">
+                    <span
+                      className={cn(
+                        'h-1.5 w-1.5 rounded-full',
+                        app.status === 'published' ? 'bg-emerald-500' : 'bg-amber-500'
+                      )}
+                      aria-hidden="true"
+                    />
+                    {listedStatus(app)}
+                  </span>
+                </>
+              )}
+            </button>
+          );
+        })}
+        {appsExpanded && !sidebarCollapsed && (moreApps > 0 || (allAppsShown && !query.trim() && visibleApps.length > SIDEBAR_APPS + 1)) && (
+          <button
+            type="button"
+            onClick={() => setAllAppsShown((shown) => !shown)}
+            aria-expanded={allAppsShown}
+            className="flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-xs font-medium text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+          >
+            <ChevronDown className={cn('h-3.5 w-3.5 shrink-0 transition-transform', allAppsShown && 'rotate-180')} aria-hidden="true" />
+            {allAppsShown ? 'Show fewer apps' : `Show ${moreApps} more app${moreApps === 1 ? '' : 's'}`}
+          </button>
+        )}
+
       </nav>
 
       {/* Settings */}
@@ -428,7 +438,7 @@ function SidebarNavLink({
       title={collapsed ? label : undefined}
       className={({ isActive }) =>
         cn(
-          'flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium transition-colors',
+          'flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 font-medium transition-colors',
           'text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-slate-100',
           isActive && [
             'bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 font-medium',

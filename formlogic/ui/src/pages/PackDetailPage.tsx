@@ -5,7 +5,7 @@ import '../styles/landing-v2.css';
 import '../styles/landing-refresh.css';
 import { MarketplaceLayout } from '../components/layout/MarketplaceLayout';
 import { PageBody } from '../components/layout/PageBody';
-import { useState, useEffect, useCallback, type ReactNode } from 'react';
+import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import { parseServerDate, cn } from '../lib/utils';
 import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
 import {
@@ -30,12 +30,13 @@ import {
   CreditCard,
   Database,
   KeyRound,
+  Workflow,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { LoadFailure } from '../components/ui/LoadFailure';
 import { Badge } from '../components/ui/Badge';
 import { PackIcon } from '../components/ui/PackIcon';
-import { Panel } from '../components/ui/Panel';
+import { Panel, PANEL_ANCHOR } from '../components/ui/Panel';
 import { MarketplaceDemoFrame } from '../components/marketplace/MarketplaceDemoFrame';
 import { api, type CatalogPack, type MarketplaceLicense, type PackVersionInfo, type PackRatingEntry, type PackData, type PackDescribeResult } from '../lib/api';
 import { PackScreenshots } from '../components/builder/PackScreenshots';
@@ -95,6 +96,22 @@ function PackDetailContent() {
   const [consent, setConsent] = useState<{ dl: PackData; catalogId: string | null; versionId: string | null; review: PackDescribeResult | null; planId?: string; planDigest?: string } | null>(null);
   // APP-502: the connector grants the user has ticked to approve in the review.
   const [approvedGrants, setApprovedGrants] = useState<Set<string>>(new Set());
+  const reviewPanel = useRef<HTMLElement>(null);
+  const reviewTrigger = useRef<HTMLButtonElement>(null);
+  const showReview = useCallback(() => {
+    reviewPanel.current?.focus({ preventScroll: true });
+    reviewPanel.current?.scrollIntoView?.({ block: 'start' });
+  }, []);
+  // Installation can be started above or below the review, including from an older version.
+  useEffect(() => {
+    if (installing) return;
+    if (consent) {
+      showReview();
+    } else if (reviewTrigger.current) {
+      reviewTrigger.current.focus();
+      reviewTrigger.current = null;
+    }
+  }, [consent, installing, showReview]);
 
   // The shared Demo account has every pack pre-installed — treat it as "view the demo", never
   // "Installed"/"Install" (installs are blocked on the demo anyway).
@@ -545,11 +562,17 @@ function PackDetailContent() {
   // The public page sets its small print in the marketing mono face; the workspace keeps its own.
   const mono = workspace ? 'tabular-nums' : 'font-mono';
   // A finger's height for the workspace's buttons on a phone.
-  const touch = workspace ? 'max-sm:min-h-11' : undefined;
+  const touch = 'max-sm:min-h-11';
 
   // ── The page's controls, the same in both layouts ──────────────────────────────────────────
 
   const isSoftnMarketplaceItem = pack.itemType === 'softn_app' || pack.itemType === 'plugin';
+  const extension = pack.formatVersion === 2 || (pack.nodeCount ?? 0) > 0;
+  const contains = [
+    pack.formCount > 0 && plural(pack.formCount, 'form'),
+    pack.appCount > 0 && plural(pack.appCount, 'app'),
+    (pack.nodeCount ?? 0) > 0 && plural(pack.nodeCount!, 'flow node'),
+  ].filter(Boolean).join(' · ');
   const isPrivateSource = pack.sourceVisibility === 'private';
   const isPaid = (pack.priceCents ?? 0) > 0 && pack.billingModel !== 'free';
   const isPublisher = !!user && pack.publisherId === user.id;
@@ -612,7 +635,8 @@ function PackDetailContent() {
         {user ? `Buy License — ${priceText}` : `Sign in to buy (${priceText})`}
       </Button>
     ) : (
-      <Button variant="primary" className={touch} onClick={() => void handleInstallSoftnOrPlugin()} isLoading={installing}>
+      <Button variant="primary" className={touch} disabled={!!pack.bundledSoftnPack && bundleMode === 'link_forms' && !linkTargetSoftnAppId}
+        onClick={() => void handleInstallSoftnOrPlugin()} isLoading={installing}>
         {!installing && (pack.itemType === 'plugin' ? <Puzzle className="mr-1.5 h-4 w-4" /> : <Box className="mr-1.5 h-4 w-4" />)}
         {installing
           ? 'Installing…'
@@ -634,20 +658,27 @@ function PackDetailContent() {
       <CheckCircle className="mr-1.5 h-4 w-4 text-green-500" />
       Installed
     </Button>
+  ) : consent ? (
+    <Button variant="outline" className={touch} onClick={showReview} aria-controls="pack-install-review">
+      Review installation
+    </Button>
   ) : (
-    <Button variant="primary" className={touch} onClick={() => handleInstall()} isLoading={installing && !consent}>
+    <Button variant="primary" className={touch} onClick={event => {
+      reviewTrigger.current = event.currentTarget;
+      void handleInstall();
+    }} isLoading={installing}>
       {!installing && <Package className="mr-1.5 h-4 w-4" />}
-      {installing && !consent ? 'Installing…' : (user ? 'Install pack' : 'Sign in to install')}
+      {installing ? 'Installing…' : (user ? 'Install pack' : 'Sign in to install')}
     </Button>
   ));
 
   const ownedSoftnApps = myApps.filter((a) => a.status !== 'archived' && !!a.settings?.softnApp);
   const bundledInstallOptions = !isDemo && !!user && pack.bundledSoftnPack && !installedAppId && !installedMgmtAppId && (
-    <div className="mt-3 space-y-2.5 rounded-xl border border-primary-200/80 bg-primary-50/50 p-3.5 dark:border-primary-500/30 dark:bg-primary-500/10">
+    <div className="@container/bundle my-3 space-y-2.5 rounded-xl border border-primary-200/80 bg-primary-50/50 p-3.5 dark:border-primary-500/30 dark:bg-primary-500/10">
       <p className="text-xs font-semibold text-primary-950 dark:text-primary-100">
-        Choose how to install this Free SoftN + Forms pack:
+        Choose how to install this pack
       </p>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 @xl/bundle:grid-cols-3" role="group" aria-label="Installation options">
         {([
           ['bundle', 'SoftN App + Forms', 'Installs both sharing one live SQLite DB'],
           ['softn_only', 'SoftN App Only', 'Standalone full-stack PHP + SQLite app'],
@@ -656,6 +687,8 @@ function PackDetailContent() {
           <button
             key={modeKey}
             type="button"
+            aria-pressed={bundleMode === modeKey}
+            disabled={installing || purchasing}
             onClick={() => setBundleMode(modeKey)}
             className={cn(
               'cursor-pointer rounded-xl border px-3 py-2 text-left transition',
@@ -664,8 +697,11 @@ function PackDetailContent() {
                 : 'border-slate-200/80 bg-white/60 text-slate-700 hover:border-primary-300 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300'
             )}
           >
-            <div className="text-xs font-semibold">{label}</div>
-            <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{hint}</div>
+            <span className="flex items-center justify-between gap-1 text-sm font-semibold">
+              {label}
+              {bundleMode === modeKey && <CheckCircle className="size-4 shrink-0 text-primary-700 dark:text-primary-300" aria-hidden="true" />}
+            </span>
+            <span className="mt-0.5 block text-xs leading-5 text-slate-600 dark:text-slate-400">{hint}</span>
           </button>
         ))}
       </div>
@@ -676,12 +712,12 @@ function PackDetailContent() {
             <select
               value={linkTargetSoftnAppId}
               onChange={(e) => setLinkTargetSoftnAppId(e.target.value)}
-              disabled={ownedSoftnApps.length === 0}
-              className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              disabled={ownedSoftnApps.length === 0 || installing}
+              className="mt-1 h-11 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             >
               <option value="">
                 {ownedSoftnApps.length === 0
-                  ? 'No SoftN apps in your workspace yet'
+                  ? 'No SoftN apps yet'
                   : 'Choose one of your installed SoftN apps…'}
               </option>
               {ownedSoftnApps.map((a) => (
@@ -690,8 +726,8 @@ function PackDetailContent() {
             </select>
           </label>
           {ownedSoftnApps.length === 0 && (
-            <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
-              Install a SoftN app first (or pick &ldquo;SoftN App + Forms&rdquo; above to install both together).
+            <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
+              Install a SoftN app first, or choose “SoftN App + Forms” to install both together.
             </p>
           )}
         </div>
@@ -710,7 +746,7 @@ function PackDetailContent() {
         </span>
       </div>
       <Link
-        to={`/packs/${pack.companionSoftnSlug || pack.companionPackSlug}`}
+        to={{ pathname: `/packs/${pack.companionSoftnSlug || pack.companionPackSlug}`, search }}
         className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
       >
         {pack.companionSoftnSlug ? 'Open SoftN + Forms Pack' : 'View Forms-only Pack'}
@@ -720,13 +756,14 @@ function PackDetailContent() {
   );
 
   const pluginQuickAttach = !isDemo && user && pack.itemType === 'plugin' && !needsPurchase && !installedPluginSuccess && myApps.filter(a => a.status !== 'archived').length > 0 && (
-    <div className="mt-3 rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-3 dark:border-indigo-500/30 dark:bg-indigo-500/10">
+    <div className="my-3 rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-3 dark:border-indigo-500/30 dark:bg-indigo-500/10">
       <label className="block text-xs font-semibold text-indigo-900 dark:text-indigo-200">
-        Optional: attach immediately to one of your apps
+        Attach to an app during installation (optional)
         <select
           value={attachAppId}
+          disabled={installing}
           onChange={(e) => setAttachAppId(e.target.value)}
-          className="mt-1.5 h-9 w-full rounded-lg border border-indigo-200 bg-white px-2.5 text-xs font-normal text-slate-900 dark:border-indigo-500/40 dark:bg-slate-900 dark:text-white"
+          className="mt-1.5 h-11 w-full rounded-lg border border-indigo-200 bg-white px-2.5 text-sm font-normal text-slate-900 dark:border-indigo-500/40 dark:bg-slate-900 dark:text-white"
         >
           <option value="">Install to My Plugins only</option>
           {myApps.filter(a => a.status !== 'archived').map((a) => (
@@ -767,7 +804,7 @@ function PackDetailContent() {
         </span>
       )}
       {activeLicense && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 font-mono text-xs font-medium text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+      <span className="inline-flex min-w-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 font-mono text-xs font-medium text-amber-800 wrap-anywhere dark:bg-amber-500/15 dark:text-amber-300">
           <KeyRound className="h-3.5 w-3.5" />
           Licensed ({activeLicense.licenseKey})
         </span>
@@ -819,7 +856,9 @@ function PackDetailContent() {
 
   // Pre-install capability review + server-computed trust (spec §30.1)
   const consentPanel = consent && (
-    <div className="space-y-3 rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/5 p-4 sm:p-5">
+    <section id="pack-install-review" aria-labelledby="pack-install-heading" tabIndex={-1} ref={reviewPanel}
+      className={cn(PANEL_ANCHOR, 'min-w-0 space-y-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 focus:outline-2 focus:outline-offset-2 focus:outline-primary-500 sm:p-5 dark:border-amber-500/30 dark:bg-amber-500/5')}>
+      <h2 id="pack-install-heading" className="wrap-anywhere text-base font-semibold text-slate-950 dark:text-white">Review installation · {pack.name}</h2>
       <div className="flex items-start gap-2 text-sm text-amber-800 dark:text-amber-200">
         <ShieldAlert className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
         <span>Review what this package can do before installing.{(packHasCodeScreen(consent.dl) || packHasLogicScript(consent.dl)) && ' It includes code (custom screens and/or backend scripts) that runs with access to data you are permitted to see.'}</span>
@@ -842,7 +881,7 @@ function PackDetailContent() {
           />
         );
       })()}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button
           variant="primary"
           size="sm"
@@ -866,9 +905,12 @@ function PackDetailContent() {
           {!installing && <Package className="mr-1.5 h-4 w-4" />}
           {installing ? 'Installing…' : 'Install'}
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setConsent(null)} disabled={installing}>Cancel</Button>
+        <Button variant="outline" size="sm" onClick={() => {
+          if (consent.planId) void api.cancelPackageInstallPlan(consent.planId).catch(() => undefined);
+          setConsent(null);
+        }} disabled={installing}>Cancel</Button>
       </div>
-    </div>
+    </section>
   );
 
   // What's inside — the actual forms and apps this pack installs
@@ -929,11 +971,13 @@ function PackDetailContent() {
   const versionRows = hasVersions && versionsExpanded && (
     <div className={cn('space-y-3', !workspace && 'mt-3')}>
       {pack.versions.map((v, i) => (
-        <div key={v.id} className="flex items-start gap-3 border-l-2 border-gray-200 dark:border-slate-700 pl-3 text-sm">
+        <div key={v.id} className="flex flex-wrap items-start gap-3 border-l-2 border-gray-200 dark:border-slate-700 pl-3 text-sm">
           <Badge variant={i === 0 ? 'success' : 'default'} size="sm">v{v.version}</Badge>
-          <div className="flex-1">
+          <div className="min-w-0 flex-1 basis-36 wrap-anywhere">
             <span className={cn(mono, 'text-xs text-gray-500 dark:text-slate-400')}>
-              {parseServerDate(v.created_at).toLocaleDateString()} &middot; {v.form_count} forms, {v.app_count} apps{i === 0 ? ' · latest' : ''}
+              {parseServerDate(v.created_at).toLocaleDateString()} &middot; {v.node_count
+                ? plural(v.node_count, 'flow node')
+                : `${plural(v.form_count, 'form')}, ${plural(v.app_count, 'app')}`}{i === 0 ? ' · latest' : ''}
             </span>
             {v.changelog && (
               <p className="mt-0.5 text-xs text-gray-600 dark:text-slate-400">{v.changelog}</p>
@@ -942,8 +986,11 @@ function PackDetailContent() {
           {!installed && !isDemo && !isSoftnMarketplaceItem && (
             <button
               type="button"
-              onClick={() => handleInstall(v.id)}
-              disabled={installing}
+              onClick={event => {
+                reviewTrigger.current = event.currentTarget;
+                void handleInstall(v.id);
+              }}
+              disabled={installing || !!consent}
               className={cn(
                 'flex-shrink-0 cursor-pointer rounded text-xs font-medium text-primary-600 dark:text-primary-400 hover:underline disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
                 workspace && 'max-sm:-my-3 max-sm:min-h-11 max-sm:px-1',
@@ -1070,7 +1117,7 @@ function PackDetailContent() {
     if (pack.latestVersion) facts.push(['Version', `v${pack.latestVersion}`]);
     if (hasPublishedDate) facts.push(['Published', publishedDate.toLocaleDateString()]);
     // An extension holds flow nodes, not forms or apps: "0 forms · 0 apps" says nothing of it.
-    if (pack.formCount > 0 || pack.appCount > 0) facts.push(['Contains', `${plural(pack.formCount, 'form')} · ${plural(pack.appCount, 'app')}`]);
+    if (contains) facts.push(['Contains', contains]);
     // Zero-value social proof stays hidden: no installs or stars until there are some.
     if (pack.downloadCount > 0) facts.push(['Installs', pack.downloadCount.toLocaleString()]);
     if (pack.ratingCount > 0) {
@@ -1099,25 +1146,30 @@ function PackDetailContent() {
             {/* What it is and the button that installs it. */}
             <div className="grid min-w-0 gap-4">
               <Panel
-                title="About"
-                icon={<PackIcon icon={pack.icon} className="h-4 w-4" emojiClassName="text-base leading-none" />}
+                title={extension ? 'Flow extension' : 'About'}
+                className="[&_h2]:text-base"
+                icon={extension ? <Workflow className="size-5" /> : <PackIcon icon={pack.icon} className="size-5" emojiClassName="text-xl leading-none" />}
                 actions={<TrustBadge trust={trust} />}
               >
                 {marketplaceStatusBadges}
-                <div className="flex flex-wrap items-center gap-2">
+                <p className="mb-3 wrap-anywhere text-xl font-semibold tracking-tight text-slate-950 dark:text-white @3xl/packs:hidden">{pack.name}</p>
+                {pluginQuickAttach}
+                {bundledInstallOptions}
+                <div className="flex flex-wrap items-center gap-2 max-sm:[&>button]:flex-auto">
                   {installButton}
                   {sourcesButton}
                   {demoButtons}
                 </div>
-                {pluginQuickAttach}
-                {bundledInstallOptions}
+                {extension && installed && !isDemo && <Link to="/flows" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary-700 hover:underline dark:text-primary-300">
+                  Open Automations <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>}
                 {isPrivateSource && (
                   <p className="mt-3 rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3 text-xs leading-5 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
                     Hosted privately on FormLogic. You can try the live sandbox{pack.pluginMeta?.hasBackend ? ' (including its isolated backend)' : ''} right on this page and install it directly into your workspace without exposing the creator&rsquo;s source code.
                   </p>
                 )}
                 {pack.description && (
-                  <p className="mt-3 whitespace-pre-line text-sm leading-6 text-gray-700 dark:text-slate-300">{pack.description}</p>
+                  <p className="mt-3 whitespace-pre-line wrap-anywhere text-sm leading-6 text-gray-700 dark:text-slate-300">{pack.description}</p>
                 )}
                 {pack.tags.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -1244,20 +1296,26 @@ function PackDetailContent() {
               <span>{plural(pack.downloadCount, 'install')}</span>
             </div>
           )}
-          {!isSoftnMarketplaceItem && (
-            <>
-              <div className="font-mono flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400">
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                <span>{plural(pack.formCount, 'form')}</span>
-              </div>
-              <div className="font-mono flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400">
-                <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-                <span>{plural(pack.appCount, 'app')}</span>
-              </div>
-            </>
+          {!isSoftnMarketplaceItem && pack.formCount > 0 && (
+            <div className="font-mono flex items-center gap-1.5 text-xs text-gray-600 dark:text-slate-400">
+              <FileText className="size-4" aria-hidden="true" />
+              <span>{plural(pack.formCount, 'form')}</span>
+            </div>
           )}
-          <div className="flex-1" />
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          {!isSoftnMarketplaceItem && pack.appCount > 0 && (
+            <div className="font-mono flex items-center gap-1.5 text-xs text-gray-600 dark:text-slate-400">
+              <LayoutGrid className="size-4" aria-hidden="true" />
+              <span>{plural(pack.appCount, 'app')}</span>
+            </div>
+          )}
+          {!!pack.nodeCount && (
+            <div className="font-mono flex items-center gap-1.5 text-xs text-gray-600 dark:text-slate-400">
+              <Workflow className="size-4" aria-hidden="true" />
+              <span>{plural(pack.nodeCount, 'flow node')}</span>
+            </div>
+          )}
+          <div className="hidden flex-1 sm:block" />
+          <div className="flex flex-wrap items-center justify-end gap-2 max-sm:w-full max-sm:[&>button]:flex-auto">
             {demoButtons}
             {sourcesButton}
             {installButton}

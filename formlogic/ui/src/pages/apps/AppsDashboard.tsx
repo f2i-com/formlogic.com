@@ -1,6 +1,8 @@
 import { useEffect, useState, useMemo, useRef } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { Plus, Globe, Trash2, ExternalLink, Search, Package, Plug, Upload, LayoutGrid, List, Settings, RotateCcw, MoreHorizontal, SlidersHorizontal, Database, X, FileText, Layers, ArrowDownUp } from 'lucide-react';
+import { Plus, Globe, Trash2, ExternalLink, Search, Package, Plug, Upload, LayoutGrid, List, Settings, RotateCcw, MoreHorizontal, SlidersHorizontal, Database, X, FileText, Layers, Star, ArrowDownUp } from 'lucide-react';
+import { useStarredApps, type AppStars } from '../../hooks/useStarredApps';
+import { StarApp } from '../../components/apps/StarApp';
 import { AppTile } from '../../components/apps/AppTile';
 import { AppsTable } from '../../components/apps/AppsTable';
 import { appSortOptions, sortedApps, type AppSort } from '../../components/apps/appSort';
@@ -48,12 +50,19 @@ export function AppsDashboard() {
   const [deleting, setDeleting] = useState(false);
   const [params] = useSearchParams();
   const { pathname, hash } = useLocation();
-  const searchQuery = params.get('q') ?? '';
+  // The address updates in a transition. Echo each keystroke immediately,
+  // then let the URL drive the input again when the navigation catches up.
+  const urlQuery = params.get('q') ?? '';
+  const [typing, setTyping] = useState<string | null>(null);
+  if (typing === urlQuery) setTyping(null);
+  const searchQuery = typing ?? urlQuery;
   const requestedKind = params.get('kind');
   const kind = requestedKind === 'softn' ? 'web' : KINDS.find(([value]) => value === requestedKind)?.[0] ?? 'all';
   const status = STATUSES.find(([value]) => value === params.get('status'))?.[0] ?? 'any';
   const role = ROLES.find(([value]) => value === params.get('role'))?.[0] ?? 'any';
-  const activeFilters = Number(status !== 'any') + Number(role !== 'any');
+  const stars = useStarredApps(userId);
+  const starredOnly = params.get('starred') === '1';
+  const activeFilters = Number(starredOnly) + Number(status !== 'any') + Number(role !== 'any');
   const searchRef = useRef<HTMLInputElement>(null);
   const [sort, setSort] = useState<AppSort>('');
   const [showFilters, setShowFilters] = useState(activeFilters > 0);
@@ -72,9 +81,10 @@ export function AppsDashboard() {
     setViewMode(mode);
     try { localStorage.setItem('appsDashboard.viewMode', mode); } catch { /* ignore */ }
   };
-  const updateFilters = (values: { q?: string; kind?: KindFilter; status?: StatusFilter; role?: RoleFilter }) => {
+  const updateFilters = (values: { q?: string; kind?: KindFilter; status?: StatusFilter; role?: RoleFilter; starred?: '1' | '' }) => {
     const next = new URLSearchParams(params);
-    for (const [key, value] of Object.entries(values)) {
+    if (values.q !== undefined) setTyping(values.q);
+    for (const [key, value] of Object.entries({ q: searchQuery, ...values })) {
       if (!value || (key === 'kind' && value === 'all') || ((key === 'status' || key === 'role') && value === 'any')) next.delete(key);
       else next.set(key, value);
     }
@@ -121,6 +131,7 @@ export function AppsDashboard() {
     const q = searchQuery.trim().toLowerCase().replace(/\/$/, '');
     const counts = { all: 0, web: 0, forms: 0 };
     const filteredApps = apps.filter(app => {
+      if (starredOnly && !stars.starred.has(app.id)) return false;
       if (role !== 'any' && viewerOwnsApp(app, userId) !== (role === 'manage')) return false;
       if (status !== 'any' && app.status !== (status === 'live' ? 'published' : status)) return false;
       const summary = summaries[app.id];
@@ -136,12 +147,12 @@ export function AppsDashboard() {
       return kind === 'all' || tools[kind];
     });
     return { filteredApps, counts };
-  }, [apps, searchQuery, appPackMap, kind, status, role, summaries, userId]);
+  }, [apps, searchQuery, appPackMap, kind, status, role, summaries, userId, starredOnly, stars]);
   const cards = useMemo(() => viewMode === 'grid'
     ? sortedApps(filteredApps, summaries, sort).slice(0, appLimit)
     : [], [viewMode, filteredApps, summaries, sort, appLimit]);
   const filtering = !!searchQuery.trim() || kind !== 'all' || activeFilters > 0;
-  const clearFilters = () => updateFilters({ q: '', kind: 'all', status: 'any', role: 'any' });
+  const clearFilters = () => updateFilters({ q: '', kind: 'all', status: 'any', role: 'any', starred: '' });
 
   useEffect(() => {
     const focusSearch = (e: KeyboardEvent) => {
@@ -225,6 +236,12 @@ export function AppsDashboard() {
                       }
                     }}
                     leftIcon={<Search className="size-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />}
+                    rightElement={searchQuery && (
+                      <button type="button" aria-label="Clear app search" onClick={() => { updateFilters({ q: '' }); searchRef.current?.focus(); }}
+                        className="-mr-2 grid size-10 cursor-pointer place-items-center rounded-lg text-slate-600 hover:text-primary-700 dark:text-slate-400 dark:hover:text-primary-300">
+                        <X className="size-4" aria-hidden="true" />
+                      </button>
+                    )}
                     rightIcon={!searchQuery && <kbd aria-hidden="true" className="hidden rounded border border-slate-200 px-1.5 py-0.5 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400 sm:inline">/</kbd>}
                   />
                 </div>
@@ -253,11 +270,16 @@ export function AppsDashboard() {
                 <Segmented label="Status" options={STATUSES.filter(([value]) => value !== 'archived' || status === 'archived' || apps.some(app => app.status === 'archived'))}
                   value={status} onChange={status => updateFilters({ status })} />
                 <Segmented label="Your access" options={ROLES} value={role} onChange={role => updateFilters({ role })} />
+                <button type="button" aria-pressed={starredOnly} onClick={() => updateFilters({ starred: starredOnly ? '' : '1' })}
+                  className="flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 aria-pressed:border-amber-400 aria-pressed:bg-amber-50 aria-pressed:text-amber-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:aria-pressed:bg-amber-400/10 dark:aria-pressed:text-amber-300">
+                  <Star aria-hidden="true" className={cn('size-4', starredOnly && 'fill-current')} /> Starred only
+                </button>
                 {filtering && <Button variant="ghost" size="sm" onClick={clearFilters}>Clear filters</Button>}
               </div>
             </div>
             {!showFilters && activeFilters > 0 && (
               <div className="flex flex-wrap gap-2">
+                {starredOnly && <Button size="sm" variant="secondary" onClick={() => updateFilters({ starred: '' })} rightIcon={<X className="size-3.5" />}>Remove starred filter</Button>}
                 {status !== 'any' && <Button size="sm" variant="secondary" onClick={() => updateFilters({ status: 'any' })} rightIcon={<X className="size-3.5" />}>Remove {STATUSES.find(([key]) => key === status)?.[1]}</Button>}
                 {role !== 'any' && <Button size="sm" variant="secondary" onClick={() => updateFilters({ role: 'any' })} rightIcon={<X className="size-3.5" />}>Remove {ROLES.find(([key]) => key === role)?.[1]}</Button>}
               </div>
@@ -336,6 +358,7 @@ export function AppsDashboard() {
                   <AppCard
                     key={app.id}
                     app={app}
+                    stars={stars}
                     summary={summaries[app.id]}
                     packName={appPackMap[app.id] ?? null}
                     canManage={viewerOwnsApp(app, userId)}
@@ -345,7 +368,7 @@ export function AppsDashboard() {
                 ))}
               </div>
             ) : (
-              <AppsTable sort={sort} onSort={setSort} apps={filteredApps} summaries={summaries} packNames={appPackMap} userId={userId} onDelete={setDeleteTarget} footer={null} />
+              <AppsTable stars={stars} sort={sort} onSort={setSort} apps={filteredApps} summaries={summaries} packNames={appPackMap} userId={userId} onDelete={setDeleteTarget} footer={null} />
             )}
             {viewMode === 'grid' && <ShowMore shown={Math.min(appLimit, filteredApps.length)} total={filteredApps.length} onShowMore={() => setAppLimit((n) => n + APPS_PAGE)} noun="apps" />}
           </>
@@ -405,8 +428,8 @@ function Segmented<T extends string>({ label, options, value, onChange }: { labe
   );
 }
 
-function AppCard({ app, summary, packName, canManage, to, onDelete }: {
-  app: App; summary?: AppSummary; packName: string | null; canManage: boolean; to: string; onDelete: () => void;
+function AppCard({ app, stars, summary, packName, canManage, to, onDelete }: {
+  stars: AppStars; app: App; summary?: AppSummary; packName: string | null; canManage: boolean; to: string; onDelete: () => void;
 }) {
   const tools = appTools(app, summary);
   const kind = tools.web ? tools.label : (app.settings?.appKind && KIND_LABELS[app.settings.appKind]) || tools.label;
@@ -421,7 +444,10 @@ function AppCard({ app, summary, packName, canManage, to, onDelete }: {
   return <article className="group relative flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-400 focus-within:border-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-500">
     <div className="flex items-start justify-between gap-3">
       <AppTile app={app} />
-      <Badge variant={statusTone(app)} size="sm">{listedStatus(app, summary)}</Badge>
+      <div className="-mt-1.5 -mr-1.5 flex items-center gap-2">
+        <Badge variant={statusTone(app)} size="sm">{listedStatus(app, summary)}</Badge>
+        <StarApp app={app} stars={stars} className="z-10" />
+      </div>
     </div>
     <h2 className="mt-3 [overflow-wrap:anywhere] text-lg font-semibold leading-tight tracking-tight text-slate-950 dark:text-white">
       <Link to={to} className="after:absolute after:inset-0 after:rounded-xl hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-primary-500 dark:hover:text-primary-300">{app.name}</Link>

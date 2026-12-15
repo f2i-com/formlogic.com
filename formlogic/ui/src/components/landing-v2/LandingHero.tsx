@@ -1,17 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronRight, ClipboardList, Database, LayoutGrid, Layers, Play, Workflow } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Layers, Play } from 'lucide-react';
 import { api } from '../../lib/api';
 import { coerceHeroContent, DEFAULT_HERO } from './heroSlides';
 import { useAuthStore } from '../../stores/authStore';
 import '../../styles/landing-hero.css';
-
-const features = [
-  { title: 'Smart forms', detail: 'Capture and validate data', icon: ClipboardList, to: '/docs#builder' },
-  { title: 'Hosted apps', detail: 'Build or import your app', icon: LayoutGrid, to: '/docs#hosted-apps' },
-  { title: 'Shared database', detail: 'Connect apps with SQLite', icon: Database, to: '/docs#shared-sqlite' },
-  { title: 'Automations', detail: 'Design visual workflows', icon: Workflow, to: '/docs#flows' },
-];
 
 /**
  * Headlines are editable server-side without a build
@@ -45,8 +38,7 @@ export function LandingHero({ beta }: { beta: boolean }) {
             {headline.pre}<em>{headline.em}</em>{headline.post}
           </h1>
           <p>
-            Turn forms into connected apps, dashboards and automations.
-            Build visually or bring your own code, all on one shared database.
+            Collect requests, give your team a live dashboard and automate follow-ups. Start with a template or bring your own code.
           </p>
           <div className="fl-intro__actions">
             <Link to={signedIn ? '/' : '/signup'} className="fl-intro__start">
@@ -75,16 +67,6 @@ export function LandingHero({ beta }: { beta: boolean }) {
           <img src="/images/formlogic-stack.svg" width="680" height="560" alt="" fetchPriority="high" />
         </div>
       </div>
-      <ul className="lv2-container fl-features" aria-label="Key capabilities">
-        {features.map(({ title, detail, icon: Icon, to }) => (
-          <li key={to}>
-            <Link to={to}>
-              <span className="fl-features__icon"><Icon size={23} strokeWidth={1.75} aria-hidden="true" /></span>
-              <span><strong>{title}</strong><small>{detail}</small></span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

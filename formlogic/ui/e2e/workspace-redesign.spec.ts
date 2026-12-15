@@ -29,6 +29,11 @@ const responses: Record<string, unknown> = {
     studio: { softn: true, installed: true, version: 3, backend: true, tables: 2, bytes: 28672, domain: 'studio.example.test' },
   } },
   '/apps/portal/forms': { forms: [{ formId: 'booking' }] },
+  '/trash': { items: [
+    { id: 'flow', kind: 'flow', name: 'Notify guests', daysRemaining: 27 },
+    { id: 'form', kind: 'form', name: 'Workshop invitation', daysRemaining: 2 },
+    { id: 'app', kind: 'app', name: 'Workshop portal', daysRemaining: 9 },
+  ].map(item => ({ ...item, deletedAt: updatedAt, status: 'trashed', meta: {}, sizeBytes: 1024 })) },
   '/dashboard/activity': { activity: Object.fromEntries(forms.map(form => [
     form.id, { totalResponses: form.responseCount, responsesByDate: [] },
   ])) },
@@ -63,6 +68,210 @@ for (const { width, theme } of [{ width: 1440, theme: 'dark' }, { width: 390, th
       await page.goto('/dashboard');
       await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible();
       await expect(page.getByRole('region', { name: 'Your apps' })).toContainText('2 tables across your apps');
+      await expectPageFits(page);
+    });
+
+    if (phone) test('Chat opens and restores from the phone bar without a floating button covering content', async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 844 });
+      const nav = page.getByRole('navigation', { name: 'Workspace', exact: true });
+      const chat = page.getByRole('dialog', { name: 'Site chat' });
+      await expect(page.getByRole('button', { name: 'Open chat' })).toHaveCount(1);
+      await nav.getByRole('button', { name: 'Open chat' }).click();
+      await expect(chat).toBeVisible();
+      await nav.getByRole('button', { name: 'Minimize chat' }).click();
+      await expect(chat).toBeHidden();
+      await nav.getByRole('button', { name: 'Restore chat' }).click();
+      await expect(chat).toBeVisible();
+      await expectPageFits(page);
+    });
+
+    test('Review a filtered page of responses, find answers and inspect the records behind an analytics total', async ({ page }) => {
+      const fields = ['First name', 'Last name', 'Notes', 'City', 'Phone', 'Reference', 'Venue', 'Team'].map((label, order) => ({
+        id: label.toLowerCase(), label, type: 'short_text', properties: {}, order,
+      }));
+      const form = { ...forms[0], fields, responseCount: 28 };
+      const records = await page.evaluate(() => Array.from({ length: 28 }, (_, i) => {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+        date.setHours(12, 0, 0, 0);
+        return {
+          id: 'r' + i, formId: 'booking', status: 'approved', submittedAt: date.toISOString(), metadata: {},
+          answers: { 'first name': 'Kim', 'last name': 'Reed', notes: 'Session ' + i, team: 'Blue group' },
+        };
+      }));
+      await page.route(/\/api\/forms\/booking(?:[/?]|$)/, async route => {
+        if (route.request().method() !== 'GET') return route.fulfill({ status: 405 });
+        const path = new URL(route.request().url()).pathname.split('/booking')[1];
+        if (!path) return route.fulfill({ json: { form } });
+        if (path === '/analytics') return route.fulfill({ json: { analytics: { totalResponses: records.length, totalStarts: 0 } } });
+        if (path === '/responses') return route.fulfill({ json: { responses: records, count: records.length } });
+        if (/^\/responses\/r\d+$/.test(path)) return route.fulfill({ json: { response: records.find(row => path.endsWith('/' + row.id)) } });
+        return route.fallback();
+      });
+      await page.goto('/responses/booking');
+      const main = page.getByRole('main');
+      const search = main.getByLabel('Search responses');
+      await expect(search).toBeVisible();
+      await page.keyboard.press('/');
+      await expect(search).toBeFocused();
+      await search.pressSequentially('session', { delay: 5 });
+      await main.getByLabel('Filter by status').selectOption('approved');
+      await main.getByRole('button', { name: 'Fields', exact: true }).click();
+      const picker = page.getByRole('dialog', { name: 'Choose preview fields' });
+      await picker.getByRole('button', { name: 'Clear selection' }).click();
+      await picker.getByLabel('Find a field').fill('team');
+      await picker.getByRole('checkbox', { name: 'Team' }).check();
+      await picker.getByRole('button', { name: 'Apply fields' }).click();
+      await main.getByRole('button', { name: 'Next page' }).click();
+      await expect(main.getByRole('region', { name: 'Responses, page 2 of 2' })).toBeVisible();
+      await main.getByRole('button', { name: /View response details/ }).first().click();
+      await expect(main.getByRole('heading', { name: 'Kim Reed' })).toBeVisible();
+      expect(await page.evaluate(() => JSON.stringify(history.state))).not.toContain('session');
+      await main.getByLabel('Hide empty').check();
+      await main.getByLabel('Find a field or answer').fill('ession 25');
+      await expect(main.getByText('1 of 4 fields', { exact: true })).toBeVisible();
+      await main.getByRole('button', { name: 'Next record' }).click();
+      await expect(main.getByText('Session 26', { exact: true })).toBeVisible();
+      await expect(main.getByLabel('Hide empty')).toBeChecked();
+      await main.getByRole('button', { name: 'Back', exact: true }).click();
+      await expect(search).toHaveValue('session');
+      await expect(main.getByLabel('Filter by status')).toHaveValue('approved');
+      await expect(main.getByRole('region', { name: 'Responses, page 2 of 2' })).toContainText('Blue group');
+      await expect(main.getByRole('button', { name: /View response details/ }).nth(1)).toBeFocused();
+      await main.getByRole('link', { name: 'Analytics', exact: true }).click();
+      await main.getByRole('button', { name: 'Last 14 days' }).click();
+      await main.getByRole('button', { name: 'View 14 responses' }).click();
+      await expect(search).toHaveValue('');
+      await expect(main.getByLabel('Filter by submission date')).toHaveValue('14');
+      await expect(main.getByText('14 of 28 responses')).toBeVisible();
+      await page.goBack();
+      await expect(main.getByRole('button', { name: 'Last 14 days' })).toHaveAttribute('aria-pressed', 'true');
+      await main.getByRole('button', { name: 'Show data table' }).click();
+      await main.getByRole('button', { name: /View 1 response on/ }).first().click();
+      await expect(main.getByText('1 of 28 responses', { exact: true })).toBeVisible();
+      await expectPageFits(page);
+      await main.getByRole('button', { name: 'Clear filters' }).click();
+      await expect(main.getByLabel('Filter by submission date')).toHaveValue('all');
+    });
+
+    test('Workspace search finds apps and forms together and opens a page from the keyboard', async ({ page }) => {
+      if (phone) {
+        await page.getByRole('button', { name: /User menu/ }).click();
+        await page.getByRole('button', { name: 'Search workspace' }).click();
+      } else {
+        await page.keyboard.press('Control+k');
+      }
+      const dialog = page.getByRole('dialog', { name: 'Search workspace' });
+      const input = dialog.getByRole('combobox');
+      await expect(input).toBeFocused();
+      await input.fill('workshop');
+      const matches = dialog.getByRole('option');
+      await expect(matches).toHaveCount(2);
+      await expect(matches.first()).toContainText(portal);
+      await input.press('ArrowDown');
+      await expect(dialog.getByRole('option', { selected: true })).toContainText('Workshop booking');
+      await dialog.getByRole('button', { name: 'Forms', exact: true }).click();
+      await expect(matches).toHaveCount(1);
+      await expect(input).toBeFocused();
+      await input.fill('No such name');
+      await expect(dialog.getByRole('status')).toContainText('No results');
+      await input.press('Escape');
+      await expect(dialog).toHaveCount(0);
+      await page.keyboard.press('Control+k');
+      await dialog.getByRole('button', { name: 'Pages' }).click();
+      await input.fill('forms');
+      await expectPageFits(page);
+      await input.press('Enter');
+      await expect(page).toHaveURL(/\/forms$/);
+      await expect(dialog).toHaveCount(0);
+    });
+
+    test('Recycle bin combines name and type filters and sorts by time remaining', async ({ page }) => {
+      await page.goto('/trash');
+      const rows = page.getByRole('rowheader');
+      await expect(rows.first()).toContainText('Notify guests');
+      await page.getByLabel('Sort deleted items').selectOption('expiring');
+      await expect(rows.first()).toContainText('Workshop invitation');
+      await page.getByRole('searchbox', { name: 'Search deleted items' }).fill('workshop');
+      await expect(rows).toHaveCount(2);
+      await page.getByLabel('Deleted item type').selectOption('app');
+      await expect(rows).toHaveCount(1);
+      await expect(rows.first()).toContainText(portal);
+      await page.getByLabel('Deleted item type').selectOption('flow');
+      await page.getByRole('button', { name: 'Clear filters' }).click();
+      await expect(rows).toHaveCount(3);
+      await expectPageFits(page);
+    });
+
+    test('Database source tabs switch by keyboard and preserve pasted SQL', async ({ page }) => {
+      await page.goto('/import');
+      const source = page.getByRole('tab', { name: /File or text/ });
+      await expect(page.getByRole('button', { name: 'Choose files' })).toBeInViewport();
+      const editor = page.getByLabel('Or paste a schema or SQL dump');
+      const sql = 'CREATE TABLE guests (id INTEGER PRIMARY KEY, name TEXT);';
+      await editor.fill(sql);
+      await source.press('ArrowRight');
+      const local = page.getByRole('tab', { name: /Connect locally/ });
+      await expect(local).toBeFocused();
+      await expect(local).toHaveAttribute('aria-selected', 'true');
+      await local.press('Home');
+      await expect(editor).toHaveValue(sql);
+      await expectPageFits(page);
+    });
+
+    test('Stars reorder Home, survive a reload and filter both app views', async ({ page }) => {
+      const home = page.getByRole('region', { name: 'Your apps' });
+      await home.getByRole('button', { name: /^Star Art studio/ }).click();
+      await page.reload();
+      await expect(home.getByRole('listitem').first()).toContainText(studio);
+      await expect(home.getByRole('button', { name: /^Star Art studio/ })).toHaveAttribute('aria-pressed', 'true');
+      if (!phone) {
+        const sidebar = page.getByRole('navigation', { name: 'Workspace', exact: true });
+        await expect(sidebar.getByRole('button', { name: /Art studio|Workshop portal/ }).first()).toContainText(studio);
+      }
+      await home.getByRole('button', { name: 'View all apps' }).click();
+      const main = page.getByRole('main');
+      await main.getByRole('button', { name: 'Filters', exact: true }).click();
+      await main.getByRole('button', { name: 'Starred only' }).click();
+      await expect(main.getByRole('link', { name: /^Workshop portal/ })).toHaveCount(0);
+      await expect(main.getByRole('button', { name: /^Star Art studio/ })).toHaveAttribute('aria-pressed', 'true');
+      await main.getByRole('button', { name: 'Cards', exact: true }).click();
+      await main.getByRole('article').getByRole('button', { name: /^Star Art studio/ }).click();
+      await expect(main.getByRole('article')).toHaveCount(0);
+      await main.getByRole('button', { name: 'Starred only' }).click();
+      await expect(main.getByRole('article')).toHaveCount(2);
+      await expectPageFits(page);
+    });
+
+    test('Typing fast preserves both app and form searches and Back restores the form filters', async ({ page }) => {
+      const main = page.getByRole('main');
+      await page.goto('/apps');
+      const apps = main.getByRole('searchbox', { name: /Search apps by name/ });
+      await apps.pressSequentially('workshop', { delay: 5 });
+      await expect(page).toHaveURL(/q=workshop$/);
+      await expect(apps).toHaveValue('workshop');
+      await main.getByRole('button', { name: 'Clear app search' }).click();
+      await expect(apps).toBeFocused();
+      await page.goto('/forms');
+      const include = main.getByRole('checkbox', { name: 'Include app forms' });
+      await include.check();
+      await expect(main.getByRole('link', { name: /Open Workshop booking/ })).toBeVisible();
+      await main.getByRole('combobox', { name: 'Sort forms by' }).selectOption('name');
+      await page.keyboard.press('/');
+      const forms = main.getByRole('textbox', { name: 'Search forms and apps' });
+      await expect(forms).toBeFocused();
+      await forms.pressSequentially('customer', { delay: 5 });
+      await expect(forms).toHaveValue('customer');
+      await main.getByRole('tab', { name: /Published/ }).click();
+      await expect(main.getByRole('link', { name: /Open Customer feedback/ })).toBeVisible();
+      await page.getByRole('navigation', { name: 'Workspace', exact: true }).getByRole('link', { name: 'Home', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible();
+      await page.goBack();
+      await expect(forms).toHaveValue('customer');
+      await expect(main.getByRole('tab', { name: /Published/ })).toHaveAttribute('aria-selected', 'true');
+      await expect(main.getByRole('combobox', { name: 'Sort forms by' })).toHaveValue('name');
+      await forms.press('Escape');
+      await expect(include).toBeChecked();
       await expectPageFits(page);
     });
 

@@ -51,6 +51,15 @@ describe('pagePlace', () => {
     expect(pagePlace('/app/agrilog-123/project')).toBe('/app/agrilog-123/project');
   });
 
+  it('shares one visit across responses and analytics for this form only', () => {
+    const list = pagePlace('/responses/client');
+    expect(pagePlace('/responses/client/123')).toBe(list);
+    expect(pagePlace('/analytics/client')).toBe(list);
+    expect(pagePlace('/responses/other/123')).not.toBe(list);
+    expect(pagePlace('/analytics/other')).not.toBe(list);
+    expect(pagePlace('/builder/client')).not.toBe(list);
+  });
+
   it('keeps two apps apart', () => {
     expect(pagePlace('/apps/app-1/web/data')).not.toBe(pagePlace('/apps/app-2/web/data'));
   });

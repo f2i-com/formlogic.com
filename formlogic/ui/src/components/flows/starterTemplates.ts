@@ -33,7 +33,7 @@ export const FLOW_STARTER_TEMPLATES: FlowStarterTemplate[] = [
     slug: 'new-flow',
     description:
       'Start from a Trigger and an Output. Declare the inputs your flow receives on the Trigger, add steps between the two, and return a result from the Output.',
-    summary: 'A Trigger + Output to build on.',
+    summary: 'Choose what starts the flow and what it returns.',
     nodeCapabilities: [],
     flowJson: {
       nodes: [
@@ -49,7 +49,7 @@ export const FLOW_STARTER_TEMPLATES: FlowStarterTemplate[] = [
     slug: 'form-submission',
     description:
       'Run after a form response is submitted. The Trigger provides formId, responseId, and the submitted answers so the flow can summarize or route the submission.',
-    summary: 'Starts from form.submitted and returns a short submission summary.',
+    summary: 'Summarize each new form response.',
     nodeCapabilities: [],
     flowJson: {
       nodes: [

@@ -4,7 +4,6 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../../lib/api';
-import { useToastStore } from '../../stores/toastStore';
 import { LiveDemoSection } from './LiveDemoSection';
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
@@ -12,7 +11,7 @@ import { LiveDemoSection } from './LiveDemoSection';
 let root: Root | null = null;
 let host: HTMLElement | null = null;
 
-async function renderSection(apps = [{ slug: 'crm', name: 'CRM', description: '', logoUrl: null }]) {
+async function renderSection(apps: { slug: string; name: string; description: string; logoUrl: null; softnAppSlug?: string }[] = [{ slug: 'crm', name: 'CRM', description: '', logoUrl: null }]) {
   vi.spyOn(api, 'getDemoApps').mockResolvedValue({ data: { apps } });
   host = document.createElement('div');
   document.body.appendChild(host);
@@ -21,8 +20,6 @@ async function renderSection(apps = [{ slug: 'crm', name: 'CRM', description: ''
     root.render(<MemoryRouter><LiveDemoSection /></MemoryRouter>);
   });
 }
-
-const launchButton = () => Array.from(host!.querySelectorAll('button')).find((b) => b.textContent?.includes('Launch the live demo'))!;
 
 beforeEach(() => {
   window.matchMedia = vi.fn().mockReturnValue({ matches: true });
@@ -33,7 +30,6 @@ afterEach(() => {
   host?.remove();
   root = null;
   host = null;
-  useToastStore.getState().clearToasts();
   vi.restoreAllMocks();
 });
 
@@ -45,28 +41,18 @@ describe('LiveDemoSection launch', () => {
     ]);
   });
 
-  it('says so when the demo cannot start, and opens nothing', async () => {
-    vi.spyOn(api, 'startDemo').mockResolvedValue({ error: 'The demo is unavailable' });
-    const open = vi.spyOn(window, 'open').mockReturnValue(null);
-    await renderSection();
-
-    await act(async () => launchButton().click());
-
-    expect(open).not.toHaveBeenCalled();
-    expect(useToastStore.getState().toasts).toEqual([
-      expect.objectContaining({ type: 'error', title: 'Could not start the demo', message: 'The demo is unavailable' }),
-    ]);
-    expect(launchButton().disabled).toBe(false);
+  it('links directly to the workspace or either side of a paired demo without opening a session in this tab', async () => {
+    const start = vi.spyOn(api, 'startDemo');
+    await renderSection([{ name: 'CRM', slug: 'crm', description: 'Track leads', logoUrl: null, softnAppSlug: 'crm-softn' }]);
+    const links = Array.from(host!.querySelectorAll('a[target="_blank"]'));
+    expect(links.map(link => link.getAttribute('href'))).toEqual(['/demo', '/demo?app=crm-softn', '/demo?app=crm']);
+    expect(links.every(link => link.getAttribute('rel') === 'noopener')).toBe(true);
+    expect(start).not.toHaveBeenCalled();
   });
 
-  it('opens the demo in a new tab when it starts', async () => {
-    vi.spyOn(api, 'startDemo').mockResolvedValue({ data: { user: {} } } as never);
-    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+  it('offers just the forms link for an app without a SoftN companion', async () => {
     await renderSection();
-
-    await act(async () => launchButton().click());
-
-    expect(open).toHaveBeenCalledWith('/dashboard', '_blank', 'noopener');
-    expect(useToastStore.getState().toasts).toEqual([]);
+    expect(host!.querySelectorAll('article a')).toHaveLength(1);
+    expect(host!.querySelector('article a')?.getAttribute('href')).toBe('/demo?app=crm');
   });
 });

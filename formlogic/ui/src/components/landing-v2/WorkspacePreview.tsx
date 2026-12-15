@@ -142,7 +142,7 @@ export function WorkspacePreview() {
                   </button>
                 </div>
               </form>
-              <div className="fl-notebook__list" ref={list}>
+              <div className="fl-notebook__list" ref={list} tabIndex={0} role="region" aria-label="Saved notes">
                 <ul aria-label="Field notes">
                   {notes.map((note) => (
                     <li key={note.id}>
@@ -160,7 +160,7 @@ export function WorkspacePreview() {
             <>
               <h2>Shared SQLite table</h2>
               <div className="fl-notebook__table-name"><Database size={14} aria-hidden="true" />jobs (shared with Admin Forms &amp; API)</div>
-              <div className="fl-notebook__list">
+              <div className="fl-notebook__list" tabIndex={0} role="region" aria-label="Saved jobs">
                 <table aria-label="Jobs SQLite records">
                   <thead>
                     <tr><th scope="col">id</th><th scope="col">summary</th><th scope="col">priority</th></tr>

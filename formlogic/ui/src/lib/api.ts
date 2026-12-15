@@ -7062,6 +7062,7 @@ interface PackVersionInfo {
   changelog: string | null;
   form_count: number;
   app_count: number;
+  node_count?: number;
   created_at: string;
 }
 

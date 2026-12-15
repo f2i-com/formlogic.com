@@ -55,11 +55,13 @@ test('opening an app records grid shows seeded records', async ({ page }) => {
   const slug = await startDemo(page);
 
   await page.goto(`/app/${slug}/records`);
-  const firstForm = page.getByRole('button').filter({ hasText: 'View records' }).first();
+  // Counts arrive after the form cards. Pick a populated form regardless of app order.
+  await page.getByRole('combobox', { name: 'Filter forms by records' }).selectOption({ label: 'With records' });
+  const firstForm = page.getByRole('button', { name: /View records/ }).first();
   await expect(firstForm).toBeVisible({ timeout: 15000 });
   await firstForm.click();
 
-  await expect(page.getByText(/\d+ records?/)).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('status').filter({ hasText: /^[1-9][\d,]* records?$/ })).toBeVisible({ timeout: 15000 });
   const rows = page.locator('table tbody tr');
   await expect(rows.first()).toBeVisible({ timeout: 15000 });
   expect(await rows.count()).toBeGreaterThan(0);

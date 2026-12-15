@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// A form's preview draws its OK and Submit buttons as the published page does: in the form's
+// A form's preview draws its Next and Submit buttons as the published page does: in the form's
 // accent, with words that read on it (readableForegroundColor). Left to the button's own text
 // colour they took the site's theme, which in the dark theme is navy: unreadable on a navy accent.
 import { act } from 'react';
@@ -69,6 +69,33 @@ async function preview() {
 
 const buttonStartingWith = (words: string) => [...container.querySelectorAll('button')].find((button) => button.textContent?.trim().startsWith(words));
 
+describe('Preview completion', () => {
+  it('keeps a required question on screen until answered', async () => {
+    h.form = formWithAccent('#1e3a8a');
+    h.mode = 'focused';
+    await preview();
+    await act(async () => buttonStartingWith('Next')!.click());
+    expect(container.textContent).toContain('Your name');
+    expect(buttonStartingWith('Submit')).toBeUndefined();
+  });
+
+  it('previews the configured confirmation, marks it as a simulation and allows a restart', async () => {
+    const form = formWithAccent('#1e3a8a');
+    form.fields[0].required = false;
+    form.settings.submitButtonText = 'Reserve a room';
+    form.fields.push({ ...form.fields[1], id: 'done', type: 'thank_you', label: 'Room reserved', order: 2 });
+    h.form = form;
+    h.mode = 'classic';
+    await preview();
+    await act(async () => buttonStartingWith('Reserve a room')!.click());
+    expect(container.textContent).toContain('Preview only. No response was submitted.');
+    expect(document.activeElement?.textContent).toBe('Room reserved');
+    await act(async () => buttonStartingWith('Try again')!.click());
+    expect(container.textContent).toContain('Your name');
+    expect(container.textContent).not.toContain('Room reserved');
+  });
+});
+
 describe('FormPreview: the buttons in the form accent', () => {
   it('draws Submit in words that read on a navy accent, as the published page does', async () => {
     h.form = formWithAccent('#1e3a8a');
@@ -79,14 +106,14 @@ describe('FormPreview: the buttons in the form accent', () => {
     expect(submit.style.color).toBe('rgb(255, 255, 255)');
   });
 
-  it("draws OK the same in the focused preview, and dark words on a light accent", async () => {
+  it("draws Next the same in the focused preview, and dark words on a light accent", async () => {
     h.form = formWithAccent('#a3e635');
     h.mode = 'focused';
     await preview();
-    const ok = buttonStartingWith('OK')!;
-    expect(ok.style.backgroundColor).toBe('rgb(163, 230, 53)');
+    const next = buttonStartingWith('Next')!;
+    expect(next.style.backgroundColor).toBe('rgb(163, 230, 53)');
     // Not white on lime: the near-black the published page uses.
-    expect(ok.style.color).not.toBe('');
-    expect(ok.style.color).not.toBe('rgb(255, 255, 255)');
+    expect(next.style.color).not.toBe('');
+    expect(next.style.color).not.toBe('rgb(255, 255, 255)');
   });
 });

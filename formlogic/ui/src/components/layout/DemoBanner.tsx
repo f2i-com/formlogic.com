@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FlaskConical, ArrowLeft } from 'lucide-react';
 import { useAuthStore } from '../../stores/authStore';
@@ -8,7 +8,7 @@ import { useAuthStore } from '../../stores/authStore';
  * public "Demo" account. Both actions end the demo session (signup + the marketing site are
  * logged-out routes) and take the visitor where they asked. Renders nothing for real accounts.
  */
-export function DemoBanner() {
+export function DemoBanner({ connection }: { connection?: ReactNode }) {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
@@ -56,12 +56,12 @@ export function DemoBanner() {
     <div ref={bannerRef} className="@container/demo sticky top-[calc(var(--fl-nav-top,0px)+var(--fl-system-top,0px))] z-40 border-b border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-violet-300/20 dark:bg-[#201d3d] dark:text-violet-100">
       <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-2 px-3 text-xs font-medium @sm/demo:px-6">
         <div className="flex items-center gap-2">
-          <FlaskConical className="size-4 shrink-0 text-indigo-700 dark:text-violet-300" aria-hidden="true" />
+          {connection || <FlaskConical className="size-4 shrink-0 text-indigo-700 dark:text-violet-300" aria-hidden="true" />}
           <strong className="font-semibold">Live demo</strong>
           <span className="hidden border-l border-indigo-200 pl-2 text-indigo-800 @min-[680px]/demo:inline dark:border-violet-300/30 dark:text-violet-200">
             Changes stay in this browser and reset periodically.
           </span>
-          <span className="sr-only text-indigo-800 @min-[445px]/demo:not-sr-only @min-[680px]/demo:hidden dark:text-violet-200">Changes are temporary.</span>
+          <span className="sr-only text-indigo-800 @min-[500px]/demo:not-sr-only @min-[680px]/demo:hidden dark:text-violet-200">Changes are temporary.</span>
         </div>
         <div className="flex items-center gap-3 @sm/demo:gap-5">
           <button

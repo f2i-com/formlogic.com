@@ -16,6 +16,8 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) {
       flowJson: { nodes: [{ id: 'input', type: 'input', data: {}, position: { x: 0, y: 0 } }], edges: [] },
       version: 1, enabled: true, createdAt: '2026-09-13T00:00:00Z', updatedAt: '2026-09-13T00:00:00Z',
     }));
+    // The same slug can exist in the workspace and in an app. This older app run has no flow id.
+    Object.assign(flows[17], { name: flows[1].name, slug: flows[1].slug, enabled: false });
     let creations = 0;
     await page.route('**/api/**', async route => {
       const url = new URL(route.request().url());
@@ -26,6 +28,10 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) {
         return route.fulfill({ json: { events: [], providers: [], connectors: [] } });
       }
       if (path === '/auth/me') return route.fulfill({ json: { user: { id: 'review', email: 'review@example.test', name: 'Reviewer' } } });
+      if (path === '/flow-runs' && !url.searchParams.has('flowId')) return route.fulfill({ json: {
+        runs: [{ runId: 'run-one', appId: 'app-one', flow: 'follow-up-2', flowDefinitionId: null, triggerEvent: 'form.submitted', status: 'failed', createdAt: '2026-09-15T00:00:00Z' }],
+        total: 1,
+      } });
       if (path === '/flows' && route.request().method() === 'POST') {
         creations++;
         if (creations === 1) return route.fulfill({ status: 500, json: { message: 'Temporary test failure' } });
@@ -49,6 +55,12 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) {
     await expect(page.getByRole('heading', { name: 'New flow' })).toBeVisible();
     expect(creations).toBe(0);
     await page.getByLabel('Flow name').fill('a'.repeat(60));
+    await page.getByRole('button', { name: /Form submission/ }).click();
+    const preview = page.getByRole('region', { name: 'Starting steps' });
+    if (!await preview.isVisible()) await page.getByText('Preview the 3 starting steps').click();
+    await expect(preview.getByRole('listitem')).toHaveText(['Trigger', 'Template', 'Output']);
+    await expect(page.getByLabel('Flow name')).toHaveValue('a'.repeat(60));
+    await page.getByRole('button', { name: /Blank flow/ }).click();
     await page.screenshot({ path: testInfo.outputPath('create.png'), fullPage: true });
     const navigation = page.getByRole('navigation', { name: 'Automation workspace' });
     // The page's two sections are links under its header; the list is a table of twelve rows a page.
@@ -56,12 +68,17 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) {
     await expect(page.getByRole('navigation', { name: 'Flow pages' })).toContainText('1–12 of 23 flows');
     await page.getByRole('button', { name: 'Next', exact: true }).click();
     await expect(page.getByRole('navigation', { name: 'Flow pages' })).toContainText('13–23 of 23 flows');
+    await expect(page.getByRole('button', { name: 'Follow up 13 in Workspace', exact: true })).toBeInViewport();
     await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeDisabled();
     await page.getByLabel('Search flows').fill('Follow up 23');
-    await expect(page.getByRole('navigation', { name: 'Flow pages' })).toContainText('1–1 of 1 flows');
+    await expect(page.getByRole('navigation', { name: 'Flow pages' })).toHaveText('1 flow');
+    const status = page.getByRole('group', { name: 'Flow status' });
+    await status.getByRole('button', { name: /Disabled 0/ }).click();
+    await expect(page.getByText('No flows match this status.')).toBeVisible();
+    await page.getByRole('button', { name: 'Clear filters' }).click();
     await page.getByLabel('Search flows').fill('missing');
     await expect(page.getByText('No flows match "missing".')).toBeVisible();
-    await page.getByLabel('Search flows').fill('');
+    await page.getByRole('button', { name: 'Clear filters' }).click();
     await page.getByLabel('Show flows from').selectOption('app-one');
     await expect(page.getByRole('navigation', { name: 'Flow pages' })).toContainText('1–6 of 6 flows');
     await page.screenshot({ path: testInfo.outputPath('library.png'), fullPage: true });
@@ -110,6 +127,36 @@ for (const width of [1440, 390]) for (const theme of ['light', 'dark']) {
     await page.getByRole('button', { name: 'Arrange steps', exact: true }).click();
     await page.getByRole('button', { name: 'Back to flows', exact: true }).click();
     await expect(page.getByRole('navigation', { name: 'Flow pages' })).toContainText('of 24 flows');
+    const search = page.getByLabel('Search flows');
+    await search.pressSequentially('Follow up', { delay: 5 });
+    await expect(search).toHaveValue('Follow up');
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const appFlow = page.getByRole('button', { name: 'Follow up 02 in Customer hub', exact: true });
+    await expect(page.getByRole('row').filter({ has: appFlow })).toContainText('failed');
+    await appFlow.click();
+    await expect(page).toHaveURL(/flow=flow-18\b/);
+    await page.getByRole('button', { name: 'Back to flows', exact: true }).click();
+    await expect(search).toHaveValue('Follow up');
+    await expect(appFlow).toBeFocused();
+    await expect(page.getByRole('navigation', { name: 'Flow pages' })).toContainText('13–23 of 23 flows');
+    await search.fill('02 customer');
+    await page.getByLabel('Show flows from').selectOption('app-one');
+    await status.getByRole('button', { name: /Disabled 1/ }).click();
+    await page.getByRole('switch', { name: 'Enable Follow up 02 in Customer hub' }).click();
+    await expect(page.getByText(/Enable "Follow up 02" in Customer hub/)).toBeVisible();
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await search.press('Enter');
+    await expect(page).toHaveURL(/flow=flow-18\b/);
+    await page.getByRole('button', { name: 'Back to flows', exact: true }).click();
+    await expect(search).toHaveValue('02 customer');
+    await expect(page.getByLabel('Show flows from')).toHaveValue('app-one');
+    await expect(status.getByRole('button', { name: /Disabled 1/ })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: /Follow up 02 failed Customer hub/ }).click();
+    await expect(page).toHaveURL(/flow=flow-18\b/);
+    await expect(page.getByRole('heading', { name: 'Run history', exact: true })).toBeVisible();
+    // Mobile history is a modal. On desktop the History toolbar button toggles the side panel.
+    await page.getByRole('button', { name: width < 768 ? /^Close run history$/i : /^History$/ }).click();
+    await page.getByRole('button', { name: 'Back to flows', exact: true }).click();
     await page.getByRole('button', { name: 'Open AI services', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'OAIY services', exact: true })).toBeVisible();
     await expect(page.getByText('Local Qwen', { exact: true })).toBeVisible();

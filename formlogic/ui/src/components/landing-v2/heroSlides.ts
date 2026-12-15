@@ -1,4 +1,4 @@
-// Rotating hero headlines. The server copy lives in backend/resources/landing-hero.json
+// Configurable hero headlines. The first entry is shown without rotating. The server copy lives in backend/resources/landing-hero.json
 // (served by GET /api/landing/hero) so headline edits never need a frontend build; these
 // defaults are the same set, baked in so the hero renders instantly and never depends on
 // the fetch. Slides are PLAIN STRINGS rendered as text nodes — never HTML.
@@ -17,7 +17,7 @@ export interface HeroContent {
 export const DEFAULT_HERO: HeroContent = {
   intervalMs: 6000,
   slides: [
-    { pre: 'Build the system that ', em: 'runs your business.' },
+    { pre: 'Turn forms into ', em: 'business apps.' },
     { pre: 'From form, to app, to ', em: 'flow — with logic.' },
     { pre: 'Every call answered. ', em: 'Every booking captured.' },
     { pre: 'Forms in. Apps out. ', em: 'Logic all the way down.' },

@@ -2245,12 +2245,12 @@ $app->group('/api/admin/users/{ownerId}', function (RouteCollectorProxy $group) 
     \FormLogic\Http\AdminActingAsRoutes::register($group, $container);
 })->add($adminActAs)->add($adminConfirmation)->add($adminRateLimiter)->add($adminGate)->add($authRequired);
 
-// Landing hero headlines (public, no auth): the rotating <h1> slides the landing page fetches.
+// Landing hero headlines (public, no auth): the landing page displays the first valid entry.
 // Content lives in resources/landing-hero.json so copy edits never need a frontend build. Slides
 // are validated to PLAIN STRINGS (the frontend renders text nodes, never HTML) and capped; a
 // missing/broken file falls back to the shipped default headline.
 $app->get('/api/landing/hero', function ($request, $response) {
-    $default = ['intervalMs' => 6000, 'slides' => [['pre' => 'Build the system that ', 'em' => 'runs your business.', 'post' => '']]];
+    $default = ['intervalMs' => 6000, 'slides' => [['pre' => 'Turn forms into ', 'em' => 'business apps.', 'post' => '']]];
     $payload = $default;
     $file = dirname(__DIR__) . '/resources/landing-hero.json';
     if (is_file($file)) {

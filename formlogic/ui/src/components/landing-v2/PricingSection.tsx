@@ -63,11 +63,10 @@ export function PricingSection({ beta }: { beta: boolean }) {
     <section id="pricing" className="lv2-section lv2-band">
       <div className="lv2-container">
         <div className="lv2-heading--center" data-reveal="">
-          <SectionLabel both>Free to build</SectionLabel>
-          <h2 className="lv2-h2">Bring your ideas. Bring your own AI.</h2>
+          <SectionLabel both>Pricing</SectionLabel>
+          <h2 className="lv2-h2">Start free. Add AI if you like.</h2>
           <p className="lv2-lead">
-            FormLogic is free to use while we keep building it together. Connect
-            your own AI when you want help, or start with the visual builders.
+            Build and publish with the visual tools. You can connect an AI provider later, using your own account.
           </p>
         </div>
         <div className="lv2-pricing-grid lv2-pricing-dynamic" data-reveal="">

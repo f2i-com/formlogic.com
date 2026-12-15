@@ -107,6 +107,16 @@ class PackCatalogV2Test extends TestCase
         // filters zero-valued units out rather than rendering "0 forms · 0 apps".
         $this->assertSame(0, $listed['formCount']);
         $this->assertSame(0, $listed['appCount']);
+
+        $detail = self::$catalog->getPackDetail($slug);
+        $this->assertNotNull($detail);
+        $this->assertSame($listed['formatVersion'], $detail['formatVersion']);
+        $this->assertSame($listed['nodeCount'], $detail['nodeCount']);
+        $this->assertSame($listed['nodeCount'], (int) $detail['versions'][0]['node_count']);
+
+        $published = array_column(self::$catalog->getMyPublishedPacks($this->userId), null, 'slug');
+        $this->assertSame($listed['formatVersion'], $published[$slug]['formatVersion']);
+        $this->assertSame($listed['nodeCount'], $published[$slug]['nodeCount']);
     }
 
     public function testAV1PackKeepsItsFormatAndCounts(): void

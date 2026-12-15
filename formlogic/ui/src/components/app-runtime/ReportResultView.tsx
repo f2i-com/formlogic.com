@@ -219,7 +219,7 @@ export function ReportResultView({ result, spec, primaryColor, print = false, fi
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-slate-800">
               <div className="h-full rounded-full transition-[width]" style={{ width: `${Math.min(pct, 100)}%`, backgroundColor: t.accent }} />
             </div>
-            <p className="mt-1 text-center text-[11px] tabular-nums text-gray-400 dark:text-slate-500">{pct}% of {vf.full(target)} target</p>
+            <p className="mt-1 text-center text-[11px] tabular-nums text-gray-600 dark:text-slate-400">{pct}% of {vf.full(target)} target</p>
           </div>
         )}
       </div>
@@ -465,7 +465,7 @@ export function ReportResultView({ result, spec, primaryColor, print = false, fi
     // The legend is rendered as HTML below the chart (not recharts' <Legend>), so it can never
     // overlap the circle — important for the fixed-height PDF export.
     const legendText = print ? 'text-gray-700' : 'text-gray-600 dark:text-slate-300';
-    const legendValue = print ? 'text-gray-500' : 'text-gray-400 dark:text-slate-500';
+    const legendValue = print ? 'text-gray-600' : 'text-gray-600 dark:text-slate-400';
     return (
       <div className={fill ? 'h-full min-h-0 flex flex-col py-1' : chartWrap}>
         {/* inline-block in print: the wrapper shrink-wraps the fixed-width chart so the centre overlay aligns. */}
@@ -501,7 +501,7 @@ export function ReportResultView({ result, spec, primaryColor, print = false, fi
           // Total in the donut hole — the headline the ring is a breakdown of.
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <span className={`max-w-[45%] truncate text-lg font-bold tabular-nums ${print ? 'text-gray-900' : 'text-gray-900 dark:text-white'}`} title={vf.full(total)}>{vf.short(total)}</span>
-            <span className={`text-[10px] font-medium uppercase tracking-wider ${print ? 'text-gray-400' : 'text-gray-400 dark:text-slate-500'}`}>Total</span>
+            <span className={`text-[10px] font-medium uppercase tracking-wider ${legendValue}`}>Total</span>
           </div>
         )}
         </div>
@@ -574,7 +574,7 @@ export function ReportResultView({ result, spec, primaryColor, print = false, fi
 
 function EmptyResult() {
   return (
-    <div className="flex h-full min-h-[96px] flex-col items-center justify-center py-8 text-center text-gray-400 dark:text-slate-500">
+    <div className="flex h-full min-h-[96px] flex-col items-center justify-center py-8 text-center text-gray-600 dark:text-slate-400">
       <BarChart3 className="mb-2 h-6 w-6 opacity-60" aria-hidden="true" />
       <p className="text-sm">No data matches this report yet.</p>
     </div>

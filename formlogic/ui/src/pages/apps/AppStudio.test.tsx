@@ -411,6 +411,41 @@ describe('AppStudio', () => {
     expect(pathRef.current).toBe('/apps/a1/studio/plan');
     expect(container.querySelector('h2')?.textContent).toBe('Overview');
     expect(container.querySelector('nav[aria-label="Previous and next Studio sections"]')).toBeNull();
+    const contents = container.querySelector('section[aria-labelledby="studio-app-contents"]')!;
+    expect(contents.querySelector('a[href="/apps/a1/records"]')?.textContent).toContain('12 records');
+    expect(api.getResponses).not.toHaveBeenCalled();
+  });
+
+  it('links a suggested fix to the attached form that needs fields', async () => {
+    vi.mocked(api.getAppForms).mockResolvedValueOnce({ data: { forms: [
+      { formId: 'f1', displayName: 'Repair request', settings: {}, form: h.form },
+      { formId: 'f2', displayName: 'Invoice', settings: {}, form: { ...h.form, id: 'f2', title: 'Invoice', fields: [] } },
+    ] } } as never);
+    await renderStudio('/apps/a1/studio/plan');
+    const suggestion = container.querySelector<HTMLAnchorElement>('a[href="/apps/a1/studio/data?form=f2"]')!;
+    expect(suggestion.textContent).toContain('Finish Invoice');
+    await act(async () => suggestion.click());
+    expect(container.querySelector('button[aria-current="true"]')?.textContent).toContain('Invoice');
+  });
+
+  it('keeps the section picker operable with arrow keys, Home, End and Escape', async () => {
+    await renderStudio('/apps/a1/studio/data');
+    const nav = container.querySelector<HTMLElement>('nav[aria-label="App sections"]')!;
+    const picker = container.querySelector<HTMLButtonElement>('button[aria-controls="' + nav.id + '"]')!;
+    const press = (key: string) => act(async () => {
+      document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    });
+    picker.focus();
+    await press('ArrowDown');
+    expect(document.activeElement).toBe(nav.querySelector('[aria-current="page"]'));
+    await press('End');
+    expect(document.activeElement).toBe([...nav.querySelectorAll('a')].at(-1));
+    await press('Home');
+    expect(document.activeElement).toBe(nav.querySelector('a'));
+    await press('Escape');
+    expect(nav.hidden).toBe(true);
+    expect(document.activeElement).toBe(picker);
+    expect(pathRef.current).toBe('/apps/a1/studio/data');
   });
 
   it('uses the shared section picker to switch between forms, app records and publishing', async () => {

@@ -45,13 +45,9 @@ test.describe('flows workspace', () => {
 
     await newFlow.click();
     // The form: name field + "Create in" + starting-point cards + "Create flow".
-    await expect(page.getByText(/new flow/i).first()).toBeVisible({ timeout: 15_000 });
-    const nameInput = page.getByLabel('Flow name');
-    if (await nameInput.isVisible().catch(() => false)) {
-      await nameInput.fill('E2E Smoke Flow');
-    }
-    // Pick the "Blank flow" starter card, then confirm.
-    await page.getByText('Blank flow', { exact: true }).first().click().catch(() => {});
+    await expect(page.getByRole('heading', { name: 'New flow', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: /Blank flow/ }).click();
+    await page.getByLabel('Flow name').fill('E2E Smoke Flow');
     await page.getByRole('button', { name: 'Create flow', exact: true }).click();
 
     // The @xyflow canvas mounts (react-flow root) — proves the editor renders.

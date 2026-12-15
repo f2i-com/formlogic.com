@@ -414,13 +414,17 @@ export function AppFormManager() {
       autoFocus
       value={editNameValue}
       onChange={(e) => setEditNameValue(e.target.value)}
-      onKeyDown={(e) => { if (e.key === 'Enter') saveRename(af.formId); if (e.key === 'Escape') setEditingNameId(null); }}
-      onBlur={() => saveRename(af.formId)}
+      onKeyDown={(e) => {
+        if (e.nativeEvent.isComposing) return;
+        if (e.key === 'Enter') void saveRename(af.formId);
+        if (e.key === 'Escape') setEditingNameId(null);
+      }}
+      onBlur={event => { if (event.relatedTarget?.getAttribute('data-save-name') !== af.formId) void saveRename(af.formId); }}
       aria-label="Display name"
       className={cn('min-w-0 flex-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-slate-600 dark:bg-slate-900 dark:text-white', finger ? 'min-h-11 text-base' : 'text-sm')}
     />
   ) : (
-    <span className={cn('min-w-0 flex-1 truncate font-semibold text-gray-900 dark:text-white', finger && 'text-[15px]')}>{af.displayName}</span>
+    <span className={cn('min-w-0 flex-1 font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white', finger && 'text-[15px]')}>{af.displayName}</span>
   );
   /** Whether members see it: in the menu, by link only, as data only, or not at all. */
   const visibility = (af: AppForm, describedBy: string, finger: boolean) => (
@@ -446,7 +450,7 @@ export function AppFormManager() {
   const rowActions = (af: AppForm, finger: boolean) => (
     <span className="inline-flex flex-none items-center">
       {editingNameId === af.formId ? (
-        <button type="button" onMouseDown={(e) => { e.preventDefault(); saveRename(af.formId); }} aria-label="Save name" title="Save name" className={cn(iconButton(finger), 'text-green-600 dark:text-green-500')}>
+        <button type="button" data-save-name={af.formId} onMouseDown={event => event.preventDefault()} onClick={() => void saveRename(af.formId)} aria-label="Save name" title="Save name" className={cn(iconButton(finger), 'text-green-600 dark:text-green-500')}>
           <Check className="h-4 w-4" />
         </button>
       ) : (
@@ -509,12 +513,20 @@ export function AppFormManager() {
           it on a narrower screen) the forms that can be added and the companion app. */}
       <PageBody className="@container/page">
         <p className="text-sm text-gray-500 dark:text-slate-400">
-          The forms in <span className="font-medium text-gray-900 dark:text-white">{sourceAppName ?? 'this app'}</span>: their order in the app’s menu, what members see of each, and the forms you can add.
+          Set the menu order and visibility of forms in <span className="font-medium text-gray-900 dark:text-white">{sourceAppName ?? 'this app'}</span>.
         </p>
         <div className="mt-4 grid items-start gap-4 @5xl/page:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         {/* Included forms */}
         <section aria-labelledby="included-forms" className="@container/list min-w-0">
-          <h2 id="included-forms" className="mb-2 text-sm font-semibold text-gray-900 dark:text-white">Included forms ({appForms.length})</h2>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h2 id="included-forms" className="text-sm font-semibold text-gray-900 dark:text-white">Included forms ({appForms.length})</h2>
+            {attachable.length > 0 && <Button type="button" size="sm" variant="outline" className="min-h-11 @5xl/page:hidden"
+              leftIcon={<Plus className="size-4" />} onClick={() => {
+                const panel = document.getElementById('available-forms');
+                (panel?.querySelector('input') ?? panel)?.focus({ preventScroll: true });
+                panel?.scrollIntoView({ block: 'start' });
+              }}>Add forms ({attachable.length})</Button>}
+          </div>
           {appForms.length === 0 ? (
             <p className="rounded-xl border border-dashed border-gray-300 p-4 text-sm text-gray-500 dark:border-slate-700 dark:text-slate-400">No forms included yet</p>
           ) : (
@@ -588,7 +600,7 @@ export function AppFormManager() {
 
         <div className="grid min-w-0 items-start gap-4 @3xl/page:grid-cols-2 @5xl/page:grid-cols-1">
         {/* Available forms */}
-        <Panel title="Available forms" icon={<Plus className="h-4 w-4" />} description="Your forms not yet in this app. Adding a form that another app already uses shares it — both apps read and write the same data.">
+        <Panel id="available-forms" title="Available forms" icon={<Plus className="h-4 w-4" />} description="If another app uses a form you add here, both apps will read and write the same data.">
           {attachable.length > 5 && (
             <Input
               value={availableSearch}

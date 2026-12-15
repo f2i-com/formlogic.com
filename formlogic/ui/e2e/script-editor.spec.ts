@@ -17,6 +17,22 @@ async function login(page: Page) {
   await page.waitForURL((url) => !url.pathname.startsWith('/login'), { timeout: 20_000 });
 }
 
+async function openScriptEditor(page: Page, formId: string) {
+  await page.goto('/builder/' + formId);
+  // The builder uses available toolbar space, which can shrink when chat is docked.
+  const more = page.getByRole('button', { name: 'More options', exact: true });
+  await expect(more).toBeVisible();
+  const script = page.getByRole('button', { name: 'Backend Logic Script', exact: true });
+  if (await script.isVisible()) {
+    await script.click();
+  } else {
+    await more.click();
+    const menu = page.getByRole('menu', { name: 'More builder actions' });
+    await menu.getByRole('menuitem', { name: /^Script\b/ }).click();
+  }
+  await expect(page.getByLabel('FormLogic script editor')).toBeVisible();
+}
+
 // Create/delete forms through the page's own fetch so the auth cookie + CSRF
 // token are reused exactly like the app does.
 async function createForm(page: Page, body: Record<string, unknown>): Promise<string> {
@@ -75,12 +91,7 @@ test.describe('ScriptEditor Run Test', () => {
     expect(formId, 'form was created').toBeTruthy();
 
     try {
-      // Direct builder navigation now works (no bounce to /forms).
-      await page.goto('/builder/' + formId);
-
-      // Open the Script modal (desktop toolbar button; first match).
-      await page.locator('button[aria-label="Backend Logic Script"]').first().click();
-      await expect(page.getByLabel('FormLogic script editor')).toBeVisible();
+      await openScriptEditor(page, formId);
 
       // Reveal and edit the sample answers.
       await page.getByRole('button', { name: /sample data/i }).click();
@@ -110,9 +121,7 @@ test.describe('ScriptEditor Run Test', () => {
     });
     expect(formId).toBeTruthy();
     try {
-      await page.goto('/builder/' + formId);
-      await page.locator('button[aria-label="Backend Logic Script"]').first().click();
-      await expect(page.getByLabel('FormLogic script editor')).toBeVisible();
+      await openScriptEditor(page, formId);
       await page.getByRole('button', { name: /sample data/i }).click();
       await page.getByLabel('Sample answers JSON').fill('{ "amount": 5 }');
       await page.getByRole('button', { name: /run test/i }).click();

@@ -1,15 +1,16 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
-import { createPortal } from 'react-dom';
+import { useState, useEffect, useMemo, useRef, useDeferredValue } from 'react';
+import { useAuthStore } from '../../stores/authStore';
+import { useRecordListReturn } from '../apps/useRecordListReturn';
+import { RecordTableTools } from './RecordTableTools';
 import { useParams, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
-import { Pencil, Trash2, Columns3, Download, Inbox, Lock, Plus, X } from 'lucide-react';
+import { Pencil, Trash2, Inbox, Lock, Plus, X } from 'lucide-react';
 import { useAppRuntimeStore } from '../../stores/appRuntimeStore';
 import { DataTable, type Column } from '../ui/DataTable';
 import { PageHeader } from '../ui/PageHeader';
 import { EmptyState } from '../ui/EmptyState';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
-import { useFloatingPopover } from '../../hooks/useFloatingPopover';
 import { cn } from '../../lib/utils';
-import { useDisplayTimezone, formatAnswerDateTime, formatDateTimeInZone, formatDateOnly, isIsoDateTime } from '../../lib/timezone';
+import { useDisplayTimezone, formatAnswerDateTime, formatDateTimeInZone, formatDateInZone, formatDateOnly, isIsoDateTime } from '../../lib/timezone';
 import { api } from '../../lib/api';
 import { guessRecordLabel, resolveLinkedDisplays } from '../../lib/recordLabel';
 import { toast } from '../../stores/toastStore';
@@ -33,12 +34,15 @@ function parseDrill(params: URLSearchParams): DrillFilter | null {
 }
 
 /** Flatten answers + resolved linked-record display onto each row so columns can render/sort by key. */
-function flattenResponses(data: Record<string, unknown>[]): Record<string, unknown>[] {
+function flattenResponses(data: Record<string, unknown>[], linkedIds: Set<string>): Record<string, unknown>[] {
   return data.map((r) => {
     const flat: Record<string, unknown> = { ...r };
     const answers = r.answers as Record<string, unknown> | undefined;
     if (answers) {
-      for (const [key, value] of Object.entries(answers)) flat[`answer_${key}`] = value;
+      for (const [key, value] of Object.entries(answers)) {
+        // A hidden target mustn't expose its raw id in a row label, sort, or local search.
+        flat[`answer_${key}`] = linkedIds.has(key) && value ? 'Linked record' : value;
+      }
     }
     const resolved = r._resolved as Record<string, unknown> | undefined;
     if (resolved) {
@@ -52,7 +56,23 @@ function flattenResponses(data: Record<string, unknown>[]): Record<string, unkno
   });
 }
 
+interface RecordView {
+  search: string;
+  page: number;
+  sortKey: string | null;
+  sortDir: 'asc' | 'desc';
+  visibleColumns: Set<string>;
+  selectedId?: string;
+}
+
 export function AppDataTable() {
+  const { appSlug, formId } = useParams();
+  const userId = useAuthStore(s => s.user?.id);
+  // Reset once on a real form switch. Resetting in a mount effect also erased incoming chart filters.
+  return <FormRecords key={`${userId}:${appSlug}:${formId}`} />;
+}
+
+function FormRecords() {
   const { appSlug, formId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -70,35 +90,32 @@ export function AppDataTable() {
   const [exporting, setExporting] = useState(false);
   const [responses, setResponses] = useState<Record<string, unknown>[]>([]);
   const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(0);
-  const [searchInput, setSearchInput] = useState(() => (serverMode && drill ? drill.value : ''));
-  const [debouncedSearch, setDebouncedSearch] = useState(() => (serverMode && drill ? drill.value : ''));
+  const { saved, remember } = useRecordListReturn<RecordView>();
+  const [page, setPage] = useState(saved?.page ?? 0);
+  const [searchInput, setSearchInput] = useState(saved?.search ?? (serverMode && drill ? drill.value : ''));
+  const [debouncedSearch, setDebouncedSearch] = useState(searchInput.trim());
+  const localSearch = useDeferredValue(serverMode ? '' : searchInput.trim().toLowerCase());
+  const searchRef = useRef<HTMLInputElement>(null);
+  const restoreId = useRef(saved?.selectedId);
+  const selectedCell = useRef<HTMLSpanElement>(null);
   const [loading, setLoading] = useState(true);
   const [loadedOnce, setLoadedOnce] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [colDropdownOpen, setColDropdownOpen] = useState(false);
-  const colDropdownRef = useRef<HTMLDivElement>(null);
-  const colPanelRef = useRef<HTMLDivElement>(null);
-  const colPopover = useFloatingPopover(colDropdownOpen, colDropdownRef, {
-    width: 224,
-    estimatedHeight: 260,
-    maxHeight: 300,
-    align: 'right',
-  });
   // Server-side sort: the DataTable column key ('answer_<fieldId>',
   // 'submittedAt' or 'status'); the fetch maps it to the API's sort param so
   // ordering spans ALL rows and composes with pagination.
-  const [sortKey, setSortKey] = useState<string | null>(null);
-  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
+  const [sortKey, setSortKey] = useState<string | null>(saved?.sortKey ?? null);
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>(saved?.sortDir ?? 'desc');
 
   // Debounce the search box so we fetch a few times/sec, not per keystroke (server mode).
   useEffect(() => {
-    const t = setTimeout(() => setDebouncedSearch(searchInput.trim()), 300);
+    if (!serverMode || searchInput.trim() === debouncedSearch) return;
+    const t = setTimeout(() => { setPage(0); setDebouncedSearch(searchInput.trim()); }, 300);
     return () => clearTimeout(t);
-  }, [searchInput]);
+  }, [searchInput, serverMode, debouncedSearch]);
 
   const runtimeForm = config?.forms.find((f) => f.formId === formId);
   const fields = useMemo(() =>
@@ -121,44 +138,12 @@ export function AppDataTable() {
     return initial;
   }, [fields]);
 
-  const [visibleColumns, setVisibleColumns] = useState<Set<string>>(() => new Set(defaultVisibleColumns));
-
-  // Re-initialize visible columns when fields change (different form)
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- prop->local-state sync: reset column visibility when the viewed form (formId) changes externally
-    setVisibleColumns(new Set(defaultVisibleColumns));
-    // Reset paging + search + sort when switching forms.
-    setPage(0);
-    setSearchInput('');
-    setDebouncedSearch('');
-    setSortKey(null);
-    setSortDir('desc');
-  }, [formId]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Close dropdown on click outside or Escape (keyboard-dismissible)
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      const target = e.target as Node;
-      if (
-        (colDropdownRef.current && colDropdownRef.current.contains(target)) ||
-        (colPanelRef.current && colPanelRef.current.contains(target))
-      ) {
-        return;
-      }
-      setColDropdownOpen(false);
-    }
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') setColDropdownOpen(false);
-    }
-    if (colDropdownOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('keydown', handleKeyDown);
-      return () => {
-        document.removeEventListener('mousedown', handleClickOutside);
-        document.removeEventListener('keydown', handleKeyDown);
-      };
-    }
-  }, [colDropdownOpen]);
+  const [visibleColumns, setVisibleColumns] = useState(() => {
+    if (!saved) return defaultVisibleColumns;
+    const available = new Set(['__submittedAt', '__responseStatus', ...fields.map(f => f.id)]);
+    const restored = new Set([...saved.visibleColumns].filter(key => available.has(key)));
+    return restored.size ? restored : defaultVisibleColumns;
+  });
 
   // Re-seed when the drill in the URL changes AFTER mount (back/forward, or a new chart click while
   // this route is already rendered). The initial drill is applied by the state initializers above.
@@ -185,12 +170,17 @@ export function AppDataTable() {
 
   const dismissDrill = () => {
     clearDrillParams();
-    if (serverMode) { setSearchInput(''); setDebouncedSearch(''); setPage(0); }
+    setPage(0);
+    if (serverMode) { setSearchInput(''); setDebouncedSearch(''); }
   };
 
   // Check if form has any linked_record fields
   const hasLinkedFields = fields.some((f) => f.type === 'linked_record');
 
+  // The browser-local demo already has all rows. Changing its view must not refetch them.
+  const remotePage = serverMode ? page : 0;
+  const remoteSort = serverMode ? sortKey : null;
+  const remoteDirection = serverMode ? sortDir : 'desc';
   const hasViewPermission = formId ? (canViewOwn(formId) || canViewAll(formId)) : false;
 
   useEffect(() => {
@@ -206,18 +196,14 @@ export function AppDataTable() {
         // across all rows. The DataTable column key maps to the API's sort
         // key: 'answer_<fieldId>' → the field's machine key; submittedAt and
         // status pass through as built-ins.
-        const sort = sortKey
-          ? sortKey.startsWith('answer_')
-            ? sortKey.slice('answer_'.length)
-            : sortKey
-          : undefined;
+        const sort = remoteSort?.replace(/^answer_/, '');
         const { rows, total: t } = await fetchResponsePage(formId, {
           limit: SERVER_PAGE,
-          offset: page * SERVER_PAGE,
+          offset: remotePage * SERVER_PAGE,
           search: debouncedSearch || undefined,
           resolve: hasLinkedFields,
           sort,
-          sortDir: sort ? sortDir : undefined,
+          sortDir: sort ? remoteDirection : undefined,
         });
         return { data: rows as Record<string, unknown>[], total: t };
       }
@@ -275,7 +261,12 @@ export function AppDataTable() {
       return { data: withLinks, total: t };
     }).then(({ data, total: t }) => {
       if (cancelled) return;
-      setResponses(flattenResponses(data));
+      // A deletion or edit may have removed the last match on the restored page.
+      if (remotePage > 0 && remotePage * SERVER_PAGE >= t) {
+        setPage(Math.max(0, Math.ceil(t / SERVER_PAGE) - 1));
+        return;
+      }
+      setResponses(flattenResponses(data, new Set(fields.filter(f => f.type === 'linked_record').map(f => f.id))));
       setTotal(t);
       setLoading(false);
       setLoadedOnce(true);
@@ -285,7 +276,7 @@ export function AppDataTable() {
       setLoading(false);
     });
     return () => { cancelled = true; };
-  }, [formId, config, hasLinkedFields, hasViewPermission, fetchResponses, fetchResponsePage, reloadKey, serverMode, page, debouncedSearch, appSlug, fields, sortKey, sortDir]);
+  }, [formId, config, hasLinkedFields, hasViewPermission, fetchResponses, fetchResponsePage, reloadKey, serverMode, remotePage, debouncedSearch, appSlug, fields, remoteSort, remoteDirection]);
 
   // Demo mode: exact client-side drill match over the fully-loaded rows. Charts show option LABELS
   // for choice fields, so map the clicked label back to its stored option value(s) before comparing;
@@ -305,8 +296,56 @@ export function AppDataTable() {
       return candidates.has(s) || (!!d.bucket && s.startsWith(d.value));
     };
   }, [drill, serverMode, fields]);
-  const visibleResponses = useMemo(() => (drillMatcher ? responses.filter(drillMatcher) : responses), [drillMatcher, responses]);
-  const visibleTotal = drillMatcher ? visibleResponses.length : total;
+  // Feed a controlled page to the grid in both modes. That gives phone cards and
+  // desktop headers the same sort, and makes a trip into a record reversible.
+  const matches = useMemo(() => {
+    if (serverMode) return responses;
+    let rows = drillMatcher ? responses.filter(drillMatcher) : responses;
+    if (localSearch) {
+      const contains = (value: unknown) => String(value ?? '').toLowerCase().includes(localSearch);
+      rows = rows.filter(row => contains(row.status) || contains(row.submittedAt) || fields.some(f => {
+        const value = row[`answer_${f.id}`];
+        if (contains(value)) return true;
+        return f.properties?.options?.some(o => contains(o.label) && (Array.isArray(value) ? value.includes(o.value) : value === o.value));
+      }));
+    }
+    if (!sortKey) return rows;
+    const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+    return [...rows].sort((a, b) => {
+      const x = a[sortKey] ?? '';
+      const y = b[sortKey] ?? '';
+      const comparison = x !== '' && y !== '' && Number.isFinite(Number(x)) && Number.isFinite(Number(y))
+        ? Number(x) - Number(y) : collator.compare(String(x), String(y));
+      return sortDir === 'asc' ? comparison : -comparison;
+    });
+  }, [serverMode, responses, drillMatcher, fields, localSearch, sortKey, sortDir]);
+  const visibleTotal = serverMode ? total : matches.length;
+  const currentPage = Math.min(page, Math.max(0, Math.ceil(visibleTotal / SERVER_PAGE) - 1));
+  const visibleResponses = serverMode ? matches : matches.slice(currentPage * SERVER_PAGE, (currentPage + 1) * SERVER_PAGE);
+  const pendingSearch = serverMode && debouncedSearch !== searchInput.trim();
+
+  useEffect(() => {
+    if (loading || !restoreId.current) return;
+    restoreId.current = undefined;
+    const target = selectedCell.current?.closest<HTMLElement>('[tabindex]') ?? searchRef.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView?.({ block: 'nearest' });
+  }, [loading]);
+
+  const openRecord = (id: string, edit = false) => {
+    remember({ search: searchInput, page: currentPage, sortKey, sortDir, visibleColumns, selectedId: id });
+    navigate(`/app/${appSlug}/form/${formId}/responses/${id}${edit ? '?edit=1' : ''}`, { state: { fromRecords: true } });
+  };
+  const changeSort = (key: string | null, dir: 'asc' | 'desc') => {
+    setSortKey(key);
+    setSortDir(dir);
+    setPage(0);
+  };
+  const changeSearch = (value: string) => {
+    setSearchInput(value);
+    if (!serverMode || value.trim() === debouncedSearch) setPage(0);
+    if (serverMode && drill && value.trim() !== drill.value) clearDrillParams();
+  };
 
   const drillFieldLabel = drill
     ? (drill.field === '__submitted_at' ? 'Submitted'
@@ -326,18 +365,6 @@ export function AppDataTable() {
     }
     setDeleting(false);
     setDeleteId(null);
-  };
-
-  const toggleColumn = (id: string) => {
-    setVisibleColumns((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
   };
 
   // Build ALL columns from form fields (no slice)
@@ -424,7 +451,14 @@ export function AppDataTable() {
     // Wide enough for the whole time: as one of six equal columns it read "Nov 12, 2026, 8:51:1…".
     key: 'submittedAt', label: 'Submitted', sortable: true, className: 'w-60', render: (r) => {
       const date = r.submittedAt as string;
-      return date ? formatDateTimeInZone(date, tz) : '-';
+      if (!date) return '-';
+      const full = formatDateTimeInZone(date, tz);
+      return (
+        <span title={full}>
+          <span className="hidden @min-[35rem]/grid:inline">{full}</span>
+          <span className="@min-[35rem]/grid:hidden">{formatDateInZone(date, tz)}</span>
+        </span>
+      );
     },
   };
 
@@ -442,15 +476,28 @@ export function AppDataTable() {
     },
   };
 
-  // Filter columns by visibility
-  const columns: Column<Record<string, unknown>>[] = [
-    ...(visibleColumns.has('__submittedAt') ? [submittedAtCol] : []),
-    ...allFieldColumns.filter((col) => {
-      const fieldId = col.key.replace('answer_', '');
-      return visibleColumns.has(fieldId);
-    }),
-    ...(visibleColumns.has('__responseStatus') ? [statusCol] : []),
+  const choices = [
+    { id: '__submittedAt', ...submittedAtCol },
+    ...allFieldColumns.map((col, i) => ({ id: fields[i].id, ...col })),
+    { id: '__responseStatus', ...statusCol },
   ];
+  const columns = choices.filter(col => visibleColumns.has(col.id));
+  // Lead with a field that identifies the record, especially on a phone.
+  const primary = fields.find(f => visibleColumns.has(f.id) && ['short_text', 'email', 'phone'].includes(f.type)
+    && /name|title|subject/i.test(f.id + ' ' + f.label))
+    ?? fields.find(f => visibleColumns.has(f.id) && ['short_text', 'email', 'phone'].includes(f.type))
+    ?? fields.find(f => visibleColumns.has(f.id));
+  const first = columns.findIndex(col => col.id === primary?.id);
+  if (first > 0) columns.unshift(...columns.splice(first, 1));
+  if (columns.length) {
+    const lead = columns[0];
+    columns[0] = {
+      ...lead,
+      render: row => <span ref={row.id === saved?.selectedId ? selectedCell : undefined} className="font-semibold [overflow-wrap:anywhere]">
+        {lead.render?.(row)}
+      </span>,
+    };
+  }
 
   const handleExport = async () => {
     if (!appSlug || !formId || exporting) return;
@@ -462,64 +509,6 @@ export function AppDataTable() {
     }
     setExporting(false);
   };
-
-  // Only members granted the export_responses permission see the Export button (the
-  // server re-checks it too).
-  const exportButton = (formId && canExport(formId)) ? (
-    <button
-      type="button"
-      onClick={handleExport}
-      disabled={exporting || responses.length === 0}
-      className="flex items-center gap-1.5 px-3 py-2 text-sm border border-gray-200 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-      aria-label="Download records as a spreadsheet"
-    >
-      <Download className="h-4 w-4" />
-      <span className="hidden sm:inline">{exporting ? 'Exporting…' : 'Export'}</span>
-    </button>
-  ) : null;
-
-  // Visible fields for mobile cards
-  const columnVisibilityDropdown = (
-    <div className="relative" ref={colDropdownRef}>
-      <button
-        onClick={() => setColDropdownOpen((v) => !v)}
-        className="flex items-center gap-1.5 px-3 py-2 text-sm border border-gray-200 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
-        aria-label="Toggle columns"
-        aria-controls="col-vis-panel"
-        aria-expanded={colDropdownOpen}
-      >
-        <Columns3 className="h-4 w-4" />
-        <span className="hidden sm:inline">Columns</span>
-      </button>
-      {colDropdownOpen && colPopover && createPortal(
-        <div
-          ref={colPanelRef}
-          id="col-vis-panel"
-          role="group"
-          aria-label="Toggle columns"
-          style={colPopover.style}
-          className="z-[200] overflow-y-auto bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-600 rounded-xl shadow-2xl shadow-gray-900/15 dark:shadow-black/50 py-1 scrollbar-thin"
-        >
-          {/* Fixed columns */}
-          <label className="flex items-center gap-2 px-3 py-1.5 text-sm hover:bg-gray-50 dark:hover:bg-slate-700 cursor-pointer">
-            <input type="checkbox" checked={visibleColumns.has('__submittedAt')} onChange={() => toggleColumn('__submittedAt')} className="app-accent rounded" />
-            <span className="text-gray-700 dark:text-slate-300">Submitted</span>
-          </label>
-          {fields.map((f) => (
-            <label key={f.id} className="flex items-center gap-2 px-3 py-1.5 text-sm hover:bg-gray-50 dark:hover:bg-slate-700 cursor-pointer">
-              <input type="checkbox" checked={visibleColumns.has(f.id)} onChange={() => toggleColumn(f.id)} className="app-accent rounded" />
-              <span className="text-gray-700 dark:text-slate-300 truncate">{f.label}</span>
-            </label>
-          ))}
-          <label className="flex items-center gap-2 px-3 py-1.5 text-sm hover:bg-gray-50 dark:hover:bg-slate-700 cursor-pointer">
-            <input type="checkbox" checked={visibleColumns.has('__responseStatus')} onChange={() => toggleColumn('__responseStatus')} className="app-accent rounded" />
-            <span className="text-gray-700 dark:text-slate-300">Submission status</span>
-          </label>
-        </div>,
-        document.body,
-      )}
-    </div>
-  );
 
   // History-aware back: return to wherever the user came from (records hub, dashboard, …);
   // fall back to the records hub on a fresh deep link with no in-app history.
@@ -533,14 +522,19 @@ export function AppDataTable() {
   // records (allowNewResponses !== false — so forms without a section screen still allow adding).
   // Mirrors the section-screen dashboards' New button. Singleton forms (settings.singleRecord)
   // stop offering "New record" once their one record exists — it's edited in place instead.
-  const isSingleRecordFull = (runtimeForm?.settings as { singleRecord?: boolean } | undefined)?.singleRecord === true && total >= 1;
+  const isSingleRecordFull = runtimeForm?.settings?.singleRecord === true &&
+    (!loadedOnce || !!error || total >= 1 || !!debouncedSearch || !!drill);
   const canAddRecord = canSubmitThis && (runtimeForm?.customScreen?.allowNewResponses !== false) && !isSingleRecordFull;
   const newRecordButton = canAddRecord && formId ? (
     <button
       type="button"
+      aria-label="New record"
       // ?new=1 deep-links straight into the form entry, past any section screen (see AppFormView).
-      onClick={() => navigate(`/app/${appSlug}/form/${formId}?new=1`)}
-      className="app-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium cursor-pointer"
+      onClick={() => {
+        remember({ search: searchInput, page: currentPage, sortKey, sortDir, visibleColumns });
+        navigate(`/app/${appSlug}/form/${formId}?new=1`);
+      }}
+      className="app-btn-primary inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium cursor-pointer"
     >
       <Plus className="h-4 w-4" />
       <span className="hidden sm:inline">New record</span>
@@ -574,9 +568,10 @@ export function AppDataTable() {
   return (
     <div>
       <PageHeader
+        className="mb-4 [&_h1]:whitespace-normal [&_h1]:[overflow-wrap:anywhere] [&>button]:size-11"
         title={runtimeForm?.displayName || 'Responses'}
         subtitle={loadedOnce && !error
-          ? <span className="tabular-nums">{visibleTotal} {visibleTotal === 1 ? 'record' : 'records'}</span>
+          ? <span role="status" className="tabular-nums">{visibleTotal.toLocaleString()} {searchInput.trim() || drill ? 'matching ' : ''}{visibleTotal === 1 ? 'record' : 'records'}</span>
           : 'Submitted records'}
         onBack={goBack}
         backLabel="Back to records"
@@ -631,65 +626,73 @@ export function AppDataTable() {
           />
         </div>
       ) : (
-        /* The shared DataTable fits columns to the available width and collapses to
-           stacked cards on narrow screens, so no separate mobile layout is needed.
-           Server mode: paging + search are controlled here and run against the backend.
-           isLoading renders the table's own layout-mirroring shimmer rows (initial load
-           included); the true zero-records case is handled by the EmptyState above, so
-           the in-table empty message only appears for searches with no matches. */
-        <DataTable
-          data={visibleResponses}
-          columns={columns}
-          searchable
-          searchPlaceholder="Search records…"
-          pageSize={SERVER_PAGE}
-          totalCount={visibleTotal}
-          isLoading={loading}
-          emptyMessage={drill ? 'No records match this filter' : 'No records match your search'}
-          serverMode={serverMode}
-          page={serverMode ? page : undefined}
-          onPageChange={serverMode ? setPage : undefined}
-          sortKey={serverMode ? sortKey : undefined}
-          sortDir={serverMode ? sortDir : undefined}
-          onSortChange={serverMode ? ((key, dir) => {
-            setSortKey(key);
-            setSortDir(dir);
-            setPage(0); // a new order restarts pagination from the first page
-          }) : undefined}
-          searchValue={serverMode ? searchInput : undefined}
-          onSearchChange={serverMode ? ((v) => {
-            setSearchInput(v);
-            setPage(0);
-            // The drill funnels through this search box in server mode — typing your own search takes over.
-            if (drill && v.trim() !== drill.value) clearDrillParams();
-          }) : undefined}
-          searchBarExtra={<>{exportButton}{columnVisibilityDropdown}</>}
-          onRowClick={(r) => navigate(`/app/${appSlug}/form/${formId}/responses/${r.id}`)}
-          actions={formId && (canEdit(formId) || canDelete(formId)) ? (r) => (
-            <div className="inline-flex items-center gap-0.5">
-              {canEdit(formId) && (
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); navigate(`/app/${appSlug}/form/${formId}/responses/${r.id}?edit=1`); }}
-                  aria-label="Edit response"
-                  className="p-1.5 text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 rounded-lg hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-colors cursor-pointer"
-                >
-                  <Pencil className="h-4 w-4" />
-                </button>
-              )}
-              {canDelete(formId) && (
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); setDeleteId(String(r.id)); }}
-                  aria-label="Delete response"
-                  className="p-1.5 text-gray-400 hover:text-red-600 dark:hover:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              )}
-            </div>
-          ) : undefined}
-        />
+        <>
+          <RecordTableTools
+            inputRef={searchRef}
+            search={searchInput}
+            onSearch={changeSearch}
+            columns={choices}
+            visible={visibleColumns}
+            onColumns={setVisibleColumns}
+            defaults={defaultVisibleColumns}
+            sortKey={sortKey}
+            sortDir={sortDir}
+            onSort={changeSort}
+            onExport={formId && canExport(formId) ? handleExport : undefined}
+            exportDisabled={!responses.length}
+            exporting={exporting}
+          />
+          {!loading && !pendingSearch && !visibleTotal && (
+            <button type="button" className="app-text-primary mb-3 cursor-pointer text-sm font-medium hover:underline"
+              onClick={() => { if (drill) dismissDrill(); changeSearch(''); searchRef.current?.focus(); }}>
+              Clear {drill ? 'filters' : 'search'}
+            </button>
+          )}
+          <DataTable
+            data={visibleResponses}
+            columns={columns}
+            className="@container/grid max-sm:[&_dl>div:first-child]:pr-20 [&_div[role=button]]:bg-white dark:[&_div[role=button]]:bg-slate-900/60 [&_dd]:[overflow-wrap:anywhere] [&_td]:bg-white/40 dark:[&_td]:bg-slate-900/30"
+            pageSize={SERVER_PAGE}
+            totalCount={visibleTotal}
+            isLoading={loading || pendingSearch}
+            emptyMessage={drill ? 'No records match this filter' : 'No records match your search'}
+            serverMode
+            page={currentPage}
+            onPageChange={next => {
+              setPage(next);
+              searchRef.current?.scrollIntoView?.({ block: 'start' });
+              searchRef.current?.focus({ preventScroll: true });
+            }}
+            sortKey={sortKey}
+            sortDir={sortDir}
+            onSortChange={changeSort}
+            onRowClick={r => openRecord(String(r.id))}
+            actions={formId && (canEdit(formId) || canDelete(formId)) ? (r) => (
+              <div className="inline-flex items-center gap-0.5">
+                {canEdit(formId) && (
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); openRecord(String(r.id), true); }}
+                    aria-label="Edit response"
+                    className="p-1.5 text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 rounded-lg max-sm:p-2.5 hover:bg-primary-50 dark:hover:bg-primary-500/10 transition-colors cursor-pointer"
+                  >
+                    <Pencil className="h-4 w-4" />
+                  </button>
+                )}
+                {canDelete(formId) && (
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); setDeleteId(String(r.id)); }}
+                    aria-label="Delete response"
+                    className="p-1.5 text-gray-400 hover:text-red-600 dark:hover:text-red-400 rounded-lg max-sm:p-2.5 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            ) : undefined}
+          />
+        </>
       )}
 
       <ConfirmDialog

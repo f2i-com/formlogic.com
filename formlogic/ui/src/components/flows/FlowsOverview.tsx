@@ -5,7 +5,7 @@
 // the two connections flows can use (OAIY Desktop, AI services).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Copy, History, Laptop, Loader2, Pencil, Plus, RefreshCw, Search, Sparkles, Trash2, Workflow } from 'lucide-react';
+import { Copy, History, Laptop, Loader2, Pencil, Plus, RefreshCw, Search, Sparkles, Trash2, Workflow, X } from 'lucide-react';
 import { listProviders } from '../../client-runtime/flows/aiProviders';
 import { getOaiyStatus, subscribeOaiyStatus } from '../../client-runtime/oaiy/oaiyDetection';
 import { isOaiyPaired, subscribeOaiyPaired } from '../../client-runtime/oaiy/oaiyRuntime';
@@ -16,7 +16,8 @@ import { Button } from '../ui/Button';
 import { Panel } from '../ui/Panel';
 import { Switch } from '../ui/Switch';
 import { HELP, LIST_BODY, LIST_BOX, LIST_CELL, LIST_HEAD, LIST_LABEL, LIST_ROW, LIST_TABLE, LIST_TH, ROW_BOX } from '../ui/listLook';
-import { FLOWS_PER_PAGE, lastRunByFlow, pageOf, triggerSummary } from './flowListFacts';
+import { DEFAULT_FLOW_VIEW, FLOWS_PER_PAGE, flowSearch, indexFlowRuns, pageOf, triggerSummary, type FlowListView } from './flowListFacts';
+import { flowEventLabel } from './flowEventCatalog';
 import { formatAbsoluteTimeTitle, formatRelativeTime } from './relativeTime';
 import { statusChipStyle } from './runHistoryChip';
 import { type FlowStarterTemplate } from './starterTemplates';
@@ -35,6 +36,8 @@ export interface FlowGroup {
 
 interface FlowsOverviewProps {
   groups: FlowGroup[];
+  view: FlowListView;
+  onViewChange: (view: FlowListView) => void;
   desktopPresence: FlowsDesktopPresence;
   availableConnectorIds?: readonly string[];
   onNewFlow: (template?: FlowStarterTemplate) => void;
@@ -68,7 +71,7 @@ function RunStatusChip({ run }: { run: FlowRunLog }) {
 }
 
 export function FlowsOverview({
-  groups, desktopPresence, onNewFlow, onOpenFlow, onOpenRunFlow, onOpenAiServices,
+  groups, view, onViewChange, desktopPresence, onNewFlow, onOpenFlow, onOpenRunFlow, onOpenAiServices,
   onDuplicate, onRename, onRequestToggleEnabled, onDelete,
   triggersByFlowId, triggerErrorsByFlowId, onNeedTriggers, forms,
 }: FlowsOverviewProps) {
@@ -80,8 +83,7 @@ export function FlowsOverview({
   const [loadingRuns, setLoadingRuns] = useState(false);
   const userId = useAuthStore((state) => state.user?.id);
   const [providerCount, setProviderCount] = useState(() => listProviders(userId).length);
-  const lastRuns = useMemo(() => lastRunByFlow(runs ?? [], flows), [runs, flows]);
-  const flowById = useMemo(() => new Map(flows.map((flow) => [flow.id, flow])), [flows]);
+  const { lastByFlow, flowByRun } = useMemo(() => indexFlowRuns(runs ?? [], flows), [runs, flows]);
 
   const loadRuns = useCallback(async () => {
     setLoadingRuns(true);
@@ -147,10 +149,12 @@ export function FlowsOverview({
       ) : (
         <FlowList
           groups={groups}
+          view={view}
+          onViewChange={onViewChange}
           runs={runs}
           runsError={runsError}
           runsComplete={runsComplete}
-          lastRuns={lastRuns}
+          lastRuns={lastByFlow}
           triggersByFlowId={triggersByFlowId}
           triggerErrorsByFlowId={triggerErrorsByFlowId}
           onNeedTriggers={onNeedTriggers}
@@ -189,7 +193,8 @@ export function FlowsOverview({
           ) : (
             <div className={ROW_BOX}>
               {recent.map((run) => {
-                const flow = (run.flowDefinitionId ? flowById.get(run.flowDefinitionId) : undefined) ?? flows.find((candidate) => candidate.slug === run.flow) ?? null;
+                const flow = flowByRun.get(run.runId);
+                const where = flow?.appId ? groups.find(({ app }) => app?.id === flow.appId)?.app?.name : 'Workspace';
                 const when = run.startedAt ?? run.createdAt;
                 return (
                   <button
@@ -209,7 +214,9 @@ export function FlowsOverview({
                       <RunStatusChip run={run} />
                     </span>
                     <span className="flex min-w-0 items-center justify-between gap-2">
-                      <span className="min-w-0 truncate font-mono text-[11px] text-gray-500 dark:text-slate-400">{run.triggerEvent}</span>
+                      <span className="min-w-0 truncate text-xs text-gray-500 dark:text-slate-400">
+                        {flow ? where : 'Flow unavailable'}{run.triggerEvent && ` · ${flowEventLabel(run.triggerEvent)}`}
+                      </span>
                       <span className="flex-none text-[11px] tabular-nums text-gray-500 dark:text-slate-400" title={formatAbsoluteTimeTitle(when)}>
                         {formatRelativeTime(when)}
                       </span>
@@ -232,16 +239,17 @@ export function FlowsOverview({
 // ---------------------------------------------------------------------------
 
 // Where a flow lives has a column of its own once the table has room; before that the name's
-// cell says it. When it last ran joins a little earlier.
+// cell says it. Keep the last run visible even on a small tablet.
 const WHERE_COLUMN = '@xl/list:hidden @5xl/list:table-cell';
-const LAST_RUN_COLUMN = '@xl/list:hidden @3xl/list:table-cell';
-const ROW_ACTION = 'inline-flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-primary-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-primary-300 max-sm:h-11 max-sm:w-11';
+const ROW_ACTION = 'inline-flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-primary-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-primary-300 @max-xl/list:h-11 @max-xl/list:w-11';
 
 function FlowList({
-  groups, runs, runsError, runsComplete, lastRuns, triggersByFlowId, triggerErrorsByFlowId, onNeedTriggers, forms,
+  groups, view, onViewChange, runs, runsError, runsComplete, lastRuns, triggersByFlowId, triggerErrorsByFlowId, onNeedTriggers, forms,
   onOpenFlow, onOpenRunFlow, onDuplicate, onRename, onRequestToggleEnabled, onDelete,
 }: {
   groups: FlowGroup[];
+  view: FlowListView;
+  onViewChange: (view: FlowListView) => void;
   runs: FlowRunLog[] | null;
   runsError: string | null;
   runsComplete: boolean;
@@ -257,18 +265,33 @@ function FlowList({
   onRequestToggleEnabled: (flow: FlowDefinition) => void;
   onDelete: (flow: FlowDefinition) => void;
 }) {
-  const [query, setQuery] = useState('');
-  // Location filter: 'all' | 'workspace' | an app id — narrows the list when flows pile up.
-  const [scope, setScope] = useState('all');
-  const [page, setPage] = useState(1);
-
-  const q = query.trim().toLowerCase();
+  const { query, scope, status, page } = view;
+  const hasFilters = query !== '' || scope !== 'all' || status !== 'all';
+  const searchInput = useRef<HTMLInputElement>(null);
+  const change = (patch: Partial<FlowListView>) => onViewChange({ ...view, page: 1, focusId: undefined, ...patch });
+  const clear = () => {
+    onViewChange(DEFAULT_FLOW_VIEW);
+    searchInput.current?.focus();
+  };
+  const listTop = useRef<HTMLDivElement>(null);
+  const changePage = (page: number) => {
+    change({ page, focusId: matching[(page - 1) * FLOWS_PER_PAGE]?.flow.id });
+    // On a phone the pagination is several screens down. Start the new page at its first row.
+    listTop.current?.scrollIntoView({ block: 'start' });
+  };
   // One flat list in the order the groups came (the workspace's flows, then each app's): the
   // "Lives in" column says where a flow is, so no group headings stand between the rows.
   const rows = useMemo(() => groups
     .filter((group) => scope === 'all' || (scope === 'workspace' ? group.app === null : group.app?.id === scope))
     .flatMap((group) => group.flows.map((flow) => ({ flow, where: group.app ? group.app.name : 'Workspace' }))), [groups, scope]);
-  const matching = useMemo(() => rows.filter(({ flow }) => q === '' || flow.name.toLowerCase().includes(q) || flow.slug.toLowerCase().includes(q)), [rows, q]);
+  const results = useMemo(() => query.trim() ? rows.filter(flowSearch(query)) : rows, [rows, query]);
+  const enabled = results.filter(({ flow }) => flow.enabled).length;
+  const matching = status === 'all' ? results : results.filter(({ flow }) => flow.enabled === (status === 'enabled'));
+  const statuses = [
+    { value: 'all', label: 'All', count: results.length },
+    { value: 'enabled', label: 'Enabled', count: enabled },
+    { value: 'disabled', label: 'Disabled', count: results.length - enabled },
+  ] as const;
   const shown = pageOf(matching, page, FLOWS_PER_PAGE);
   const formTitles = useMemo(() => new Map((forms ?? []).map((form) => [form.id, form.title])), [forms]);
 
@@ -283,24 +306,36 @@ function FlowList({
   }, [shownIds]);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 scroll-mt-3" ref={listTop}>
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-0 flex-1 @md/list:max-w-xs">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+        <div className="relative min-w-0 basis-full @lg/list:flex-1 @4xl/list:max-w-md">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
           <input
+            ref={searchInput}
             value={query}
-            onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-            placeholder="Search flows"
+            onChange={(e) => change({ query: e.target.value })}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) return;
+              if (event.key === 'Escape' && query) change({ query: '' });
+              if (event.key === 'Enter' && matching.length === 1) onOpenFlow(matching[0].flow.id);
+            }}
+            placeholder="Search flows or apps"
             aria-label="Search flows"
-            className="h-9 w-full rounded-lg border border-gray-300 bg-white pl-8 pr-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 max-sm:h-11 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="h-10 w-full rounded-lg border border-gray-300 bg-white pl-9 pr-10 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 max-sm:h-11 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
           />
+          {query && (
+            <button type="button" aria-label="Clear search" onClick={() => { change({ query: '' }); searchInput.current?.focus(); }}
+              className="absolute inset-y-0 right-0 grid w-10 cursor-pointer place-items-center rounded-lg text-gray-500 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-slate-400 dark:hover:text-white">
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
         {groups.length > 1 && (
           <select
             value={scope}
-            onChange={(e) => { setScope(e.target.value); setPage(1); }}
+            onChange={(e) => change({ scope: e.target.value })}
             aria-label="Show flows from"
-            className="min-h-9 max-w-48 flex-none cursor-pointer rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm leading-5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 max-sm:min-h-11 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300"
+            className="h-10 min-w-0 max-w-full flex-1 cursor-pointer @lg/list:max-w-48 rounded-lg border border-gray-300 bg-white px-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 max-sm:h-11 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300"
           >
             <option value="all">All locations</option>
             {groups.map((g) => (
@@ -310,13 +345,29 @@ function FlowList({
             ))}
           </select>
         )}
+        <div role="group" aria-label="Flow status" className="order-last flex min-w-0 basis-full gap-1 rounded-xl border border-gray-200 bg-gray-100 p-1 @4xl/list:order-none @4xl/list:basis-auto dark:border-slate-700 dark:bg-slate-900">
+          {statuses.map(({ value, label, count }) => (
+            <button key={value} type="button" aria-pressed={status === value} onClick={() => change({ status: value })}
+              className={cn('inline-flex min-h-7 min-w-0 flex-auto cursor-pointer items-center justify-center gap-1 rounded-lg px-1 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-primary-500 max-sm:min-h-10 @sm/list:gap-2 @sm/list:px-3',
+                status === value
+                  ? 'bg-white text-primary-700 shadow-sm dark:bg-primary-500/20 dark:text-primary-200'
+                  : 'text-gray-600 hover:bg-white/70 hover:text-gray-900 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white')}>
+              {label}<span className={cn('rounded-md px-1 text-[11px] tabular-nums', status === value ? 'bg-primary-50 dark:bg-primary-500/20' : 'text-gray-600 dark:text-slate-400')}>{count}</span>
+            </button>
+          ))}
+        </div>
+        {hasFilters && (
+          <Button variant="ghost" size="sm" onClick={clear}>Clear filters</Button>
+        )}
       </div>
 
       <div className={LIST_BOX}>
         {matching.length === 0 ? (
-          <p className="px-3 py-2.5 text-sm text-gray-500 dark:text-slate-400">
-            {rows.length === 0 ? 'No flows here yet.' : `No flows match "${query}".`}
-          </p>
+          <div className="flex flex-col items-center gap-1.5 px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400">
+            <Search className="mb-1 h-5 w-5" aria-hidden="true" />
+            <p className="max-w-full font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{rows.length === 0 ? 'No flows here yet.' : results.length === 0 ? `No flows match "${query.trim()}".` : 'No flows match this status.'}</p>
+            <p>{results.length ? 'Choose All to see both enabled and disabled flows.' : 'Try a different name or clear the filters.'}</p>
+          </div>
         ) : (
           <table className={LIST_TABLE}>
             <caption className="sr-only">Your flows</caption>
@@ -324,16 +375,17 @@ function FlowList({
               <tr>
                 <th scope="col" className={cn(LIST_TH, 'pl-3')}>Flow</th>
                 <th scope="col" className={cn(LIST_TH, 'w-40', WHERE_COLUMN)}>Lives in</th>
-                <th scope="col" className={cn(LIST_TH, 'w-44 @4xl/list:w-60')}>Starts on</th>
-                <th scope="col" className={cn(LIST_TH, 'w-40', LAST_RUN_COLUMN)}>Last run</th>
-                <th scope="col" className={cn(LIST_TH, 'w-20')}>Enabled</th>
-                <th scope="col" className={cn(LIST_TH, 'w-[140px] pr-3')}><span className="sr-only">Actions</span></th>
+                <th scope="col" className={cn(LIST_TH, 'w-28 @2xl/list:w-32 @4xl/list:w-40 @5xl/list:w-48')}>Starts on</th>
+                <th scope="col" className={cn(LIST_TH, 'w-28 @3xl/list:w-36')}>Last run</th>
+                <th scope="col" className={cn(LIST_TH, 'w-[72px] @3xl/list:w-28')}>Status</th>
+                <th scope="col" className={cn(LIST_TH, 'w-[152px] pr-3')}><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody className={LIST_BODY}>
               {shown.rows.map(({ flow, where }) => (
                 <FlowRow
                   key={flow.id}
+                  autoFocus={view.focusId === flow.id}
                   flow={flow}
                   where={where}
                   triggers={triggersByFlowId?.[flow.id]}
@@ -354,14 +406,14 @@ function FlowList({
             </tbody>
           </table>
         )}
-        <nav aria-label="Flow pages" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-gray-200 px-3 py-1.5 dark:border-slate-700">
+        <nav aria-label="Flow pages" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-gray-200 px-3 py-1.5 md:pr-16 dark:border-slate-700">
           <p aria-live="polite" className="text-xs tabular-nums text-gray-500 dark:text-slate-400">
-            {matching.length === 0 ? '0 flows' : `${shown.from}–${shown.to} of ${matching.length} flows`}{shown.pages > 1 && ` · Page ${shown.page} of ${shown.pages}`}
+            {matching.length <= 1 ? (matching.length === 1 ? '1 flow' : '0 flows') : `${shown.from}–${shown.to} of ${matching.length} flows`}{shown.pages > 1 && ` · Page ${shown.page} of ${shown.pages}`}
           </p>
           {shown.pages > 1 && (
             <div className="flex gap-2">
-              <Button size="sm" variant="outline" disabled={shown.page === 1} onClick={() => setPage(shown.page - 1)}>Previous</Button>
-              <Button size="sm" variant="outline" disabled={shown.page === shown.pages} onClick={() => setPage(shown.page + 1)}>Next</Button>
+              <Button size="sm" variant="outline" disabled={shown.page === 1} onClick={() => changePage(shown.page - 1)}>Previous</Button>
+              <Button size="sm" variant="outline" disabled={shown.page === shown.pages} onClick={() => changePage(shown.page + 1)}>Next</Button>
             </div>
           )}
         </nav>
@@ -371,10 +423,11 @@ function FlowList({
 }
 
 function FlowRow({
-  flow, where, triggers, triggerError, formTitle, lastRun, runsRead, runsError, runsComplete,
+  flow, where, autoFocus, triggers, triggerError, formTitle, lastRun, runsRead, runsError, runsComplete,
   onOpen, onOpenRuns, onDuplicate, onRename, onRequestToggleEnabled, onDelete,
 }: {
   flow: FlowDefinition;
+  autoFocus: boolean;
   /** "Workspace", or the name of the app the flow belongs to. */
   where: string;
   triggers: FlowBinding[] | undefined;
@@ -412,12 +465,13 @@ function FlowRow({
 
   const starts = triggers && !triggerError ? triggerSummary(triggers, formTitle) : null;
   const when = lastRun ? lastRun.startedAt ?? lastRun.createdAt : null;
+  const label = `${flow.name} in ${where}`;
 
   return (
     // A card (no room for columns) is three short lines: the name and its switch, where it lives
     // and what starts it, its last run and the actions. The table ignores the card's placing.
-    <tr className={cn(LIST_ROW, 'grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1')}>
-      <th scope="row" className={cn(LIST_CELL, 'col-span-2 self-center font-normal @xl/list:pl-3')}>
+    <tr className={cn(LIST_ROW, 'grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2')}>
+      <th scope="row" className={cn(LIST_CELL, 'col-span-2 self-center font-normal @xl/list:py-2 @xl/list:pl-3')}>
         {renaming ? (
           <input
             autoFocus
@@ -429,30 +483,29 @@ function FlowRow({
             className="h-8 w-full min-w-0 rounded-md border border-gray-300 bg-white px-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 max-sm:h-11 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
           />
         ) : (
-          <span className="flex min-w-0 items-center gap-2">
-            {/* A card gives the whole name; a table row keeps one line, and the name's column takes the spare width. */}
-            <button
-              type="button"
-              onClick={onOpen}
-              title={flow.name}
-              className={cn(
-                'min-w-0 cursor-pointer rounded text-left font-semibold [overflow-wrap:anywhere] hover:text-primary-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:text-primary-300 max-sm:py-1.5 max-sm:text-[15px] @xl/list:truncate',
-                flow.enabled ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-slate-400',
-              )}
-            >
-              {flow.name}
-            </button>
-            <span className="hidden flex-none rounded bg-gray-100 px-1 text-[10px] font-semibold text-gray-600 dark:bg-slate-800 dark:text-slate-300 @xl/list:inline @5xl/list:hidden">{where}</span>
-            <span className="hidden min-w-0 flex-none truncate font-mono text-[11px] text-gray-500 dark:text-slate-400 @6xl/list:inline">{flow.slug} · v{flow.version}</span>
-          </span>
+          <button
+            type="button"
+            autoFocus={autoFocus}
+            onClick={onOpen}
+            aria-label={label}
+            title={`${label}\n${flow.slug} · v${flow.version}${flow.description ? `\n${flow.description}` : ''}`}
+            className="block min-h-11 w-full min-w-0 cursor-pointer rounded text-left font-semibold text-gray-900 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-primary-500 @xl/list:min-h-0 dark:text-white dark:hover:text-primary-300"
+          >
+            <span className="block text-sm [overflow-wrap:anywhere] @xl/list:truncate">{flow.name}</span>
+            <span className="flex items-center gap-2 text-xs font-normal text-gray-500 dark:text-slate-400">
+              <span className="truncate font-mono text-[11px] @xl/list:hidden @5xl/list:block">{flow.slug}</span>
+              <span className="hidden truncate @xl/list:block @5xl/list:hidden">{where}</span>
+              <span className="shrink-0 text-[11px]">v{flow.version}</span>
+            </span>
+          </button>
         )}
       </th>
-      <td className={cn(LIST_CELL, 'truncate text-gray-700 dark:text-slate-300', WHERE_COLUMN)}>
+      <td className={cn(LIST_CELL, 'truncate text-gray-700 dark:text-slate-300', WHERE_COLUMN)} title={where}>
         <span className={LIST_LABEL}>Lives in</span>{where}
       </td>
       {/* A read that failed is never shown as "No trigger": that would say nothing starts a flow
           that may well be running. */}
-      <td className={cn(LIST_CELL, 'col-span-2 text-gray-700 dark:text-slate-300 @xl/list:truncate')} title={triggerError || starts?.detail || undefined}>
+      <td className={cn(LIST_CELL, 'col-span-2 text-gray-700 [overflow-wrap:anywhere] dark:text-slate-300 @xl/list:truncate')} title={triggerError || starts?.detail || undefined}>
         <span className={LIST_LABEL}>Starts on</span>
         {triggerError
           ? <span className="text-gray-500 dark:text-slate-400">Could not load</span>
@@ -460,17 +513,17 @@ function FlowRow({
             ? <span className={cn((starts.detail === '' || starts.allOff) && 'text-gray-500 dark:text-slate-400')}>{starts.text}</span>
             : <span className="text-gray-400 dark:text-slate-500" aria-label="Loading">…</span>}
       </td>
-      <td className={cn(LIST_CELL, LAST_RUN_COLUMN)}>
+      <td className={cn(LIST_CELL, lastRun && '@max-xs/list:col-span-3')}>
         <span className={LIST_LABEL}>Last run</span>
         {lastRun ? (
           <button
             type="button"
             onClick={onOpenRuns}
             title={`${formatAbsoluteTimeTitle(when) ?? ''} · open the run history`}
-            className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 max-sm:min-h-11"
+            className="inline-flex max-w-full cursor-pointer flex-col items-start rounded text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 max-sm:min-h-11 @max-xs/list:flex-row @max-xs/list:items-center @max-xs/list:gap-2"
           >
             <RunStatusChip run={lastRun} />
-            <span className="truncate tabular-nums text-gray-600 dark:text-slate-300">{formatRelativeTime(when)}</span>
+            <span className="max-w-full truncate text-xs tabular-nums text-gray-600 dark:text-slate-300">{formatRelativeTime(when)}</span>
           </button>
         ) : !runsRead ? (
           <span className="text-gray-400 dark:text-slate-500" aria-label="Loading">…</span>
@@ -479,22 +532,25 @@ function FlowRow({
         ) : runsComplete ? (
           <span className="text-gray-500 dark:text-slate-400">Never</span>
         ) : (
-          <span className="text-gray-500 dark:text-slate-400" title={`Not among the latest ${RUNS_READ} runs. The run history has every run.`}>Not lately</span>
+          <span className="text-gray-500 dark:text-slate-400" title={`Not among the latest ${RUNS_READ} runs. The run history has every run.`}>No recent run</span>
         )}
       </td>
       {/* One glance says whether the flow runs; pressing asks first (disabling stops real work).
           On a card the switch stands at the name's right and needs no heading. */}
       <td className={cn(LIST_CELL, 'col-start-3 row-start-1 self-center')}>
-        <span className="flex items-center max-sm:min-h-11" title={flow.enabled ? 'Enabled. Press to disable.' : 'Disabled. Press to enable.'}>
-          <Switch size="sm" checked={flow.enabled} onChange={onRequestToggleEnabled} ariaLabel={`Enable ${flow.name}`} />
-        </span>
+        <div className="flex flex-col items-center gap-1 @3xl/list:flex-row @3xl/list:gap-2" title={flow.enabled ? 'Enabled. Press to disable.' : 'Disabled. Press to enable.'}>
+          <Switch size="sm" checked={flow.enabled} onChange={onRequestToggleEnabled} ariaLabel={`Enable ${label}`} />
+          <span className={cn('text-xs font-medium', flow.enabled ? 'text-primary-700 dark:text-primary-300' : 'text-gray-500 dark:text-slate-400')}>
+            {flow.enabled ? 'Enabled' : 'Disabled'}
+          </span>
+        </div>
       </td>
-      <td className={cn(LIST_CELL, 'col-span-2 self-end justify-self-end @xl/list:py-0.5 @xl/list:pr-2 @xl/list:text-right')}>
+      <td className={cn(LIST_CELL, 'col-span-2 self-end justify-self-end @xl/list:py-0.5 @xl/list:pr-2 @xl/list:text-right', lastRun && '@max-xs/list:col-span-3')}>
         <span className="flex items-center gap-0.5 @xl/list:inline-flex">
-          <button type="button" onClick={onOpenRuns} aria-label={`Run history of ${flow.name}`} title="Run history" className={ROW_ACTION}><History className="h-4 w-4" aria-hidden="true" /></button>
-          <button type="button" onClick={() => { setName(flow.name); renameCommittedRef.current = false; setRenaming(true); }} aria-label={`Rename ${flow.name}`} title="Rename" className={ROW_ACTION}><Pencil className="h-4 w-4" aria-hidden="true" /></button>
-          <button type="button" onClick={onDuplicate} aria-label={`Duplicate ${flow.name}`} title="Duplicate" className={ROW_ACTION}><Copy className="h-4 w-4" aria-hidden="true" /></button>
-          <button type="button" onClick={onDelete} aria-label={`Delete ${flow.name}`} title="Delete" className={cn(ROW_ACTION, 'hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10 dark:hover:text-red-400')}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+          <button type="button" onClick={onOpenRuns} aria-label={`Run history of ${label}`} title="Run history" className={ROW_ACTION}><History className="h-4 w-4" aria-hidden="true" /></button>
+          <button type="button" onClick={() => { setName(flow.name); renameCommittedRef.current = false; setRenaming(true); }} aria-label={`Rename ${label}`} title="Rename" className={ROW_ACTION}><Pencil className="h-4 w-4" aria-hidden="true" /></button>
+          <button type="button" onClick={onDuplicate} aria-label={`Duplicate ${label}`} title="Duplicate" className={ROW_ACTION}><Copy className="h-4 w-4" aria-hidden="true" /></button>
+          <button type="button" onClick={onDelete} aria-label={`Delete ${label}`} title="Delete" className={cn(ROW_ACTION, 'hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10 dark:hover:text-red-400')}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
         </span>
       </td>
     </tr>

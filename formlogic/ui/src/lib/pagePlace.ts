@@ -11,6 +11,10 @@
 // Kept apart from lib/softnApps so the first screen's code does not take that module's imports with it.
 
 export function pagePlace(pathname: string): string {
+  // Keep the form's filters while switching between the list, a record and
+  // analytics. The record editor still remounts for every response ID.
+  const data = /^\/(?:responses|analytics)\/([^/]+)(?:\/|$)/.exec(pathname);
+  if (data) return `/responses/${data[1]}`;
   if (/^\/apps\/[^/]+\/web(?:\/|$)/.test(pathname)) {
     return pathname.replace(/^(\/apps\/[^/]+\/web)(?:\/.*)?$/, '$1');
   }

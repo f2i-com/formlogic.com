@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo, useCallback, useRef, cloneElement, isValidElement, type ReactElement } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Check, FileQuestion, RefreshCw, ClipboardCheck, Plus, ArrowLeft, Wrench, ShieldAlert, RotateCcw, X } from 'lucide-react';
+import { ChevronDown, Save, ChevronLeft, ChevronRight, Check, FileQuestion, RefreshCw, ClipboardCheck, Plus, ArrowLeft, Wrench, ShieldAlert, RotateCcw, X } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { NigoDashboard } from '../components/builder/NigoDashboard';
 import { FormSectionNav } from '../components/forms/FormSectionNav';
@@ -40,7 +40,9 @@ import type { FormField, FormTheme } from '../types/form';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { usePublicConfig } from '../hooks/usePublicConfig';
 import { handleRovingKeys } from '../lib/a11y';
-import { isUnsafePattern } from '../lib/patternGuard';
+import { firstInvalidAnswer, focusInvalidAnswer } from '../components/forms/answerValidation';
+import { FormCompletion } from '../components/forms/FormCompletion';
+import { QuestionProgress } from '../components/forms/QuestionProgress';
 import { DEFAULT_FORM_SETTINGS, DEFAULT_FORM_THEME, checkboxOptions, normalizeFieldType, tickedValues } from '../types/form';
 
 // Field Response Component
@@ -143,7 +145,7 @@ export function FieldResponse({
             aria-required={required}
             value={(value as string) || ''}
             onChange={(e) => onChange(e.target.value)}
-            placeholder={field.placeholder || 'Type your answer here...'}
+            placeholder={field.placeholder || (field.type === 'email' ? 'name@example.com' : field.type === 'url' ? 'https://example.com' : 'Type your answer…')}
             className={tokens.inputClass}
             style={tokens.inputStyleObj}
             autoFocus={autoFocus}
@@ -807,7 +809,7 @@ export function FieldResponse({
     <div className={cn('w-full mx-auto', compactHeading ? 'max-w-none' : 'max-w-2xl')}>
       <div className={tokens.questionGapClass}>
         <h2
-          className={compactHeading ? tokens.questionHeadingCompactClass : tokens.questionHeadingClass}
+          className={cn('[overflow-wrap:anywhere]', compactHeading ? tokens.questionHeadingCompactClass : tokens.questionHeadingClass)}
           style={{ color: effectiveTextColor }}
         >
           {field.label}
@@ -828,7 +830,7 @@ export function FieldResponse({
           id={errorId}
           role="alert"
           aria-live="polite"
-          className="mt-3 text-sm font-medium text-red-600 dark:text-red-400"
+          className="mt-3 flex items-start gap-2 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-800 dark:border-red-500/40 dark:bg-red-950 dark:text-red-200"
         >
           {error}
         </p>
@@ -902,39 +904,6 @@ export function QueuedOnDeviceNote({ idempotencyKey, sealed, textColor }: { idem
         </>
       )}
     </div>
-  );
-}
-
-// Success Screen
-function SuccessScreen({ form, isRedirecting, thankYou }: { form: { title: string; theme: { primaryColor: string; textColor: string } }; isRedirecting?: boolean; thankYou?: { label?: string; description?: string; properties?: { mediaUrl?: string; mediaType?: 'image' | 'video'; mediaAlt?: string } } }) {
-  // Use a thank_you field's content as the completion message when the form defines one.
-  const heading = thankYou?.label?.trim() || 'Thank you!';
-  const subtext = thankYou?.description?.trim() || 'Your response has been submitted successfully.';
-  const mediaUrl = thankYou?.properties?.mediaUrl;
-  const mediaType = thankYou?.properties?.mediaType || 'image';
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="text-center"
-    >
-      <div
-        className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
-        style={{ backgroundColor: form.theme.primaryColor }}
-      >
-        <Check className="h-10 w-10" style={{ color: readableForegroundColor(form.theme.primaryColor) }} />
-      </div>
-      {mediaUrl && (mediaType === 'video' ? (
-        <video src={mediaUrl} controls className="w-full max-w-md mx-auto rounded-xl max-h-64 mb-6" />
-      ) : (
-        <img src={mediaUrl} alt={thankYou?.properties?.mediaAlt || thankYou?.label || ''} className="w-full max-w-md mx-auto rounded-xl max-h-64 object-contain mb-6" />
-      ))}
-      <h1 className="text-4xl font-bold mb-4" style={{ color: form.theme.textColor }}>{heading}</h1>
-      <p className="text-xl whitespace-pre-line" style={{ color: form.theme.textColor, opacity: 0.7 }}>{subtext}</p>
-      {isRedirecting && (
-        <p className="text-lg mt-4 animate-pulse" style={{ color: form.theme.textColor, opacity: 0.5 }}>Redirecting...</p>
-      )}
-    </motion.div>
   );
 }
 
@@ -1785,7 +1754,6 @@ function FormResponseContent() {
   // Ensure currentStep is within bounds when fields change
   const safeCurrentStep = Math.min(currentStep, Math.max(0, visibleFields.length - 1));
   const currentField = visibleFields[safeCurrentStep];
-  const progress = visibleFields.length > 0 ? ((safeCurrentStep + 1) / visibleFields.length) * 100 : 0;
   const isLastStep = safeCurrentStep === visibleFields.length - 1;
 
   const handleSubmit = async () => {
@@ -1876,7 +1844,7 @@ function FormResponseContent() {
       setLocalSaveNote(null);
       setIsSubmitted(true);
       const privateRedirectUrl = form.settings?.redirectUrl;
-      if (privateRedirectUrl) {
+      if (!queued && privateRedirectUrl) {
         try {
           const url = new URL(privateRedirectUrl);
           if (['http:', 'https:'].includes(url.protocol)) {
@@ -1994,7 +1962,7 @@ function FormResponseContent() {
 
     // Handle redirectUrl (strict URL validation to prevent XSS)
     const redirectUrl = form.settings?.redirectUrl;
-    if (redirectUrl) {
+    if (!queuedForSync && redirectUrl) {
       try {
         const url = new URL(redirectUrl);
         if (['http:', 'https:'].includes(url.protocol)) {
@@ -2043,121 +2011,34 @@ function FormResponseContent() {
     </div>
   ) : null;
 
-  // Enforce builder-configured number Min/Max/Step. These live on field.properties
-  // and are only applied as native <input> attributes, which the custom submit flow
-  // (onClick handlers, no native form validation) bypasses — so without this check
-  // they're silently ignored. Returns an error message, or null when valid.
-  const validateNumberConstraints = (field: FormField, answer: unknown): string | null => {
-    if (field.type !== 'number' || typeof answer !== 'number' || Number.isNaN(answer)) return null;
-    const p = field.properties as { min?: unknown; max?: unknown; step?: unknown };
-    const min = p.min != null && p.min !== '' ? Number(p.min) : null;
-    const max = p.max != null && p.max !== '' ? Number(p.max) : null;
-    const step = p.step != null && p.step !== '' ? Number(p.step) : null;
-    if (min != null && Number.isFinite(min) && answer < min) return `Minimum value is ${min}`;
-    if (max != null && Number.isFinite(max) && answer > max) return `Maximum value is ${max}`;
-    if (step != null && Number.isFinite(step) && step > 0) {
-      const base = min != null && Number.isFinite(min) ? min : 0;
-      const steps = (answer - base) / step;
-      if (Math.abs(steps - Math.round(steps)) > 1e-9) {
-        return base ? `Value must be ${base} plus a multiple of ${step}` : `Value must be a multiple of ${step}`;
-      }
-    }
-    return null;
+  const clearError = () => {
+    setErrorFieldId(null);
+    setFieldError(null);
+    setSubmitError(null);
   };
 
   const handleNext = () => {
-    setFieldError(null);
-    setSubmitError(null);
-
-    // Don't advance/submit while a submission is in flight (prevents a double Enter).
     if (isSubmitting || uploadsRunning > 0) return;
-
-    // Skip the required/validation gate for non-input field types — a calculated
-    // or layout step has nothing for the user to fill in, so requiring it would
-    // be an unrecoverable dead-end. Matches the classic-mode exclusion.
-    if (currentField && !['section', 'statement', 'calculated', 'welcome_screen', 'thank_you', 'hidden'].includes(currentField.type)) {
-      const answer = currentAnswers[currentField.id];
-
-      // Check required
-      if (getFieldRequired(currentField)) {
-        if (answer === undefined || answer === null || answer === '' || (Array.isArray(answer) && answer.length === 0)
-          // An empty typed signature is the sentinel 'typed:' (non-empty string) — treat as blank.
-          || (typeof answer === 'string' && answer.startsWith('typed:') && answer.slice(6).trim() === '')) {
-          setFieldError('This field is required');
-          return;
-        }
-      }
-
-      // Run field validation rules (minLength, maxLength, pattern, min, max)
-      if (answer !== undefined && answer !== null && answer !== '' && currentField.validation?.length) {
-        for (const rule of currentField.validation) {
-          if (rule.type === 'minLength' && typeof answer === 'string' && answer.length < (rule.value as number)) {
-            setFieldError(rule.message || `Minimum ${rule.value} characters required`);
-            return;
-          }
-          if (rule.type === 'maxLength' && typeof answer === 'string' && answer.length > (rule.value as number)) {
-            setFieldError(rule.message || `Maximum ${rule.value} characters allowed`);
-            return;
-          }
-          if (rule.type === 'min' && typeof answer === 'number' && answer < (rule.value as number)) {
-            setFieldError(rule.message || `Minimum value is ${rule.value}`);
-            return;
-          }
-          if (rule.type === 'max' && typeof answer === 'number' && answer > (rule.value as number)) {
-            setFieldError(rule.message || `Maximum value is ${rule.value}`);
-            return;
-          }
-          if (rule.type === 'pattern' && typeof answer === 'string') {
-            try {
-              const pat = String(rule.value);
-              if (!isUnsafePattern(pat) && !new RegExp(pat).test(answer)) {
-                setFieldError(rule.message || 'Invalid format');
-                return;
-              }
-            } catch {
-              // Invalid regex pattern, skip
-            }
-          }
-        }
-      }
-
-      // Format check for email/url. The form submits via onClick handlers (not a
-      // native <form> submit), so native input validation is bypassed — mirror the
-      // server so the user sees the error inline instead of after a round-trip.
-      if (typeof answer === 'string' && answer !== '') {
-        if (currentField.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answer)) {
-          setFieldError('Please enter a valid email address');
-          return;
-        }
-        if (currentField.type === 'url' && !/^https?:\/\/.+\..+/.test(answer)) {
-          setFieldError('Please enter a valid URL (starting with http:// or https://)');
-          return;
-        }
-      }
-
-      // Enforce builder-configured number min/max/step (stored on field.properties,
-      // not the validation rules array — the loop above never checks them).
-      const numErr = validateNumberConstraints(currentField, answer);
-      if (numErr) {
-        setFieldError(numErr);
-        return;
-      }
+    clearError();
+    // At the final step, include earlier answers skipped via a draft,
+    // presentation switch, conditional rule or checklist jump.
+    const invalid = firstInvalidAnswer(isLastStep ? visibleFields : [currentField], currentAnswers, getFieldRequired);
+    if (invalid) {
+      setErrorFieldId(invalid.id);
+      setFieldError(invalid.message);
+      if (invalid.id !== currentField.id) goToStep(visibleFields.findIndex(f => f.id === invalid.id));
+      else requestAnimationFrame(() => focusInvalidAnswer(invalid.id));
+      return;
     }
-
-    if (isLastStep) {
-      handleSubmit();
-    } else {
-      nextStep();
-    }
+    if (isLastStep) void handleSubmit();
+    else nextStep();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      // Allow newlines in long_text fields
-      if (currentField?.type === 'long_text') return;
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && !e.repeat && !e.defaultPrevented) {
       // Let Enter operate a native dropdown (open/select) instead of advancing, and do what a
       // focused button does: Previous, Remove file, or the answer it stands for.
-      if (['SELECT', 'BUTTON', 'A'].includes((e.target as HTMLElement).tagName)) return;
+      if ((e.target as HTMLElement).closest('select,button,a,textarea,input[type="file"]')) return;
       e.preventDefault();
       handleNext();
     }
@@ -2184,111 +2065,29 @@ function FormResponseContent() {
       )
     : undefined;
 
-  const focusClassicField = (fieldId: string) => {
-    const el = document.getElementById(`field-${fieldId}`);
-    el?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-    (el?.querySelector('input,textarea,select,[role="radiogroup"],[role="group"],button') as HTMLElement | null)?.focus();
-  };
-
-  const failClassic = (fieldId: string, message: string) => {
-    setSubmitError(message);
-    setErrorFieldId(fieldId);
-    if (groupedSections.hasExplicitSections) {
-      setWelcomeDismissed(true);
-      const secIdx = groupedSections.sections.findIndex((sec) => sec.fields.some((f) => f.id === fieldId));
-      if (secIdx >= 0 && sectionViewMode === 'paged' && secIdx !== safeSectionIndex) {
-        setActiveSectionIndex(secIdx);
-        window.setTimeout(() => focusClassicField(fieldId), 50);
-        return;
-      }
-    }
-    focusClassicField(fieldId);
-  };
-
   const handleClassicSubmit = () => {
-    setSubmitError(null);
-    setFieldError(null);
-    setErrorFieldId(null);
-    const missingFields = visibleFields.filter(f => {
-      if (!getFieldRequired(f)) return false;
-      if (['section', 'statement', 'calculated', 'welcome_screen', 'thank_you', 'hidden'].includes(f.type)) return false;
-      const answer = currentAnswers[f.id];
-      return answer === undefined || answer === null || answer === '' || (Array.isArray(answer) && answer.length === 0)
-        // An empty typed signature is the sentinel 'typed:' (a non-empty string) — treat as blank.
-        || (typeof answer === 'string' && answer.startsWith('typed:') && answer.slice(6).trim() === '');
-    });
-    if (missingFields.length > 0) {
-      const names = missingFields.map(f => f.label).filter(Boolean);
-      const shown = names.slice(0, 3).join(', ');
-      failClassic(missingFields[0].id, names.length <= 3 ? `Please fill in: ${shown}` : `Please fill in: ${shown} and ${names.length - 3} more`);
+    if (isSubmitting || uploadsRunning > 0) return;
+    clearError();
+    const invalid = firstInvalidAnswer(visibleFields, currentAnswers, getFieldRequired);
+    if (!invalid) {
+      void handleSubmit();
       return;
     }
-
-    // Run field validation rules
-    for (const f of visibleFields) {
-      if (['section', 'statement', 'calculated', 'welcome_screen', 'thank_you', 'hidden'].includes(f.type)) continue;
-      const answer = currentAnswers[f.id];
-      if (answer === undefined || answer === null || answer === '') continue;
-      if (f.validation?.length) {
-        for (const rule of f.validation) {
-          if (rule.type === 'minLength' && typeof answer === 'string' && answer.length < (rule.value as number)) {
-            failClassic(f.id, `${f.label}: ${rule.message || `Minimum ${rule.value} characters required`}`);
-            return;
-          }
-          if (rule.type === 'maxLength' && typeof answer === 'string' && answer.length > (rule.value as number)) {
-            failClassic(f.id, `${f.label}: ${rule.message || `Maximum ${rule.value} characters allowed`}`);
-            return;
-          }
-          if (rule.type === 'min' && typeof answer === 'number' && answer < (rule.value as number)) {
-            failClassic(f.id, `${f.label}: ${rule.message || `Minimum value is ${rule.value}`}`);
-            return;
-          }
-          if (rule.type === 'max' && typeof answer === 'number' && answer > (rule.value as number)) {
-            failClassic(f.id, `${f.label}: ${rule.message || `Maximum value is ${rule.value}`}`);
-            return;
-          }
-          if (rule.type === 'pattern' && typeof answer === 'string') {
-            try {
-              const pat = String(rule.value);
-              if (!isUnsafePattern(pat) && !new RegExp(pat).test(answer)) {
-                failClassic(f.id, `${f.label}: ${rule.message || 'Invalid format'}`);
-                return;
-              }
-            } catch {
-              // Invalid regex pattern, skip
-            }
-          }
-        }
-      }
-
-      // Format check for email/url (parity with the server + focused mode).
-      if (typeof answer === 'string' && answer !== '') {
-        if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answer)) {
-          failClassic(f.id, `${f.label}: please enter a valid email address`);
-          return;
-        }
-        if (f.type === 'url' && !/^https?:\/\/.+\..+/.test(answer)) {
-          failClassic(f.id, `${f.label}: please enter a valid URL (starting with http:// or https://)`);
-          return;
-        }
-      }
-
-      // Enforce builder-configured number min/max/step (see validateNumberConstraints).
-      const numErr = validateNumberConstraints(f, answer);
-      if (numErr) {
-        failClassic(f.id, `${f.label}: ${numErr}`);
-        return;
-      }
+    setErrorFieldId(invalid.id);
+    setFieldError(invalid.message);
+    if (groupedSections.hasExplicitSections) {
+      setWelcomeDismissed(true);
+      const section = groupedSections.sections.findIndex(sec => sec.fields.some(field => field.id === invalid.id));
+      if (section >= 0 && sectionViewMode === 'paged') setActiveSectionIndex(section);
     }
-
-    handleSubmit();
+    requestAnimationFrame(() => focusInvalidAnswer(invalid.id));
   };
 
   if (isSubmitted) {
     return (
       <div
         className="min-h-dvh flex flex-col items-center justify-center gap-4 p-4"
-        style={{ backgroundColor: form.theme.backgroundColor }}
+        style={themeTokens.pageStyle}
       >
         {screenTakeover && (
           <button
@@ -2301,7 +2100,7 @@ function FormResponseContent() {
             Back to dashboard
           </button>
         )}
-        <SuccessScreen form={form} isRedirecting={isRedirecting} thankYou={form.fields.find((f) => f.type === 'thank_you')} />
+        <FormCompletion title={form.title} primaryColor={form.theme.primaryColor} textColor={form.theme.textColor} queued={submitQueued} redirecting={isRedirecting} thankYou={form.fields.find((f) => f.type === 'thank_you')} />
         {submitQueued && (
           <QueuedOnDeviceNote idempotencyKey={queuedKey} sealed={form.encryption?.mode === 'private'} textColor={form.theme.textColor} />
         )}
@@ -2324,7 +2123,6 @@ function FormResponseContent() {
     <div
       className="fl-themed-form relative min-h-screen min-h-dvh flex flex-col bg-scroll md:bg-fixed"
       style={themeTokens.pageStyle}
-      onKeyDown={effectiveMode === 'focused' ? handleKeyDown : undefined}
     >
       {themeTokens.hasBackgroundImage && (
         <div
@@ -2337,7 +2135,7 @@ function FormResponseContent() {
       )}
       {(showModeToggle || (screenTakeover && showFormView) || form.settings?.showNigoDashboard) && (
         <div
-          className="sticky top-0 z-20 flex shrink-0 flex-wrap items-center gap-2 px-4 pb-2 pt-[max(.5rem,env(safe-area-inset-top))] backdrop-blur-sm"
+          className="sticky top-0 z-20 mx-auto flex w-full max-w-3xl shrink-0 flex-wrap items-center gap-2 px-4 pb-2 pt-[max(.5rem,env(safe-area-inset-top))] backdrop-blur-sm"
           style={{
             backgroundColor: themeTokens.hasBackgroundImage || themeTokens.backgroundPattern !== 'none'
               ? themeTokens.isPageDark
@@ -2369,7 +2167,7 @@ function FormResponseContent() {
                 ? { backgroundColor: form.theme.primaryColor, color: readableForegroundColor(form.theme.primaryColor) }
                 : { backgroundColor: `${form.theme.textColor}15`, color: form.theme.textColor }}
               aria-pressed={showNigo}
-              title="Completion checklist"
+              aria-label="Completion checklist" title="Completion checklist"
             >
               <ClipboardCheck className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Checklist</span>
@@ -2379,22 +2177,22 @@ function FormResponseContent() {
           {showModeToggle && (
             <div className="ml-auto flex items-center rounded-lg p-0.5" style={{ backgroundColor: `${form.theme.textColor}15` }} role="group" aria-label="Presentation mode">
               <button
-                onClick={() => setResponseMode('focused')}
+                onClick={() => { clearError(); setResponseMode('focused'); }}
                 aria-pressed={effectiveMode === 'focused'}
                 className={cn(
                   'inline-flex min-h-9 items-center rounded-md px-3 text-xs transition-all cursor-pointer max-sm:min-h-11',
-                  effectiveMode === 'focused' ? 'shadow-sm' : 'opacity-50 hover:opacity-80'
+                  effectiveMode === 'focused' ? 'shadow-sm' : 'opacity-80 hover:opacity-100'
                 )}
                 style={effectiveMode === 'focused' ? { backgroundColor: form.theme.primaryColor, color: readableForegroundColor(form.theme.primaryColor) } : { color: form.theme.textColor }}
               >
                 One at a time
               </button>
               <button
-                onClick={() => setResponseMode('classic')}
+                onClick={() => { clearError(); setResponseMode('classic'); }}
                 aria-pressed={effectiveMode === 'classic'}
                 className={cn(
                   'inline-flex min-h-9 items-center rounded-md px-3 text-xs transition-all cursor-pointer max-sm:min-h-11',
-                  effectiveMode === 'classic' ? 'shadow-sm' : 'opacity-50 hover:opacity-80'
+                  effectiveMode === 'classic' ? 'shadow-sm' : 'opacity-80 hover:opacity-100'
                 )}
                 style={effectiveMode === 'classic' ? { backgroundColor: form.theme.primaryColor, color: readableForegroundColor(form.theme.primaryColor) } : { color: form.theme.textColor }}
               >
@@ -2413,6 +2211,8 @@ function FormResponseContent() {
                 onFieldClick={(fieldId) => {
                   const idx = visibleFields.findIndex((f) => f.id === fieldId);
                   if (idx >= 0) {
+                    setShowNigo(false);
+                    clearError();
                     if (effectiveMode === 'focused') {
                       goToStep(idx);
                     } else if (groupedSections.hasExplicitSections) {
@@ -2420,7 +2220,7 @@ function FormResponseContent() {
                       const secIdx = groupedSections.sections.findIndex((s) => s.fields.some((f) => f.id === fieldId));
                       if (secIdx >= 0 && sectionViewMode === 'paged') {
                         setActiveSectionIndex(secIdx);
-                        window.setTimeout(() => focusClassicField(fieldId), 50);
+                        requestAnimationFrame(() => focusInvalidAnswer(fieldId));
                         return;
                       }
                     }
@@ -2443,7 +2243,11 @@ function FormResponseContent() {
 
       {/* Portable Save/Load .json progress bar + AI/MCP helper + saved draft banners */}
       <div className={cn('relative z-10 mx-auto w-full px-4 pt-2', groupedSections.hasExplicitSections ? 'max-w-6xl' : 'max-w-3xl')}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <details className="group w-fit max-w-full">
+          <summary className="flex min-h-10 w-fit cursor-pointer list-none items-center gap-2 rounded-lg text-sm font-medium opacity-80 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-current">
+            <Save className="size-4" aria-hidden="true" /> Save or load answers
+            <ChevronDown className="size-4 group-open:rotate-180" aria-hidden="true" />
+          </summary>
           <FormDraftControls
             form={form}
             answers={currentAnswers}
@@ -2467,7 +2271,7 @@ function FormResponseContent() {
             }}
             onDraftError={(msg) => setDraftBanner({ tone: 'warning', text: msg })}
           />
-        </div>
+        </details>
 
         {pendingLocalDraft && (
           <div
@@ -2553,47 +2357,11 @@ function FormResponseContent() {
 
       {effectiveMode === 'focused' ? (
       <>
-      {/* Progress Bar — a real progressbar with a visible track. A bare filled sliver
-          on the page background gave no sense of how much was left, and announced
-          nothing to assistive tech. */}
-      {form.settings.showProgressBar && (
-        <div
-          className="pointer-events-none fixed top-0 left-0 right-0 z-30 h-1 bg-current/10"
-          role="progressbar"
-          aria-valuenow={safeCurrentStep + 1}
-          aria-valuemin={1}
-          aria-valuemax={visibleFields.length}
-          aria-label={`Question ${safeCurrentStep + 1} of ${visibleFields.length}`}
-        >
-          <div
-            className="h-full transition-all duration-300"
-            style={{ width: `${progress}%`, backgroundColor: form.theme.primaryColor }}
-          />
-        </div>
-      )}
-
-      {/* Who is asking. Focused mode is the DEFAULT presentation, and it used to render
-          the question alone — a visitor following a texted link saw "What's your
-          postcode? *" on a blank page, with nothing naming the business or the form.
-          People do not answer forms they cannot identify. Shown in full on the first
-          step, then reduced to a quiet title line so it never competes with the
-          question. */}
-      {/* (The brand logo is rendered above, for both presentation modes.) */}
-      <div className="flex-none px-4 pt-4 text-center md:px-8">
-        <div className={cn('mx-auto w-full max-w-xl', safeCurrentStep === 0 ? 'space-y-2' : '')}>
-          <h1
-            className={cn(
-              'break-words font-semibold tracking-tight',
-              safeCurrentStep === 0 ? 'text-xl md:text-2xl' : 'text-sm opacity-60'
-            )}
-            style={{ color: form.theme.textColor }}
-          >
-            {form.title}
-          </h1>
+      <main id="form-main" className="relative z-10 mx-auto w-full max-w-3xl px-4 pt-5 pb-16 sm:px-6 sm:pt-10" onKeyDown={handleKeyDown}>
+        <div className="mx-auto max-w-2xl">
+          <h1 className="text-xl font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-2xl">{form.title}</h1>
           {safeCurrentStep === 0 && form.description && (
-            <p className="text-sm md:text-base" style={{ color: form.theme.textColor, opacity: 0.7 }}>
-              {form.description}
-            </p>
+            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed opacity-80 [overflow-wrap:anywhere] sm:text-base">{form.description}</p>
           )}
           {focusedSection && (
             <div className="mt-2 flex justify-center">
@@ -2608,14 +2376,14 @@ function FormResponseContent() {
               </span>
             </div>
           )}
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <main id="form-main" className="relative z-10 flex-1 flex items-center justify-center p-4 md:p-8">
+          <div className="mt-6 sm:mt-8">
+            <QuestionProgress current={safeCurrentStep + 1} total={visibleFields.length} color={form.theme.primaryColor}
+              showBar={form.settings.showProgressBar} busy={isEvaluating} />
+          </div>
         <AnimatePresence mode="wait">
           <motion.div
             key={currentField.id}
+            id={`field-${currentField.id}`}
             ref={(el) => {
               // On step change, bring the new question into view and — for field
               // types that don't autoFocus an input — move focus to the question so
@@ -2629,12 +2397,12 @@ function FormResponseContent() {
             tabIndex={-1}
             role="group"
             aria-label={currentField.label}
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 30 }}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduceMotion ? 0 : -30 }}
-            transition={{ duration: reduceMotion ? 0 : 0.4 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.16 }}
             className={cn(
-              'w-full max-w-2xl outline-none',
+              'w-full max-w-2xl outline-none pt-2',
               themeTokens.sheetClass,
             )}
             style={themeTokens.sheetClass ? themeTokens.sheetStyle : undefined}
@@ -2642,7 +2410,7 @@ function FormResponseContent() {
             <FieldResponse
               field={currentField}
               value={currentAnswers[currentField.id]}
-              onChange={(val) => { if (fieldError) setFieldError(null); setAnswer(currentField.id, val); }}
+              onChange={(val) => { if (fieldError) clearError(); setAnswer(currentField.id, val); }}
               primaryColor={form.theme.primaryColor}
               textColor={themeTokens.surfaceTextColor}
               theme={form.theme}
@@ -2651,7 +2419,7 @@ function FormResponseContent() {
               allFieldIds={form.fields.map(f => f.id)}
               onCalculated={handleCalculated}
               formId={formId}
-              error={fieldError || undefined}
+              error={errorFieldId === currentField.id ? fieldError || undefined : undefined}
               onUploadingChange={handleUploadingChange}
             />
 
@@ -2660,27 +2428,30 @@ function FormResponseContent() {
                 aria-describedby the component already sets and appears in BOTH
                 presentation modes.) */}
 
-            {/* OK Button */}
-            <div className="mt-8 flex items-center gap-4 justify-center">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {form.settings.allowBackNavigation && safeCurrentStep > 0 && (
+                <button type="button" className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg px-2 text-sm font-medium hover:bg-current/5 focus-visible:outline-2"
+                  aria-label="Previous question" disabled={isSubmitting} onClick={() => { clearError(); prevStep(); }}>
+                  <ChevronLeft className="size-4" aria-hidden="true" /> Back
+                </button>
+              )}
               <Button
                 size="lg"
                 onClick={handleNext}
                 disabled={isSubmitting || uploadsRunning > 0}
                 isLoading={isLastStep && isSubmitting}
                 style={{ backgroundColor: form.theme.primaryColor, color: themeTokens.onPrimaryColor }}
-                className={cn('px-8', themeTokens.controlRadiusClass)}
+                className={cn('min-w-28 max-w-full whitespace-normal [overflow-wrap:anywhere] max-sm:flex-1', themeTokens.controlRadiusClass)}
+                rightIcon={isLastStep ? <Check className="size-4 shrink-0" /> : <ChevronRight className="size-4 shrink-0" />}
               >
-                {uploadsRunning > 0
-                  ? 'Uploading…'
-                  : isLastStep
-                    ? 'Submit'
-                    : currentField?.type === 'section'
-                      ? 'Continue'
-                      : (currentField?.type === 'welcome_screen' && currentField.properties.buttonText) || 'OK'} <Check className="ml-2 h-4 w-4" />
+                {uploadsRunning > 0 ? 'Uploading…' : isLastStep ? form.settings.submitButtonText || 'Submit'
+                  : (currentField.type === 'welcome_screen' && currentField.properties?.buttonText) || 'Next'}
               </Button>
-              <span className="hidden sm:inline text-sm opacity-50">
-                press <kbd className="px-2 py-1 bg-current/10 rounded opacity-80">Enter</kbd>
-              </span>
+              {['short_text', 'email', 'url', 'number', 'phone'].includes(currentField.type) && (
+                <span className="hidden text-sm opacity-75 sm:inline">
+                  or press <kbd className="rounded border border-current/25 px-1.5 py-0.5 text-xs">Enter</kbd>
+                </span>
+              )}
             </div>
 
             {/* Submission error */}
@@ -2690,41 +2461,12 @@ function FormResponseContent() {
             {pinConflictNotice}
           </motion.div>
         </AnimatePresence>
-      </main>
-
-      {/* Navigation */}
-      {form.settings.allowBackNavigation && (
-        <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 flex flex-col gap-1">
-          <button
-            onClick={prevStep}
-            disabled={safeCurrentStep === 0}
-            aria-label="Previous question"
-            className="p-3 bg-current/10 backdrop-blur-sm rounded-control shadow-md opacity-60 hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-current/60"
-          >
-            <ChevronUp className="h-5 w-5" />
-          </button>
-          <button
-            onClick={handleNext}
-            aria-label="Next question"
-            className="p-3 bg-current/10 backdrop-blur-sm rounded-control shadow-md opacity-60 hover:opacity-90 transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-current/60"
-          >
-            <ChevronDown className="h-5 w-5" />
-          </button>
         </div>
-      )}
-
-      {/* Step Counter */}
-      <div
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 text-sm opacity-70"
-        aria-hidden="true"
-      >
-        Question {safeCurrentStep + 1} of {visibleFields.length}
-        {isEvaluating && <span className="ml-1 animate-pulse">...</span>}
-      </div>
+      </main>
       </>
       ) : (
         /* Classic / Multi-Section Mode */
-        <main id="form-main" ref={classicScrollRef} className="relative z-10 flex-1">
+        <main id="form-main" ref={classicScrollRef} className="relative z-10 flex-1 [overflow-wrap:anywhere]">
           <div className={cn('mx-auto px-4 py-6 sm:py-9 w-full', groupedSections.hasExplicitSections ? 'max-w-6xl' : 'max-w-3xl')}>
             {/* Styled Form Header (minimal, accent_bar, or hero banner) */}
             {themeTokens.headerStyle === 'hero' ? (
@@ -2881,7 +2623,7 @@ function FormResponseContent() {
                             <FieldResponse
                               field={field}
                               value={currentAnswers[field.id]}
-                              onChange={(val) => { if (errorFieldId === field.id) setErrorFieldId(null); setAnswer(field.id, val); }}
+                              onChange={(val) => { if (errorFieldId === field.id) clearError(); setAnswer(field.id, val); }}
                               primaryColor={form.theme.primaryColor}
                               textColor={themeTokens.surfaceTextColor}
                               theme={form.theme}
@@ -2892,7 +2634,7 @@ function FormResponseContent() {
                               onCalculated={handleCalculated}
                               formId={formId}
                               autoFocus={false}
-                              error={errorFieldId === field.id ? (submitError || undefined) : undefined}
+                              error={errorFieldId === field.id ? (fieldError || undefined) : undefined}
                               onUploadingChange={handleUploadingChange}
                             />
                           </div>
@@ -2960,7 +2702,7 @@ function FormResponseContent() {
                         disabled={isSubmitting || uploadsRunning > 0}
                         isLoading={isSubmitting}
                         style={{ backgroundColor: form.theme.primaryColor, color: themeTokens.onPrimaryColor }}
-                        className={cn('w-full', themeTokens.controlRadiusClass)}
+                        className={cn('w-full whitespace-normal', themeTokens.controlRadiusClass)}
                       >
                         {uploadsRunning > 0 ? 'Uploading…' : form.settings.submitButtonText || 'Submit'}
                       </Button>
@@ -2987,7 +2729,7 @@ function FormResponseContent() {
                       <FieldResponse
                         field={field}
                         value={currentAnswers[field.id]}
-                        onChange={(val) => { if (errorFieldId === field.id) setErrorFieldId(null); setAnswer(field.id, val); }}
+                        onChange={(val) => { if (errorFieldId === field.id) clearError(); setAnswer(field.id, val); }}
                         primaryColor={form.theme.primaryColor}
                         textColor={themeTokens.surfaceTextColor}
                         theme={form.theme}
@@ -2998,7 +2740,7 @@ function FormResponseContent() {
                         onCalculated={handleCalculated}
                         formId={formId}
                         autoFocus={false}
-                        error={errorFieldId === field.id ? (submitError || undefined) : undefined}
+                        error={errorFieldId === field.id ? (fieldError || undefined) : undefined}
                         onUploadingChange={handleUploadingChange}
                       />
                     </div>
@@ -3017,7 +2759,7 @@ function FormResponseContent() {
                     disabled={isSubmitting || uploadsRunning > 0}
                     isLoading={isSubmitting}
                     style={{ backgroundColor: form.theme.primaryColor, color: themeTokens.onPrimaryColor }}
-                    className={cn('w-full', themeTokens.controlRadiusClass)}
+                    className={cn('w-full whitespace-normal', themeTokens.controlRadiusClass)}
                   >
                     {uploadsRunning > 0 ? 'Uploading…' : form.settings.submitButtonText || 'Submit'}
                   </Button>

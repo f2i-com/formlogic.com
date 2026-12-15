@@ -1,13 +1,26 @@
 # FormLogic documentation
 
-Build a form, connect your AI, publish an app, or operate the connected desktop. Start with a task below. The [project README](../README.md) shows the product and current screenshots; the website's `/docs` page provides an in-app introduction.
+Start with the [interactive product tour](https://formlogic.com/#product), [try a demo app](https://formlogic.com/#live-demo) or [browse the workspace guides](https://formlogic.com/docs). The [project README](../README.md) shows the current interface. The [screenshot guide](images/README.md) explains how to reproduce those views locally.
+
+**Screenshot previews** · [Homepage](images/landing.png) · [Desktop docs](images/docs-desktop.png) · [Phone docs](images/docs-mobile.png)
+
+## Use the workspace
+
+| Task | Open the guide |
+|---|---|
+| Find an app, form or tool | [Workspace navigation](https://formlogic.com/docs#workspace) · [Keyboard shortcuts](https://formlogic.com/docs#shortcuts) |
+| Create and organise forms | [Manage forms](https://formlogic.com/docs#manage-forms) · [Form builder](https://formlogic.com/docs#builder) |
+| Review answers and spot trends | [Responses](https://formlogic.com/docs#responses) · [Analytics](https://formlogic.com/docs#analytics) |
+| Automate a follow-up or check a run | [Automations](https://formlogic.com/docs#flows) · [Existing flows](https://formlogic.com/docs#existing-flows) |
+| Ask for help or take a walkthrough | [Workspace chat](https://formlogic.com/docs#workspace-chat) · [Interactive guide](https://formlogic.com/docs#interactive-guide) |
 
 ## Get started
 
 | I want to… | Read |
 |---|---|
-| Add or customise form builder starters | [Folder-backed form templates](FORM_TEMPLATES.md) |
 | Run FormLogic locally or build the web app | [Developer setup](../formlogic/README.md) |
+| Prepare the browser runtime, editors and native host | [SoftN releases](ecosystem/SOFTN_RELEASE.md) · [Compatibility manifest](ecosystem/compatibility-manifest.json) |
+| Add or customise form builder starters | [Folder-backed form templates](FORM_TEMPLATES.md) |
 | Connect OAIY, an API provider or an external AI | [Free access and AI setup](FREE_PLANS_AND_AI_SETUP.md) |
 | Configure free access, optional support plans and Site AI | [Administrator controls](FREE_PLANS_AND_AI_SETUP.md#administrator-controls) |
 | Combine forms, dashboards and Aokie in one app | [Connected app workspaces](CONNECTED_APPS.md) |

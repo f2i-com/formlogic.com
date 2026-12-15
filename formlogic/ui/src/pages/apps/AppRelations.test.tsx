@@ -161,6 +161,23 @@ async function openRelations() {
   await act(async () => { await new Promise((done) => setTimeout(done, 0)); });
 }
 
+it('matches relation endpoints and returns focus after clearing a missed search', async () => {
+  server.forms.orders.fields = [field('total'), link('customer')];
+  await openRelations();
+  const search = document.querySelector<HTMLInputElement>('[aria-label="Search relations"]')!;
+  const enter = (value: string) => act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(search, value);
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await enter('  customer ORDERS ');
+  expect(document.querySelector('button[aria-label="Delete relation"]')).toBeTruthy();
+  await enter('missing link');
+  expect(document.body.textContent).toContain('No matching relations');
+  await act(async () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Clear search')!.click());
+  expect(document.activeElement).toBe(search);
+  expect(document.querySelector('button[aria-label="Delete relation"]')).toBeTruthy();
+});
+
 describe('deleting a relation', () => {
   beforeEach(() => {
     server.forms.orders.fields = [field('total'), link('customer')];

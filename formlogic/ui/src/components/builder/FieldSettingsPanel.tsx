@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
+import { Textarea } from '../ui/Textarea';
 import { Switch } from '../ui/Switch';
 import { Badge } from '../ui/Badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../ui/Tabs';
@@ -26,14 +27,56 @@ const SECTION = 'space-y-3 border-t border-gray-200 pt-4 dark:border-slate-800';
 const SECTION_TITLE = 'text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400';
 const OPTION_BUTTON = 'h-9 w-8 flex-none px-0 max-sm:w-10';
 
+/** Jump straight to a position as well as moving one step at a time. Each destination
+ * names a neighbour so authors can move a question across a long form without counting. */
+function FieldPosition({ fields, id, onMove }: {
+  fields: FormField[];
+  id: string;
+  onMove: (index: number) => void;
+}) {
+  const current = fields.findIndex(field => field.id === id);
+  if (current < 0 || fields.length < 2) return null;
+  return (
+    <div className="flex items-center justify-between gap-2">
+      <label className="text-sm font-medium text-gray-700 dark:text-slate-300" htmlFor={'position-' + id}>Position</label>
+      <div className="flex items-center gap-0.5 rounded-lg border border-gray-200 bg-gray-50 p-0.5 dark:border-slate-700 dark:bg-slate-800/70">
+        <div className="relative flex h-11 items-center gap-1 rounded-md px-2 text-sm text-slate-800 tabular-nums hover:bg-white focus-within:ring-2 focus-within:ring-primary-500 md:h-8 dark:text-slate-100 dark:hover:bg-slate-700">
+          <span aria-hidden="true">{current + 1} of {fields.length}</span>
+          <ChevronDown aria-hidden="true" className="size-3.5" />
+          <select id={'position-' + id} value={current}
+            onChange={e => onMove(Number(e.target.value))}
+            className="absolute inset-0 h-full w-full cursor-pointer text-base opacity-0 dark:bg-slate-900">
+            {fields.map((field, index) => {
+              const name = field.label?.trim() || 'Untitled field';
+              const where = index === current ? 'Current position' : (index < current ? 'Before ' : 'After ') + name;
+              return <option key={field.id} value={index}>{index + 1}. {where}</option>;
+            })}
+          </select>
+        </div>
+        <div className="mx-0.5 h-4 w-px bg-slate-200 dark:bg-slate-700" />
+        <Button variant="ghost" size="sm" className="size-11 p-0 md:size-8" aria-label="Move field up" title="Move field up"
+          disabled={current === 0} onClick={() => onMove(current - 1)}>
+          <ChevronUp aria-hidden="true" className="size-4" />
+        </Button>
+        <Button variant="ghost" size="sm" className="size-11 p-0 md:size-8" aria-label="Move field down" title="Move field down"
+          disabled={current === fields.length - 1} onClick={() => onMove(current + 1)}>
+          <ChevronDown aria-hidden="true" className="size-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export const FieldSettingsPanel = memo(function FieldSettingsPanel({
   field,
   allFields,
   onUpdate,
+  onMove,
 }: {
   field: FormField;
   allFields: FormField[];
   onUpdate: (updates: Partial<FormField>) => void;
+  onMove?: (index: number) => void;
 }) {
   const [searchParams] = useSearchParams();
   const appId = searchParams.get('appId');
@@ -137,13 +180,29 @@ export const FieldSettingsPanel = memo(function FieldSettingsPanel({
 
         {/* Basic Settings Tab */}
         <TabsContent value="basic" className="flex-1 overflow-y-auto p-4 space-y-4">
-          <Input
+          {onMove && <FieldPosition fields={allFields} id={field.id} onMove={onMove} />}
+          <Textarea
+            rows={1}
+            className="field-sizing-content min-h-11 max-h-40 md:min-h-9 md:py-2 md:text-sm"
+            id={'field-label-' + field.id}
             label="Label"
+            placeholder="Write a label"
+            onKeyDown={event => {
+              if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+              event.preventDefault();
+              if (event.currentTarget.closest('[role="dialog"]')) {
+                event.currentTarget.blur();
+                return;
+              }
+              document.getElementById('field-select-' + field.id)?.focus();
+            }}
             value={field.label}
-            onChange={(e) => onUpdate({ label: e.target.value })}
+            onChange={(e) => onUpdate({ label: e.target.value.replace(/\n/g, ' ') })}
           />
 
-          <Input
+          <Textarea
+            rows={1}
+            className="field-sizing-content min-h-11 max-h-52 md:min-h-9 md:py-2 md:text-sm"
             label="Description (optional)"
             value={field.description || ''}
             onChange={(e) => onUpdate({ description: e.target.value })}

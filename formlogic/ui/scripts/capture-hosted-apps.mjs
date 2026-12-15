@@ -38,19 +38,25 @@ const fixture = async (name) => {
 };
 
 const browser = await chromium.launch();
+async function localContext(options) {
+  const context = await browser.newContext(options);
+  await context.route(/^https?:/, route => new URL(route.request().url()).origin === new URL(origin).origin
+    ? route.continue() : route.abort());
+  return context;
+}
 // The build's zip is chosen from disk, as a person chooses it: written here, removed at the end.
 const scratch = await mkdtemp(join(tmpdir(), 'formlogic-capture-'));
 try {
   const shared = { baseURL: origin, reducedMotion: 'reduce', serviceWorkers: 'block' };
   const errors = [];
-  const context = await browser.newContext({ ...shared, viewport: { width: 1440, height: 900 } });
+  const context = await localContext({ ...shared, viewport: { width: 1440, height: 900 } });
   const login = await context.request.post('/api/auth/login', { headers: sessionJsonHeaders(origin), data: { email: process.env.FORMLOGIC_REVIEW_EMAIL || 'admin@formlogic.local', password: process.env.FORMLOGIC_REVIEW_PASSWORD } });
   assert(login.ok(), 'The review account must be available.');
   const headers = { ...sessionJsonHeaders(origin), 'X-CSRF-Token': (await context.cookies()).find(cookie => cookie.name === 'formlogic_csrf').value };
   const session = await context.storageState();
   /** A page of the signed-in account, in the theme and at the size given. */
   const open = async (theme, viewport, deviceScaleFactor = 1) => {
-    const made = await browser.newContext({ ...shared, storageState: session, viewport, deviceScaleFactor });
+    const made = await localContext({ ...shared, storageState: session, viewport, deviceScaleFactor });
     // The page's own storage only: this also runs in the hosted app's frame, which has none to set.
     await made.addInitScript(theme => { if (window.top === window) localStorage.setItem('formlogic-ui-storage', JSON.stringify({ state: { theme, sidebarCollapsed: false }, version: 0 })); }, theme);
     const page = await made.newPage();
@@ -117,7 +123,7 @@ try {
   await page.getByRole('button', { name: 'Publish', exact: true }).first().click();
   await expect(page.getByText(/^Live, version \d+$/)).toBeVisible({ timeout: 30000 });
   const { slug } = (await (await context.request.get(`/api/apps/${siteId}`)).json()).app;
-  const visitor = await browser.newContext({ ...shared, viewport: { width: 390, height: 720 }, deviceScaleFactor: 2 });
+  const visitor = await localContext({ ...shared, viewport: { width: 390, height: 720 }, deviceScaleFactor: 2 });
   const visit = await visitor.newPage();
   visit.on('pageerror', error => errors.push(error.message));
   await visit.goto(`/app/${slug}`);

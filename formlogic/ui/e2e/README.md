@@ -1,10 +1,23 @@
 # E2E tests (Playwright)
 
-Launch-critical golden paths + feature specs. They run against the **live stack** (the WAMP-served
-app at `formlogic.local` + the API at `api.formlogic.local`) using the system-installed Google
-Chrome — `playwright.config.ts` does not start a server.
+The UI suite runs against an isolated production preview. The end-to-end suite runs against a live backend and includes the UI specs as well.
 
-## Run
+## UI checks before a release
+
+From `formlogic/ui` after [developer setup](../../README.md#tests-and-checks), run the checks used by the manual CI and package workflows.
+
+```bash
+npm run lint
+npm run typecheck:test
+npm test
+npm run build
+npx playwright install chromium
+npm run test:ui
+```
+
+[`playwright.ui.config.ts`](../playwright.ui.config.ts) starts a preview on port 4173 with the API proxy disabled. Add new self-contained specs to its `testMatch` list. The suite covers the landing page, voice guide, documentation search and deep links, sign-in, navigation, app creation, the builder, public forms, Studio, automations, settings, account tools, admin and the marketplace.
+
+## Full-stack checks
 
 ```bash
 cd formlogic/ui
@@ -16,9 +29,9 @@ Failures capture a screenshot + trace (open with `npx playwright show-trace <tra
 
 ## Prerequisites
 
-- The app is served at `http://formlogic.local` and the API at `http://api.formlogic.local`
-  (override with `E2E_BASE_URL` / `E2E_API_URL`).
-- A seeded test account exists: `test@example.com` / `password123` (override with
+- Set `E2E_BASE_URL` and `E2E_API_URL` to the [same local test server](../../README.md#end-to-end-playwright) to match CI. The default split-origin setup uses `http://formlogic.local` and `http://api.formlogic.local`.
+- Seed demo data with `php bin/provision-demo.php` from `formlogic/backend` on a disposable test database.
+- A seeded test account exists with the credentials `test@example.com` / `password123` (override with
   `E2E_EMAIL` / `E2E_PASSWORD`).
 - Google Chrome is installed (`channel: 'chrome'`).
 

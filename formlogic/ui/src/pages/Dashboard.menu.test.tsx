@@ -58,6 +58,7 @@ it('switches the response summary between seven and fourteen local days', async 
   await act(async () => { root.render(<MemoryRouter><Dashboard /></MemoryRouter>); });
   const summary = () => container.querySelector('[aria-live="polite"]')?.textContent;
   expect(summary()).toContain('across 1 form');
+  expect(summary()).toContain('Same as the previous 7 days');
   expect(container.querySelector('[aria-label^="Responses over the last 7 days: 2 total"]')).not.toBeNull();
   const days = () => container.querySelectorAll<HTMLInputElement>('input[name="activity-day"]');
   expect(days()).toHaveLength(7);
@@ -69,6 +70,7 @@ it('switches the response summary between seven and fourteen local days', async 
   await act(async () => fortnight.click());
   expect(fortnight.getAttribute('aria-pressed')).toBe('true');
   expect(summary()).toContain('across 2 forms');
+  expect(summary()).not.toContain('previous 7 days');
   expect(days()).toHaveLength(14);
   expect(days()[13].checked).toBe(true);
   expect(container.querySelector('[aria-label^="Responses over the last 14 days: 4 total"]')).not.toBeNull();

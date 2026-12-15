@@ -3,7 +3,7 @@
 // Picks a starter template, creation scope (Workspace or an installed app), and name. Templates
 // that rely on an Aokie connector can auto-target the only installed app that grants Aokie.
 import { useId, useMemo, useState } from 'react';
-import { ArrowRight, Check, ClipboardList, FileText, MessageSquare, PhoneIncoming, Plug, Workflow, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Check, Braces, Flag, GitBranch, ListFilter, Sparkles, Zap, ClipboardList, FileText, MessageSquare, PhoneIncoming, Plug, Workflow, type LucideIcon } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
 import { cn } from '../../lib/utils';
@@ -13,11 +13,52 @@ import type { AppListItem } from '../../types/app';
 
 /** Icon per starter template (keeps lucide out of the data module). */
 const TEMPLATE_ICON: Record<string, LucideIcon> = {
-  blank: FileText,
+  blank: Workflow,
+  'form-submission': FileText,
   'caller-lookup': PhoneIncoming,
   'call-summary': ClipboardList,
   'sms-auto-draft': MessageSquare,
 };
+
+const STEP_STYLE: Record<string, [string, LucideIcon]> = {
+  input: ['Trigger', Zap],
+  output: ['Output', Flag],
+  template: ['Template', FileText],
+  formlogic_list_responses: ['Lookup', ListFilter],
+  condition: ['Condition', GitBranch],
+  llm_chat: ['AI chat', Sparkles],
+  logic_block: ['Logic', Braces],
+};
+
+function StarterPreview({ template }: { template: FlowStarterTemplate }) {
+  const steps = template.flowJson.nodes;
+  return (
+    <section aria-label="Starting steps" className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-4 dark:border-slate-700 dark:bg-slate-950/40">
+      <div className="mb-4 flex justify-between gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+        Starting steps
+        <span className="text-xs font-normal text-slate-600 dark:text-slate-400">{steps.length} steps</span>
+      </div>
+      <ol className="flex justify-center">
+        {steps.map((node, index) => {
+          const [label, Icon] = STEP_STYLE[node.type] ?? [node.id, Workflow];
+          return (
+            <li key={node.id} className="relative flex min-w-0 max-w-32 flex-1 flex-col items-center gap-1.5">
+              {index > 0 && <span aria-hidden="true" className="absolute top-5 right-1/2 w-full border-t border-dashed border-slate-400 dark:border-slate-500" />}
+              <span className={cn('relative grid size-10 place-items-center rounded-xl border shadow-sm',
+                node.type === 'input' ? 'border-primary-200 bg-primary-100 text-primary-700 dark:border-primary-400/30 dark:bg-indigo-950 dark:text-primary-300' :
+                node.type === 'output' ? 'border-emerald-200 bg-emerald-100 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950 dark:text-emerald-300' :
+                  'border-slate-200 bg-white text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200')}>
+                <Icon aria-hidden="true" className="size-4" />
+              </span>
+              <span className="text-xs font-medium text-slate-700 dark:text-slate-300">{label}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-4 text-xs leading-5 text-slate-600 dark:text-slate-400">{template.description}</p>
+    </section>
+  );
+}
 
 /** Up to this many apps are a button each under "Create in"; more are one list to choose from. */
 const SCOPE_BUTTONS = 4;
@@ -101,7 +142,7 @@ export function NewFlowDialog({
   // Automations step, which opens this as a dialog, calls it an automation.
   const noun = embedded ? 'flow' : 'automation';
   const footer = (<div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-gray-500 dark:text-slate-400">Next: connect and test your steps in the editor.</p>
+        <p className="text-xs text-gray-500 dark:text-slate-400">You can edit and test each step next.</p>
         <div className="flex gap-2">
           {/* On the page the list of flows is the section beside this one: no button back to it here. */}
           {!embedded && <Button type="button" variant="ghost" onClick={onClose} disabled={creating}>Cancel</Button>}
@@ -113,10 +154,10 @@ export function NewFlowDialog({
       // points: a name field as wide as the window read as a search bar.
       <form id={formId}
         onSubmit={(e) => { e.preventDefault(); submit(); }}
-        className="@container/newflow p-4 sm:p-5"
+        className="@container/newflow px-4 py-4 sm:px-6 sm:py-5"
       >
-        <div className="grid gap-x-8 gap-y-6 @4xl/newflow:grid-cols-2">
-        <div className="min-w-0 space-y-6">
+        <div className="grid gap-x-8 gap-y-5 @4xl/newflow:grid-cols-2">
+        <div className="min-w-0 space-y-5">
         <div>
           <label className="mb-3 flex items-center gap-2 text-sm font-semibold text-gray-800 dark:text-slate-200" htmlFor="new-flow-name">
             <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-xs text-gray-500 dark:bg-slate-800 dark:text-slate-400">1</span> {embedded ? 'Flow name' : 'Automation name'}
@@ -135,11 +176,11 @@ export function NewFlowDialog({
 
         <fieldset>
           <legend className="mb-3 flex items-center gap-2 text-sm font-semibold text-gray-800 dark:text-slate-200"><span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-xs text-gray-500 dark:bg-slate-800 dark:text-slate-400">2</span> Create in</legend>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 @md/newflow:grid-cols-2">
             {!fixedAppId && <ScopeButton
               active={scopeAppId === null}
               label="Workspace"
-              description={`A reusable ${noun} for your forms, or one to run on demand.`}
+              description={`Run this ${noun} on demand or from a form.`}
               icon={Workflow}
               onClick={() => { setScopeAppId(null); setScopeEdited(true); }}
             />}
@@ -192,21 +233,22 @@ export function NewFlowDialog({
           {/* Re-scoping is not a field flip — triggers live on different routes per scope —
               so this is a one-way choice. State it here rather than letting the owner
               discover it when the trigger they want is not offered. */}
-          <p className="mt-2 text-[11px] text-gray-500 dark:text-slate-400">
-            Choose an app to use its events and connectors. This location cannot be changed later.
+          <p className="mt-2 text-xs leading-5 text-gray-600 dark:text-slate-400">
+            Only apps can use their own events and connectors. This location cannot be changed later.
           </p>
           {autoScopeAppId && !scopeEdited && scopeAppId === autoScopeAppId && (
             <p className="mt-2 text-[11px] text-primary-600 dark:text-primary-300">
-              Aokie template detected - the only app with Aokie connector access is selected.
+              We selected the only app connected to Aokie.
             </p>
           )}
         </fieldset>
+        {embedded && <div className="hidden @4xl/newflow:block"><StarterPreview template={template} /></div>}
         </div>
 
         <div className="min-w-0 space-y-4">
         <fieldset>
           <legend className="mb-3 flex items-center gap-2 text-sm font-semibold text-gray-800 dark:text-slate-200"><span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-xs text-gray-500 dark:bg-slate-800 dark:text-slate-400">3</span> Choose a starting point</legend>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 @md/newflow:grid-cols-2 @4xl/newflow:grid-cols-1">
             {visibleTemplates.map((t) => {
               const active = t.id === template.id;
               const Icon = TEMPLATE_ICON[t.id] ?? FileText;
@@ -217,7 +259,7 @@ export function NewFlowDialog({
                   onClick={() => pickTemplate(t)}
                   aria-pressed={active}
                   className={cn(
-                    'group relative flex items-start gap-3 rounded-xl border p-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                    'group relative flex items-center gap-3 rounded-xl border p-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
                     active
                       ? 'border-primary-400 bg-primary-50/70 ring-1 ring-primary-400/40 dark:border-primary-500/60 dark:bg-primary-500/10 dark:ring-primary-500/30'
                       : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/50',
@@ -240,9 +282,9 @@ export function NewFlowDialog({
                       </span>
                       {active && <Check className="h-3.5 w-3.5 flex-none text-primary-600 dark:text-primary-400" />}
                     </span>
-                    <span className="mt-0.5 block text-xs leading-relaxed text-gray-500 dark:text-slate-400">{t.summary}</span>
+                    <span className="mt-0.5 block text-xs leading-5 text-gray-600 dark:text-slate-400">{t.summary}</span>
                     {t.appHint && (
-                      <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500 dark:bg-slate-700/70 dark:text-slate-400">
+                      <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400">
                         <Plug className="h-2.5 w-2.5" /> {t.appHint}
                       </span>
                     )}
@@ -253,7 +295,10 @@ export function NewFlowDialog({
           </div>
         </fieldset>
 
-        <p className="text-xs leading-relaxed text-gray-500 dark:text-slate-400">{template.description}</p>
+        <details className={cn('text-sm text-slate-600 dark:text-slate-300', embedded && '@4xl/newflow:hidden')}>
+          <summary className="mb-2 cursor-pointer text-primary-700 dark:text-primary-300">Preview the {template.flowJson.nodes.length} starting steps</summary>
+          <StarterPreview template={template} />
+        </details>
 
         {connectorUnavailable && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">Choose an app with Aokie access for this template, or select a different starting point.</p>}
         </div>
@@ -264,9 +309,9 @@ export function NewFlowDialog({
     <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
       {/* A panel's small title and one line about it: the section's name is in the page's
           navigation already, so there is no banner over the first field. */}
-      <div className="px-4 pt-4 sm:px-5">
-        <h2 className="text-sm font-semibold text-gray-900 dark:text-white">New flow</h2>
-        <p className="mt-1 text-xs leading-5 text-gray-500 dark:text-slate-400">Set up your flow here, then build it visually. Nothing runs until you test it or connect a trigger.</p>
+      <div className="px-4 pt-4 sm:px-6 sm:pt-5">
+        <h2 className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">New flow</h2>
+        <p className="mt-1 text-xs leading-5 text-gray-500 dark:text-slate-400">Nothing runs until you test the flow or connect a trigger.</p>
       </div>
       {content}
       <div className="border-t border-gray-100 bg-gray-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-800/30 sm:px-5">{footer}</div>

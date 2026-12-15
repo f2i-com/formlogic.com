@@ -1,7 +1,7 @@
-import { useState, useEffect, useMemo, useRef, type ElementType, type ReactNode } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { Download, Users, Clock, CheckCircle, TrendingUp, Loader2, ChevronDown, Database, FileJson, Table, Share2, Star, BarChart3, Inbox, Eye, MousePointerClick, Lock } from 'lucide-react';
+import { ArrowRight, Download, Users, Clock, CheckCircle, TrendingUp, Loader2, ChevronDown, Database, FileJson, Table, Share2, Star, BarChart3, Inbox, Eye, MousePointerClick, Lock } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LabelList } from 'recharts';
 import { useUIStore } from '../stores/uiStore';
 import { ListRowSkeleton } from '../components/ui/Skeleton';
@@ -9,7 +9,9 @@ import { EmptyState } from '../components/ui/EmptyState';
 import { LoadFailure } from '../components/ui/LoadFailure';
 import { Header } from '../components/layout/Header';
 import { Button } from '../components/ui/Button';
-import { PageHeader } from '../components/ui/PageHeader';
+import { allResponses, chartRanges, useResponseWorkspace, type Period } from '../components/responses/useResponseWorkspace';
+import { ResponseHeading, ResponseMetrics } from '../components/responses/ResponseOverview';
+import { averageDuration, formatDuration, previewOrder, responseDays } from '../components/responses/responseStats';
 import { Panel } from '../components/ui/Panel';
 import { useFormStore } from '../stores/formStore';
 import { toast } from '../stores/toastStore';
@@ -21,7 +23,7 @@ import { cn, formatDate, sanitizeFilename, parseServerDate } from '../lib/utils'
 import { isEncryptedEnvelope } from '../lib/crypto/envelope';
 import { getFormPrivacyState, type FormPrivacy } from '../lib/crypto/formCrypto';
 import { useFittedColumns } from '../hooks/useFittedColumns';
-import { useFloatingPopover } from '../hooks/useFloatingPopover';
+import { useResponseExportMenu } from '../components/responses/useResponseExportMenu';
 import { EmbedModal } from '../components/builder/EmbedModal';
 import { publicUnfillableFieldLabels } from '../lib/publicForm';
 import { csvEscapeCell } from '../lib/csv';
@@ -29,20 +31,8 @@ import { deferEffect } from '../lib/deferredEffect';
 import { useCurrentTime } from '../hooks/useCurrentTime';
 import type { LocalFormResponse } from '../types/form';
 
-interface DailyResponse {
-  day: string;
-  count: number;
-}
-
-// Bucket a Date by LOCAL calendar day (toISOString would bucket by UTC day,
-// mis-attributing near-midnight responses).
-const localDayKey = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
 // Range options for the Responses Over Time chart — the server ships up to 30
 // days of per-day counts, so all three ranges render from already-fetched data.
-const CHART_RANGES = [7, 14, 30] as const;
-type ChartRange = (typeof CHART_RANGES)[number];
 
 export default function FormAnalytics() {
   const { formId } = useParams<{ formId: string }>();
@@ -59,7 +49,8 @@ export default function FormAnalytics() {
   const [analytics, setAnalytics] = useState<FormAnalyticsType | null>(null);
   // Real response rows for API/cloud mode (the local store is empty there).
   const [apiResponses, setApiResponses] = useState<LocalFormResponse[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(storageMode === 'api' && !!user && !!formId);
+  const [previewError, setPreviewError] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
   const nextAnalyticsKey = `${formId ?? ''}/${storageMode}/${user?.id ?? ''}/${reloadToken}`;
@@ -68,6 +59,7 @@ export default function FormAnalytics() {
     setAnalyticsKey(nextAnalyticsKey);
     setAnalytics(null);
     setApiResponses([]);
+    setPreviewError(false);
     setLoadError(null);
     setIsLoading(storageMode === 'api' && !!user && !!formId);
   }
@@ -105,18 +97,7 @@ export default function FormAnalytics() {
     [form?.encryption?.mode, privacyState, formId, responses],
   );
 
-  // Calculate local analytics
-  const localAnalytics = useMemo(() => {
-    const avgCompletionTime = localResponses.length > 0
-      ? Math.round(localResponses.reduce((sum, r) => sum + r.completionTime, 0) / localResponses.length / 1000)
-      : 0;
-
-    return {
-      totalResponses: localResponses.length,
-      completionRate: localResponses.length > 0 ? 100 : 0, // All submitted responses are complete
-      averageCompletionTime: avgCompletionTime * 1000, // Convert back to ms for consistency
-    };
-  }, [localResponses]);
+  const localAverage = useMemo(() => averageDuration(localResponses), [localResponses]);
 
   // Fetch analytics from API
   useEffect(() => deferEffect(() => {
@@ -145,6 +126,7 @@ export default function FormAnalytics() {
           // table aren't empty in cloud mode.
           const respResult = await api.getResponses(formId, { limit: 200 });
           if (cancelled) return;
+          setPreviewError(!respResult.data?.responses);
           if (respResult.data?.responses) {
             // Normalize completionTime: the server nests it under
             // metadata.completionTime, but the UI reads it at the top level
@@ -169,42 +151,9 @@ export default function FormAnalytics() {
     return () => { cancelled = true; };
   }), [formId, storageMode, user, reloadToken]);
 
-  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const { exportRef, exportMenuRef, exportMenuOpen, setExportMenuOpen, exportPopover } = useResponseExportMenu();
   const [isExporting, setIsExporting] = useState(false);
   const [showEmbedModal, setShowEmbedModal] = useState(false);
-  const exportRef = useRef<HTMLDivElement>(null);
-  const exportMenuRef = useRef<HTMLDivElement>(null);
-  const exportPopover = useFloatingPopover(exportMenuOpen, exportRef, {
-    width: 192,
-    estimatedHeight: 160,
-    maxHeight: 280,
-    align: 'right',
-  });
-
-  useEffect(() => {
-    if (!exportMenuOpen) return;
-    function handleClickOutside(event: MouseEvent) {
-      const target = event.target as Node;
-      if (
-        (exportRef.current && exportRef.current.contains(target)) ||
-        (exportMenuRef.current && exportMenuRef.current.contains(target))
-      ) {
-        return;
-      }
-      setExportMenuOpen(false);
-    }
-    function handleEscape(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setExportMenuOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscape);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, [exportMenuOpen]);
 
   const formFields = useMemo(() => form?.fields ?? [], [form]);
 
@@ -306,62 +255,18 @@ export default function FormAnalytics() {
     return breakdown;
   }, [formFields, responses]);
 
-  // Week-over-week trend. In cloud mode localResponses is empty, so prefer the
-  // server's per-day series (covers ALL responses, not just the fetched page);
-  // fall back to the in-memory responses for local mode.
-  const weeklyTrend = useMemo(() => {
-    const oneWeekAgo = now - 7 * 24 * 60 * 60 * 1000;
-    const twoWeeksAgo = now - 14 * 24 * 60 * 60 * 1000;
-    let thisWeek = 0;
-    let lastWeek = 0;
-    if (analytics?.responsesByDate?.length) {
-      for (const { date, count } of analytics.responsesByDate) {
-        const t = new Date(date).getTime();
-        if (t >= oneWeekAgo) thisWeek += count;
-        else if (t >= twoWeeksAgo && t < oneWeekAgo) lastWeek += count;
-      }
-    } else {
-      for (const r of responses) {
-        const t = parseServerDate(r.submittedAt).getTime();
-        if (t >= oneWeekAgo) thisWeek++;
-        else if (t >= twoWeeksAgo && t < oneWeekAgo) lastWeek++;
-      }
-    }
-    return {
-      thisWeek,
-      // null = no prior week to compare against
-      pct: lastWeek > 0 ? Math.round(((thisWeek - lastWeek) / lastWeek) * 100) : null,
-    };
-  }, [analytics, responses, now]);
-
-  // Responses Over Time — selectable window over the (up to 30-day) per-day counts.
-  const [rangeDays, setRangeDays] = useState<ChartRange>(7);
-  // Fill the last N CONTIGUOUS calendar days (empty days render as gaps, not
-  // collapsed into adjacent bars) and derive each label from a local Date (so
-  // labels aren't off-by-one in negative-UTC zones the way `new Date('YYYY-MM-DD')`
-  // — parsed as UTC midnight — would be).
-  const dailySeries: DailyResponse[] = useMemo(() => {
-    const counts: Record<string, number> = {};
-    if (analytics?.responsesByDate) {
-      for (const { date, count } of analytics.responsesByDate) counts[date] = count;
-    } else {
-      for (const r of localResponses) {
-        const key = localDayKey(parseServerDate(r.submittedAt));
-        counts[key] = (counts[key] || 0) + 1;
-      }
-    }
-    const out: DailyResponse[] = [];
-    for (let i = rangeDays - 1; i >= 0; i--) {
-      const d = new Date(now);
-      d.setDate(d.getDate() - i);
-      out.push({
-        day: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
-        count: counts[localDayKey(d)] || 0,
-      });
-    }
-    return out;
-  }, [analytics, localResponses, rangeDays, now]);
-  const rangeTotal = useMemo(() => dailySeries.reduce((a, d) => a + d.count, 0), [dailySeries]);
+  const { view: { rangeDays, tableView }, change } = useResponseWorkspace();
+  const openPeriod = (period: Period) => {
+    change({ ...allResponses, period, page: 1 });
+    navigate(`/responses/${formId}`);
+  };
+  const weeklyTrend = useMemo(
+    () => responseDays(now, responses, analytics?.responsesByDate),
+    [now, responses, analytics],
+  );
+  const dailySeries = weeklyTrend.series.slice(-rangeDays);
+  const rangeTotal = dailySeries.reduce((sum, day) => sum + day.count, 0);
+  const peak = dailySeries.reduce((best, day) => day.count >= best.count ? day : best);
 
   // Chart inks follow the mode (subscribed, so a theme toggle re-renders the chart);
   // the accent reads the live --primary-* CSS variables, so it tracks the curated
@@ -388,13 +293,15 @@ export default function FormAnalytics() {
   // answer). Computed defensively and the column-fit hook is called BEFORE the early return below,
   // so the hook order stays stable when `form` transitions loading → loaded (else React throws
   // "rendered more hooks than during the previous render").
-  const previewFields = (form?.fields ?? [])
-    .filter((f) => !['welcome_screen', 'thank_you', 'statement', 'section'].includes(f.type))
-    .slice(0, 8);
+  const previewFields = useMemo(() => {
+    const fields = formFields.filter(f => !['welcome_screen', 'thank_you', 'statement', 'section'].includes(f.type));
+    return (isPrivateForm ? fields : previewOrder(fields, responses)).slice(0, 8);
+  }, [formFields, responses, isPrivateForm]);
+  const hasDuration = responses.slice(0, 10).some(row => row.completionTime > 0);
   const { ref: previewRef, count: previewCount, cards: previewCards } = useFittedColumns<HTMLDivElement>({
     itemCount: previewFields.length,
     itemMinPx: 150,
-    reservedPx: 340,
+    reservedPx: hasDuration ? 392 : 296,
     cardBelowPx: 560,
   });
   const visiblePreview = previewFields.slice(0, previewCount);
@@ -420,14 +327,12 @@ export default function FormAnalytics() {
     );
   }
 
-  const totalResponses = analytics?.totalResponses ?? localAnalytics.totalResponses;
+  const totalResponses = analytics?.totalResponses ?? responses.length;
   const totalViews = analytics?.totalViews ?? 0;
-  const completionRate = analytics?.completionRate ?? localAnalytics.completionRate;
-  const avgCompletionTime = Math.round((analytics?.averageCompletionTime ?? localAnalytics.averageCompletionTime) / 1000);
-  // Views/starts/completion only exist server-side — without server analytics they'd
-  // read as a misleading 0 / 100%, so render an em dash + hint instead.
-  const hasServerAnalytics = analytics !== null;
   const totalStarts = analytics?.totalStarts;
+  const hasServerAnalytics = analytics !== null;
+  const hasActivity = totalResponses > 0 || totalViews > 0 || !!totalStarts;
+  const breakdownCount = isPrivateForm ? 0 : Object.keys(fieldBreakdown).length;
 
   // History-aware back: return to wherever the user came from; fall back to the
   // form builder on a fresh deep link with no in-app history.
@@ -436,10 +341,9 @@ export default function FormAnalytics() {
     else navigate(`/builder/${form.id}`);
   };
 
-  // Recent Responses rows open the full record on the Responses page (which reads
-  // ?open= once and auto-opens that record's view modal).
+  // Keep Back on Analytics and allow stepping through these ten records.
   const openResponse = (responseId: string) =>
-    navigate(`/responses/${form.id}?open=${encodeURIComponent(responseId)}`);
+    navigate(`/responses/${form.id}/${responseId}`, { state: { responseIds: responses.slice(0, 10).map(row => row.id) } });
 
   // Shared value formatter for the recent-responses preview (table + card modes).
   // Server-resolved label(s) for a linked_record field on a response, or null if unresolved.
@@ -586,17 +490,14 @@ export default function FormAnalytics() {
         actions={
           // Gated on the header's own width — see the note in FormResponses.
           <div className="flex gap-1 sm:gap-2">
-            <Button variant="outline" size="sm" onClick={() => navigate(`/responses/${form.id}`)} title="View responses">
-              <Table className="h-4 w-4" />
-              <span className="ml-2 hidden @4xl/header:inline">Responses</span>
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => setShowEmbedModal(true)} title="Share & Embed" className="hidden @lg/header:flex">
+            <Button variant="outline" size="sm" onClick={() => setShowEmbedModal(true)} title="Share & Embed">
               <Share2 className="h-4 w-4" />
               <span className="ml-2 hidden @4xl/header:inline">Share</span>
             </Button>
             <div className="relative" ref={exportRef}>
               <Button
                 size="sm"
+                aria-label="Export responses"
                 onClick={() => setExportMenuOpen(!exportMenuOpen)}
                 disabled={isExporting || totalResponses === 0}
                 title={totalResponses === 0 ? 'No responses to export' : undefined}
@@ -629,18 +530,20 @@ export default function FormAnalytics() {
                     <>
                       <button
                         role="menuitem"
+                        tabIndex={-1}
                         type="button"
                         onClick={handleExportCSV}
-                        className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
+                        className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 max-sm:min-h-11 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
                       >
                         <Download className="h-4 w-4 text-purple-500 dark:text-purple-400" />
                         Spreadsheet (.csv)
                       </button>
                       <button
                         role="menuitem"
+                        tabIndex={-1}
                         type="button"
                         onClick={handleExportJson}
-                        className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
+                        className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 max-sm:min-h-11 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
                       >
                         <FileJson className="h-4 w-4 text-green-500 dark:text-green-400" />
                         Data file (.json) — for developers
@@ -649,9 +552,10 @@ export default function FormAnalytics() {
                   )}
                   <button
                     role="menuitem"
+                    tabIndex={-1}
                     type="button"
                     onClick={handleExportSqlite}
-                    className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 text-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 max-sm:min-h-11 dark:hover:bg-slate-800 flex items-center gap-2 text-gray-700 dark:text-slate-300 transition-colors cursor-pointer"
                   >
                     <Database className="h-4 w-4 text-blue-500 dark:text-blue-400" />
                     Download SQLite
@@ -664,16 +568,8 @@ export default function FormAnalytics() {
         }
       />
 
-      {/* @container/analytics: the six-number strip used `lg:grid-cols-6` on the viewport,
-          so at 1280px with the sidebar out and the chat docked it packed six numbers into
-          a ~576px box and they wrapped mid-digit. */}
-      <div className="@container/analytics flex-1 w-full px-4 pb-24 pt-4 sm:px-6">
-        <PageHeader
-          title={form.title}
-          subtitle="Analytics"
-          onBack={goBack}
-          backLabel="Back"
-        />
+      <div className="@container flex-1 w-full px-4 pb-24 pt-4 sm:px-6">
+        <ResponseHeading active="analytics" title={form.title} id={form.id} onBack={goBack} />
 
         {loadError && (
           <div className="mb-3">
@@ -685,289 +581,330 @@ export default function FormAnalytics() {
           </div>
         )}
 
-        {/* The form's numbers as one strip of facts, the strip that stands over the list of its
-            responses (FormResponses): two to a line on a phone, three on a tablet, all six on a
-            desktop, by this box's own width. What each number counts is its title; five numbers
-            (a form with no "starts") leave no empty cell, the last takes two. */}
-        <dl className="mb-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 dark:border-slate-800 dark:bg-slate-800 @xl/analytics:grid-cols-3 @4xl/analytics:grid-cols-6">
-          {(([
-            { icon: Eye, label: 'Views', value: hasServerAnalytics ? totalViews : '—', subtext: hasServerAnalytics ? undefined : 'Cloud only', help: 'Times the form was opened.' },
-            ...(typeof totalStarts === 'number' ? [{ icon: MousePointerClick, label: 'Starts', value: totalStarts, help: 'Times someone began answering after opening it.' }] : []),
-            { icon: Users, label: 'Responses', value: totalResponses, help: 'Completed submissions you received.' },
-            { icon: CheckCircle, label: 'Completion', value: hasServerAnalytics ? `${Math.round(completionRate)}%` : '—', subtext: hasServerAnalytics ? undefined : 'Cloud only', help: 'Of the people who started, how many finished.' },
-            { icon: Clock, label: 'Avg. time', value: avgCompletionTime > 60 ? `${Math.floor(avgCompletionTime / 60)}m` : `${avgCompletionTime}s`, help: 'How long a submission takes on average.' },
-            { icon: TrendingUp, label: 'This week', value: weeklyTrend.thisWeek, change: weeklyTrend.pct, help: 'Responses in the last seven days, compared with the week before.' },
-          ]) as Array<{ icon: ElementType; label: string; value: ReactNode; subtext?: string; help?: string; change?: number | null }>).map((m, index, all) => (
-            <div key={m.label} className={cn('flex min-w-0 items-center gap-3 bg-white px-3 py-2.5 dark:bg-slate-900', all.length === 5 && index === 4 && 'col-span-2')} title={m.help}>
-              <m.icon className="h-4 w-4 flex-none text-gray-400 dark:text-slate-500" aria-hidden="true" />
-              <div className="min-w-0">
-                <dt className="truncate text-[11px] font-medium uppercase tracking-wider text-gray-500 dark:text-slate-400">{m.label}</dt>
-                <dd className="flex flex-wrap items-baseline gap-x-2 text-lg font-semibold leading-6 tabular-nums text-gray-900 dark:text-white">
-                  {m.value}
-                  {/* Against the week before; "New" when there was no week before to compare with. */}
-                  {m.change !== undefined && (
-                    <span className={cn('text-[11px] font-semibold', m.change === null ? 'text-gray-500 dark:text-slate-400' : m.change >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400')}>
-                      {m.change === null ? 'New' : `${m.change >= 0 ? '+' : ''}${m.change}%`} <span className="font-normal text-gray-400 dark:text-slate-500">vs last week</span>
-                    </span>
-                  )}
-                  {m.subtext && <span className="text-[11px] font-normal text-gray-500 dark:text-slate-400">{m.subtext}</span>}
-                </dd>
-              </div>
-            </div>
-          ))}
-        </dl>
-
-        {!isPrivateForm && storageMode === 'api' && totalResponses > responses.length && Object.keys(fieldBreakdown).length > 0 && (
-          <p className="mb-3 text-xs leading-5 tabular-nums text-gray-500 dark:text-slate-400">
-            The breakdown of each field is based on the latest {responses.length} of {totalResponses} responses.
-          </p>
-        )}
-
-        {/* The chart and one panel for each field's breakdown, in as many columns as this box
-            has room for, each as tall as what it holds. */}
-        <div className="columns-1 gap-4 [&>*]:mb-4 [&>*]:break-inside-avoid @4xl/analytics:columns-2 @7xl/analytics:columns-3">
-        {/* Chart */}
-        <Panel
-          title="Responses over time"
-          description={<span className="tabular-nums">{rangeTotal} {rangeTotal === 1 ? 'response' : 'responses'} in the last {rangeDays} days</span>}
-          actions={
-            /* Range switch — the server already ships up to 30 days of per-day counts */
-            <div className="flex flex-none items-center gap-0.5 rounded-lg border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-900/60 p-0.5" role="group" aria-label="Chart range">
-              {CHART_RANGES.map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  onClick={() => setRangeDays(d)}
-                  aria-pressed={rangeDays === d}
-                  className={cn(
-                    'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 max-sm:min-h-11 max-sm:px-3',
-                    rangeDays === d
-                      ? 'bg-white dark:bg-slate-800 text-gray-900 dark:text-white shadow-sm'
-                      : 'text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200'
-                  )}
-                >
-                  {d}d
-                </button>
-              ))}
-            </div>
-          }
-        >
-            {rangeTotal === 0 ? (
-              <div className="flex h-44 flex-col items-center justify-center text-center text-gray-500 dark:text-slate-400 sm:h-52">
-                <BarChart3 className="mb-2 h-6 w-6 opacity-60" aria-hidden="true" />
-                <p className="text-sm">No responses in the last {rangeDays} days</p>
-              </div>
-            ) : (
-              /* One labelled figure for AT — recharts' inner SVG isn't self-describing. */
-              <div
-                className="h-44 sm:h-52"
-                role="img"
-                aria-label={`Responses over the last ${dailySeries.length} days. ${dailySeries.map((d) => `${d.day} ${d.count}`).join(', ')}.`}
-              >
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={dailySeries} margin={{ top: rangeDays === 7 ? 20 : 8, right: 4, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={chartInk.grid} vertical={false} />
-                    <XAxis
-                      dataKey="day"
-                      tick={{ fontSize: 11, fill: chartInk.axis }}
-                      tickLine={false}
-                      axisLine={{ stroke: chartInk.grid }}
-                      interval="preserveStartEnd"
-                      minTickGap={rangeDays === 7 ? 8 : 24}
-                    />
-                    <YAxis
-                      tick={{ fontSize: 11, fill: chartInk.axis }}
-                      tickLine={false}
-                      axisLine={false}
-                      allowDecimals={false}
-                      width={32}
-                    />
-                    <Tooltip
-                      contentStyle={chartInk.tooltip}
-                      labelStyle={chartInk.tooltipLabel}
-                      formatter={(v) => [`${v} ${v === 1 ? 'response' : 'responses'}`, null]}
-                      cursor={{ fill: chartInk.cursor }}
-                    />
-                    <Bar dataKey="count" name="Responses" fill={chartInk.accent} radius={[6, 6, 0, 0]} maxBarSize={42}>
-                      {/* Direct labels only on the roomy 7-day view; longer ranges rely on the tooltip. */}
-                      {rangeDays === 7 && (
-                        <LabelList
-                          dataKey="count"
-                          position="top"
-                          formatter={(v: unknown) => (Number(v) > 0 ? String(v) : '')}
-                          style={{ fontSize: 11, fill: chartInk.axis }}
-                        />
-                      )}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            )}
-        </Panel>
-
-        {/* Field breakdown: a panel for each field — hidden for private forms (answers are
-            ciphertext). An option's name is never cut short: it wraps beside its bar. */}
-        {!isPrivateForm && Object.entries(fieldBreakdown).map(([fieldId, breakdown]) => (
-          <Panel
-            key={fieldId}
-            title={<span className="[overflow-wrap:anywhere]">{breakdown.label}</span>}
-            icon={breakdown.type === 'rating' ? <Star className="h-4 w-4 text-yellow-500" /> : <BarChart3 className="h-4 w-4" />}
-            actions={
-              <span className="text-xs tabular-nums text-gray-500 dark:text-slate-400">
-                {breakdown.avg !== undefined && (
-                  <span className="font-medium">{breakdown.avg} avg · </span>
-                )}
-                {breakdown.total} {breakdown.total === 1 ? 'answer' : 'answers'}
-              </span>
-            }
-          >
-            <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] items-center gap-x-3 gap-y-1.5">
-              {breakdown.data.map((item, index) => (
-                <div key={index} className="contents">
-                  <div className="text-[13px] leading-5 text-gray-600 [overflow-wrap:anywhere] dark:text-slate-300">
-                    {item.label}
-                  </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-slate-800">
-                    {/* Width is the TRUE share of answers (a 4% option renders at 4%),
-                        not normalized to the largest option. A non-zero count keeps a
-                        visible 2% sliver even when it rounds to 0%. */}
-                    <div
-                      className="h-full bg-primary-500 rounded-full transition-all"
-                      style={{ width: `${Math.max(item.percentage, item.count > 0 ? 2 : 0)}%` }}
-                    />
-                  </div>
-                  <div className="text-right text-[13px] leading-5 tabular-nums">
-                    <span className="font-medium text-gray-900 dark:text-white">{item.percentage}%</span>
-                    <span className="ml-1 text-xs text-gray-500 dark:text-slate-400">({item.count})</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Panel>
-        ))}
-
-        {/* E2EE (§9.2): private-form placeholder for answer-derived analytics. */}
-        {isPrivateForm && (
-          <Panel title="Private form — open records to view" icon={<Lock className="h-4 w-4 text-green-600 dark:text-green-400" />}>
-            <p className="text-sm text-gray-500 dark:text-slate-400">
-              Answers are end-to-end encrypted, so field breakdowns and answer previews aren't available here.
-              Response counts and submission times above are unaffected.
-            </p>
-          </Panel>
-        )}
-        </div>
-
-        {/* Recent responses: the latest ten as a dense table (the look of the responses list),
-            and as cards where there is no room for columns. */}
-        <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
-          <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-3 py-2 dark:border-slate-700">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Recent responses</h2>
-            <Button variant="outline" size="sm" onClick={() => navigate(`/responses/${form.id}`)}>
-              View all
-            </Button>
+        {isLoading && !hasActivity && !loadError && (
+          <div role="status" aria-label="Loading analytics" className="space-y-3">
+            <ListRowSkeleton /><ListRowSkeleton />
           </div>
-            {isLoading ? (
-              <div className="space-y-3 p-3" aria-busy="true" aria-label="Loading responses">
-                {Array.from({ length: 4 }).map((_, i) => <ListRowSkeleton key={i} />)}
-              </div>
-            ) : responses.length === 0 ? (
-              <EmptyState
-                icon={Inbox}
-                title="No responses yet"
-                description="Share your form to start collecting responses"
-                className="py-8"
-              />
-            ) : (
-              <div ref={previewRef}>
-                {previewCards ? (
-                  <ul className="divide-y divide-gray-100 dark:divide-slate-800">
-                    {responses.slice(0, 10).map((response) => (
-                      <li key={response.id}>
-                        <button
-                          type="button"
-                          onClick={() => openResponse(response.id)}
-                          title="Open this response"
-                          className="w-full cursor-pointer p-3 text-left transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 dark:hover:bg-white/[0.03]"
-                        >
-                          <p className="text-sm font-medium text-gray-900 dark:text-white">{formatDate(response.submittedAt)}</p>
-                          {/* Each answer's name over its value, two to a line, as on the responses list. */}
-                          <dl className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1.5">
-                            {previewFields.map((field) => (
-                              <div key={field.id} className="min-w-0">
-                                <dt className="truncate text-[11px] text-gray-500 dark:text-slate-400">{field.label}</dt>
-                                <dd className="truncate text-sm text-gray-700 dark:text-slate-200">
-                                  {isPrivateForm
-                                    ? '🔒'
-                                    : field.type === 'linked_record'
-                                      ? (resolvedLinkLabel(response, field.id) ?? formatPreviewValue(field, response.answers?.[field.id]))
-                                      : formatPreviewValue(field, response.answers?.[field.id])}
-                                </dd>
-                              </div>
-                            ))}
-                          </dl>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                <table className="w-full table-fixed">
-                  <thead className="border-b border-gray-200 bg-gray-50/50 dark:border-slate-800 dark:bg-slate-900/50">
-                    <tr>
-                      <th className="w-28 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">ID</th>
-                      <th className="w-44 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">Submitted</th>
-                      <th className="w-16 px-3 py-2 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">Time</th>
-                      {visiblePreview.map((field) => (
-                        <th key={field.id} className="px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400" title={field.label}>
-                          <span className="block truncate">{field.label}</span>
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
-                    {responses.slice(0, 10).map((response) => (
-                      <tr
-                        key={response.id}
-                        onClick={() => openResponse(response.id)}
-                        className="cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-white/[0.03]"
-                      >
-                        <td className="truncate px-3 py-1.5 text-[13px]">
-                          {/* Real button inside the row so keyboard users can open it too. */}
-                          <button
-                            type="button"
-                            onClick={(e) => { e.stopPropagation(); openResponse(response.id); }}
-                            title="Open this response"
-                            aria-label={`Open response ${response.id.slice(0, 8)}`}
-                            className="font-mono text-xs text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 rounded cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                          >
-                            #{response.id.slice(0, 8)}
-                          </button>
-                        </td>
-                        <td className="truncate px-3 py-1.5 text-[13px] tabular-nums text-gray-600 dark:text-slate-300">
-                          {formatDate(response.submittedAt)}
-                        </td>
-                        <td className="px-3 py-1.5 text-right text-[13px] tabular-nums text-gray-600 dark:text-slate-300">
-                          {Math.round((response.completionTime || 0) / 1000)}s
-                        </td>
-                        {visiblePreview.map((field) => {
-                          const text = isPrivateForm
-                            ? '🔒'
-                            : field.type === 'linked_record'
-                              ? (resolvedLinkLabel(response, field.id) ?? formatPreviewValue(field, response.answers?.[field.id]))
-                              : formatPreviewValue(field, response.answers?.[field.id]);
-                          return (
-                            <td key={field.id} className="truncate px-3 py-1.5 text-[13px] text-gray-600 dark:text-slate-300" title={text}>
-                              {text}
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                )}
-              </div>
+        )}
+        {!loadError && !isLoading && !hasActivity && !previewError && (
+          <Panel title="Responses over time" icon={<BarChart3 className="size-4" />}>
+            <EmptyState
+              icon={Inbox}
+              title="No responses yet"
+              description="Share your form to see daily submissions and completion times here."
+              action={<Button leftIcon={<Share2 className="size-4" />} onClick={() => setShowEmbedModal(true)}>Share form</Button>}
+            />
+          </Panel>
+        )}
+        {previewError && !isLoading && (
+          <LoadFailure title="Couldn't load recent responses" message="Try again to see recent answers and field breakdowns." onRetry={() => setReloadToken(n => n + 1)} />
+        )}
+        {!loadError && hasActivity && (
+          <>
+            <ResponseMetrics metrics={[
+              { icon: Users, label: 'Responses', value: totalResponses, help: 'Completed submissions you received.' },
+              { icon: TrendingUp, label: 'Last 7 days', value: weeklyTrend.thisWeek, change: weeklyTrend.pct },
+              { icon: Eye, label: 'Views', value: hasServerAnalytics ? totalViews : '—', subtext: hasServerAnalytics ? undefined : 'Cloud only' },
+              ...(typeof totalStarts === 'number' ? [{ icon: MousePointerClick, label: 'Starts', value: totalStarts, help: 'Times someone began answering.' }] : []),
+              { icon: CheckCircle, label: 'Completion', value: analytics && totalStarts !== 0 ? `${Math.round(analytics.completionRate)}%` : '—', subtext: hasServerAnalytics ? undefined : 'Cloud only', help: 'Percentage of started forms that were submitted.' },
+              { icon: Clock, label: 'Average time', value: formatDuration(analytics?.averageCompletionTime ?? localAverage) },
+            ]} />
+
+            {storageMode === 'api' && totalResponses > responses.length && breakdownCount > 0 && (
+              <p className="mb-3 text-xs leading-5 tabular-nums text-gray-500 dark:text-slate-400">
+                The breakdown of each field is based on the latest {responses.length} of {totalResponses} responses.
+              </p>
             )}
-        </section>
+
+            <div className={cn('mb-4 grid min-w-0 items-start gap-4', ((breakdownCount > 0 && breakdownCount <= 2) || isPrivateForm) && '@4xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]')}>
+              <Panel
+                title="Responses over time"
+                className="[&>div:first-child]:flex-wrap"
+                description={<span role="status" className="tabular-nums">{rangeTotal.toLocaleString()} {rangeTotal === 1 ? 'response' : 'responses'} in {rangeDays} days</span>}
+                actions={
+                  /* Range switch — the server already ships up to 30 days of per-day counts */
+                  <div className="grid grid-cols-3 items-center gap-0.5 rounded-lg border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-900/60 p-0.5" role="group" aria-label="Chart range">
+                    {chartRanges.map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => change({ rangeDays: d })}
+                        aria-label={`Last ${d} days`}
+                        aria-pressed={rangeDays === d}
+                        className={cn(
+                          'min-h-8 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 max-sm:min-h-11',
+                          rangeDays === d
+                            ? 'bg-white dark:bg-slate-800 text-gray-900 dark:text-white shadow-sm'
+                            : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200'
+                        )}
+                      >
+                        {d} days
+                      </button>
+                    ))}
+                  </div>
+                }
+              >
+                  {tableView ? (
+                    <div className="max-h-56 overflow-y-auto rounded-lg border border-slate-200 focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-slate-700"
+                      tabIndex={0} role="region" aria-label="Daily counts">
+                      <table className="w-full text-left text-sm text-slate-700 tabular-nums dark:text-slate-200">
+                        <caption className="sr-only">Daily responses in the last {rangeDays} days</caption>
+                        <thead className="sticky top-0 bg-slate-100 text-xs dark:bg-slate-800">
+                          <tr><th scope="col" className="px-3 py-2">Date</th><th scope="col" className="px-3 py-2 text-right">Responses</th></tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                          {[...dailySeries].reverse().map(day => (
+                            <tr key={day.date}>
+                              <th scope="row" className="px-3 py-1.5 font-normal"><time dateTime={day.date}>{day.day}</time></th>
+                              <td className="px-3 text-right font-medium">
+                                {day.count ? (
+                                  <button type="button" aria-label={`View ${day.count} ${day.count === 1 ? 'response' : 'responses'} on ${day.day}`}
+                                    className="inline-flex min-h-9 min-w-11 cursor-pointer items-center justify-end gap-1 rounded text-primary-700 hover:underline focus-visible:outline-2 focus-visible:outline-primary-500 max-sm:min-h-11 dark:text-primary-300"
+                                    onClick={() => openPeriod(day.date as Period)}>
+                                    {day.count.toLocaleString()} <ArrowRight className="size-3.5" aria-hidden="true" />
+                                  </button>
+                                ) : 0}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : rangeTotal === 0 ? (
+                    <div className="flex h-44 flex-col items-center justify-center text-center text-gray-500 dark:text-slate-400 sm:h-52">
+                      <BarChart3 className="mb-2 h-6 w-6 opacity-60" aria-hidden="true" />
+                      <p className="text-sm">No responses in the last {rangeDays} days</p>
+                    </div>
+                  ) : (
+                    /* One labelled figure for AT — recharts' inner SVG isn't self-describing. */
+                    <div
+                      className="h-44 @xl:h-52"
+                      role="img"
+                      aria-label={`Responses over the last ${dailySeries.length} days. ${dailySeries.map((d) => `${d.day} ${d.count}`).join(', ')}.`}
+                    >
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={dailySeries} margin={{ top: rangeDays === 7 ? 20 : 8, right: 4, left: 0, bottom: 0 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke={chartInk.grid} vertical={false} />
+                          <XAxis
+                            dataKey="day"
+                            tick={{ fontSize: 11, fill: chartInk.axis }}
+                            tickLine={false}
+                            axisLine={{ stroke: chartInk.grid }}
+                            interval="preserveStartEnd"
+                            minTickGap={rangeDays === 7 ? 8 : 24}
+                          />
+                          <YAxis
+                            tick={{ fontSize: 11, fill: chartInk.axis }}
+                            tickLine={false}
+                            axisLine={false}
+                            allowDecimals={false}
+                            width={32}
+                          />
+                          <Tooltip
+                            contentStyle={chartInk.tooltip}
+                            labelStyle={chartInk.tooltipLabel}
+                            formatter={(v) => [`${v} ${v === 1 ? 'response' : 'responses'}`, null]}
+                            cursor={{ fill: chartInk.cursor }}
+                          />
+                          <Bar dataKey="count" name="Responses" fill={chartInk.accent} radius={[6, 6, 0, 0]} maxBarSize={42}>
+                            {/* Direct labels only on the roomy 7-day view; longer ranges rely on the tooltip. */}
+                            {rangeDays === 7 && (
+                              <LabelList
+                                dataKey="count"
+                                position="top"
+                                formatter={(v: unknown) => (Number(v) > 0 ? String(v) : '')}
+                                style={{ fontSize: 11, fill: chartInk.axis }}
+                              />
+                            )}
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  )}
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <span>{peak.count > 0 && <>Peak day <strong className="font-semibold text-slate-900 dark:text-white">{peak.day} · {peak.count.toLocaleString()}</strong></>}</span>
+                  {rangeTotal > 0 && (
+                    <Button variant="outline" size="sm" className="max-sm:min-h-11"
+                      onClick={() => openPeriod(`${rangeDays}`)} rightIcon={<ArrowRight className="size-4" />}>
+                      View {rangeTotal.toLocaleString()} {rangeTotal === 1 ? 'response' : 'responses'}
+                    </Button>
+                  )}
+                  <Button variant="ghost" size="sm" className="max-sm:min-h-11" onClick={() => change({ tableView: !tableView })}
+                    leftIcon={tableView ? <BarChart3 className="size-4" /> : <Table className="size-4" />}>
+                    {tableView ? 'Show chart' : 'Show data table'}
+                  </Button>
+                </div>
+              </Panel>
+
+              {breakdownCount > 0 && <div className={cn("min-w-0 space-y-4", breakdownCount > 2 && "@4xl:columns-2 @7xl:columns-3 [&>*]:break-inside-avoid")}>
+                {/* Field breakdown: a panel for each field — hidden for private forms (answers are
+                    ciphertext). An option's name is never cut short: it wraps beside its bar. */}
+                {Object.entries(fieldBreakdown).map(([fieldId, breakdown]) => (
+                  <Panel
+                    key={fieldId}
+                    title={<span className="[overflow-wrap:anywhere]">{breakdown.label}</span>}
+                    icon={breakdown.type === 'rating' ? <Star className="h-4 w-4 text-yellow-500" /> : <BarChart3 className="h-4 w-4" />}
+                    actions={
+                      <span className="text-xs tabular-nums text-gray-500 dark:text-slate-400">
+                        {breakdown.avg !== undefined && (
+                          <span className="font-medium">{breakdown.avg} avg · </span>
+                        )}
+                        {breakdown.total} {breakdown.total === 1 ? 'answer' : 'answers'}
+                      </span>
+                    }
+                  >
+                    <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] items-center gap-x-3 gap-y-1.5">
+                      {breakdown.data.map((item, index) => (
+                        <div key={index} className="contents">
+                          <div className="text-[13px] leading-5 text-gray-600 [overflow-wrap:anywhere] dark:text-slate-300">
+                            {item.label}
+                          </div>
+                          <div className="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-slate-800">
+                            {/* Width is the TRUE share of answers (a 4% option renders at 4%),
+                                not normalized to the largest option. A non-zero count keeps a
+                                visible 2% sliver even when it rounds to 0%. */}
+                            <div
+                              className="h-full bg-primary-500 rounded-full transition-all"
+                              style={{ width: `${Math.max(item.percentage, item.count > 0 ? 2 : 0)}%` }}
+                            />
+                          </div>
+                          <div className="text-right text-[13px] leading-5 tabular-nums">
+                            <span className="font-medium text-gray-900 dark:text-white">{item.percentage}%</span>
+                            <span className="ml-1 text-xs text-gray-500 dark:text-slate-400">({item.count})</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </Panel>
+                ))}
+              </div>}
+
+              {/* E2EE (§9.2): private-form placeholder for answer-derived analytics. */}
+              {isPrivateForm && (
+                <Panel title="Private form — open records to view" icon={<Lock className="h-4 w-4 text-green-600 dark:text-green-400" />}>
+                  <p className="text-sm text-gray-500 dark:text-slate-400">
+                    Answers are end-to-end encrypted, so field breakdowns and answer previews aren't available here.
+                    Response counts and submission times above are unaffected.
+                  </p>
+                </Panel>
+              )}
+            </div>
+
+            {/* Recent responses: the latest ten as a dense table (the look of the responses list),
+                and as cards where there is no room for columns. */}
+            {!previewError && <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+              <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-3 py-2 dark:border-slate-700">
+                <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Recent responses</h2>
+                <Button variant="outline" size="sm" onClick={() => openPeriod('all')}>
+                  View all
+                </Button>
+              </div>
+                {isLoading ? (
+                  <div className="space-y-3 p-3" aria-busy="true" aria-label="Loading responses">
+                    {Array.from({ length: 4 }).map((_, i) => <ListRowSkeleton key={i} />)}
+                  </div>
+                ) : responses.length === 0 ? (
+                  <EmptyState
+                    icon={Inbox}
+                    title="No responses yet"
+                    description="Share your form to start collecting responses."
+                    action={<Button onClick={() => setShowEmbedModal(true)}>Share form</Button>}
+                    className="py-8"
+                  />
+                ) : (
+                  <div ref={previewRef}>
+                    {previewCards ? (
+                      <ul className="divide-y divide-gray-100 dark:divide-slate-800">
+                        {responses.slice(0, 10).map((response) => (
+                          <li key={response.id}>
+                            <button
+                              type="button"
+                              onClick={() => openResponse(response.id)}
+                              title="Open this response"
+                              className="w-full cursor-pointer p-3 text-left transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 dark:hover:bg-white/[0.03]"
+                            >
+                              <p className="text-sm font-medium text-gray-900 dark:text-white">{formatDate(response.submittedAt)}</p>
+                              {/* Each answer's name over its value, two to a line, as on the responses list. */}
+                              <dl className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1.5">
+                                {previewFields.map((field) => (
+                                  <div key={field.id} className="min-w-0">
+                                    <dt className="truncate text-[11px] text-gray-500 dark:text-slate-400">{field.label}</dt>
+                                    <dd className="truncate text-sm text-gray-700 dark:text-slate-200">
+                                      {isPrivateForm
+                                        ? '🔒'
+                                        : field.type === 'linked_record'
+                                          ? (resolvedLinkLabel(response, field.id) ?? formatPreviewValue(field, response.answers?.[field.id]))
+                                          : formatPreviewValue(field, response.answers?.[field.id])}
+                                    </dd>
+                                  </div>
+                                ))}
+                              </dl>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                    <table className="w-full table-fixed">
+                      <caption className="sr-only">Recent responses to {form.title}</caption>
+                      <thead className="border-b border-gray-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+                        <tr>
+                          <th className="w-28 px-3 py-2 text-left text-xs font-semibold text-slate-600 dark:text-slate-300">ID</th>
+                          <th className="w-44 px-3 py-2 text-left text-xs font-semibold text-slate-600 dark:text-slate-300">Submitted</th>
+                          {hasDuration && <th className="w-24 px-3 py-2 text-right text-xs font-semibold text-slate-600 dark:text-slate-300">Duration</th>}
+                          {visiblePreview.map((field) => (
+                            <th key={field.id} className="px-3 py-2 text-left text-xs font-semibold text-slate-600 dark:text-slate-300" title={field.label}>
+                              <span className="block truncate">{field.label}</span>
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
+                        {responses.slice(0, 10).map((response) => (
+                          <tr
+                            key={response.id}
+                            onClick={() => openResponse(response.id)}
+                            className="cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-white/[0.03]"
+                          >
+                            <td className="truncate px-3 py-1.5 text-[13px]">
+                              {/* Real button inside the row so keyboard users can open it too. */}
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); openResponse(response.id); }}
+                                title="Open this response"
+                                aria-label={`Open response ${response.id.slice(0, 8)}`}
+                                className="font-mono text-xs text-primary-700 dark:text-primary-300 hover:text-primary-600 dark:hover:text-primary-400 rounded cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                              >
+                                #{response.id.slice(0, 8)}
+                              </button>
+                            </td>
+                            <td className="truncate px-3 py-1.5 text-[13px] tabular-nums text-gray-600 dark:text-slate-300">
+                              {formatDate(response.submittedAt)}
+                            </td>
+                            {hasDuration && <td className="px-3 py-1.5 text-right text-[13px] tabular-nums text-gray-600 dark:text-slate-300">
+                              {formatDuration(response.completionTime)}
+                            </td>}
+                            {visiblePreview.map((field) => {
+                              const text = isPrivateForm
+                                ? '🔒'
+                                : field.type === 'linked_record'
+                                  ? (resolvedLinkLabel(response, field.id) ?? formatPreviewValue(field, response.answers?.[field.id]))
+                                  : formatPreviewValue(field, response.answers?.[field.id]);
+                              return (
+                                <td key={field.id} className="truncate px-3 py-1.5 text-[13px] text-gray-600 dark:text-slate-300" title={text}>
+                                  {text}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    )}
+                  </div>
+                )}
+            </section>}
+          </>
+        )}
       </div>
 
       {/* Embed Modal */}

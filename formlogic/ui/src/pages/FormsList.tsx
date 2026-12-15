@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef, memo, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { logger } from '../lib/logger';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useCreateFormFlow } from '../hooks/useCreateFormFlow';
@@ -49,7 +49,7 @@ import { useAppStore } from '../stores/appStore';
 import { useAuthStore } from '../stores/authStore';
 import { useResponseStore } from '../stores/responseStore';
 import { toast } from '../stores/toastStore';
-import { formatRelativeTime, parseServerDate } from '../lib/utils';
+import { cn, formatRelativeTime, parseServerDate } from '../lib/utils';
 import { EmbedModal } from '../components/builder/EmbedModal';
 import { PackImportModal } from '../components/builder/PackImportModal';
 import { useFormPreview } from '../components/builder/useFormPreview';
@@ -202,10 +202,22 @@ function moveMenuFocus(e: ReactKeyboardEvent<HTMLDivElement>) {
 }
 
 // Extracted outside FormsList so React maintains a stable component identity across renders
+function FormAppName({ name }: { name: string }) {
+  return (
+    <span className="inline-flex min-w-0 max-w-full items-center gap-1 text-xs text-gray-600 dark:text-slate-300" title={name}>
+      <Boxes aria-hidden="true" className="size-3.5 shrink-0" />
+      <span className="sr-only">App </span>
+      <span className="truncate">{name}</span>
+    </span>
+  );
+}
+
 const FormCard = memo(function FormCard({
   form,
+  builderState,
   responseCount,
   packName,
+  appName,
   activeMenuId,
   activeMenuRect,
   onMenuToggle,
@@ -220,8 +232,10 @@ const FormCard = memo(function FormCard({
   onConfirmStatus,
 }: {
   form: Form;
+  builderState: ReturnType<typeof useLibraryView>['state'];
   responseCount: number;
   packName: string | null;
+  appName?: string;
   activeMenuId: string | null;
   activeMenuRect: DOMRect | null;
   onMenuToggle: (id: string, rect: DOMRect) => void;
@@ -274,7 +288,7 @@ const FormCard = memo(function FormCard({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 min-w-0">
               <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-gray-900 dark:text-slate-100 [overflow-wrap:anywhere]" title={form.title || 'Untitled Form'}>
-                <Link to={`/builder/${form.id}`} aria-label={`Open ${form.title || 'Untitled Form'} in the builder`} onClick={(e) => e.stopPropagation()} className="focus-visible:outline-none">
+                <Link state={builderState} to={`/builder/${form.id}`} aria-label={`Open ${form.title || 'Untitled Form'} in the builder`} onClick={(e) => e.stopPropagation()} className="focus-visible:outline-none">
                   {form.title || 'Untitled Form'}
                 </Link>
               </h3>
@@ -283,6 +297,7 @@ const FormCard = memo(function FormCard({
             <p className="mt-0.5 text-xs text-gray-500 dark:text-slate-400">
               {(() => { const n = form.fieldCount ?? form.fields?.length ?? 0; return `${n} field${n === 1 ? '' : 's'}`; })()}
             </p>
+            {appName && <div className="mt-1 flex"><FormAppName name={appName} /></div>}
             {packName && (
               <div className="mt-1.5">
                 <Badge variant="info" size="sm" className="max-w-full whitespace-nowrap">
@@ -435,7 +450,7 @@ const FormCard = memo(function FormCard({
 
         {/* Status + metadata columns: pill on the left, responses/updated aligned right so the
             numbers line up card-to-card. Color signals lifecycle only via the pill. */}
-        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-gray-100 dark:border-white/5 pt-3">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-4">
           <StatusPill status={form.status} />
           <div className="flex min-w-0 items-center gap-3 text-xs text-gray-500 dark:text-slate-400">
             <Link
@@ -458,7 +473,7 @@ const FormCard = memo(function FormCard({
           </div>
         </div>
 
-        <div className="mt-auto flex gap-2 pt-3">
+        <div className="mt-3 flex gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
           <Button
             variant="outline"
             size="sm"
@@ -490,6 +505,7 @@ const FormListRow = memo(function FormListRow({
   form,
   responseCount,
   packName,
+  appName,
   activeMenuId,
   activeMenuRect,
   onMenuToggle,
@@ -506,6 +522,7 @@ const FormListRow = memo(function FormListRow({
   form: Form;
   responseCount: number;
   packName: string | null;
+  appName?: string;
   activeMenuId: string | null;
   activeMenuRect: DOMRect | null;
   onMenuToggle: (id: string, rect: DOMRect) => void;
@@ -556,6 +573,7 @@ const FormListRow = memo(function FormListRow({
           )}
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-slate-400">
+          {appName && <FormAppName name={appName} />}
           <span className="@xl/forms:hidden"><StatusPill status={form.status} /></span>
           <span className="inline-flex items-center gap-1" title={`${responseCount} response${responseCount === 1 ? '' : 's'}`}>
             <Inbox className="h-3.5 w-3.5 text-gray-500 dark:text-slate-400" aria-hidden="true" />
@@ -663,6 +681,39 @@ const FormListRow = memo(function FormListRow({
   );
 });
 
+const initialView = {
+  searchQuery: '', sortBy: 'modified', packFilter: 'all', activeTab: 'all', searchTab: 'all',
+  selectedAppId: null as string | null, includeApps: false, appsExpanded: false, formLimit: FORMS_PAGE,
+};
+
+// Scope the view to this visit. Back from a record or the builder reopens it,
+// while following the Forms link starts fresh. Keep search terms out of URLs.
+function useLibraryView(userId: string | undefined) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const saved = location.state?.library;
+  // Navigation is a transition. Keep controlled inputs synchronous even
+  // when typing faster than the router renders the previous change.
+  const [local, setLocal] = useState<{ userId?: string; view: typeof initialView }>(() =>
+    saved?.userId === userId && saved?.view ? saved : { userId, view: initialView });
+  const view = local.userId === userId ? local.view : initialView;
+  const state = useMemo(() => ({
+    returnTo: location.pathname + location.search,
+    returnToLabel: 'Forms',
+    returnToParent: { library: { userId, view } },
+  }), [location.pathname, location.search, userId, view]);
+  function change(updates: Partial<typeof initialView>) {
+    const library = { userId, view: { ...view, formLimit: FORMS_PAGE, ...updates } };
+    setLocal(library);
+    navigate({ pathname: location.pathname, search: location.search, hash: location.hash }, {
+      state: { ...location.state, library },
+      replace: true,
+      preventScrollReset: true,
+    });
+  }
+  return { view, change, state };
+}
+
 export function FormsList() {
   useDocumentTitle('Forms');
   const navigate = useNavigate();
@@ -679,9 +730,23 @@ export function FormsList() {
   // server-provided per-form count there (falls back to the local store offline/local).
   const responseCountOf = (form: Form) =>
     storageMode === 'api' ? (form.responseCount ?? 0) : getResponsesByFormId(form.id).length;
-  const [searchQuery, setSearchQuery] = useState('');
+  const user = useAuthStore((s) => s.user);
+  const { view, change, state: builderState } = useLibraryView(user?.id);
+  const { searchQuery, sortBy, packFilter, activeTab, searchTab, includeApps, appsExpanded, formLimit } = view;
   const searchInput = useRef<HTMLInputElement>(null);
-  const [sortBy, setSortBy] = useState<'modified' | 'name' | 'responses'>('modified');
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.defaultPrevented ||
+        document.querySelector('[aria-modal="true"],[role="menu"]') ||
+        (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest('input:not([type="checkbox"]):not([type="radio"]), textarea, [role="textbox"]')))) return;
+      event.preventDefault();
+      searchInput.current?.focus();
+      searchInput.current?.select();
+      searchInput.current?.scrollIntoView?.({ block: 'center' });
+    };
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, []);
   // Grid (cards) vs list (compact data-browsing rows) — remembered across visits.
   const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => {
     try { return localStorage.getItem('formsList.viewMode') === 'list' ? 'list' : 'grid'; } catch { return 'grid'; }
@@ -719,14 +784,11 @@ export function FormsList() {
   // hover menu, one click, no confirmation and no statement of the consequence.
   const [pendingStatus, setPendingStatus] = useState<{ id: string; title: string; status: 'draft' | 'archived' } | null>(null);
   const [showPackImport, setShowPackImport] = useState(false);
-  const [packFilter, setPackFilter] = useState<string>('all');
-  const user = useAuthStore((s) => s.user);
   const [installedPacks, setInstalledPacks] = useState<PackInstallation[]>(
     // Last visit's packs paint the badges/filter immediately; the fetch below refreshes them.
     () => loadUiCache<PackInstallation[]>('installed-packs', useAuthStore.getState().user?.id)?.data ?? []
   );
   // App grouping: which forms belong to which app, and the current drill-in.
-  const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   // Hydrate the apps rail from the shared per-user cache (see lib/appGroups) so it
   // renders instantly on revisit; the background fetch below revalidates it.
   const [appGroups, setAppGroups] = useState<AppGroup[]>(() =>
@@ -751,11 +813,9 @@ export function FormsList() {
       return new Set(Array.isArray(raw) ? raw.filter((v): v is string => typeof v === 'string') : []);
     } catch { return new Set<string>(); }
   }, [hintUserKey]);
-  // Incremental pagination limits.
-  const [appsExpanded, setAppsExpanded] = useState(false);
-  const [formLimit, setFormLimit] = useState(FORMS_PAGE);
-  // Controlled tab so switching tabs resets the incremental form limit.
-  const [activeTab, setActiveTab] = useState('all');
+  // An app can disappear or become unavailable while the builder is open.
+  const selectedAppId = storageMode === 'api' && appGroups.some(app => app.id === view.selectedAppId)
+    ? view.selectedAppId : null;
 
   // Build formId → packName map from installed packs
   const formPackMap = useMemo(() => {
@@ -854,9 +914,10 @@ export function FormsList() {
       const ids = new Set(appGroups.find((g) => g.id === selectedAppId)?.formIds ?? []);
       return forms.filter((f) => ids.has(f.id));
     }
+    if (includeApps) return forms;
     if (storageMode === 'api' && appsLoading) return forms.filter((f) => !cachedAppFormIds.has(f.id));
     return forms.filter((f) => !formToApp[f.id]);
-  }, [forms, selectedAppId, appGroups, formToApp, storageMode, appsLoading, cachedAppFormIds]);
+  }, [forms, selectedAppId, appGroups, formToApp, storageMode, appsLoading, cachedAppFormIds, includeApps]);
 
   const selectedApp = selectedAppId ? appGroups.find((g) => g.id === selectedAppId) : null;
   // The grid only waits on the forms themselves — the apps rail loads independently.
@@ -883,8 +944,8 @@ export function FormsList() {
   }, [activeMenu]);
 
   const handleNavigate = useCallback((path: string) => {
-    navigate(path);
-  }, [navigate]);
+    navigate(path, { state: path.startsWith('/builder/') ? builderState : undefined });
+  }, [navigate, builderState]);
 
   const handleDuplicate = useCallback(async (id: string) => {
     try {
@@ -1030,7 +1091,6 @@ export function FormsList() {
   // A search reaches inside every app, even from a different app's folder.
   // Track the search status separately so clearing it restores the previous tab.
   const query = searchQuery.trim().toLowerCase();
-  const [searchTab, setSearchTab] = useState('all');
   const currentTab = query ? searchTab : activeTab;
   const filteredForms = useMemo(() => {
     const candidates = query ? forms : viewForms;
@@ -1073,10 +1133,7 @@ export function FormsList() {
   }, [query, results, formLimit, formToApp]);
 
   function changeQuery(next: string) {
-    setSearchQuery(next);
-    if (!next.trim()) setSearchTab('all');
-    setFormLimit(FORMS_PAGE);
-    setAppsExpanded(false);
+    change({ searchQuery: next, searchTab: next.trim() ? searchTab : 'all', appsExpanded: false });
   }
 
   function clearQuery() {
@@ -1085,15 +1142,11 @@ export function FormsList() {
   }
 
   function selectAppScope(appId: string | null) {
-    setSelectedAppId(appId);
-    setActiveTab('all');
-    changeQuery('');
+    change({ selectedAppId: appId, activeTab: 'all', searchQuery: '', searchTab: 'all', appsExpanded: false });
   }
 
   function changeTab(value: string) {
-    if (query) setSearchTab(value);
-    else setActiveTab(value);
-    setFormLimit(FORMS_PAGE);
+    change(query ? { searchTab: value } : { activeTab: value });
   }
 
   const showApps = storageMode === 'api' && (!!query || !selectedAppId)
@@ -1120,7 +1173,7 @@ export function FormsList() {
           iconClassName="size-[18px]"
         />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-semibold text-gray-900 dark:text-slate-100">{g.name}</span>
+          <span className="line-clamp-2 text-sm font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-slate-100">{g.name}</span>
           <span className="mt-0.5 flex items-center gap-1.5 text-xs text-gray-600 dark:text-slate-400">
             <span className="shrink-0">{g.formIds.length} form{g.formIds.length === 1 ? '' : 's'}</span>
             {detail && (
@@ -1140,8 +1193,10 @@ export function FormsList() {
     <FormCard
       key={form.id}
       form={form}
+      builderState={builderState}
       responseCount={responseCountOf(form)}
       packName={formPackMap[form.id] ?? null}
+      appName={includeApps && !selectedAppId && !query ? formToApp[form.id]?.name : undefined}
       activeMenuId={activeMenu?.id ?? null}
       activeMenuRect={activeMenu?.id === form.id ? activeMenu.rect : null}
       onMenuToggle={handleMenuToggle}
@@ -1171,6 +1226,7 @@ export function FormsList() {
             form={form}
             responseCount={responseCountOf(form)}
             packName={formPackMap[form.id] ?? null}
+            appName={includeApps && !selectedAppId && !query ? formToApp[form.id]?.name : undefined}
             activeMenuId={activeMenu?.id ?? null}
             activeMenuRect={activeMenu?.id === form.id ? activeMenu.rect : null}
             onMenuToggle={handleMenuToggle}
@@ -1283,20 +1339,21 @@ export function FormsList() {
           <div className="min-w-0 @4xl/forms:flex-1">
             <Input
               ref={searchInput}
-              placeholder="Find a form or app"
+              placeholder="Forms or apps"
               aria-label="Search forms and apps"
+              aria-keyshortcuts="/"
               value={searchQuery}
               onChange={(e) => changeQuery(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Escape' && searchQuery && !e.nativeEvent.isComposing) clearQuery();
               }}
               leftIcon={<Search className="size-4" />}
-              rightElement={searchQuery && (
+              rightElement={searchQuery ? (
                 <button type="button" aria-label="Clear search" onClick={clearQuery} className="-mr-2 grid size-11 cursor-pointer place-items-center rounded-lg text-gray-600 hover:text-primary-700 dark:text-slate-400 dark:hover:text-primary-300">
                   <X className="size-4" />
                 </button>
-              )}
-              className="h-11 min-w-0 text-base placeholder:text-gray-500 @xl/forms:text-sm dark:placeholder:text-slate-400"
+              ) : <kbd aria-hidden="true" className="hidden rounded border border-slate-200 px-1.5 py-0.5 text-xs text-slate-500 sm:inline dark:border-slate-700 dark:text-slate-400">/</kbd>}
+              className={cn('h-11 min-w-0 text-base placeholder:text-gray-500 @xl/forms:text-sm dark:placeholder:text-slate-400', !searchQuery && 'max-sm:pr-2')}
             />
           </div>
           <div role="group" aria-label="View mode" className="flex h-11 shrink-0 rounded-lg border border-gray-300 bg-white p-0.5 @4xl/forms:order-last dark:border-slate-700 dark:bg-slate-900/60">
@@ -1321,7 +1378,7 @@ export function FormsList() {
           <div className="col-span-full flex min-w-0 gap-2.5 @4xl/forms:max-w-[50%]">
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+              onChange={(e) => change({ sortBy: e.target.value })}
               aria-label="Sort forms by"
               className="h-11 min-w-0 flex-1 cursor-pointer rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-700 hover:border-gray-400 @xl/forms:px-3 @4xl/forms:flex-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300"
             >
@@ -1332,7 +1389,7 @@ export function FormsList() {
             {packOptions.length > 0 && (
               <select
                 value={packFilter}
-                onChange={(e) => { setPackFilter(e.target.value); setFormLimit(FORMS_PAGE); setAppsExpanded(false); }}
+                onChange={(e) => change({ packFilter: e.target.value, appsExpanded: false })}
                 aria-label="Filter forms by template"
                 className="h-11 min-w-0 flex-1 cursor-pointer rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-700 hover:border-gray-400 @xl/forms:px-3 @4xl/forms:w-56 @4xl/forms:flex-initial dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300"
               >
@@ -1356,7 +1413,7 @@ export function FormsList() {
               {filteredApps.length > APP_PREVIEW_COUNT && (
                 <button
                   type="button"
-                  onClick={() => setAppsExpanded(!appsExpanded)}
+                  onClick={() => change({ appsExpanded: !appsExpanded, formLimit })}
                   aria-expanded={appsExpanded}
                   aria-controls="forms-apps-grid"
                   className="flex min-h-10 cursor-pointer items-center gap-1 rounded-lg text-sm font-medium text-primary-700 hover:underline dark:text-primary-400"
@@ -1374,15 +1431,22 @@ export function FormsList() {
           </section>
         )}
 
-        <div className="mt-4 mb-1 flex min-h-10 items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white" aria-live="polite">
-            {query ? 'Matching forms' : selectedAppId ? 'App forms' : appGroups.length ? 'Standalone forms' : 'Your forms'}
+        <div className="mt-4 mb-1 flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <h2 className="mr-auto flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white" aria-live="polite">
+            {query ? 'Matching forms' : selectedAppId ? 'App forms' : appGroups.length ? includeApps ? 'All forms' : 'Standalone forms' : 'Your forms'}
             <TabCount n={filteredForms.length} />
           </h2>
+          {!query && !selectedAppId && appGroups.length > 0 && (
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+              <input type="checkbox" className="size-4 accent-primary-600" checked={includeApps}
+                onChange={event => change({ includeApps: event.target.checked, appsExpanded: false })} />
+              Include app forms
+            </label>
+          )}
           {(query || packFilter !== 'all' || currentTab !== 'all') && (
             <button
               type="button"
-              onClick={() => { setActiveTab('all'); setPackFilter('all'); clearQuery(); }}
+              onClick={() => { change({ activeTab: 'all', searchTab: 'all', searchQuery: '', packFilter: 'all', appsExpanded: false }); searchInput.current?.focus(); }}
               className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1 rounded-md text-sm font-medium text-primary-700 hover:underline dark:text-primary-400"
             >
               <X className="size-3.5" aria-hidden="true" /> Reset filters
@@ -1425,7 +1489,7 @@ export function FormsList() {
                     : 'Search by form name or description across your workspace.'}
                   className={`${EMPTY_SHELL_CLASS} [overflow-wrap:anywhere]`}
                   action={packFilter !== 'all'
-                    ? <Button variant="outline" onClick={() => setPackFilter('all')}>Search all templates</Button>
+                    ? <Button variant="outline" onClick={() => change({ packFilter: 'all' })}>Search all templates</Button>
                     : <Button variant="outline" onClick={clearQuery}>Back to forms</Button>}
                 />
               ) : selectedApp ? (
@@ -1468,7 +1532,7 @@ export function FormsList() {
                 </div>
               ))
             )}
-            <ShowMore shown={Math.min(formLimit, results.length)} total={results.length} onShowMore={() => setFormLimit((n) => n + FORMS_PAGE)} noun="forms" />
+            <ShowMore shown={Math.min(formLimit, results.length)} total={results.length} onShowMore={() => change({ formLimit: formLimit + FORMS_PAGE })} noun="forms" />
           </TabsContent>
         </Tabs>
       </div>

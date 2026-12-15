@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { useParams, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { forwardReturnTo, useReturnTo, type ReturnToState } from '../../hooks/useReturnTo';
+import { formatShortcut } from '../../hooks/useKeyboardShortcuts';
 import { Save, Check, ChevronRight, ExternalLink, Settings, Palette, LayoutGrid, Users, Shield, Rocket, Link2, MonitorPlay, Plug, Download, Trash2, Layers, Table, PencilRuler, Globe, Image as ImageIcon, LogIn, UserPlus, Lock, Power } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { getCachedStudioAppForms, getCachedStudioRoles } from '../../components/studio/useStudioData';
@@ -140,7 +141,7 @@ export function AppSettings() {
       const next = new URLSearchParams(prev);
       if (value === 'general') next.delete('tab'); else next.set('tab', value);
       return next;
-    }, { replace: true });
+    }, { replace: true, state: location.state });
   };
   // The same address as a link, for the row of sections: this page with ?tab= changed and
   // whatever else the address carries left as it is.
@@ -367,7 +368,7 @@ export function AppSettings() {
   // spelled out. `row` is that second form.
   const quickActions = (row: boolean) => {
     const word = (text: string) => row ? text : <span className="hidden @4xl/header:inline">{text}</span>;
-    const size = row ? 'flex-1' : undefined;
+    const size = row ? 'min-w-0 flex-auto px-2 max-[360px]:flex-col max-[360px]:gap-1 max-[360px]:px-1' : undefined;
     return (
       <>
         {!acting && (
@@ -397,11 +398,19 @@ export function AppSettings() {
   };
 
   const sectionLinks: SectionNavItem[] = tabs.map((tab) => ({
-    value: tab.value, label: tab.label, icon: tab.icon, to: sectionAddress(tab.value), replace: true,
+    value: tab.value, label: tab.label, icon: tab.icon, to: sectionAddress(tab.value), replace: true, state: location.state,
   }));
+  const saveShortcut = formatShortcut({ key: 's', ctrl: true });
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" onKeyDown={event => {
+      // Only handle shortcuts from this page. A modal or docked chat owns its own keys.
+      if (event.defaultPrevented || event.altKey || event.shiftKey || event.nativeEvent.isComposing ||
+        !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's' ||
+        !event.currentTarget.contains(event.target as Node) || document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      event.preventDefault();
+      if (dirty && !saving && !event.repeat) void handleSave();
+    }}>
       <Header
         title="App settings"
         back={{ onClick: () => navGuarded(backTo.path, backTo.state), label: backTo.label ? `Back to ${backTo.label}` : 'Back to apps' }}
@@ -416,6 +425,7 @@ export function AppSettings() {
         <div data-bot-showcase="app-settings-tabs">
         <SectionNav
           label="App settings sections"
+          className="max-sm:[&_nav]:grid max-sm:[&_nav]:w-full max-sm:[&_nav]:grid-cols-6 max-sm:[&_nav>a]:col-span-2 max-sm:[&_nav>a]:justify-center max-sm:[&_nav>a]:px-1 max-sm:[&_nav>a:nth-last-child(-n+2)]:col-span-3"
           current={activeTab}
           items={sectionLinks}
           end={
@@ -443,7 +453,7 @@ export function AppSettings() {
         <h2 className="sr-only">{section.label}</h2>
         <p className="mt-3 text-sm text-gray-500 dark:text-slate-400">{section.description}</p>
 
-        <section aria-label={`${section.label} settings`} className={cn('mt-4 pb-8', PANEL_COLUMNS)}>
+        <section aria-label={`${section.label} settings`} className={cn('mt-4 pb-8 [&_:focus]:scroll-mb-[calc(var(--fl-mobile-reserve)+6rem)] [&_:focus]:scroll-mt-28', PANEL_COLUMNS)}>
           {activeTab === 'general' && (
             <>
             <SettingsPanel title="App details" icon={Settings} description="The name and description help people recognize this app.">
@@ -943,13 +953,23 @@ export function AppSettings() {
         {/* What is saved and what is not, with Save, kept in view while the page scrolls: spans the
             settings body cleanly, sits near the bottom edge on desktop without floating over the
             Manage tab panels, and clears the phone nav + chat launcher (--fl-mobile-reserve). */}
-        <div className="sticky bottom-[calc(var(--fl-mobile-reserve)+0.75rem)] z-20 mt-4 flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200/90 bg-white/95 px-4 py-3 shadow-lg shadow-gray-900/5 backdrop-blur md:bottom-4 md:w-[calc(100%-4.75rem)] dark:border-slate-700/80 dark:bg-slate-900/95 dark:shadow-black/30">
-          <div className="min-w-0 flex-1" role="status" aria-live="polite">
-            <p className="text-sm font-semibold text-gray-900 dark:text-white">{saving ? 'Saving your changes…' : dirty ? 'You have unsaved changes' : 'All changes saved'}</p>
-            <p className="mt-0.5 text-xs text-gray-500 dark:text-slate-400">Changes in any section save together.</p>
+        <div className={cn('sticky bottom-[calc(var(--fl-mobile-reserve)+0.75rem)] z-20 mt-4 flex w-full items-center justify-between gap-2 rounded-xl border bg-white/95 px-3 py-2 shadow-lg shadow-gray-900/5 backdrop-blur md:bottom-4 md:w-[calc(100%-4.75rem)] dark:bg-slate-900/95 dark:shadow-black/30 @xl/page:px-4 @xl/page:py-3',
+          dirty ? 'border-primary-300 dark:border-primary-400/60' : 'border-slate-200 max-md:static dark:border-slate-700')}>
+          <div className="flex min-w-0 flex-1 items-center gap-2" role="status" aria-live="polite">
+            {!saving && (dirty
+              ? <span className="size-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+              : <Check className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />)}
+            <div>
+              <p className="text-xs font-semibold text-gray-900 dark:text-white @sm/page:text-sm">{saving ? 'Saving your changes…' : dirty ? 'You have unsaved changes' : 'All changes saved'}</p>
+              <p className="mt-0.5 hidden text-xs text-gray-500 dark:text-slate-400 @xl/page:block">Changes in any section save together.</p>
+            </div>
           </div>
+          <kbd aria-hidden="true" className="mr-1 hidden rounded border border-slate-200 px-1.5 py-0.5 font-sans text-xs text-slate-600 dark:border-slate-700 dark:text-slate-400 @xl/page:inline">{saveShortcut}</kbd>
           <Button
             variant={dirty || saving ? 'primary' : 'secondary'}
+            className="shrink-0 max-sm:px-3 max-sm:text-xs"
+            title={`Save changes (${saveShortcut})`}
+            aria-keyshortcuts="Control+S Meta+S"
             onClick={handleSave}
             disabled={saving || !dirty}
             leftIcon={saveSuccess ? <Check className="h-4 w-4" /> : <Save className="h-4 w-4" />}

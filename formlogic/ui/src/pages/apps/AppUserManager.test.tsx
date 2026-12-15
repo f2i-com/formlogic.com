@@ -10,11 +10,12 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppRole, AppUser } from '../../types/app';
+import type { AppInvitation, AppRole, AppUser } from '../../types/app';
 
 const mocks = vi.hoisted(() => ({
   viewer: 'owner-user',
   users: [] as AppUser[],
+  invitations: [] as AppInvitation[],
   roles: [] as AppRole[],
   app: undefined as Record<string, unknown> | undefined,
   acting: null as { ownerId: string } | null,
@@ -22,7 +23,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock('../../stores/appUserStore', () => ({
   useAppUserStore: () => ({
-    users: { app1: mocks.users }, invitations: { app1: [] }, groups: { app1: [] },
+    users: { app1: mocks.users }, invitations: { app1: mocks.invitations }, groups: { app1: [] },
     fetchUsers: vi.fn(async () => {}), fetchInvitations: vi.fn(async () => {}), fetchGroups: vi.fn(async () => {}),
     inviteUser: vi.fn(), revokeInvitation: vi.fn(), removeUser: vi.fn(), updateUser: vi.fn(),
     createGroup: vi.fn(), deleteGroup: vi.fn(), addGroupMember: vi.fn(), removeGroupMember: vi.fn(),
@@ -64,6 +65,7 @@ let container: HTMLDivElement;
 
 beforeEach(() => {
   mocks.roles = roles;
+  mocks.invitations = [];
   mocks.users = [member('m-admin', 'r-admin', 'Ada Admin', true), member('m-flows', 'r-flows', 'Flo Runner', false), member('m-plain', 'r-member', 'Pat Plain', false)];
   mocks.app = ownerRow;
   mocks.acting = null;
@@ -158,6 +160,47 @@ describe('AppUserManager for a manager who is not the Owner', () => {
     expect(admin.disabled).toBe(true);
     expect(admin.textContent).toMatch(/owner only/i);
     expect([...select.options].find((o) => o.value === 'r-flows')!.disabled).toBe(false);
+  });
+});
+
+describe('member and invitation discovery', () => {
+  it('combines a status with search, then clears both and returns focus', async () => {
+    mocks.users[0].status = 'pending';
+    await mount('owner-user');
+    const search = container.querySelector<HTMLInputElement>('[aria-label="Search users"]')!;
+    const select = container.querySelector<HTMLSelectElement>('[aria-label="Member status"]')!;
+    await act(async () => {
+      select.value = 'pending';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    expect(container.textContent).toContain('Ada Admin');
+    expect(container.textContent).not.toContain('Flo Runner');
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(search, ' Runner ');
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(container.textContent).toContain('No matching users');
+    await act(async () => [...container.querySelectorAll('button')].find(button => button.textContent === 'Clear filters')!.click());
+    expect(select.value).toBe('');
+    expect(document.activeElement).toBe(search);
+    expect(container.textContent).toContain('Flo Runner');
+  });
+
+  it('finds expired invites even when the server still reports pending', async () => {
+    mocks.invitations = ['2000-01-01', '2099-01-01'].map((expiresAt, index) => ({
+      id: String(index), appId: 'app1', email: `guest${index}@example.test`, roleId: 'r-member', status: 'pending',
+      invitedBy: 'owner-user', createdAt: '2000-01-01', expiresAt,
+    }));
+    await mount('owner-user');
+    await act(async () => container.querySelector<HTMLAnchorElement>('a[href$="#invitations"]')!.click());
+    const select = container.querySelector<HTMLSelectElement>('[aria-label="Invitation status"]')!;
+    await act(async () => {
+      select.value = 'expired';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    expect(container.textContent).toContain('guest0@example.test');
+    expect(container.textContent).not.toContain('guest1@example.test');
+    expect(container.querySelector('button[aria-label="Revoke invitation"]')).toBeTruthy();
   });
 });
 

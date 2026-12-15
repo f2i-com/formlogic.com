@@ -6,6 +6,25 @@ import type { FlowBinding, FlowDefinition, FlowRunLog } from '../../types/flows'
 /** Rows a page of the list holds. Each row on screen asks for its flow's triggers once. */
 export const FLOWS_PER_PAGE = 12;
 
+export interface FlowListView {
+  query: string;
+  scope: string;
+  status: 'all' | 'enabled' | 'disabled';
+  page: number;
+  focusId?: string;
+}
+
+export const DEFAULT_FLOW_VIEW: FlowListView = { query: '', scope: 'all', status: 'all', page: 1 };
+
+/** Match across fields so "billing overdue" can find "Overdue reminders" in the Billing app. */
+export function flowSearch(query: string) {
+  const terms = query.toLowerCase().trim().split(/\s+/);
+  return ({ flow, where }: { flow: FlowDefinition; where: string }) => {
+    const text = `${flow.name} ${flow.slug} ${where} ${flow.description ?? ''}`.toLowerCase();
+    return terms.every((term) => text.includes(term));
+  };
+}
+
 export interface TriggerSummary {
   /** What the cell says: "Form submitted · Support Ticket", "Form submitted + 2 more", "No trigger". */
   text: string;
@@ -32,19 +51,24 @@ export function triggerSummary(bindings: readonly FlowBinding[], formTitle: (for
 }
 
 /**
- * The newest run of each flow among the runs given (newest first, as the server sends them).
- * A run names its flow by id; an older row only by slug, which the first flow of that slug takes.
+ * The table and Recent runs must agree on which history a run opens. Slugs are unique
+ * only within their app or workspace. Never guess by slug when a known id is gone.
  */
-export function lastRunByFlow(runs: readonly FlowRunLog[], flows: readonly FlowDefinition[]): Map<string, FlowRunLog> {
-  const ids = new Set(flows.map((flow) => flow.id));
-  const bySlug = new Map<string, string>();
-  for (const flow of flows) if (!bySlug.has(flow.slug)) bySlug.set(flow.slug, flow.id);
-  const last = new Map<string, FlowRunLog>();
+export function indexFlowRuns(runs: readonly FlowRunLog[], flows: readonly FlowDefinition[]) {
+  const byId = new Map(flows.map((flow) => [flow.id, flow]));
+  const bySlug = new Map(flows.map((flow) => [`${flow.appId ?? ''}/${flow.slug}`, flow]));
+  const lastByFlow = new Map<string, FlowRunLog>();
+  const flowByRun = new Map<string, FlowDefinition>();
   for (const run of runs) {
-    const flowId = run.flowDefinitionId && ids.has(run.flowDefinitionId) ? run.flowDefinitionId : run.flow ? bySlug.get(run.flow) : undefined;
-    if (flowId && !last.has(flowId)) last.set(flowId, run);
+    const flow = run.flowDefinitionId
+      ? byId.get(run.flowDefinitionId)
+      : run.flow && bySlug.get(`${run.appId ?? ''}/${run.flow}`);
+    if (!flow) continue;
+    flowByRun.set(run.runId, flow);
+    // The server lists newest first.
+    if (!lastByFlow.has(flow.id)) lastByFlow.set(flow.id, run);
   }
-  return last;
+  return { lastByFlow, flowByRun };
 }
 
 /** Which rows a page of the list shows: `size` flows from the `page`th page (1-based, held in range). */

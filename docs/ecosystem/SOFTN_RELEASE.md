@@ -1,30 +1,29 @@
-# The Softn runtime comes from Softn's release
+# The SoftN runtime comes from SoftN's release
 
-FormLogic embeds four things Softn ships: the ZIPP browser engine
-(`formlogic/ui/vendor/zipp-wasm/`), the hosted app runtime
-(`formlogic/ui/public/hosted-runtime/`), the two embedded editors
-(`formlogic/ui/public/app-editors/`) and the native backend runtime
-(`formlogic/backend/resources/softn-native/`), plus the source of the vendored
-FormLogic adapter (`formlogic/ui/src/lib/softn/project.ts`). Since 15 September
-2026 these come from Softn's GitHub release, not from a Softn source build; the
-browser engine does too from Softn v0.0.15, and none of the four is in git.
+## Install and verify
 
-The engine follows releases, ZIPP to Softn to FormLogic: Softn takes it from a
-ZIPP release (its JavaScript and Python engine without torch: the `web-python-base`
-bundle from Softn v0.0.16 and ZIPP v0.0.21, the `javascript-python-base` module
-from Softn v0.0.23 and ZIPP v0.0.26; 7.39 MB at ZIPP v0.0.45, 7.38 MB at v0.0.42, 7.41 MB at v0.0.41, 6.28 MB at v0.0.35, 6.58 MB at v0.0.33, 7.34 MB at v0.0.32, 6.57 MB at v0.0.29,
-6.41 MB at v0.0.27, 6.52 MB at v0.0.22, 7.46 MB at v0.0.21; `web-python` before — checked against ZIPP's top-level
-`SHA256SUMS`, and a bundle against its own as well) and ships it in the
-archive as `zipp/`, with the ZIPP
-release it came from recorded in `softn-release.json` `zipp`. FormLogic names no
-ZIPP release anywhere: a Softn release built with a new ZIPP installs with no
-FormLogic commit. The server sandbox follows the same record: it is built, by
-CI every run or by `scripts/build-runtime.sh`, from the source of the ZIPP
-release that record names (`formlogic/runtime/README.md`), so the server and the
-browser run one ZIPP release. `scripts/engine-provenance-guard.mjs` (CI) fails if
-an engine or launcher binary, anything under `formlogic/ui/vendor/` or a
-`zipp_wasm*` file is ever tracked again, if a `Cargo.toml` pins a zipp.org source,
-or if anything under `.github/` but the sandbox action fetches ZIPP.
+Use the Node version in [`.node-version`](../../.node-version). Run the commands below from the repository root. The [compatibility manifest](compatibility-manifest.json) records **SoftN v0.0.61** and **ZIPP v0.0.50**. This example selects that SoftN release in Bash.
+
+```sh
+SOFTN_RELEASE=v0.0.61 node scripts/fetch-softn-release.mjs
+node scripts/fetch-softn-release.mjs --check
+node scripts/ecosystem-manifest.mjs --check
+```
+
+For the latest published release, leave `SOFTN_RELEASE` unset. The manifest describes a verified installation. It does not force the fetcher to install that version. For repeatable CI builds, [freeze the release once](#one-release-per-run).
+
+The fetch installs four main components and checks the vendored [FormLogic adapter](../../formlogic/ui/src/lib/softn/project.ts).
+
+| Component | Generated directory |
+|---|---|
+| SoftN's ZIPP engine | `formlogic/ui/vendor/zipp-wasm/` |
+| Hosted app runtime | `formlogic/ui/public/hosted-runtime/` |
+| Embedded editors | `formlogic/ui/public/app-editors/` |
+| Native backend modules and runners | `formlogic/backend/resources/softn-native/` |
+
+The [site's ZIPP](#the-sites-zipp-softn-v0038-on) under `formlogic/ui/vendor/zipp/` defaults to the engine in that release. The [server sandbox](../../formlogic/runtime/README.md#building) builds separately from the source of the site's ZIPP release. CI checks engine provenance with `scripts/engine-provenance-guard.mjs`.
+
+The optional **bot.computer v1.6.0** guide has its own [release record](../../formlogic/ui/src/lib/botRelease.json). The UI's development and build commands verify the SDK and fetch the two voice assets as needed. From the repository root, run `node scripts/fetch-bot-release.mjs` to prepare them and `node scripts/fetch-bot-release.mjs --check` to verify them offline. See the [developer setup](../../formlogic/README.md#5-hosted-app-runtime).
 
 ## How it works
 
@@ -78,7 +77,7 @@ regenerate it from a checkout of softn.com at that release and commit it:
 `SOFTN_REPO=/path/to/softn.com node scripts/softn-guide.mjs` (`--check`
 compares). It stops, naming the sentence, when SoftN has rewritten one of the
 few sentences about Studio's own tools that FormLogic replaces with its own.
-See [MCP.md](../MCP.md#softn-apps-over-mcp).
+See [Web apps over MCP](../MCP.md#web-apps-over-mcp).
 
 ## The engine
 
@@ -121,11 +120,11 @@ The expected identity is derived from the release, never from this tree:
 
 This proves consistency, not authenticity: checking the bytes against ZIPP's
 published `SHA256SUMS` is Softn's job (at install, and again online when it
-releases). FormLogic never fetches ZIPP's release assets. The one thing it takes
-from ZIPP directly is source: the server sandbox is compiled from ZIPP's
-repository at the commit this record names (the commit the verified bundle's
-`BUILD-INFO.txt` names), which `scripts/zipp-source.mjs` proves the checkout is,
-at the release's workspace version, before anything builds from it.
+releases). By default, FormLogic takes browser assets from the SoftN archive. An
+explicit `zipp-release.json` override uses SoftN's installer to fetch the site's
+chosen ZIPP release. For the server sandbox, `scripts/zipp-source.mjs` verifies
+the ZIPP source against the site's recorded commit and workspace version
+before building.
 
 ### ZIPP 0.0.26 on: plain modules
 
@@ -162,22 +161,9 @@ digest, and the digest of each file Softn took from it) and has no `rustc` or
 A release built on a zip-bundle ZIPP (Softn v0.0.22 and before) is checked as
 it always was.
 
-`zipp/` installs as `formlogic/ui/vendor/zipp-wasm/`, the path
-`zipp-host.ts` and `zipp-bytes.ts` import, so no source names a generated
-location. `check-hosted-runtime.mjs` and `check-app-editors.mjs` both run
-`checkZippTree` over it at prebuild; `check-hosted-runtime.mjs` also runs
-before `npm test` and `npm run typecheck:test`, so a fresh clone is told to
-fetch instead of failing on a missing module. `scripts/package-dist.mjs`
-checks it against `current.json` `zipp`, requires every engine the UI
-build emitted to be that release's, holds the server sandbox (both launchers
-and `backend/bin/runtime/SOURCE.json`) to the same record
-(`scripts/runtime-provenance.mjs check`; with `--release`, as `package.yml` runs
-it, only a sandbox one CI run built), and writes `zipp-licenses.txt` (the
-notices, then ZIPP's `LICENSE-APACHE`) and `engine-identity.json` (`zipp`, the
-Softn release tag and archive digest, and `serverSandbox`: the sandbox's ZIPP
-release, guest and launcher digests, and who built it) at the zip root. So
-packaging needs an installed Softn release: the sandbox check reads
-`current.json`, even where the browser engine came from a Softn checkout.
+The fetcher preserves the original `zipp/` tree under `formlogic/ui/vendor/zipp-wasm/` for runtime and editor verification. The worker and byte broker (`zipp-host.ts` and `zipp-bytes.ts`) read the site's copy under `formlogic/ui/vendor/zipp/`. Before a UI build, the checks verify the hosted runtime, editors and the selected site engine. The hosted runtime check also runs before `npm test` and `npm run typecheck:test`.
+
+`scripts/package-dist.mjs` checks the SoftN trees against the installed release record and the UI and server sandbox against the site's ZIPP selection. Packaging requires both server launchers and `formlogic/backend/bin/runtime/SOURCE.json`. Release mode also verifies that the sandbox came from one CI run. The zip includes `zipp-licenses.txt` and `engine-identity.json` with the release and sandbox provenance. Packaging requires an installed SoftN release even when the browser engine came from a sibling checkout.
 
 In the browser, form expressions, calculated fields, validation and app logic
 run in a dedicated worker; each evaluation gets a fresh `Engine`, the canonical
@@ -199,6 +185,7 @@ coexist with a cached older one. Useful checks from `formlogic/ui`:
 ```sh
 npx vitest run src/lib/formlogic/corpusParity.test.ts src/lib/formlogic/zipp-bytes.test.ts src/lib/formlogic/engine.test.ts src/components/studio/HostedAppFrame.test.tsx
 npm run test:hosted-runtime
+npx playwright install chromium
 npm run test:zipp-sharing
 ```
 
@@ -376,14 +363,17 @@ scripts install the latest release and the check stays compatibility-only.
 
 The CI workflow also accepts `oaiy-cli-release`. The script parity job
 installs that CLI and runs the JavaScript and Python test cases against it.
-Choose a SoftN release and an OAIY CLI built with the same ZIPP release.
-For example, SoftN `v0.0.54` and OAIY `v0.1.22` both use ZIPP `v0.0.42`.
+Choose an OAIY CLI built with the site's ZIPP release. For SoftN `v0.0.61`
+without a site override, look for `engine.release` equal to `v0.0.50` in
+the CLI's `oaiy-cli.json`.
 Leaving either input blank selects that project's latest published release.
 When the projects adopt a new engine at different times, the job reports
 the two engine versions so you can choose a matching pair.
 
-For a local check, install the SoftN release, set `OAIY_CLI` to the absolute
-path of the packaged `oaiy.mjs`, and run
+For a local check, install SoftN and the UI dependencies. From the repository
+root, `node scripts/fetch-oaiy-cli.mjs` installs the CLI under
+`.runtime-source/oaiy-cli/cli/`. Set `OAIY_CLI_RELEASE` to choose a release.
+Set `OAIY_CLI` to the absolute path of the packaged `oaiy.mjs` and run
 `npx vitest run src/lib/formlogic/oaiyScriptParity.test.ts` from
 `formlogic/ui`. Keep the package's `oaiy-cli.json` beside the executable.
 Results are written to `test-results/parity/` at the repository root.

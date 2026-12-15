@@ -1,6 +1,6 @@
 // What the list of flows says in its "Starts on" and "Last run" columns, and which rows a page holds.
 import { describe, expect, it } from 'vitest';
-import { lastRunByFlow, pageOf, triggerSummary } from './flowListFacts';
+import { flowSearch, indexFlowRuns, pageOf, triggerSummary } from './flowListFacts';
 import type { FlowBinding, FlowDefinition, FlowRunLog } from '../../types/flows';
 
 const binding = (over: Partial<FlowBinding>) => ({ id: 'b', event: 'form.submitted', formId: null, enabled: true, ...over }) as unknown as FlowBinding;
@@ -32,13 +32,37 @@ describe('triggerSummary', () => {
   });
 });
 
-describe('lastRunByFlow', () => {
+describe('flowSearch', () => {
+  it('allows mixed case, extra spaces and terms across the app name, slug, name and description', () => {
+    const row = { flow: { ...flow('a', 'billing-02'), name: 'Payment reminder', description: 'Overdue accounts' }, where: 'Customer hub' };
+    expect(flowSearch('  hub   REMIND  overdue   -02 ')(row)).toBe(true);
+    expect(flowSearch('hub renewal')(row)).toBe(false);
+    expect(flowSearch(' ')(row)).toBe(true);
+  });
+});
+
+describe('indexFlowRuns', () => {
   it('keeps the newest run of each flow, by id or else by slug, and leaves out runs of flows not listed', () => {
-    const last = lastRunByFlow(
+    const { lastByFlow, flowByRun } = indexFlowRuns(
       [run('r3', { flowDefinitionId: 'a' }), run('r2', { flow: 'b-slug' }), run('r1', { flowDefinitionId: 'a' }), run('r0', { flowDefinitionId: 'deleted', flow: 'gone' })],
       [flow('a'), flow('b', 'b-slug')],
     );
-    expect([...last].map(([id, r]) => [id, r.runId])).toEqual([['a', 'r3'], ['b', 'r2']]);
+    expect([...lastByFlow].map(([id, r]) => [id, r.runId])).toEqual([['a', 'r3'], ['b', 'r2']]);
+    expect(flowByRun.get('r1')?.id).toBe('a');
+  });
+
+  it('matches legacy slugs within each app and workspace without redirecting runs of deleted flows', () => {
+    const workspace = { ...flow('a', 'greet'), appId: null };
+    const app = { ...flow('b', 'greet'), appId: 'shop' };
+    const { lastByFlow, flowByRun } = indexFlowRuns([
+      run('deleted', { appId: 'shop', flowDefinitionId: 'old', flow: 'greet' }),
+      run('other', { appId: 'other', flow: 'greet' }),
+      run('app', { appId: 'shop', flow: 'greet' }),
+      run('workspace', { appId: null, flow: 'greet' }),
+    ], [workspace, app]);
+    expect([...flowByRun]).toEqual([['app', app], ['workspace', workspace]]);
+    expect(lastByFlow.get('a')?.runId).toBe('workspace');
+    expect(lastByFlow.get('b')?.runId).toBe('app');
   });
 });
 

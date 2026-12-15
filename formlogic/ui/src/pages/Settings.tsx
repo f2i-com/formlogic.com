@@ -49,6 +49,9 @@ import {
   Sun,
   Moon,
   Search,
+  ChevronRight,
+  ArrowRight,
+  Cloud,
   type LucideIcon,
 } from 'lucide-react';
 import { useUIStore, type ThemeColor } from '../stores/uiStore';
@@ -141,31 +144,95 @@ function SettingsSearch({ isDemo }: { isDemo: boolean }) {
     if (isDemo && NOT_IN_THE_DEMO.includes(id)) return false;
     const keywords = [section.label, PANEL_LABELS[id], id, SEARCH_TERMS[id]].join(' ').toLowerCase();
     return words.every(word => keywords.includes(word));
-  }).map(id => ({ id, group: section.label, label: PANEL_LABELS[id] }))) : [];
+  }).map(id => ({ to: '#' + id, group: section.label, label: PANEL_LABELS[id], focusSetting: id }))) : [];
+  if (!isDemo && words.length && words.every(word => 'account cloud billing payments plan usage'.includes(word))) {
+    matches.push({ to: '/billing', group: 'Account', label: 'Cloud & billing', focusSetting: '' });
+  }
   const close = () => setQuery('');
   return (
-    <form role="search" aria-label="Account settings" className="relative my-2 w-full sm:w-60"
+    <form role="search" aria-label="Account settings" className="relative my-2 w-full"
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
       onKeyDown={event => {
         if (event.key === 'Escape' && query) { event.preventDefault(); close(); input.current?.focus(); }
+        if (!matches.length || event.nativeEvent.isComposing || !['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        const items = [input.current, ...event.currentTarget.querySelectorAll('a')];
+        const index = items.findIndex(item => item === event.target);
+        items[(index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
       }}
       onSubmit={event => {
         event.preventDefault();
-        if (matches[0]) { navigate({ hash: '#' + matches[0].id }, { state: { focusSetting: matches[0].id } }); close(); }
+        if (matches[0]) {
+          const { to, focusSetting } = matches[0];
+          navigate(to, { state: focusSetting ? { focusSetting } : undefined });
+          close();
+        }
       }}>
-      <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+      <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
       <input ref={input} type="search" value={query} onChange={e => setQuery(e.target.value)} aria-label="Find a setting"
-        placeholder="Find a setting" autoComplete="off" className="min-h-11 w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-gray-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-primary-500 sm:min-h-9 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+        placeholder="Find a setting" autoComplete="off" className="min-h-11 w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-base text-gray-900 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-primary-500 sm:min-h-9 sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400" />
       {words.length > 0 && <div className="absolute inset-x-0 top-full z-50 mt-1 max-h-[min(52dvh,22rem)] overflow-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900">
         <span role="status" className={matches.length ? 'sr-only' : 'block p-2 text-sm text-slate-600 dark:text-slate-300'}>
           {matches.length ? matches.length + (matches.length === 1 ? ' setting found.' : ' settings found.') : 'No matching settings.'}
         </span>
-        {matches.map(item => <Link key={item.id} to={{ hash: '#' + item.id }} state={{ focusSetting: item.id }} onClick={close}
-          className="flex min-h-11 items-center justify-between gap-3 rounded-md px-2 text-sm text-slate-900 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-slate-100 dark:hover:bg-primary-950/40">
-          {item.label}<span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{item.group}</span>
+        {!matches.length && <p className="px-2 pb-2 text-xs leading-5 text-slate-600 dark:text-slate-400">Try “email”, “theme” or “API keys”.</p>}
+        {matches.map(item => <Link key={item.to} to={item.to} state={item.focusSetting ? { focusSetting: item.focusSetting } : undefined} onClick={close}
+          className="flex min-h-11 items-center justify-between gap-3 rounded-md px-2 text-sm text-slate-900 hover:bg-primary-50 focus-visible:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-slate-100 dark:hover:bg-slate-800 dark:focus-visible:bg-slate-800">
+          {item.label}<span className="shrink-0 text-xs text-slate-600 dark:text-slate-400">{item.group}</span>
         </Link>)}
       </div>}
     </form>
+  );
+}
+
+function AccountShortcuts() {
+  const links = [
+    { to: '#security', label: 'Change password', icon: Lock },
+    { to: '#two-factor', label: 'Two-factor authentication', icon: ShieldCheck },
+    { to: '#backup', label: 'Backup & restore', icon: Archive },
+    { to: '/billing', label: 'Cloud & billing', icon: Cloud },
+  ];
+  return (
+    <Panel title="Account shortcuts" className="pb-2 @3xl/settings:px-5 [&_h2]:text-base">
+      <nav aria-label="Account shortcuts" className="-mx-2">
+        {links.map(({ to, label, icon: Icon }) => (
+          <Link key={to} to={to} className="group flex min-h-12 items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-gray-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-slate-200 dark:hover:bg-slate-800">
+            <Icon className="size-4 shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
+            {label}
+            <ChevronRight className="ml-auto size-4 shrink-0 text-slate-400 group-hover:text-primary-600 dark:group-hover:text-primary-300" aria-hidden="true" />
+          </Link>
+        ))}
+      </nav>
+    </Panel>
+  );
+}
+
+/** A miniature workspace shows both choices in the active accent. */
+function DisplayMode({ mode, selected }: { mode: 'light' | 'dark'; selected: boolean }) {
+  const light = mode === 'light';
+  const Icon = light ? Sun : Moon;
+  return (
+    <button type="button" aria-pressed={selected} onClick={() => useUIStore.getState().setTheme(mode)}
+      className="cursor-pointer rounded-xl border border-gray-200 p-2 text-sm font-medium text-gray-700 hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-primary-500 aria-pressed:border-primary-500 aria-pressed:bg-primary-500/5 aria-pressed:ring-1 aria-pressed:ring-primary-500/40 dark:border-slate-700 dark:text-slate-200 dark:hover:border-primary-400 dark:aria-pressed:border-primary-400">
+      <span aria-hidden="true" className={cn('flex h-16 overflow-hidden rounded-md border', light ? 'border-slate-200 bg-slate-50' : 'border-slate-700 bg-slate-950')}>
+        <span className={cn('flex w-1/4 flex-col gap-2 p-1.5', light ? 'bg-white' : 'bg-slate-800')}>
+          <span className="h-2 w-2 rounded-sm bg-primary-500" />
+          <span className="h-1 rounded-full bg-primary-500/80" />
+          <span className="h-1 rounded-full bg-slate-400/40" />
+        </span>
+        <span className="flex flex-1 flex-col gap-2 p-2">
+          <span className="flex items-center justify-between">
+            <span className="h-1 w-1/2 rounded-full bg-slate-400/60" />
+            <span className="h-2 w-1/4 rounded-sm bg-primary-500" />
+          </span>
+          <span className={cn('flex-1 rounded-sm border', light ? 'border-slate-200 bg-white' : 'border-slate-700 bg-slate-800')} />
+        </span>
+      </span>
+      <span className="mt-2 flex items-center gap-1.5 px-1">
+        <Icon className="size-4" aria-hidden="true" />{light ? 'Light' : 'Dark'}
+        {selected && <Check className="ml-auto size-4 text-primary-700 dark:text-primary-300" aria-hidden="true" />}
+      </span>
+    </button>
   );
 }
 
@@ -269,10 +336,12 @@ export function Settings() {
 
   // Profile form state
   const [name, setName] = useState(user?.name || '');
+  const nameInput = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState(user?.email || '');
   const [timezone, setTimezone] = useState(user?.timezone || '');
   const [profilePassword, setProfilePassword] = useState('');
   const hasProfileChanges = name !== (user?.name || '') || email !== (user?.email || '') || timezone !== (user?.timezone || '');
+  const initials = (user?.name?.trim() || user?.email.split('@')[0] || '').split(/\s+/).slice(0, 2).map(word => Array.from(word)[0]).join('').toUpperCase();
   const now = useCurrentTime(15_000);
 
   // Theme
@@ -323,14 +392,16 @@ export function Settings() {
   const isAnsweringAi = (conn: DesktopConnection) => !!conn.aiPolledAt && now - parseServerDate(conn.aiPolledAt).getTime() < 90_000;
 
   // Update form when user changes
+  const resetProfile = () => {
+    setName(user?.name || '');
+    setEmail(user?.email || '');
+    setTimezone(user?.timezone || '');
+    setProfilePassword('');
+  };
   const [profileUser, setProfileUser] = useState(user);
   if (profileUser !== user) {
     setProfileUser(user);
-    if (user) {
-      setName(user.name || '');
-      setEmail(user.email || '');
-      setTimezone(user.timezone || '');
-    }
+    resetProfile();
   }
 
   const emailChanged = email.trim().toLowerCase() !== (user?.email || '').toLowerCase();
@@ -686,18 +757,22 @@ export function Settings() {
           and fill its width: one column on a phone, two on a laptop, three on a wide screen. */}
       <PageBody className="@container/settings">
         <div data-bot-showcase="settings-sections">
-        <SectionNav label="Settings sections" current={section.id} end={<div data-bot-showcase="settings-search"><SettingsSearch isDemo={isDemo} /></div>}
+        <SectionNav label="Settings sections" current={section.id} className="@max-2xl/settings:[&_nav]:flex-wrap @max-2xl/settings:[&_nav]:grow @max-2xl/settings:[&_nav>a]:grow @max-2xl/settings:[&_nav>a]:justify-center @max-2xl/settings:[&_nav>a]:px-2 @max-2xl/settings:[&_nav>a>svg]:hidden"
+          end={<div className="w-full @4xl/settings:w-64" data-bot-showcase="settings-search"><SettingsSearch isDemo={isDemo} /></div>}
           // A section adds a step to the history, as an app page's sections do: Back returns to
           // the one before. (The links to a panel inside a section replace the step they are on.)
           items={SECTIONS.map(({ id, label, icon, panels }) => ({ value: id, label, icon, to: { hash: `#${panels[0]}` } }))} />
         </div>
 
         <Section {...sectionProps('account')}>
-          <div className={PANEL_COLUMNS}>
-            <Panel id="profile" className={SECTION_TOP} title="Profile" icon={<User className="h-4 w-4" />}>
-              <div className="space-y-3">
+          <div className="grid items-start gap-4 @3xl/settings:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] @5xl/settings:gap-5">
+            <Panel id="profile" className={cn(SECTION_TOP, '@3xl/settings:p-6 [&_h2]:gap-3 [&_h2]:text-lg')}
+              title="Profile" icon={<span className="flex size-10 items-center justify-center rounded-full bg-primary-100 text-sm font-semibold text-primary-800 dark:bg-primary-500/20 dark:text-primary-200">{initials || <User className="size-5" />}</span>}>
+              <div className="space-y-4">
                 <Input
+                  ref={nameInput}
                   label="Name"
+                  autoComplete="name"
                   placeholder="Your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -705,10 +780,14 @@ export function Settings() {
                 />
                 <Input
                   label="Email"
+                  autoComplete="email"
                   type="email"
                   placeholder="your@email.com"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (e.target.value.trim().toLowerCase() === user?.email.toLowerCase()) setProfilePassword('');
+                  }}
                   disabled={isSavingProfile}
                 />
                 {emailChanged && (
@@ -731,9 +810,9 @@ export function Settings() {
                     emptyLabel="Use app timezone"
                     className={SELECT}
                   />
-                  <p className={cn('mt-1', HELP)}>Record times (call logs, submissions) show in this zone across every app you use. Leave unset to follow each app's own timezone.</p>
+                  <p className={cn('mt-1.5', HELP)}>Choose a timezone for calls and submissions across your apps, or keep each app’s local time.</p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 border-t border-gray-100 pt-3 dark:border-white/[0.06]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-gray-100 pt-4 dark:border-white/[0.06]">
                   <Button
                     className="max-sm:min-h-11"
                     onClick={handleSaveProfile}
@@ -742,36 +821,38 @@ export function Settings() {
                   >
                     Save profile
                   </Button>
-                  <p role="status" className="text-xs text-gray-500 dark:text-slate-400">{hasProfileChanges ? 'You have unsaved profile changes.' : 'Your profile is up to date.'}</p>
+                  {hasProfileChanges && <Button variant="ghost" disabled={isSavingProfile} onClick={() => { resetProfile(); nameInput.current?.focus(); }}>Discard changes</Button>}
+                  <p role="status" className={cn('flex items-center gap-1.5 text-xs leading-5', hasProfileChanges ? 'text-amber-800 dark:text-amber-300' : 'text-gray-500 dark:text-slate-400')}>
+                    {!hasProfileChanges && <Check className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />}
+                    {hasProfileChanges ? 'You have unsaved profile changes.' : 'Your profile is up to date.'}
+                  </p>
                 </div>
               </div>
             </Panel>
 
-            <Panel id="notifications" title="Notifications" icon={<Bell className="h-4 w-4" />}>
-              <p className="text-sm leading-6 text-gray-600 dark:text-slate-300">
-                Response emails are set per form, so they live with the form itself. Open{' '}
-                <Link to="/forms" className={TEXT_LINK}>Forms</Link>,
-                pick a form, then{' '}
-                <span className="font-medium text-gray-900 dark:text-white">Settings → Notifications</span>{' '}
-                to choose who gets an email when someone replies.
-              </p>
-            </Panel>
+            <div className="grid min-w-0 gap-4 @5xl/settings:gap-5">
+              {!isDemo && <AccountShortcuts />}
+              <Panel id="notifications" title="Notifications" icon={<Bell className="size-5" />} className="pb-2 @3xl/settings:px-5 [&_h2]:text-base">
+                <p className="text-sm leading-6 text-gray-600 dark:text-slate-300">
+                  To choose who gets email when someone responds, open a form and go to{' '}
+                  <span className="font-medium text-gray-900 dark:text-white">Settings → Notifications</span>.
+                </p>
+                <Link to="/forms" className={cn(TEXT_LINK, 'mt-1 inline-flex min-h-11 items-center gap-2 rounded-md text-sm')}>Open Forms <ArrowRight className="size-4" aria-hidden="true" /></Link>
+              </Panel>
+            </div>
           </div>
         </Section>
 
         <Section {...sectionProps('workspace')}>
-          <div className={PANEL_COLUMNS}>
+          <div className="grid min-w-0 grid-cols-1 items-start gap-4 @5xl/settings:grid-cols-2 @5xl/settings:grid-rows-[auto_1fr]">
             <Panel id="appearance" className={SECTION_TOP} title="Appearance" icon={<Palette className="h-4 w-4" />} description="Saved automatically in this browser.">
               {/* The swatches follow the panel's width, which is a column's, not the screen's. */}
               <div className="@container space-y-4">
                 <div>
                   <p className="text-sm font-medium text-gray-700 dark:text-slate-300">Display mode</p>
                   <div className="mt-2 grid grid-cols-2 gap-2" role="group" aria-label="Display mode">
-                    {([{ id: 'light', label: 'Light', icon: Sun }, { id: 'dark', label: 'Dark', icon: Moon }] as const).map(mode => (
-                      <button key={mode.id} type="button" aria-pressed={currentTheme === mode.id} onClick={() => useUIStore.getState().setTheme(mode.id)} className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-primary-500 ${currentTheme === mode.id ? 'border-primary-400 bg-primary-50 text-primary-700 dark:border-primary-500/50 dark:bg-primary-500/10 dark:text-primary-300' : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600'}`}>
-                        <mode.icon className="h-4 w-4" aria-hidden="true" />{mode.label}
-                      </button>
-                    ))}
+                    <DisplayMode mode="light" selected={currentTheme === 'light'} />
+                    <DisplayMode mode="dark" selected={currentTheme === 'dark'} />
                   </div>
                 </div>
 
@@ -821,7 +902,7 @@ export function Settings() {
               </div>
             </Panel>
 
-            <div data-bot-showcase="settings-guide">
+            <div data-bot-showcase="settings-guide" className="min-w-0 @5xl/settings:col-start-2 @5xl/settings:row-span-2 @5xl/settings:row-start-1">
             <Panel id="interactive-guide" title="Interactive guide (bot.computer)" icon={<Bot className="h-4 w-4" />} description="Optional speaking 2D/3D walkthrough companion saved in this browser.">
               <BotGuideSettingsPanel />
             </Panel>

@@ -12,25 +12,52 @@ The Aokie phone-bridge plugin lives in its own repository
 (byte-identical copies exist in both repos; changing a contract is a
 coordinated two-repo PR set, enforced by tests on each side).
 
-## Gates (all enforced by CI; run them before pushing)
+## Prepare a source checkout
 
-Backend (`formlogic/backend`):
+Follow the [developer setup](formlogic/README.md#prerequisites) for PHP, MySQL and the server sandbox. Use Node **24.19.0** from [`.node-version`](.node-version). From the repository root, install the dependencies and generated assets before testing.
 
 ```bash
-composer test        # PHPUnit (unit + DB integration)
-composer analyse     # phpstan level 3 — the clean baseline; do not weaken phpstan.neon
+(cd formlogic/backend && composer install)
+(cd formlogic/ui && npm ci)
+SOFTN_RELEASE=v0.0.61 node scripts/fetch-softn-release.mjs
+node scripts/fetch-softn-release.mjs --check
+node scripts/fetch-bot-release.mjs
+node scripts/fetch-bot-release.mjs --check
+```
+
+That SoftN release supplies ZIPP **v0.0.50**. Omit `SOFTN_RELEASE` to test the latest published version. The [SoftN release guide](docs/ecosystem/SOFTN_RELEASE.md) explains how CI freezes one release for a run. The optional guide's [bot.computer v1.6.0 assets](formlogic/ui/src/lib/botRelease.json) are verified automatically by `npm run dev` and `npm run build`. Both fetchers support offline verification with `--check`.
+
+## Checks before pushing
+
+[CI](.github/workflows/ci.yml) runs on manual dispatch. Run the relevant checks locally before pushing.
+
+### Backend
+
+Run these checks in `formlogic/backend/`. Use a disposable MySQL database for integration tests. Install the [server sandbox](formlogic/runtime/README.md#building) and set `FORMLOGIC_NODE_BIN` to the absolute path of Node for native runtime coverage.
+
+```bash
+composer test
+composer analyse     # PHPStan level 3
 composer audit
 ```
 
-Frontend (`formlogic/ui`):
+### Frontend
+
+Run these checks in `formlogic/ui/`. Check the committed script profile before the build regenerates it.
 
 ```bash
-npm run lint && npm test && npm run build
+npm run lint
+npm test
+npm run typecheck:test
+npm run test:script-profile
+npm run build
 npx playwright install chromium
+npm run test:zipp-sharing
 npm run test:ui
+node scripts/check-bundle-budget.mjs
 node scripts/check-pack-screens.mjs
 node scripts/check-security-invariants.mjs
-npm audit
+npm audit --audit-level=high
 ```
 
 The web UI and native client lockfiles pin the reviewed
@@ -43,12 +70,9 @@ Workbox Build uses an override for `glob@14.0.6` to pick up the cancellation
 fix. Remove the override once Workbox accepts the patched major itself.
 [Glob advisory](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)
 
-The UI checks start a local preview of the production build on port 4173.
-They cover desktop and mobile navigation, the marketplace and the voice guide.
+The responsive checks start an isolated production preview at `http://127.0.0.1:4173`. They cover desktop and mobile navigation, App Studio, forms, automations, account and admin pages, public docs, the marketplace and the voice guide.
 
-End-to-end golden paths (`formlogic/ui`, needs the local stack):
-`npx playwright test`. The release pipeline (`package.yml`) hard-requires the
-full gate set plus the e2e suite on the exact tagged SHA.
+The [full Playwright suite](formlogic/README.md#end-to-end-playwright) uses a running local stack and system Chrome. Run `npm run test:e2e` in `formlogic/ui/` with `E2E_BASE_URL` and `E2E_API_URL` set to the test deployment. The [package workflow](.github/workflows/package.yml) verifies the selected commit before producing a release.
 
 ## Ground rules
 

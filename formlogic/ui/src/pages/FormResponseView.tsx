@@ -3,11 +3,13 @@
 // tags, plus the related-records grids — and edits inline. Route:
 // /responses/:formId/:responseId (owner-scoped; local-storage forms supported).
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { CalendarDays, Check, ChevronLeft, ChevronRight, CircleDot, Edit2, Lock, RefreshCw, Timer, Trash2, User, X } from 'lucide-react';
+import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
+import { ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Copy, Edit2, ListChecks, Lock, RefreshCw, Trash2, X } from 'lucide-react';
 import { Header } from '../components/layout/Header';
 import { PageBody } from '../components/layout/PageBody';
-import { PageHeader } from '../components/ui/PageHeader';
+import { formatDuration, hasAnswer } from '../components/responses/responseStats';
+import { useResponseWorkspace } from '../components/responses/useResponseWorkspace';
+import { FieldSearch } from '../components/responses/FieldSearch';
 import { Panel } from '../components/ui/Panel';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
@@ -31,7 +33,7 @@ import { api } from '../lib/api';
 import { deferEffect } from '../lib/deferredEffect';
 import { isDemoLocalId } from '../lib/demoLocal';
 import { toast } from '../stores/toastStore';
-import { cn, statusBadgeVariant, formatStatusLabel } from '../lib/utils';
+import { cn, copyToClipboard, statusBadgeVariant, formatStatusLabel } from '../lib/utils';
 import { useAccountTimezone, formatDateTimeInZone } from '../lib/timezone';
 import { describeUserAgent, primaryLanguage } from '../lib/userAgent';
 import { useDecryptedResponses, useResetOnVaultGenerationChange, CORRUPT_ROW_CODE } from '../lib/crypto/useDecryptedResponses';
@@ -42,6 +44,7 @@ interface RecordData {
   id: string;
   answers: Record<string, unknown>;
   submittedAt: string;
+  completionTime?: number;
   status?: string;
   tags?: string[];
   computed?: Record<string, unknown>;
@@ -62,18 +65,15 @@ function recordTitle(form: Form | null, answers: Record<string, unknown> | null 
   for (const f of form?.fields ?? []) {
     if (!['short_text', 'email', 'phone', 'url', 'dropdown', 'number'].includes(f.type)) continue;
     const v = safeAnswers[f.id];
-    if (v != null && v !== '' && typeof v !== 'object') return String(v);
+    if (!hasAnswer(v) || typeof v === 'object') continue;
+    if (/^(first|given) name$/i.test(f.label?.trim() ?? '')) {
+      const family = form?.fields.find(field => /^(last name|family name|surname)$/i.test(field.label?.trim() ?? ''));
+      const last = family && safeAnswers[family.id];
+      if (typeof last === 'string' && last.trim()) return `${v} ${last.trim()}`;
+    }
+    return formatValue(v, f.type, f.properties?.options);
   }
   return 'Record';
-}
-
-// completionTime is stored in MILLISECONDS (Date.now() - startTime) — every other
-// surface divides by 1000 before display.
-function formatDuration(ms: number): string {
-  const seconds = ms / 1000;
-  if (!seconds || seconds <= 0) return '—';
-  if (seconds < 60) return `${Math.round(seconds)}s`;
-  return `${Math.floor(seconds / 60)}m ${Math.round(seconds % 60)}s`;
 }
 
 function FormResponseView() {
@@ -94,6 +94,12 @@ function FormResponseView() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
+  const { view: { hideEmpty }, change } = useResponseWorkspace();
+  const [changingStatus, setChangingStatus] = useState(false);
+  useEffect(() => {
+    if (location.state?.fromList && responseId) change({ recordId: responseId });
+  }, [change, location.state, responseId]);
+  const [fieldQuery, setFieldQuery] = useState('');
   const [draft, setDraft] = useState<Record<string, unknown>>({});
   const [saving, setSaving] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
@@ -113,7 +119,7 @@ function FormResponseView() {
           if (cancelled) return;
           if (!fr.data?.form) { setLoadError(fr.error || 'Form not found'); return; }
           if (!rr.data?.response) { setLoadError(rr.error || 'Record not found'); return; }
-          const raw = rr.data.response as unknown as RecordData & { completionTime?: number };
+          const raw = rr.data.response as unknown as RecordData;
           setForm(fr.data.form);
           setRecord(raw);
         } else {
@@ -165,6 +171,7 @@ function FormResponseView() {
     if (!viewRecord || privateEditBlocked) return;
     const safeAnswers = viewRecord.answers && typeof viewRecord.answers === 'object' && !Array.isArray(viewRecord.answers) ? viewRecord.answers : {};
     setDraft({ ...safeAnswers });
+    setFieldQuery('');
     setEditing(true);
   }, [viewRecord, privateEditBlocked]);
 
@@ -219,17 +226,21 @@ function FormResponseView() {
   }, [formId, record, draft, storageMode, updateLocalResponse, isPrivateRecord, decRow, vaultLocked, decrypted.decrypting]);
 
   const changeStatus = useCallback(async (newStatus: string) => {
-    if (!formId || !record) return;
+    if (!formId || !record || changingStatus || storageMode !== 'api') return;
     const prevStatus = record.status ?? 'submitted';
+    if (prevStatus === newStatus) return;
+    setChangingStatus(true);
     setRecord((prev) => (prev ? { ...prev, status: newStatus } : prev));
-    if (storageMode === 'api') {
+    try {
       const result = await api.updateResponse(formId, record.id, { status: newStatus } as Parameters<typeof api.updateResponse>[2]);
-      if (result.error) {
-        toast.error('Failed to update status', result.error);
-        setRecord((prev) => (prev ? { ...prev, status: prevStatus } : prev));
-      }
+      if (result.error) throw new Error(result.error);
+    } catch (error) {
+      toast.error('Failed to update status', error instanceof Error ? error.message : 'Please try again.');
+      setRecord(prev => prev && { ...prev, status: prevStatus });
+    } finally {
+      setChangingStatus(false);
     }
-  }, [formId, record, storageMode]);
+  }, [formId, record, storageMode, changingStatus]);
 
   const recompute = useCallback(async () => {
     if (!formId || !record) return;
@@ -255,13 +266,14 @@ function FormResponseView() {
         deleteLocalResponse(record.id);
       }
       toast.success('Record deleted', 'The record has been removed');
-      navigate(`/responses/${formId}`);
+      if (location.state?.fromList) navigate(-1);
+      else navigate(`/responses/${formId}`, { replace: true });
     } catch {
       toast.error('Failed to delete', 'An error occurred');
     } finally {
       setDeleting(false);
     }
-  }, [formId, record, storageMode, deleteLocalResponse, navigate]);
+  }, [formId, record, storageMode, deleteLocalResponse, navigate, location.state]);
 
   // Stable callbacks for the related-records panel — inline closures would give it a
   // new identity every render and force it to refetch (formId/responseId are fixed for
@@ -277,7 +289,7 @@ function FormResponseView() {
   const allowDelete = useCallback(() => true, []);
 
   const fields = (form?.fields ?? []).filter((f) => !['welcome_screen', 'thank_you', 'statement', 'section'].includes(f.type));
-  const completionTime = record?.metadata?.completionTime ?? 0;
+  const completionTime = record?.metadata?.completionTime ?? record?.completionTime;
 
   // The responses a list handed over when it opened this one (router state `responseIds`, in
   // the list's own order): with them the page can step to the one before and the one after.
@@ -289,9 +301,22 @@ function FormResponseView() {
   const step = (to: number) => navigate(`/responses/${formId}/${siblings[to]}`, { replace: true, state: location.state });
 
   const shown = viewRecord ?? record;
-  const title = !record ? 'Record' : isPrivateRecord && vaultLocked ? 'Encrypted record' : recordTitle(form, (shown ?? record).answers);
+  const title = !record ? 'Record' : privateEditBlocked ? 'Encrypted record' : recordTitle(form, shown?.answers);
+  const answered = fields.filter(field => {
+    if (!shown || privateEditBlocked) return false;
+    if (field.type === 'linked_record' && asResolvedList(shown._resolved?.[field.id]).length) return true;
+    return hasAnswer(shown.answers?.[field.id]);
+  });
+  const canFilter = !editing && !privateEditBlocked && answered.length > 0 && answered.length < fields.length;
+  const canSearch = !editing && !privateEditBlocked && fields.length > 6;
+  const query = canSearch ? fieldQuery.trim().toLowerCase() : '';
+  const candidates = canFilter && hideEmpty ? answered : fields;
+  const visibleFields = !query ? candidates : candidates.filter(field => {
+    const labels = asResolvedList(shown?._resolved?.[field.id]).map(link => link.display);
+    const answer = formatValue(shown?.answers?.[field.id], field.type, field.properties?.options, displayTz);
+    return [field.label, answer, ...labels].join(' ').toLowerCase().includes(query);
+  });
   const status = record?.status || 'submitted';
-  // The record's facts, as the strip of facts over the list of responses (FormResponses).
   const submittedBy = record?.metadata?.submittedByUserId
     ? (authUser?.id === record.metadata.submittedByUserId
       ? (authUser?.name || authUser?.email || 'You')
@@ -299,8 +324,8 @@ function FormResponseView() {
     : null;
   // One answer, or one detail, as a row: its name beside its value where the box has room
   // for two columns, over it where it does not.
-  const ROW = 'grid gap-x-4 gap-y-0.5 border-b border-gray-100 py-2 last:border-b-0 last:pb-0 first:pt-0 dark:border-slate-800';
-  const ROW_NAME = 'min-w-0 text-[13px] font-medium leading-5 text-gray-500 [overflow-wrap:anywhere] dark:text-slate-400';
+  const ROW = 'grid gap-x-4 gap-y-1 border-b border-gray-100 py-2.5 last:border-b-0 last:pb-0 first:pt-0 dark:border-slate-800';
+  const ROW_NAME = 'min-w-0 text-[13px] font-medium leading-5 text-gray-600 [overflow-wrap:anywhere] dark:text-slate-400';
 
   return (
     <div className="min-h-screen transition-colors">
@@ -330,13 +355,12 @@ function FormResponseView() {
                       <span className="ml-2 hidden @3xl/header:inline">Re-run logic</span>
                     </Button>
                   )}
-                  <Button variant="outline" size="sm" onClick={startEdit} disabled={privateEditBlocked} title={vaultLocked ? 'Unlock your vault to edit' : isPrivateRecord && decrypted.decrypting ? 'Decrypting record…' : decRow?._decryptError ? 'This record could not be decrypted' : 'Edit'}>
+                  <Button size="sm" aria-label="Edit record" onClick={startEdit} disabled={privateEditBlocked} title={vaultLocked ? 'Unlock your vault to edit' : isPrivateRecord && decrypted.decrypting ? 'Decrypting record…' : decRow?._decryptError ? 'This record could not be decrypted' : 'Edit'}>
                     <Edit2 className="h-4 w-4" />
                     <span className="ml-2 hidden @2xl/header:inline">Edit</span>
                   </Button>
-                  <Button variant="outline" size="sm" onClick={() => setShowDelete(true)} title="Delete" className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10">
+                  <Button variant="ghost" size="sm" onClick={() => setShowDelete(true)} aria-label="Delete record" title="Delete" className="hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-500/10 dark:hover:text-red-300">
                     <Trash2 className="h-4 w-4" />
-                    <span className="ml-2 hidden @2xl/header:inline">Delete</span>
                   </Button>
                 </>
               )}
@@ -351,31 +375,29 @@ function FormResponseView() {
             another record via a linked chip or related row, Analytics, a dashboard…),
             falling back to this form's records list on a direct load. A separate quiet
             link always offers the list, since "back" may lead somewhere else entirely. */}
-        <PageHeader
-          title={loading ? 'Record' : title}
-          subtitle={
-            <button
-              type="button"
-              onClick={() => navigate(`/responses/${formId}`)}
-              className="max-w-full cursor-pointer truncate rounded text-left align-top transition-colors hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:text-white max-sm:min-h-11"
-            >
-              {form?.title ? `${form.title} — all records` : 'All records'}
-            </button>
-          }
-          onBack={() => { if (location.key !== 'default') navigate(-1); else navigate(`/responses/${formId}`); }}
-          backLabel="Back"
-          actions={position >= 0 && siblings.length > 1 ? (
-            <div className="flex items-center gap-1" role="group" aria-label="Other records of this list">
-              <Button variant="outline" size="sm" className="px-2 max-sm:min-w-11" onClick={() => step(position - 1)} disabled={position === 0 || editing} aria-label="Previous record" title="Previous record">
-                <ChevronLeft className="h-4 w-4" />
+        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <button type="button" onClick={() => { if (location.key !== 'default') navigate(-1); else navigate(`/responses/${formId}`); }}
+            aria-label="Back" title="Back" className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-primary-500 max-sm:size-11 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-primary-300">
+            <ArrowLeft className="size-4" aria-hidden="true" />
+          </button>
+          <div className="min-w-0 flex-1 basis-40">
+            <Link to={`/responses/${formId}`} className="block truncate rounded text-sm font-medium text-primary-700 hover:underline focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-primary-300">
+              {form?.title || 'All records'}
+            </Link>
+            <h2 className="text-xl font-semibold tracking-tight text-slate-950 [overflow-wrap:anywhere] dark:text-white">{loading ? 'Record' : title}</h2>
+          </div>
+          {position >= 0 && siblings.length > 1 && (
+            <div className="flex w-full items-center justify-between gap-2 @md/record:w-auto" role="group" aria-label="Other records of this list">
+              <Button variant="outline" size="sm" onClick={() => step(position - 1)} disabled={position === 0 || editing} aria-label="Previous record">
+                <ChevronLeft className="size-4" /> Previous
               </Button>
-              <span className="hidden px-1 text-xs tabular-nums text-gray-500 dark:text-slate-400 @md/record:inline">{position + 1} of {siblings.length}</span>
-              <Button variant="outline" size="sm" className="px-2 max-sm:min-w-11" onClick={() => step(position + 1)} disabled={position === siblings.length - 1 || editing} aria-label="Next record" title="Next record">
-                <ChevronRight className="h-4 w-4" />
+              <span aria-live="polite" className="text-xs font-medium tabular-nums text-gray-600 dark:text-slate-300">{position + 1} of {siblings.length}</span>
+              <Button variant="outline" size="sm" onClick={() => step(position + 1)} disabled={position === siblings.length - 1 || editing} aria-label="Next record">
+                Next <ChevronRight className="size-4" />
               </Button>
             </div>
-          ) : undefined}
-        />
+          )}
+        </div>
 
         {loading ? (
           <div className="space-y-3" role="status" aria-label="Loading record">
@@ -391,47 +413,33 @@ function FormResponseView() {
           />
         ) : (
           <>
-            {/* The record's facts as one strip, as the counts stand over the list of responses:
-                its status (which the owner sets here), when it came, how long it took, from whom. */}
-            <dl className="mb-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 dark:border-slate-800 dark:bg-slate-800 @3xl/record:grid-cols-4">
-              <div className="flex min-w-0 items-center gap-3 bg-white px-3 py-2 dark:bg-slate-900">
-                <CircleDot className="h-4 w-4 flex-none text-gray-400 dark:text-slate-500" aria-hidden="true" />
-                <div className="min-w-0 flex-1">
-                  <dt className="truncate text-[11px] font-medium uppercase tracking-wider text-gray-500 dark:text-slate-400">Status</dt>
-                  <dd className="mt-0.5">
-                    {storageMode === 'api' ? (
-                      <select
-                        value={status}
-                        onChange={(e) => changeStatus(e.target.value)}
-                        aria-label="Record status"
-                        className="max-w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-2 py-1 text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white max-sm:min-h-11"
-                      >
-                        {STATUS_OPTIONS.map((s) => (
-                          <option key={s} value={s}>{formatStatusLabel(s)}</option>
-                        ))}
-                      </select>
-                    ) : (
-                      <Badge variant={statusBadgeVariant(status)} className="rounded-full">
-                        {formatStatusLabel(status)}
-                      </Badge>
-                    )}
-                  </dd>
-                </div>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-xl border border-slate-200 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900">
+              <div className="flex items-center gap-3">
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Status</span>
+                {storageMode === 'api' ? (
+                  <select
+                    value={status}
+                    disabled={changingStatus}
+                    aria-busy={changingStatus}
+                    onChange={(e) => changeStatus(e.target.value)}
+                    aria-label="Record status"
+                    className="max-w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-2 py-1 text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white max-sm:min-h-11"
+                  >
+                    {STATUS_OPTIONS.map((s) => (
+                      <option key={s} value={s}>{formatStatusLabel(s)}</option>
+                    ))}
+                  </select>
+                ) : (
+                  <Badge variant={statusBadgeVariant(status)} className="rounded-full">
+                    {formatStatusLabel(status)}
+                  </Badge>
+                )}
               </div>
-              {([
-                [CalendarDays, 'Submitted', formatDateTimeInZone(record.submittedAt, displayTz)],
-                [Timer, 'Completion time', formatDuration(completionTime)],
-                [User, 'Submitted by', submittedBy ?? '—'],
-              ] as const).map(([Icon, label, value]) => (
-                <div key={label} className="flex min-w-0 items-center gap-3 bg-white px-3 py-2 dark:bg-slate-900">
-                  <Icon className="h-4 w-4 flex-none text-gray-400 dark:text-slate-500" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <dt className="truncate text-[11px] font-medium uppercase tracking-wider text-gray-500 dark:text-slate-400">{label}</dt>
-                    <dd className="text-sm font-semibold leading-6 tabular-nums text-gray-900 [overflow-wrap:anywhere] dark:text-white">{value}</dd>
-                  </div>
-                </div>
-              ))}
-            </dl>
+              <div className="flex min-w-0 items-center gap-2 text-[13px] tabular-nums text-slate-600 dark:text-slate-300">
+                <CalendarDays className="size-4 shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
+                <span>Submitted {formatDateTimeInZone(record.submittedAt, displayTz)}</span>
+              </div>
+            </div>
 
             {isPrivateRecord && vaultLocked && (
               <div className="mb-3 flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 p-4">
@@ -448,7 +456,22 @@ function FormResponseView() {
             <div className="grid grid-cols-1 items-start gap-4 @4xl/record:grid-cols-[minmax(0,1fr)_20rem]">
               {/* Answers */}
               <div className="min-w-0 space-y-4">
-                <Panel title="Answers" className="@container/answers">
+                <Panel title="Answers" className="@container/answers" icon={<ListChecks className="size-4" />}
+                  description={!editing && !privateEditBlocked && fields.length > 0 ? `${answered.length} of ${fields.length} fields answered` : undefined}
+                  actions={canFilter && (
+                    <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs font-medium text-slate-600 max-sm:min-h-11 dark:text-slate-300">
+                      <input type="checkbox" className="size-4 accent-primary-600" checked={hideEmpty} onChange={e => change({ hideEmpty: e.target.checked })} />
+                      Hide empty
+                    </label>
+                  )}>
+                  {canSearch && (
+                    <div className="mb-3">
+                      <FieldSearch label="Find a field or answer" value={fieldQuery} onChange={setFieldQuery} />
+                      {query && <p role="status" className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+                        {visibleFields.length ? `${visibleFields.length} of ${candidates.length} fields` : 'No matching fields or answers.'}
+                      </p>}
+                    </div>
+                  )}
                   {isPrivateRecord && vaultLocked ? (
                     <p className="text-sm text-gray-500 dark:text-slate-400">Unlock your vault to view this record's answers.</p>
                   ) : decRow?._decryptError ? (
@@ -459,45 +482,51 @@ function FormResponseView() {
                           : '⚠ This record could not be decrypted. Its content was not displayed.'}
                       </p>
                     </div>
-                  ) : fields.map((field) => (
-                    <div key={field.id} className={cn(ROW, '@lg/answers:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]')}>
-                      <p className={cn(ROW_NAME, editing && '@lg/answers:pt-2.5')}>{field.label}</p>
-                      {editing ? (
-                        <div className="min-w-0 max-w-3xl">
-                          {renderEditField(
-                            field,
-                            draft[field.id],
-                            (value) => setDraft((prev) => ({ ...prev, [field.id]: value })),
-                            { formId: form?.id ?? formId },
-                          )}
-                        </div>
-                      ) : (
-                        <div className="min-w-0 max-w-[80ch] whitespace-pre-line text-sm leading-5 text-gray-900 break-words dark:text-white">
-                          {field.type === 'linked_record' ? (
-                            <LinkedRecordChips
-                              items={asResolvedList(record._resolved?.[field.id])}
-                              onOpen={(it) => it.targetFormId && navigate(`/responses/${it.targetFormId}/${it.id}`)}
-                            />
-                          ) : field.type === 'file_upload' && Array.isArray((viewRecord ?? record).answers[field.id]) && ((viewRecord ?? record).answers[field.id] as unknown[]).length > 0 ? (
-                            <FileAnswerValue
-                              files={(viewRecord ?? record).answers[field.id] as import('../components/ui/FileAnswerValue').FileAnswerItem[]}
-                              linkClassName="text-primary-600 dark:text-primary-400 hover:underline"
-                            />
-                          ) : field.type === 'signature' ? (
-                            // Drawn signatures render as the actual image (typed ones as the
-                            // name) so the owner can verify the record was signed at a glance.
-                            <SignatureValue value={(viewRecord ?? record).answers[field.id]} />
-                          ) : (
-                            formatValue((viewRecord ?? record).answers[field.id], field.type, field.properties?.options, displayTz) === '-' ? (
-                              <span className="text-gray-500 dark:text-slate-400">No answer</span>
+                  ) : (
+                    <dl>
+                      {visibleFields.map((field) => (
+                        <div key={field.id} className={cn(ROW, '@lg/answers:grid-cols-[minmax(0,32%)_minmax(0,1fr)]')}>
+                          <dt className={cn(ROW_NAME, editing && '@lg/answers:pt-2.5')}>{field.label}</dt>
+                          <dd className="min-w-0">
+                            {editing ? (
+                              <div className="min-w-0 max-w-3xl">
+                                {renderEditField(
+                                  field,
+                                  draft[field.id],
+                                  (value) => setDraft((prev) => ({ ...prev, [field.id]: value })),
+                                  { formId: form?.id ?? formId },
+                                )}
+                              </div>
                             ) : (
-                              formatValue((viewRecord ?? record).answers[field.id], field.type, field.properties?.options, displayTz)
-                            )
-                          )}
+                              <div className="min-w-0 max-w-[80ch] whitespace-pre-line text-sm leading-5 text-gray-900 break-words dark:text-white">
+                                {field.type === 'linked_record' ? (
+                                  <LinkedRecordChips
+                                    items={asResolvedList(record._resolved?.[field.id])}
+                                    onOpen={(it) => it.targetFormId && navigate(`/responses/${it.targetFormId}/${it.id}`)}
+                                  />
+                                ) : field.type === 'file_upload' && Array.isArray((viewRecord ?? record).answers[field.id]) && ((viewRecord ?? record).answers[field.id] as unknown[]).length > 0 ? (
+                                  <FileAnswerValue
+                                    files={(viewRecord ?? record).answers[field.id] as import('../components/ui/FileAnswerValue').FileAnswerItem[]}
+                                    linkClassName="text-primary-600 dark:text-primary-400 hover:underline"
+                                  />
+                                ) : field.type === 'signature' ? (
+                                  // Drawn signatures render as the actual image (typed ones as the
+                                  // name) so the owner can verify the record was signed at a glance.
+                                  <SignatureValue value={(viewRecord ?? record).answers[field.id]} />
+                                ) : (
+                                  !hasAnswer((viewRecord ?? record).answers[field.id]) ? (
+                                    <span className="text-gray-500 dark:text-slate-400">No answer</span>
+                                  ) : (
+                                    formatValue((viewRecord ?? record).answers[field.id], field.type, field.properties?.options, displayTz)
+                                  )
+                                )}
+                              </div>
+                            )}
+                          </dd>
                         </div>
-                      )}
-                    </div>
-                  ))}
+                      ))}
+                    </dl>
+                  )}
                   {fields.length === 0 && (
                     <p className="text-sm text-gray-500 dark:text-slate-400">This form has no displayable fields.</p>
                   )}
@@ -519,11 +548,23 @@ function FormResponseView() {
                 )}
               </div>
 
-              {/* Details: the rest of the submission's trail (its status, moment, duration and
-                  sender stand in the strip above), each as a name beside its value. */}
+              {/* Preserve space for answers when metadata is sparse. */}
               <div className="min-w-0 space-y-4">
-                <Panel title="Details">
+                <Panel title="Details" actions={
+                  <Button variant="ghost" size="sm" leftIcon={<Copy className="size-3.5" />} onClick={async () => {
+                    if (await copyToClipboard(record.id)) toast.success('Record ID copied');
+                    else toast.error('Could not copy the ID', 'Select and copy it from Details.');
+                  }}>Copy ID</Button>
+                }>
                   <dl>
+                    {submittedBy && <div className={cn(ROW, 'grid-cols-[6.5rem_minmax(0,1fr)]')}>
+                      <dt className={ROW_NAME}>Submitted by</dt>
+                      <dd className="text-sm text-slate-900 [overflow-wrap:anywhere] dark:text-white">{submittedBy}</dd>
+                    </div>}
+                    {!!completionTime && <div className={cn(ROW, 'grid-cols-[6.5rem_minmax(0,1fr)]')}>
+                      <dt className={ROW_NAME}>Duration</dt>
+                      <dd className="text-sm text-slate-900 dark:text-white">{formatDuration(completionTime)}</dd>
+                    </div>}
                     <div className={cn(ROW, 'grid-cols-[6.5rem_minmax(0,1fr)]')}>
                       <dt className={ROW_NAME}>Record ID</dt>
                       <dd className="font-mono text-xs leading-5 text-gray-700 break-all dark:text-slate-300">{record.id}</dd>

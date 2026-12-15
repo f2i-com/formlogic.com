@@ -292,42 +292,42 @@ export function SchemaSourceStep({
   };
 
   return (
-    <div className="space-y-5">
-      {/* Privacy guarantee strip */}
-      <div className="flex flex-wrap items-start gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-900 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-200">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-        <p className="min-w-0 flex-1 leading-5">
-          <strong>100% local schema parsing &amp; connections:</strong> FormLogic&apos;s server never connects to your external database or sees your database credentials. SQL dumps, SQLite files, CSVs, and local bridge queries stay on your computer until you choose which rows to upload into your FormLogic forms.
-        </p>
-      </div>
-
+    <div className="space-y-4">
       {/* Mode switcher */}
       <div
         role="tablist"
         aria-label="Database source"
-        className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+        className="grid grid-cols-2 gap-2"
+        onKeyDown={event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          const paste = event.key === 'Home' || (event.key !== 'End' && sourceTab === 'local');
+          setSourceTab(paste ? 'paste' : 'local');
+          event.currentTarget.querySelectorAll<HTMLButtonElement>('button')[paste ? 0 : 1].focus();
+        }}
       >
         <button
           type="button"
           role="tab"
           aria-selected={sourceTab === 'paste'}
+          tabIndex={sourceTab === 'paste' ? 0 : -1}
           onClick={() => setSourceTab('paste')}
           className={cn(
-            'flex items-start gap-3 rounded-xl border p-4 text-left transition cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-500',
+            'flex min-w-0 flex-col items-start gap-2 rounded-xl border p-3 text-left transition sm:flex-row sm:gap-3 sm:p-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-500',
             sourceTab === 'paste'
               ? 'border-primary-400 bg-primary-50/70 shadow-sm dark:border-primary-500/50 dark:bg-primary-500/10'
               : 'border-gray-200 bg-white hover:border-gray-300 dark:border-slate-700/80 dark:bg-slate-900/50 dark:hover:border-slate-600',
           )}
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-700 dark:bg-primary-500/20 dark:text-primary-300">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg sm:size-10 bg-primary-100 text-primary-700 dark:bg-primary-500/20 dark:text-primary-300">
             <FileUp className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-gray-900 dark:text-white">
-              Paste or upload schema &amp; dumps
+              File or text
             </span>
             <span className="mt-0.5 block text-xs leading-relaxed text-gray-600 dark:text-slate-400">
-              MySQL, PostgreSQL, MSSQL, SQLite (.sql / .db / .sqlite), Oracle, Prisma, JSON, CSV, or ZIP — parsed right in your browser.
+              Paste a schema or choose a file on your device.
             </span>
           </span>
         </button>
@@ -336,29 +336,35 @@ export function SchemaSourceStep({
           type="button"
           role="tab"
           aria-selected={sourceTab === 'local'}
+          tabIndex={sourceTab === 'local' ? 0 : -1}
           onClick={() => setSourceTab('local')}
           className={cn(
-            'flex items-start gap-3 rounded-xl border p-4 text-left transition cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-500',
+            'flex min-w-0 flex-col items-start gap-2 rounded-xl border p-3 text-left transition sm:flex-row sm:gap-3 sm:p-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-500',
             sourceTab === 'local'
               ? 'border-primary-400 bg-primary-50/70 shadow-sm dark:border-primary-500/50 dark:bg-primary-500/10'
               : 'border-gray-200 bg-white hover:border-gray-300 dark:border-slate-700/80 dark:bg-slate-900/50 dark:hover:border-slate-600',
           )}
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg sm:size-10 bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
             <Laptop className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="min-w-0">
             <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-white">
-              Connect locally (127.0.0.1 bridge)
-              <Badge variant="primary" size="sm">Local only</Badge>
+              Connect locally
             </span>
             <span className="mt-0.5 block text-xs leading-relaxed text-gray-600 dark:text-slate-400">
-              Browse local MySQL, PostgreSQL, MSSQL, or SQLite databases via a tiny loopback script, auto-wire FK select boxes, and stream batches into FormLogic.
+              Browse a database via a local bridge.
             </span>
           </span>
         </button>
       </div>
 
+      <div className="flex items-start gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
+        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+        <p>{sourceTab === 'paste'
+          ? 'Your browser reads the schema locally. You can review the tables before creating forms.'
+          : 'The bridge runs on this computer. Database credentials stay on your device.'}</p>
+      </div>
       {sourceTab === 'paste' ? (
         <div className="space-y-5">
           {/* Dropzone */}
@@ -370,7 +376,7 @@ export function SchemaSourceStep({
             onDragLeave={() => setDragActive(false)}
             onDrop={onDrop}
             className={cn(
-              'rounded-2xl border-2 border-dashed p-6 text-center transition-colors',
+              'rounded-2xl border-2 border-dashed p-4 text-center sm:p-6 transition-colors',
               dragActive
                 ? 'border-primary-500 bg-primary-50/70 dark:bg-primary-500/10'
                 : 'border-gray-300 bg-white dark:border-slate-700 dark:bg-slate-900/50',
@@ -393,20 +399,23 @@ export function SchemaSourceStep({
               <Database className="h-6 w-6" aria-hidden="true" />
             </div>
             <h2 className="mt-3 text-base font-semibold text-gray-900 dark:text-white">
-              Drop your schema, SQL dump, SQLite file, or CSVs here
+              Choose files or drop them here
             </h2>
             <p className="mx-auto mt-1 max-w-xl text-xs leading-5 text-gray-600 dark:text-slate-400">
-              Supports <code className="font-mono">.sql</code> (with <code className="font-mono">CREATE TABLE</code>, <code className="font-mono">ALTER TABLE</code>, <code className="font-mono">INSERT</code> &amp; PostgreSQL <code className="font-mono">COPY</code>), local <code className="font-mono">.sqlite / .db</code> files, <code className="font-mono">.prisma</code>, <code className="font-mono">.json</code>, <code className="font-mono">.csv</code>, <code className="font-mono">.sql.gz</code>, and <code className="font-mono">.zip</code> archives.
+              SQL, SQLite, Prisma, CSV, JSON, GZIP or ZIP
             </p>
+            <details className="mx-auto mt-1 max-w-lg text-xs leading-5 text-slate-600 dark:text-slate-400">
+              <summary className="cursor-pointer text-primary-700 hover:underline dark:text-primary-300">Supported databases and SQL</summary>
+              <p className="mt-2">MySQL, PostgreSQL, MSSQL, SQLite and Oracle. SQL dumps can include CREATE TABLE, ALTER TABLE, INSERT and PostgreSQL COPY.</p>
+            </details>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               <Button
-                variant="secondary"
-                size="sm"
+                variant="primary"
                 isLoading={parsing}
                 onClick={() => fileInputRef.current?.click()}
                 leftIcon={<FileUp className="h-4 w-4" />}
               >
-                Choose local file(s)
+                Choose files
               </Button>
             </div>
           </div>
@@ -416,7 +425,7 @@ export function SchemaSourceStep({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <label htmlFor="db-schema-textarea" className="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white">
                 <Code2 className="h-4 w-4 text-primary-600 dark:text-primary-400" aria-hidden="true" />
-                Or paste schema / SQL dump
+                Or paste a schema or SQL dump
               </label>
               <div className="flex items-center gap-2">
                 <label htmlFor="db-dialect-select" className="text-xs font-medium text-gray-600 dark:text-slate-400">

@@ -49,7 +49,7 @@
  * one, so a Softn release that moves ZIPP installs without a FormLogic commit.
  *
  *   node scripts/fetch-softn-release.mjs                 latest release
- *   SOFTN_RELEASE=v0.0.13 node scripts/fetch-softn-release.mjs   one release
+ *   SOFTN_RELEASE=v0.0.61 node scripts/fetch-softn-release.mjs   one release
  *   SOFTN_RELEASE_ARCHIVE=path/to.zip node scripts/fetch-softn-release.mjs  a local archive (its .sha256 beside it, when present)
  *   node scripts/fetch-softn-release.mjs --check         verify an existing install, no download
  *   node scripts/fetch-softn-release.mjs --sync-adapter  also refresh the vendored adapter from the release

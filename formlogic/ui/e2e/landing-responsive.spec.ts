@@ -13,6 +13,55 @@ test('the landing demo link has a useful destination when the site has no live d
   await expect(page.getByRole('article').first().getByRole('link')).toBeVisible();
 });
 
+test('keyboard users can inspect a product screenshot and open its guide', async ({ page }) => {
+  await page.goto('/#product');
+  const tabs = page.getByRole('tablist', { name: 'Product tour' });
+  await tabs.getByRole('tab', { name: /Form builder/ }).press('ArrowRight');
+  const responses = tabs.getByRole('tab', { name: /Responses/ });
+  await expect(responses).toBeFocused();
+  await expect(responses).toHaveAttribute('aria-selected', 'true');
+  const enlarge = page.getByRole('button', { name: 'Enlarge Responses screenshot' });
+  await enlarge.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Responses screenshot' });
+  await expect(dialog).toBeVisible();
+  await dialog.locator('img').evaluate(img => img.decode());
+  await dialog.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(dialog.getByRole('button', { name: 'Fit screenshot' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(enlarge).toBeFocused();
+  await page.getByRole('link', { name: 'Work with responses' }).click();
+  await expect(page).toHaveURL(/\/docs#responses$/);
+  await expect(page.locator('#responses')).toBeInViewport();
+});
+
+test('a phone can page and search demos and open either side of a paired example', async ({ page, context }) => {
+  const apps = Array.from({ length: 7 }, (_, i) => ({
+    name: 'Studio ' + i, slug: 'studio-' + i, softnAppSlug: 'studio-softn-' + i,
+    logoUrl: null, description: 'Book a class',
+  }));
+  await page.route('**/api/demo/apps', route => route.fulfill({ json: { apps } }));
+  await context.route('**/api/demo/start', route => route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/#live-demo');
+  const results = page.getByRole('region', { name: 'Demo apps' });
+  await results.getByRole('button', { name: 'Next page' }).click();
+  await expect(results.getByRole('article')).toHaveCount(1);
+  const search = results.getByRole('searchbox');
+  await search.fill('class 2');
+  await expect(results.getByRole('link', { name: /Forms and charts for Studio 2/ })).toHaveAttribute('href', '/demo?app=studio-2');
+  await search.press('Escape');
+  await expect(results.getByRole('article')).toHaveCount(6);
+  const app = results.getByRole('link', { name: /SoftN app for Studio 0/ });
+  await expect(app).toHaveAttribute('href', '/demo?app=studio-softn-0');
+  const opened = page.waitForEvent('popup');
+  await app.click();
+  const popup = await opened;
+  await expect(popup.getByRole('heading', { name: 'Could not start the demo' })).toBeVisible();
+  await popup.close();
+  await expect(page).toHaveURL(/\/#live-demo$/);
+});
+
 test('an unavailable demo offers the in-browser notebook', async ({ page }) => {
   await page.route('**/api/demo/start', route => route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
   await page.goto('/');
@@ -25,6 +74,12 @@ test('an unavailable demo offers the in-browser notebook', async ({ page }) => {
 test('the hosted example starts near the viewport and supports retry and reset', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  let finishLoading!: () => void;
+  const pending = new Promise<void>(resolve => { finishLoading = resolve; });
+  await page.route('**/api/demo/apps', async route => {
+    await pending;
+    await route.fulfill({ json: { apps: [] } });
+  });
   const demo = '**/api/packs/catalog/landing-pottery-studio/demo';
   let attempts = 0;
   await page.route(demo + '/session', route => ++attempts === 1
@@ -45,6 +100,9 @@ test('the hosted example starts near the viewport and supports retry and reset',
   expect(attempts).toBe(0);
   await explore.click();
   await expect(page.getByRole('link', { name: 'Try Field Ops in this tab' })).toBeInViewport();
+  finishLoading();
+  await expect(page.getByRole('link', { name: 'Browse the marketplace' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Try Field Ops in this tab' })).toBeInViewport();
   await page.getByRole('button', { name: 'Try again', exact: true }).click();
   const bookings = page.frameLocator('iframe[title^="Kiln"]').locator('p');
   await expect(bookings).toHaveText('Bookings 0');
@@ -56,7 +114,7 @@ test('landing bookmarks open their section and respect reduced motion', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('**/api/demo/apps', route => route.fulfill({ json: { apps: [] } }));
-  for (const [fragment, heading] of [['product', 'Everything you need to run connected apps.'], ['live-demo', 'Find a starting point.']]) {
+  for (const [fragment, heading] of [['product', 'Inside FormLogic.'], ['live-demo', 'Find a starting point.']]) {
     await page.goto('about:blank');
     await page.goto('/#' + fragment);
     const target = page.getByRole('heading', { name: heading, exact: true });

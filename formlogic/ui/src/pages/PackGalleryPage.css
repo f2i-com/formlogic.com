@@ -77,7 +77,20 @@
   justify-content: space-between;
 }
 .market-filters { margin-top: .75rem; border-bottom: 1px solid var(--market-line); }
-.market-results { min-height: 3.4rem; }
+.market-results { min-height: 3.75rem; flex-wrap: wrap; gap: .5rem; padding-block: .5rem; }
+.market-results h2 { margin-right: auto; }
+.market-view { display: flex; gap: .125rem; padding: .1875rem; border-radius: .65rem; background: var(--market-tint); }
+.market-view button {
+  display: grid;
+  width: 2.25rem;
+  height: 2.125rem;
+  place-items: center;
+  border-radius: .5rem;
+  color: var(--market-label);
+  cursor: pointer;
+}
+.market-view button:hover { color: var(--market-active); }
+.market-view button[aria-pressed="true"] { color: var(--market-active); background: var(--market-surface); box-shadow: 0 1px 4px #0b10201c; }
 .market-types { gap: clamp(1rem, 2.4vw, 2rem); }
 .market-gallery .market-filters button {
   display: inline-flex;
@@ -141,7 +154,33 @@
   background: color-mix(in srgb, var(--accent) 11%, white);
   color: color-mix(in srgb, var(--accent) 85%, black);
 }
-.market-art .market-symbol { width: 4.5rem; height: 4.5rem; border-radius: 1.125rem; }
+.market-artwork {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--accent) 70%, var(--market-label));
+  background: radial-gradient(color-mix(in srgb, currentColor 22%, transparent) 1px, transparent 1px) center / 14px 14px;
+}
+.market-artwork > svg { position: absolute; width: 100%; opacity: .6; }
+.market-art .market-symbol {
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2rem;
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  border-radius: 1.125rem;
+  box-shadow: 0 5px 18px #0b102028, 0 0 0 6px color-mix(in srgb, var(--market-surface) 30%, transparent);
+}
+.market-art .market-symbol svg { width: 2.125rem; height: 2.125rem; }
+.market-card .market-duplicate { display: none; }
+.market-compact .market-body { padding: 1rem; }
+.market-compact .market-footer { padding-top: .75rem; }
+.market-compact .market-description { margin-top: .5rem; -webkit-line-clamp: 1; }
+.market-compact .market-meta { border: 0; min-height: 0; padding-top: 0; }
+@container listing (min-width: 40rem) {
+  .market-compact .market-description, .market-compact .market-footer { margin-left: 3.35rem; }
+}
 :root.dark .market-symbol {
   background: color-mix(in srgb, var(--accent) 24%, var(--market-surface));
   color: color-mix(in srgb, var(--accent) 45%, white);
@@ -161,17 +200,25 @@
   .market-select { flex: 1; }
 }
 @container packs (max-width: 44rem) {
-  .market-sections { width: 100%; justify-content: space-between; }
+  .market-toolbar { gap: .375rem; padding-bottom: .75rem; }
+  .market-sections { flex: 1; }
+  .market-sections button { min-height: 2.75rem; padding-inline: .5rem; font-size: .8125rem; }
+  .market-toolbar .market-new { min-width: 2.75rem; min-height: 2.75rem; padding-inline: .625rem; }
   .market-intro { padding-block: 1rem 1.25rem; }
   .market-publish { padding-inline: .625rem; font-size: .8125rem; }
   .market-filters { display: contents; }
   .market-types { margin-top: .5rem; border-bottom: 1px solid var(--market-line); gap: .35rem; }
   .market-types button { min-height: 3rem; }
   .market-pricing { margin-top: .75rem; }
-  .market-gallery .market-pricing button { flex: 1; min-height: 2.25rem; }
-  .market-results { min-height: 2.875rem; }
+  .market-gallery .market-pricing button { flex: 1; min-height: 2.5rem; }
+  .market-view button { width: 2.5rem; height: 2.5rem; }
 }
 @container packs (max-width: 32rem) {
+  .market-toolbar { margin-bottom: .75rem; }
+  .market-art:has(.market-artwork) { display: none; }
+  .market-card .market-duplicate { display: grid; }
+  .market-results { gap: .25rem; }
+  .market-results h2, .market-results > button { font-size: .8125rem; }
   .market-types svg, .market-sort svg:first-child { display: none; }
   .market-gallery .market-types button { font-size: .8125rem; }
   .market-select select { min-height: 2.75rem; padding-inline: .625rem 1.4rem; font-size: .8125rem; }

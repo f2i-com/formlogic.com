@@ -218,14 +218,14 @@ function AppDeploySettingsInner({ appId }: { appId: string | undefined }) {
         {/* Status — publishing itself lives in the App Studio (versioned + preflight). */}
         {app.status === 'published' ? (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-emerald-200/80 bg-emerald-50 px-4 py-3 dark:border-emerald-500/20 dark:bg-emerald-500/10">
-            <CheckCircle2 className="h-5 w-5 flex-none text-emerald-600 dark:text-emerald-400" />
             <div className="min-w-0 flex-1 basis-64">
-              <h2 className="text-sm font-semibold text-emerald-800 dark:text-emerald-400">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
                 {statusLabel(app)}
               </h2>
-              <p className="mt-0.5 text-sm text-emerald-700 dark:text-emerald-300/70">
-                Anyone with access can use this app at its share link below.
-                {acting ? '' : ' Releases, the release log and taking the app offline live in Review & publish.'}
+              <p className="mt-1.5 text-sm text-emerald-800 dark:text-emerald-200">
+                Anyone with access can open the app using its link.
+                {acting ? '' : ' Use Review & publish to manage releases or take the app offline.'}
               </p>
             </div>
             {acting ? (
@@ -255,28 +255,29 @@ function AppDeploySettingsInner({ appId }: { appId: string | undefined }) {
         <div className="mt-4 grid items-start gap-4 @4xl/page:grid-cols-2">
           <div className="min-w-0 space-y-4">
             {/* Share Link */}
-            <Panel title="Share link" icon={<Globe className="h-4 w-4" />}>
-              <div className="flex flex-wrap items-center gap-2">
+            <Panel title="Share link" icon={<Globe className="h-4 w-4" />} className="@container/share">
+              <div className="grid grid-cols-2 items-center gap-2 @lg/share:grid-cols-[minmax(0,1fr)_auto_auto]">
                 <input
                   type="text"
                   readOnly
                   value={appUrl}
+                  title={appUrl}
                   aria-label="App share URL"
                   onFocus={(e) => e.target.select()}
-                  className={cn(FIELD, 'min-w-0 flex-1 basis-56 overflow-hidden text-ellipsis border-gray-200/80 bg-gray-50 font-mono text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-slate-700/60 dark:text-slate-300')}
+                  className={cn(FIELD, 'col-span-2 min-w-0 overflow-hidden text-ellipsis border-gray-200/80 bg-gray-50 font-mono text-xs text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 @lg/share:col-span-1 dark:border-slate-700/60 dark:text-slate-300')}
                 />
-                <Button variant="outline" size="sm" onClick={handleCopy} leftIcon={copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}>
+                <Button variant="outline" size="sm" aria-live="polite" onClick={handleCopy} leftIcon={copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}>
                   {copied ? 'Copied' : 'Copy'}
                 </Button>
                 <Button variant="outline" size="sm" disabled={!!acting} title={acting ? 'The live app shows record data, which is not visible to platform admins' : undefined} onClick={() => window.open(appUrl, '_blank', 'noopener,noreferrer')} leftIcon={<ExternalLink className="h-4 w-4" />}>
                   Open
                 </Button>
               </div>
-              <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="mt-4 flex flex-col items-center gap-3 border-t border-slate-200 pt-4 text-center dark:border-slate-700 @md/share:flex-row @md/share:gap-5 @md/share:text-left">
                 <ShareQrCode url={appUrl} downloadName={`${app.slug}-qr`} size={144} />
-                <div className="min-w-0 text-sm text-gray-600 dark:text-slate-400">
+                <div className="order-first min-w-0 text-sm text-gray-600 dark:text-slate-400 @md/share:order-last">
                   <p className="mb-1 font-medium text-gray-900 dark:text-white">Share by QR code</p>
-                  <p>Anyone who scans this opens your app straight away — print it, put it on a poster, or drop it in a slide deck.</p>
+                  <p>Scan to open the app link. The same access rules apply.</p>
                 </div>
               </div>
             </Panel>

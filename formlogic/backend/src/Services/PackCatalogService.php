@@ -274,8 +274,10 @@ class PackCatalogService
                    u.name AS publisher_name,
                    u.email AS publisher_email,
                    pv.version AS latest_version,
+                   pv.format_version,
                    pv.form_count,
                    pv.app_count,
+                   pv.node_count,
                    pv.pack_data AS latest_pack_data
             FROM pack_catalog pc
             JOIN users u ON u.id = pc.publisher_id
@@ -327,10 +329,10 @@ class PackCatalogService
 
         // Get all versions
         $vStmt = $this->mysql->prepare("
-            SELECT id, version, changelog, form_count, app_count, created_at
+            SELECT id, version, changelog, form_count, app_count, node_count, created_at
             FROM pack_versions
             WHERE catalog_id = :catalog_id
-            ORDER BY created_at DESC
+            ORDER BY created_at DESC, id DESC
         ");
         $vStmt->execute(['catalog_id' => $pack['id']]);
         $result['versions'] = $vStmt->fetchAll();
@@ -718,8 +720,10 @@ class PackCatalogService
                    u.name AS publisher_name,
                    u.email AS publisher_email,
                    pv.version AS latest_version,
+                   pv.format_version,
                    pv.form_count,
-                   pv.app_count
+                   pv.app_count,
+                   pv.node_count
             FROM pack_catalog pc
             JOIN users u ON u.id = pc.publisher_id
             LEFT JOIN pack_versions pv ON pv.id = (

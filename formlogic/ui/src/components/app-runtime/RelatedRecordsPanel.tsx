@@ -92,14 +92,21 @@ function RelatedGroupSection({ group, tz, mayAdd, mayDelete, isExpanded, onToggl
   const visible = isExpanded ? sorted : sorted.slice(0, cap);
   const hiddenCount = sorted.length - visible.length;
 
+  const openButton = (id: string, label: string) => (
+    <button type="button" className="block w-full cursor-pointer truncate rounded text-left font-medium hover:underline focus-visible:outline-2 focus-visible:outline-primary-500"
+      onClick={event => { event.stopPropagation(); onOpen(group.formId, id); }}>
+      <span className="sr-only">Open related record, </span>{label || 'Record'}
+    </button>
+  );
+
   return (
     <div className="border-b last:border-b-0 border-gray-100 dark:border-slate-700/30">
       <div className="px-5 py-2.5 bg-gray-50 dark:bg-slate-800/50 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider truncate">
+          <span className="text-xs font-semibold text-gray-600 dark:text-slate-300 uppercase tracking-wider truncate">
             {group.displayName}
           </span>
-          <span className="text-xs font-medium text-gray-400 dark:text-slate-500 bg-gray-100 dark:bg-slate-800 px-2 py-0.5 rounded-full flex-shrink-0">
+          <span className="text-xs font-medium text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-slate-800 px-2 py-0.5 rounded-full flex-shrink-0">
             {group.count}
           </span>
         </div>
@@ -122,18 +129,17 @@ function RelatedGroupSection({ group, tz, mayAdd, mayDelete, isExpanded, onToggl
             {visible.map((record) => (
               <div
                 key={record.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => onOpen(group.formId, record.id)}
-                onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onOpen(group.formId, record.id); } }}
-                className="rounded-xl border border-gray-200/80 dark:border-slate-700/60 p-3 flex items-start justify-between gap-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset app-ring-primary"
+                className="relative flex items-start gap-2 rounded-xl border border-gray-200/80 p-3 transition-colors hover:bg-gray-50 dark:border-slate-700/60 dark:hover:bg-slate-800/50"
               >
                 <div className="min-w-0 flex-1 space-y-1">
+                  <button type="button" aria-label={`Open related record, ${record.display || group.displayName}`}
+                    className="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-primary-500"
+                    onClick={() => onOpen(group.formId, record.id)} />
                   {cols ? (
                     cols.map((c, i) => (
-                      <div key={c.id} className="flex gap-2 text-sm">
-                        <span className="text-gray-400 dark:text-slate-500 shrink-0">{c.label}:</span>
-                        <span className={`text-gray-900 dark:text-slate-200 min-w-0 truncate ${i === 0 ? 'font-medium' : ''}`}>
+                      <div key={c.id} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 text-sm [overflow-wrap:anywhere]">
+                        <span className="text-gray-600 dark:text-slate-400 shrink-0">{c.label}:</span>
+                        <span className={`text-gray-900 dark:text-slate-200 min-w-0 line-clamp-3 ${i === 0 ? 'font-medium' : ''}`}>
                           {formatCell(record.fields?.[c.id], c, tz)}
                         </span>
                       </div>
@@ -141,7 +147,7 @@ function RelatedGroupSection({ group, tz, mayAdd, mayDelete, isExpanded, onToggl
                   ) : (
                     <p className="text-sm font-medium text-gray-900 dark:text-slate-200 truncate">{record.display}</p>
                   )}
-                  <p className="text-xs text-gray-400 dark:text-slate-500">
+                  <p className="text-xs text-gray-600 dark:text-slate-400">
                     {record.submittedAt ? formatDateTimeInZone(record.submittedAt, tz) : '—'}
                   </p>
                 </div>
@@ -150,7 +156,7 @@ function RelatedGroupSection({ group, tz, mayAdd, mayDelete, isExpanded, onToggl
                     type="button"
                     aria-label="Delete related record"
                     onClick={(e) => { e.stopPropagation(); onRequestDelete(record); }}
-                    className="shrink-0 p-1.5 rounded-lg text-gray-300 dark:text-slate-600 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                    className="relative grid size-11 shrink-0 place-items-center rounded-lg text-gray-500 dark:text-slate-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -166,7 +172,7 @@ function RelatedGroupSection({ group, tz, mayAdd, mayDelete, isExpanded, onToggl
           <div>
             <table className="w-full table-fixed text-sm">
               <thead>
-                <tr className="text-left text-xs font-semibold text-gray-400 dark:text-slate-500 border-b border-gray-100 dark:border-slate-700/30">
+                <tr className="text-left text-xs font-semibold text-gray-600 dark:text-slate-400 border-b border-gray-100 dark:border-slate-700/30">
                   {visibleCols
                     ? visibleCols.map((c) => <th key={c.id} className="px-5 py-2 font-semibold truncate" title={c.label}>{c.label}</th>)
                     : <th className="px-5 py-2 font-semibold">Record</th>}
@@ -186,12 +192,12 @@ function RelatedGroupSection({ group, tz, mayAdd, mayDelete, isExpanded, onToggl
                           const text = formatCell(record.fields?.[c.id], c, tz);
                           return (
                             <td key={c.id} className={`px-5 py-3 text-gray-700 dark:text-slate-300 ${i === 0 ? 'font-medium' : ''} truncate`} title={text}>
-                              {text}
+                              {i === 0 ? openButton(record.id, text) : text}
                             </td>
                           );
                         })
-                      : <td className="px-5 py-3 font-medium text-gray-700 dark:text-slate-300 truncate" title={record.display}>{record.display}</td>}
-                    <td className="px-4 py-3 text-xs text-gray-400 dark:text-slate-500 truncate" title={record.submittedAt ? formatDateTimeInZone(record.submittedAt, tz) : undefined}>
+                      : <td className="px-5 py-3 font-medium text-gray-700 dark:text-slate-300 truncate" title={record.display}>{openButton(record.id, record.display)}</td>}
+                    <td className="px-4 py-3 text-xs text-gray-600 dark:text-slate-400 truncate" title={record.submittedAt ? formatDateTimeInZone(record.submittedAt, tz) : undefined}>
                       {record.submittedAt ? formatDateTimeInZone(record.submittedAt, tz) : '—'}
                     </td>
                     <td className="px-3 py-3">
@@ -200,7 +206,7 @@ function RelatedGroupSection({ group, tz, mayAdd, mayDelete, isExpanded, onToggl
                           type="button"
                           aria-label="Delete related record"
                           onClick={(e) => { e.stopPropagation(); onRequestDelete(record); }}
-                          className="p-1.5 rounded-lg text-gray-300 dark:text-slate-600 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer opacity-0 group-hover/row:opacity-100 focus:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                          className="p-1.5 rounded-lg text-gray-500 dark:text-slate-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors cursor-pointer opacity-0 group-hover/row:opacity-100 focus:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

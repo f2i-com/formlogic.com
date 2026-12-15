@@ -27,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       softn-release:
-        description: Softn release tag to build against (for example v0.0.13); empty resolves the latest release once for the whole run
+        description: SoftN release tag to build with (e.g. v0.0.61). Leave blank to resolve the latest release once for the whole run.
         required: false
         default: ''
         type: string
@@ -284,6 +284,7 @@ jobs:
         run: |
           npm ci
           npm run lint
+          npm run typecheck:test
           npm run test:script-profile
           npm test
           npm run build

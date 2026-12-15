@@ -1,12 +1,11 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight, Loader2, Search, Sparkles, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Search, Play, X } from 'lucide-react';
 import { api } from '../../lib/api';
-import { toast } from '../../stores/toastStore';
 import { DynamicIcon } from '../ui/DynamicIcon';
 import { StarterExamples } from './StarterExamples';
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 6;
 
 type DemoApp = {
   slug: string;
@@ -49,251 +48,162 @@ function initialsFor(name: string): string {
   return ((words[0]?.[0] ?? '?') + (words[1]?.[0] ?? '')).toUpperCase();
 }
 
-function DemoAppCard({ app, launching, disabled, onLaunch }: {
-  app: DemoApp;
-  launching: boolean;
-  disabled: boolean;
-  onLaunch: () => void;
-}) {
+function DemoAppCard({ app }: { app: DemoApp }) {
   const [imgFailed, setImgFailed] = useState(false);
   const showLogo = Boolean(app.logoUrl) && !imgFailed;
-  // Pack-authored icon on the app's own accent — each demo app ships its glyph in settings.icon.
   const showIcon = !showLogo && Boolean(app.icon);
   const accented = showIcon && isHexColor(app.accent);
-  const tags = (app.tags ?? []).slice(0, 3);
-
+  const subtitle = app.packName?.replace(/^.+? [—–] /, '');
   return (
-    <button
-      type="button"
-      onClick={onLaunch}
-      disabled={disabled}
-      className="group flex cursor-pointer items-start gap-3.5 rounded-2xl border border-gray-200 bg-white p-4 text-left transition duration-200 hover:border-primary-400 hover:shadow-md hover:shadow-primary-500/5 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-primary-500/50 dark:focus-visible:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-70"
-    >
-      <div
-        aria-hidden="true"
-        style={accented ? ({ '--fl-a': app.accent } as CSSProperties) : undefined}
-        className={`flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded-lg ${
-          showLogo
-            ? 'bg-gray-50 text-primary-600 dark:bg-slate-800/60 dark:text-primary-400'
-            : accented
-              ? 'bg-[color-mix(in_srgb,var(--fl-a)_11%,transparent)] text-[color:var(--fl-a)] ring-1 ring-inset ring-[color-mix(in_srgb,var(--fl-a)_25%,transparent)] dark:bg-[color-mix(in_srgb,var(--fl-a)_16%,transparent)] dark:text-[color:color-mix(in_srgb,var(--fl-a)_62%,white)]'
-              : accentFor(app.name)
-        }`}
-      >
-        {launching ? (
-          <Loader2 className="h-4 w-4 animate-spin text-current" />
-        ) : showLogo ? (
-          <img
-            src={app.logoUrl ?? undefined}
-            alt=""
-            loading="lazy"
-            onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover"
-          />
-        ) : showIcon ? (
-          <DynamicIcon
-            name={app.icon}
-            className="h-[18px] w-[18px]"
-            fallback={<span className="fl-mono text-xs font-semibold">{initialsFor(app.name)}</span>}
-          />
-        ) : (
-          <span className="fl-mono text-xs font-semibold">{initialsFor(app.name)}</span>
-        )}
-      </div>
-      <div className="min-w-0 flex-1">
-        {app.packName && (
-          <div className="fl-mono mb-1 truncate text-[10px] uppercase tracking-[0.14em] text-primary-600 dark:text-primary-400">
-            {app.packName}
-          </div>
-        )}
-        <div className="flex items-center gap-1.5">
-          <span className="truncate text-sm font-semibold text-gray-900 dark:text-white">{app.name}</span>
-          <ArrowRight className="h-3.5 w-3.5 flex-none text-gray-300 transition group-hover:translate-x-0.5 group-hover:text-primary-500 dark:text-slate-600" />
+    <article className="fl-demo-example">
+      <header>
+        <div
+          aria-hidden="true"
+          style={accented ? ({ '--fl-a': app.accent } as CSSProperties) : undefined}
+          className={`flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded-lg ${
+            showLogo
+              ? 'bg-gray-50 text-primary-600 dark:bg-slate-800/60 dark:text-primary-400'
+              : accented
+                ? 'bg-[color-mix(in_srgb,var(--fl-a)_11%,transparent)] text-[color:var(--fl-a)] ring-1 ring-inset ring-[color-mix(in_srgb,var(--fl-a)_25%,transparent)] dark:bg-[color-mix(in_srgb,var(--fl-a)_16%,transparent)] dark:text-[color:color-mix(in_srgb,var(--fl-a)_62%,white)]'
+                : accentFor(app.name)
+          }`}
+        >
+          {showLogo ? (
+            <img
+              src={app.logoUrl ?? undefined}
+              alt=""
+              loading="lazy"
+              onError={() => setImgFailed(true)}
+              className="h-full w-full object-cover"
+            />
+          ) : showIcon ? (
+            <DynamicIcon
+              name={app.icon}
+              className="h-[18px] w-[18px]"
+              fallback={<span className="fl-mono text-xs font-semibold">{initialsFor(app.name)}</span>}
+            />
+          ) : (
+            <span className="fl-mono text-xs font-semibold">{initialsFor(app.name)}</span>
+          )}
         </div>
-        {app.description && (
-          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400">{app.description}</p>
+        <div>
+          <h3>{app.name}</h3>
+          {subtitle && subtitle !== app.name && <small>{subtitle}</small>}
+        </div>
+      </header>
+      <p>{app.description}</p>
+      <div>
+        {app.softnAppSlug && (
+          <a href={'/demo?app=' + encodeURIComponent(app.softnAppSlug)} target="_blank" rel="noopener"
+            aria-label={`SoftN app for ${app.name} (new tab)`}>
+            SoftN app <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
         )}
-        {(tags.length > 0 || app.softnAppSlug) && (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {app.softnAppSlug && (
-              <span className="fl-mono rounded-full border border-primary-300/70 bg-primary-50 px-2 py-0.5 text-[10px] font-semibold text-primary-700 dark:border-primary-500/30 dark:bg-primary-500/15 dark:text-primary-300">
-                softn + forms
-              </span>
-            )}
-            {tags.map((t) => (
-              <span
-                key={t}
-                className="fl-mono rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[10px] lowercase text-gray-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        )}
-        <span className="sr-only">Opens in the live demo in a new tab.</span>
+        <a href={'/demo?app=' + encodeURIComponent(app.slug)} target="_blank" rel="noopener"
+          aria-label={`Forms and charts for ${app.name} (new tab)`}>
+          Forms and charts <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
       </div>
-    </button>
+    </article>
   );
 }
 
-/**
- * Landing "live demo" band. Fetches the demoable apps (published apps owned by the shared Demo
- * account) and lets a visitor jump straight in — no signup. Clicking mints the Demo session cookie
- * and opens the demo in a NEW TAB (the landing tab stays put). The marketplace is available
- * when this installation has no public demos.
- */
+// DemoEntry starts the session in the new tab. Opening the link directly keeps
+// the user's click intact even on browsers that block popups after a fetch.
 export function LiveDemoSection() {
   const [apps, setApps] = useState<DemoApp[]>([]);
   const [loaded, setLoaded] = useState(false);
-  const [launching, setLaunching] = useState<string | null>(null);
+  const search = useRef<HTMLInputElement>(null);
+  const results = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      try {
-        const r = await api.getDemoApps();
-        if (!cancelled) setApps(r.data?.apps ?? []);
-      } catch {
-        /* The marketplace still works when the demo list is unavailable. */
-      } finally {
-        if (!cancelled) setLoaded(true);
-      }
-    })();
+    api.getDemoApps().then(result => {
+      if (!cancelled) setApps(result.data?.apps ?? []);
+    }).catch(() => { /* Starter examples remain available. */ }).finally(() => {
+      if (!cancelled) setLoaded(true);
+    });
     return () => { cancelled = true; };
   }, []);
 
-  const launch = async (slug?: string) => {
-    if (launching) return;
-    setLaunching(slug || '__all__');
-    try {
-      // Mint the Demo session cookie without switching THIS tab into the app, then open the demo
-      // in a new tab (same origin → shares the cookie). The landing page stays as it was.
-      // No slug → open the whole FormLogic platform (Dashboard at /dashboard, since "/" is the
-      // marketing landing for the demo). A slug → jump straight into that business app.
-      const res = await api.startDemo();
-      if (res.error || !res.data) {
-        toast.error('Could not start the demo', typeof res.error === 'string' ? res.error : 'Please try again.');
-        return;
-      }
-      window.open(slug ? `/app/${slug}` : '/dashboard', '_blank', 'noopener');
-    } finally {
-      setLaunching(null);
-    }
-  };
-
   if (!loaded) return <div id="demo" role="status" className="lv2-examples lv2-container text-sm text-slate-600 dark:text-slate-300">Loading examples…</div>;
-  if (apps.length === 0) return <StarterExamples />;
+  if (!apps.length) return <StarterExamples />;
 
-  const anyLaunching = launching !== null;
-
-  // Search across name + description + tags + pack name. Tokenised partial match: every whitespace-
-  // separated term must appear somewhere (so "invoice job" matches "Job & Invoice Management").
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const filtered = terms.length === 0
-    ? apps
-    : apps.filter((a) => {
-        const hay = `${a.name} ${a.description ?? ''} ${(a.tags ?? []).join(' ')} ${a.packName ?? ''}`.toLowerCase();
-        return terms.every((t) => hay.includes(t));
-      });
+  const filtered = terms.length ? apps.filter(app => {
+    const text = [app.name, app.description, app.packName, ...(app.tags ?? [])].join(' ').toLowerCase();
+    return terms.every(term => text.includes(term));
+  }) : apps;
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const current = Math.min(page, pageCount); // stay in range as the filter shrinks
-  const paged = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+  const current = Math.min(page, pageCount);
+  const start = (current - 1) * PAGE_SIZE;
+  const paged = filtered.slice(start, start + PAGE_SIZE);
+  function changePage(next: number) {
+    setPage(next);
+    results.current?.focus({ preventScroll: true });
+    results.current?.scrollIntoView({ block: 'start' });
+  }
+  function clear() {
+    setQuery('');
+    setPage(1);
+    search.current?.focus();
+  }
 
   return (
-    <section id="demo" className="lv2-examples">
+    <section id="demo" className="lv2-examples" aria-labelledby="demo-title">
       <div className="lv2-container">
-        {/* Header */}
         <div className="lv2-guide-head">
-          <div><h2 className="lv2-guide-title">Explore a live app.</h2>
-            <p>Open a shared demo to try its forms, dashboards and records. You can explore without an account.</p></div>
-          <Link to="/packs" className="lv2-guide-link">Browse the marketplace <ArrowRight size={16} aria-hidden="true" /></Link>
+          <div>
+            <h2 className="lv2-guide-title" id="demo-title">Explore a live app.</h2>
+            <p>Choose an example to open in a new tab with sample data. You can try the app or explore its forms and charts without signing up.</p>
+          </div>
+          <a href="/demo" target="_blank" rel="noopener" className="lv2-btn lv2-btn--primary">
+            <Play size={16} aria-hidden="true" /> Launch the live demo
+          </a>
         </div>
-
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          <button
-            type="button"
-            onClick={() => launch()}
-            disabled={anyLaunching}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary-600 px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-70"
-          >
-            {launching === '__all__' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-            Launch the live demo
-          </button>
-          <span className="text-xs text-[var(--lv2-body)]">Opens in a new tab with sample data.</span>
+        <div className="fl-demo-results" ref={results} tabIndex={-1} role="region" aria-label="Demo apps">
+          <div className="fl-demo-toolbar">
+            <div>
+              <Search size={17} aria-hidden="true" />
+              <input ref={search} type="search" autoComplete="off" value={query} aria-label="Search demo apps"
+                placeholder="Search apps, tasks or industries"
+                onChange={event => { setQuery(event.target.value); setPage(1); }}
+                onKeyDown={event => {
+                  if (event.key === 'Escape' && query && !event.nativeEvent.isComposing) clear();
+                }} />
+              {query && <button type="button" aria-label="Clear search" onClick={clear}><X size={17} aria-hidden="true" /></button>}
+            </div>
+            <span role="status">
+              {paged.length ? `${start + 1}–${start + paged.length} of ${filtered.length} ${filtered.length === 1 ? 'app' : 'apps'}` : 'No matching apps'}
+            </span>
+          </div>
+          {paged.length ? (
+            <div className="fl-demo-catalog">
+              {paged.map(app => <DemoAppCard key={app.slug} app={app} />)}
+            </div>
+          ) : (
+            <div className="fl-demo-empty">
+              <p>Try a different term or start with one of these examples.</p>
+              {apps.slice(0, 3).map(app => <button type="button" key={app.slug} onClick={() => setQuery(app.name)}>{app.name}</button>)}
+            </div>
+          )}
+          <div className="fl-demo-footer">
+            <Link to="/packs" className="lv2-guide-link">Browse the marketplace <ArrowRight size={16} aria-hidden="true" /></Link>
+            {pageCount > 1 && (
+              <nav aria-label="Demo pages">
+                <button type="button" onClick={() => changePage(current - 1)} disabled={current === 1} aria-label="Previous page">
+                  <ChevronLeft size={17} aria-hidden="true" />
+                </button>
+                <span>Page {current} of {pageCount}</span>
+                <button type="button" onClick={() => changePage(current + 1)} disabled={current === pageCount} aria-label="Next page">
+                  <ChevronRight size={17} aria-hidden="true" />
+                </button>
+              </nav>
+            )}
+          </div>
         </div>
-
-        {/* Search + count */}
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative w-full max-w-sm">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-slate-500" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-              placeholder="Search apps…"
-              aria-label="Search demo apps"
-              className="fl-mono w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-9 pr-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-primary-500/50 focus:outline-none focus:ring-2 focus:ring-primary-500/30 dark:border-slate-800 dark:bg-slate-900/50 dark:text-white dark:placeholder:text-slate-500"
-            />
-          </div>
-          <span className="text-xs text-[var(--lv2-body)]">
-            {filtered.length} app{filtered.length === 1 ? '' : 's'}{terms.length ? ` matching “${query.trim()}”` : ''}
-          </span>
-        </div>
-
-        {/* App tiles */}
-        {paged.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-gray-200 py-10 text-center dark:border-slate-800">
-            <p className="text-sm text-gray-500 dark:text-slate-400">No apps match — try a different term</p>
-            <button
-              type="button"
-              onClick={() => { setQuery(''); setPage(1); }}
-              className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600 transition hover:border-primary-400 hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-300 dark:hover:border-primary-500/50 dark:hover:text-primary-400"
-            >
-              <X className="h-3.5 w-3.5" />
-              Clear search
-            </button>
-          </div>
-        ) : (
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {paged.map((app) => (
-              <DemoAppCard
-                key={app.slug}
-                app={app}
-                launching={launching === (app.softnAppSlug || app.slug)}
-                disabled={anyLaunching}
-                onLaunch={() => launch(app.softnAppSlug || app.slug)}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Pagination */}
-        {pageCount > 1 && (
-          <div className="mt-6 flex items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => setPage(current - 1)}
-              disabled={current <= 1}
-              aria-label="Previous page"
-              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-300 dark:hover:bg-slate-800"
-            >
-              <ChevronLeft className="h-4 w-4" /> Previous
-            </button>
-            <span className="px-2 text-xs text-gray-500 dark:text-slate-400" aria-live="polite">Page {current} of {pageCount}</span>
-            <button
-              type="button"
-              onClick={() => setPage(current + 1)}
-              disabled={current >= pageCount}
-              aria-label="Next page"
-              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-300 dark:hover:bg-slate-800"
-            >
-              Next <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        )}
-
       </div>
     </section>
   );
