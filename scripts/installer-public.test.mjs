@@ -59,6 +59,16 @@ function fixture(t, extra = {}) {
   return { root, zip, site, run };
 }
 
+test('the installer refuses a web request before loading the release', t => {
+  const { zip, site } = fixture(t);
+  const result = spawnSync(php, ['-r',
+    '$_SERVER["REQUEST_METHOD"]="GET"; register_shutdown_function(function(){echo http_response_code();}); require "api/bin/install-public.php";',
+    'install-public.php', site], { cwd: zip, encoding: 'utf8' });
+  assert.ifError(result.error);
+  assert.equal(result.stdout, '404');
+  assert.ok(!existsSync(site));
+});
+
 test('a new public site serves the UI and keeps backend, inventory and setup private', t => {
   const { zip, site, run } = fixture(t);
   writeFileSync(join(zip, 'ignored.php'), 'must never be copied');

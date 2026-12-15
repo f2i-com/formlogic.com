@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 use FormLogic\Support\DeploymentLayout;
 
+// Reject web requests before loading any release code, even on a misconfigured host.
+if (isset($_SERVER['REQUEST_METHOD'])) {
+    http_response_code(404);
+    exit;
+}
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
