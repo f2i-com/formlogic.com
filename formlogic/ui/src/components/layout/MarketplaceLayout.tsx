@@ -16,7 +16,7 @@ export function MarketplaceLayout({ children, title = 'Templates', back, actions
 }) {
   const signedIn = useAuthStore(state => !!state.user);
   return signedIn ? (
-    <div className="@container/packs min-h-screen bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-slate-50">
+    <div className="@container/packs min-h-screen bg-gray-50 text-gray-900 dark:bg-[#0b1020] dark:text-slate-50">
       <Header title={title} back={back} actions={actions} />
       {children}
     </div>

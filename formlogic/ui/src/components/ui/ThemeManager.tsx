@@ -3,8 +3,7 @@ import { useUIStore } from '../../stores/uiStore';
 
 // Tailwind color palettes (50-950) as "r g b" triplets.
 // These are OPT-IN accent overrides. The default ('default') uses the
-// curated per-mode tokens defined in index.css (Indigo in light, Lime on
-// navy in dark) and applies no inline overrides at all.
+// per-mode tokens defined in index.css and applies no inline overrides.
 const colorPalettes: Record<string, Record<number, string>> = {
     indigo: {
         50: '238 242 255', 100: '224 231 255', 200: '199 210 254', 300: '165 180 252',
@@ -68,7 +67,7 @@ export function ThemeManager() {
         const palette = colorPalettes[themeColor];
 
         // Default / unknown accent: clear any inline overrides so the curated
-        // index.css defaults take effect (Indigo light, Lime-on-navy dark).
+        // index.css defaults take effect.
         if (!palette) {
             SHADES.forEach((shade) => root.style.removeProperty(`--primary-${shade}`));
             root.style.removeProperty('--primary-foreground');

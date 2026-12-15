@@ -1674,7 +1674,7 @@ export default function FormBuilder() {
                               className={cn(
                                 'cursor-pointer rounded-lg border px-2 py-1 text-xs font-medium transition-colors',
                                 selectedFieldId === sec.id
-                                  ? 'border-primary-500 bg-primary-600 text-white dark:text-slate-950'
+                                  ? 'border-primary-500 bg-primary-600 text-primary-foreground'
                                   : 'border-gray-200 bg-white text-gray-700 hover:border-primary-300 hover:text-primary-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-primary-500/50',
                               )}
                             >

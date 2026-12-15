@@ -1,13 +1,16 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import botRelease from '../lib/botRelease.json';
 
-export const BOT_COMPUTER_VERSION = 'v1.5.0';
-export const DEFAULT_BOT_SCRIPT_URL = '/bot/bot-embed.js';
-export const DEFAULT_BOT_WASM_URL = `https://cdn.jsdelivr.net/gh/f2i-com/bot@${BOT_COMPUTER_VERSION}/vendor/tts/tts.wasm`;
+export const BOT_COMPUTER_VERSION = botRelease.tag;
+export const DEFAULT_BOT_SCRIPT_URL = `/bot/bot-embed.js?v=${BOT_COMPUTER_VERSION}`;
+// The SDK copies the v parameter to neural.ttsn beside the speech engine.
+export const DEFAULT_BOT_WASM_URL = `/bot/tts.wasm?v=${BOT_COMPUTER_VERSION}`;
 
 export type BotGuidePresetId = 'aria' | 'marcus' | 'chloe' | 'viktor' | 'nova' | 'arthur';
 export type BotGuidePersonaId = 'friendly' | 'professional' | 'witty' | 'calm' | 'bubbly';
 export type BotGuideRenderMode = '2d' | '3d';
+export type BotGuideVoiceEngine = 'neural' | 'classic';
 export type BotGuideFraming = 'full' | 'half';
 export type BotGuidePosition = 'auto' | 'bottom-left' | 'bottom-right';
 export type BotGuideSize = 'compact' | 'standard';
@@ -53,10 +56,11 @@ interface BotGuideState {
   renderMode: BotGuideRenderMode;
   framing: BotGuideFraming;
   speechEnabled: boolean;
+  voiceEngine: BotGuideVoiceEngine;
   position: BotGuidePosition;
   /** User-dragged viewport coordinates (px from top-left); null = use corner preset. */
   customPosition: BotGuideCustomPosition | null;
-  /** Whether the first-visit "Press here for a guided tour" top speech bubble has been dismissed. */
+  /** Whether the first-visit guided tour hint has been dismissed. */
   tourCalloutDismissed: boolean;
   size: BotGuideSize;
   allowVisitorCustomization: boolean;
@@ -78,6 +82,7 @@ interface BotGuideState {
   setRenderMode: (mode: BotGuideRenderMode) => void;
   setFraming: (framing: BotGuideFraming) => void;
   setSpeechEnabled: (enabled: boolean) => void;
+  setVoiceEngine: (engine: BotGuideVoiceEngine) => void;
   setPosition: (position: BotGuidePosition) => void;
   setCustomPosition: (pos: BotGuideCustomPosition | null) => void;
   dismissTourCallout: () => void;
@@ -100,6 +105,7 @@ const DEFAULTS = {
   renderMode: '3d' as BotGuideRenderMode,
   framing: 'full' as BotGuideFraming,
   speechEnabled: true,
+  voiceEngine: 'neural' as BotGuideVoiceEngine,
   position: 'auto' as BotGuidePosition,
   customPosition: null as BotGuideCustomPosition | null,
   tourCalloutDismissed: false,
@@ -140,6 +146,7 @@ export const useBotGuideStore = create<BotGuideState>()(
       setRenderMode: (renderMode) => set({ renderMode }),
       setFraming: (framing) => set({ framing }),
       setSpeechEnabled: (speechEnabled) => set({ speechEnabled }),
+      setVoiceEngine: (voiceEngine) => set({ voiceEngine }),
       setPosition: (position) => set({ position, customPosition: null }),
       setCustomPosition: (customPosition) => set({ customPosition }),
       dismissTourCallout: () => set({ tourCalloutDismissed: true }),
@@ -187,6 +194,7 @@ export const useBotGuideStore = create<BotGuideState>()(
         renderMode: state.renderMode,
         framing: state.framing,
         speechEnabled: state.speechEnabled,
+        voiceEngine: state.voiceEngine,
         position: state.position,
         customPosition: state.customPosition,
         tourCalloutDismissed: state.tourCalloutDismissed,

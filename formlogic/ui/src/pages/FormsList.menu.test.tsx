@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { FormsList } from './FormsList';
 import { useFormStore } from '../stores/formStore';
+import { fetchAppGroups } from '../lib/appGroups';
 import { DEFAULT_FORM_SETTINGS, DEFAULT_FORM_THEME, type Form } from '../types/form';
 
 vi.mock('../lib/api', () => ({
@@ -14,6 +15,11 @@ vi.mock('../lib/api', () => ({
     isDemoMode: () => false,
     isAuthenticated: () => true,
   },
+}));
+
+vi.mock('../lib/appGroups', () => ({
+  fetchAppGroups: vi.fn(async () => []),
+  loadAppGroupsCache: () => null,
 }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -37,6 +43,59 @@ afterEach(async () => {
   vi.restoreAllMocks();
   Object.defineProperty(window, 'innerHeight', { configurable: true, value: innerHeight });
   localStorage.removeItem('formsList.viewMode');
+  localStorage.removeItem('fl-had-apps:anon');
+  localStorage.removeItem('fl-app-form-ids:anon');
+});
+
+async function search(text: string) {
+  const input = container.querySelector<HTMLInputElement>('[aria-label="Search forms and apps"]')!;
+  await act(() => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, text);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  return input;
+}
+
+it('searches inside apps and restores the original status tab when search is cleared', async () => {
+  vi.mocked(fetchAppGroups).mockResolvedValueOnce([{
+    id: 'desk', name: 'Support desk', slug: 'desk', description: null, logoUrl: null,
+    icon: null, accent: null, formIds: ['ticket'],
+  }]);
+  useFormStore.setState({ storageMode: 'api', forms: [
+    form, { ...form, id: 'ticket', status: 'published', title: 'Customer support' },
+  ] });
+  await act(async () => root.render(<MemoryRouter><FormsList /></MemoryRouter>));
+  const tab = (label: string) => Array.from(container.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
+    .find((node) => node.textContent?.startsWith(label))!;
+  const ticket = () => container.querySelector('a[href="/builder/ticket"]');
+  await act(() => tab('Drafts').click());
+  expect(ticket()).toBeNull();
+  const input = await search('  CUSTOMER  ');
+  expect(ticket()).not.toBeNull();
+  await act(() => tab('Published').click());
+  expect(ticket()).not.toBeNull();
+  expect(container.querySelector('a[href="/builder/f-1"]')).toBeNull();
+  await act(() => { input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });
+  expect(input.value).toBe('');
+  expect(document.activeElement).toBe(input);
+  expect(tab('Drafts').getAttribute('aria-selected')).toBe('true');
+  expect(ticket()).toBeNull();
+});
+
+it('pages broad searches and brings the search box back into focus after a miss', async () => {
+  useFormStore.setState({ forms: Array.from({ length: 15 }, (_, i) => ({ ...form, id: String(i) })) });
+  await act(async () => root.render(<MemoryRouter><FormsList /></MemoryRouter>));
+  const links = () => container.querySelectorAll('a[href^="/builder/"]');
+  await search('customer');
+  expect(links()).toHaveLength(12);
+  await act(() => Array.from(container.querySelectorAll('button')).find((node) => node.textContent === 'Show more forms')!.click());
+  expect(links()).toHaveLength(15);
+  const input = await search('missing');
+  expect(container.textContent).toContain('No forms match');
+  await act(() => container.querySelector<HTMLButtonElement>('button[aria-label="Clear search"]')!.click());
+  expect(input.value).toBe('');
+  expect(document.activeElement).toBe(input);
+  expect(links()).toHaveLength(12);
 });
 
 /** Opens the card's actions menu from a trigger at the given viewport rect. */
@@ -61,7 +120,8 @@ it('closes on a page scroll but not on the menu scrolling itself', async () => {
   expect(menu()).toBeNull();
 });
 
-it('moves focus with the arrow keys without scrolling the page, revealing the item inside the menu', async () => {
+it.each(['grid', 'list'])('moves focus in the %s menu without scrolling the page, revealing the item inside the menu', async (mode) => {
+  localStorage.setItem('formsList.viewMode', mode);
   const opened = await openMenu(844, 200);
   const items = [...opened.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')];
   expect(document.activeElement).toBe(items[0]);

@@ -41,11 +41,11 @@ function buildAppShellCsp(apiUrl: string | undefined): string {
   return [
     "default-src 'self'",
     // Cloudflare may inject its analytics beacon when enabled by the site owner.
-    // jsDelivr & bot.computer serve the optional bot.computer interactive guide SDK
-    // and its local tts.wasm voice synthesizer only when the user enables the guide.
+    // The optional guide SDK, voice WASM and neural model are local. Keep
+    // bot.computer for users who explicitly select the official asset host.
     // This permits those providers in the shell; it does not install analytics or
     // relax the isolated app/custom-screen runtime policies.
-    "script-src 'self' 'wasm-unsafe-eval' https://www.paypal.com https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://bot.computer",
+    "script-src 'self' 'wasm-unsafe-eval' https://www.paypal.com https://static.cloudflareinsights.com https://bot.computer",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     `img-src 'self' data: blob:${apiOrigin} https://www.paypal.com https://www.paypalobjects.com`,
@@ -72,7 +72,7 @@ function buildAppShellCsp(apiUrl: string | undefined): string {
     // No bare `wss:`: it let this page open a socket to any host, and nothing in the shell opens
     // one. The hosted runtime and the app editors are documents of their own under their own
     // policies. Should the shell ever need a socket, name its wss:// origin here, not every host.
-    `connect-src 'self'${apiOrigin} ${DESKTOP_LOOPBACK_ORIGINS.join(' ')} https://esm.sh https://www.paypal.com https://cloudflareinsights.com https://cdn.jsdelivr.net https://bot.computer`,
+    `connect-src 'self'${apiOrigin} ${DESKTOP_LOOPBACK_ORIGINS.join(' ')} https://esm.sh https://www.paypal.com https://cloudflareinsights.com https://bot.computer`,
     // Per-app PWA manifests are served by the API (AppRuntimeRoot injects
     // <link rel="manifest"> to /api/app/{slug}/manifest.json), which is a
     // separate origin on split-host installs.

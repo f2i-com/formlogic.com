@@ -21,8 +21,7 @@ export interface SidebarPosition {
 }
 export type SidebarEdge = 'left' | 'top' | 'right' | 'bottom';
 
-// 'default' = use the curated per-mode accents (Indigo in light, Lime on navy
-// in dark). The named colors are explicit opt-in overrides applied to both modes.
+// 'default' uses the per-mode accents. Named colors override both modes.
 export type ThemeColor = 'default' | 'indigo' | 'lime' | 'rose' | 'orange' | 'cyan' | 'violet';
 
 /** Persisted drag offset of the floating chat panel (px from its bottom-right dock). */
@@ -210,7 +209,7 @@ export const useUIStore = create<UIState>()(
       name: 'formlogic-ui-storage',
       version: 1,
       // v0 persisted themeColor:'indigo' as the implicit default, which made the
-      // ThemeManager override the curated dark=Lime identity with indigo. Map that
+      // ThemeManager override the dark mode accent with indigo. Map that
       // legacy default to 'default' so existing users get the intended accents.
       migrate: (persisted, version) => {
         const state = persisted as Partial<UIState> | undefined;

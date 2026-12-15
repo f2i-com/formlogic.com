@@ -129,13 +129,8 @@ function clampToViewport(x: number, y: number, width: number, height: number): {
 }
 
 /**
- * Injects FormLogic-tailored layout, drag, hide, & theme overrides into bot.computer's open Shadow DOM:
- * 1. Keeps the avatar completely transparent (`cutout`) and unconstrained in resting AND tour modes
- *    with full-body head-to-toe height and generous horizontal wingspan so waving arms & legs never clip.
- * 2. Moves the tour card chrome strictly onto `.bc-guide-summary` (transparent around the character)
- *    with clean Light/Dark theme harmony.
- * 3. Supports smooth pointer dragging anywhere on screen and applies clamped custom coordinates, or
- *    offsets resting corners cleanly past FormLogic's left Sidebar and bottom-right Site Chat FAB.
+ * Style the guide inside the SDK's shadow root. Leave the tour placement and
+ * responsive chat sizes to the SDK so it can keep each control in view.
  */
 function syncShadowOverrides(hostEl: HTMLElement | undefined, params: ShadowStyleParams): void {
   const shadow = hostEl?.shadowRoot;
@@ -155,8 +150,6 @@ function syncShadowOverrides(hostEl: HTMLElement | undefined, params: ShadowStyl
   const stageH = isFull
     ? (params.size === 'standard' ? 316 : 276)
     : (params.size === 'standard' ? 244 : 214);
-  const tourAvatarW = isFull ? 244 : 232;
-  const tourAvatarH = isFull ? 312 : 224;
 
   const cardBg = params.dark ? 'rgba(15, 23, 42, 0.96)' : 'rgba(255, 255, 255, 0.97)';
   const cardBorder = params.dark ? 'rgba(148, 163, 184, 0.25)' : '#d6d1ed';
@@ -165,9 +158,9 @@ function syncShadowOverrides(hostEl: HTMLElement | undefined, params: ShadowStyl
   const cardMuted = params.dark ? '#94a3b8' : '#58516d';
   const cardBtnBg = params.dark ? '#1e293b' : '#ffffff';
   const cardBtnText = params.dark ? '#e2e8f0' : '#38325d';
-  const cardAccent = params.dark ? '#84cc16' : '#4f46e5';
+  const cardAccent = params.dark ? '#a58fff' : '#4f46e5';
   const cardAccentFg = params.dark ? '#0b1020' : '#ffffff';
-  const ringColor = params.dark ? '#a3e635' : '#4f46e5';
+  const ringColor = params.dark ? '#b9a9ff' : '#4f46e5';
 
   // Apply custom dragged coordinates (when not actively guiding/touring)
   const rootEl = shadow.querySelector<HTMLElement>('.bc-root');
@@ -243,16 +236,38 @@ function syncShadowOverrides(hostEl: HTMLElement | undefined, params: ShadowStyl
   color: #ffffff;
 }
 
-/* Transparent, unconstrained stage with full-body height & generous wingspan */
-.bc-stage-wrap {
-  overflow: visible;
+/* Keep the SDK's compact mobile framing. Allow a larger resting avatar on desktop. */
+@media (min-width: 641px) {
+  .bc-root:not(.is-guiding,.chat-is-open,.customizing) .bc-stage-card {
+    width: ${stageW}px;
+    height: min(${stageH}px, 48dvh);
+  }
+}
+@media (max-width: 640px) {
+  .bc-root:not(.is-guiding) .bc-stage-wrap {
+    max-width: 100%;
+  }
+  .bc-root.pos-bottom-left:not(.is-guiding) .bc-stage-wrap { align-items: flex-start; }
+  .bc-root.pos-bottom-right:not(.is-guiding) .bc-stage-wrap { align-items: flex-end; }
+  .bc-controls {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 22px;
+  }
+  .bc-controls .bc-btn { padding: 0 6px; min-width: 36px; min-height: 38px; }
+  .bc-controls .bc-look-toggle span { display: none; }
+  .bc-root:not(.is-guiding) .bc-chat { max-height: min(50dvh, calc(100dvh - 315px)); }
+}
+@media (max-width: 640px) and (max-height: 490px) {
+  .bc-root:not(.is-guiding) .bc-stage-card { display: none; }
+  .bc-root:not(.is-guiding) .bc-chat { max-height: calc(100dvh - 170px); }
 }
 .bc-stage-card {
-  width: ${stageW}px !important;
-  height: ${stageH}px !important;
-  background: transparent !important;
-  border-radius: 0 !important;
-  overflow: visible !important;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
   cursor: grab;
   touch-action: none;
   filter: drop-shadow(0 12px 24px rgba(10, 14, 26, 0.26));
@@ -269,59 +284,50 @@ function syncShadowOverrides(hostEl: HTMLElement | undefined, params: ShadowStyl
   color: #fecaca;
 }
 
-/* Tour & Showcase mode: transparent around the full-body 3D avatar so arms & legs are NEVER cut off! */
+/* Keep the speaker anchored to the card as their pose and framing change. */
 .bc-guide-ring {
-  border-color: ${ringColor};
-  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 2px rgba(255,255,255,0.85), 0 0 18px ${params.dark ? 'rgba(163, 230, 53, 0.35)' : 'rgba(79, 70, 229, 0.32)'};
+  border: 0;
+  outline: 2px solid ${ringColor};
+  outline-offset: 5px;
+  border-radius: 10px !important;
+  box-shadow: 0 0 18px ${ringColor}59;
 }
-.bc-root.is-guiding,
-.bc-root.is-touring {
-  width: min(512px, var(--bc-guide-width, calc(100vw - 24px))) !important;
-  overflow: visible !important;
+.bc-root.is-guiding {
+  width: min(414px, var(--bc-guide-width), calc(100vw - 24px));
 }
-.bc-root.is-guiding .bc-stage-wrap,
-.bc-root.is-touring .bc-stage-wrap {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  gap: 8px !important;
-  align-items: flex-end !important;
-  overflow: visible !important;
-}
-.bc-root.is-guiding .bc-stage-slot,
-.bc-root.is-touring .bc-stage-slot {
-  display: block !important;
-  flex: 0 0 ${tourAvatarW}px !important;
-  width: ${tourAvatarW}px !important;
-  height: ${tourAvatarH}px !important;
-  overflow: visible !important;
-}
-.bc-root.is-guiding .bc-stage-wrap .bc-stage-card[role],
-.bc-root.is-touring .bc-stage-wrap .bc-stage-card[role] {
-  width: ${tourAvatarW}px !important;
-  height: ${tourAvatarH}px !important;
-  background: transparent !important;
-  border-radius: 0 !important;
-  overflow: visible !important;
-  cursor: pointer;
-  filter: drop-shadow(0 12px 24px rgba(10, 14, 26, 0.28)) !important;
-}
-/* Float the tour caption & controls cleanly in their own speech bubble beside the open full-body character */
-.bc-root.is-guiding .bc-guide-summary,
-.bc-root.is-touring .bc-guide-summary {
+.bc-root.is-guiding .bc-stage-wrap {
+  align-items: flex-end;
+  padding: 0;
+  gap: 0;
   background: ${cardBg};
   color: ${cardText};
   border: 1px solid ${cardBorder};
   border-radius: 16px;
-  padding: 12px 14px;
   box-shadow: 0 14px 34px rgba(10, 14, 26, 0.24);
-  backdrop-filter: blur(12px);
-  min-width: 215px;
-  margin-bottom: 24px;
+}
+.bc-root.is-guiding .bc-stage-slot {
+  flex: 0 0 31%;
+  height: clamp(108px, 36vw, 152px);
+}
+.bc-root.is-guiding .bc-stage-wrap .bc-stage-card[role] {
+  height: 100%;
+  cursor: pointer;
+}
+.bc-root.is-guiding .bc-guide-summary {
+  padding: 13px;
+  min-width: 0;
+  align-self: center;
+  gap: 6px;
+}
+.bc-root.is-travelling .bc-stage-wrap {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 .bc-root.is-travelling .bc-guide-summary::before {
-  display: none !important;
+  inset: 0;
+  background: ${cardBg};
+  border-color: ${cardBorder};
 }
 .bc-guide-label {
   color: ${cardTitle} !important;
@@ -347,19 +353,14 @@ function syncShadowOverrides(hostEl: HTMLElement | undefined, params: ShadowStyl
   border-color: ${cardAccent} !important;
   color: ${cardAccentFg} !important;
 }
-@media (max-width: 640px) {
-  .bc-root.is-guiding,
-  .bc-root.is-touring {
-    width: min(364px, calc(100vw - 16px)) !important;
-  }
-  .bc-root.is-guiding .bc-stage-slot,
-  .bc-root.is-touring .bc-stage-slot,
-  .bc-root.is-guiding .bc-stage-wrap .bc-stage-card[role],
-  .bc-root.is-touring .bc-stage-wrap .bc-stage-card[role] {
-    flex: 0 0 156px !important;
-    width: 156px !important;
-    height: ${isFull ? 210 : 164}px !important;
-  }
+@media (max-width: 420px) {
+  .bc-root.is-guiding .bc-guide-summary { padding: 10px 8px; }
+  .bc-root.is-guiding .bc-stage-slot { flex-basis: 29%; }
+  .bc-tour-controls button { padding-inline: 6px; min-height: 42px; }
+}
+@media (max-height: 420px) {
+  .bc-guide-answer { max-height: 3em !important; }
+  .bc-root.is-guiding .bc-stage-slot { height: 100px; }
 }
 `;
 }
@@ -556,6 +557,7 @@ export function BotComputerGuide() {
   const renderMode = useBotGuideStore((s) => s.renderMode);
   const framing = useBotGuideStore((s) => s.framing);
   const speechEnabled = useBotGuideStore((s) => s.speechEnabled);
+  const voiceEngine = useBotGuideStore((s) => s.voiceEngine);
   const positionPref = useBotGuideStore((s) => s.position);
   const customPosition = useBotGuideStore((s) => s.customPosition);
   const size = useBotGuideStore((s) => s.size);
@@ -628,6 +630,7 @@ export function BotComputerGuide() {
     renderMode,
     framing,
     speechEnabled,
+    voiceEngine,
     allowVisitorCustomization,
     guideContext,
     shadowStyleParams,
@@ -640,6 +643,7 @@ export function BotComputerGuide() {
       renderMode,
       framing,
       speechEnabled,
+      voiceEngine,
       allowVisitorCustomization,
       guideContext,
       shadowStyleParams,
@@ -651,6 +655,7 @@ export function BotComputerGuide() {
     renderMode,
     framing,
     speechEnabled,
+    voiceEngine,
     allowVisitorCustomization,
     guideContext,
     shadowStyleParams,
@@ -713,6 +718,7 @@ export function BotComputerGuide() {
           renderMode: cfg.renderMode,
           persona: cfg.persona,
           speechEnabled: cfg.speechEnabled,
+          voiceEngine: cfg.voiceEngine,
           chatEnabled: true,
           autoGreet: false,
           eyeTracking: !reducedMotion,
@@ -775,6 +781,8 @@ export function BotComputerGuide() {
       persona,
       renderMode,
       speechEnabled,
+      voiceEngine,
+      voice: presetObj?.voiceOverrides,
       allowVisitorCustomization,
       avatar: {
         ...(presetObj?.avatar ?? {}),
@@ -792,6 +800,7 @@ export function BotComputerGuide() {
     renderMode,
     framing,
     speechEnabled,
+    voiceEngine,
     allowVisitorCustomization,
     guideContext,
   ]);

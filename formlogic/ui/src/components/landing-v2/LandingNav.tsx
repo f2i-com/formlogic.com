@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowRight, BookOpen, Boxes, Braces, CreditCard, LayoutGrid, Menu, Monitor, Moon, PhoneCall, Sun, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Boxes, Braces, ChevronDown, CreditCard, LayoutGrid, Menu, Monitor, Moon, PhoneCall, Play, Sun, X } from 'lucide-react';
 import { FormLogicMark } from './shared';
 import { GITHUB_URL } from './stats';
 import { useUIStore } from '../../stores/uiStore';
@@ -8,10 +8,6 @@ import { useAuthStore } from '../../stores/authStore';
 import { BotGuideToggle } from '../guide/BotGuideToggle';
 import '../../styles/landing-hero.css';
 
-/**
- * Sticky dark marketing nav. In-page anchors for the sections, router links
- * for the product routes, and a proper aria-expanded hamburger under 900px.
- */
 /**
  * GitHub's mark (Primer Octicons `mark-github`, MIT). lucide 1.x dropped every
  * brand icon, so the nav carries the one it needs.
@@ -25,28 +21,34 @@ function GithubMark({ size = 15 }: { size?: number }) {
 }
 
 export function LandingNav({ onMenuOpen }: { onMenuOpen?: () => void } = {}) {
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<'mobile' | 'explore' | null>(null);
+  const open = menu === 'mobile';
   const menuButton = useRef<HTMLButtonElement>(null);
+  const exploreButton = useRef<HTMLButtonElement>(null);
+  const close = () => setMenu(null);
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 900px)');
-    const onResize = () => { if (desktop.matches) setOpen(false); };
-    desktop.addEventListener('change', onResize);
-    return () => desktop.removeEventListener('change', onResize);
+    desktop.addEventListener('change', close);
+    return () => desktop.removeEventListener('change', close);
   }, []);
   useEffect(() => {
-    if (!open) return;
+    if (!menu) return;
+    const trigger = menu === 'mobile' ? menuButton.current : exploreButton.current;
+    const container = trigger?.closest(menu === 'mobile' ? 'nav' : '.fl-explore');
+    // Move focus explicitly, including on systems where Tab skips links.
+    const firstLink = menu === 'mobile' ? '#lv2-nav-links a' : '#fl-explore-links a';
+    container?.querySelector<HTMLElement>(firstLink)?.focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setOpen(false); menuButton.current?.focus(); }
+      if (event.key === 'Escape') { close(); trigger?.focus(); }
     };
     document.addEventListener('keydown', onKey);
     const onOutside = (event: Event) => {
-      if (event.target instanceof Node && !menuButton.current?.closest('nav')?.contains(event.target)) setOpen(false);
+      if (event.target instanceof Node && !container?.contains(event.target)) close();
     };
     document.addEventListener('pointerdown', onOutside);
     document.addEventListener('focusin', onOutside);
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onOutside); document.removeEventListener('focusin', onOutside); };
-  }, [open]);
-  const close = () => setOpen(false);
+  }, [menu]);
   // The same persisted theme the whole product uses (App syncs it onto <html>): the landing's
   // light bands, the docs page, and the app runtime all follow this toggle.
   const theme = useUIStore((s) => s.theme);
@@ -65,9 +67,23 @@ export function LandingNav({ onMenuOpen }: { onMenuOpen?: () => void } = {}) {
 
         <div id="lv2-nav-links" className={`lv2-nav__links${open ? ' lv2-open' : ''}`}>
           <a href="/#platform" onClick={close}><LayoutGrid size={16} aria-hidden="true" />Product</a>
-          <a href="/#portable-apps" onClick={close}><Braces size={16} aria-hidden="true" />Build apps</a>
-          <a href="/#aokie" onClick={close}><PhoneCall size={16} aria-hidden="true" />Aokie</a>
-          <a href="/#desktop" onClick={close}><Monitor size={16} aria-hidden="true" />OAIY</a>
+          <div className="fl-explore">
+            <button
+              type="button"
+              ref={exploreButton}
+              aria-expanded={menu === 'explore'}
+              aria-controls="fl-explore-links"
+              onClick={() => setMenu(menu === 'explore' ? null : 'explore')}
+            >
+              Explore <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            <div id="fl-explore-links">
+              <a href="/#sample" onClick={close}><Play size={16} aria-hidden="true" />Field Ops</a>
+              <a href="/#portable-apps" onClick={close}><Braces size={16} aria-hidden="true" />Build apps</a>
+              <a href="/#aokie" onClick={close}><PhoneCall size={16} aria-hidden="true" />Aokie</a>
+              <a href="/#desktop" onClick={close}><Monitor size={16} aria-hidden="true" />OAIY</a>
+            </div>
+          </div>
           <NavLink to="/packs" onClick={close}><Boxes size={16} aria-hidden="true" />Marketplace</NavLink>
           <a href="/#pricing" onClick={close}><CreditCard size={16} aria-hidden="true" />Pricing</a>
           <NavLink to="/docs" onClick={close}><BookOpen size={16} aria-hidden="true" />Docs</NavLink>
@@ -129,7 +145,7 @@ export function LandingNav({ onMenuOpen }: { onMenuOpen?: () => void } = {}) {
             aria-label={open ? 'Close navigation' : 'Open navigation'}
             aria-expanded={open}
             aria-controls="lv2-nav-links"
-            onClick={() => { if (!open) onMenuOpen?.(); setOpen((v) => !v); }}
+            onClick={() => { if (!open) onMenuOpen?.(); setMenu(open ? null : 'mobile'); }}
           >
             {open ? <X size={21} /> : <Menu size={21} />}
           </button>

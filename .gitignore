@@ -43,6 +43,9 @@ formlogic/backend/storage/booking-test/
 
 /formlogic/ui/public/app-editors/
 /formlogic/ui/public/.app-editors-*/
+# Speech assets for the optional guide are installed by scripts/fetch-bot-release.mjs.
+/formlogic/ui/public/bot/tts.wasm
+/formlogic/ui/public/bot/neural.ttsn
 # Optional proprietary ZIPP Runtime Extension packs installed after licence acceptance
 # (https://github.com/f2i-com/zipp-extensions); never committed to the Apache-2.0 repository.
 /formlogic/ui/public/extensions/

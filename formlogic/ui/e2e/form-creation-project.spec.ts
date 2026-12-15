@@ -84,7 +84,16 @@ for (const width of [1440, 390]) test(`Unnamed form, rename and editable app dow
   await expect(rename).toBeHidden();
   expect(form?.title).toBe('Bookings');
   await page.getByRole('button', { name: 'List view', exact: true }).click();
-  await page.getByRole('button', { name: 'Rename Bookings', exact: true }).focus();
+  if (width === 390) {
+    // On a phone the row keeps Rename in its keyboard-accessible actions menu.
+    await page.getByRole('button', { name: 'Actions for Bookings', exact: true }).press('Enter');
+    const menu = page.getByRole('menu', { name: 'Actions for Bookings', exact: true });
+    await expect(menu.getByRole('menuitem', { name: 'Edit', exact: true })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(menu.getByRole('menuitem', { name: 'Rename', exact: true })).toBeFocused();
+  } else {
+    await page.getByRole('button', { name: 'Rename Bookings', exact: true }).focus();
+  }
   await page.keyboard.press('Enter');
   await rename.getByRole('textbox', { name: 'Form name', exact: true }).fill('   ');
   await rename.getByRole('button', { name: 'Save name', exact: true }).first().click();

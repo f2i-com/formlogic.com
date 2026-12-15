@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Database, Loader2, Play, RefreshCw, Sparkles } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Database, Loader2, RefreshCw } from 'lucide-react';
 import { api, resolveFileUrl, type MarketplaceDemoSession } from '../../lib/api';
 
 const LANDING_DEMO_SLUG = 'landing-pottery-studio';
@@ -14,43 +14,46 @@ export function HostedAppPreview() {
   const [session, setSession] = useState<MarketplaceDemoSession | null>(null);
   const [loading, setLoading] = useState(true);
   const [resetting, setResetting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [frameKey, setFrameKey] = useState(0);
+  const preview = useRef<HTMLElement>(null);
   const startedRef = useRef(false);
 
   const launch = useCallback(async () => {
     setLoading(true);
-    setError(null);
+    setSession(null);
     try {
       const res = await api.startMarketplaceDemo(LANDING_DEMO_SLUG);
-      if (res.error || !res.data) {
-        setError(res.error || 'Could not connect to the live sandbox backend.');
-        return;
-      }
+      if (res.error || !res.data) return;
       setSession(res.data);
       setFrameKey((k) => k + 1);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not connect to the live sandbox backend.');
+    } catch {
+      // With no session, offer a retry and the browser-only example.
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    if (startedRef.current) return;
-    startedRef.current = true;
-    void launch();
+    // Provision a visitor database only when the example is close to view.
+    const start = () => {
+      if (startedRef.current) return;
+      startedRef.current = true;
+      void launch();
+    };
+    if (!preview.current || !('IntersectionObserver' in window)) return start();
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      start();
+    }, { rootMargin: '400px 0px' });
+    observer.observe(preview.current);
+    return () => observer.disconnect();
   }, [launch]);
 
   const handleReset = useCallback(async () => {
-    if (resetting) return;
+    if (resetting || !session) return;
     setResetting(true);
-    setError(null);
     try {
-      if (!session) {
-        await launch();
-        return;
-      }
       const res = await api.resetMarketplaceDemo(LANDING_DEMO_SLUG, session.token);
       if (res.error) {
         await launch();
@@ -67,19 +70,19 @@ export function HostedAppPreview() {
   const frameUrl = session ? resolveFileUrl(session.framePath) : '';
 
   return (
-    <figure className="lv2-hosted-example lv2-hosted-example--live">
+    <figure ref={preview} className="lv2-hosted-example">
       <div className="lv2-hosted-example__bar">
         <div className="lv2-hosted-example__badges">
           <span className="lv2-hosted-live-pill">
-            <Sparkles size={12} aria-hidden="true" />
-            Live FormLogic App
+            <CalendarDays size={14} aria-hidden="true" />
+            Pottery Studio
           </span>
           <span className="lv2-hosted-db-pill">
             <Database size={12} aria-hidden="true" />
-            Real SQLite Backend
+            SQLite
           </span>
         </div>
-        <button
+        {session && <button
           type="button"
           className="lv2-hosted-reset-btn"
           onClick={() => void handleReset()}
@@ -88,7 +91,7 @@ export function HostedAppPreview() {
         >
           <RefreshCw size={13} className={resetting ? 'animate-spin' : undefined} aria-hidden="true" />
           {resetting ? 'Resetting…' : 'Reset'}
-        </button>
+        </button>}
       </div>
 
       <div className="lv2-hosted-example__stage">
@@ -104,23 +107,25 @@ export function HostedAppPreview() {
         ) : loading ? (
           <div className="lv2-hosted-example__fallback" role="status" aria-live="polite">
             <Loader2 size={24} className="animate-spin" aria-hidden="true" />
-            <p>Starting your isolated SQLite sandbox…</p>
+            <p>Preparing your private demo…</p>
           </div>
         ) : (
           <div className="lv2-hosted-example__fallback">
-            <p>{error || 'Launch the interactive Pottery Studio app to test real SQLite bookings.'}</p>
+            <CalendarDays size={36} aria-hidden="true" />
+            <p role="status">The live booking demo is unavailable.</p>
             <button type="button" className="lv2-hosted-launch-btn" onClick={() => void launch()}>
-              <Play size={14} aria-hidden="true" />
-              Launch live app
+              <RefreshCw size={14} aria-hidden="true" />
+              Try again
             </button>
+            <a href="#sample" className="lv2-guide-link">Try Field Ops in this tab</a>
           </div>
         )}
       </div>
 
       <figcaption>
         <div>
-          <span>Interactive SoftN app · isolated per-visitor database</span>
-          <strong>Pottery class bookings — try booking a spot live</strong>
+          <strong>Pottery class bookings</strong>
+          <span>Each visitor gets a separate demo database.</span>
         </div>
         <Link to="/docs#javascript-apps">
           Hosting guide <ArrowUpRight size={15} aria-hidden="true" />

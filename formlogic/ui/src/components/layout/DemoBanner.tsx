@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, ArrowLeft } from 'lucide-react';
+import { FlaskConical, ArrowLeft } from 'lucide-react';
 import { useAuthStore } from '../../stores/authStore';
 
 /**
@@ -53,28 +53,34 @@ export function DemoBanner() {
   };
 
   return (
-    <div ref={bannerRef} className="sticky top-[calc(var(--fl-nav-top,0px)+var(--fl-system-top,0px))] z-40 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-gradient-to-r from-primary-600 to-primary-700 px-4 py-2 text-center text-sm text-primary-foreground">
-      <span className="inline-flex items-center gap-1.5 font-medium">
-        <Sparkles className="h-4 w-4" />
-        You're exploring the live demo — your changes stay in this browser and reset periodically.
-      </span>
-      <span className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => go('/signup')}
-          className="cursor-pointer rounded-lg bg-white px-3 py-1 text-xs font-semibold text-primary-700 transition hover:bg-white/90"
-        >
-          Sign up free
-        </button>
-        <button
-          type="button"
-          onClick={() => go('/')}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-primary-foreground/35 bg-primary-foreground/10 px-2.5 py-1 text-xs font-semibold text-primary-foreground transition hover:bg-primary-foreground/20"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to site
-        </button>
-      </span>
+    <div ref={bannerRef} className="@container/demo sticky top-[calc(var(--fl-nav-top,0px)+var(--fl-system-top,0px))] z-40 border-b border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-violet-300/20 dark:bg-[#201d3d] dark:text-violet-100">
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-2 px-3 text-xs font-medium @sm/demo:px-6">
+        <div className="flex items-center gap-2">
+          <FlaskConical className="size-4 shrink-0 text-indigo-700 dark:text-violet-300" aria-hidden="true" />
+          <strong className="font-semibold">Live demo</strong>
+          <span className="hidden border-l border-indigo-200 pl-2 text-indigo-800 @min-[680px]/demo:inline dark:border-violet-300/30 dark:text-violet-200">
+            Changes stay in this browser and reset periodically.
+          </span>
+          <span className="sr-only text-indigo-800 @min-[445px]/demo:not-sr-only @min-[680px]/demo:hidden dark:text-violet-200">Changes are temporary.</span>
+        </div>
+        <div className="flex items-center gap-3 @sm/demo:gap-5">
+          <button
+            type="button"
+            onClick={() => go('/')}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1 hover:underline @2xl/demo:min-h-10"
+          >
+            <ArrowLeft className="size-3.5" aria-hidden="true" />
+            Back to site
+          </button>
+          <button
+            type="button"
+            onClick={() => go('/signup')}
+            className="min-h-11 cursor-pointer font-semibold text-indigo-700 underline-offset-4 hover:underline @2xl/demo:min-h-10 dark:text-violet-300"
+          >
+            Sign up free
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

@@ -190,8 +190,8 @@ function tourStopsForSection(section: GuideRouteSection): string {
   switch (section) {
     case 'landing':
       return `
-      <stop target="hero">[wave] Welcome to FormLogic! Everything starts here: structured forms, live charts, hosted SoftN apps, and visual flows sharing one SQLite database.</stop>
-      <stop target="preview">[nod] Try adding a job note in this live Field Ops preview — watch it update the app list, the Shared SQLite table, and the KPI charts instantly.</stop>
+      <stop target="hero">[wave] Welcome to FormLogic! Build a form, connect it to an app, and use the same data in charts and automations.</stop>
+      <stop target="preview">[nod] Add a job note in Field Ops, then switch to Shared SQLite or Charts to see what changed.</stop>
       <stop target="live-demo">[thumbsup] Launch any of our live demos here! Each demo pairs a custom SoftN app with a full FormLogic Forms workspace sharing the exact same private SQLite sandbox.</stop>
       <stop target="portable-apps">[smile] Build portable apps in SoftN, PHP, Rust, JavaScript, or Python — all wired straight into your forms, auth roles, and APIs.</stop>
       <stop target="platform">[nod] Under the hood you get linked records, ZIPP sandboxed scripts, end-to-end encrypted forms, webhooks, API keys, and OAuth MCP for Claude and ChatGPT.</stop>
@@ -629,7 +629,7 @@ ${tourStops}
   <category>
     <pattern># BOT.COMPUTER # | # WHO ARE YOU # | # CUSTOMIZE YOU # | # CHANGE YOUR LOOK # | # CHANGE VOICE # | # AVATAR # | # 3D # | # 2D # | # FULL BODY #</pattern>
     <template>
-      <showcase target="settings-guide"/>[wave] I'm powered by bot.computer — an open-source 2D and 3D speaking companion with browser-local 200 Hz WebAssembly lip-synced voice and AIML 2.0 rules! Click my Customize button to change my hair, outfit, or glasses, or open Settings then Workspace to pick from six characters, switch 3D or 2D, choose Full body or Upper body, mute speech, or add your own AIML rules!
+      <showcase target="settings-guide"/>[wave] I'm your FormLogic guide, powered by bot.computer. My voice runs in your browser. Open Settings, then Workspace, then Interactive guide to choose a character, switch between Neural and Classic speech, or use captions only. Click Customize to change my hair, outfit, or glasses.
       <reply>How do I move or hide you?</reply>
       <reply>Take me on a tour</reply>
     </template>

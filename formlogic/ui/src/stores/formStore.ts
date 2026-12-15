@@ -539,6 +539,14 @@ export const useFormStore = create<FormState>()(
         const state = get();
         if (state.isInitialized || state.isLoading) return;
 
+        // Local forms have already been restored by the persist middleware.
+        // An anonymous health check here could outlive sign-in, leaving the
+        // new session's cloud initialization blocked by the old loading flag.
+        if (state.storageMode === 'local') {
+          set({ isInitialized: true, error: null });
+          return;
+        }
+
         // Session-generation guard (audit FL-11): forms fetched under the user who
         // STARTED this initialize must never land in (persisted) state after a
         // logout/account switch happened mid-flight.
@@ -551,7 +559,7 @@ export const useFormStore = create<FormState>()(
           if (!isSessionGenerationCurrent(gen)) return;
           const apiAvailable = !healthResult.error && healthResult.data?.status === 'ok';
 
-          if (apiAvailable && state.storageMode === 'api') {
+          if (apiAvailable) {
             // Load ALL forms from API (paged) so My Forms' per-app grouping sees every form.
             const forms = await fetchAllForms();
             if (!isSessionGenerationCurrent(gen)) return;
@@ -574,10 +582,7 @@ export const useFormStore = create<FormState>()(
             return;
           }
 
-          // Fallback to localStorage (already loaded by persist middleware). Cloud mode keeps no
-          // forms there, so reaching this with the API down is the failed read above by another
-          // road, and an owner would be shown the new-account screen.
-          set({ isLoading: false, isInitialized: true, ...(state.storageMode === 'api' ? { error: 'Failed to load forms' } : {}) });
+          set({ isLoading: false, isInitialized: true, error: 'Failed to load forms' });
         } catch (error) {
           if (!isSessionGenerationCurrent(gen)) return;
           logger.error('Failed to initialize form store:', error);

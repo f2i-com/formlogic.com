@@ -1,0 +1,33 @@
+/* Only FormLogic's own account screens use the public brand palette. App-specific
+   sign-ins inherit their owner's welcomeStyle tokens instead. */
+.fl-auth {
+  --primary-500: 126 100 239;
+  --color-primary-300: #d2c9ff;
+  --color-primary-400: #b4a4ff;
+  --color-primary-500: rgb(var(--primary-500));
+  --color-primary-600: #7050ed;
+  --color-primary-700: #593acf;
+  --color-primary-800: #4529b6;
+  --color-primary-foreground: white;
+  accent-color: var(--color-primary-600);
+}
+
+.fl-auth-panel {
+  background: radial-gradient(ellipse at 50% 45%, #39288466, transparent 68%), #090a16;
+}
+
+.fl-auth input::placeholder {
+  color: #697184;
+}
+
+:root.dark .fl-auth input:not([type="checkbox"]) {
+  background: #171927;
+}
+
+:root.dark .fl-auth input::placeholder {
+  color: #9298b2;
+}
+
+:root.dark .fl-auth button[type="submit"]:enabled:hover {
+  background: var(--color-primary-700);
+}

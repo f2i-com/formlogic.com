@@ -7,7 +7,49 @@ test('the landing demo link has a useful destination when the site has no live d
   const templates = page.getByRole('link', { name: 'Browse the marketplace' });
   await expect(templates).toBeInViewport();
   await templates.click();
-  await expect(page.getByRole('heading', { name: 'Featured', exact: true })).toBeVisible();
+  // Featured shortcuts only appear when those packs aren't already at the top.
+  await expect(page).toHaveURL(/\/packs$/);
+  await expect(page.getByRole('searchbox', { name: 'Search marketplace' })).toBeVisible();
+  await expect(page.getByRole('article').first().getByRole('link')).toBeVisible();
+});
+
+test('an unavailable demo offers the in-browser notebook', async ({ page }) => {
+  await page.route('**/api/demo/start', route => route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Try live demo', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Try Field Ops', exact: true }).click();
+  await expect(page).toHaveURL(/\/#sample$/);
+  await expect(page.getByRole('heading', { name: 'Team job notes' })).toBeInViewport();
+});
+
+test('the hosted example starts near the viewport and supports retry and reset', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const demo = '**/api/packs/catalog/landing-pottery-studio/demo';
+  let attempts = 0;
+  await page.route(demo + '/session', route => ++attempts === 1
+    ? route.fulfill({ status: 503, json: { error: 'Unavailable' } })
+    : route.fulfill({ json: { token: 'demo', framePath: '/api/test-pottery-frame' } }));
+  let resets = 0;
+  await page.route(demo + '/reset', route => {
+    expect(route.request().postDataJSON()).toEqual({ token: 'demo' });
+    resets++;
+    return route.fulfill({ json: { reset: true } });
+  });
+  await page.route('**/api/test-pottery-frame', route => route.fulfill({
+    contentType: 'text/html', body: '<p>Bookings ' + resets + '</p>',
+  }));
+  await page.goto('/');
+  const explore = page.getByRole('link', { name: 'Explore SoftN apps' });
+  await expect(explore).toBeVisible();
+  expect(attempts).toBe(0);
+  await explore.click();
+  await expect(page.getByRole('link', { name: 'Try Field Ops in this tab' })).toBeInViewport();
+  await page.getByRole('button', { name: 'Try again', exact: true }).click();
+  const bookings = page.frameLocator('iframe[title^="Kiln"]').locator('p');
+  await expect(bookings).toHaveText('Bookings 0');
+  await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  await expect(bookings).toHaveText('Bookings 1');
 });
 
 test('landing bookmarks open their section and respect reduced motion', async ({ page }) => {
@@ -45,6 +87,25 @@ test('privacy sections can be reached by keyboard and have shareable addresses',
   await expect(page.getByRole('heading', { name: 'Your Rights' })).toBeInViewport();
 });
 
+test('Explore supports keyboard navigation, closes on Escape and links to the interactive example', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'FormLogic primary navigation' });
+  const explore = nav.getByRole('button', { name: 'Explore' });
+  const sample = nav.getByRole('link', { name: 'Field Ops' });
+  await expect(sample).toBeHidden();
+  await explore.press('Enter');
+  await expect(sample).toBeFocused();
+  await sample.press('Escape');
+  await expect(explore).toBeFocused();
+  await expect(explore).toHaveAttribute('aria-expanded', 'false');
+  await explore.click();
+  await sample.click();
+  await expect(page).toHaveURL(/#sample$/);
+  await expect(page.getByRole('heading', { name: 'Team job notes' })).toBeInViewport();
+  await expect(sample).toBeHidden();
+});
+
 test('landing navigation fits phone widths and keeps signup reachable', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
@@ -62,6 +123,8 @@ test('landing navigation fits phone widths and keeps signup reachable', async ({
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width - 16);
     const menu = nav.getByRole('button', { name: 'Open navigation' });
     await menu.click();
+    await expect(nav.getByRole('link', { name: 'Product', exact: true })).toBeFocused();
+    await expect(nav.getByRole('link', { name: 'Build apps', exact: true })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Start free', exact: true })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');

@@ -2,7 +2,7 @@
 // The app-first sidebar (App Studio redesign): the user's apps are the primary
 // navigation — published/draft state shown per app, owner clicks land in the
 // App Studio, member clicks open the live runtime, and Forms/Automations stay
-// visible while Diagrams/Templates/Recycle bin live under More tools.
+// visible while Diagrams and Recycle bin live under More tools.
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
@@ -304,7 +304,7 @@ describe('Sidebar (app-first)', () => {
     expect(pathRef.current).toBe('/app/theirs');
   });
 
-  it('search filters the app list', async () => {
+  it('search filters the app list and Enter opens the single match', async () => {
     h.apps = [makeApp({ id: 'a1', name: 'Plumbing' }), makeApp({ id: 'a2', name: 'Portal', slug: 'portal' })];
     await renderSidebar();
     const search = container.querySelector<HTMLInputElement>('input[aria-label="Search apps"]')!;
@@ -315,6 +315,8 @@ describe('Sidebar (app-first)', () => {
     });
     expect(container.textContent).toContain('Plumbing');
     expect(container.textContent).not.toContain('Portal');
+    await act(async () => { search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); });
+    expect(pathRef.current).toBe('/apps/a1/studio');
   });
 
   it('collapses the app list, persists the preference, and links to the apps page', async () => {
@@ -344,12 +346,14 @@ describe('Sidebar (app-first)', () => {
 
     await act(async () => { toggle.click(); });
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    for (const [path, label] of [['/diagrams', 'Diagrams'], ['/packs', 'Templates'], ['/trash', 'Recycle bin']]) {
+    expect(container.querySelectorAll('a[href^="/packs"]')).toHaveLength(1);
+    expect(container.querySelector('a[href^="/packs"]')?.textContent).toContain('Marketplace');
+    for (const [path, label] of [['/diagrams', 'Diagrams'], ['/trash', 'Recycle bin']]) {
       expect(container.querySelector(`a[href="${path}"]`)?.textContent).toContain(label);
     }
   });
 
-  // With eleven apps the list pushed More tools (Templates, the Recycle bin) below the fold.
+  // With eleven apps the list pushed More tools (Diagrams, the Recycle bin) below the fold.
   describe('with many apps', () => {
     const many = () => Array.from({ length: 11 }, (_, index) => makeApp({ id: `a${index + 1}`, name: `App number ${index + 1}`, slug: `app-${index + 1}` }));
     const listed = () => Array.from(container.querySelectorAll('button')).map((b) => /App number (\d+)/.exec(b.textContent ?? '')?.[1]).filter(Boolean);

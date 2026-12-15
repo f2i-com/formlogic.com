@@ -43,6 +43,7 @@ import { fileURLToPath } from 'node:url';
 import { loadReleaseSigner, signReleaseManifest } from './release-signing.mjs';
 import { checkReleaseRuntime, checkAppEditors, checkNativeRuntime, checkDistEngines, zippLicensesText, engineIdentity } from './release-runtime.mjs';
 import { checkSiteZipp, withSiteZipp } from './site-zipp.mjs';
+import { prepareBotRelease } from './fetch-bot-release.mjs';
 
 import { checkSandbox } from './runtime-provenance.mjs';
 import { runtimeIdentity, checkZippTree, checkZippVariantTree, checkTorchCopies, verifiedContainerEngines } from '../formlogic/ui/scripts/hosted-runtime-artifact.mjs';
@@ -513,9 +514,10 @@ if (cli.skipUiBuild) {
 }
 // The root .htaccess ships from ui/public/ via the Vite build — it IS the
 // single-domain routing + hardening, so its absence is a hard error.
-for (const f of ['index.html', '.htaccess', 'assets']) {
+for (const f of ['index.html', '.htaccess', 'assets', 'bot/LICENSE', 'bot/NOTICE', 'bot/THIRD-PARTY-NOTICES.md']) {
   if (!existsSync(path.join(distDir, f))) fail(`UI build incomplete: formlogic/ui/dist/${f} is missing`);
 }
+await prepareBotRelease(path.join(distDir, 'bot'), { check: true });
 
 // Verify the site's own engines and the separately versioned hosted container
 // modules against their respective releases, including their locations in dist.

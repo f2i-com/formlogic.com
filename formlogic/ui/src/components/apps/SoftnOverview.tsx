@@ -142,7 +142,7 @@ export function SoftnOverview({ app, project, version, published, dirty, draftSt
           to={`${softnWorkspacePath(app.id, 'data')}?tool=admin`}
           className="group flex items-start gap-3 rounded-xl border border-primary-200/80 bg-gradient-to-br from-primary-50/60 via-white to-white p-3.5 transition-all hover:border-primary-400 hover:shadow-sm dark:border-primary-500/30 dark:from-primary-500/10 dark:via-slate-900 dark:to-slate-900 dark:hover:border-primary-400/60"
         >
-          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-white shadow-xs">
+          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-primary-foreground shadow-xs">
             <BarChart3 className="h-5 w-5" />
           </span>
           <span className="min-w-0">

@@ -979,6 +979,7 @@ const ACTING_PASSTHROUGH = [
 
 /** Record-data surfaces: refused while acting (the backend mirror has no variants). */
 const ACTING_BLOCKED: RegExp[] = [
+  /^\/dashboard\/activity(\/|\?|$)/,
   /^\/forms\/[^/]+\/(responses|analytics|lookup|reports|script|export|start|upload)(\/|\?|$)/,
   /^\/app\//,                          // the entire app runtime shows record data
   /^\/apps\/[^/]+\/export(\/|\?|$)/,   // app exports can embed seeded records
@@ -2095,6 +2096,14 @@ class ApiClient {
   }
 
   // Analytics
+  async getDashboardActivity(formIds: string[], tzOffsetMinutes: number, signal?: AbortSignal): Promise<ApiResponse<{
+    activity: Record<string, Pick<FormAnalytics, 'totalResponses' | 'lastResponseAt' | 'responsesByDate'>>;
+  }>> {
+    const query = new URLSearchParams({ tzOffsetMinutes: String(tzOffsetMinutes) });
+    for (const id of formIds) query.append('ids[]', id);
+    return this.request(`/dashboard/activity?${query}`, { signal });
+  }
+
   // tzOffsetMinutes: the viewer's local timezone expressed as minutes AHEAD of UTC (e.g.
   // AEST/UTC+10 = +600, US Eastern EST/UTC-5 = -300), so the server can bucket
   // "Responses over time" by the viewer's local calendar day instead of UTC. Optional —

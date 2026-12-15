@@ -83,7 +83,7 @@ export function AppShell() {
 
   return (
     // accent-*: a plain radio button, tick box or slider in the workspace takes the product's
-    // accent (indigo by day, lime by night) in place of the browser's own blue.
+    // accent in place of the browser's own blue.
     <AppNavigationProvider>
     <div className="fl-workspace min-h-screen bg-gray-50 accent-primary-600 dark:bg-slate-950 dark:accent-primary-500"
       data-dock={sidebarFloating ? 'floating' : sidebarEdge} data-rail-collapsed={sidebarCollapsed} data-chat-rail={chatDockedVisible}

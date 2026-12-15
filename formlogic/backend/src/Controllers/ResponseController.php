@@ -193,7 +193,9 @@ class ResponseController
         }
 
         // Collect referenced response ids, grouped by target form.
-        $refsByForm = []; // targetFormId => [responseId => true]
+        // A native foreign key can be an integer. Keep the string ID as the
+        // value because PHP converts numeric array keys back to integers.
+        $refsByForm = []; // targetFormId => [responseId => string responseId]
         foreach ($responses as $resp) {
             $answers = $resp['answers'] ?? [];
             foreach ($linkedFields as $field) {
@@ -203,8 +205,8 @@ class ResponseController
                     continue;
                 }
                 foreach ((array) $val as $id) {
-                    if (is_string($id) && $id !== '') {
-                        $refsByForm[$targetFormId][$id] = true;
+                    if ((is_string($id) && $id !== '') || is_int($id)) {
+                        $refsByForm[$targetFormId][$id] = (string) $id;
                     }
                 }
             }
@@ -253,7 +255,7 @@ class ResponseController
                         continue;
                     }
                     $matchResolved[$ri][$field['id']] = $mid;
-                    $refsByForm[$targetFormId][$mid] = true; // label loads through the normal batch
+                    $refsByForm[$targetFormId][$mid] = $mid; // label loads through the normal batch
                 }
             }
         }
@@ -278,7 +280,7 @@ class ResponseController
                 }
             }
 
-            $targetResponses = $this->responseService->getResponsesByIds($targetFormId, array_keys($idMap));
+            $targetResponses = $this->responseService->getResponsesByIds($targetFormId, array_values($idMap));
             foreach ($targetResponses as $tr) {
                 $answers = $tr['answers'] ?? [];
                 $parts = [];
@@ -1739,9 +1741,44 @@ class ResponseController
     }
 
     /**
-     * Get form analytics
-     * GET /api/forms/{formId}/analytics
+     * GET /api/dashboard/activity — owner-only counts and dates for a page of forms.
      */
+    public function dashboardActivity(Request $request, Response $response): Response
+    {
+        $owner = $request->getAttribute('userId');
+        if (!is_string($owner) || $owner === '') {
+            return $this->jsonError($response, 'Sign in to view activity', 401);
+        }
+
+        $query = $request->getQueryParams();
+        $ids = $query['ids'] ?? null;
+        // Each form can have its own SQLite file. Bound the work and open handles per request.
+        if (!is_array($ids) || !array_is_list($ids) || !$ids || count($ids) > 32) {
+            return $this->jsonError($response, 'Supply between 1 and 32 form IDs');
+        }
+        foreach ($ids as $id) {
+            if (!is_string($id) || $id === '' || strlen($id) > 128) {
+                return $this->jsonError($response, 'Invalid form ID');
+            }
+        }
+
+        $activity = [];
+        foreach (array_unique($ids) as $id) {
+            // Same owner boundary as analytics, without loading fields or answers.
+            // Missing, inaccessible and failed forms are all omitted, never counted as zero.
+            try {
+                if ($this->formService->ownerOf($id) !== $owner) {
+                    continue;
+                }
+                $activity[$id] = $this->responseService->getFormActivity($id, $query['tzOffsetMinutes'] ?? null);
+            } catch (\Exception $e) {
+                $this->logger->warning('Could not load form activity', ['formId' => $id, 'exception' => $e->getMessage()]);
+            }
+        }
+        return $this->jsonResponse($response, ['activity' => (object) $activity]);
+    }
+
+    /** GET /api/forms/{formId}/analytics */
     public function analytics(Request $request, Response $response, array $args): Response
     {
         $formId = $args['formId'];

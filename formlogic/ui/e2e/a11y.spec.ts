@@ -18,12 +18,6 @@ const PASSWORD = process.env.E2E_PASSWORD || 'password123';
 // offline caching, so the worker is kept out of them.
 test.use({ serviceWorkers: 'block' });
 
-// The dashboard renders its action row ("Start with a form" / "Start from a template")
-// only once the account owns a form; a fresh CI account sees the getting-started state,
-// whose "Browse templates" opens the FORM template picker, not the packs modal. Make that
-// precondition explicit instead of depending on which sibling spec created a form first
-// (with two workers that ordering is a coin toss — the button was "detached" one run and
-// "not found" the next).
 // The app's theme is the persisted uiStore value (default 'dark'); nothing derives it from
 // prefers-color-scheme. Seed the store so a surface can be scanned under BOTH palettes —
 // a dark-only scan let gray-400-on-white copy through for weeks.
@@ -41,6 +35,7 @@ async function setTheme(page: Page, theme: 'light' | 'dark') {
   await page.evaluate(seed, theme);
 }
 
+// Give the dashboard its forms and activity sections even on a fresh CI account.
 async function ensureOwnsAForm(page: Page) {
   await page.evaluate(async ({ API }) => {
     const m = document.cookie.match(/(?:^|;\s*)formlogic_csrf=([^;]*)/);
@@ -144,9 +139,24 @@ test.describe('accessibility smoke (axe)', () => {
     await ensureOwnsAForm(page);
     await page.goto('/');
     await page.getByRole('main').waitFor();
-    await page.getByRole('heading', { name: 'My forms', exact: true }).waitFor();
+    const sections = page.getByRole('group', { name: 'Home sections', exact: true });
+    const forms = page.getByRole('heading', { name: 'My forms', exact: true });
+    await forms.or(sections).first().waitFor();
     await page.waitForLoadState('networkidle');
-    await expectNoSeriousViolations(page, 'dashboard');
+    if (await sections.isVisible()) {
+      // Narrow dashboards expose only one section at a time to assistive technology.
+      for (const [label, region] of [['Apps', 'Your apps'], ['Forms', 'My forms'], ['Activity', 'Recent activity']]) {
+        const button = sections.getByRole('button', { name: label, exact: true });
+        if (label === 'Apps' && !(await button.count())) continue;
+        await button.click();
+        await expect(button).toHaveAttribute('aria-pressed', 'true');
+        await expect(page.getByRole('region', { name: region, exact: true })).toBeVisible();
+        await expectNoSeriousViolations(page, `dashboard (${label})`);
+      }
+    } else {
+      await expect(forms).toBeVisible();
+      await expectNoSeriousViolations(page, 'dashboard');
+    }
   });
 
   for (const theme of ['dark', 'light'] as const) {
@@ -223,13 +233,9 @@ test.describe('accessibility smoke (axe)', () => {
     await setTheme(page, theme);
     await page.goto('/');
     await page.getByRole('main').waitFor();
-    // The dashboard fills in AFTER mount: the headline's counts, the CreateBand above the
-    // action row (AI-availability probe) and the forms list all land from separate API
-    // calls, each shifting the action row. On a slow runner Playwright saw the button as
-    // "not stable" / detached for the whole click timeout. Let the page go quiet first.
+    // Let the dashboard settle after loading forms and apps.
     await page.waitForLoadState('networkidle');
-    // The dashboard's template entry was renamed from "Import pack" to "Start from a template".
-    const templateButton = page.getByRole('button', { name: /start from a template/i }).first();
+    const templateButton = page.getByRole('button', { name: 'Start from a template', exact: true });
     await expect(templateButton).toBeVisible();
     await templateButton.click();
     // The catalog grid is a list of buttons; scan it before switching tabs.

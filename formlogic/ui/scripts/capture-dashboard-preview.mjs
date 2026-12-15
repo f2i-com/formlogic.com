@@ -24,6 +24,10 @@ const forms = [
   fields: [{ id: 'name', type: 'short_text', label: 'Your name', required: true }],
   settings: {}, createdAt: ago(30), updatedAt: ago(i),
 }));
+const formActivity = form => ({
+  totalResponses: form.responseCount,
+  responsesByDate: [1, 3, 2, 4, 2, 5, 3].map((count, i) => ({ date: ago(6 - i).slice(0, 10), count })),
+});
 // Two apps made of forms and one hosted app with a backend of its own, as the apps list tells them apart.
 const apps = [
   ['Client portal', 'client-portal', '#6366f1', { appKind: 'client' }, [0, 1]],
@@ -66,6 +70,10 @@ try {
         else if (path === '/api/forms') json = { forms, count: forms.length };
         else if (path === '/api/apps') json = { apps, count: apps.length };
         else if (path === '/api/apps/summary') json = { apps: summaries };
+        else if (path === '/api/dashboard/activity') json = { activity: Object.fromEntries(forms.map(form => [form.id, formActivity(form)])) };
+        else if (path === '/api/apps/form-usage') json = { apps: apps.map(app => ({
+          appId: app.id, forms: app.attached.map(index => ({ formId: forms[index].id })),
+        })) };
         else if (/^\/api\/apps\/studio-app-\d\/forms$/.test(path)) {
           const app = apps.find(app => path === `/api/apps/${app.id}/forms`);
           assert(app, `Unknown app: ${path}`);
@@ -73,7 +81,7 @@ try {
         } else if (path.endsWith('/analytics')) {
           const form = forms.find(form => path.includes(`/${form.id}/`));
           assert(form, `Unknown form: ${path}`);
-          json = { analytics: { totalResponses: form.responseCount, responsesByDate: [1, 3, 2, 4, 2, 5, 3].map((count, i) => ({ date: ago(6 - i).slice(0, 10), count })) } };
+          json = { analytics: formActivity(form) };
         } else if (path.endsWith('/responses')) {
           const form = forms.find(form => path.includes(`/${form.id}/`));
           assert(form, `Unknown form: ${path}`);
@@ -92,9 +100,11 @@ try {
       };
       await page.goto(origin);
       await page.getByRole('heading', { name: 'Home', exact: true }).waitFor();
-      // The headline is drawn once the apps' summary has answered: it says what the hosted app holds.
-      await page.getByText(/All 3 apps are live, holding 2 tables/).waitFor();
-      await page.getByText('48 total responses', { exact: true }).waitFor();
+      // Wait for the apps summary and the response chart before capturing Home.
+      await page.getByText(/2 tables across your apps/).waitFor();
+      // On a phone the Forms and Activity sections stay mounted behind their tabs.
+      await page.locator('[aria-label="Response period"]').waitFor({ state: 'attached' });
+      await page.getByText('48 total responses', { exact: true }).waitFor({ state: 'attached' });
       await page.getByText('Pottery classes', { exact: true }).first().waitFor();
       await settled();
       await page.screenshot({ path: fileURLToPath(new URL(`${device}-${theme}.jpg`, output)), type: 'jpeg', quality: 90, animations: 'disabled' });

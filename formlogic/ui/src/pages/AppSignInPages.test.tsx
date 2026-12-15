@@ -54,7 +54,51 @@ afterEach(async () => {
   await act(async () => root?.unmount());
   root = null;
   container.remove();
-  welcome.mockRestore();
+  vi.restoreAllMocks();
+});
+
+describe('account form feedback', () => {
+  function fill(input: HTMLInputElement, value: string) {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  it('focuses the verification field when the password step becomes a two-factor challenge', async () => {
+    vi.spyOn(api, 'login').mockResolvedValue({ data: { mfaRequired: true, mfaToken: 'challenge' } });
+    await open('/login');
+    await act(async () => {
+      fill(container.querySelector('input[type="email"]')!, 'alex@example.test');
+      fill(container.querySelector('input[type="password"]')!, 'a-test-password');
+    });
+    await act(async () => container.querySelector('form')!.requestSubmit());
+    expect(heading()).toBe('Two-factor code');
+    expect(document.activeElement).toBe(container.querySelector('input[autocomplete="one-time-code"]'));
+  });
+
+  it('focuses each invalid password field and clears the error as the user corrects it', async () => {
+    const register = vi.spyOn(api, 'register').mockResolvedValue({ error: 'Unexpected registration' });
+    await open('/signup');
+    const [password, confirmation] = container.querySelectorAll<HTMLInputElement>('input[type="password"]');
+    const submit = () => container.querySelector('form')!.requestSubmit();
+    await act(async () => {
+      fill(container.querySelector('input[type="email"]')!, 'alex@example.test');
+      fill(password, 'short');
+      fill(confirmation, 'short');
+    });
+    await act(submit);
+    expect(document.activeElement).toBe(password);
+    expect(password.getAttribute('aria-invalid')).toBe('true');
+
+    await act(() => fill(password, 'a-test-password'));
+    expect(password.hasAttribute('aria-invalid')).toBe(false);
+    await act(submit);
+    expect(document.activeElement).toBe(confirmation);
+    expect(confirmation.getAttribute('aria-invalid')).toBe('true');
+
+    await act(() => fill(confirmation, 'a-test-password'));
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+    expect(register).not.toHaveBeenCalled();
+  });
 });
 
 describe('signing in to use an app', () => {

@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Dashboard } from './Dashboard';
 import { useFormStore } from '../stores/formStore';
+import { useResponseStore } from '../stores/responseStore';
 import { DEFAULT_FORM_SETTINGS, DEFAULT_FORM_THEME, type Form } from '../types/form';
 
 vi.mock('../lib/api', () => ({
@@ -33,9 +34,76 @@ beforeEach(() => {
 });
 afterEach(async () => {
   await act(async () => root.unmount());
+  useResponseStore.setState({ responses: [] });
   container.remove();
   vi.restoreAllMocks();
   Object.defineProperty(window, 'innerHeight', { configurable: true, value: innerHeight });
+});
+
+it('switches the response summary between seven and fourteen local days', async () => {
+  const other = { ...form, id: 'f-2', title: 'Bookings' };
+  useFormStore.setState({ forms: [form, other] });
+  useResponseStore.setState({
+    responses: [0, 6, 7, 13, 14].map((age) => {
+      const date = new Date();
+      date.setHours(12, 0, 0, 0);
+      date.setDate(date.getDate() - age);
+      return {
+        id: String(age), formId: age < 7 ? form.id : other.id,
+        submittedAt: date.toISOString(), answers: {}, completionTime: 0, metadata: {},
+      };
+    }),
+  });
+
+  await act(async () => { root.render(<MemoryRouter><Dashboard /></MemoryRouter>); });
+  const summary = () => container.querySelector('[aria-live="polite"]')?.textContent;
+  expect(summary()).toContain('across 1 form');
+  expect(container.querySelector('[aria-label^="Responses over the last 7 days: 2 total"]')).not.toBeNull();
+  const days = () => container.querySelectorAll<HTMLInputElement>('input[name="activity-day"]');
+  expect(days()).toHaveLength(7);
+  expect(days()[6].checked).toBe(true);
+  await act(async () => days()[0].click());
+  expect(days()[0].checked).toBe(true);
+  expect(days()[6].checked).toBe(false);
+  const fortnight = container.querySelector<HTMLButtonElement>('button[aria-label="Last 14 days"]')!;
+  await act(async () => fortnight.click());
+  expect(fortnight.getAttribute('aria-pressed')).toBe('true');
+  expect(summary()).toContain('across 2 forms');
+  expect(days()).toHaveLength(14);
+  expect(days()[13].checked).toBe(true);
+  expect(container.querySelector('[aria-label^="Responses over the last 14 days: 4 total"]')).not.toBeNull();
+  const latest = container.querySelectorAll('[aria-label="Recent activity"] button[title^="Open latest submission"]');
+  expect(Array.from(latest, item => item.getAttribute('title'))).toEqual([
+    'Open latest submission in Customer enquiries', 'Open latest submission in Bookings',
+  ]);
+});
+
+it('lets a forms-only workspace switch directly between Forms and Activity', async () => {
+  await act(async () => { root.render(<MemoryRouter><Dashboard /></MemoryRouter>); });
+  const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>('[aria-label="Home sections"] button'));
+  expect(tabs.map(tab => tab.textContent)).toEqual(['Forms', 'Activity']);
+  const active = () => tabs.find(tab => tab.getAttribute('aria-pressed') === 'true')?.textContent;
+  expect(active()).toBe('Forms');
+  await act(async () => tabs[1].click());
+  expect(active()).toBe('Activity');
+  await act(async () => tabs[0].click());
+  expect(active()).toBe('Forms');
+});
+
+it('keeps Quick Find keyboard selection and focus in sync', async () => {
+  useFormStore.setState({ forms: [form, { ...form, id: 'f-2', title: 'Bookings' }] });
+  await act(async () => { root.render(<MemoryRouter><Dashboard /></MemoryRouter>); });
+  const search = container.querySelector<HTMLInputElement>('[aria-label="Quick find a form"]')!;
+  await act(async () => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true })));
+  expect(document.activeElement).toBe(search);
+  expect(search.getAttribute('aria-expanded')).toBe('true');
+  await act(async () => search.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })));
+  const active = document.getElementById(search.getAttribute('aria-activedescendant')!);
+  expect(active?.textContent).toContain('Bookings');
+  expect(active?.getAttribute('aria-selected')).toBe('true');
+  await act(async () => search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+  expect(search.getAttribute('aria-expanded')).toBe('false');
+  expect(document.activeElement).toBe(search);
 });
 
 /** Opens the "My forms" row's actions menu from a trigger at the given viewport rect. */

@@ -49,27 +49,23 @@
   }
 
   :root.dark {
-    /* Dark Mode (Navy/Lime) */
+    /* A light lavender accent keeps controls and charts visible on navy. */
     --background: 11 16 32;
     /* Deep Navy #0B1020 */
     --foreground: 248 250 252;
     /* Slate 50 */
 
-    --primary-50: 247 254 231;
-    --primary-100: 236 252 203;
-    --primary-200: 217 249 157;
-    --primary-300: 190 242 100;
-    --primary-400: 163 230 53;
-    /* Lime 400 (Accent) */
-    --primary-500: 132 204 22;
-    --primary-600: 101 163 13;
-    --primary-700: 77 124 15;
-    --primary-800: 63 98 18;
-    --primary-900: 54 83 20;
-    --primary-950: 26 46 5;
-
-    /* Lime is a bright accent — dark navy text reads on top of it,
-       white does not (≈3:1). This keeps primary buttons legible in dark mode. */
+    --primary-50: 248 247 255;
+    --primary-100: 237 233 255;
+    --primary-200: 220 212 255;
+    --primary-300: 202 191 255;
+    --primary-400: 185 169 255;
+    --primary-500: 174 153 255;
+    --primary-600: 165 143 255;
+    --primary-700: 145 119 246;
+    --primary-800: 91 70 183;
+    --primary-900: 60 45 129;
+    --primary-950: 36 27 81;
     --primary-foreground: 11 16 32;
   }
 
@@ -139,9 +135,8 @@
     color-scheme: light;
     scrollbar-color: auto;
   }
-  /* And its accent is the light theme's, as on the published page: dark mode's lime (and the navy
-     words it puts on lime) drew a light form's focus rings, chosen answers and buttons in the
-     preview. The --color-primary-* are named again here because a custom property is worked out
+  /* Use the published light theme for a light form's focus rings, chosen answers and buttons.
+     The --color-primary-* are named again here because a custom property is worked out
      where it is declared: the root's were worked out from the dark palette. */
   :root.dark .fl-light {
     --primary-50: 238 242 255;
@@ -453,9 +448,7 @@
     100% { background-position: -200% 0; }
   }
 
-  /* Aokie Live Call — "the screen rings": an expanding primary-token pulse around the call
-     stage card while a call is ringing. rgb(var(--primary-500) / …) means it rings indigo by
-     day, lime by night, automatically — no hardcoded hue. */
+  /* Pulse the call stage in the selected accent while a call is ringing. */
   .call-ring { animation: callRing 1.5s ease-out infinite; }
 
   /* Aokie live-call console waveform (landing-console aesthetic). */
@@ -501,7 +494,7 @@
      because @xyflow/react's MiniMapNode sets `fill` as an inline style (from the `nodeColor`
      prop); only an !important stylesheet rule can out-rank that, same trick FlowEdge already
      uses (`!stroke-*`) to win over React Flow's own inline edge styles. Reading --primary-*
-     means the constellation is indigo by day, lime by night, automatically. */
+     means the constellation follows the accent in either theme. */
   .fl-mm-running { fill: rgb(var(--primary-500) / 0.9) !important; }
   .fl-mm-done { fill: rgb(var(--primary-500) / 0.55) !important; }
   .fl-mm-error { fill: rgb(239 68 68 / 0.9) !important; }

@@ -112,7 +112,7 @@ export function DatabaseDesigner({ appId, appName, access, client = 'classic', m
         {([['diagram', 'Diagram', Network], ['mermaid', 'Mermaid', Code2]] as const).map(([value, label, Icon]) =>
           <button key={value} type="button" aria-pressed={mode === value} aria-label={label} onClick={() => onMode(value)}
             className={cn('inline-flex min-h-10 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium sm:min-h-8',
-              mode === value ? 'bg-primary-600 text-white' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800')}>
+              mode === value ? 'bg-primary-600 text-primary-foreground' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800')}>
             <Icon className="h-4 w-4" aria-hidden="true" /><span className={cn(narrow && 'sr-only')}>{label}</span>
           </button>)}
       </div>

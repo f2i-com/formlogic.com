@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Bot, Loader2, Sparkles, X } from 'lucide-react';
 import { useBotGuideStore } from '../../stores/botGuideStore';
 import { cn } from '../../lib/utils';
@@ -10,10 +9,6 @@ interface BotGuideToggleProps {
   className?: string;
 }
 
-/**
- * Compact, unobtrusive toggle for FormLogic's optional bot.computer interactive guide,
- * paired with a friendly first-visit speech bubble up top ("Press here for a guided tour").
- */
 export function BotGuideToggle({ variant = 'header', className }: BotGuideToggleProps) {
   const enabled = useBotGuideStore((s) => s.enabled);
   const status = useBotGuideStore((s) => s.status);
@@ -25,69 +20,12 @@ export function BotGuideToggle({ variant = 'header', className }: BotGuideToggle
   const inIframe = typeof window !== 'undefined' && window.self !== window.top;
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
   const hiddenByRoute = isGuideHiddenPath(pathname) || pathname.startsWith('/login') || pathname.startsWith('/signup');
-  const showTourCallout = !enabled && !tourCalloutDismissed && !inIframe && !hiddenByRoute;
-
-  useEffect(() => {
-    if (!showTourCallout) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') dismissTourCallout();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showTourCallout, dismissTourCallout]);
+  // The landing page offers the tour alongside its interactive example.
+  const showTourCallout = variant === 'header' && !enabled && !tourCalloutDismissed && !inIframe && !hiddenByRoute;
 
   const label = enabled
     ? 'Hide interactive guide (bot.computer)'
     : 'Show interactive guide (bot.computer)';
-
-  const handleStartGuidedTour = () => {
-    dismissTourCallout();
-    requestAsk('Take me on a tour');
-  };
-
-  const calloutBubble = showTourCallout ? (
-    <div
-      data-fl-tour-callout="1"
-      className={cn(
-        'absolute right-0 top-full z-50 mt-2.5 max-sm:mt-1 flex items-center gap-1.5 rounded-2xl border px-3 py-2 max-sm:px-2.5 max-sm:py-1 text-xs max-sm:text-[11px] font-semibold shadow-xl whitespace-nowrap',
-        'animate-fade-in',
-        variant === 'landing'
-          ? 'border-indigo-400/70 bg-indigo-600 text-white shadow-indigo-950/40 max-sm:-right-12'
-          : 'border-indigo-500/80 bg-indigo-600 text-white shadow-indigo-900/25 dark:border-lime-400/60 dark:bg-slate-900 dark:text-white dark:shadow-black/50',
-      )}
-    >
-      {/* Upward-pointing speech bubble tail aimed at the Guided Tour button */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          'pointer-events-none absolute -top-1.5 right-3.5 h-3 w-3 rotate-45 border-l border-t',
-          variant === 'landing'
-            ? 'border-indigo-400/70 bg-indigo-600 max-sm:right-[3.85rem]'
-            : 'border-indigo-500/80 bg-indigo-600 dark:border-lime-400/60 dark:bg-slate-900',
-        )}
-      />
-      <button
-        type="button"
-        onClick={handleStartGuidedTour}
-        className="relative z-10 inline-flex cursor-pointer items-center gap-1.5 text-left text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded"
-      >
-        <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-200 dark:text-lime-300" aria-hidden="true" />
-        <span>Press here for a guided tour</span>
-      </button>
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          dismissTourCallout();
-        }}
-        aria-label="Dismiss guided tour hint"
-        title="Dismiss"
-        className="relative z-10 -mr-1 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-      >
-        <X className="h-3.5 w-3.5" aria-hidden="true" />
-      </button>
-    </div>
-  ) : null;
 
   if (variant === 'landing') {
     return (
@@ -116,7 +54,6 @@ export function BotGuideToggle({ variant = 'header', className }: BotGuideToggle
             />
           )}
         </button>
-        {calloutBubble}
       </div>
     );
   }
@@ -149,7 +86,28 @@ export function BotGuideToggle({ variant = 'header', className }: BotGuideToggle
           />
         )}
       </button>
-      {calloutBubble}
+      {showTourCallout && (
+        <div
+          data-fl-tour-callout="1"
+          className="hidden items-center rounded-lg border border-primary-200 bg-primary-50 text-xs font-semibold whitespace-nowrap text-primary-700 @5xl/header:flex @7xl/bar:flex dark:border-primary-400/20 dark:bg-primary-400/10 dark:text-primary-300"
+        >
+          <button
+            type="button"
+            onClick={() => requestAsk('Take me on a tour')}
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md pl-2.5 pr-1 hover:underline"
+          >
+            <Sparkles className="size-3.5" aria-hidden="true" /> Guided tour
+          </button>
+          <button
+            type="button"
+            onClick={dismissTourCallout}
+            aria-label="Dismiss guided tour hint"
+            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md hover:bg-primary-500/10"
+          >
+            <X className="size-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

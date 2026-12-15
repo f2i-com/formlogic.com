@@ -17,7 +17,7 @@ async function login(page: Page) {
 }
 
 test.describe('flows workspace', () => {
-  test('Flows is a top-level nav item and the editor renders a created flow', async ({ page }) => {
+  test('Automations is a top-level nav item and the editor renders a created flow', async ({ page }) => {
     test.setTimeout(120_000);
     await login(page);
 
@@ -35,8 +35,9 @@ test.describe('flows workspace', () => {
     }, API);
     await cleanup();
 
-    // Flows is a first-class nav item (replaced Settings in the sidebar).
-    await page.goto('/flows');
+    await page.goto('/forms');
+    const workspace = page.getByRole('navigation', { name: 'Workspace', exact: true });
+    await workspace.getByRole('link', { name: 'Automations', exact: true }).click();
     await expect(page).toHaveURL(/\/flows/);
     // The page's two sections are links under its header; "Create a flow" holds the form.
     const newFlow = page.getByRole('navigation', { name: 'Automation workspace' }).getByRole('link', { name: 'Create a flow', exact: true });
@@ -59,15 +60,16 @@ test.describe('flows workspace', () => {
     await cleanup();
   });
 
-  test('Settings moved off the sidebar into the profile menu', async ({ page }) => {
+  test('Settings opens from the account menu outside primary workspace links', async ({ page }) => {
     await login(page);
-    await page.goto('/dashboard');
-    // No top-level "Settings" nav link in the sidebar nav landmark.
-    const sidebar = page.getByRole('navigation').first();
-    const settingsInSidebar = sidebar.getByRole('link', { name: /^settings$/i });
-    await expect(settingsInSidebar).toHaveCount(0);
-    // /settings still resolves (moved, not removed).
-    await page.goto('/settings');
+    await page.goto('/flows');
+    const workspace = page.getByRole('navigation', { name: 'Workspace', exact: true });
+    await expect(workspace).toBeVisible();
+    await expect(workspace.getByRole('link', { name: 'Settings', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: /^User menu\b/ }).click();
+    const account = page.getByRole('region', { name: 'Workspace and account' });
+    await account.getByRole('link', { name: 'Settings', exact: true }).click();
     await expect(page).toHaveURL(/\/settings/);
+    await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
   });
 });

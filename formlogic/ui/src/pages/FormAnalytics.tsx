@@ -365,7 +365,7 @@ export default function FormAnalytics() {
 
   // Chart inks follow the mode (subscribed, so a theme toggle re-renders the chart);
   // the accent reads the live --primary-* CSS variables, so it tracks the curated
-  // per-mode palette (indigo by day, lime by night) AND user theme-color overrides.
+  // per-mode palette and user theme-color overrides.
   const isDark = useUIStore((s) => s.theme === 'dark');
   const chartInk = useMemo(() => ({
     accent: 'rgb(var(--primary-500))',

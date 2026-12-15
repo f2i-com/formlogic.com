@@ -288,7 +288,7 @@ export function DesignDiagram(props: DesignDiagramProps) {
         ? <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
           <Network className="h-8 w-8 text-slate-300 dark:text-slate-600" aria-hidden="true" />
           <p className="max-w-xs text-sm leading-6 text-slate-600 dark:text-slate-300">An empty database. Add a table for each thing the app keeps, then its details, and connect them.</p>
-          <button type="button" onClick={add} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary-600 px-4 text-sm font-semibold text-white hover:bg-primary-700"><Plus className="h-4 w-4" aria-hidden="true" /> Add a table</button>
+          <button type="button" onClick={add} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary-600 px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-700"><Plus className="h-4 w-4" aria-hidden="true" /> Add a table</button>
           {(onImport || onMermaid) && <p className="text-xs text-slate-500 dark:text-slate-400">
             {onImport && <button type="button" onClick={onImport} className="min-h-11 font-medium text-primary-700 underline-offset-2 hover:underline dark:text-primary-300 sm:min-h-0">or paste an SQL schema</button>}
             {onImport && onMermaid && <span aria-hidden="true"> · </span>}

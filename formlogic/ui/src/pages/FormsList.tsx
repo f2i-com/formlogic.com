@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo, useRef, memo, type CSSProperties } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef, memo, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { logger } from '../lib/logger';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -6,6 +6,8 @@ import { useCreateFormFlow } from '../hooks/useCreateFormFlow';
 import {
   Plus,
   Search,
+  X,
+  ChevronDown,
   MoreVertical,
   Pencil,
   Eye,
@@ -65,7 +67,9 @@ import { PrivateLockBadge } from '../components/forms/PrivateLockBadge';
 
 // Incremental pagination page sizes for the card grids.
 const FORMS_PAGE = 12;
-const APPS_PAGE = 8;
+const APP_PREVIEW_COUNT = 4;
+const FORM_GRID = 'grid grid-cols-1 gap-4 @2xl/forms:grid-cols-2 @4xl/forms:grid-cols-3 @7xl/forms:grid-cols-4';
+const APP_GRID = 'grid grid-cols-2 gap-2 @xl/forms:gap-3 @5xl/forms:grid-cols-4';
 
 // App accents are user/pack-authored hex values; validate strictly before injecting into an
 // inline CSS custom property (same rule as the landing page's DemoAppCard).
@@ -170,10 +174,31 @@ const EMPTY_SHELL_CLASS =
 // Soft numeric chip for tab labels — quieter than "(3)" and the numerals stay aligned.
 function TabCount({ n }: { n: number }) {
   return (
-    <span className="ml-1.5 rounded-full bg-gray-200/70 px-1.5 py-0.5 text-[11px] font-semibold leading-none tabular-nums text-gray-500 dark:bg-slate-600/60 dark:text-slate-300">
+    <span className="rounded-full bg-gray-100 px-1.5 py-0.5 text-[11px] font-semibold leading-none tabular-nums text-gray-600 dark:bg-slate-700/60 dark:text-slate-300">
       {n}
     </span>
   );
+}
+
+function moveMenuFocus(e: ReactKeyboardEvent<HTMLDivElement>) {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  e.preventDefault();
+  e.stopPropagation();
+  const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'));
+  if (items.length === 0) return;
+  const current = items.indexOf(document.activeElement as HTMLButtonElement);
+  const next = current < 0
+    ? (e.key === 'ArrowDown' ? 0 : items.length - 1)
+    : (e.key === 'ArrowDown'
+      ? (current + 1) % items.length
+      : (current - 1 + items.length) % items.length);
+  // As on open, focus never scrolls the page; the item is revealed by scrolling
+  // the menu's own box, which the scroll listener ignores.
+  const item = items[next];
+  const menu = e.currentTarget;
+  item.focus({ preventScroll: true });
+  if (item.offsetTop < menu.scrollTop) menu.scrollTop = item.offsetTop;
+  else if (item.offsetTop + item.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = item.offsetTop + item.offsetHeight - menu.clientHeight;
 }
 
 // Extracted outside FormsList so React maintains a stable component identity across renders
@@ -241,14 +266,14 @@ const FormCard = memo(function FormCard({
       onClick={() => onNavigate(`/builder/${form.id}`)}
       className="group cursor-pointer transition-colors duration-200 hover:bg-gray-50/70 dark:hover:bg-slate-800/40 hover:border-gray-300 dark:hover:border-slate-600 focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 dark:focus-within:ring-offset-slate-950"
     >
-      <CardContent className="p-4 sm:p-5">
+      <CardContent className="flex h-full flex-col p-4 sm:p-5">
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-primary-50 dark:bg-primary-500/10 group-hover:bg-primary-100 dark:group-hover:bg-primary-500/20 transition-colors">
             <DynamicIcon name={form.icon} className="h-5 w-5 text-primary-600 dark:text-primary-400" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 min-w-0">
-              <h3 className="text-[15px] font-semibold leading-snug text-gray-900 dark:text-slate-100 truncate" title={form.title || 'Untitled Form'}>
+              <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-gray-900 dark:text-slate-100 [overflow-wrap:anywhere]" title={form.title || 'Untitled Form'}>
                 <Link to={`/builder/${form.id}`} aria-label={`Open ${form.title || 'Untitled Form'} in the builder`} onClick={(e) => e.stopPropagation()} className="focus-visible:outline-none">
                   {form.title || 'Untitled Form'}
                 </Link>
@@ -272,7 +297,7 @@ const FormCard = memo(function FormCard({
               ref={triggerRef}
               variant="ghost"
               size="sm"
-              className="h-8 w-8 p-0 -mr-1 -mt-0.5 text-gray-400 dark:text-slate-500"
+              className="h-8 w-8 max-sm:size-11 p-0 -mr-1 -mt-0.5 text-gray-500 dark:text-slate-400"
               aria-label={`Actions for ${form.title || 'Untitled Form'}`}
               aria-haspopup="menu"
               aria-expanded={isMenuOpen}
@@ -304,26 +329,7 @@ const FormCard = memo(function FormCard({
                   ref={menuRef}
                   role="menu"
                   aria-label={`Actions for ${form.title || 'Untitled Form'}`}
-                  onKeyDown={(e) => {
-                    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'));
-                    if (items.length === 0) return;
-                    const current = items.indexOf(document.activeElement as HTMLButtonElement);
-                    const next = current < 0
-                      ? (e.key === 'ArrowDown' ? 0 : items.length - 1)
-                      : (e.key === 'ArrowDown'
-                        ? (current + 1) % items.length
-                        : (current - 1 + items.length) % items.length);
-                    // As on open, focus never scrolls the page; the item is revealed by scrolling
-                    // the menu's own box, which the scroll listener ignores.
-                    const item = items[next];
-                    const menu = e.currentTarget;
-                    item.focus({ preventScroll: true });
-                    if (item.offsetTop < menu.scrollTop) menu.scrollTop = item.offsetTop;
-                    else if (item.offsetTop + item.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = item.offsetTop + item.offsetHeight - menu.clientHeight;
-                  }}
+                  onKeyDown={moveMenuFocus}
                   className="absolute w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl shadow-gray-900/10 dark:shadow-black/30 border border-gray-200/80 dark:border-slate-800 py-1 ring-1 ring-black/5 dark:ring-white/[0.06] overflow-hidden overflow-y-auto overscroll-contain"
                   style={actionsMenuPosition(activeMenuRect)}
                 >
@@ -432,14 +438,16 @@ const FormCard = memo(function FormCard({
         <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-gray-100 dark:border-white/5 pt-3">
           <StatusPill status={form.status} />
           <div className="flex min-w-0 items-center gap-3 text-xs text-gray-500 dark:text-slate-400">
-            <span
-              className="inline-flex flex-none items-center gap-1"
+            <Link
+              to={`/responses/${form.id}`}
+              onClick={(event) => event.stopPropagation()}
+              aria-label={`View ${responseCount} response${responseCount === 1 ? '' : 's'} for ${form.title || 'Untitled Form'}`}
+              className="-my-1 inline-flex min-h-8 flex-none items-center gap-1 rounded text-primary-700 hover:underline dark:text-primary-300"
               title={`${responseCount} response${responseCount === 1 ? '' : 's'}`}
             >
-              <Inbox className="h-3.5 w-3.5 text-gray-400 dark:text-slate-500" aria-hidden="true" />
+              <Inbox className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="tabular-nums">{responseCount}</span>
-              <span className="sr-only">{` response${responseCount === 1 ? '' : 's'}`}</span>
-            </span>
+            </Link>
             <span
               className="inline-flex min-w-0 items-center gap-1"
               title={`Updated ${formatRelativeTime(form.updatedAt)}`}
@@ -450,19 +458,21 @@ const FormCard = memo(function FormCard({
           </div>
         </div>
 
-        <div className="flex gap-2 mt-3">
+        <div className="mt-auto flex gap-2 pt-3">
           <Button
             variant="outline"
             size="sm"
             className="flex-1"
+            leftIcon={<Pencil className="size-3.5" aria-hidden="true" />}
             onClick={(e) => { e.stopPropagation(); onNavigate(`/builder/${form.id}`); }}
           >
             Edit
           </Button>
           <Button
-            variant="primary"
+            variant="ghost"
             size="sm"
-            className="flex-1"
+            className="flex-1 border border-primary-200/60 bg-primary-50 text-primary-700 hover:bg-primary-100 dark:border-primary-400/15 dark:bg-primary-400/10 dark:text-primary-300 dark:hover:bg-primary-400/20"
+            leftIcon={<Eye className="size-4" aria-hidden="true" />}
             onClick={(e) => { e.stopPropagation(); onPreview(form.id); }}
           >
             Preview
@@ -527,45 +537,46 @@ const FormListRow = memo(function FormListRow({
     <div
       onClick={() => onNavigate(`/responses/${form.id}`)}
       title="View records"
-      className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-3 hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group"
+      className="group flex items-center gap-2 px-3 py-3 transition-colors hover:bg-gray-50 dark:hover:bg-slate-800/50 cursor-pointer @xl/forms:gap-3 @xl/forms:px-4"
     >
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 min-w-0">
           <Link
             to={`/responses/${form.id}`}
             onClick={(e) => e.stopPropagation()}
-            className="text-sm font-medium text-gray-900 dark:text-white truncate hover:text-primary-600 dark:hover:text-primary-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded"
+            className="text-sm font-semibold text-gray-900 dark:text-white line-clamp-2 [overflow-wrap:anywhere] hover:text-primary-600 dark:hover:text-primary-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded"
           >
             {title}
           </Link>
           {form.isPrivate && <PrivateLockBadge />}
           {packName && (
-            <span className="hidden md:inline-flex items-center gap-1 rounded-full bg-gray-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-gray-600 dark:text-slate-400 flex-none">
-              <Package className="h-3 w-3" /> {packName}
+            <span className="hidden @4xl/forms:inline-flex max-w-[42%] items-center gap-1 rounded-full bg-gray-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-gray-600 dark:text-slate-400 flex-none">
+              <Package className="h-3 w-3 shrink-0" /> <span className="truncate" title={packName}>{packName}</span>
             </span>
           )}
         </div>
-        <div className="mt-0.5 flex items-center gap-3 text-xs text-gray-500 dark:text-slate-400">
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-slate-400">
+          <span className="@xl/forms:hidden"><StatusPill status={form.status} /></span>
           <span className="inline-flex items-center gap-1" title={`${responseCount} response${responseCount === 1 ? '' : 's'}`}>
             <Inbox className="h-3.5 w-3.5 text-gray-500 dark:text-slate-400" aria-hidden="true" />
             <span className="tabular-nums">{responseCount}</span>
             <span className="sr-only">{` response${responseCount === 1 ? '' : 's'}`}</span>
           </span>
-          <span className="hidden sm:inline-flex items-center gap-1 min-w-0" title={`Updated ${formatRelativeTime(form.updatedAt)}`}>
+          <span className="hidden @xl/forms:inline-flex items-center gap-1 min-w-0" title={`Updated ${formatRelativeTime(form.updatedAt)}`}>
             <Clock className="h-3.5 w-3.5 flex-none text-gray-500 dark:text-slate-400" aria-hidden="true" />
             <span className="truncate">{formatRelativeTime(form.updatedAt)}</span>
           </span>
         </div>
       </div>
-      <StatusPill status={form.status} />
+      <span className="hidden @xl/forms:inline-flex"><StatusPill status={form.status} /></span>
       <div className="flex flex-none items-center gap-0.5 sm:gap-1" onClick={(e) => e.stopPropagation()}>
-        <button type="button" onClick={() => onRename(form)} title="Rename form" aria-label={`Rename ${title}`} className="inline-flex min-h-10 items-center rounded-lg px-1.5 sm:px-2 text-xs font-medium text-primary-600 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer dark:text-primary-400 dark:hover:bg-primary-500/10">Rename</button>
+        <button type="button" onClick={() => onRename(form)} title="Rename form" aria-label={`Rename ${title}`} className="hidden @2xl/forms:inline-flex min-h-10 items-center rounded-lg px-2 text-xs font-medium text-primary-600 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer dark:text-primary-400 dark:hover:bg-primary-500/10">Rename</button>
         <button
           type="button"
           onClick={() => onNavigate(`/responses/${form.id}`)}
           title="View records"
           aria-label={`View records for ${title}`}
-          className="hidden sm:flex min-h-10 min-w-10 items-center justify-center rounded-lg text-gray-500 dark:text-slate-400 transition-colors hover:bg-primary-50 hover:text-primary-600 cursor-pointer dark:hover:bg-primary-500/10 dark:hover:text-primary-400"
+          className="hidden @xl/forms:flex min-h-10 min-w-10 items-center justify-center rounded-lg text-gray-500 dark:text-slate-400 transition-colors hover:bg-primary-50 hover:text-primary-600 cursor-pointer dark:hover:bg-primary-500/10 dark:hover:text-primary-400"
         >
           <Table className="h-4 w-4" />
         </button>
@@ -574,7 +585,7 @@ const FormListRow = memo(function FormListRow({
           onClick={() => onNavigate(`/analytics/${form.id}`)}
           title="Analytics"
           aria-label={`Analytics for ${title}`}
-          className="hidden md:flex min-h-10 min-w-10 items-center justify-center rounded-lg text-gray-500 dark:text-slate-400 transition-colors hover:bg-primary-50 hover:text-primary-600 cursor-pointer dark:hover:bg-primary-500/10 dark:hover:text-primary-400"
+          className="hidden @3xl/forms:flex min-h-10 min-w-10 items-center justify-center rounded-lg text-gray-500 dark:text-slate-400 transition-colors hover:bg-primary-50 hover:text-primary-600 cursor-pointer dark:hover:bg-primary-500/10 dark:hover:text-primary-400"
         >
           <BarChart3 className="h-4 w-4" />
         </button>
@@ -592,7 +603,7 @@ const FormListRow = memo(function FormListRow({
           onClick={() => onPreview(form.id)}
           title="Preview"
           aria-label={`Preview ${title}`}
-          className="hidden md:flex min-h-10 min-w-10 items-center justify-center rounded-lg text-gray-500 dark:text-slate-400 transition-colors hover:bg-primary-50 hover:text-primary-600 cursor-pointer dark:hover:bg-primary-500/10 dark:hover:text-primary-400"
+          className="hidden @3xl/forms:flex min-h-10 min-w-10 items-center justify-center rounded-lg text-gray-500 dark:text-slate-400 transition-colors hover:bg-primary-50 hover:text-primary-600 cursor-pointer dark:hover:bg-primary-500/10 dark:hover:text-primary-400"
         >
           <Eye className="h-4 w-4" />
         </button>
@@ -618,6 +629,7 @@ const FormListRow = memo(function FormListRow({
               ref={menuRef}
               role="menu"
               aria-label={`Actions for ${title}`}
+              onKeyDown={moveMenuFocus}
               className="absolute w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl shadow-gray-900/10 dark:shadow-black/30 border border-gray-200/80 dark:border-slate-800 py-1 ring-1 ring-black/5 dark:ring-white/[0.06] overflow-hidden overflow-y-auto overscroll-contain"
               style={actionsMenuPosition(activeMenuRect)}
             >
@@ -668,6 +680,7 @@ export function FormsList() {
   const responseCountOf = (form: Form) =>
     storageMode === 'api' ? (form.responseCount ?? 0) : getResponsesByFormId(form.id).length;
   const [searchQuery, setSearchQuery] = useState('');
+  const searchInput = useRef<HTMLInputElement>(null);
   const [sortBy, setSortBy] = useState<'modified' | 'name' | 'responses'>('modified');
   // Grid (cards) vs list (compact data-browsing rows) — remembered across visits.
   const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => {
@@ -739,7 +752,7 @@ export function FormsList() {
     } catch { return new Set<string>(); }
   }, [hintUserKey]);
   // Incremental pagination limits.
-  const [appLimit, setAppLimit] = useState(APPS_PAGE);
+  const [appsExpanded, setAppsExpanded] = useState(false);
   const [formLimit, setFormLimit] = useState(FORMS_PAGE);
   // Controlled tab so switching tabs resets the incremental form limit.
   const [activeTab, setActiveTab] = useState('all');
@@ -1014,112 +1027,111 @@ export function FormsList() {
     return formPackIdMap[form.id] === packFilter;
   }, [packFilter, formPackIdMap]);
 
-  const filteredForms = useMemo(() =>
-    viewForms.filter(matchesPackFilter).sort(compareForms),
-    [viewForms, compareForms, matchesPackFilter]
-  );
+  // A search reaches inside every app, even from a different app's folder.
+  // Track the search status separately so clearing it restores the previous tab.
+  const query = searchQuery.trim().toLowerCase();
+  const [searchTab, setSearchTab] = useState('all');
+  const currentTab = query ? searchTab : activeTab;
+  const filteredForms = useMemo(() => {
+    const candidates = query ? forms : viewForms;
+    return candidates.filter((form) => matchesPackFilter(form) && (!query
+      || (form.title || 'Untitled Form').toLowerCase().includes(query)
+      || form.description?.toLowerCase().includes(query))).sort(compareForms);
+  }, [forms, viewForms, query, matchesPackFilter, compareForms]);
 
-  // GLOBAL search (free search — nothing is scoped away): every owned form, standalone AND
-  // inside apps, grouped standalone-first then per app. Typing a query switches the page to
-  // these results, so an item can never be "missing" just because a scope was selected.
-  const searchActive = searchQuery.trim() !== '';
-  const globalFormGroups = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return [];
-    const matches = forms
-      .filter((form) =>
-        (form.title.toLowerCase().includes(q) || (form.description ?? '').toLowerCase().includes(q))
-        && matchesPackFilter(form))
-      .sort(compareForms);
-    const standalone: Form[] = [];
-    const byApp = new Map<string, { name: string; forms: Form[] }>();
-    for (const form of matches) {
-      const app = formToApp[form.id];
-      if (!app) {
-        standalone.push(form);
-        continue;
-      }
-      const entry = byApp.get(app.id) ?? { name: app.name, forms: [] };
-      entry.forms.push(form);
-      byApp.set(app.id, entry);
+  const tabs = useMemo(() => [
+    { value: 'all', label: 'All', forms: filteredForms },
+    { value: 'published', label: 'Published', forms: filteredForms.filter((f) => f.status === 'published') },
+    { value: 'draft', label: 'Drafts', forms: filteredForms.filter((f) => f.status === 'draft') },
+    { value: 'archived', label: 'Archived', forms: filteredForms.filter((f) => f.status === 'archived') },
+  ], [filteredForms]);
+  const results = (tabs.find((tab) => tab.value === currentTab) ?? tabs[0]).forms;
+
+  // Page across groups, so even a one-letter search only mounts one page of
+  // cards. Keep standalone results first and every form in a single group.
+  const visibleGroups = useMemo(() => {
+    if (!query) return [{ app: null, forms: results.slice(0, formLimit) }];
+    const groups = new Map<string, { app: { id: string; name: string } | null; forms: Form[] }>();
+    groups.set('', { app: null, forms: [] });
+    for (const form of results) {
+      const app = formToApp[form.id] ?? null;
+      const key = app?.id ?? '';
+      const group = groups.get(key) ?? { app, forms: [] };
+      group.forms.push(form);
+      groups.set(key, group);
     }
-    const groups: { key: string; label: string | null; forms: Form[] }[] = [];
-    if (standalone.length > 0) groups.push({ key: 'standalone', label: null, forms: standalone });
-    for (const [appId, entry] of byApp) groups.push({ key: appId, label: entry.name, forms: entry.forms });
-    return groups;
-  }, [forms, searchQuery, matchesPackFilter, compareForms, formToApp]);
-  const globalFormCount = useMemo(
-    () => globalFormGroups.reduce((n, g) => n + g.forms.length, 0),
-    [globalFormGroups]
-  );
+    let remaining = formLimit;
+    const visible = [];
+    for (const group of groups.values()) {
+      if (!remaining) break;
+      if (!group.forms.length) continue;
+      const page = group.forms.slice(0, remaining);
+      visible.push({ app: group.app, forms: page });
+      remaining -= page.length;
+    }
+    return visible;
+  }, [query, results, formLimit, formToApp]);
 
-  const draftForms = useMemo(() => filteredForms.filter((f) => f.status === 'draft'), [filteredForms]);
-  const publishedForms = useMemo(() => filteredForms.filter((f) => f.status === 'published'), [filteredForms]);
-  const archivedForms = useMemo(() => filteredForms.filter((f) => f.status === 'archived'), [filteredForms]);
+  function changeQuery(next: string) {
+    setSearchQuery(next);
+    if (!next.trim()) setSearchTab('all');
+    setFormLimit(FORMS_PAGE);
+    setAppsExpanded(false);
+  }
 
-  // Shared across all tabs: when a pack filter is active, an empty tab offers to clear the
-  // filters instead of claiming there are no forms of that status (search now switches the
-  // whole page to global results, so it never empties a tab).
-  const filtersActive = packFilter !== 'all';
-  const clearFiltersEmptyState = (
-    <EmptyState
-      icon={Search}
-      title="No forms match your filters"
-      description="Clear the pack filter to see all your forms."
-      className={EMPTY_SHELL_CLASS}
-      action={
-        <Button variant="outline" onClick={() => { setSearchQuery(''); setPackFilter('all'); }}>
-          Clear filters
-        </Button>
-      }
-    />
-  );
+  function clearQuery() {
+    changeQuery('');
+    searchInput.current?.focus();
+  }
 
-  const selectAppScope = (appId: string | null) => {
+  function selectAppScope(appId: string | null) {
     setSelectedAppId(appId);
     setActiveTab('all');
-    setFormLimit(FORMS_PAGE);
-    if (appId) setSearchQuery('');
-  };
+    changeQuery('');
+  }
 
-  const renderAppTile = (g: (typeof appGroups)[number]) => {
-    // appMemberMatches already excludes apps with an obvious own-name/description
-    // match (see its definition above), so no need to re-derive that here.
+  function changeTab(value: string) {
+    if (query) setSearchTab(value);
+    else setActiveTab(value);
+    setFormLimit(FORMS_PAGE);
+  }
+
+  const showApps = storageMode === 'api' && (!!query || !selectedAppId)
+    && ((appsLoading && hadAppsHint) || filteredApps.length > 0);
+
+  const renderAppTile = (g: AppGroup) => {
     const memberMatches = appMemberMatches[g.id];
+    const detail = memberMatches?.length
+      ? memberMatches[0] + (memberMatches.length > 1 ? ` +${memberMatches.length - 1} more` : '')
+      : appPackMap[g.id];
     return (
       <button
         key={g.id}
+        type="button"
+        title={detail ? `${g.name} · ${detail}` : g.name}
         onClick={() => selectAppScope(g.id)}
-        className="flex items-center gap-3 p-4 rounded-xl border border-gray-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-900/40 hover:bg-gray-50/70 dark:hover:bg-slate-800/50 hover:border-gray-300 dark:hover:border-slate-600 transition-colors duration-200 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+        className="group flex min-w-0 cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-white p-2.5 text-left transition-colors hover:border-primary-400 focus-visible:ring-2 focus-visible:ring-primary-500 @xl/forms:gap-3 @xl/forms:p-3 dark:border-slate-700/70 dark:bg-slate-900/70 dark:hover:border-primary-400/60"
       >
         <AppIdentityTile
           logoUrl={g.logoUrl}
           icon={g.icon}
           accent={g.accent}
-          className="h-9 w-9 rounded-lg"
-          iconClassName="h-5 w-5"
+          className="size-8 rounded-lg @xl/forms:size-9"
+          iconClassName="size-[18px]"
         />
-        <div className="min-w-0 flex-1">
-          <span className="block text-sm font-medium text-gray-900 dark:text-slate-100 truncate">{g.name}</span>
-          <span className="block text-xs text-gray-500 dark:text-slate-400">{g.formIds.length} form{g.formIds.length === 1 ? '' : 's'}</span>
-          {memberMatches && memberMatches.length > 0 ? (
-            <span
-              className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-primary-600 dark:text-primary-400"
-              title={`Contains matching form${memberMatches.length === 1 ? '' : 's'}: ${memberMatches.join(', ')}`}
-            >
-              <Search className="h-3 w-3 shrink-0" />
-              <span className="truncate">
-                in app: "{memberMatches[0]}"{memberMatches.length > 1 ? ` +${memberMatches.length - 1} more` : ''}
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-semibold text-gray-900 dark:text-slate-100">{g.name}</span>
+          <span className="mt-0.5 flex items-center gap-1.5 text-xs text-gray-600 dark:text-slate-400">
+            <span className="shrink-0">{g.formIds.length} form{g.formIds.length === 1 ? '' : 's'}</span>
+            {detail && (
+              <span className="hidden truncate @xl/forms:block">
+                {memberMatches ? <Search className="mr-1 inline size-3" /> : <Package className="mr-1 inline size-3" />}
+                {detail}
               </span>
-            </span>
-          ) : appPackMap[g.id] && (
-            <span className="mt-0.5 flex items-center gap-1 text-[11px] text-gray-600 dark:text-slate-400" title={`From the ${appPackMap[g.id]} pack`}>
-              <Package className="h-3 w-3 shrink-0" />
-              <span className="truncate">{appPackMap[g.id]}</span>
-            </span>
-          )}
-        </div>
-        <ChevronRight className="h-4 w-4 text-gray-400 dark:text-slate-500 group-hover:text-gray-600 dark:group-hover:text-slate-300 shrink-0" />
+            )}
+          </span>
+        </span>
+        <ChevronRight className="hidden size-4 shrink-0 text-gray-400 group-hover:text-primary-500 @xl/forms:block dark:text-slate-500" />
       </button>
     );
   };
@@ -1267,61 +1279,62 @@ export function FormsList() {
           </div>
         )}
 
-        {/* Search first (free search): typing switches the page to GLOBAL results across every
-            app and form — nothing is scoped away. Sort/view/pack controls sit to the right. */}
-        <div className="mb-4 sm:mb-6 flex flex-col gap-3 @3xl/forms:flex-row @3xl/forms:flex-wrap @3xl/forms:items-center">
-          <Input
-            placeholder="Search all forms and apps..."
-            aria-label="Search forms and apps"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            leftIcon={<Search className="h-4 w-4" />}
-            className="min-w-0 w-full @3xl/forms:max-w-sm @3xl/forms:flex-1"
-          />
-          <div className="grid w-full grid-cols-[auto_minmax(0,1fr)] gap-2.5 @3xl/forms:ml-auto @3xl/forms:flex @3xl/forms:w-auto @3xl/forms:flex-wrap @3xl/forms:items-center">
-            {/* Grid / list view toggle */}
-            <div className="flex flex-none rounded-lg border border-gray-300 dark:border-slate-700 overflow-hidden" role="group" aria-label="View mode">
-              <button
-                type="button"
-                onClick={() => changeViewMode('grid')}
-                aria-pressed={viewMode === 'grid'}
-                title="Card view"
-                className={`px-3 py-2.5 transition-colors cursor-pointer ${viewMode === 'grid'
-                  ? 'bg-primary-50 dark:bg-primary-500/15 text-primary-600 dark:text-primary-400'
-                  : 'bg-white dark:bg-slate-900/60 text-gray-400 hover:text-gray-700 dark:hover:text-slate-300'}`}
-              >
-                <LayoutGrid className="h-4 w-4" />
-                <span className="sr-only">Card view</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => changeViewMode('list')}
-                aria-pressed={viewMode === 'list'}
-                title="List view"
-                className={`px-3 py-2.5 border-l border-gray-300 dark:border-slate-700 transition-colors cursor-pointer ${viewMode === 'list'
-                  ? 'bg-primary-50 dark:bg-primary-500/15 text-primary-600 dark:text-primary-400'
-                  : 'bg-white dark:bg-slate-900/60 text-gray-400 hover:text-gray-700 dark:hover:text-slate-300'}`}
-              >
-                <List className="h-4 w-4" />
-                <span className="sr-only">List view</span>
-              </button>
-            </div>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2.5 @4xl/forms:flex @4xl/forms:items-center">
+          <div className="min-w-0 @4xl/forms:flex-1">
+            <Input
+              ref={searchInput}
+              placeholder="Find a form or app"
+              aria-label="Search forms and apps"
+              value={searchQuery}
+              onChange={(e) => changeQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape' && searchQuery && !e.nativeEvent.isComposing) clearQuery();
+              }}
+              leftIcon={<Search className="size-4" />}
+              rightElement={searchQuery && (
+                <button type="button" aria-label="Clear search" onClick={clearQuery} className="-mr-2 grid size-11 cursor-pointer place-items-center rounded-lg text-gray-600 hover:text-primary-700 dark:text-slate-400 dark:hover:text-primary-300">
+                  <X className="size-4" />
+                </button>
+              )}
+              className="h-11 min-w-0 text-base placeholder:text-gray-500 @xl/forms:text-sm dark:placeholder:text-slate-400"
+            />
+          </div>
+          <div role="group" aria-label="View mode" className="flex h-11 shrink-0 rounded-lg border border-gray-300 bg-white p-0.5 @4xl/forms:order-last dark:border-slate-700 dark:bg-slate-900/60">
+            {(['grid', 'list'] as const).map((mode) => {
+              const Icon = mode === 'grid' ? LayoutGrid : List;
+              const label = mode === 'grid' ? 'Card view' : 'List view';
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => changeViewMode(mode)}
+                  aria-pressed={viewMode === mode}
+                  aria-label={label}
+                  title={label}
+                  className="grid w-10 cursor-pointer place-items-center rounded-md text-gray-500 hover:text-gray-900 aria-pressed:bg-primary-50 aria-pressed:text-primary-700 dark:text-slate-400 dark:hover:text-white dark:aria-pressed:bg-primary-400/15 dark:aria-pressed:text-primary-300"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+          <div className="col-span-full flex min-w-0 gap-2.5 @4xl/forms:max-w-[50%]">
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'modified' | 'name' | 'responses')}
+              onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
               aria-label="Sort forms by"
-              className="min-w-0 w-full flex-1 @3xl/forms:w-auto @3xl/forms:flex-none px-3.5 py-2.5 bg-white dark:bg-slate-900/60 border border-gray-300 dark:border-slate-700 rounded-lg text-sm text-gray-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 hover:border-gray-400 dark:hover:border-slate-600 transition-colors duration-200 cursor-pointer"
+              className="h-11 min-w-0 flex-1 cursor-pointer rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-700 hover:border-gray-400 @xl/forms:px-3 @4xl/forms:flex-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300"
             >
-              <option value="modified">Last Modified</option>
-              <option value="name">Name A-Z</option>
-              <option value="responses">Most Responses</option>
+              <option value="modified">Last modified</option>
+              <option value="name">Name A–Z</option>
+              <option value="responses">Most responses</option>
             </select>
             {packOptions.length > 0 && (
               <select
                 value={packFilter}
-                onChange={(e) => setPackFilter(e.target.value)}
+                onChange={(e) => { setPackFilter(e.target.value); setFormLimit(FORMS_PAGE); setAppsExpanded(false); }}
                 aria-label="Filter forms by template"
-                className="col-span-2 min-w-0 w-full flex-1 @3xl/forms:col-auto @3xl/forms:w-auto @3xl/forms:flex-none px-3.5 py-2.5 bg-white dark:bg-slate-900/60 border border-gray-300 dark:border-slate-700 rounded-lg text-sm text-gray-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 hover:border-gray-400 dark:hover:border-slate-600 transition-colors duration-200 cursor-pointer"
+                className="h-11 min-w-0 flex-1 cursor-pointer rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-700 hover:border-gray-400 @xl/forms:px-3 @4xl/forms:w-56 @4xl/forms:flex-initial dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300"
               >
                 <option value="all">All templates</option>
                 {packOptions.map((p) => (
@@ -1333,213 +1346,131 @@ export function FormsList() {
           </div>
         </div>
 
-        {/* GLOBAL search results — the whole workspace, grouped standalone-first then per app. */}
-        {searchActive ? (
-          <div>
-            {storageMode === 'api' && filteredApps.length > 0 && (
-              <div className="mb-6">
-                <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-slate-400 mb-2.5 flex items-center gap-2">
-                  Apps
-                  <span className="font-medium tabular-nums text-gray-500 dark:text-slate-400">{filteredApps.length}</span>
-                </h2>
-                <div className="grid grid-cols-1 gap-3 @xl/forms:grid-cols-2 @4xl/forms:grid-cols-3 @6xl/forms:grid-cols-4">
-                  {filteredApps.slice(0, appLimit).map(renderAppTile)}
-                </div>
-                <ShowMore shown={Math.min(appLimit, filteredApps.length)} total={filteredApps.length} onShowMore={() => setAppLimit((n) => n + APPS_PAGE)} noun="apps" className="mt-3" />
-              </div>
-            )}
-            {globalFormCount === 0 && (storageMode !== 'api' || filteredApps.length === 0) ? (
-              <EmptyState
-                icon={Search}
-                title={`No matches for "${searchQuery.trim()}"`}
-                description="Search covers every app and form you own — try a different term, or clear the search."
-                className={EMPTY_SHELL_CLASS}
-                action={
-                  <Button variant="outline" onClick={() => { setSearchQuery(''); setPackFilter('all'); }}>
-                    Clear search
-                  </Button>
-                }
-              />
+        {showApps && (
+          <section aria-labelledby="forms-apps-heading" className="mt-4">
+            <div className="mb-1.5 flex min-h-10 items-center justify-between gap-2">
+              <h2 id="forms-apps-heading" className="flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white">
+                {query ? 'Matching apps' : 'Apps'}
+                {appsLoading ? <Loader2 className="size-4 animate-spin" /> : <TabCount n={filteredApps.length} />}
+              </h2>
+              {filteredApps.length > APP_PREVIEW_COUNT && (
+                <button
+                  type="button"
+                  onClick={() => setAppsExpanded(!appsExpanded)}
+                  aria-expanded={appsExpanded}
+                  aria-controls="forms-apps-grid"
+                  className="flex min-h-10 cursor-pointer items-center gap-1 rounded-lg text-sm font-medium text-primary-700 hover:underline dark:text-primary-400"
+                >
+                  {appsExpanded ? 'Show fewer apps' : `Show all ${filteredApps.length} apps`}
+                  <ChevronDown aria-hidden="true" className={`size-4 ${appsExpanded ? 'rotate-180' : ''}`} />
+                </button>
+              )}
+            </div>
+            <div id="forms-apps-grid" className={APP_GRID} aria-busy={appsLoading}>
+              {appsLoading
+                ? Array.from({ length: APP_PREVIEW_COUNT }, (_, i) => <Skeleton key={i} className="h-16 rounded-xl" />)
+                : (appsExpanded ? filteredApps : filteredApps.slice(0, APP_PREVIEW_COUNT)).map(renderAppTile)}
+            </div>
+          </section>
+        )}
+
+        <div className="mt-4 mb-1 flex min-h-10 items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white" aria-live="polite">
+            {query ? 'Matching forms' : selectedAppId ? 'App forms' : appGroups.length ? 'Standalone forms' : 'Your forms'}
+            <TabCount n={filteredForms.length} />
+          </h2>
+          {(query || packFilter !== 'all' || currentTab !== 'all') && (
+            <button
+              type="button"
+              onClick={() => { setActiveTab('all'); setPackFilter('all'); clearQuery(); }}
+              className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1 rounded-md text-sm font-medium text-primary-700 hover:underline dark:text-primary-400"
+            >
+              <X className="size-3.5" aria-hidden="true" /> Reset filters
+            </button>
+          )}
+        </div>
+        <Tabs value={currentTab} onValueChange={changeTab}>
+          <TabsList aria-label="Filter forms by status" variant="underline" className="mb-4">
+            {tabs.map((tab) => (
+              <TabsTrigger
+                key={tab.value}
+                value={tab.value}
+                variant="underline"
+                className="inline-flex min-h-11 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-xs focus-visible:ring-inset @md/forms:flex-none @md/forms:flex-row @md/forms:gap-2 @md/forms:px-4 @md/forms:text-sm dark:text-slate-400 dark:aria-selected:text-primary-400"
+              >
+                {tab.label} <TabCount n={tab.forms.length} />
+              </TabsTrigger>
+            ))}
+          </TabsList>
+
+          <TabsContent value={currentTab}>
+            {results.length === 0 ? (
+              gridLoading || (query && appsLoading) ? (
+                <div className={FORM_GRID} aria-busy="true">{renderLoadingSkeletons()}</div>
+              ) : formsFailed ? formsLoadFailure : currentTab !== 'all' && filteredForms.length ? (
+                <EmptyState
+                  icon={currentTab === 'draft' ? FileText : currentTab === 'archived' ? Archive : Globe}
+                  title={currentTab === 'draft' ? 'No drafts' : `No ${currentTab} forms`}
+                  description="Choose another status to see the other forms in this view."
+                  action={<Button variant="outline" onClick={() => changeTab('all')}>Show all statuses</Button>}
+                  className={EMPTY_SHELL_CLASS}
+                />
+              ) : query || packFilter !== 'all' ? (
+                <EmptyState
+                  icon={Search}
+                  title={query ? `No forms match “${searchQuery.trim()}”` : 'No forms match your filters'}
+                  description={packFilter !== 'all'
+                    ? 'Try searching across all templates.'
+                    : showApps ? 'Open a matching app above to browse its forms, or try a different search.'
+                    : 'Search by form name or description across your workspace.'}
+                  className={`${EMPTY_SHELL_CLASS} [overflow-wrap:anywhere]`}
+                  action={packFilter !== 'all'
+                    ? <Button variant="outline" onClick={() => setPackFilter('all')}>Search all templates</Button>
+                    : <Button variant="outline" onClick={clearQuery}>Back to forms</Button>}
+                />
+              ) : selectedApp ? (
+                <EmptyState
+                  icon={Inbox}
+                  title="This app has no forms yet"
+                  description={`Choose which forms belong to ${selectedApp.name}.`}
+                  className={EMPTY_SHELL_CLASS}
+                  action={<Button onClick={() => navigate(`/apps/${selectedApp.id}/forms`)}>Manage app forms</Button>}
+                />
+              ) : (
+                <EmptyState
+                  icon={Inbox}
+                  title={forms.length ? 'No standalone forms' : 'No forms yet'}
+                  description={forms.length ? 'Open an app above to see its forms, or create a standalone form here.' : 'Create your first form from scratch, or start with a template.'}
+                  className={EMPTY_SHELL_CLASS}
+                  action={
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      <Button onClick={openNewForm} leftIcon={<Plus className="h-4 w-4" />}>
+                        Create Form
+                      </Button>
+                      <Button variant="outline" onClick={() => setShowPackImport(true)} leftIcon={<Package className="h-4 w-4" />}>
+                        Browse templates
+                      </Button>
+                    </div>
+                  }
+                />
+              )
             ) : (
-              globalFormGroups.map((group) => (
-                <div key={group.key} className="mb-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-slate-400 mb-2.5 flex items-center gap-1.5">
-                    {group.label ? (
-                      <>
-                        <Boxes className="h-3.5 w-3.5" />
-                        <span className="normal-case tracking-normal">{group.label}</span>
-                      </>
-                    ) : (
-                      'Forms not in an app'
-                    )}
-                    <span className="font-medium tabular-nums text-gray-500 dark:text-slate-400">{group.forms.length}</span>
-                  </h2>
-                  <div className="grid grid-cols-1 gap-4 @2xl/forms:grid-cols-2 @4xl/forms:grid-cols-3 @7xl/forms:grid-cols-4">
+              visibleGroups.map((group) => (
+                <div key={group.app?.id ?? 'standalone'} className="mb-5">
+                  {query && appGroups.length > 0 && (
+                    <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-slate-300">
+                      {group.app ? <><Boxes className="size-4" />{group.app.name}</> : 'Standalone forms'}
+                    </h3>
+                  )}
+                  <div className={FORM_GRID}>
                     {renderFormsView(group.forms)}
                   </div>
                 </div>
               ))
             )}
-          </div>
-        ) : (
-          <>
-        {/* Apps grouping (top level only). While apps load, skeleton space is reserved only when
-            the cached hint says this user had apps — zero-apps users never see a skeleton vanish. */}
-        {!selectedAppId && storageMode === 'api' && ((appsLoading && hadAppsHint) || appGroups.length > 0) && (
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-slate-400 mb-2.5 flex items-center gap-2">
-              Apps
-              {appsLoading
-                ? <Loader2 className="h-3.5 w-3.5 animate-spin text-gray-500 dark:text-slate-400" />
-                : <span className="font-medium tabular-nums text-gray-500 dark:text-slate-400">{filteredApps.length}</span>}
-            </h2>
-            {appsLoading ? (
-              <div className="grid grid-cols-1 gap-3 @xl/forms:grid-cols-2 @4xl/forms:grid-cols-3 @6xl/forms:grid-cols-4" aria-busy="true">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="flex items-center gap-3 p-4 rounded-xl border border-gray-200/80 dark:border-slate-700/60 motion-safe:animate-pulse">
-                    <div className="h-9 w-9 rounded-lg bg-gray-200 dark:bg-slate-700 shrink-0" />
-                    <div className="flex-1 space-y-2">
-                      <div className="h-3.5 w-2/3 rounded bg-gray-200 dark:bg-slate-700" />
-                      <div className="h-3 w-1/3 rounded bg-gray-200 dark:bg-slate-700" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : filteredApps.length === 0 ? (
-              <p className="text-sm text-gray-500 dark:text-slate-400">No apps match your search.</p>
-            ) : (
-              <>
-                <div className="grid grid-cols-1 gap-3 @xl/forms:grid-cols-2 @4xl/forms:grid-cols-3 @6xl/forms:grid-cols-4">
-                  {filteredApps.slice(0, appLimit).map(renderAppTile)}
-                </div>
-                <ShowMore shown={Math.min(appLimit, filteredApps.length)} total={filteredApps.length} onShowMore={() => setAppLimit((n) => n + APPS_PAGE)} noun="apps" className="mt-3" />
-              </>
-            )}
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-slate-400 mt-6 mb-2.5">Forms not in an app</h2>
-          </div>
-        )}
-
-        {/* Tabs */}
-        <Tabs value={activeTab} onValueChange={(tab) => { setActiveTab(tab); setFormLimit(FORMS_PAGE); }}>
-          <TabsList className="mb-4 sm:mb-6 overflow-x-auto flex-nowrap max-sm:gap-0.5">
-            <TabsTrigger value="all" className="inline-flex items-center max-sm:px-2 max-sm:text-xs">All<TabCount n={filteredForms.length} /></TabsTrigger>
-            <TabsTrigger value="published" className="inline-flex items-center max-sm:px-2 max-sm:text-xs">Published<TabCount n={publishedForms.length} /></TabsTrigger>
-            <TabsTrigger value="draft" className="inline-flex items-center max-sm:px-2 max-sm:text-xs">Drafts<TabCount n={draftForms.length} /></TabsTrigger>
-            <TabsTrigger value="archived" className="inline-flex items-center max-sm:px-2 max-sm:text-xs">Archived<TabCount n={archivedForms.length} /></TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="all">
-            <div className="grid grid-cols-1 gap-4 @2xl/forms:grid-cols-2 @4xl/forms:grid-cols-3 @7xl/forms:grid-cols-4" aria-busy={gridLoading && filteredForms.length === 0}>
-              {gridLoading && filteredForms.length === 0 && !filtersActive ? (
-                renderLoadingSkeletons()
-              ) : filteredForms.length === 0 ? (
-                <div className="col-span-full">
-                  {formsFailed ? (
-                    formsLoadFailure
-                  ) : filtersActive ? (
-                    clearFiltersEmptyState
-                  ) : selectedApp ? (
-                    <EmptyState
-                      icon={Inbox}
-                      title="This app has no forms yet"
-                      description={`Choose which forms belong to ${selectedApp.name}.`}
-                      className={EMPTY_SHELL_CLASS}
-                      action={<Button onClick={() => navigate(`/apps/${selectedApp.id}/forms`)}>Manage app forms</Button>}
-                    />
-                  ) : (
-                    <EmptyState
-                      icon={Inbox}
-                      title={forms.length ? 'No standalone forms' : 'No forms yet'}
-                      description={forms.length ? 'Open an app above to see its forms, or create a standalone form here.' : 'Create your first form from scratch, or start with a template.'}
-                      className={EMPTY_SHELL_CLASS}
-                      action={
-                        <div className="flex flex-wrap items-center justify-center gap-2">
-                          <Button onClick={openNewForm} leftIcon={<Plus className="h-4 w-4" />}>
-                            Create Form
-                          </Button>
-                          <Button variant="outline" onClick={() => setShowPackImport(true)} leftIcon={<Package className="h-4 w-4" />}>
-                            Browse templates
-                          </Button>
-                        </div>
-                      }
-                    />
-                  )}
-                </div>
-              ) : (
-                renderFormsView(filteredForms.slice(0, formLimit))
-              )}
-            </div>
-            <ShowMore shown={Math.min(formLimit, filteredForms.length)} total={filteredForms.length} onShowMore={() => setFormLimit((n) => n + FORMS_PAGE)} noun="forms" />
-          </TabsContent>
-
-          <TabsContent value="published">
-            <div className="grid grid-cols-1 gap-4 @2xl/forms:grid-cols-2 @4xl/forms:grid-cols-3 @7xl/forms:grid-cols-4">
-              {gridLoading && publishedForms.length === 0 && !filtersActive ? (
-                renderLoadingSkeletons()
-              ) : publishedForms.length === 0 ? (
-                <div className="col-span-full">
-                  {formsFailed ? formsLoadFailure : filtersActive ? clearFiltersEmptyState : (
-                    <EmptyState
-                      icon={Globe}
-                      title="No published forms"
-                      description="Publish a form to make it available to respondents"
-                      className={EMPTY_SHELL_CLASS}
-                    />
-                  )}
-                </div>
-              ) : (
-                renderFormsView(publishedForms.slice(0, formLimit))
-              )}
-            </div>
-            <ShowMore shown={Math.min(formLimit, publishedForms.length)} total={publishedForms.length} onShowMore={() => setFormLimit((n) => n + FORMS_PAGE)} noun="forms" />
-          </TabsContent>
-
-          <TabsContent value="draft">
-            <div className="grid grid-cols-1 gap-4 @2xl/forms:grid-cols-2 @4xl/forms:grid-cols-3 @7xl/forms:grid-cols-4">
-              {gridLoading && draftForms.length === 0 && !filtersActive ? (
-                renderLoadingSkeletons()
-              ) : draftForms.length === 0 ? (
-                <div className="col-span-full">
-                  {formsFailed ? formsLoadFailure : filtersActive ? clearFiltersEmptyState : (
-                    <EmptyState
-                      icon={FileText}
-                      title="No drafts"
-                      description="Draft forms will appear here while you work on them"
-                      className={EMPTY_SHELL_CLASS}
-                    />
-                  )}
-                </div>
-              ) : (
-                renderFormsView(draftForms.slice(0, formLimit))
-              )}
-            </div>
-            <ShowMore shown={Math.min(formLimit, draftForms.length)} total={draftForms.length} onShowMore={() => setFormLimit((n) => n + FORMS_PAGE)} noun="forms" />
-          </TabsContent>
-
-          <TabsContent value="archived">
-            <div className="grid grid-cols-1 gap-4 @2xl/forms:grid-cols-2 @4xl/forms:grid-cols-3 @7xl/forms:grid-cols-4">
-              {gridLoading && archivedForms.length === 0 && !filtersActive ? (
-                renderLoadingSkeletons()
-              ) : archivedForms.length === 0 ? (
-                <div className="col-span-full">
-                  {formsFailed ? formsLoadFailure : filtersActive ? clearFiltersEmptyState : (
-                    <EmptyState
-                      icon={Archive}
-                      title="No archived forms"
-                      description="Archived forms will appear here"
-                      className={EMPTY_SHELL_CLASS}
-                    />
-                  )}
-                </div>
-              ) : (
-                renderFormsView(archivedForms.slice(0, formLimit))
-              )}
-            </div>
-            <ShowMore shown={Math.min(formLimit, archivedForms.length)} total={archivedForms.length} onShowMore={() => setFormLimit((n) => n + FORMS_PAGE)} noun="forms" />
+            <ShowMore shown={Math.min(formLimit, results.length)} total={results.length} onShowMore={() => setFormLimit((n) => n + FORMS_PAGE)} noun="forms" />
           </TabsContent>
         </Tabs>
-          </>
-        )}
       </div>
 
       {/* Embed Modal */}

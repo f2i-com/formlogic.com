@@ -150,13 +150,15 @@ export function Dropdown({
   return (
     <div className={cn('w-full', className)} ref={dropdownRef}>
       {label && (
-        <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
+        <label htmlFor={`${listboxId}-trigger`} className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">
           {label}
         </label>
       )}
       <div className="relative">
         <button
           ref={triggerRef}
+          id={`${listboxId}-trigger`}
+          aria-label={label ? undefined : placeholder}
           type="button"
           role="combobox"
           aria-expanded={isOpen}

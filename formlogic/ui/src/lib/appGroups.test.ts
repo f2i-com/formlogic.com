@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('./api', () => ({ api: { getApps: vi.fn(), getAppForms: vi.fn() } }));
+vi.mock('./api', () => ({ api: { getApps: vi.fn(), getAppsFormUsage: vi.fn(), getAppForms: vi.fn() } }));
 vi.mock('./uiCache', () => ({ loadUiCache: vi.fn(() => null), saveUiCache: vi.fn() }));
 
 import { api } from './api';
@@ -12,7 +12,33 @@ const answerForms = (byApp: Record<string, string[]>) => vi.mocked(api.getAppFor
 );
 
 describe('the apps that hold forms', () => {
-  beforeEach(() => { vi.mocked(api.getApps).mockReset(); vi.mocked(api.getAppForms).mockReset(); });
+  beforeEach(() => {
+    vi.mocked(api.getApps).mockReset();
+    vi.mocked(api.getAppForms).mockReset();
+    vi.mocked(api.getAppsFormUsage).mockReset().mockResolvedValue({ status: 404, error: 'Older server' });
+  });
+
+  it('uses a single membership lookup in list order and ignores missing or unlisted apps', async () => {
+    vi.mocked(api.getApps).mockResolvedValue({ data: { apps: [
+      app('member', { formCount: 1 }), app('missing', { formCount: 2 }), app('empty', { formCount: 0 }),
+    ] } } as unknown as Awaited<ReturnType<typeof api.getApps>>);
+    vi.mocked(api.getAppsFormUsage).mockResolvedValue({ data: { apps: ['unlisted', 'member'].map(id => ({
+      appId: id, appName: id, slug: id, canManage: false,
+      forms: [{ formId: 'f-' + id, displayName: 'Example', sortOrder: 0, isVisible: true }],
+    })) } });
+    expect((await fetchAppGroups('user')).map(group => [group.id, group.formIds])).toEqual([
+      ['member', ['f-member']], ['missing', []], ['empty', []],
+    ]);
+    expect(api.getAppsFormUsage).toHaveBeenCalledTimes(1);
+    expect(api.getAppForms).not.toHaveBeenCalled();
+  });
+
+  it('does not retry a failed bulk read once per app', async () => {
+    vi.mocked(api.getApps).mockResolvedValue({ data: { apps: [app('a'), app('b')] } } as unknown as Awaited<ReturnType<typeof api.getApps>>);
+    vi.mocked(api.getAppsFormUsage).mockResolvedValue({ status: 503, error: 'Busy' });
+    await expect(fetchAppGroups('user')).rejects.toThrow('Busy');
+    expect(api.getAppForms).not.toHaveBeenCalled();
+  });
 
   it('leaves out a SoftN app that holds no form, and never asks one for its forms', async () => {
     vi.mocked(api.getApps).mockResolvedValue({ data: { apps: [

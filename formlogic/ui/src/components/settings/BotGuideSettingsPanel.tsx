@@ -35,6 +35,7 @@ export function BotGuideSettingsPanel() {
     renderMode,
     framing,
     speechEnabled,
+    voiceEngine,
     position,
     customPosition,
     size,
@@ -50,6 +51,7 @@ export function BotGuideSettingsPanel() {
     setRenderMode,
     setFraming,
     setSpeechEnabled,
+    setVoiceEngine,
     setPosition,
     setCustomPosition,
     setSize,
@@ -157,7 +159,7 @@ export function BotGuideSettingsPanel() {
                 <span className={cn('block text-sm font-semibold', active ? 'text-primary-800 dark:text-primary-200' : 'text-gray-900 dark:text-white')}>
                   {item.name}
                 </span>
-                <span className="mt-0.5 block text-[11px] leading-snug text-gray-500 dark:text-slate-400">
+                <span className="mt-0.5 block text-[11px] leading-snug text-gray-600 dark:text-slate-400">
                   {item.role}
                 </span>
               </button>
@@ -302,8 +304,8 @@ export function BotGuideSettingsPanel() {
               <VolumeX className="h-4 w-4 shrink-0 text-gray-400 dark:text-slate-500" aria-hidden="true" />
             )}
             <div className="min-w-0">
-              <p className="text-sm font-medium text-gray-900 dark:text-white">Spoken voice (local WASM)</p>
-              <p className={HELP}>200 Hz lip-synced speech via tts.wasm; turn off for silent captions only.</p>
+              <p className="text-sm font-medium text-gray-900 dark:text-white">Spoken voice</p>
+              <p className={HELP}>Speech runs in your browser. Turn it off to use captions only.</p>
             </div>
           </div>
           <Switch
@@ -312,6 +314,37 @@ export function BotGuideSettingsPanel() {
             ariaLabel="Enable spoken voice for interactive guide"
           />
         </div>
+        {speechEnabled && (
+          <fieldset className="min-w-0 py-3">
+            <legend className="float-left mb-2 w-full text-sm font-medium text-gray-900 dark:text-white">Voice engine</legend>
+            <div className="grid clear-both grid-cols-2 gap-2">
+              {(['neural', 'classic'] as const).map(engine => (
+                <label
+                  key={engine}
+                  className={cn(
+                    'flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border px-2 text-sm font-medium',
+                    voiceEngine === engine
+                      ? 'border-primary-500 bg-primary-50 text-primary-700 dark:border-primary-400/60 dark:bg-primary-400/10 dark:text-primary-300'
+                      : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800',
+                  )}
+                >
+                  <input
+                    type="radio" name="guide-voice" value={engine}
+                    checked={voiceEngine === engine}
+                    onChange={() => setVoiceEngine(engine)}
+                    className="accent-primary-600"
+                  />
+                  {engine === 'neural' ? 'Neural' : 'Classic'}
+                </label>
+              ))}
+            </div>
+            <p className={cn('mt-2', HELP)}>
+              {voiceEngine === 'neural'
+                ? 'Neural downloads a 4.74 MiB model for more natural speech. If it can’t load, the guide uses Classic.'
+                : 'Classic skips the neural model download and synthesizes speech locally.'}
+            </p>
+          </fieldset>
+        )}
         <div className="flex items-center justify-between gap-3 py-2.5">
           <div className="min-w-0">
             <p className="text-sm font-medium text-gray-900 dark:text-white">Allow avatar customizer</p>
@@ -381,6 +414,9 @@ export function BotGuideSettingsPanel() {
                 placeholder={DEFAULT_BOT_WASM_URL}
                 className={cn(FIELD, 'font-mono text-xs')}
               />
+              <p className={cn('mt-1', HELP)}>
+                For neural speech, serve <code>neural.ttsn</code> beside <code>tts.wasm</code> from the same bot.computer release.
+              </p>
             </div>
             <div>
               <label htmlFor="bot-guide-custom-aiml" className="mb-1 block text-xs font-medium text-gray-700 dark:text-slate-300">

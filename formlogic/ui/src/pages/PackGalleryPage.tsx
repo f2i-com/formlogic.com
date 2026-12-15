@@ -2,7 +2,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
+  ArrowUpDown,
   Box,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   DollarSign,
@@ -20,9 +22,11 @@ import {
   Store,
   Trash2,
   TrendingUp,
+  X,
 } from 'lucide-react';
 import '../styles/landing-v2.css';
 import '../styles/landing-refresh.css';
+import './PackGalleryPage.css';
 import { MarketplaceLayout } from '../components/layout/MarketplaceLayout';
 import { PageBody } from '../components/layout/PageBody';
 import { Button } from '../components/ui/Button';
@@ -50,10 +54,7 @@ import { cn } from '../lib/utils';
 const PAGE_SIZE = 12;
 const sortOptions = { popular: 'Popular', top_rated: 'Top rated', newest: 'Newest', name: 'Name' };
 const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
-const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-4';
-const control = 'h-11 min-w-0 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white';
-const labelClass = 'flex min-w-0 flex-col gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300';
-const pickerClass = 'min-h-11 min-w-0 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2.5 text-sm font-normal leading-5 text-slate-900 focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white @sm/packs:px-3';
+const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-5';
 const bundledFeatured = starterCatalog.filter(pack => pack.featured).slice(0, 3);
 
 function formatPrice(cents?: number, billing?: string, currency = 'USD'): string {
@@ -79,11 +80,15 @@ function queryWith(params: URLSearchParams, changes: Record<string, string>) {
 
 function PackCard({ pack, search }: { pack: CatalogPack; search: string }) {
   const shot = pack.screenshots?.[0]?.url || pack.screenshot;
+  const [failedShot, setFailedShot] = useState<string>();
   const isSoftn = pack.itemType === 'softn_app';
   const isPlugin = pack.itemType === 'plugin';
   const isPrivateSource = pack.sourceVisibility === 'private';
   const priceLabel = formatPrice(pack.priceCents, pack.billingModel, pack.currency);
-  const isPaid = (pack.priceCents ?? 0) > 0 && pack.billingModel !== 'free';
+  const kind = isSoftn ? (pack.bundledSoftnPack ? 'SoftN + Forms' : 'SoftN App') : isPlugin ? 'Plugin' : 'Form pack';
+  const title = pack.bundledSoftnPack ? pack.name.replace(/ — SoftN App & Linked Forms$/, '') : pack.name;
+  // Companion apps and form packs share the same icon and preview colour.
+  const accent = [...(pack.icon || pack.slug)].reduce((sum, char) => (sum * 33 + char.charCodeAt(0)) % 5, 0);
 
   const parts = [
     pack.formCount > 0 && plural(pack.formCount, 'form'),
@@ -93,104 +98,63 @@ function PackCard({ pack, search }: { pack: CatalogPack; search: string }) {
   ].filter(Boolean);
 
   return (
-    <Link to={{ pathname: `/packs/${pack.slug}`, search }} aria-label={pack.name}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left transition-all hover:border-primary-400 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-primary-400">
-      {shot ? (
-        <div className="relative aspect-[16/8] overflow-hidden border-b border-slate-200 bg-slate-100 dark:border-slate-700/80 dark:bg-slate-800/90">
-          <img
-            src={resolveFileUrl(shot)}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] dark:brightness-[0.92] dark:contrast-[1.03]"
-          />
-          <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/5 dark:ring-white/10" aria-hidden="true" />
-        </div>
-      ) : (
-        <div
-          aria-hidden="true"
-          className="relative flex aspect-[16/8] items-center justify-center overflow-hidden border-b border-slate-200 bg-gradient-to-br from-primary-50 via-slate-50 to-indigo-50/70 dark:border-slate-700/80 dark:from-primary-500/15 dark:via-slate-800/80 dark:to-slate-900"
-        >
-          <span className="grid size-12 place-items-center rounded-2xl border border-primary-200/70 bg-white/90 text-primary-700 shadow-sm dark:border-primary-500/30 dark:bg-slate-900/80 dark:text-primary-300">
-            <PackIcon icon={pack.icon} className="size-6" emojiClassName="text-2xl leading-none" />
-          </span>
-        </div>
-      )}
-      <div className="flex min-w-0 flex-1 flex-col p-4">
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {isSoftn ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2 py-0.5 text-[11px] font-semibold text-primary-700 dark:bg-primary-500/15 dark:text-primary-300">
-                <Box className="size-3" aria-hidden="true" />
-                {pack.bundledSoftnPack ? 'SoftN + Forms' : 'SoftN App'}
-              </span>
-            ) : isPlugin ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                <Puzzle className="size-3" aria-hidden="true" />Plugin
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                <Package className="size-3" aria-hidden="true" />Pack
-              </span>
-            )}
-            {pack.demoEnabled && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                <Play className="size-2.5" aria-hidden="true" />Live Sandbox
-              </span>
-            )}
-            {isPrivateSource && (
-              <span title="Private hosted · Source hidden" className="inline-flex items-center gap-0.5 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
-                <ShieldCheck className="size-3" aria-hidden="true" />Protected
-              </span>
-            )}
-          </div>
-          <span className={cn(
-            'rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums',
-            isPaid
-              ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-              : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-          )}>
-            {priceLabel}
-          </span>
-        </div>
-
-        <div className="flex items-start gap-2.5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300" aria-hidden="true">
-            <PackIcon icon={pack.icon} className="size-[18px]" emojiClassName="text-xl leading-none" />
+    <article className="market-card group" data-accent={accent}>
+      <div className="market-art" aria-hidden="true">
+        {shot && failedShot !== shot ? (
+          <img src={resolveFileUrl(shot)} alt="" loading="lazy" decoding="async" onError={() => setFailedShot(shot)} />
+        ) : (
+          <span className="market-symbol"><PackIcon icon={pack.icon} className="size-8" emojiClassName="text-3xl" /></span>
+        )}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col p-4 @xl/packs:p-5">
+        <div className="flex items-start gap-3">
+          <span className="market-symbol shrink-0" aria-hidden="true">
+            <PackIcon icon={pack.icon} className="size-5" emojiClassName="text-xl" />
           </span>
           <div className="min-w-0">
-            {pack.category && <p className="mb-0.5 wrap-anywhere text-xs text-slate-600 dark:text-slate-400">{pack.category}</p>}
-            <h3 className="wrap-anywhere text-base font-semibold leading-snug tracking-tight text-slate-950 group-hover:text-primary-700 dark:text-white dark:group-hover:text-primary-300">{pack.name}</h3>
+            <h3 className="wrap-anywhere text-[17px] font-semibold leading-snug tracking-tight group-hover:text-primary-700 dark:group-hover:text-primary-300">
+              <Link to={{ pathname: `/packs/${pack.slug}`, search }} aria-label={pack.name} className="after:absolute after:inset-0 after:z-10">{title}</Link>
+            </h3>
+            <p className="mt-0.5 wrap-anywhere text-xs text-slate-600 dark:text-slate-400">
+              {kind}{pack.category && <span className="market-category"> · {pack.category}</span>}
+            </p>
           </div>
+          <span className={cn('ml-auto pt-0.5 text-sm font-semibold tabular-nums', priceLabel === 'Free' && 'text-emerald-700 dark:text-emerald-300')}>{priceLabel}</span>
         </div>
-        {pack.description && <p className="mt-2.5 line-clamp-2 wrap-anywhere text-sm leading-5 text-slate-600 dark:text-slate-300">{pack.description}</p>}
-        <div className="mt-auto pt-3">
-          <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-200 pt-2 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300">
+        {pack.description && <p className="mt-3 line-clamp-2 wrap-anywhere text-sm leading-[1.55] text-slate-600 dark:text-slate-300">{pack.description}</p>}
+        <div className="mt-auto pt-4">
+          <div className="market-meta flex min-h-7 flex-wrap items-center gap-x-3 gap-y-2 border-t border-slate-200/80 pt-3 text-xs font-medium text-slate-600 dark:border-white/10 dark:text-slate-300">
             {parts.length > 0 && <span>{parts.join(' · ')}</span>}
+            {pack.demoEnabled && <span className="inline-flex items-center gap-1 text-primary-700 dark:text-primary-300">
+              <Play className="size-3 fill-current" aria-hidden="true" />Live sandbox
+            </span>}
+            {isPrivateSource && <span title="Private hosted · Source hidden" className="inline-flex items-center gap-1">
+              <ShieldCheck className="size-3.5" aria-hidden="true" />Protected
+            </span>}
             {pack.ratingCount > 0 && <span className="inline-flex items-center gap-1" aria-label={`Rated ${pack.avgRating.toFixed(1)} out of 5 by ${pack.ratingCount}`}>
               <Star className="size-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />{pack.avgRating.toFixed(1)} ({pack.ratingCount})
             </span>}
             {pack.downloadCount > 0 && <span className="inline-flex items-center gap-1" aria-label={`${pack.downloadCount} installs`}>
               <Download className="size-3.5" aria-hidden="true" />{pack.downloadCount}
             </span>}
-            {pack.featured && <span className="inline-flex items-center gap-1 text-primary-700 dark:text-primary-300"><Sparkles className="size-3.5" aria-hidden="true" />Featured</span>}
-            <ArrowRight className="ml-auto size-4 shrink-0 text-slate-500 group-hover:text-primary-600 dark:text-slate-400 dark:group-hover:text-primary-300" aria-hidden="true" />
+            {pack.featured && <span className="inline-flex items-center gap-1 text-amber-800 dark:text-amber-300"><Sparkles className="size-3.5" aria-hidden="true" />Featured</span>}
+            <ArrowRight className="ml-auto size-4 shrink-0 text-slate-500 group-hover:text-primary-600 dark:text-slate-400" aria-hidden="true" />
           </div>
         </div>
       </div>
-    </Link>
+    </article>
   );
 }
 
 function FacetPicker({ label, value, facets, onChange }: { label: string; value: string; facets: PackFacet[]; onChange: (value: string) => void }) {
   if (!facets.length && !value) return null;
-  return <label className={labelClass}>
-    {label}
-    <select value={value} onChange={event => onChange(event.target.value)} className={pickerClass}>
-      <option value="">All</option>
+  return <label className="market-select">
+    <select aria-label={label} value={value} onChange={event => onChange(event.target.value)}>
+      <option value="">{label === 'Tag' ? 'All tags' : 'Category'}</option>
       {value && !facets.some(facet => facet.name === value) && <option value={value}>{value}</option>}
       {facets.map(facet => <option key={facet.name} value={facet.name}>{facet.name} ({facet.count})</option>)}
     </select>
+    <ChevronDown aria-hidden="true" />
   </label>;
 }
 
@@ -246,8 +210,14 @@ export default function PackGalleryPage() {
     limit: PAGE_SIZE,
     enabled: activeTab === 'browse',
   });
-  const bundled = useMemo(() => browse.error ? browseStarters(searchQuery, category, tag, sort, page, PAGE_SIZE) : null,
-    [browse.error, searchQuery, category, tag, sort, page]);
+  const bundled = useMemo(() => {
+    if (!browse.error) return null;
+    // The offline catalogue contains only free form packs.
+    if (pricing === 'paid' || (itemType && itemType !== 'application_package')) {
+      return { packs: [], total: 0, totalPages: 1 };
+    }
+    return browseStarters(searchQuery, category, tag, sort, page, PAGE_SIZE);
+  }, [browse.error, searchQuery, category, tag, sort, page, pricing, itemType]);
   const bundledFacets = useMemo(() => !browse.error ? null : {
     categories: getStarterFacets(starterCatalog.flatMap(pack => pack.category ? [pack.category] : [])),
     tags: getStarterFacets(starterCatalog.flatMap(pack => pack.tags)),
@@ -323,7 +293,10 @@ export default function PackGalleryPage() {
   }
 
   const context = params.toString();
-  const selection = browse.error ? bundledFeatured : featured;
+  // The popular grid already starts with the featured listings. Keep shortcuts
+  // to them when sorting brings a different set to the top.
+  const selection = (browse.error ? bundledFeatured : featured)
+    .filter(item => !packs.slice(0, 3).some(pack => pack.slug === item.slug));
 
   const togglePluginEnabled = async (plugin: MemberPlugin, enabled: boolean) => {
     const res = await api.updateMemberPlugin(plugin.id, { enabled });
@@ -345,49 +318,48 @@ export default function PackGalleryPage() {
   };
 
   const library = <>
-    {!signedIn && <header className="border-b border-slate-200 pb-5 dark:border-slate-800 sm:pb-7">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700 dark:bg-primary-500/15 dark:text-primary-300">
-            <Store className="h-3.5 w-3.5" aria-hidden="true" />
-            FormLogic Marketplace
-          </span>
-          <h1 className="mt-2 text-[clamp(2.1rem,5.5vw,3.6rem)] font-semibold leading-[1.06] tracking-[-0.045em] text-slate-950 dark:text-white">
-            SoftN Apps, Plugins &amp; Templates
-          </h1>
-          <p className="mt-2 max-w-2xl text-base leading-6 text-slate-600 dark:text-slate-300">
-            Test SoftN apps and modular plugins in a private, source-hidden live sandbox — including their isolated backend — before installing or buying.
-          </p>
-        </div>
-        <Button variant="primary" size="lg" onClick={() => navigate('/login?redirect=/packs')} leftIcon={<Plus className="h-5 w-5" />}>
-          Sell or Publish Yours
-        </Button>
+    {!signedIn && <header className="market-intro">
+      <div className="flex items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700 dark:text-primary-300">
+          <Store className="size-4" aria-hidden="true" />Marketplace
+        </span>
+        <Link to="/login?redirect=/packs" className="market-publish">
+          <Plus className="size-4" aria-hidden="true" />Sell or publish
+        </Link>
       </div>
+      <h1 className="text-[clamp(1.875rem,4vw,2.875rem)] font-semibold leading-[1.1] tracking-[-0.045em]">
+          SoftN Apps, Plugins <span className="whitespace-nowrap text-primary-700 dark:text-primary-300">&amp; Templates</span>
+      </h1>
+      <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+        Find tools for your workspace. Try listings marked “Live sandbox” in a private preview.
+      </p>
     </header>}
 
     {signedIn && !isDemo && (
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Marketplace sections">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-white/10">
+        <div className="market-sections flex items-center gap-1" role="tablist" aria-label="Marketplace sections">
           {([
-            ['browse', 'Browse Marketplace', Store],
-            ['plugins', 'My Plugins & Licenses', Puzzle],
-            ['seller', 'My Listings & Sales', TrendingUp],
-          ] as const).map(([key, label, Icon]) => (
+            ['browse', 'Browse', 'Browse Marketplace', Store],
+            ['plugins', 'My plugins', 'My Plugins & Licenses', Puzzle],
+            ['seller', 'Sales', 'My Listings & Sales', TrendingUp],
+          ] as const).map(([key, shortLabel, label, Icon]) => (
             <button
               key={key}
               type="button"
               role="tab"
+              aria-label={label}
               aria-selected={activeTab === key}
               onClick={() => filter({ tab: key === 'browse' ? '' : key })}
               className={cn(
-                'inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl px-4 text-sm font-semibold transition',
+                'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-semibold transition',
                 activeTab === key
-                  ? 'bg-primary-600 text-primary-foreground shadow-sm'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                  ? 'bg-primary-100 text-primary-800 dark:bg-primary-500/15 dark:text-primary-200'
+                  : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5'
               )}
             >
-              <Icon className="h-4 w-4" aria-hidden="true" />
-              {label}
+              <Icon className="hidden h-4 w-4 @2xl/packs:block" aria-hidden="true" />
+              <span className="@2xl/packs:hidden">{shortLabel}</span>
+              <span className="hidden @2xl/packs:inline">{label}</span>
             </button>
           ))}
         </div>
@@ -403,98 +375,70 @@ export default function PackGalleryPage() {
       </div>
     )}
 
-    {activeTab === 'browse' && <div data-bot-showcase="marketplace-catalog" className="space-y-6">
-      {browse.error && <p role="status" className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">
+    {activeTab === 'browse' && <div data-bot-showcase="marketplace-catalog">
+      {browse.error && <p role="status" className="mb-4 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">
         Browsing the bundled starter catalogue. Live marketplace details and installation need a connection.{' '}
         <button type="button" onClick={browse.retry} className="min-h-9 text-primary-700 underline dark:text-primary-300">Retry live catalogue</button>
       </p>}
 
-      {/* Big clear type + pricing filter pills */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by product type">
+      <search aria-label="Marketplace catalogue" className="market-controls">
+        <label className="market-search">
+          <Search className="size-[18px] shrink-0" aria-hidden="true" />
+          <input ref={searchField} type="search" aria-label="Search marketplace"
+            placeholder="Search the marketplace" defaultValue={searchQuery}
+            onChange={event => filter({ q: event.target.value }, true)} />
+        </label>
+        <FacetPicker label="Category" value={category} facets={categories} onChange={value => filter({ category: value, tag: '' })} />
+        <FacetPicker label="Tag" value={tag} facets={tags} onChange={value => filter({ tag: value, category: '' })} />
+        <label className="market-select market-sort">
+          <ArrowUpDown aria-hidden="true" />
+          <select value={sort} aria-label="Sort by" onChange={event => filter({ sort: event.target.value === 'popular' ? '' : event.target.value })}>
+            {Object.entries(sortOptions).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+          </select>
+          <ChevronDown aria-hidden="true" />
+        </label>
+      </search>
+
+      <div className="market-filters">
+        <div className="market-types" role="group" aria-label="Filter by product type">
           {([
-            ['', 'All Products', Store],
-            ['softn_app', 'SoftN Apps', Box],
-            ['plugin', 'Modular Plugins', Puzzle],
-            ['application_package', 'Forms Packs', Package],
+            ['', 'All', Store],
+            ['softn_app', 'SoftN apps', Box],
+            ['plugin', 'Plugins', Puzzle],
+            ['application_package', 'Form packs', Package],
           ] as const).map(([val, label, Icon]) => (
-            <button
-              key={val || 'all'}
-              type="button"
-              aria-pressed={itemType === val}
-              onClick={() => filter({ type: val })}
-              className={cn(
-                'inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 text-sm font-semibold transition',
-                itemType === val
-                  ? 'border-primary-500 bg-primary-50 text-primary-800 dark:bg-primary-500/15 dark:text-primary-200'
-                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
-              )}
-            >
-              <Icon className="h-4 w-4" aria-hidden="true" />
-              {label}
+            <button key={val || 'all'} type="button" aria-pressed={itemType === val} onClick={() => filter({ type: val })}>
+              <Icon className="size-4" aria-hidden="true" />{label}
             </button>
           ))}
         </div>
-
-        <div className="flex items-center gap-1.5" role="group" aria-label="Filter by pricing">
-          {([
-            ['', 'All prices'],
-            ['free', 'Free'],
-            ['paid', 'Paid'],
-          ] as const).map(([val, label]) => (
-            <button
-              key={val || 'any'}
-              type="button"
-              aria-pressed={pricing === val}
-              onClick={() => filter({ pricing: val })}
-              className={cn(
-                'inline-flex h-9 cursor-pointer items-center rounded-lg border px-3 text-xs font-semibold transition',
-                pricing === val
-                  ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
-              )}
-            >
+        <div className="market-pricing" role="group" aria-label="Filter by pricing">
+          {[['', 'All prices'], ['free', 'Free'], ['paid', 'Paid']].map(([val, label]) => (
+            <button key={val || 'any'} type="button" aria-pressed={pricing === val} onClick={() => filter({ pricing: val })}>
               {label}
             </button>
           ))}
         </div>
       </div>
 
-      <search aria-label="Marketplace catalogue" className="flex flex-col gap-2.5 @2xl/packs:flex-row @2xl/packs:items-end">
-        <label className={cn(labelClass, 'min-w-0 @2xl/packs:flex-1')}>
-          Search marketplace
-          <span className="relative block">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
-            <input ref={searchField} type="search" placeholder="Search SoftN apps, plugins, forms or industries" defaultValue={searchQuery}
-              onChange={event => filter({ q: event.target.value }, true)} className={cn(control, 'pl-9 font-normal')} />
-          </span>
-        </label>
-        <div className="grid min-w-0 grid-flow-col auto-cols-fr gap-2 @2xl/packs:max-w-[58%] @2xl/packs:flex-1">
-          <FacetPicker label="Category" value={category} facets={categories} onChange={value => filter({ category: value, tag: '' })} />
-          <FacetPicker label="Tag" value={tag} facets={tags} onChange={value => filter({ tag: value, category: '' })} />
-          <label className={labelClass}>Sort by
-            <select value={sort} onChange={event => filter({ sort: event.target.value === 'popular' ? '' : event.target.value })} className={pickerClass}>
-              {Object.entries(sortOptions).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
-            </select>
-          </label>
-        </div>
-      </search>
-
-      {!signedIn && !filtering && page === 1 && selection.length > 0 && <section className="flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-slate-200 py-2 dark:border-slate-800">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200"><Sparkles className="size-4 text-primary-600 dark:text-primary-300" aria-hidden="true" />Featured</h2>
-        {selection.map(pack => <Link key={pack.id} to={{ pathname: `/packs/${pack.slug}`, search: context }} className="inline-flex min-h-9 min-w-0 max-w-full items-center gap-1.5 rounded text-sm font-medium text-primary-700 hover:underline dark:text-primary-300"><span className="min-w-0 wrap-anywhere">{pack.name}</span><ArrowRight className="size-3.5 shrink-0" aria-hidden="true" /></Link>)}
-      </section>}
+      {!signedIn && !filtering && !browse.loading && page === 1 && selection.length > 0 &&
+        <section className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
+          <h2 className="flex items-center gap-2 text-sm font-semibold"><Sparkles className="size-4" aria-hidden="true" />Featured</h2>
+          {selection.map(pack => <Link key={pack.id} to={{ pathname: `/packs/${pack.slug}`, search: context }} className="inline-flex min-h-9 min-w-0 max-w-full items-center gap-1.5 rounded text-sm font-medium text-primary-700 hover:underline dark:text-primary-300"><span className="min-w-0 wrap-anywhere">{pack.name}</span><ArrowRight className="size-3.5 shrink-0" aria-hidden="true" /></Link>)}
+        </section>}
 
       <section aria-labelledby="templates-results" className="min-w-0">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="templates-results" tabIndex={-1} ref={resultsHeading} className="scroll-mt-24 text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-            {filtering ? 'Matching listings' : 'All marketplace listings'}
-            {typeof total === 'number' && <span className="ml-2 text-sm font-normal tabular-nums text-slate-600 dark:text-slate-400"> ({total.toLocaleString()})</span>}
+        <div className="market-results">
+          <h2 id="templates-results" tabIndex={-1} ref={resultsHeading} aria-live="polite" className="scroll-mt-24 text-sm font-medium text-slate-600 dark:text-slate-300">
+            {browse.loading ? 'Searching…' : typeof total === 'number' ? plural(total, 'listing') : 'Marketplace listings'}
           </h2>
-          {filtering && <button type="button" onClick={() => filter({ q: '', category: '', tag: '', type: '', pricing: '' })} className="min-h-10 rounded-md px-2 text-sm font-medium text-primary-700 hover:underline dark:text-primary-300">Clear filters</button>}
+          {filtering && <button type="button" onClick={() => filter({ q: '', category: '', tag: '', type: '', pricing: '' })}
+            className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-md text-sm font-medium text-primary-700 hover:underline dark:text-primary-300">
+            <X className="size-3.5" aria-hidden="true" />Clear filters
+          </button>}
         </div>
         {browse.loading ? <div className={grid} role="status" aria-busy="true" aria-label="Loading marketplace">
-          {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-52 rounded-xl" />)}
+          {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="aspect-[1.04] rounded-2xl" />)}
         </div> : packs.length === 0 ? <div role="status" className="rounded-xl border border-dashed border-slate-300 px-4 py-12 text-center dark:border-slate-700">
           <Package className="mx-auto mb-3 size-8 text-slate-400" aria-hidden="true" />
           <p className="font-semibold text-slate-900 dark:text-white">{filtering ? 'No matching listings' : 'No listings available yet'}</p>
@@ -695,7 +639,7 @@ export default function PackGalleryPage() {
   </>;
 
   return <MarketplaceLayout title="Marketplace" actions={signedIn && <Button variant="outline" size="sm" onClick={() => navigate('/apps')} leftIcon={<LibraryBig className="size-4" />}>My apps</Button>}>
-    {signedIn ? <PageBody className="space-y-4">{library}</PageBody>
-      : <div className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:space-y-7 sm:px-6 sm:py-10 lg:px-8">{library}</div>}
+    {signedIn ? <PageBody className="market-gallery space-y-5">{library}</PageBody>
+      : <div className="market-gallery lv2-container pb-16">{library}</div>}
   </MarketplaceLayout>;
 }

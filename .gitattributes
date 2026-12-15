@@ -17,3 +17,5 @@
 #     and compares it to the recorded one, which only holds if the copy is byte-identical.
 formlogic/backend/resources/formlogic-script-profile.json  text eol=lf
 formlogic/ui/src/lib/oaiy/vendored/script-profile.schema.json  text eol=lf
+# The bot.computer SDK is checked byte-for-byte against its release digest.
+formlogic/ui/public/bot/bot-embed.js  text eol=lf

@@ -1,6 +1,8 @@
 import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BarChart3, Check, Database, NotebookPen, Plus, Table2, Zap } from 'lucide-react';
+import { ArrowRight, BarChart3, Bot, Check, Database, NotebookPen, Plus, Table2, Zap } from 'lucide-react';
+import { useBotGuideStore } from '../../stores/botGuideStore';
+import { SectionLabel } from './shared';
 
 const views = ['App', 'Shared SQLite', 'Charts & API'] as const;
 type View = (typeof views)[number];
@@ -17,6 +19,27 @@ const initialNotes: SampleItem[] = [
   { id: 1, text: 'Bring the new colour samples to the site visit.', priority: 'Normal' },
 ];
 
+export function SampleWorkspace() {
+  const requestAsk = useBotGuideStore(s => s.requestAsk);
+  return (
+    <section id="sample" className="fl-sample" aria-labelledby="sample-title">
+      <div className="lv2-container fl-sample__layout">
+        <div>
+          <SectionLabel>Interactive example</SectionLabel>
+          <h2 className="lv2-guide-title" id="sample-title">From a form to a live dashboard.</h2>
+          <p>Add a job note in Field Ops. Switch to the shared table to see the new record, then check how the charts change.</p>
+          <button type="button" onClick={() => requestAsk('Take me on a tour')}>
+            <Bot size={18} aria-hidden="true" /> Take a guided tour <ArrowRight size={15} aria-hidden="true" />
+          </button>
+        </div>
+        <div data-bot-showcase="preview">
+          <WorkspacePreview />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Self-contained interactive preview showing an app, its shared SQLite table,
  *  and live charts + flow/API triggers staying in sync as the visitor adds items. */
 export function WorkspacePreview() {
@@ -25,7 +48,6 @@ export function WorkspacePreview() {
   const [notes, setNotes] = useState<SampleItem[]>(initialNotes);
   const [draft, setDraft] = useState('');
   const [priority, setPriority] = useState<Priority>('Normal');
-  const [flowRuns, setFlowRuns] = useState(3);
   const [announcement, setAnnouncement] = useState('');
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const input = useRef<HTMLInputElement>(null);
@@ -41,7 +63,6 @@ export function WorkspacePreview() {
     const text = draft.trim();
     if (!text) return;
     setNotes((existing) => [{ id: existing[0].id + 1, text, priority }, ...existing]);
-    setFlowRuns((n) => n + 1);
     setDraft('');
     setAnnouncement('Record added to shared SQLite and flow triggered. ' + (notes.length + 1) + ' records.');
     input.current?.focus({ preventScroll: true });
@@ -68,7 +89,7 @@ export function WorkspacePreview() {
             <span className="fl-notebook__mark"><NotebookPen size={18} aria-hidden="true" /></span>
             Field Ops
           </span>
-          <span className="fl-notebook__sample">Live interactive sample</span>
+          <span className="fl-notebook__sample">Interactive sample</span>
         </div>
         <div className="fl-notebook__tabs" role="tablist" aria-label="Field Ops views">
           {views.map((item, index) => {
@@ -79,7 +100,7 @@ export function WorkspacePreview() {
                 key={item}
                 role="tab"
                 ref={(node) => { tabs.current[index] = node; }}
-                id={id + item}
+                id={id + '-tab-' + index}
                 aria-selected={view === item}
                 tabIndex={view === item ? 0 : -1}
                 aria-controls={id + '-panel'}
@@ -91,12 +112,12 @@ export function WorkspacePreview() {
             );
           })}
         </div>
-        <div className="fl-notebook__panel" role="tabpanel" id={id + '-panel'} aria-labelledby={id + view} tabIndex={0}>
+        <div className="fl-notebook__panel" role="tabpanel" id={id + '-panel'} aria-labelledby={id + '-tab-' + views.indexOf(view)} tabIndex={0}>
           {view === 'App' ? (
             <>
               <h2>Team job notes</h2>
               <form onSubmit={addNote}>
-                <label htmlFor={id + '-note'}>Add a job note — updates SQLite, charts &amp; flows live</label>
+                <label className="sr-only" htmlFor={id + '-note'}>Add a job note — updates SQLite, charts &amp; flows live</label>
                 <div className="fl-notebook__formrow">
                   <input
                     id={id + '-note'}
@@ -105,7 +126,7 @@ export function WorkspacePreview() {
                     onChange={(event) => setDraft(event.target.value)}
                     maxLength={240}
                     autoComplete="off"
-                    placeholder="e.g. Replace kitchen valve…"
+                    placeholder="Add a job note…"
                   />
                   <select
                     aria-label="Priority"
@@ -163,16 +184,16 @@ export function WorkspacePreview() {
                 <div className="fl-notebook__kpis">
                   <div><small>Total jobs</small><strong>{notes.length}</strong></div>
                   <div><small>Urgent</small><strong>{urgentCount}</strong></div>
-                  <div><small>Flow runs</small><strong>{flowRuns}</strong></div>
+                  <div><small>Flow runs</small><strong>{notes.length}</strong></div>
                 </div>
                 <div className="fl-notebook__bars" aria-label="Jobs by priority">
                   <div className="fl-notebook__barrow">
                     <span>Normal ({normalCount})</span>
-                    <div><i style={{ width: `${Math.max(12, normalPct)}%` }} /></div>
+                    <div><i style={{ width: `${normalPct}%` }} /></div>
                   </div>
                   <div className="fl-notebook__barrow is-urgent">
                     <span>Urgent ({urgentCount})</span>
-                    <div><i style={{ width: `${Math.max(12, urgentPct)}%` }} /></div>
+                    <div><i style={{ width: `${urgentPct}%` }} /></div>
                   </div>
                 </div>
                 <div className="fl-notebook__api">
@@ -184,11 +205,11 @@ export function WorkspacePreview() {
           )}
         </div>
         <div className="fl-notebook__status">
-          <span><Check size={14} aria-hidden="true" />{notes.length} SQLite rows · {flowRuns} flow runs</span>
-          <span>Live in-browser sample</span>
+          <span><Check size={14} aria-hidden="true" />{notes.length} rows · {notes.length} flow runs</span>
+          <span>Local to this tab</span>
         </div>
       </div>
-      <figcaption><Link to="/docs#hosted-apps">See how shared app databases work <ArrowRight size={14} aria-hidden="true" /></Link></figcaption>
+      <figcaption><Link to="/docs#shared-sqlite">How shared databases work <ArrowRight size={14} aria-hidden="true" /></Link></figcaption>
       <span className="sr-only" role="status">{announcement}</span>
     </figure>
   );

@@ -45,7 +45,7 @@ async function click(label: string) {
 
 async function openMenu() {
   await act(async () => { root.render(<MemoryRouter><UserMenu onOpenAuth={() => {}} /></MemoryRouter>); });
-  const toggle = document.querySelector('button[aria-label="User menu"]') as HTMLButtonElement;
+  const toggle = document.querySelector('button[aria-expanded]') as HTMLButtonElement;
   await act(async () => { toggle.click(); });
 }
 

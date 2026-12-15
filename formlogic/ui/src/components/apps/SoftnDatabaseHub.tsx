@@ -423,7 +423,7 @@ export function SoftnDatabaseHub({
                         className={cn(
                           'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors',
                           checked
-                            ? 'border-primary-600 bg-primary-600 text-white'
+                            ? 'border-primary-600 bg-primary-600 text-primary-foreground'
                             : 'border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800',
                         )}
                       >

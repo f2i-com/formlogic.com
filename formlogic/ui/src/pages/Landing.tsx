@@ -8,6 +8,7 @@ import { CapabilityBento } from '../components/landing-v2/CapabilityBento';
 import { DesktopSpotlight } from '../components/landing-v2/DesktopSpotlight';
 import { LandingFooter } from '../components/landing-v2/LandingFooter';
 import { LandingHero } from '../components/landing-v2/LandingHero';
+import { SampleWorkspace } from '../components/landing-v2/WorkspacePreview';
 import { LandingNav } from '../components/landing-v2/LandingNav';
 import { PortableAppsSpotlight } from '../components/landing-v2/PortableAppsSpotlight';
 import { PricingSection } from '../components/landing-v2/PricingSection';
@@ -26,6 +27,7 @@ export function Landing() {
       <LandingNav />
       <main id="main-content">
         <LandingHero beta={beta} />
+        <SampleWorkspace />
         <div id="live-demo" data-bot-showcase="live-demo" className="lv2-band--alt lv2-demo-band">
           <LiveDemoSection />
         </div>

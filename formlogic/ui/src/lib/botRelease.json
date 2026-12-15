@@ -1,0 +1,8 @@
+{
+  "tag": "v1.6.0",
+  "sha256": {
+    "bot-embed.js": "9866bfd7140596314c8f13aeae1d868ba0cb24d43d22963663d369108e2440ae",
+    "tts.wasm": "a20b20594adc3d2aadf459ef77a9718bbbb0112df1961167f8af07a922a7de12",
+    "neural.ttsn": "278a18a8394901372e97989d2fac3a3af121426ad5ce745c979294749e1ac0a4"
+  }
+}

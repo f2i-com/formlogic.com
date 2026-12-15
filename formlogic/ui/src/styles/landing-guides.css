@@ -16,7 +16,8 @@
   color: var(--lv2-ink);
   font-size: clamp(1.95rem, 3.65vw, 3.45rem);
   font-weight: 605;
-  letter-spacing: -.052em;
+  font-family: inherit;
+  letter-spacing: -.04em;
   line-height: 1.08;
   text-wrap: balance;
 }
@@ -70,7 +71,7 @@
 .lv2 .lv2-hosted-live-pill {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 3px 9px; border-radius: 999px;
-  background: rgb(var(--primary-600)); color: #fff;
+  background: rgb(var(--primary-600)); color: rgb(var(--primary-foreground));
   font-size: .72rem; font-weight: 650; letter-spacing: .01em;
 }
 .lv2 .lv2-hosted-db-pill {
@@ -89,7 +90,7 @@
 .lv2 .lv2-hosted-reset-btn:disabled { opacity: .55; cursor: not-allowed; }
 .lv2 .lv2-hosted-example__stage {
   height: clamp(470px, 50vw, 550px);
-  background: #faf6f1;
+  background: var(--lv2-card-sub);
   position: relative;
 }
 .lv2 .lv2-hosted-example__frame {
@@ -97,12 +98,14 @@
 }
 .lv2 .lv2-hosted-example__fallback {
   height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 12px; padding: 24px; text-align: center; color: var(--lv2-body); font-size: .88rem;
+  gap: 14px; padding: 24px; text-align: center; color: var(--lv2-ink); font-size: .95rem;
+  background: radial-gradient(ellipse at center, var(--fl-intro-accent-soft), transparent 72%);
 }
+.lv2 .lv2-hosted-example__fallback > svg { color: var(--guide-accent); }
 .lv2 .lv2-hosted-launch-btn {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 9px 16px; border-radius: 10px; border: 0; cursor: pointer;
-  background: rgb(var(--primary-600)); color: #fff; font-size: .86rem; font-weight: 650;
+  background: rgb(var(--primary-600)); color: rgb(var(--primary-foreground)); font-size: .86rem; font-weight: 650;
 }
 .lv2 .lv2-hosted-example figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; padding: 12px 18px; border-top: 1px solid var(--lv2-line); }
 .lv2 .lv2-hosted-example figcaption span, .lv2 .lv2-hosted-example figcaption strong { display: block; }

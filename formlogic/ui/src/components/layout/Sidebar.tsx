@@ -13,6 +13,7 @@ import {
   Cloud,
   HardDrive,
   Search,
+  X,
   Settings,
   ShieldCheck,
   Store,
@@ -75,7 +76,7 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
 
   // Advanced tools start expanded when you're ON one of them (deep links stay
   // oriented); the explicit toggle persists across sessions.
-  const onToolRoute = ['/import', '/diagrams', '/packs', '/trash'].some(
+  const onToolRoute = ['/import', '/diagrams', '/trash'].some(
     (p) => location.pathname === p || location.pathname.startsWith(p + '/')
   );
   const [toolsOpen, setToolsOpen] = useState<boolean>(() => {
@@ -113,7 +114,7 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
     // Archived apps live in Settings/recycle surfaces, not the primary nav.
     return list.filter((a) => a.status !== 'archived');
   }, [apps, query]);
-  // With many apps the list used to push "More tools" (Templates, the Recycle bin) below the
+  // With many apps the list used to push "More tools" (Diagrams, the Recycle bin) below the
   // fold of the navigation, where nobody scrolled to find them. The first few are listed, with
   // the one that is open always among them, and a row under them shows the rest; a search
   // lists every match.
@@ -138,22 +139,23 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
   // the chat both call /flows "automations"; only the nav used to say "Flows", so an
   // owner following either had no way to tell they were the same thing. "Flow" survives
   // inside the editor, where it names the thing being edited.
-  const toolLinks = workspaceTools(isDemo);
+  // The sidebar already links to Marketplace in its primary navigation.
+  const toolLinks = workspaceTools(isDemo).filter(item => item.path !== '/packs');
 
   return (
     <aside
       className="flex h-full min-h-0 w-full flex-col bg-slate-50 dark:bg-slate-900"
     >
       {/* Logo */}
-      <div className={cn('flex shrink-0 items-center justify-center border-b border-gray-200 bg-gray-50 px-4 dark:border-white/10 dark:bg-transparent', floating ? 'h-11' : 'h-16')}>
-        <NavLink to={homePath} aria-label="Home" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
-          <Logo size="sm" showText={!sidebarCollapsed} />
+      <div className={cn('flex shrink-0 items-center justify-center border-b border-gray-200 px-4 dark:border-white/10', floating ? 'h-12' : 'h-10 pb-3')}>
+        <NavLink to={homePath} aria-label="FormLogic home" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
+          <Logo size="md" showText={!sidebarCollapsed} />
         </NavLink>
       </div>
 
       {scoped ? <ScopedAppSidebar navigation={scoped.navigation} section={scoped.section} collapsed={sidebarCollapsed} /> : <>
       {/* Create app + search */}
-      <div className={cn('p-3 space-y-2.5', sidebarCollapsed && 'space-y-0')}>
+      <div className={cn('p-3 space-y-3', sidebarCollapsed && 'space-y-0')}>
         <div data-bot-showcase="create-app">
           <Button
             onClick={() => navigate('/apps/new')}
@@ -165,10 +167,20 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
           </Button>
         </div>
         {!sidebarCollapsed && (
-          <label className="relative block">
+          <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500 dark:text-slate-400" />
             <input
               value={query}
+              onKeyDown={event => {
+                if (event.key === 'Escape' && query) {
+                  event.stopPropagation();
+                  setQuery('');
+                }
+                if (event.key === 'Enter' && !event.nativeEvent.isComposing && query.trim() && listedApps.length === 1) {
+                  openApp(listedApps[0]);
+                  setQuery('');
+                }
+              }}
               onChange={(e) => {
                 setQuery(e.target.value);
                 // Reveal matches when a search begins, without disabling the toggle.
@@ -176,9 +188,22 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
               }}
               aria-label="Search apps"
               placeholder="Search apps"
-              className="h-9 w-full rounded-lg border border-gray-200 bg-gray-50 pl-9 pr-3 text-sm text-gray-900 outline-none transition focus:border-primary-400 focus:bg-white focus:ring-2 focus:ring-primary-500/15 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-500"
+              className="h-10 w-full rounded-lg border border-gray-200 bg-white px-9 text-sm text-gray-900 outline-none transition focus:border-primary-400 focus:bg-white focus:ring-2 focus:ring-primary-500/15 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-400"
             />
-          </label>
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear app search"
+                onClick={e => {
+                  e.currentTarget.parentElement?.querySelector('input')?.focus();
+                  setQuery('');
+                }}
+                className="absolute inset-y-0 right-0 grid w-9 cursor-pointer place-items-center rounded-lg text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         )}
       </div>
 
@@ -207,7 +232,7 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
               className="flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <span className="truncate">Your apps</span>
-              <span className="ml-0.5 rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold text-gray-500 dark:bg-white/[0.06] dark:text-slate-400">
+              <span className="ml-0.5 rounded-full bg-gray-100 px-1.5 py-0.5 text-[11px] font-semibold text-gray-600 dark:bg-white/[0.06] dark:text-slate-400">
                 {visibleApps.length}
               </span>
               <ChevronDown className={cn('ml-auto h-4 w-4 shrink-0 text-gray-400 transition-transform', appsExpanded && 'rotate-180')} />
@@ -286,9 +311,9 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
               type="button"
               onClick={toggleTools}
               aria-expanded={toolsExpanded}
-              className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-slate-100 transition-all duration-200"
+              className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-slate-100 transition-all duration-200"
             >
-              <div className="flex-shrink-0 p-1 rounded-md">
+              <div className="shrink-0">
                 <Blocks className="h-5 w-5" />
               </div>
               <span className="flex-1 text-left text-sm">More tools</span>
@@ -330,7 +355,7 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
       </nav>
 
       {/* Settings */}
-      <div className="px-3 py-1">
+      <div className="border-t border-gray-200 px-3 py-1 dark:border-white/10">
         <SidebarNavLink to="/settings" icon={Settings} label="Settings" collapsed={sidebarCollapsed} />
       </div>
       </>}
@@ -403,29 +428,19 @@ function SidebarNavLink({
       title={collapsed ? label : undefined}
       className={({ isActive }) =>
         cn(
-          'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200',
+          'flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 font-medium transition-colors',
           'text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-slate-100',
           isActive && [
             'bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 font-medium',
-            'border-l-[3px] border-primary-500 -ml-[3px] pl-[calc(0.75rem+3px)]',
+            'ring-1 ring-inset ring-primary-200/60 dark:ring-primary-400/15',
             'hover:bg-primary-100 dark:hover:bg-primary-500/20'
           ],
           collapsed && 'justify-center px-0',
-          collapsed && isActive && 'ml-0 pl-0 border-l-0'
         )
       }
     >
-      {({ isActive }) => (
-        <>
-          <div className={cn(
-            'flex-shrink-0 p-1 rounded-md transition-colors',
-            isActive && 'bg-primary-100 dark:bg-primary-500/20'
-          )}>
-            <Icon className="h-5 w-5" />
-          </div>
-          {!collapsed && <span className="text-sm">{label}</span>}
-        </>
-      )}
+      <Icon className="size-5 shrink-0" aria-hidden="true" />
+      {!collapsed && <span className="text-sm">{label}</span>}
     </NavLink>
   );
 }

@@ -44,7 +44,7 @@ afterEach(() => {
 
 async function chooseThisDevice() {
   await act(async () => { root.render(<MemoryRouter><UserMenu onOpenAuth={() => {}} /></MemoryRouter>); });
-  await act(async () => { (host.querySelector('button[aria-label="User menu"]') as HTMLButtonElement).click(); });
+  await act(async () => { (host.querySelector('button[aria-expanded]') as HTMLButtonElement).click(); });
   const item = [...host.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Keep new forms on this device');
   if (!item) throw new Error(`no such item in: ${host.textContent}`);
   await act(async () => { item.click(); });

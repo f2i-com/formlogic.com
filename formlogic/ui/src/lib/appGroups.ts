@@ -1,7 +1,5 @@
-// App → member-form grouping, shared by the Dashboard (app badges on form rows)
-// and My Forms (the apps rail). Fetching this means one request per app, so the
-// result is cached per user (see uiCache) and both pages hydrate instantly from
-// the previous visit while a background refresh runs.
+// Dashboard and My Forms share app badges and can show the previous visit's
+// groups while refreshing form membership.
 import { api } from './api';
 import { loadUiCache, saveUiCache } from './uiCache';
 
@@ -37,14 +35,22 @@ export async function fetchAppGroups(userId: string | null | undefined): Promise
     /** How many forms the app holds, from the list itself; absent from an older server. */
     formCount?: number;
   }>;
-  // A hosted SoftN app is not a place for forms: with none it is no group here, where it used to
-  // stand on the Forms page as "0 forms" beside the apps that do hold forms. (One given forms in
-  // its App Studio is still listed.) And an app the list says holds no form is not asked for its
-  // forms: an owner of eleven SoftN apps paid eleven requests for eleven empty answers.
+  // Hosted SoftN apps only appear here if forms were attached in App Studio.
   const holders = apps.filter((a) => a.settings?.softnApp !== true || (a.formCount ?? 0) > 0);
+  const populated = holders.filter(app => app.formCount !== 0);
+  const usage = populated.length > 1 ? await api.getAppsFormUsage() : null;
+  if (usage?.error && usage.status !== 404 && usage.status !== 405) throw new Error(usage.error);
+  // Keep the list's order, branding and permissions. A missing entry in a
+  // successful bulk read should not trigger another lookup for that app.
+  const byApp = !usage?.error && usage?.data?.apps
+    ? new Map(usage.data.apps.map(app => [app.appId, app.forms.map(form => form.formId)]))
+    : null;
   const groups: AppGroup[] = await Promise.all(holders.map(async (a) => {
-    const fr = a.formCount === 0 ? null : await api.getAppForms(a.id);
-    const formIds = ((fr?.data?.forms || []) as Array<{ formId: string }>).map((f) => f.formId);
+    let formIds: string[] = [];
+    if (a.formCount !== 0) {
+      if (byApp) formIds = byApp.get(a.id) ?? [];
+      else formIds = (await api.getAppForms(a.id)).data?.forms.map(form => form.formId) ?? [];
+    }
     return {
       id: a.id,
       name: a.name,

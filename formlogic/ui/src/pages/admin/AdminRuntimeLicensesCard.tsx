@@ -1253,7 +1253,7 @@ export function AdminRuntimeLicensesCard() {
                       className={cn(
                         'rounded-md px-2.5 py-1 capitalize',
                         filter === tab
-                          ? 'bg-primary-600 text-white'
+                          ? 'bg-primary-600 text-primary-foreground'
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-slate-800 dark:text-slate-300'
                       )}
                     >

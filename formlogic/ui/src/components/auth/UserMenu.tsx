@@ -213,14 +213,14 @@ export function UserMenu({ onOpenAuth, dockEdge }: UserMenuProps) {
       if (!pointerInside.current && event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) close();
     }}>
       <button type="button" ref={trigger} onClick={() => setIsOpen(open => !open)}
-        aria-label="User menu" aria-expanded={isOpen} aria-controls={isOpen ? menuId : undefined}
+        aria-expanded={isOpen} aria-controls={isOpen ? menuId : undefined}
         title="Workspace and account menu"
         className={cn('flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-sm transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-primary-500 dark:hover:bg-slate-800 md:px-2',
           isOpen && 'bg-gray-100 dark:bg-slate-800')}>
         <Menu className="size-5 text-slate-700 dark:text-slate-200 md:hidden" aria-hidden="true" />
-        <span className="hidden size-8 items-center justify-center rounded-full bg-primary-600 font-semibold text-primary-foreground md:flex" aria-hidden="true">
-          {user.name?.[0]?.toUpperCase() || user.email[0].toUpperCase()}
-        </span>
+        <span className="sr-only">User menu</span>
+        <span className="hidden size-8 items-center justify-center rounded-full bg-primary-600 font-semibold text-primary-foreground before:content-[attr(data-initial)] md:flex" aria-hidden="true"
+          data-initial={user.name?.[0]?.toUpperCase() || user.email[0].toUpperCase()} />
         {!dockEdge && <span className="hidden max-w-[120px] truncate font-medium text-gray-700 dark:text-slate-300 lg:block">{user.name || user.email.split('@')[0]}</span>}
         <ChevronDown className={cn('hidden size-4 text-slate-500 motion-safe:transition-transform md:block', (dockEdge === 'bottom') !== isOpen && 'rotate-180')} aria-hidden="true" />
       </button>

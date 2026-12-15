@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 
 import { logger } from '../lib/logger';
-import { mapConcurrent } from '../lib/mapConcurrent';
+import { readDashboardActivity } from '../lib/dashboardActivity';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useCurrentTime } from '../hooks/useCurrentTime';
 import { deferEffect } from '../lib/deferredEffect';
@@ -23,7 +23,6 @@ import {
   Clock,
   ArrowRight,
   Inbox,
-  Sparkles,
   Package,
   Boxes,
   Search,
@@ -66,15 +65,13 @@ interface DashboardStats {
   totalResponses: number;
 }
 
-// The last visit's computed aggregates, persisted per user (see uiCache) so the
-// dashboard paints instantly instead of re-blocking on the per-form analytics
-// fan-out. Always revalidated in the background after hydration.
+// The dashboard can show the last visit's per-user aggregates during refresh.
 interface DashboardStatsCache {
   totalResponses: number;
   responseCounts: Record<string, number>;
   pulses: Record<string, PulseDay[]>;
-  recent: Array<{ id: string; formId: string; formTitle: string; submittedAt: string }>;
-  /** formId → epoch-ms of the most recent submission (drives the Last-activity sort). */
+  recent: RecentSubmission[];
+  /** formId → epoch-ms of the most recent submission (drives the Last response sort). */
   lastActivity?: Record<string, number>;
 }
 
@@ -82,20 +79,39 @@ interface BrowserResponseStats {
   totalResponses: number;
   responseCounts: Record<string, number>;
   pulses: Record<string, PulseDay[]>;
-  recent: Array<{ id: string; formId: string; formTitle: string; submittedAt: string }>;
+  recent: RecentSubmission[];
   lastActivity: Record<string, number>;
 }
 
-/** Dashboard "My forms" sort modes — Last activity is the default (last USED, not last added). */
+interface RecentSubmission {
+  id: string;
+  formId: string;
+  formTitle: string;
+  submittedAt: string;
+}
+
+// One link per active form, including when an older cache contains several
+// submissions to the same form. Never copy answers into the Home cache.
+function latestByForm(rows: RecentSubmission[]): RecentSubmission[] {
+  const latest = new Map<string, RecentSubmission>();
+  for (const row of rows) {
+    const previous = latest.get(row.formId);
+    if (!previous || parseServerDate(row.submittedAt) > parseServerDate(previous.submittedAt)) latest.set(row.formId, row);
+  }
+  return Array.from(latest.values())
+    .sort((a, b) => parseServerDate(b.submittedAt).getTime() - parseServerDate(a.submittedAt).getTime())
+    .slice(0, 5);
+}
+
 type DashFormsSort = 'activity' | 'edited' | 'created' | 'responses';
 const DASH_FORMS_SORT_KEY = 'dashboard.formsSort';
 const DASH_FORMS_PAGE = 10;
 const DASH_FORMS_INITIAL = 5;
 /** How many apps Home lists, most recently changed first; the Apps page has all of them. */
-const HOME_APPS = 6;
+const HOME_APPS = 4;
 
 // Within this window a remount reuses the cache without refetching at all —
-// rapid Dashboard ↔ Forms navigation shouldn't hammer N analytics endpoints.
+// avoid refreshing every activity batch when returning from Forms.
 const STATS_FRESH_MS = 60_000;
 
 /** Home's apps list names no templates: one empty map, the same one on every render. */
@@ -134,9 +150,12 @@ function lastNDayKeys(n: number): string[] {
   return keys;
 }
 
-function weekdayLabel(key: string): string {
+const shortDate = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' });
+const shortWeekday = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
+
+function dayLabel(key: string, format = shortDate): string {
   const [y, m, d] = key.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short' });
+  return format.format(new Date(y, m - 1, d));
 }
 
 // API mode: the backend already buckets into local-calendar-day counts (when we pass
@@ -173,7 +192,7 @@ function PulseStrip({ days, className, loading = false }: { days: PulseDay[]; cl
   const barCount = days.length || PULSE_DAYS;
   const viewWidth = 168;
   const height = 42;
-  const barWidth = 7;
+  const barWidth = barCount === 7 ? 14 : 7;
   const gap = barCount > 1 ? (viewWidth - barCount * barWidth) / (barCount - 1) : 0;
   const chartBottom = height - 3;
   const chartHeight = 32;
@@ -200,6 +219,7 @@ function PulseStrip({ days, className, loading = false }: { days: PulseDay[]; cl
         viewBox={`0 0 ${viewWidth} ${height}`}
         preserveAspectRatio="none"
         role="img"
+        aria-description={days.map(day => `${dayLabel(day.key)} ${day.count}`).join(', ')}
         aria-label={`Responses over the last ${days.length} days: ${days.reduce((s, d) => s + d.count, 0)} total, busiest day ${realMax}`}
       >
         {[chartBottom - chartHeight, chartBottom - chartHeight / 2, chartBottom].map((y) => (
@@ -235,7 +255,7 @@ function PulseStrip({ days, className, loading = false }: { days: PulseDay[]; cl
                 onMouseEnter={() => setHoverIndex(i)}
                 onMouseLeave={() => setHoverIndex((cur) => (cur === i ? null : cur))}
               >
-                <title>{`${weekdayLabel(d.key)} · ${d.count} response${d.count === 1 ? '' : 's'}`}</title>
+                <title>{`${dayLabel(d.key)} · ${d.count} response${d.count === 1 ? '' : 's'}`}</title>
               </rect>
               <rect
                 x={x}
@@ -251,23 +271,145 @@ function PulseStrip({ days, className, loading = false }: { days: PulseDay[]; cl
           );
         })}
       </svg>
-      {hoverIndex !== null && (
+      {hoverIndex !== null && days[hoverIndex] && (
         <div
           className={cn(
             'pointer-events-none absolute -top-7 z-10 whitespace-nowrap rounded-md border border-gray-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-gray-700 shadow-md motion-safe:transition-opacity dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200',
-            hoverIndex > 0 && hoverIndex < days.length - 1 && '-translate-x-1/2'
+            hoverIndex > 2 && hoverIndex < days.length - 3 && '-translate-x-1/2'
           )}
           style={
-            hoverIndex === 0
+            hoverIndex <= 2
               ? { left: 0 }
-              : hoverIndex === days.length - 1
+              : hoverIndex >= days.length - 3
                 ? { right: 0 }
                 : { left: `${((hoverIndex + 0.5) / days.length) * 100}%` }
           }
         >
-          {weekdayLabel(days[hoverIndex].key)} · {days[hoverIndex].count} response{days[hoverIndex].count === 1 ? '' : 's'}
+          {dayLabel(days[hoverIndex].key)} · {days[hoverIndex].count} response{days[hoverIndex].count === 1 ? '' : 's'}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Select a day with a tap or the arrow keys. A mouse hover previews it. */
+function ResponseChart({ days }: { days: PulseDay[] }) {
+  const [selected, setSelected] = useState(days.length - 1);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const active = hovered ?? selected;
+  const current = days[active];
+  const max = Math.max(...days.map(day => day.count));
+  const total = days.reduce((sum, day) => sum + day.count, 0);
+  return (
+    <fieldset className="mt-4 min-w-0" aria-label={`Responses over the last ${days.length} days: ${total} total, busiest day ${max}`}>
+      <div
+        className="relative flex h-24 border-b border-slate-200 dark:border-slate-700"
+        onPointerLeave={() => setHovered(null)}
+        onKeyDown={() => setHovered(null)}
+      >
+        {[0, 33, 66].map(top => (
+          <span key={top} aria-hidden="true" className="pointer-events-none absolute inset-x-0 border-t border-dashed border-slate-200 dark:border-slate-700/70" style={{ top: `${top}%` }} />
+        ))}
+        {days.map((day, index) => (
+          <label
+            key={day.key}
+            className="relative flex min-w-0 flex-1 cursor-pointer items-end justify-center rounded-md has-focus-visible:outline-2 has-focus-visible:outline-primary-500"
+            onPointerEnter={e => { if (e.pointerType === 'mouse') setHovered(index); }}
+          >
+            <input
+              type="radio"
+              name="activity-day"
+              className="sr-only"
+              aria-label={`${dayLabel(day.key)}, ${day.count} ${day.count === 1 ? 'response' : 'responses'}`}
+              checked={selected === index}
+              onChange={() => setSelected(index)}
+            />
+            <span
+              aria-hidden="true"
+              className={cn(
+                'w-3/5 max-w-9 rounded-t-[4px] motion-safe:transition-colors',
+                index === active ? 'bg-primary-600 dark:bg-primary-400' : 'bg-primary-300 dark:bg-primary-500/50',
+              )}
+              style={{ height: day.count ? `max(3px, ${day.count / max * 100}%)` : '2px' }}
+            />
+          </label>
+        ))}
+      </div>
+      <div className="mt-1.5 flex justify-between text-[11px] font-medium text-slate-600 dark:text-slate-400" aria-hidden="true">
+        {days.length === 7
+          ? days.map(day => <span className="flex-1 text-center" key={day.key}>{dayLabel(day.key, shortWeekday)}</span>)
+          : <><span>{dayLabel(days[0].key)}</span><span>Today</span></>}
+      </div>
+      <p className="mt-4 flex items-center justify-between gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+        <span className="inline-flex items-center gap-2">
+          <span className="size-2 rounded-sm bg-primary-600 dark:bg-primary-400" />
+          {current.isToday ? 'Today' : dayLabel(current.key)}
+        </span>
+        <span className="tabular-nums">{current.count.toLocaleString()} {current.count === 1 ? 'response' : 'responses'}</span>
+      </p>
+    </fieldset>
+  );
+}
+
+// Summarize the displayed form charts. Match by date because cached and
+// freshly fetched rows can straddle midnight.
+function ActivitySummary({ forms, pulses, totalResponses }: {
+  forms: Form[];
+  pulses: Record<string, PulseDay[]>;
+  totalResponses: number;
+}) {
+  const [period, setPeriod] = useState(7);
+  const summary = useMemo(() => {
+    const keys = lastNDayKeys(period);
+    const counts = new Map(keys.map(key => [key, 0]));
+    let active = 0;
+    let total = 0;
+    for (const form of forms) {
+      const days = pulses[form.id];
+      if (!days) return null;
+      let sum = 0;
+      for (const { key, count } of days) {
+        const current = counts.get(key);
+        if (current === undefined) continue;
+        counts.set(key, current + count);
+        sum += count;
+      }
+      if (sum > 0) active++;
+      total += sum;
+    }
+    const days = keys.map((key, i) => ({ key, count: counts.get(key) ?? 0, isToday: i === period - 1 }));
+    return { active, total, days };
+  }, [period, forms, pulses]);
+
+  if (!summary) return null;
+
+  return (
+    <div className="border-b border-slate-200 bg-linear-to-br from-primary-50/70 to-transparent p-5 dark:border-slate-700 dark:from-primary-500/10">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-medium text-slate-600 dark:text-slate-300">Responses</p>
+        <div className="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-white/[0.06]" role="group" aria-label="Response period">
+          {[7, PULSE_DAYS].map(n => (
+            <button
+              type="button"
+              key={n}
+              aria-label={`Last ${n} days`}
+              aria-pressed={period === n}
+              onClick={() => setPeriod(n)}
+              className="min-h-8 cursor-pointer rounded-md px-2 text-xs font-semibold text-slate-600 outline-offset-2 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-primary-500 aria-pressed:bg-white aria-pressed:text-primary-700 aria-pressed:shadow-sm max-sm:min-h-11 dark:text-slate-400 dark:hover:text-white dark:aria-pressed:bg-slate-700 dark:aria-pressed:text-white"
+            >
+              {n} days
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-xs text-slate-600 dark:text-slate-400" aria-live="polite">
+        <strong className="text-3xl font-semibold tracking-tight text-slate-900 tabular-nums dark:text-white">{summary.total.toLocaleString()}</strong>
+        <span className="sr-only">{summary.total === 1 ? 'response' : 'responses'} in the last {period} days</span>
+        {summary.active > 0
+          ? <span>across {summary.active} form{summary.active === 1 ? '' : 's'}</span>
+          : <span>{totalResponses.toLocaleString()} all time</span>}
+      </p>
+      <ResponseChart key={period} days={summary.days} />
     </div>
   );
 }
@@ -395,6 +537,7 @@ function FormActionsDropdown({
         ref={buttonRef}
         variant="ghost"
         size="sm"
+        className="px-2 max-sm:min-w-11"
         onClick={toggleMenu}
         disabled={isExporting}
         title="More actions"
@@ -535,6 +678,8 @@ function QuickFind({
       if (e.key === '/' && t && !['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) && !t.isContentEditable) {
         e.preventDefault();
         inputRef.current?.focus();
+        inputRef.current?.scrollIntoView?.({ block: 'nearest' });
+        setOpen(true);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -558,13 +703,33 @@ function QuickFind({
       .sort((a, b) => parseServerDate(b.updatedAt).getTime() - parseServerDate(a.updatedAt).getTime())
       .slice(0, 8);
   }, [forms, q, statusFilter, appOfForm]);
-  // Clamp the keyboard highlight instead of resetting it in an effect.
+  // Keep the highlighted row in view when the results panel scrolls.
   const hi = Math.min(highlight, Math.max(0, results.length - 1));
+  const moveHighlight = (offset: number) => {
+    if (!results.length) return;
+    const next = Math.min(Math.max(hi + offset, 0), results.length - 1);
+    setHighlight(next);
+    document.getElementById(`dashboard-match-${next}`)?.scrollIntoView?.({ block: 'nearest' });
+  };
 
   const openRecords = (form: Form) => { setOpen(false); navigate(`/responses/${form.id}`); };
+  const shortcut = 'grid size-8 place-items-center rounded-lg text-gray-600 hover:bg-primary-50 hover:text-primary-700 max-sm:size-11 dark:text-slate-400 dark:hover:bg-primary-500/10 dark:hover:text-primary-300';
 
   return (
-    <div ref={wrapRef} data-bot-showcase="dashboard-quick-search" className="relative mb-8 max-w-2xl">
+    <div
+      ref={wrapRef}
+      data-bot-showcase="dashboard-quick-search"
+      className="relative min-w-0 flex-1 @3xl/dash:max-w-md"
+      onBlur={e => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={e => {
+        if (e.key === 'Escape' && open) {
+          inputRef.current?.focus();
+          setOpen(false);
+        }
+      }}
+    >
       <div className="relative">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-slate-400" />
         <input
@@ -572,33 +737,41 @@ function QuickFind({
           type="text"
           role="combobox"
           aria-expanded={open}
+          aria-haspopup="grid"
           aria-controls={open ? 'dashboard-quick-find-list' : undefined}
+          aria-activedescendant={open && results.length > 0 ? `dashboard-match-${hi}` : undefined}
           aria-label="Quick find a form"
           placeholder="Search your forms"
           value={q}
-          onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+          onChange={(e) => { setQ(e.target.value); setHighlight(0); setOpen(true); }}
+          onClick={() => setOpen(true)}
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setHighlight(Math.min(hi + 1, results.length - 1)); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); setHighlight(Math.max(hi - 1, 0)); }
-            else if (e.key === 'Enter' && open && results[hi]) { e.preventDefault(); openRecords(results[hi]); }
-            else if (e.key === 'Escape') { setOpen(false); inputRef.current?.blur(); }
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              if (open) moveHighlight(e.key === 'ArrowDown' ? 1 : -1);
+              else setOpen(true);
+            } else if (e.key === 'Enter' && open && results[hi]) {
+              e.preventDefault();
+              openRecords(results[hi]);
+            }
           }}
-          className="w-full pl-10 pr-16 py-3 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition-colors shadow-sm"
+          className="h-11 w-full scroll-mt-28 pl-10 pr-12 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-base sm:h-10 sm:text-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition-colors shadow-sm"
         />
         <kbd className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center rounded border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 px-1.5 py-0.5 text-[11px] font-medium text-gray-500 dark:text-slate-400">/</kbd>
       </div>
 
       {open && (
-        <div className="absolute z-40 mt-2 w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl shadow-gray-900/10 dark:shadow-black/40 overflow-hidden">
+        <div className="absolute z-20 mt-2 max-h-[min(30rem,55dvh)] w-full overflow-y-auto overscroll-contain rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl shadow-gray-900/10 dark:shadow-black/40 @3xl/dash:w-lg">
           {/* Status filter chips */}
-          <div className="flex items-center gap-1.5 px-3 pt-3 pb-2 border-b border-gray-100 dark:border-slate-800">
+          <div className="flex flex-wrap items-center gap-1.5 px-2 py-2 border-b border-gray-100 dark:border-slate-800">
             {(['all', 'published', 'draft', 'archived'] as const).map((sf) => (
               <button
                 key={sf}
                 type="button"
-                onClick={() => { setStatusFilter(sf); inputRef.current?.focus(); }}
-                className={`px-2.5 py-1 rounded-full text-xs font-medium capitalize transition-colors cursor-pointer ${statusFilter === sf
+                aria-pressed={statusFilter === sf}
+                onClick={() => { setStatusFilter(sf); setHighlight(0); inputRef.current?.focus(); }}
+                className={`px-2 py-1 max-sm:min-h-11 rounded-lg text-xs font-medium capitalize transition-colors cursor-pointer ${statusFilter === sf
                   ? 'bg-primary-100 text-primary-700 dark:bg-primary-500/20 dark:text-primary-300'
                   : 'text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800'}`}
               >
@@ -607,39 +780,42 @@ function QuickFind({
             ))}
           </div>
           {results.length === 0 ? (
-            <p className="px-4 py-6 text-center text-sm text-gray-500 dark:text-slate-400">No forms match.</p>
+            <p id="dashboard-quick-find-list" role="status" className="px-4 py-6 text-center text-sm text-gray-500 dark:text-slate-400">No forms match.</p>
           ) : (
-            <ul id="dashboard-quick-find-list" role="listbox" aria-label="Matching forms" className="max-h-80 overflow-y-auto divide-y divide-gray-50 dark:divide-slate-800/60">
+            <div id="dashboard-quick-find-list" role="grid" aria-label="Matching forms" className="divide-y divide-gray-100 dark:divide-slate-800/60">
               {results.map((form, i) => {
                 const count = countOf(form);
                 const appName = appOfForm[form.id];
                 return (
-                  <li key={form.id} role="option" aria-selected={i === hi}>
                     <div
-                      onMouseEnter={() => setHighlight(i)}
+                      key={form.id}
+                      id={`dashboard-match-${i}`}
+                      role="row"
+                      aria-selected={i === hi}
+                      onMouseMove={() => setHighlight(i)}
                       onClick={() => openRecords(form)}
-                      className={`flex items-center gap-3 px-4 py-2.5 cursor-pointer ${i === hi ? 'bg-gray-50 dark:bg-slate-800/60' : ''}`}
+                      className={`flex items-center gap-1 py-1 pl-3 pr-1 sm:gap-3 sm:px-4 sm:py-2.5 cursor-pointer ${i === hi ? 'bg-primary-50 dark:bg-primary-500/10' : ''}`}
                     >
-                      <div className="min-w-0 flex-1">
+                      <div role="gridcell" className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="text-sm font-medium text-gray-900 dark:text-white truncate">{form.title}</span>
                           {appName && (
-                            <span className="hidden sm:inline-flex flex-none items-center rounded-full bg-gray-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-gray-500 dark:text-slate-400">
+                            <span className="hidden max-w-32 truncate @3xl/dash:block flex-none rounded-full bg-gray-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-gray-600 dark:text-slate-400">
                               {appName}
                             </span>
                           )}
                         </div>
-                        <span className="block text-xs text-gray-500 dark:text-slate-400 capitalize">
+                        <span className="block text-xs text-gray-600 dark:text-slate-400 capitalize">
                           {form.status} · {count} record{count === 1 ? '' : 's'}
                         </span>
                       </div>
-                      <div className="flex items-center gap-0.5 flex-none" onClick={(e) => e.stopPropagation()}>
+                      <div role="gridcell" className="flex items-center gap-0.5 flex-none" onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
                           onClick={() => openRecords(form)}
                           title="View records"
                           aria-label={`View records for ${form.title}`}
-                          className="p-2 rounded-lg text-gray-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:text-primary-400 dark:hover:bg-primary-500/10 transition-colors cursor-pointer"
+                          className={shortcut}
                         >
                           <Table className="h-4 w-4" />
                         </button>
@@ -648,7 +824,7 @@ function QuickFind({
                           onClick={() => { setOpen(false); navigate(`/builder/${form.id}`); }}
                           title="Edit form"
                           aria-label={`Edit ${form.title}`}
-                          className="p-2 rounded-lg text-gray-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:text-primary-400 dark:hover:bg-primary-500/10 transition-colors cursor-pointer"
+                          className={shortcut}
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -657,19 +833,18 @@ function QuickFind({
                           onClick={() => { setOpen(false); navigate(`/analytics/${form.id}`); }}
                           title="Analytics"
                           aria-label={`Analytics for ${form.title}`}
-                          className="hidden sm:block p-2 rounded-lg text-gray-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:text-primary-400 dark:hover:bg-primary-500/10 transition-colors cursor-pointer"
+                          className={shortcut}
                         >
                           <BarChart3 className="h-4 w-4" />
                         </button>
                       </div>
                     </div>
-                  </li>
                 );
               })}
-            </ul>
+            </div>
           )}
-          <p className="px-4 py-2 border-t border-gray-100 dark:border-slate-800 text-[11px] text-gray-500 dark:text-slate-400">
-            Enter opens the records · click a result to browse its data
+          <p className="hidden border-t border-gray-100 px-4 py-2 text-xs text-gray-600 dark:border-slate-800 dark:text-slate-400 sm:block">
+            Use ↑ and ↓ to select a form. Press Enter to open its records.
           </p>
         </div>
       )}
@@ -686,13 +861,11 @@ export function Dashboard() {
   const { getResponsesByFormId, responses } = useResponseStore();
   const user = useAuthStore((state) => state.user);
   const [stats, setStats] = useState<DashboardStats>({ totalResponses: 0 });
-  // Whether `stats` reflects a completed fetch (api mode) rather than the zeroed initial
-  // value — so the headline can hold its '—' dash instead of flashing "0 responses" while
-  // the analytics fetch is still in flight.
+  // A pending analytics request must never look like a quiet week.
   const [statsReady, setStatsReady] = useState(false);
   const [statsFetching, setStatsFetching] = useState(false);
   // api.request never throws — a 500 from every /analytics call returns {error} and used
-  // to leave totalResponses at 0, which the headline reported as "No responses yet" and
+  // to leave totalResponses at 0, which the page reported as "No responses yet" and
   // the cache then persisted. Track the failure so the page can say so instead of lying.
   const [statsFailed, setStatsFailed] = useState(false);
   const [statsReloadToken, setStatsReloadToken] = useState(0);
@@ -701,7 +874,7 @@ export function Dashboard() {
   // 0 / "No submissions yet" while the Total Responses stat shows the real number).
   const [responseCounts, setResponseCounts] = useState<Record<string, number>>({});
   // formId → most recent submission (epoch ms). API mode: derived from the analytics fetch
-  // below; local mode: computed from the stored responses. Powers the Last-activity sort.
+  // below; local mode: computed from the stored responses. Powers the Last response sort.
   const [apiLastActivity, setApiLastActivity] = useState<Record<string, number>>({});
   const [formsSort, setFormsSort] = useState<DashFormsSort>(() => {
     try {
@@ -715,10 +888,11 @@ export function Dashboard() {
     setFormsSort(v);
     try { localStorage.setItem(DASH_FORMS_SORT_KEY, v); } catch { /* persistence is optional */ }
   };
+  const [panel, setPanel] = useState<'apps' | 'forms' | 'activity' | null>(null);
   const [formsShown, setFormsShown] = useState(DASH_FORMS_INITIAL);
   // Per-form 14-day activity, for the pulse strip (api mode; local mode derives its own below).
   const [apiPulses, setApiPulses] = useState<Record<string, PulseDay[]>>({});
-  const [apiRecent, setApiRecent] = useState<Array<{ id: string; formId: string; formTitle: string; submittedAt: string }>>([]);
+  const [apiRecent, setApiRecent] = useState<RecentSubmission[]>([]);
   const [browserStats, setBrowserStats] = useState<BrowserResponseStats>({
     totalResponses: 0,
     responseCounts: {},
@@ -812,9 +986,6 @@ export function Dashboard() {
     navigate(`/builder/${form.id}?ai=1`);
   };
 
-  // Calculate various stats
-  const totalForms = forms.length;
-
   // Calculate stats from local responses
   const localStats = useMemo(() => {
     const totalResponses = forms.reduce(
@@ -892,12 +1063,11 @@ export function Dashboard() {
         }
       }
 
-      recent.sort((a, b) => parseServerDate(b.submittedAt).getTime() - parseServerDate(a.submittedAt).getTime());
       setBrowserStats({
         totalResponses,
         responseCounts,
         pulses,
-        recent: recent.slice(0, 5),
+        recent: latestByForm(recent),
         lastActivity,
       });
       setBrowserStatsReady(true);
@@ -932,6 +1102,7 @@ export function Dashboard() {
   // Fetch stats from API when in API mode
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
     void (async () => {
       await Promise.resolve();
       if (cancelled) return;
@@ -939,7 +1110,7 @@ export function Dashboard() {
       // hydration (or an earlier fetch) keeps rendering while we revalidate.
       if (storageMode === 'api' && statsShownFor.current !== user?.id) setStatsReady(false);
       if (storageMode === 'api' && user && forms.length > 0) {
-        // Fresh-enough cache + data already shown → skip the fan-out entirely.
+        // Fresh-enough cache + data already shown → skip the refresh.
         const cached = loadUiCache<DashboardStatsCache>('dashboard-stats', user.id);
         const serverForms = forms.filter((form) => !isDemoLocalId(form.id));
         const cacheMatchesForms = cached && serverForms.length === Object.keys(cached.data.responseCounts).length &&
@@ -956,15 +1127,12 @@ export function Dashboard() {
           // minutes AHEAD — negate it (see api.getFormAnalytics doc) so responsesByDate (and
           // therefore the pulse strip) buckets by the viewer's local calendar day.
           const tzOffsetMinutes = -new Date().getTimezoneOffset();
-          const analyticsResults = await mapConcurrent(
-            serverForms, (form) => api.getFormAnalytics(form.id, tzOffsetMinutes).catch(() => ({ data: undefined })),
-            () => cancelled,
-          );
+          const analyticsResults = await readDashboardActivity(serverForms.map(form => form.id), tzOffsetMinutes, controller.signal);
           if (cancelled) return;
           let analyticsFailures = 0;
           for (const [index, result] of analyticsResults.entries()) {
-            if (result.data?.analytics) {
-              totalResponses += result.data.analytics.totalResponses;
+            if (result) {
+              totalResponses += result.totalResponses;
             } else {
               analyticsFailures += 1;
               totalResponses += cached?.data.responseCounts[serverForms[index].id] ?? 0;
@@ -984,23 +1152,23 @@ export function Dashboard() {
           const lastActivity: Record<string, number> = {};
           analyticsResults.forEach((result, i) => {
             const formId = serverForms[i].id;
-            if (!result.data?.analytics && cached) {
+            if (!result && cached) {
               if (cached.data.responseCounts[formId] !== undefined) counts[formId] = cached.data.responseCounts[formId];
               if (cached.data.pulses[formId]) pulses[formId] = cached.data.pulses[formId];
               if (cached.data.lastActivity?.[formId]) lastActivity[formId] = cached.data.lastActivity[formId];
             }
-            if (result.data?.analytics) {
-              counts[serverForms[i].id] = result.data.analytics.totalResponses;
-              pulses[serverForms[i].id] = buildPulseFromSparse(result.data.analytics.responsesByDate);
+            if (result) {
+              counts[formId] = result.totalResponses;
+              pulses[formId] = buildPulseFromSparse(result.responsesByDate);
               // Prefer the exact last-submission timestamp: responsesByDate is DAY-granular
               // (a 22:28 call ranked as midnight and lost to any same-day form EDIT, which
               // carries full precision). Fall back to the by-date max on older payloads.
-              const lastAt = result.data.analytics.lastResponseAt;
+              const lastAt = result.lastResponseAt;
               if (lastAt) {
                 const t = parseServerDate(lastAt).getTime();
                 if (Number.isFinite(t)) lastActivity[serverForms[i].id] = t;
               } else {
-                const dated = (result.data.analytics.responsesByDate || []).filter((d) => d.count > 0);
+                const dated = (result.responsesByDate || []).filter((d) => d.count > 0);
                 if (dated.length) {
                   lastActivity[serverForms[i].id] = Math.max(...dated.map((d) => parseServerDate(d.date).getTime()));
                 }
@@ -1012,7 +1180,7 @@ export function Dashboard() {
           setApiLastActivity(lastActivity);
           setApiPulses(pulses);
 
-          // Recent Activity: pull a few recent rows from the forms that have responses.
+          // Only the latest submission for each of the five most recently active forms.
           const formsWithResponses = serverForms
             .filter((f) => (counts[f.id] ?? 0) > 0)
             .sort((a, b) => {
@@ -1025,7 +1193,7 @@ export function Dashboard() {
             .slice(0, 5);
           const recentResults = await Promise.all(
             formsWithResponses.map((f) =>
-              api.getResponses(f.id, { limit: 5 }).then((res) => ({ f, res })).catch(() => null)
+              api.getResponses(f.id, { limit: 1 }).then((res) => ({ f, res })).catch(() => null)
             )
           );
           if (cancelled) return;
@@ -1035,8 +1203,7 @@ export function Dashboard() {
               : (cached?.data.recent ?? []).filter((row) => row.formId === formsWithResponses[index].id)
           );
           if (recentResults.some((r) => !r?.res.data?.responses)) setStatsFailed(true);
-          merged.sort((a, b) => parseServerDate(b.submittedAt).getTime() - parseServerDate(a.submittedAt).getTime());
-          const recent = merged.slice(0, 5);
+          const recent = latestByForm(merged);
           setApiRecent(recent);
           setStatsReady(true);
           if (analyticsFailures === 0 && recentResults.every((r) => r?.res.data?.responses)) {
@@ -1069,12 +1236,12 @@ export function Dashboard() {
         // loading and none exist). While forms are still loading this branch
         // must NOT run: marking stats "ready" with zero counts here made a hard
         // refresh flash "No responses yet" the moment the forms list landed,
-        // before the analytics fan-out had produced the real totals.
+        // before activity requests had produced the real totals.
         setStats({ totalResponses: 0 });
         setStatsReady(true);
       }
     })();
-    return () => { cancelled = true; };
+    return () => { cancelled = true; controller.abort(); };
   }, [forms, storageMode, user, localStats, formsLoading, statsReloadToken]);
 
   const totalResponses = stats.totalResponses + (storageMode === 'api' ? browserStats.totalResponses : 0);
@@ -1083,24 +1250,8 @@ export function Dashboard() {
     [browserStats.responseCounts, responseCounts, storageMode],
   );
 
-  // "This week" = the most recent 7 of the 14 days each form's pulse already covers —
-  // no extra fetch, and it keeps the headline and the pulse strips reading the same window.
-  const weekly = useMemo(() => {
-    let weeklyResponses = 0;
-    let activeForms = 0;
-    for (const form of forms) {
-      const days = pulseByForm[form.id];
-      if (!days) continue;
-      const sum = days.slice(-7).reduce((s, d) => s + d.count, 0);
-      weeklyResponses += sum;
-      if (sum > 0) activeForms++;
-    }
-    return { responses: weeklyResponses, activeForms };
-  }, [forms, pulseByForm]);
-
   // Load which app each form belongs to (cloud mode) so Recent Forms can tag it (badge only).
-  // Shared cached fetch (see lib/appGroups): the last visit's mapping applies instantly,
-  // the per-app fan-out refreshes it in the background.
+  // Apply the cached map while the bulk membership lookup runs.
   useEffect(() => deferEffect(() => {
     let cancelled = false;
     if (storageMode !== 'api') { setAppOfForm({}); return; }
@@ -1141,12 +1292,10 @@ export function Dashboard() {
     [apiLastActivity, browserStats.lastActivity, localLastActivity, storageMode],
   );
 
-  // "My forms", sorted by the chosen mode. Default = Last activity (most recent submission,
-  // falling back to the edit time for forms with no responses yet) so the list surfaces the
-  // forms actually being USED — not just the last ones added.
+  // Last response puts active forms first. Order untouched forms by edit time.
   const sortedForms = useMemo(() => {
     const editedMs = (f: Form) => parseServerDate(f.updatedAt).getTime();
-    const activityMs = (f: Form) => activityOf[f.id] ?? editedMs(f);
+    const byActivity = (a: Form, b: Form) => (activityOf[b.id] ?? 0) - (activityOf[a.id] ?? 0) || editedMs(b) - editedMs(a);
     const countOf = (f: Form) =>
       storageMode === 'api' ? (displayedResponseCounts[f.id] ?? f.responseCount ?? 0) : getResponsesByFormId(f.id).length;
     return [...forms].sort((a, b) => {
@@ -1156,10 +1305,10 @@ export function Dashboard() {
         case 'created':
           return parseServerDate(b.createdAt).getTime() - parseServerDate(a.createdAt).getTime();
         case 'responses':
-          return countOf(b) - countOf(a) || activityMs(b) - activityMs(a);
+          return countOf(b) - countOf(a) || byActivity(a, b);
         case 'activity':
         default:
-          return activityMs(b) - activityMs(a);
+          return byActivity(a, b);
       }
     });
   }, [forms, formsSort, activityOf, displayedResponseCounts, storageMode, getResponsesByFormId]);
@@ -1167,24 +1316,22 @@ export function Dashboard() {
 
   // Get recent responses across all forms (local store — cloud mode uses apiRecent)
   const localRecentResponses = useMemo(() => {
+    if (storageMode === 'api') return [];
     const allResponses = forms.flatMap(form => {
       const formResponses = getResponsesByFormId(form.id);
       return formResponses.map(r => ({
-        ...r,
+        id: r.id,
+        submittedAt: r.submittedAt,
         formId: form.id,
         formTitle: form.title,
       }));
     });
-    return allResponses
-      .sort((a, b) => parseServerDate(b.submittedAt).getTime() - parseServerDate(a.submittedAt).getTime())
-      .slice(0, 5);
+    return latestByForm(allResponses);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- getResponsesByFormId is a stable store method reading get().responses; 'responses' must stay so the memo recomputes when stored responses change
-  }, [forms, responses, getResponsesByFormId]);
+  }, [forms, responses, getResponsesByFormId, storageMode]);
   const recentResponses = useMemo(
     () => storageMode === 'api'
-      ? [...apiRecent, ...browserStats.recent]
-        .sort((a, b) => parseServerDate(b.submittedAt).getTime() - parseServerDate(a.submittedAt).getTime())
-        .slice(0, 5)
+      ? latestByForm([...apiRecent, ...browserStats.recent])
       : localRecentResponses,
     [apiRecent, browserStats.recent, localRecentResponses, storageMode],
   );
@@ -1203,44 +1350,16 @@ export function Dashboard() {
   const showWelcome = showGettingStarted && !welcomeDismissed;
   // An owner of apps with no forms: the forms part of the page is one line, not two empty boxes.
   const appsOnly = hasApps && noForms;
+  const showFormPanels = !noForms && !(formsFailed && forms.length === 0);
+  const activePanel = !showFormPanels ? 'apps' : !panel || (panel === 'apps' && !hasApps)
+    ? (hasApps ? 'apps' : 'forms')
+    : panel;
 
-  // The headline band — one prose sentence, data figures set in primary color.
-  // While data is loading, say what is happening instead of rendering em-dash
-  // placeholders as if they were real metrics. Once ready, the sentence reports
-  // either the empty-account state or the real weekly figures.
-  // The old "completion rate" stat (which meant two different things in local vs api
-  // mode) is retired here rather than carried forward under a new name.
-  const headlineReady = !formsLoading && statsReady && browserStatsReady;
-  let headline: React.ReactNode;
   const num = (n: number | string) => (
-    <span className="tabular-nums text-primary-600 dark:text-primary-400">{n}</span>
+    <span className="font-medium tabular-nums text-gray-800 dark:text-slate-200">{n}</span>
   );
-  if (formsFailed) {
-    headline = <span className="text-gray-500 dark:text-slate-400">We couldn&apos;t load your forms.</span>;
-  } else if (!headlineReady) {
-    headline = (
-      <span className="text-gray-500 dark:text-slate-400">
-        Getting your workspace ready…
-      </span>
-    );
-  } else if (statsFailed) {
-    headline = <span className="text-gray-500 dark:text-slate-400">Some response figures are unavailable. Last known figures are kept where possible.</span>;
-  } else if (totalForms === 0) {
-    headline = hasApps ? null : <>Create your first form to start collecting responses.</>;
-  } else if (totalResponses === 0) {
-    headline = <>No responses yet — share a form link and watch them arrive here.</>;
-  } else if (weekly.responses === 0) {
-    headline = <>No new responses this week — {num(totalResponses)} total so far.</>;
-  } else {
-    headline = (
-      <>
-        {num(weekly.responses)} response{weekly.responses === 1 ? '' : 's'} arrived across{' '}
-        {num(weekly.activeForms)} form{weekly.activeForms === 1 ? '' : 's'} this week.
-      </>
-    );
-  }
 
-  // The apps in a sentence, for an owner who has some: how many are live, and what they hold.
+  // Report how many apps are live and what they hold.
   // The figures come from the list and its summary; nothing is asked of any app.
   let appsLine: React.ReactNode = null;
   if (hasApps) {
@@ -1256,7 +1375,7 @@ export function Dashboard() {
           : live === 0
             ? <>{num(count)} app{count === 1 ? '' : 's'}, not live yet</>
             : <>{num(live)} of {num(count)} apps {live === 1 ? 'is' : 'are'} live</>}.
-        {tables > 0 && <span className="font-normal text-slate-600 dark:text-slate-300"> {num(tables.toLocaleString())} table{tables === 1 ? '' : 's'} across your apps{bytes > 0 && <> ({formatBytes(bytes)})</>}.</span>}
+        {tables > 0 && <span> {num(tables.toLocaleString())} table{tables === 1 ? '' : 's'} across your apps{bytes > 0 && <> ({formatBytes(bytes)})</>}.</span>}
       </>
     );
   }
@@ -1300,103 +1419,70 @@ export function Dashboard() {
           </div>
         )}
 
-        {!showGettingStarted && <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-primary-200/70 bg-linear-to-br from-primary-50 via-white to-white p-5 shadow-xs dark:border-slate-700 dark:from-slate-800/90 dark:via-slate-900 dark:to-slate-900 @2xl/dash:p-6">
-          <div className="flex flex-col gap-3 @5xl/dash:flex-row @5xl/dash:items-center @5xl/dash:justify-between">
-            <p className="min-w-0 max-w-2xl text-lg font-semibold leading-snug tracking-tight text-gray-900 dark:text-slate-100 @2xl/dash:text-xl" aria-live="polite">
-              {appsLine}{appsLine && headline ? ' ' : null}{headline}
-            </p>
-            <div className="flex flex-wrap gap-2.5 @5xl/dash:flex-none">
-              <Button size="md" variant={appsOnly ? 'primary' : 'outline'} onClick={() => navigate('/apps/new')} leftIcon={<Boxes className="h-4 w-4" />} className="min-h-10 font-semibold">
-                Create an app
-              </Button>
-              {!appsOnly && <Button size="md" onClick={handleCreateForm} leftIcon={<Plus className="h-4 w-4" />} className="min-h-10 font-semibold">
-                Create a form
-              </Button>}
-              <Button size="md" variant="outline" onClick={() => navigate('/flows')} leftIcon={<Workflow className="h-4 w-4" />} className="min-h-10 font-semibold">
-                Automations
-              </Button>
-              <Button size="md" variant="outline" onClick={() => setShowPackImport(true)} leftIcon={<Package className="h-4 w-4" />} className="min-h-10 font-semibold">
-                Start from a template
-              </Button>
-              <Button size="md" variant="outline" onClick={() => navigate('/settings#api-keys')} leftIcon={<KeyRound className="h-4 w-4" />} className="min-h-10 font-semibold">
-                API Keys
-              </Button>
-            </div>
-          </div>
-        </div>}
-
-        {/* The apps changed most recently, as the Apps page lists them: one compact row each with
-            its state, what it holds and the ways into it (open, data, settings). Removing an app
-            is done from the Apps page, not from here. */}
-        {recentApps.length > 0 && (
-          <section aria-labelledby="home-apps" className="mb-6">
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <h2 id="home-apps" className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">Your apps</h2>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => navigate('/apps')}
-                className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300"
-              >
-                View all
-                <ArrowRight className="h-4 w-4 ml-1" />
-              </Button>
-            </div>
-            <AppsTable
-              apps={recentApps}
-              summaries={appSummaries}
-              packNames={NO_PACK_NAMES}
-              userId={user?.id}
-              sortable={false}
-              footer={apps.length > recentApps.length
-                ? <Link to="/apps" className="font-medium text-primary-700 underline-offset-2 hover:underline dark:text-primary-300 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">All {apps.length.toLocaleString()} apps</Link>
-                : null}
-            />
-          </section>
-        )}
-
-        {/* §11B O1: the availability-routed creation band — chat-first when an AI can
-            answer, "Build your way" when none is connected. A brand-new owner used to get
-            this PLUS the headline's two buttons PLUS the "Get started" hero PLUS the
-            welcome modal — four competing invitations, two of which contradicted the
-            app-first spine by leading with a single form. On first run the hero owns the
-            invitation and this band stands down. */}
-        {storageMode === 'api' && !showGettingStarted && (
-          <div className="mb-6">
-            <CreateBand />
+        {appsFailed && !hasApps && (
+          <div role="status" className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-slate-200">
+            We couldn’t load your apps.
+            <Button size="sm" variant="outline" onClick={() => void fetchApps()}>Retry apps</Button>
           </div>
         )}
 
-        {/* Quick find — jump straight to any form's records/builder/analytics. */}
-        {forms.length > 0 && (
-          <QuickFind
-            forms={forms}
-            countOf={(f) => (storageMode === 'api' ? (displayedResponseCounts[f.id] ?? f.responseCount ?? 0) : getResponsesByFormId(f.id).length)}
-            appOfForm={appOfForm}
-          />
+        {!showGettingStarted && (
+          <div className="mb-5 flex flex-col gap-2 @3xl/dash:flex-row @3xl/dash:items-center @3xl/dash:justify-between @3xl/dash:gap-4">
+            {forms.length > 0 && (
+              <QuickFind
+                forms={forms}
+                countOf={(f) => (storageMode === 'api' ? (displayedResponseCounts[f.id] ?? f.responseCount ?? 0) : getResponsesByFormId(f.id).length)}
+                appOfForm={appOfForm}
+              />
+            )}
+            <div className="flex flex-wrap items-center gap-0.5 @xs/dash:gap-1 @3xl/dash:ml-auto @3xl/dash:gap-2">
+              <Button variant="ghost" size="sm" className="min-h-10 px-2 max-sm:min-w-11" aria-label="Automations" title="Automations" onClick={() => navigate('/flows')}>
+                <Workflow className="size-4" />
+                <span className="hidden @5xl/dash:inline">Automations</span>
+              </Button>
+              <Button variant="ghost" size="sm" className="min-h-10 px-2 max-sm:min-w-11" aria-label="API keys" title="API keys" onClick={() => navigate('/settings#api-keys')}>
+                <KeyRound className="size-4" />
+                <span className="hidden @5xl/dash:inline">API keys</span>
+              </Button>
+              <Button variant="ghost" size="sm" className="min-h-10 px-2 max-sm:min-w-11" aria-label="Start from a template" title="Start from a template" onClick={() => setShowPackImport(true)}>
+                <Package className="size-4" />
+                <span className="hidden @md/dash:inline">Template</span>
+              </Button>
+              <Button variant={appsOnly ? 'primary' : 'secondary'} className="ml-auto min-h-10 gap-1.5 px-1.5 @xs/dash:px-2.5 @md/dash:px-4" onClick={() => navigate('/apps/new')} aria-label="Create an app" leftIcon={<Plus className="size-4" />}>
+                <span className="hidden @md/dash:inline">Create an app</span><span className="@md/dash:hidden">App</span>
+              </Button>
+              {!appsOnly && (
+                <Button className="min-h-10 gap-1.5 px-1.5 @xs/dash:px-2.5 @md/dash:px-4" onClick={handleCreateForm} aria-label="Create a form" leftIcon={<Plus className="size-4" />}>
+                  <span className="hidden @md/dash:inline">Create a form</span><span className="@md/dash:hidden">Form</span>
+                </Button>
+              )}
+            </div>
+          </div>
         )}
 
         {/* A new account, with neither a form nor an app: the three ways to begin, side by side.
             FormLogic hosts apps as well as forms, so the first choice is not a form alone. */}
         {showGettingStarted && (
           <section aria-labelledby="home-start" className="mb-6">
-            <h2 id="home-start" className="mb-2 text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">Start here</h2>
-            <div className="grid gap-3 @2xl/dash:grid-cols-3">
+            <h2 id="home-start" className="mb-4 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">Start here</h2>
+            <div className="grid gap-4 @3xl/dash:grid-cols-3">
               {([
-                [FileText, 'Create your first form', 'Ask questions and collect the answers. Start blank or from a ready-made form.', handleCreateForm],
-                [Boxes, 'Create an app', 'Forms, records and screens together, or a website or web app with its own pages and data.', () => navigate('/apps/new')],
-                [Package, 'Start from a template', 'A finished app for a kind of work (bookings, jobs, a service desk) to make your own.', () => setShowPackImport(true)],
-              ] as const).map(([Icon, title, text, onClick]) => (
+                [FileText, 'Create your first form', 'Choose the questions, share a link and collect responses.', handleCreateForm, 'bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300'],
+                [Boxes, 'Create an app', 'Connect forms to a database or upload an existing app.', () => navigate('/apps/new'), 'bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300'],
+                [Package, 'Start from a template', 'Adapt a working project for bookings, support tickets or jobs.', () => setShowPackImport(true), 'bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300'],
+              ] as const).map(([Icon, title, text, onClick, color]) => (
                 <button
                   key={title}
                   type="button"
                   onClick={onClick}
-                  className="group flex min-h-11 items-start gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm motion-safe:transition-colors hover:border-primary-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-primary-500/50"
+                  className="group flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-xs motion-safe:transition-colors hover:border-primary-400 focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-primary-400 @3xl/dash:flex-col @3xl/dash:gap-5 @3xl/dash:p-5"
                 >
-                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400"><Icon className="h-4.5 w-4.5" aria-hidden="true" /></span>
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white">{title}<ArrowRight className="h-3.5 w-3.5 text-gray-400 motion-safe:transition-transform group-hover:translate-x-0.5 dark:text-slate-500" aria-hidden="true" /></span>
-                    <span className="mt-1 block text-xs leading-5 text-gray-500 dark:text-slate-400">{text}</span>
+                  <span className={cn('grid size-10 flex-none place-items-center rounded-lg', color)}>
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="w-full min-w-0">
+                    <span className="flex items-center justify-between gap-1 font-semibold text-gray-900 dark:text-white">{title}<ArrowRight className="size-4 flex-none text-slate-500 motion-safe:transition-transform group-hover:translate-x-0.5 dark:text-slate-400" aria-hidden="true" /></span>
+                    <span className="mt-1 block text-sm leading-6 text-slate-600 dark:text-slate-400">{text}</span>
                   </span>
                 </button>
               ))}
@@ -1413,328 +1499,366 @@ export function Dashboard() {
           </div>
         )}
 
-        {/* Main Content - Two Column Layout on Desktop. Not drawn for an account without a form:
-            a newcomer has "Start here" above, an owner of apps the one line. */}
-        {!noForms && <div className="grid gap-6 @4xl/dash:grid-cols-3">
-          {/* Recent Forms - Takes 2/3 on desktop. min-w-0: grid items default to
-              min-width:auto, so one long nowrap form title would otherwise blow the
-              track past the viewport and shove the pulse strips over/under the text. */}
-          <div className="min-w-0 @4xl/dash:col-span-2">
-            <div className="mb-4 flex flex-col gap-3 @3xl/dash:flex-row @3xl/dash:items-end @3xl/dash:justify-between">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">My forms</h2>
-                  {forms.length > 0 && (
-                    <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold tabular-nums text-gray-500 dark:bg-white/[0.06] dark:text-slate-400">
-                      {forms.length} total
-                    </span>
-                  )}
-                </div>
-                <p className="mt-0.5 text-xs text-gray-500 dark:text-slate-400">
-                  Open a form or review its latest response activity.
-                </p>
-              </div>
-              {forms.length > 0 && (
-                <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 @3xl/dash:flex @3xl/dash:w-auto">
-                  <select
-                    value={formsSort}
-                    onChange={(e) => changeFormsSort(e.target.value as DashFormsSort)}
-                    aria-label="Sort my forms by"
-                    className="h-10 w-full cursor-pointer rounded-xl border border-gray-200 bg-white px-3 text-xs font-medium text-gray-600 shadow-sm shadow-gray-900/[0.02] transition-colors hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500/30 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-slate-600 sm:h-9 sm:w-auto"
-                  >
-                    <option value="activity">Last activity</option>
-                    <option value="edited">Last edited</option>
-                    <option value="created">Created</option>
-                    <option value="responses">Most responses</option>
-                  </select>
+        {showFormPanels && (
+          <div role="group" aria-label="Home sections" className="mb-4 flex gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-900 @min-[900px]/dash:hidden">
+            {([
+              ['apps', 'Apps', Boxes],
+              ['forms', 'Forms', FileText],
+              ['activity', 'Activity', BarChart3],
+            ] as const).map(([id, label, Icon]) => (id !== 'apps' || hasApps) && (
+              <button
+                type="button"
+                key={id}
+                onClick={() => setPanel(id)}
+                aria-pressed={activePanel === id}
+                className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-950 aria-pressed:bg-white aria-pressed:text-primary-700 aria-pressed:shadow-sm dark:text-slate-400 dark:hover:text-white dark:aria-pressed:bg-slate-700 dark:aria-pressed:text-white"
+              >
+                <Icon className="hidden size-4 @xs/dash:block" aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className={cn('grid items-start gap-6', showFormPanels && '@min-[900px]/dash:grid-cols-[minmax(0,1fr)_minmax(19rem,30%)]')}>
+          <div className={cn('min-w-0', activePanel === 'activity' && 'hidden @min-[900px]/dash:block')}>
+            {/* The apps changed most recently, as the Apps page lists them: one compact row each with
+                its state, what it holds and the ways into it (open, data, settings). Removing an app
+                is done from the Apps page, not from here. */}
+            {recentApps.length > 0 && (
+              <section aria-labelledby="home-apps" className={cn('mb-6', activePanel !== 'apps' && 'hidden @min-[900px]/dash:block')}>
+                <div className="mb-2 min-h-9 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 @3xl/dash:flex">
+                  <h2 id="home-apps" className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">Your apps</h2>
+                  <p aria-live="polite" className="col-span-2 row-start-2 mr-auto text-xs leading-5 text-slate-600 dark:text-slate-400 @3xl/dash:border-l @3xl/dash:border-slate-200 @3xl/dash:pl-3 dark:@3xl/dash:border-slate-700">
+                    {appsLine}
+                  </p>
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => navigate('/forms')}
+                    onClick={() => navigate('/apps')}
                     className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300"
                   >
-                    View all <span className="hidden sm:inline">forms</span>
+                    View all apps
                     <ArrowRight className="h-4 w-4 ml-1" />
                   </Button>
                 </div>
-              )}
-            </div>
-
-            {formsLoading && recentForms.length === 0 ? (
-              <div className="space-y-3" role="status" aria-busy="true" aria-label="Loading recent forms">
-                {Array.from({ length: 4 }).map((_, i) => <ListRowSkeleton key={i} />)}
-              </div>
-            ) : recentForms.length === 0 ? (
-              <Card>
-                <CardContent className="p-0">
-                  <EmptyState
-                    icon={FileText}
-                    title="No forms yet"
-                    description="Create your first form to start collecting responses and insights."
-                    action={
-                      <Button onClick={handleCreateForm} leftIcon={<Plus className="h-4 w-4" />}>
-                        Create form
-                      </Button>
-                    }
-                  />
-                </CardContent>
-              </Card>
-            ) : (
-              <div className="space-y-3">
-                {recentForms.map((form) => {
-                  const formResponses = getResponsesByFormId(form.id);
-                  const fieldCount = form.fieldCount ?? form.fields?.length ?? 0;
-                  const fetchedCount = displayedResponseCounts[form.id];
-                  const statsPending = statsLoading || (storageMode === 'api' && ((!statsReady && !statsFailed) || (statsFetching && fetchedCount === undefined)));
-                  const n = storageMode === 'api' ? (fetchedCount ?? form.responseCount) : formResponses.length;
-                  const pulsePending = statsPending || (storageMode === 'api' && statsFetching && !pulseByForm[form.id]);
-                  const pulseUnavailable = storageMode === 'api' && !pulseByForm[form.id] && !pulsePending;
-                  const days = pulseByForm[form.id] ?? buildPulseFromTimestamps([]);
-                  const periodResponses = days.reduce((sum, day) => sum + day.count, 0);
-                  return (
-                    <Card
-                      key={form.id}
-                      // The whole card stays clickable for the mouse, but it is NOT a
-                      // control: a role="button" wrapper around the card's own buttons
-                      // (menu, actions) is a nested-interactive violation, and a screen
-                      // reader announced one giant button whose inner controls were
-                      // unreachable. The title link below is the accessible action.
-                      onClick={() => navigate(`/builder/${form.id}`)}
-                      className="@container/formcard group cursor-pointer overflow-hidden motion-safe:transition-all duration-300 hover:border-primary-300/80 hover:shadow-md hover:shadow-gray-900/[0.05] focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 dark:hover:border-primary-500/30 dark:hover:shadow-black/20 dark:focus-within:ring-offset-slate-950"
-                    >
-                      <CardContent className="p-0 sm:p-0">
-                        {/* With room, the form's name and facts stand beside its fortnight, not
-                            over it: a card is about as tall as the chart, and twice as many forms
-                            fit a screen. Narrow, the chart goes under them. */}
-                        <div className="grid min-w-0 gap-3 p-4 @xl/formcard:grid-cols-[minmax(0,1fr)_minmax(13rem,15rem)] @xl/formcard:items-center">
-                          <div className="min-w-0">
-                          <div className="flex items-start gap-3">
-                            <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-primary-50 text-primary-600 ring-1 ring-inset ring-primary-100/80 transition-colors group-hover:bg-primary-100 dark:bg-primary-500/10 dark:text-primary-400 dark:ring-primary-500/15 dark:group-hover:bg-primary-500/15">
-                              <FileText className="h-4.5 w-4.5" aria-hidden="true" />
-                            </span>
-
-                            <div className="min-w-0 flex-1">
-                              <div className="flex min-w-0 flex-wrap items-center gap-2">
-                                <h3 className="min-w-0 max-w-full break-words font-semibold text-gray-900 motion-safe:transition-colors group-hover:text-primary-600 dark:text-white dark:group-hover:text-primary-400" title={form.title || 'Untitled Form'}>
-                                  <Link
-                                    to={`/builder/${form.id}`}
-                                    aria-label={`Open ${form.title || 'Untitled Form'} in the builder`}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="focus-visible:outline-none"
-                                  >
-                                    {form.title || 'Untitled Form'}
-                                  </Link>
-                                </h3>
-                                <Badge
-                                  variant={form.status === 'published' ? 'success' : 'default'}
-                                  size="sm"
-                                  className="capitalize"
-                                >
-                                  {form.status}
-                                </Badge>
-                                {form.isPrivate && <PrivateLockBadge />}
-                              </div>
-                              {appOfForm[form.id] && (
-                                <Badge variant="info" size="sm" className="mt-1.5 inline-flex max-w-full items-center gap-1" title={`In the ${appOfForm[form.id]} app`}>
-                                  <Boxes className="h-3 w-3 flex-shrink-0" />
-                                  <span className="truncate">{appOfForm[form.id]}</span>
-                                </Badge>
-                              )}
-                            </div>
-
-                            {/* The card itself is the Edit action. Keep only useful secondary
-                                shortcuts at wide widths; compact/tablet layouts get the full
-                                action set from the overflow menu instead of a cramped icon rail. */}
-                            <div className="flex flex-shrink-0 items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => previewForm(form.id)}
-                                title="Preview form"
-                                aria-label="Preview form"
-                                className="hidden text-slate-400 hover:text-gray-700 dark:hover:text-white @3xl/dash:flex"
-                              >
-                                <Eye className="h-4 w-4" />
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => navigate(`/analytics/${form.id}`)}
-                                title="View analytics"
-                                aria-label="View analytics"
-                                className="hidden text-slate-400 hover:text-gray-700 dark:hover:text-white @3xl/dash:flex"
-                              >
-                                <BarChart3 className="h-4 w-4" />
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => navigate(`/responses/${form.id}`)}
-                                title="View data"
-                                aria-label="View data"
-                                className="hidden text-slate-400 hover:text-gray-700 dark:hover:text-white @3xl/dash:flex"
-                              >
-                                <Table className="h-4 w-4" />
-                              </Button>
-                              <FormActionsDropdown
-                                formId={form.id}
-                                formTitle={form.title}
-                                onDelete={() => setDeleteTarget({ id: form.id, title: form.title })}
-                                onEdit={() => navigate(`/builder/${form.id}`)}
-                                onPreview={() => previewForm(form.id)}
-                                onAnalytics={() => navigate(`/analytics/${form.id}`)}
-                                onViewData={() => navigate(`/responses/${form.id}`)}
-                                onShare={() => setEmbedModalForm({ id: form.id, title: form.title, status: form.status })}
-                              />
-                            </div>
-                          </div>
-
-                            {/* Under the name, in line with it (past the 40px icon and its gap). */}
-                            <div className="mt-2.5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-gray-500 dark:text-slate-400 sm:pl-[52px]">
-                              <span className="flex items-center gap-1.5 tabular-nums">
-                                <Clock className="h-3.5 w-3.5 flex-none" />
-                                <span className="font-mono">
-                                  {formsSort === 'created'
-                                    ? `created ${formatRelativeTime(form.createdAt)}`
-                                    : formsSort === 'edited'
-                                      ? `edited ${formatRelativeTime(form.updatedAt)}`
-                                      : activityOf[form.id]
-                                        ? `active ${formatRelativeTime(new Date(activityOf[form.id]))}`
-                                        : `edited ${formatRelativeTime(form.updatedAt)}`}
-                                </span>
-                              </span>
-                              <span className="flex items-center gap-1.5 tabular-nums">
-                                <FileText className="h-3.5 w-3.5 flex-none" />
-                                {fieldCount} field{fieldCount === 1 ? '' : 's'}
-                              </span>
-                              {statsPending ? (
-                                <Skeleton className="h-3 w-20" />
-                              ) : (
-                                <span className="flex items-center gap-1.5 tabular-nums">
-                                  <Inbox className="h-3.5 w-3.5 flex-none" />
-                                  {n === undefined ? 'Response count unavailable' : `${n} total response${n === 1 ? '' : 's'}`}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                            <div className="min-w-0 rounded-xl border border-gray-200/80 bg-gray-50/80 px-3 pb-1.5 pt-2 dark:border-white/[0.06] dark:bg-white/[0.025]">
-                              <div className="mb-1.5 flex items-center justify-between gap-2">
-                                <span className="flex min-w-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
-                                  <BarChart3 className="h-3.5 w-3.5 flex-none text-primary-500" />
-                                  Last 14 days
-                                </span>
-                                {pulsePending ? (
-                                  <Skeleton className="h-3 w-10" />
-                                ) : (
-                                  <span className="flex-none text-[10px] font-semibold tabular-nums text-gray-500 dark:text-slate-400">
-                                    {pulseUnavailable ? 'Unavailable' : `${periodResponses} new`}
-                                  </span>
-                                )}
-                              </div>
-                              {pulseUnavailable ? <p className="py-3 text-xs text-gray-500 dark:text-slate-400">Activity couldn’t be loaded.</p> : <PulseStrip days={days} loading={pulsePending} />}
-                              <div className="mt-0.5 flex justify-between text-[9px] font-medium uppercase tracking-wider text-gray-500 dark:text-slate-400">
-                                <span>14 days ago</span>
-                                <span>Today</span>
-                              </div>
-                            </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-                <ShowMore
-                  shown={recentForms.length}
-                  total={forms.length}
-                  onShowMore={() => setFormsShown((n) => n + DASH_FORMS_PAGE)}
-                  noun="forms"
-                  className="mt-1"
+                <AppsTable
+                  apps={recentApps}
+                  summaries={appSummaries}
+                  packNames={NO_PACK_NAMES}
+                  userId={user?.id}
+                  sortable={false}
+                  footer={null}
                 />
-              </div>
+              </section>
             )}
+            {showFormPanels && (
+              <section aria-label="My forms" className={cn(activePanel !== 'forms' && 'hidden @min-[900px]/dash:block')}>
+                <div className="mb-2 flex flex-col gap-2 @3xl/dash:flex-row @3xl/dash:items-center @3xl/dash:justify-between">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">My forms</h2>
+                      {forms.length > 0 && (
+                        <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-600 dark:bg-white/[0.06] dark:text-slate-400">
+                          {forms.length} total
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  {forms.length > 0 && (
+                    <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 @3xl/dash:flex @3xl/dash:w-auto">
+                      <select
+                        value={formsSort}
+                        onChange={(e) => changeFormsSort(e.target.value as DashFormsSort)}
+                        aria-label="Sort my forms by"
+                        className="h-11 w-full min-w-0 cursor-pointer rounded-lg border border-gray-200 bg-white px-3 text-xs font-medium text-gray-600 shadow-sm shadow-gray-900/[0.02] transition-colors hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500/30 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-slate-600 sm:h-9 sm:w-auto"
+                      >
+                        <option value="activity">Last response</option>
+                        <option value="edited">Last edited</option>
+                        <option value="created">Created</option>
+                        <option value="responses">Most responses</option>
+                      </select>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => navigate('/forms')}
+                        className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300"
+                      >
+                        View all <span className="hidden sm:inline">forms</span>
+                        <ArrowRight className="h-4 w-4 ml-1" />
+                      </Button>
+                    </div>
+                  )}
+                </div>
 
-
-          </div>
-
-          {/* Recent Activity - Takes 1/3 on desktop (min-w-0: same grid-item rule as above) */}
-          <div className="min-w-0 @4xl/dash:col-span-1">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Recent activity</h2>
-            </div>
-
-            <Card>
-              <CardContent className="p-0">
-                {statsLoading ? (
-                  <div className="space-y-3 p-4" role="status" aria-busy="true" aria-label="Loading recent activity">
+                {formsLoading && recentForms.length === 0 ? (
+                  <div className="space-y-3" role="status" aria-busy="true" aria-label="Loading recent forms">
                     {Array.from({ length: 4 }).map((_, i) => <ListRowSkeleton key={i} />)}
                   </div>
-                ) : recentResponses.length === 0 ? (
-                  <EmptyState
-                    icon={Inbox}
-                    title="No responses yet"
-                    description="Share a form link and watch them arrive here."
-                    action={
-                      forms.length > 0 ? (
-                        <Button variant="outline" size="sm" onClick={() => navigate('/forms')}>
-                          View all forms
-                        </Button>
-                      ) : undefined
-                    }
-                  />
+                ) : recentForms.length === 0 ? (
+                  <Card>
+                    <CardContent className="p-0">
+                      <EmptyState
+                        icon={FileText}
+                        title="No forms yet"
+                        description="Create your first form to start collecting responses and insights."
+                        action={
+                          <Button onClick={handleCreateForm} leftIcon={<Plus className="h-4 w-4" />}>
+                            Create form
+                          </Button>
+                        }
+                      />
+                    </CardContent>
+                  </Card>
                 ) : (
-                  <div className="divide-y divide-gray-100 dark:divide-slate-800">
-                    {recentResponses.map((response, index) => (
-                      <button
-                        key={`${response.formId}-${index}`}
-                        onClick={() => navigate(response.id ? `/responses/${response.formId}?open=${response.id}` : `/responses/${response.formId}`)}
-                        title={`Open this submission in ${response.formTitle}`}
-                        className="w-full p-4 text-left hover:bg-gray-50 dark:hover:bg-slate-800/50 motion-safe:transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
-                      >
-                        <div className="flex items-start gap-3">
-                          {/* Per-form accent dot — same color = same form, real identity in
-                              place of the old uniform green "Zap" chip. */}
-                          <span
-                            className={cn('mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full', accentDotForForm(response.formId))}
-                            aria-hidden="true"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
-                              {response.formTitle}
-                            </p>
-                            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
-                              New submission · <span className="font-mono">{formatRelativeTime(response.submittedAt)}</span>
-                            </p>
-                          </div>
-                          <ArrowRight className="h-4 w-4 flex-shrink-0 self-center text-gray-300 dark:text-slate-600 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:transition-opacity" aria-hidden="true" />
-                        </div>
-                      </button>
-                    ))}
+                  <div className="space-y-3">
+                    {recentForms.map((form) => {
+                      const formResponses = getResponsesByFormId(form.id);
+                      const fieldCount = form.fieldCount ?? form.fields?.length ?? 0;
+                      const fetchedCount = displayedResponseCounts[form.id];
+                      const statsPending = statsLoading || (storageMode === 'api' && ((!statsReady && !statsFailed) || (statsFetching && fetchedCount === undefined)));
+                      const n = storageMode === 'api' ? (fetchedCount ?? form.responseCount) : formResponses.length;
+                      const pulsePending = statsPending || (storageMode === 'api' && statsFetching && !pulseByForm[form.id]);
+                      const pulseUnavailable = storageMode === 'api' && !pulseByForm[form.id] && !pulsePending;
+                      const days = pulseByForm[form.id] ?? buildPulseFromTimestamps([]);
+                      const periodResponses = days.reduce((sum, day) => sum + day.count, 0);
+                      return (
+                        <Card
+                          key={form.id}
+                          // The whole card stays clickable for the mouse, but it is NOT a
+                          // control: a role="button" wrapper around the card's own buttons
+                          // (menu, actions) is a nested-interactive violation, and a screen
+                          // reader announced one giant button whose inner controls were
+                          // unreachable. The title link below is the accessible action.
+                          onClick={() => navigate(`/builder/${form.id}`)}
+                          className="@container/formcard group cursor-pointer overflow-hidden border-slate-200 dark:border-slate-700 dark:bg-slate-900/60 motion-safe:transition-all duration-300 hover:border-primary-300/80 hover:shadow-md hover:shadow-gray-900/[0.05] focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 dark:hover:border-primary-500/30 dark:hover:shadow-black/20 dark:focus-within:ring-offset-slate-950"
+                        >
+                          <CardContent className="p-0 sm:p-0">
+                            {/* With room, the form's name and facts stand beside its fortnight, not
+                                over it: a card is about as tall as the chart, and twice as many forms
+                                fit a screen. Narrow, the chart goes under them. */}
+                            <div className="grid min-w-0 gap-3 p-4 @lg/formcard:grid-cols-[minmax(0,1fr)_minmax(10rem,28%)] @lg/formcard:items-center">
+                              <div className="min-w-0">
+                              <div className="flex items-start gap-3">
+                                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-primary-50 text-primary-600 ring-1 ring-inset ring-primary-100/80 transition-colors group-hover:bg-primary-100 dark:bg-primary-500/10 dark:text-primary-400 dark:ring-primary-500/15 dark:group-hover:bg-primary-500/15">
+                                  <FileText className="h-4.5 w-4.5" aria-hidden="true" />
+                                </span>
+
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                                    <h3 className="min-w-0 max-w-full break-words font-semibold text-gray-900 motion-safe:transition-colors group-hover:text-primary-600 dark:text-white dark:group-hover:text-primary-400" title={form.title || 'Untitled Form'}>
+                                      <Link
+                                        to={`/builder/${form.id}`}
+                                        aria-label={`Open ${form.title || 'Untitled Form'} in the builder`}
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="focus-visible:outline-none"
+                                      >
+                                        {form.title || 'Untitled Form'}
+                                      </Link>
+                                    </h3>
+                                    <Badge
+                                      variant={form.status === 'published' ? 'success' : 'default'}
+                                      size="sm"
+                                      className="capitalize"
+                                    >
+                                      {form.status}
+                                    </Badge>
+                                    {form.isPrivate && <PrivateLockBadge />}
+                                  </div>
+                                  {appOfForm[form.id] && (
+                                    <Badge variant="info" size="sm" className="mt-1.5 inline-flex max-w-full items-center gap-1" title={`In the ${appOfForm[form.id]} app`}>
+                                      <Boxes className="h-3 w-3 flex-shrink-0" />
+                                      <span className="truncate">{appOfForm[form.id]}</span>
+                                    </Badge>
+                                  )}
+                                </div>
+
+                                {/* The card itself is the Edit action. Keep only useful secondary
+                                    shortcuts at wide widths; compact/tablet layouts get the full
+                                    action set from the overflow menu instead of a cramped icon rail. */}
+                                <div className="flex flex-shrink-0 items-center gap-0.5" onClick={(e) => e.stopPropagation()}>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => previewForm(form.id)}
+                                    title="Preview form"
+                                    aria-label="Preview form"
+                                    className="hidden px-2 text-slate-500 hover:text-gray-700 dark:text-slate-400 dark:hover:text-white @2xl/formcard:flex"
+                                  >
+                                    <Eye className="h-4 w-4" />
+                                  </Button>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => navigate(`/analytics/${form.id}`)}
+                                    title="View analytics"
+                                    aria-label="View analytics"
+                                    className="hidden px-2 text-slate-500 hover:text-gray-700 dark:text-slate-400 dark:hover:text-white @2xl/formcard:flex"
+                                  >
+                                    <BarChart3 className="h-4 w-4" />
+                                  </Button>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => navigate(`/responses/${form.id}`)}
+                                    title="View data"
+                                    aria-label="View data"
+                                    className="hidden px-2 text-slate-500 hover:text-gray-700 dark:text-slate-400 dark:hover:text-white @2xl/formcard:flex"
+                                  >
+                                    <Table className="h-4 w-4" />
+                                  </Button>
+                                  <FormActionsDropdown
+                                    formId={form.id}
+                                    formTitle={form.title}
+                                    onDelete={() => setDeleteTarget({ id: form.id, title: form.title })}
+                                    onEdit={() => navigate(`/builder/${form.id}`)}
+                                    onPreview={() => previewForm(form.id)}
+                                    onAnalytics={() => navigate(`/analytics/${form.id}`)}
+                                    onViewData={() => navigate(`/responses/${form.id}`)}
+                                    onShare={() => setEmbedModalForm({ id: form.id, title: form.title, status: form.status })}
+                                  />
+                                </div>
+                              </div>
+
+                                {/* Under the name, in line with it (past the 40px icon and its gap). */}
+                                <div className="mt-2.5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-gray-500 dark:text-slate-400 sm:pl-[52px]">
+                                  <span className="flex items-center gap-1.5 tabular-nums">
+                                    <Clock className="h-3.5 w-3.5 flex-none" />
+                                    <span className="tabular-nums">
+                                      {formsSort === 'created'
+                                        ? `created ${formatRelativeTime(form.createdAt)}`
+                                        : formsSort === 'edited'
+                                          ? `edited ${formatRelativeTime(form.updatedAt)}`
+                                          : activityOf[form.id]
+                                            ? `active ${formatRelativeTime(new Date(activityOf[form.id]))}`
+                                            : `edited ${formatRelativeTime(form.updatedAt)}`}
+                                    </span>
+                                  </span>
+                                  <span className="flex items-center gap-1.5 tabular-nums">
+                                    <FileText className="h-3.5 w-3.5 flex-none" />
+                                    {fieldCount} field{fieldCount === 1 ? '' : 's'}
+                                  </span>
+                                  {statsPending ? (
+                                    <Skeleton className="h-3 w-20" />
+                                  ) : (
+                                    <span className="flex items-center gap-1.5 tabular-nums">
+                                      <Inbox className="h-3.5 w-3.5 flex-none" />
+                                      {n === undefined ? 'Response count unavailable' : `${n} total response${n === 1 ? '' : 's'}`}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+
+                                <div className="min-w-0 border-t border-slate-100 pt-3 dark:border-slate-800 @lg/formcard:border-t-0 @lg/formcard:border-l @lg/formcard:pt-0 @lg/formcard:pl-4">
+                                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                                    <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                                      Last 14 days
+                                    </span>
+                                    {pulsePending ? (
+                                      <Skeleton className="h-3 w-10" />
+                                    ) : (
+                                      <span className="flex-none text-xs font-semibold tabular-nums text-gray-600 dark:text-slate-400">
+                                        {pulseUnavailable ? 'Unavailable' : `${periodResponses} new`}
+                                      </span>
+                                    )}
+                                  </div>
+                                  {pulseUnavailable ? <p className="py-3 text-xs text-gray-500 dark:text-slate-400">Activity couldn’t be loaded.</p> : <PulseStrip days={days} loading={pulsePending} />}
+                                </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      );
+                    })}
+                    <ShowMore
+                      shown={recentForms.length}
+                      total={forms.length}
+                      onShowMore={() => setFormsShown((n) => n + DASH_FORMS_PAGE)}
+                      noun="forms"
+                      className="mt-1"
+                    />
                   </div>
                 )}
-              </CardContent>
-            </Card>
-
-            {/* Tips Card */}
-            {forms.length > 0 && forms.length <= 3 && (
-              <Card className="mt-4 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30">
-                <CardContent className="p-4">
-                  <div className="flex items-start gap-3">
-                    <div className="p-2 bg-amber-100 dark:bg-amber-500/20 rounded-lg flex-shrink-0">
-                      <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-500" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-amber-900 dark:text-amber-100">Pro tip</p>
-                      <p className="text-xs text-amber-800 dark:text-amber-200 mt-1">
-                        Set up an automation to do something every time a form is submitted — send a text,
-                        save a record, or notify someone.
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+              </section>
             )}
           </div>
-        </div>}
+
+          {showFormPanels && (
+            <section aria-label="Recent activity" className={cn('min-w-0', activePanel !== 'activity' && 'hidden @min-[900px]/dash:block')}>
+              <div className="mb-2 flex min-h-9 items-center">
+                <h2 className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">Recent activity</h2>
+              </div>
+
+              <Card className="overflow-hidden border-slate-200 dark:border-slate-700 dark:bg-slate-900/60">
+                <CardContent className="p-0 sm:p-0">
+                  {!formsLoading && !formsFailed && !statsLoading && !statsFailed && totalResponses > 0 && (
+                    <ActivitySummary forms={forms} pulses={pulseByForm} totalResponses={totalResponses} />
+                  )}
+                  {formsLoading || statsLoading ? (
+                    <div className="space-y-3 p-4" role="status" aria-busy="true" aria-label="Loading recent activity">
+                      {Array.from({ length: 4 }).map((_, i) => <ListRowSkeleton key={i} />)}
+                    </div>
+                  ) : recentResponses.length === 0 && (statsFailed || formsFailed || totalResponses > 0) ? (
+                    <p className="p-4 text-sm text-slate-600 dark:text-slate-400">Recent submissions are unavailable.</p>
+                  ) : recentResponses.length === 0 ? (
+                    <EmptyState
+                      icon={Inbox}
+                      title="No responses yet"
+                      description="Share a published form to start collecting responses."
+                      action={
+                        forms.length > 0 ? (
+                          <Button variant="outline" size="sm" onClick={() => navigate('/forms')}>
+                            View all forms
+                          </Button>
+                        ) : undefined
+                      }
+                    />
+                  ) : (
+                    <div className="divide-y divide-gray-100 dark:divide-slate-800">
+                      <h3 className="px-4 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Latest submission by form</h3>
+                      {recentResponses.map(response => (
+                        <button
+                          key={response.formId}
+                          onClick={() => navigate(response.id ? `/responses/${response.formId}?open=${encodeURIComponent(response.id)}` : `/responses/${response.formId}`)}
+                          title={`Open latest submission in ${response.formTitle}`}
+                          className="w-full px-4 py-3.5 text-left hover:bg-gray-50 dark:hover:bg-slate-800/50 motion-safe:transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
+                        >
+                          <div className="flex items-start gap-3">
+                            {/* Per-form accent dot — same color = same form, real identity in
+                                place of the old uniform green "Zap" chip. */}
+                            <span
+                              className={cn('mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full', accentDotForForm(response.formId))}
+                              aria-hidden="true"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                                {response.formTitle}
+                              </p>
+                              <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+                                {appOfForm[response.formId] ?? 'New submission'} · <span className="tabular-nums">{formatRelativeTime(response.submittedAt)}</span>
+                              </p>
+                            </div>
+                            <ArrowRight className="h-4 w-4 flex-shrink-0 self-center text-gray-300 dark:text-slate-600 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:transition-opacity" aria-hidden="true" />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {forms.length > 0 && forms.length <= 3 && (
+                <Link to="/flows" className="group mt-3 flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-medium text-slate-600 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-slate-300 dark:hover:bg-slate-800">
+                  <Workflow className="size-4 text-primary-600 dark:text-primary-400" aria-hidden="true" />
+                  Automate form submissions
+                  <ArrowRight className="ml-auto size-4 motion-safe:transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              )}
+            </section>
+          )}
+        </div>
+        {/* Keep recent work together. The optional composer follows it so a late
+            AI readiness check never shifts a row out from under the cursor. */}
+        {storageMode === 'api' && !showGettingStarted && <CreateBand />}
         {showMfaNudge && (
           <aside aria-label="Account security" className="mt-6 grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 border-t border-slate-200 pt-4 dark:border-slate-800 @2xl/dash:flex @2xl/dash:items-center">
             <ShieldCheck className="mt-0.5 size-5 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" />

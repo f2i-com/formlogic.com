@@ -28,7 +28,8 @@ test('workspace tools stay reachable when the sidebar gives way to the phone men
   await signIn(context);
   await page.setViewportSize({ width: 320, height: 680 });
   await page.goto('/forms');
-  const trigger = page.getByRole('button', { name: 'User menu', exact: true });
+  // Wider screens append the account name to the same trigger.
+  const trigger = page.getByRole('button', { name: /^User menu\b/ });
   await trigger.click();
   const panel = page.getByRole('region', { name: 'Workspace and account' });
   const tools = panel.getByRole('navigation', { name: 'More tools' });
@@ -47,6 +48,9 @@ test('workspace tools stay reachable when the sidebar gives way to the phone men
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(page.getByRole('button', { name: 'Toggle theme' })).toBeVisible();
+  const sidebar = page.getByRole('navigation', { name: 'Workspace', exact: true });
+  await expect(sidebar.getByRole('link', { name: 'Marketplace', exact: true })).toHaveAttribute('href', '/packs?tab=browse');
+  await expect(sidebar.getByRole('link', { name: /^Templates\b/ })).toHaveCount(0);
   await trigger.click();
   await expect(panel.getByRole('navigation', { name: 'More tools' })).toHaveCount(0);
   await expect(panel.getByRole('link', { name: 'Settings' })).toBeVisible();

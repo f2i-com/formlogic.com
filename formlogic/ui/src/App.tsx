@@ -271,8 +271,18 @@ function DemoEntry() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 p-6 text-center dark:bg-slate-950">
         <div className="max-w-sm space-y-3">
-          <p className="text-base font-semibold text-gray-900 dark:text-white">Could not start the demo</p>
-          <p className="text-sm text-gray-600 dark:text-slate-400">{failed}</p>
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-white">Could not start the demo</h1>
+          <p role="alert" className="text-sm text-gray-600 dark:text-slate-400">{failed}</p>
+          <p className="text-sm text-gray-600 dark:text-slate-400">
+            You can still add job notes and explore charts in the Field Ops example. Changes stay in this tab.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate('/#sample', { replace: true })}
+            className="block mx-auto cursor-pointer rounded-xl bg-violet-700 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-800"
+          >
+            Try Field Ops
+          </button>
           <button
             type="button"
             onClick={() => navigate('/', { replace: true })}

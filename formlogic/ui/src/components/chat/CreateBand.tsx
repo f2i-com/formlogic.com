@@ -2,11 +2,11 @@
 //
 // "Start with an idea. Build it by hand, with AI, or together." Routed by AI
 // AVAILABILITY, not plan: a resolvable default AI source lands on the creation
-// composer; no usable source lands on the "Build your way" trio. A quiet dismiss
+// composer; no usable source lands on the "Build your way" links. A quiet dismiss
 // persists per browser so confident users keep their compact dashboard.
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Hammer, ImagePlus, Loader2, Map as MapIcon, Plug, Send, Sparkles, X } from 'lucide-react';
+import { ImagePlus, Loader2, Map as MapIcon, Plug, Send, Sparkles, X } from 'lucide-react';
 import { getAiReadiness } from '../../client-runtime/flows/aiDefault';
 import { useUIStore } from '../../stores/uiStore';
 import { toast } from '../../stores/toastStore';
@@ -132,7 +132,7 @@ export function CreateBand() {
   if (mode === 'ai') {
     const canSubmit = prompt.trim() !== '' || pendingImages.length > 0;
     return (
-      <section className="@container/band relative mb-8 overflow-hidden rounded-3xl border border-primary-200/80 bg-gradient-to-br from-primary-50 via-white to-primary-50/40 p-5 shadow-sm shadow-primary-900/[0.03] sm:p-6 dark:border-primary-500/25 dark:from-primary-500/10 dark:via-slate-900 dark:to-slate-900">
+      <section className="@container/band relative mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-700 dark:bg-slate-900/60">
         <div
           className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-primary-200/25 blur-3xl dark:bg-primary-500/10"
           aria-hidden="true"
@@ -153,19 +153,14 @@ export function CreateBand() {
               <Sparkles className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary-700 dark:text-primary-300">
-                Create with AI
-              </p>
-              <h2 className="mt-0.5 text-xl font-semibold tracking-tight text-gray-900 sm:text-2xl dark:text-white">
-                What do you want to create?
-              </h2>
-              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-gray-500 dark:text-slate-400">
-                Describe an idea, process, form, workflow, or app. Add a reference image if it helps — FormLogic will open the chat and start building straight away.
+              <h2 className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">What do you want to create?</h2>
+              <p className="mt-0.5 text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+                Describe a form, workflow or app to start an AI chat. You can attach a reference image.
               </p>
             </div>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-gray-200/90 bg-white/90 p-2 shadow-md shadow-gray-900/[0.04] ring-1 ring-white/80 transition focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-primary-500/15 dark:border-slate-700 dark:bg-slate-900/80 dark:ring-white/[0.03] dark:focus-within:border-primary-500/60">
+          <div className="mt-3 rounded-xl border border-gray-200/90 bg-white/90 p-2 shadow-md shadow-gray-900/[0.04] ring-1 ring-white/80 transition focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-primary-500/15 dark:border-slate-700 dark:bg-slate-900/80 dark:ring-white/[0.03] dark:focus-within:border-primary-500/60">
             {pendingImages.length > 0 && (
               <div className="flex flex-wrap gap-2 px-1 pb-2 pt-1" aria-label="Attached images">
                 {pendingImages.map((src, index) => (
@@ -204,10 +199,10 @@ export function CreateBand() {
                   void addAttachments(files);
                 }
               }}
-              rows={3}
+              rows={2}
               placeholder="e.g. Create a maintenance request app for tenants and property managers…"
               aria-label="Describe what you want to create"
-              className="max-h-36 min-h-[5.25rem] w-full resize-none border-0 bg-transparent px-2.5 py-2 text-sm leading-relaxed text-gray-900 placeholder:text-gray-400 focus:outline-none dark:text-white dark:placeholder:text-slate-500"
+              className="max-h-36 min-h-16 w-full resize-none border-0 bg-transparent px-2.5 py-2 text-sm leading-relaxed text-gray-900 placeholder:text-gray-400 focus:outline-none dark:text-white dark:placeholder:text-slate-500"
             />
 
             <div className="flex flex-col gap-2 border-t border-gray-100 px-1 pt-2 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.06]">
@@ -236,7 +231,7 @@ export function CreateBand() {
                     : <ImagePlus className="h-4 w-4" aria-hidden="true" />}
                   {attaching ? 'Adding…' : 'Add image'}
                 </button>
-                <span className="hidden truncate text-[10px] text-gray-400 md:inline dark:text-slate-500">
+                <span className="hidden truncate text-xs text-gray-600 md:inline dark:text-slate-400">
                   Enter to send · Shift+Enter for a new line
                 </span>
               </div>
@@ -259,7 +254,7 @@ export function CreateBand() {
           </div>
 
           <div className="mt-3 flex flex-col gap-2 @2xl/band:flex-row @2xl/band:items-center">
-            <span className="flex-none text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+            <span className="flex-none text-[11px] font-semibold uppercase tracking-wider text-gray-600 dark:text-slate-400">
               Try a starting point
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -282,59 +277,41 @@ export function CreateBand() {
   }
 
   return (
-    <div className="relative mb-8 rounded-2xl border border-gray-200/80 bg-white p-5 sm:p-6 dark:border-slate-700/60 dark:bg-slate-900">
-      <button
-        type="button"
-        onClick={dismiss}
-        title="Skip for now"
-        aria-label="Skip AI setup for now"
-        className="absolute right-3 top-3 rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-      >
-        <X className="h-4 w-4" />
-      </button>
-      <h2 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">Build your way</h2>
-      <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
-        Connect an AI to create with a copilot, or start manually with the visual builders.
-      </p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+    <aside aria-label="Build your way" className="relative mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900/60 @2xl/dash:pr-12">
+      <div className="flex min-w-0 flex-1 basis-68 items-start gap-3 pr-8 @2xl/dash:pr-0">
+        <Sparkles className="mt-0.5 size-5 flex-none text-primary-600 dark:text-primary-400" aria-hidden="true" />
+        <div>
+          <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Build your way</h2>
+          <p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-slate-400">
+            Use the visual builders or connect AI to help create your next app.
+          </p>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-1">
         <button
           type="button"
           onClick={() => navigate('/connect-ai')}
-          className="rounded-xl border border-primary-300 bg-primary-50/60 p-3.5 text-left hover:border-primary-400 dark:border-primary-500/40 dark:bg-primary-500/10"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary-50 px-3 text-sm font-medium text-primary-700 hover:bg-primary-100 max-sm:min-h-11 dark:bg-primary-500/10 dark:text-primary-300 dark:hover:bg-primary-500/20"
         >
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-white">
-            <Plug className="h-4 w-4 text-primary-600 dark:text-primary-300" /> Connect your AI
-            <span className="rounded bg-primary-100 px-1 py-px text-[9px] font-semibold uppercase tracking-wide text-primary-700 dark:bg-primary-500/20 dark:text-primary-300">Recommended</span>
-          </p>
-          <p className="mt-1 text-xs leading-snug text-gray-500 dark:text-slate-400">
-            A web provider, OAIY Desktop, or an external assistant through MCP.
-          </p>
-        </button>
-        <button
-          type="button"
-          onClick={dismiss}
-          className="rounded-xl border border-gray-200 p-3.5 text-left hover:border-primary-300 dark:border-slate-700"
-        >
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-white">
-            <Hammer className="h-4 w-4 text-gray-500 dark:text-slate-400" /> Build manually
-          </p>
-          <p className="mt-1 text-xs leading-snug text-gray-500 dark:text-slate-400">
-            Start with a form, app, diagram, or flow using the visual builders below.
-          </p>
+          <Plug className="size-4" aria-hidden="true" /> Connect your AI
         </button>
         <button
           type="button"
           onClick={() => navigate('/packs')}
-          className="rounded-xl border border-gray-200 p-3.5 text-left hover:border-primary-300 dark:border-slate-700"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-gray-700 hover:bg-gray-100 max-sm:min-h-11 dark:text-slate-300 dark:hover:bg-slate-800"
         >
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-white">
-            <MapIcon className="h-4 w-4 text-gray-500 dark:text-slate-400" /> Explore examples
-          </p>
-          <p className="mt-1 text-xs leading-snug text-gray-500 dark:text-slate-400">
-            See working apps and packs — how an idea becomes a project.
-          </p>
+          <MapIcon className="size-4" aria-hidden="true" /> Explore examples
         </button>
       </div>
-    </div>
+      <button
+        type="button"
+        onClick={dismiss}
+        title="Skip AI setup for now"
+        aria-label="Skip AI setup for now"
+        className="absolute right-1 top-2 grid size-11 place-items-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200 @3xl/dash:top-1/2 @3xl/dash:-translate-y-1/2"
+      >
+        <X className="size-4" aria-hidden="true" />
+      </button>
+    </aside>
   );
 }

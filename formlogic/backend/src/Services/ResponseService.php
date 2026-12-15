@@ -4010,6 +4010,43 @@ class ResponseService
         }
     }
 
+    /** Aggregate only the fields shown on Home. Keep native table counts on the same path as analytics. */
+    public function getFormActivity(string $formId, mixed $offset): array
+    {
+        $count = $this->getResponseCount($formId);
+        $lastAt = null;
+        $days = [];
+        if ($count > 0 && $this->sqlite->formDatabaseExists($formId)) {
+            $db = $this->sqlite->getFormDatabase($formId);
+            $lastAt = $db->query('SELECT MAX(submitted_at) FROM responses')->fetchColumn() ?: null;
+            $days = $this->responseDays($db, $offset);
+        }
+        return ['totalResponses' => $count, 'lastResponseAt' => $lastAt, 'responsesByDate' => $days];
+    }
+
+    /** @return list<array{date: string, count: int}> */
+    private function responseDays(PDO $db, mixed $offset): array
+    {
+        // The caller sends minutes ahead of UTC. Shift both the boundary and the buckets
+        // to the same local day, including the first hours of the oldest day on the chart.
+        $minutes = is_numeric($offset) ? (int) $offset : 0;
+        $modifier = sprintf('%+d minutes', abs($minutes) <= 840 ? $minutes : 0);
+        $stmt = $db->prepare("
+            SELECT date(submitted_at, :tzOffset) AS date, COUNT(*) AS count
+            FROM responses
+            WHERE date(submitted_at, :tzOffset) >= date('now', :tzOffset, '-30 days')
+            GROUP BY date(submitted_at, :tzOffset)
+            ORDER BY date ASC
+        ");
+        $stmt->bindValue(':tzOffset', $modifier, PDO::PARAM_STR);
+        $stmt->execute();
+        $days = [];
+        while ($row = $stmt->fetch()) {
+            $days[] = ['date' => $row['date'], 'count' => (int) $row['count']];
+        }
+        return $days;
+    }
+
     /**
      * Get form analytics
      */
@@ -4074,28 +4111,6 @@ class ResponseService
                 $this->logger->warning('Analytics avgTime calculation error', ['formId' => $formId, 'exception' => $e->getMessage()]);
             }
 
-            // Responses by date (last 30 days), bucketed by the CALLER'S local calendar day.
-            //
-            // tzOffsetMinutes = minutes AHEAD of UTC for the caller's local timezone
-            // (e.g. Australia AEST/UTC+10 = +600, US Eastern EST/UTC-5 = -300). NOTE the sign:
-            // this is the OPPOSITE convention from JavaScript's Date.prototype.getTimezoneOffset(),
-            // which returns minutes BEHIND UTC — callers must negate that value before sending it.
-            //
-            // Validated/clamped here (never trust raw input): must be numeric and within
-            // -840..840 (±14h, covers every real-world UTC offset). Missing, non-numeric, or
-            // out-of-range values default to 0 (UTC) — i.e. byte-identical to the pre-fix behavior
-            // for every existing caller that doesn't send this parameter.
-            $tzOffsetMinutesRaw = $options['tzOffsetMinutes'] ?? null;
-            $tzOffsetMinutes = is_numeric($tzOffsetMinutesRaw) ? (int)$tzOffsetMinutesRaw : 0;
-            if ($tzOffsetMinutes < -840 || $tzOffsetMinutes > 840) {
-                $tzOffsetMinutes = 0;
-            }
-            // Built server-side from the validated integer ONLY — never accept a raw SQLite
-            // modifier string from the caller. sprintf('%+d', ...) always emits an explicit sign,
-            // so 0 becomes '+0 minutes', a harmless no-op. Still passed as a BOUND parameter
-            // (not concatenated into the SQL) for consistency with every other bound value here.
-            $tzModifier = sprintf('%+d minutes', $tzOffsetMinutes);
-
             // The exact most-recent submission time (UTC, full precision). responsesByDate
             // is DAY-granular, so consumers ranking forms by "last activity" (the dashboard)
             // were comparing midnight-of-day against full-precision edit timestamps and
@@ -4109,30 +4124,8 @@ class ResponseService
 
             $responsesByDate = [];
             try {
-                // The WHERE window must compare LOCAL calendar dates on both sides, not a raw
-                // UTC column against a tz-shifted-then-truncated threshold — otherwise the two
-                // are in inconsistent frames and the boundary is off by exactly the tz offset
-                // (confirmed: e.g. UTC+10 silently drops the first 10 local hours of the window;
-                // UTC-5 silently includes 5 extra stale hours). So `submitted_at` is shifted by
-                // the same modifier in the WHERE clause too, matching the GROUP BY bucket exactly.
-                $stmt = $db->prepare("
-                    SELECT date(submitted_at, :tzOffset) as date, COUNT(*) as count
-                    FROM responses
-                    WHERE date(submitted_at, :tzOffset) >= date('now', :tzOffset, '-30 days')
-                    GROUP BY date(submitted_at, :tzOffset)
-                    ORDER BY date ASC
-                ");
-                $stmt->bindValue(':tzOffset', $tzModifier, PDO::PARAM_STR);
-                $stmt->execute();
-
-                while ($row = $stmt->fetch()) {
-                    $responsesByDate[] = [
-                        'date' => $row['date'],
-                        'count' => (int)$row['count'],
-                    ];
-                }
+                $responsesByDate = $this->responseDays($db, $options['tzOffsetMinutes'] ?? null);
             } catch (\Exception $e) {
-                // Log but continue - responsesByDate will remain empty
                 $this->logger->warning('Analytics responsesByDate error', ['formId' => $formId, 'exception' => $e->getMessage()]);
             }
 

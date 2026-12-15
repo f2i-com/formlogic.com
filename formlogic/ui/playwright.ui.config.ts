@@ -1,0 +1,32 @@
+import { defineConfig } from '@playwright/test';
+
+// Run the responsive UI checks against a fresh copy of the production SPA.
+// The full-stack suite still runs these specs with the rest of e2e/ on release.
+const baseURL = 'http://127.0.0.1:4173';
+
+export default defineConfig({
+  testDir: './e2e',
+  testMatch: [
+    'landing-responsive.spec.ts',
+    'guide-voice.spec.ts',
+    'auth-responsive.spec.ts',
+    'form-creation-project.spec.ts',
+    'workspace-redesign.spec.ts',
+    'packs-dashboard.spec.ts',
+  ],
+  webServer: {
+    command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+    url: baseURL,
+    env: { VITE_API_PROXY_TARGET: 'off' },
+  },
+  use: {
+    baseURL,
+    browserName: 'chromium',
+    serviceWorkers: 'block',
+    screenshot: 'only-on-failure',
+    trace: 'retain-on-failure',
+  },
+  reporter: 'list',
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
+});

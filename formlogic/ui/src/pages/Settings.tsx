@@ -778,12 +778,12 @@ export function Settings() {
                 <div>
                   <p className="text-sm font-medium text-gray-700 dark:text-slate-300">Accent color</p>
                   <p className={cn('mt-0.5', HELP)}>
-                    Default adapts automatically — Indigo in light mode, Lime in dark mode.
+                    The default accent is indigo in light mode and lavender in dark mode.
                   </p>
                   <div className="mt-2 grid grid-cols-4 gap-2 @md:grid-cols-7">
                     {[
                       // Swatches show the colour they offer, whatever the accent is now: these two name indigo.
-                      { id: 'default', color: 'bg-gradient-to-br from-indigo-500 to-lime-400', label: 'Default', check: 'text-gray-900' },
+                      { id: 'default', color: 'bg-gradient-to-br from-indigo-600 to-[#a58fff]', label: 'Default', check: 'text-white' },
                       { id: 'indigo', color: 'bg-indigo-500', label: 'Indigo', check: 'text-white' },
                       { id: 'lime', color: 'bg-lime-500', label: 'Lime', check: 'text-gray-900' },
                       { id: 'rose', color: 'bg-rose-500', label: 'Rose', check: 'text-white' },

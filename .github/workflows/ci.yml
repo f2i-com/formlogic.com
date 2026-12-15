@@ -216,6 +216,9 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:zipp-sharing
 
+      - name: Desktop and mobile UI (Home, apps, forms, marketplace, landing page and voice guide)
+        run: npm run test:ui
+
       # Rough bundle budget: reports the initial (critical-path) JS payload and fails only on an
       # egregious regression. Heavy Monaco/ZIPP engine chunks are lazy and excluded.
       - name: Bundle budget (initial payload)
@@ -247,7 +250,7 @@ jobs:
       # generated lock, its provenance, and the parity legs tied to one ZIPP release.
       - name: Engine sourcing script tests
         working-directory: ${{ github.workspace }}
-        run: node --test scripts/fetch-softn-release.test.mjs scripts/softn-knowledge.test.mjs scripts/prepare-hosted-runtime.test.mjs scripts/engine-provenance-guard.test.mjs scripts/ecosystem-manifest.test.mjs scripts/sync-zipp-from-softn.test.mjs scripts/release-runtime.test.mjs scripts/zipp-source.test.mjs scripts/runtime-provenance.test.mjs scripts/check-expression-parity.test.mjs scripts/prepare-sandbox-runtime.test.mjs scripts/fetch-oaiy-cli.test.mjs scripts/package-oaiy-plugin.test.mjs
+        run: node --test scripts/fetch-bot-release.test.mjs scripts/fetch-softn-release.test.mjs scripts/softn-knowledge.test.mjs scripts/prepare-hosted-runtime.test.mjs scripts/engine-provenance-guard.test.mjs scripts/ecosystem-manifest.test.mjs scripts/sync-zipp-from-softn.test.mjs scripts/release-runtime.test.mjs scripts/zipp-source.test.mjs scripts/runtime-provenance.test.mjs scripts/check-expression-parity.test.mjs scripts/prepare-sandbox-runtime.test.mjs scripts/fetch-oaiy-cli.test.mjs scripts/package-oaiy-plugin.test.mjs
 
       # The build's prebuild step syncs prelude.js into the backend and regenerates the served
       # leaf-script profile; if either produced a diff, the committed backend copy was stale

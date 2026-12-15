@@ -1,17 +1,18 @@
 {
   "name": "formlogic",
   "private": true,
-  "version": "0.1.51",
+  "version": "0.1.52",
   "type": "module",
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
+    "predev": "node ../../scripts/fetch-bot-release.mjs",
     "dev": "vite",
     "capture:dashboard-preview": "node scripts/capture-dashboard-preview.mjs",
     "sync:prelude": "node scripts/sync-prelude.mjs",
     "build:script-profile": "node scripts/build-script-profile.mjs",
-    "prebuild": "node scripts/sync-prelude.mjs && node scripts/build-script-profile.mjs && node scripts/check-hosted-runtime.mjs && node scripts/check-app-editors.mjs && node scripts/clean-dist.mjs",
+    "prebuild": "node scripts/sync-prelude.mjs && node scripts/build-script-profile.mjs && node scripts/check-hosted-runtime.mjs && node scripts/check-app-editors.mjs && node ../../scripts/fetch-bot-release.mjs && node scripts/clean-dist.mjs",
     "build": "tsc -b && vite build && node scripts/precompress-engine.mjs && node scripts/publish-zipp.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -21,6 +22,7 @@
     "typecheck:test": "tsc -p tsconfig.test.json",
     "test:unit": "vitest",
     "test:e2e": "playwright test",
+    "test:ui": "playwright test --config playwright.ui.config.ts",
     "test:zipp-sharing": "node scripts/check-zipp-sharing.mjs",
     "test:tooling": "node scripts/check-tooling.mjs",
     "test:hosted-runtime": "node --test scripts/hosted-runtime-artifact.test.mjs scripts/check-app-editors.test.mjs scripts/publish-zipp.test.mjs",

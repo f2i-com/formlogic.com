@@ -2727,6 +2727,8 @@ $app->get('/api/files/{formId}/{fileId}/{filename}', function ($request, $respon
 })->add($authOptional);
 
 // Analytics routes (protected)
+$app->get('/api/dashboard/activity', [ResponseController::class, 'dashboardActivity'])->add($authRequired);
+
 $app->get('/api/forms/{formId}/analytics', function ($request, $response) use ($container, $getArgs) {
     return $container->get(ResponseController::class)->analytics($request, $response, $getArgs($request));
 })->add($authRequired);
