@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use chrono::{DateTime, SecondsFormat, Utc};
+use jiff::{SignedDuration, Timestamp};
 use oaiy_crypto::x25519::SecretKey;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -128,44 +128,27 @@ fn within_limit(mut sources: Vec<Source>, outcome: &mut Outcome) -> Vec<Source> 
     sources
 }
 
-/// Whether the schedule should run now.
-pub fn due(enabled: bool, every_hours: u32, last: Option<&Value>, now: DateTime<Utc>) -> bool {
-    if !enabled {
-        return false;
-    }
-    let Some(last) = last else { return true };
-    let at = last.get("at").and_then(Value::as_str).and_then(|at| DateTime::parse_from_rfc3339(at).ok());
-    let Some(at) = at else { return true };
+/// The scheduler and the time shown on the backups page use the same deadline.
+fn due_at(every_hours: u32, last: Option<&Value>, now: Timestamp) -> Timestamp {
+    let Some(last) = last else { return now };
+    let at = last.get("at").and_then(Value::as_str).and_then(|at| at.parse::<Timestamp>().ok());
+    let Some(at) = at else { return now };
     // A time ahead of now is a clock that was put right: don't wait for it to come round.
-    if at.with_timezone(&Utc) > now {
-        return true;
+    if at > now {
+        return now;
     }
     let wait = if last.get("stopped").is_some_and(|stopped| !stopped.is_null()) { RETRY_HOURS } else { i64::from(every_hours) };
-    now.signed_duration_since(at.with_timezone(&Utc)) >= chrono::Duration::hours(wait)
+    at.checked_add(SignedDuration::from_hours(wait)).unwrap_or(Timestamp::MAX)
+}
+
+/// Whether the schedule should run now.
+pub fn due(enabled: bool, every_hours: u32, last: Option<&Value>, now: Timestamp) -> bool {
+    enabled && due_at(every_hours, last, now) <= now
 }
 
 /// When the next scheduled run is expected (RFC 3339 UTC), or `None` when scheduling is off.
-pub fn next_scheduled_at(enabled: bool, every_hours: u32, last: Option<&Value>, now: DateTime<Utc>) -> Option<String> {
-    if !enabled {
-        return None;
-    }
-    let due_at = match last.and_then(|v| v.get("at")).and_then(Value::as_str).and_then(|at| DateTime::parse_from_rfc3339(at).ok()) {
-        Some(at) => {
-            let at_utc = at.with_timezone(&Utc);
-            if at_utc > now {
-                now
-            } else {
-                let wait = if last.is_some_and(|v| v.get("stopped").is_some_and(|s| !s.is_null())) {
-                    RETRY_HOURS
-                } else {
-                    i64::from(every_hours)
-                };
-                (at_utc + chrono::Duration::hours(wait)).max(now)
-            }
-        }
-        None => now,
-    };
-    Some(due_at.to_rfc3339_opts(SecondsFormat::Secs, true))
+pub fn next_scheduled_at(enabled: bool, every_hours: u32, last: Option<&Value>, now: Timestamp) -> Option<String> {
+    enabled.then(|| format!("{:.0}", due_at(every_hours, last, now).max(now)))
 }
 
 struct Hashing(Sha256);
@@ -211,6 +194,11 @@ pub fn open_to(store: &Store, sealed: &Path, destination: &Path, key: &SecretKey
     result
 }
 
+/// Filenames use UTC with three digits for milliseconds, so existing backups still sort correctly.
+fn backup_stamp(at: Timestamp) -> String {
+    at.strftime("%Y%m%dT%H%M%S%3fZ").to_string()
+}
+
 /// One source: asked for, fetched, checked and filed. Only a checked file is filed. `keep` is how
 /// many the schedule keeps, for a run the schedule started.
 fn one(account: &Account, identity: &NodeIdentity, key: &SecretKey, store: &Store, source: &Source, keep: Option<u32>) -> Result<LocalBackup, Refusal> {
@@ -224,7 +212,7 @@ fn one(account: &Account, identity: &NodeIdentity, key: &SecretKey, store: &Stor
         if Some(sha256.as_str()) != header.get("zipSha256").and_then(Value::as_str) {
             return Err(Refusal::Failed("The backup that arrived is not the one FormLogic made.".to_string()));
         }
-        let now = Utc::now();
+        let now = Timestamp::now();
         let about = About {
             scope: &scope,
             server: &account.base_url,
@@ -236,7 +224,7 @@ fn one(account: &Account, identity: &NodeIdentity, key: &SecretKey, store: &Stor
             key_id: &key_id,
             scheduled: keep.is_some(),
         };
-        store.keep(&staged, &about, &now.format("%Y%m%dT%H%M%S%3fZ").to_string(), &now.to_rfc3339_opts(SecondsFormat::Secs, true)).map_err(Refusal::Failed)
+        store.keep(&staged, &about, &backup_stamp(now), &format!("{now:.0}")).map_err(Refusal::Failed)
     })();
     let _ = std::fs::remove_file(&staged);
     client::discard(account, &backup_id);
@@ -265,7 +253,7 @@ fn kept_by(started: Started, store: &Store) -> Option<u32> {
 pub fn back_up(data: &Path, only: Option<Vec<Source>>, pace: Duration, started: Started, progress: &dyn Fn(&str)) -> Result<Outcome, String> {
     let _one = OneRun::claim().ok_or("A backup is already running.")?;
     let store = Store::open(data);
-    let mut outcome = Outcome { at: Utc::now().to_rfc3339_opts(SecondsFormat::Secs, true), saved: 0, failed: Vec::new(), failed_total: 0, stopped: None };
+    let mut outcome = Outcome { at: format!("{:.0}", Timestamp::now()), saved: 0, failed: Vec::new(), failed_total: 0, stopped: None };
     // Whatever stops it is said on the page: a run that left no word would be tried again a minute later.
     if let Err(words) = run_sources(data, &store, only, pace, started, &mut outcome, progress) {
         outcome.stopped = Some(words);
@@ -351,7 +339,7 @@ pub fn spawn(data: PathBuf) {
             let settings = store.settings();
             let waiting = not_before.is_some_and(|until| std::time::Instant::now() < until);
             let linked = matches!(link::load(&data), Ok(Some(_)));
-            if waiting || !keys::exists(&store.key_folder()) || !linked || !due(settings.enabled, settings.every_hours, store.schedule_outcome().as_ref(), Utc::now()) {
+            if waiting || !keys::exists(&store.key_folder()) || !linked || !due(settings.enabled, settings.every_hours, store.schedule_outcome().as_ref(), Timestamp::now()) {
                 continue;
             }
             match back_up(&data, None, PACE, Started::BySchedule, &|_| {}) {
@@ -365,10 +353,22 @@ pub fn spawn(data: PathBuf) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use chrono::TimeZone;
 
-    fn at(hour: u32) -> DateTime<Utc> {
-        Utc.with_ymd_and_hms(2026, 10, 31, hour, 0, 0).unwrap()
+    fn at(hour: u32) -> Timestamp {
+        format!("2026-10-31T{hour:02}:00:00Z").parse().unwrap()
+    }
+
+    #[test]
+    fn backup_filenames_keep_three_utc_millisecond_digits() {
+        assert_eq!(backup_stamp(at(0)), "20261031T000000000Z");
+        assert_eq!(backup_stamp("2026-11-01T04:05:06.007999+11:00".parse().unwrap()), "20261031T170506007Z");
+    }
+
+    #[test]
+    fn the_schedule_honours_offsets_and_fractional_seconds() {
+        let last = json!({"at": "2026-10-31T11:00:00.500+11:00"});
+        assert!(!due(true, 12, Some(&last), at(12)));
+        assert!(due(true, 12, Some(&last), "2026-10-31T12:00:00.500Z".parse().unwrap()));
     }
 
     #[test]
@@ -393,7 +393,7 @@ mod tests {
     #[test]
     fn a_run_that_could_not_start_tries_again_soon() {
         let last = json!({"at": "2026-10-31T00:00:00Z", "stopped": "Connect again"});
-        assert!(!due(true, 24, Some(&last), Utc.with_ymd_and_hms(2026, 10, 31, 0, 30, 0).unwrap()));
+        assert!(!due(true, 24, Some(&last), "2026-10-31T00:30:00Z".parse().unwrap()));
         assert!(due(true, 24, Some(&last), at(1)));
     }
 

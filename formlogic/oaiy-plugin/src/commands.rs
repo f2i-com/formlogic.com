@@ -344,7 +344,7 @@ impl App {
         let offset = number(payload, "offset").unwrap_or(0) as usize;
         let page: Vec<&LocalBackup> = all.iter().skip(offset).take(page_size(payload)).collect();
         let settings = store.settings();
-        let next_scheduled = run::next_scheduled_at(settings.enabled, settings.every_hours, store.schedule_outcome().as_ref(), chrono::Utc::now());
+        let next_scheduled = run::next_scheduled_at(settings.enabled, settings.every_hours, store.schedule_outcome().as_ref(), jiff::Timestamp::now());
         // A path, which is why this command is journalled and status.get says nothing of it.
         let folder = store.chosen_folder().map(|folder| folder.to_string_lossy().into_owned());
         json!({

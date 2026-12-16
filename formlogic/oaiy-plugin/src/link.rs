@@ -318,7 +318,7 @@ fn account_from(server: &str, sent: Result<ureq::Response, ureq::Error>) -> Resu
         api_key_id,
         account_id,
         account_email: text("account_email").unwrap_or_default(),
-        linked_at: chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
+        linked_at: format!("{:.0}", jiff::Timestamp::now()),
     })
 }
 
