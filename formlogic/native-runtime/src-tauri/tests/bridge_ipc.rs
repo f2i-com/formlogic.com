@@ -25,8 +25,9 @@ const SHELL_PAGE: &str = if cfg!(any(windows, target_os = "android")) {
     "tauri://localhost/index.html"
 };
 
-const EVERY_COMMAND: [&str; 12] = [
+const EVERY_COMMAND: [&str; 13] = [
     "runtime_info",
+    "runtime_open_external",
     "runtime_ready",
     "connector_list",
     "connector_status",
@@ -147,6 +148,21 @@ fn a_hosted_app_on_an_approved_origin_reaches_the_bridge() {
     assert_eq!(failed["failed"], 1);
     let acked = runtime.call(PLATFORM_APP, "sync_ack", json!({ "ids": [id] })).unwrap();
     assert_eq!(acked["acked"], 1);
+}
+
+#[test]
+fn external_links_require_a_verified_app_and_a_web_url() {
+    let runtime = Runtime::open("external");
+    let open = |page: &str, url: &str| runtime.call(page, "runtime_open_external", json!({ "url": url }));
+    // Use only invalid destinations so this test never needs an OS browser.
+    assert_eq!(code(&open(SHELL_PAGE, "file:///example").unwrap_err()), "origin_denied");
+    assert_eq!(code(&open(PLATFORM_APP, "file:///example").unwrap_err()), "origin_denied");
+    test_support::mark_verified(&runtime.app, "https://formlogic.com", "demo", "app-demo", &[]);
+    for url in ["file:///example", "formlogic://home", "https://user@example.org", "http://tauri.localhost"] {
+        let error = open(PLATFORM_APP, url).unwrap_err();
+        assert_eq!(code(&error), "command_failed");
+        assert!(error.contains("Only valid http"), "{error}");
+    }
 }
 
 #[test]

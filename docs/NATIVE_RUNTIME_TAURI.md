@@ -14,14 +14,20 @@ cd formlogic/native-runtime
 npm install
 npm run tauri dev      # dev: launches the window against the Vite dev server
 npm run tauri build    # release: produces installers under src-tauri/target/release/bundle/
-cd src-tauri && cargo test   # headless connector unit tests
+cd src-tauri && cargo test --locked   # headless connector and IPC tests
 ```
 
-Requirements: Rust (cargo) + a WebView (WebView2 on Windows 11, WebKitGTK on Linux, WKWebView on
+The native runtime requires Rust 1.94.0 or newer. Run `rustup target add` from
+`formlogic/native-runtime` so Android targets use the pinned toolchain.
+You also need a WebView (WebView2 on Windows 11, WebKitGTK on Linux, WKWebView on
 macOS). Verified on Windows 11: MSI + NSIS installers build; the app runs and the bridge round-trips
 `connector_request → mock vehicle → telemetry`.
 
 ## Android
+
+The HTTP client uses native TLS. For each Android target, supply matching OpenSSL headers and
+libraries built for that ABI. For example, set `AARCH64_LINUX_ANDROID_OPENSSL_INCLUDE_DIR` and
+`AARCH64_LINUX_ANDROID_OPENSSL_LIB_DIR` for ARM64. The host's desktop libraries cannot be used.
 
 ```bash
 # env: ANDROID_HOME, NDK_HOME (e.g. $ANDROID_HOME/ndk/27.x), JAVA_HOME=JDK 17-21 (Android Studio JBR works)
@@ -164,6 +170,11 @@ from ~120 MB → ~19 MB so it fits the emulator.
 Matches the TS `FormLogicNativeBridge` type in `connectors/connectorTypes.ts`, consumed by
 `nativeConnectorClient.ts` (connectors) and `nativeOfflineQueue.ts` (sync). `ack`/`fail` are optional
 so a web caller feature-detects them (older runtimes predate them).
+
+Only a verified app can call `runtime.openExternal(url)`. The bridge opens HTTP and HTTPS
+links in the system browser, at most once per second. It rejects shell addresses, embedded
+credentials, control characters, file paths and custom schemes. The bundled shell has no
+general-purpose opener permission.
 
 ## Offline sync queue — flush / ack / fail contract
 

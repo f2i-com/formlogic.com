@@ -40,7 +40,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 use sync_queue::{Partition, PartitionedSyncQueue, QueueError, SyncItem};
-use tauri::utils::acl::RemoteUrlPattern;
+use tauri::utils::url::UrlPattern;
 use tauri::{window::Color, Manager, Url};
 use tauri_plugin_deep_link::DeepLinkExt;
 use trust::PinnedKeys;
@@ -810,7 +810,7 @@ fn remote_urls(capability: &str) -> Vec<String> {
         .collect()
 }
 
-fn url_patterns(capabilities: &[&str]) -> Vec<RemoteUrlPattern> {
+fn url_patterns(capabilities: &[&str]) -> Vec<UrlPattern> {
     capabilities
         .iter()
         .flat_map(|c| remote_urls(c))
@@ -819,8 +819,8 @@ fn url_patterns(capabilities: &[&str]) -> Vec<RemoteUrlPattern> {
 }
 
 /// The URL patterns whose pages Tauri lets call the bridge in this build.
-fn bridge_url_patterns() -> &'static [RemoteUrlPattern] {
-    static PATTERNS: OnceLock<Vec<RemoteUrlPattern>> = OnceLock::new();
+fn bridge_url_patterns() -> &'static [UrlPattern] {
+    static PATTERNS: OnceLock<Vec<UrlPattern>> = OnceLock::new();
     PATTERNS.get_or_init(|| {
         #[allow(unused_mut)]
         let mut files = vec![RELEASE_CAPABILITY];
@@ -1314,12 +1314,10 @@ static LAST_OPEN_EXTERNAL: Mutex<Option<Instant>> = Mutex::new(None);
 /// origin; atomically rate-limited to 1/sec via monotonic clock).
 #[tauri::command]
 fn runtime_open_external<R: tauri::Runtime>(
-    app: tauri::AppHandle<R>,
     webview: tauri::Webview<R>,
     verified: tauri::State<'_, VerifiedOrigins>,
     url: String,
 ) -> Result<(), String> {
-    use tauri_plugin_opener::OpenerExt as _;
     let _ = require_caps(&webview, &verified)?;
     let normalized = normalize_openable(&url).ok_or_else(|| {
         conn_err(
@@ -1338,8 +1336,7 @@ fn runtime_open_external<R: tauri::Runtime>(
         }
         *last = Some(now);
     }
-    app.opener()
-        .open_url(normalized, None::<&str>)
+    webbrowser::open(&normalized)
         .map_err(|e| conn_err(CODE_COMMAND_FAILED, format!("Could not open URL: {e}")))
 }
 
@@ -1498,7 +1495,6 @@ fn dispatch_deep_link_urls<R: tauri::Runtime>(
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
