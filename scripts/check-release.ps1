@@ -10,8 +10,8 @@
 #   powershell -File scripts/check-release.ps1 -NativeRuntime  # + native-runtime clippy/check/build
 #   powershell -File scripts/check-release.ps1 -DistSmoke      # + package + boot the zip (FL-30)
 #   powershell -File scripts/check-release.ps1 -Fmt            # + cargo fmt --check, both Rust roots (FL-31)
-#   powershell -File scripts/check-release.ps1 -RustAudit      # + cargo audit for the native runtime and backend sandbox host
-#   powershell -File scripts/check-release.ps1 -Msrv           # + compile with the pinned 1.90 MSRV (FL-31)
+#   powershell -File scripts/check-release.ps1 -RustAudit      # + audit native runtime, backup plugin and sandbox host
+#   powershell -File scripts/check-release.ps1 -Msrv           # + compile with the native runtime's minimum Rust version (FL-31)
 #   powershell -File scripts/check-release.ps1 -Android        # + native-runtime Android target check (FL-31)
 #
 # Requires: PHP + composer deps installed (backend/vendor), Node deps
@@ -144,13 +144,18 @@ if ($RustAudit) {
     Write-Host "(skipped: cargo audit — pass -RustAudit to include; requires cargo-audit installed)" -ForegroundColor Yellow
 }
 if ($Msrv) {
-    # rust-version = "1.90" is pinned in the native-runtime Cargo.toml; compiling
-    # WITH that toolchain is what actually detects an accidental MSRV increase.
-    Invoke-Gate 'native-runtime: MSRV check (cargo +1.90.0)' (Join-Path $repo 'formlogic/native-runtime/src-tauri') {
-        cargo +1.90.0 check
+    # Check the minimum declared in Cargo.toml, even if the developer uses a newer toolchain.
+    Invoke-Gate 'native-runtime: MSRV check' (Join-Path $repo 'formlogic/native-runtime/src-tauri') {
+        $manifest = Get-Content -LiteralPath Cargo.toml -Raw
+        if ($manifest -notmatch '(?m)^rust-version\s*=\s*"(\d+\.\d+(?:\.\d+)?)"') {
+            throw 'Missing native-runtime rust-version in Cargo.toml'
+        }
+        $minimum = $Matches[1]
+        if ($minimum.Split('.').Count -eq 2) { $minimum += '.0' }
+        cargo "+$minimum" check --locked
     }
 } else {
-    Write-Host "(skipped: MSRV compile — pass -Msrv to include; requires 'rustup toolchain install 1.90.0')" -ForegroundColor Yellow
+    Write-Host "(skipped: MSRV compile — pass -Msrv to include)" -ForegroundColor Yellow
 }
 if ($Android) {
     Invoke-Gate 'native-runtime: Android target check' (Join-Path $repo 'formlogic/native-runtime/src-tauri') {

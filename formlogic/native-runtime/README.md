@@ -122,10 +122,10 @@ src-tauri/
 
 ## Prerequisites
 
-- **Rust** (`cargo`) + `rustup`
+- **Rust 1.94.0** or newer. Run commands from this directory so `rustup` selects the project's pinned toolchain.
 - Desktop: a system WebView — WebView2 (Windows 11), WebKitGTK (Linux), WKWebView (macOS)
-- Android: `ANDROID_HOME`, an NDK (r26/r27), a JDK 17–21 (the Android Studio JBR works), and the
-  Rust Android targets:
+- Android builds need `ANDROID_HOME`, an NDK (r26/r27), a JDK 17–21 (the Android Studio JBR works),
+  [OpenSSL for each target ABI](../../docs/NATIVE_RUNTIME_TAURI.md#android) and the Rust Android targets.
   `rustup target add aarch64-linux-android x86_64-linux-android armv7-linux-androideabi i686-linux-android`
 
 ## Develop
@@ -133,7 +133,7 @@ src-tauri/
 ```bash
 npm install
 npm run tauri dev          # launches the desktop window against the Vite dev server
-cd src-tauri && cargo test # headless unit tests + the IPC tests on Tauri's mock runtime
+cd src-tauri && cargo test --locked # headless unit tests + IPC tests on Tauri's mock runtime
 ```
 
 A debug build (`tauri dev`) lets the local development servers `http://formlogic.local` and
@@ -193,8 +193,7 @@ release `.so` + package `assemble<Abi>Release`, then verify with
 - **Device connector**: returns real phone data in the runtime (device info, network, battery, …)
   via the `/device-check` page.
 - **Loading**: navy FL splash → FL spinner → app, no white flash and no shell flash.
-- `cargo test` (59 unit tests and 1 ignored live test, plus 10 IPC tests on Tauri's mock runtime;
-  one more unit test on unix, for the key file's mode): connector telemetry shape + command routing
+- `cargo test --locked` covers external link permissions on Tauri's mock runtime, connector telemetry shape + command routing
   + **typed connector errors**; **partitioned sync queue** (cross-app isolation incl.
   steal-ack/steal-fail, encryption at rest, fail-closed persistence rollback, item/byte quotas,
   corruption quarantine, legacy adoption, restart survival, poison-item cap, the account an item was

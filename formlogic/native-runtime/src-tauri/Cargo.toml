@@ -4,9 +4,8 @@ version = "0.1.0"
 description = "A Tauri App"
 authors = ["you"]
 edition = "2021"
-# MSRV pin (audit FL-31) — kept in lock-step with formlogic/desktop/src-tauri.
-# 1.90 because Tauri 2.12 and its plugins declare it (no locked crate declares more).
-rust-version = "1.90"
+# Tauri 2.13 uses the patched GTK stack. Its dialog and filesystem plugins require Rust 1.94.
+rust-version = "1.94"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -18,14 +17,15 @@ name = "native_runtime_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = { version = "2", features = [] }
+tauri-build = { version = "2.8.1", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
-tauri-plugin-opener = "2"
+tauri = { version = "2.13.1", features = [] }
+# The bridge only launches HTTP(S) links. Keep file and custom-protocol handlers out of scope.
+webbrowser = { version = "1.2.8", features = ["hardened"] }
 tauri-plugin-deep-link = "2"
 # NATIVE-SEC-001: explicit user consent for trust-on-first-use signing-key pinning.
-tauri-plugin-dialog = "2"
+tauri-plugin-dialog = "2.9.0"
 serde = { version = "1", features = ["derive"] }
 # preserve_order: canonical-JSON signature verification (#12) must keep manifest key order
 # byte-for-byte with PHP SigningService::canonical (json_encode preserves array order).
@@ -45,5 +45,5 @@ sha2 = "0.11"
 [dev-dependencies]
 # The mock runtime: the tests call the bridge commands through Tauri's own IPC allowlist
 # (capabilities/ and permissions/) as pages on different origins.
-tauri = { version = "2", features = ["test"] }
+tauri = { version = "2.13.1", features = ["test"] }
 
