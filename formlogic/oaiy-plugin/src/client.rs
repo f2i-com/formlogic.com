@@ -128,7 +128,7 @@ fn unreachable(failure: &ureq::Transport) -> Refusal {
 
 /// The moment a request is signed, in the form FormLogic parses.
 fn now() -> String {
-    chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string()
+    format!("{:.0}", jiff::Timestamp::now())
 }
 
 /// What the node signs to ask for one app or form to be sealed to `recipient`.
