@@ -36,7 +36,11 @@ beforeEach(() => {
   document.body.append(container);
   root = createRoot(container);
 });
-afterEach(async () => { await act(async () => root.unmount()); container.remove(); });
+afterEach(async () => {
+  await act(async () => root.unmount());
+  vi.unstubAllGlobals();
+  container.remove();
+});
 
 async function render(access: 'members' | 'application' = 'members', waiting: string | null = null, client: 'classic' | 'web' | 'site' = 'classic') {
   await act(async () => root.render(<DatabaseDesigner appId="app-1" appName="Recipes" access={access} client={client} mode={mode} waiting={waiting}
@@ -140,7 +144,12 @@ describe('DatabaseDesigner', () => {
     expect(made.links).toEqual([expect.objectContaining({ from: profiles.id, to: users.id, column: 'user_id', required: true, unique: true })]);
   });
 
-  it('shows the design as Mermaid, and changes it as the Mermaid is written, leaving it be while the text cannot be read', async () => {
+  it.each([
+    { screen: 'narrow', wide: false },
+    { screen: 'wide', wide: true },
+  ])('keeps the last valid Mermaid design on a $screen screen', async ({ wide }) => {
+    // Both minimum-width queries match on desktop and neither matches on a phone.
+    vi.stubGlobal('matchMedia', () => ({ matches: wide, addEventListener() {}, removeEventListener() {} }));
     await render();
     await addTable('authors');
     await click(button('Mermaid'));
@@ -154,8 +163,9 @@ describe('DatabaseDesigner', () => {
     await type(text, 'erDiagram\n  authors {\n    this is not, an attribute\n');
     expect(document.body.querySelector('[role="alert"]')!.textContent).toContain('Line 3:');
     expect(document.body.textContent).toContain('2 tables · 1 connection · 7 routes');
-    // A narrow screen draws no diagram beside the text: the Diagram view shows what was read last.
-    expect(document.querySelector('[data-testid="preview"]')).toBeNull();
+    const preview = document.querySelector('[data-testid="preview"]');
+    if (wide) expect(preview?.textContent).toBe('authors,books');
+    else expect(preview).toBeNull();
     await click(button('Diagram'));
     expect(shown()).toBe('authors,books');
   });
