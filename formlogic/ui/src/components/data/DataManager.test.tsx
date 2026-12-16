@@ -896,12 +896,14 @@ describe('a row’s details', () => {
   });
 
   it('is a dialog over the page below a wide screen, with Back, and gives the focus back when it closes', async () => {
+    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
     tablet();
     await mount();
     const opener = button('8214: open row 8214')!;
     opener.focus();
     await click(opener);
-    await act(async () => { await new Promise(resolve => setTimeout(resolve, 30)); });
+    // The focus trap moves focus on the next animation frame.
+    act(() => { vi.advanceTimersToNextFrame(); });
     const sheet = details()!;
     expect(sheet.getAttribute('role')).toBe('dialog');
     expect(sheet.getAttribute('aria-modal')).toBe('true');
