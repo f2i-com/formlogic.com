@@ -18,6 +18,7 @@ use FormLogic\Controllers\Concerns\JsonResponseTrait;
 use FormLogic\Support\AfterResponse;
 use FormLogic\Support\AppDomainSession;
 use FormLogic\Support\Environment;
+use FormLogic\Support\HostedActorContext;
 use FormLogic\Support\SessionOriginPolicy;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -64,6 +65,7 @@ class AuthController
         $this->apiKeyService = $apiKeyService;
         $this->cookieConfig = array_merge([
             'name' => 'formlogic_auth',
+            'csrfName' => 'formlogic_csrf',
             'httpOnly' => true,
             'secure' => false,
             'sameSite' => 'Lax',
@@ -281,6 +283,20 @@ class AuthController
             ], 401);
         }
 
+        // A returning browser can retain its HttpOnly session after the readable cookie is lost.
+        // Repair the companion only for the exact cookie AuthMiddleware authenticated on this read.
+        $response = $response->withHeader('Cache-Control', 'no-store');
+        $cookies = $request->getCookieParams();
+        $auth = $cookies[$this->cookieConfig['name']] ?? null;
+        $csrf = $cookies[$this->cookieConfig['csrfName']] ?? null;
+        $session = $request->getAttribute(HostedActorContext::SESSION_ATTRIBUTE);
+        $domainSession = $request->getAttribute(AppDomainSession::ATTRIBUTE) !== null;
+        if (!$request->hasHeader('Authorization') && $this->csrfSecret !== '' && is_string($auth) && $auth !== ''
+            && is_string($session) && hash_equals($session, HostedActorContext::sessionId($auth))
+            && (!is_string($csrf) || !hash_equals(CsrfMiddleware::tokenForAuth($auth, $this->csrfSecret), $csrf))) {
+            $response = $this->setCsrfCookie($response, $auth, $domainSession);
+        }
+
         // Returning demo sessions restore via /auth/me (never hitting /demo/start), so the seed
         // epoch rides along here too — otherwise a reopened demo tab keeps a stale local overlay.
         $decorated = $this->decorateUser($user);
@@ -291,7 +307,7 @@ class AuthController
             ]);
         }
 
-        if ($request->getAttribute(AppDomainSession::ATTRIBUTE) !== null) {
+        if ($domainSession) {
             $decorated = $this->domainUser($decorated);
         }
         return $this->jsonResponse($response, [
@@ -915,7 +931,7 @@ class AuthController
         $csrfToken = CsrfMiddleware::tokenForAuth($authToken, $this->csrfSecret);
 
         $cookieParts = [
-            'formlogic_csrf=' . $csrfToken,
+            $this->cookieConfig['csrfName'] . '=' . $csrfToken,
             'Path=' . $this->cookieConfig['path'],
             'SameSite=' . $this->cookieConfig['sameSite'],
             'Max-Age=' . $this->jwtExpiry,
@@ -938,7 +954,7 @@ class AuthController
     private function clearCsrfCookie(Response $response, bool $hostOnly = false): Response
     {
         $cookieParts = [
-            'formlogic_csrf=',
+            $this->cookieConfig['csrfName'] . '=',
             'Path=' . $this->cookieConfig['path'],
             'SameSite=' . $this->cookieConfig['sameSite'],
             'Max-Age=0',

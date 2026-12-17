@@ -397,6 +397,7 @@ export default defineConfig(({ mode }) => {
     // breaks the deployment it is building for.
     emptyOutDir: false,
     rolldownOptions: {
+      input: { main: 'index.html', narratorStudio: 'narrator-studio.html' },
       output: {
         // Split large vendor libs out of the main chunk so the initial app
         // bundle is smaller and these cache independently across deploys.

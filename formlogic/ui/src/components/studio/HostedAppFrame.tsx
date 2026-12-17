@@ -16,6 +16,9 @@ import { copyHostedActor, HOSTED_ACTOR_ERROR, isHostedAdmissionCurrent, sameHost
 import { outsideLinkOf, type OutsideLink } from "../../lib/outsideLink";
 import { bytesToBase64, type NativeMediaFiles } from "../../lib/nativeHosting";
 import type { AppReader, NativeHost } from "../../lib/nativeHost";
+import { isInstalledNarrator } from "../../lib/narratorSpeech";
+import { fitNarratorViewport, positionNarratorStudio } from "./narratorStudioLayout";
+import { createCompanionPanel } from "./narratorCompanion";
 import { OutsideLinkBar } from "./OutsideLinkBar";
 import type { SiteProblem, SoftnConsoleEntry } from "./SiteAppFrame";
 import { isValidAppPlace, placeWithoutQuery } from "../../lib/nativeRouteAddress";
@@ -269,6 +272,8 @@ export function HostedAppFrame({
   engine?: FrameEngine;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const designerSlot = useRef<HTMLDivElement>(null);
+  const companionSlot = useRef<HTMLDivElement>(null);
   // The wallet's opener, read when the frame asks: a new callback from the page never remounts the app.
   const onWalletRef = useRef(onWallet);
   useLayoutEffect(() => { onWalletRef.current = onWallet; }, [onWallet]);
@@ -373,6 +378,8 @@ export function HostedAppFrame({
     // In particular, do not even create a storage helper for an older server response.
     if (blocked || actorRefused) return;
     let channel: MessageChannel | undefined;
+    let narratorStudio: ReturnType<typeof import('./narratorStudio').createNarratorStudio> | undefined;
+    let companion: ReturnType<typeof createCompanionPanel> | undefined;
     let active = true;
     let mountValid = true;
     let recoveryValid = true;
@@ -544,6 +551,10 @@ export function HostedAppFrame({
     function retireGuest() {
       mountValid = false;
       controller.abort();
+      narratorStudio?.close();
+      companion?.dispose();
+      companion = undefined;
+      narratorStudio = undefined;
       clearTimeout(timeout);
       // What the page held open for this frame (the microphone, while it listened) goes with it.
       // Once: a later frame of this app may be listened for, and is not this one's to end.
@@ -619,6 +630,11 @@ export function HostedAppFrame({
         return;
       }
       initializing = true;
+      // Skip the optional SDK lookup for other apps. Only the site configuration
+      // matching the server-issued app ID can enable the bridge.
+      const narratorHost = webContainer && event.data.narratorHost === 1 && !plugin && !!hostRef.current?.narrator
+        && Object.hasOwn(openClient, 'useNarrator.js') && !!mountNative && await isInstalledNarrator(mountNative.storageScope.appId);
+      if (!isCurrentMount() || expired) return;
       takesBytes = event.data.mediaBytes === 1;
       // Host JavaScript is the runtime document's own engine: nothing is fetched, nothing is
       // hashed and no bytes are put in `init`. The frame never asks for bytes it would then have
@@ -934,6 +950,67 @@ export function HostedAppFrame({
           // What else FormLogic's own page does for an app (`host`): never for a plugin's page. Each
           // is the page's to do where the person sees it; the frame hears only how it went.
           const page = mountNative && !plugin ? hostRef.current : undefined;
+          if (mountNative && action.startsWith("narrator")) {
+            if (!narratorHost || !page?.narrator) throw new Error("Narrator is unavailable for this app.");
+            if (action === 'narratorCompanionLayout') {
+              const panel = companionSlot.current;
+              if (!panel) throw new Error('The companion panel is unavailable.');
+              companion ??= createCompanionPanel(panel, () => hostRef.current?.readAvatarSpeech?.() ?? null);
+              reply({ result: await companion.update(input) }); return;
+            }
+            if (action === 'narratorStudioStatus') { reply({ result: narratorStudio?.status() ?? { open: false } }); return; }
+            if (action === 'narratorStudioLayout') {
+              if (narratorStudio?.status().open && narratorStudio.status().projectId === input.projectId && designerSlot.current) {
+                positionNarratorStudio(designerSlot.current, input.layout);
+              }
+              reply({ result: true }); return;
+            }
+            if (action === 'narratorStudioSave' || action === 'narratorStudioClose' || action === 'narratorStudioDownload' || action === 'narratorStudioPrompt') {
+              if (!narratorStudio) throw new Error('Open a designer project first.');
+              const result = action === 'narratorStudioSave' ? await narratorStudio.save(input.projectId)
+                : action === 'narratorStudioClose' ? await narratorStudio.dismiss(input.projectId)
+                : action === 'narratorStudioDownload' ? await narratorStudio.download(input.projectId)
+                : await narratorStudio.prompt(input.projectId, input.messageId, input.text);
+              if (isCurrentMount()) reply({ result });
+              return;
+            }
+            if (action === 'narratorStudioMessage' || action === 'narratorStudioControl') {
+              if (!narratorStudio) throw new Error('Open a Studio project first.');
+              const result = action === 'narratorStudioControl'
+                ? await narratorStudio.control(input.projectId, input.runId, input.command, input.questionId)
+                : await narratorStudio.message(input.projectId, input.runId, input.messageId, input.text);
+              if (isCurrentMount()) reply({ result });
+              return;
+            }
+            if (action === 'narratorStudioOpen') {
+              const { createNarratorStudio } = await import('./narratorStudio');
+              if (!isCurrentMount()) return;
+              const panel = designerSlot.current;
+              if (!panel) throw new Error('The designer panel is unavailable.');
+              if (narratorStudio?.status().open) throw new Error('A designer project is already open.');
+              positionNarratorStudio(panel, input.layout);
+              narratorStudio ??= createNarratorStudio(async (path, body, signal) => {
+                if (!isCurrentMount()) throw new Error('The Narrator session has changed. Reopen the designer.');
+                const url = new URL(path, window.location.origin);
+                const call = await api.runNativeRequest(slug, {
+                  method: body ? 'POST' : 'GET', path: url.pathname, query: Object.fromEntries(url.searchParams), body: body ?? {},
+                }, signal, clientEngine, !!mountNative.visitor);
+                if (!isCurrentMount()) throw new Error('The Narrator session has changed.');
+                if (engineChanged(call)) void remountOnNewEngine();
+                if (call.error) throw new Error(call.error);
+                const result = call.data?.result.body as { ok?: boolean; error?: { message?: string }; data?: Record<string, unknown> } | undefined;
+                if (!result?.ok || !result.data) throw new Error(result?.error?.message || 'FormLogic could not complete the Studio request.');
+                return result.data;
+              }, panel, state => { if (!state.open) panel.hidden = true; });
+              try {
+                const result = await narratorStudio.open(input.projectId, input.brief, input.kind);
+                if (isCurrentMount()) reply({ result });
+              } catch (reason) { panel.hidden = true; throw reason; }
+              return;
+            }
+            reply({ result: await page.narrator(action, input) });
+            return;
+          }
           if (page && action === "formlogicHost") {
             if (input.op !== "abilities") throw new Error("Unknown host action.");
             reply({ result: page.abilities() });
@@ -1037,6 +1114,7 @@ export function HostedAppFrame({
           // object here would arrive as "[object Object]" and be refused. A shell from before the
           // handshake ignores the key and runs what it always ran.
           engine: chosen,
+          ...(narratorHost ? { narratorHost: 1 } : {}),
           ...(webContainer ? { python: !engineId || engineId === "zipp-web-python" } : {}),
           ...(webContainer && mountNative?.containerBackend === "host" ? { containerBackend: "host" } : {}),
           ...(webContainer && extConfig?.installed
@@ -1068,6 +1146,8 @@ export function HostedAppFrame({
         [channel.port2],
       );
       port.current = channel.port1;
+      const wrapper = frame.current?.parentElement;
+      if (narratorHost && wrapper?.hasAttribute("data-bare")) fitNarratorViewport(wrapper, controller.signal);
       // A frame from SoftN v0.0.39 on takes a newer version of the app's files while it runs
       // (ready's `update: 1`), once it has said `shown`; an older one is opened again, as always.
       takesUpdates = event.data.update === 1;
@@ -1186,7 +1266,7 @@ export function HostedAppFrame({
           </button>
         </div>
       ) : (
-        <div className={`relative flex min-h-0 w-full flex-1 flex-col ${bare ? "" : "min-h-[420px]"}`}>
+        <div data-bare={bare ? "" : undefined} className={`relative isolate flex min-h-0 w-full flex-1 flex-col overflow-hidden ${bare ? "" : "min-h-[420px]"}`}>
         <iframe
           key={frameKey}
           ref={frame}
@@ -1207,6 +1287,8 @@ export function HostedAppFrame({
           className={`w-full flex-1 border-0 ${bare ? "" : "min-h-[420px]"}`}
           onLoad={countLoad}
         />
+        {mountNative && webContainer && !plugin && <div ref={designerSlot} hidden className="absolute overflow-hidden rounded-b-xl" data-narrator-designer="" />}
+        {mountNative && webContainer && !plugin && <div ref={companionSlot} hidden aria-hidden="true" className="pointer-events-none absolute overflow-hidden rounded-full" />}
         {mountNative && !error && shownKey !== frameKey && <AppSplash look={mountNative.look} className="absolute inset-0" />}
         {outside?.key === frameKey && <OutsideLinkBar link={outside.link} onClose={() => setOutside(null)} />}
         </div>

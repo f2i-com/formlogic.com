@@ -9,6 +9,7 @@ import { DICTATION_MIN_SECONDS, microphoneRefusal } from '../../lib/dictationAud
 import { canRecord, startRecording, type HeardAudio, type Recording } from '../../lib/dictationRecorder';
 import type { DictateAnswer, DictateEnding } from '../../lib/nativeHost';
 import { bytesToBase64 } from '../../lib/nativeHosting';
+import { loadNarratorSpeech } from '../../lib/narratorSpeech';
 
 /**
  * A person's yes to an app that listens, kept on this device: they are asked by FormLogic the first
@@ -80,13 +81,15 @@ async function wordsOf(slug: string, audio: HeardAudio, visitor: boolean): Promi
  * app's owner lets people speak to it (the runtime GET's `project.listen`). `visitor`: the app's
  * requests carry FormLogic's visitor marker, and so does the recording sent for it.
  */
-export function useNativeDictation({ slug, appId, enabled, visitor }: { slug: string; appId: string | null; enabled: boolean; visitor: boolean }) {
+export function useNativeDictation({ slug, appId, enabled, deviceEnabled = false, visitor }: { slug: string; appId: string | null; enabled: boolean; deviceEnabled?: boolean; visitor: boolean }) {
   const session = useRef<Session>({ state: 'idle' });
+  const onDevice = useRef(false);
+  const recognition = useRef<AbortController | null>(null);
   const runs = useRef(0);
   const [view, setView] = useState<DictationView>(null);
   // Read when the app asks: the calls below are the same functions for as long as the page is open.
-  const about = useRef({ slug, appId, enabled, visitor });
-  useLayoutEffect(() => { about.current = { slug, appId, enabled, visitor }; }, [slug, appId, enabled, visitor]);
+  const about = useRef({ slug, appId, enabled, deviceEnabled, visitor });
+  useLayoutEffect(() => { about.current = { slug, appId, enabled, deviceEnabled, visitor }; }, [slug, appId, enabled, deviceEnabled, visitor]);
 
   const become = useCallback((next: Session) => {
     session.current = next;
@@ -111,16 +114,24 @@ export function useNativeDictation({ slug, appId, enabled, visitor }: { slug: st
   }, [become]);
 
   /** The app's call. An `op` it does not know is thrown, and the app hears the message. */
-  const call = useCallback(async (input: Record<string, unknown>): Promise<DictateAnswer> => {
-    const { slug, appId, enabled, visitor } = about.current;
+  const call = useCallback(async (input: Record<string, unknown>, device = false): Promise<DictateAnswer> => {
+    const { slug, appId, enabled, deviceEnabled, visitor } = about.current;
     const now = session.current;
+    // Each bridge can only observe or finish the session it started.
+    if (input.op !== 'start' && onDevice.current !== device) {
+      if (input.op === 'stop') return { text: '', reason: 'nothing' };
+      if (input.op === 'cancel') return { cancelled: true };
+      if (input.op === 'status') return { state: 'idle' };
+    }
     switch (input.op) {
       case 'start': {
-        if (!enabled || !appId) return { state: 'refused', reason: 'off' };
+        if (!(device ? deviceEnabled : enabled) || !appId) return { state: 'refused', reason: 'off' };
         if (!canRecord()) return { state: 'refused', reason: 'no_microphone' };
         if (now.state === 'asking' || now.state === 'listening') return { state: 'refused', reason: 'busy' };
         // (What an ended session still held is let go: the app asked to start over without taking it.)
         const run = ++runs.current;
+        recognition.current?.abort();
+        onDevice.current = device;
         if (!listenAllowed(appId)) {
           become({ state: 'asking', run, question: true });
           return { state: 'asking' };
@@ -143,9 +154,25 @@ export function useNativeDictation({ slug, appId, enabled, visitor }: { slug: st
         const audio = now.state === 'listening' ? heardBy(now.recording) : now.state === 'ended' ? now.audio : null;
         become({ state: 'idle' });
         if (!audio || audio.seconds < DICTATION_MIN_SECONDS) return { text: '', reason: 'nothing' };
+        if (onDevice.current) {
+          const controller = new AbortController();
+          recognition.current = controller;
+          const timer = window.setTimeout(() => controller.abort(), STOP_ANSWER_MS);
+          try {
+            const speech = await loadNarratorSpeech();
+            const text = (await speech.transcribeWav(audio.wav, controller.signal)).trim();
+            return text ? { text, seconds: audio.seconds } : { text: '', reason: 'nothing' };
+          } catch {
+            return { text: '', reason: 'failed' };
+          } finally {
+            window.clearTimeout(timer);
+            if (recognition.current === controller) recognition.current = null;
+          }
+        }
         return wordsOf(slug, audio, visitor);
       }
       case 'cancel': {
+        recognition.current?.abort();
         if (now.state === 'listening') now.recording.close();
         become({ state: 'idle' });
         return { cancelled: true };
@@ -174,6 +201,7 @@ export function useNativeDictation({ slug, appId, enabled, visitor }: { slug: st
 
   /** Everything let go and forgotten: the frame that asked is gone, or the page is. */
   const release = useCallback(() => {
+    recognition.current?.abort();
     const now = session.current;
     if (now.state === 'listening') now.recording.close();
     if (now.state !== 'idle' || now.reason) become({ state: 'idle' });

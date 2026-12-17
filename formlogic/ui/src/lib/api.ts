@@ -129,6 +129,7 @@ import {
   updateDemoAppRole,
 } from './demoLocalApps';
 import { API_BASE_URL } from './apiBase';
+import { readCsrfToken } from './csrf';
 import { noteAiPreferencesSaved } from './websiteAiRouting';
 import { copyHostedActor, HOSTED_ACTOR_ERROR, type HostedActor } from './hostedActor';
 import type { ResponseEnvelope } from './crypto/envelope';
@@ -1156,8 +1157,7 @@ class ApiClient {
    * Read the CSRF token from the non-HttpOnly cookie set by the server.
    */
   getCsrfToken(): string | null {
-    const match = document.cookie.match(/(?:^|;\s*)formlogic_csrf=([^;]*)/);
-    return match ? decodeURIComponent(match[1]) : null;
+    return readCsrfToken();
   }
 
   /**

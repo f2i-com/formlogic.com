@@ -21,7 +21,7 @@ class ProductionConfigTest extends TestCase
     /** @var array<string, string|false> snapshot of the env keys the settings tests mutate */
     private array $envSnapshot = [];
 
-    private const ENV_KEYS = ['APP_ENV', 'APP_DEBUG', 'COOKIE_SECURE', 'JWT_SECRET', 'DB_PASSWORD'];
+    private const ENV_KEYS = ['APP_ENV', 'APP_DEBUG', 'COOKIE_SECURE', 'JWT_SECRET', 'DB_PASSWORD', 'SESSION_COOKIE_PREFIX'];
 
     protected function setUp(): void
     {
@@ -142,6 +142,21 @@ class ProductionConfigTest extends TestCase
 
         $_ENV['APP_ENV'] = 'production';
         $this->assertTrue($this->loadSettings()['cookie']['secure'], 'production default: Secure');
+    }
+
+    public function testSessionCookiePrefixSelectsBothCookieNames(): void
+    {
+        $_ENV['APP_ENV'] = 'development';
+        foreach (['' => 'formlogic', 'narrator_formlogic' => 'narrator_formlogic'] as $configured => $expected) {
+            $_ENV['SESSION_COOKIE_PREFIX'] = $configured;
+            $cookie = $this->loadSettings()['cookie'];
+            self::assertSame($expected . '_auth', $cookie['name']);
+            self::assertSame($expected . '_csrf', $cookie['csrfName']);
+        }
+        $_ENV['SESSION_COOKIE_PREFIX'] = 'bad;name';
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('SESSION_COOKIE_PREFIX');
+        $this->loadSettings();
     }
 
     public function testCookieSecureIsExplicitDeploymentPolicy(): void

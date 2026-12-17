@@ -20,6 +20,7 @@
 // pass can delete the fallback once the api methods exist everywhere.
 import { api } from '../../lib/api';
 import { resolveBackendApiUrl } from '../../lib/apiBase';
+import { readCsrfToken } from '../../lib/csrf';
 import { logger } from '../../lib/logger';
 import { subscribeSessionGeneration } from '../../lib/sessionGeneration';
 import { aiPreferenceSaveCount } from '../../lib/websiteAiRouting';
@@ -144,12 +145,6 @@ interface RawFetchOutcome {
   data: unknown;
   code?: string;
   message?: string;
-}
-
-function readCsrfToken(): string | null {
-  if (typeof document === 'undefined') return null;
-  const match = document.cookie.match(/(?:^|;\s*)formlogic_csrf=([^;]*)/);
-  return match ? decodeURIComponent(match[1]) : null;
 }
 
 /**

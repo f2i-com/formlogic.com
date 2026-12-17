@@ -10,6 +10,12 @@ use FormLogic\Support\Environment;
 // production, so a missing/typo'd APP_ENV never silently exposes debug details.
 $isProduction = (Environment::get('APP_ENV', 'production') !== 'development');
 
+// Cookies are shared across ports on the same hostname. Each installation may name its session pair.
+$sessionCookiePrefix = Environment::nonEmpty('SESSION_COOKIE_PREFIX', 'formlogic');
+if (preg_match('/^[a-z][a-z0-9_]{0,47}$/D', $sessionCookiePrefix) !== 1) {
+    throw new \RuntimeException('SESSION_COOKIE_PREFIX must start with a lowercase letter and contain up to 48 lowercase letters, digits or underscores.');
+}
+
 // Get JWT secret - fail hard in production if using a default/placeholder value.
 $jwtSecret = Environment::get('JWT_SECRET', 'formlogic-dev-jwt-secret-change!');
 $jwtPlaceholders = [
@@ -122,7 +128,8 @@ return [
         // false). When unset it falls back to the safe default — Secure everywhere
         // except explicit development mode.
         'cookie' => [
-            'name' => 'formlogic_auth',
+            'name' => $sessionCookiePrefix . '_auth',
+            'csrfName' => $sessionCookiePrefix . '_csrf',
             'httpOnly' => true,
             'secure' => in_array(strtolower((string) Environment::get('COOKIE_SECURE', '')), ['true', 'false'], true)
                 ? strtolower((string) Environment::get('COOKIE_SECURE', '')) === 'true'

@@ -59,11 +59,11 @@ afterEach(async () => {
 
 const element = (props: Partial<React.ComponentProps<typeof HostedAppFrame>>) => <HostedAppFrame slug="narrator" client={{ 'manifest.json': '{}' }} version={1} {...props} />;
 /** The frame's shell saying it is ready (`engines`: the ones it serves, for a mount the server decided an engine for). */
-async function ready(engines?: Record<string, typeof identity>) {
+async function ready(engines?: Record<string, typeof identity>, capabilities: Record<string, number> = {}) {
   const iframe = container.querySelector('iframe')!;
   vi.spyOn(iframe.contentWindow!, 'postMessage').mockImplementation(() => undefined);
   await act(async () => {
-    window.dispatchEvent(new MessageEvent('message', { source: iframe.contentWindow!, data: { type: 'formlogic:ready', zipp: identity, ...(engines ? { engines } : {}), nativeProtocol: NATIVE_PROTOCOL, storageProtocol: 1 } }));
+    window.dispatchEvent(new MessageEvent('message', { source: iframe.contentWindow!, data: { type: 'formlogic:ready', zipp: identity, ...(engines ? { engines } : {}), nativeProtocol: NATIVE_PROTOCOL, storageProtocol: 1, ...capabilities } }));
   });
   return channels[channels.length - 1];
 }
@@ -74,6 +74,30 @@ async function mount(props: Partial<React.ComponentProps<typeof HostedAppFrame>>
 }
 const call = (channel: StubChannel, id: number, action: string, input: Record<string, unknown>) => act(async () => channel.port1.onmessage?.({ data: { type: 'call', id, action, input } }));
 const replies = (channel: StubChannel) => channel.port1.postMessage.mock.calls.map(([message]) => message).filter(message => message.type !== 'formlogic:dispose');
+
+it.each([['narrator', true, true], ['unrelated', true, false], ['narrator', false, false]] as const)('binds the Narrator host to the configured ID %s for a Narrator bundle (%s)', async (configured, narratorBundle, allowed) => {
+  const fetchConfig = vi.fn(async () => new Response(JSON.stringify({ appId: configured })));
+  vi.stubGlobal('fetch', fetchConfig);
+  const host = { ...page(), narrator: vi.fn(async () => ({ speech: true })) };
+  root = createRoot(container);
+  const client: Record<string, string> = { 'manifest.json': '{"container":true}' };
+  if (narratorBundle) client['useNarrator.js'] = 'export {}';
+  await act(async () => root!.render(element({ native: narrator(), host, client })));
+  const channel = await ready(undefined, { webContainer: 1, narratorHost: 1 });
+  if (narratorBundle) expect(fetchConfig).toHaveBeenCalledWith('/narrator-speech/config.json', expect.objectContaining({ redirect: 'error' }));
+  else expect(fetchConfig).not.toHaveBeenCalled();
+  const frame = container.querySelector('iframe')!;
+  const init = vi.mocked(frame.contentWindow!.postMessage).mock.calls[0][0];
+  expect(init.narratorHost).toBe(allowed ? 1 : undefined);
+  await call(channel, 1, 'narratorCapabilities', {});
+  if (allowed) {
+    expect(host.narrator).toHaveBeenCalledWith('narratorCapabilities', {});
+    expect(replies(channel)).toEqual([{ id: 1, result: { result: { speech: true } } }]);
+  } else {
+    expect(host.narrator).not.toHaveBeenCalled();
+    expect(replies(channel)).toEqual([{ id: 1, result: { error: 'Narrator is unavailable for this app.' } }]);
+  }
+});
 
 it('says what the page can do for the app, as the page says it', async () => {
   const host = page();

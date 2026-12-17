@@ -22,6 +22,7 @@ import {
 } from './desktopTypes';
 import { clearDesktopToken, desktopAuthHeaders } from './desktopPairing';
 import { resolveBackendApiUrl } from '../../lib/apiBase';
+import { readCsrfToken } from '../../lib/csrf';
 
 const FETCH_TIMEOUT_MS = 10_000;
 
@@ -872,9 +873,7 @@ async function mintServiceCapability(
   appSlug: string | null
 ): Promise<string | null> {
   try {
-    const csrf = typeof document !== 'undefined'
-      ? document.cookie.match(/(?:^|;\s*)formlogic_csrf=([^;]*)/)?.[1]
-      : undefined;
+    const csrf = readCsrfToken();
     const mintPath = appSlug
       ? `/app/${encodeURIComponent(appSlug)}/service-capability`
       : '/service-capability';
@@ -885,7 +884,7 @@ async function mintServiceCapability(
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        ...(csrf ? { 'X-CSRF-Token': decodeURIComponent(csrf) } : {}),
+        ...(csrf ? { 'X-CSRF-Token': csrf } : {}),
       },
       body: JSON.stringify({ serviceId }),
     });
@@ -967,15 +966,13 @@ async function getConnectorCapability(connectorId: string): Promise<string | nul
   const contextEpoch = capabilityContextEpoch;
   const appSlug = capabilityAppSlug;
   try {
-    const csrf = typeof document !== 'undefined'
-      ? document.cookie.match(/(?:^|;\s*)formlogic_csrf=([^;]*)/)?.[1]
-      : undefined;
+    const csrf = readCsrfToken();
     const res = await fetch(resolveBackendApiUrl(`/app/${encodeURIComponent(capabilityAppSlug)}/connector-capability`), {
       method: 'POST',
       credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
-        ...(csrf ? { 'X-CSRF-Token': decodeURIComponent(csrf) } : {}),
+        ...(csrf ? { 'X-CSRF-Token': csrf } : {}),
       },
       body: JSON.stringify({ connectorId }),
     });

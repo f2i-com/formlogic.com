@@ -35,7 +35,7 @@ export function mediaSize(value: NativeMedia): number {
  * page (settings.softnListen, settings.softnApps): to listen when a person speaks to it, and to
  * offer them the apps it makes. They are the page's to act on and are never sent into the frame.
  */
-export interface NativeRuntimeProject { version: number; client: Record<string,string>; assets: NativeMediaFiles; media?: { url: string; sha256: string; size: number; count: number }; access: 'application' | 'members'; storageScope: NativeStorageScope; origins?: string[]; files?: 'ask' | 'allow'; listen?: boolean; offers?: boolean; formlogic?: NativeFormlogic; site?: { url: string; entry: string; proof: string }; containerBackend?: 'host' }
+export interface NativeRuntimeProject { version: number; client: Record<string,string>; assets: NativeMediaFiles; media?: { url: string; sha256: string; size: number; count: number }; access: 'application' | 'members'; storageScope: NativeStorageScope; origins?: string[]; files?: 'ask' | 'allow'; listen?: boolean; listenOnDevice?: boolean; offers?: boolean; formlogic?: NativeFormlogic; site?: { url: string; entry: string; proof: string }; containerBackend?: 'host' }
 /** An app's media as its page runs it: each file's bytes, or (from a server before the media pack) its base64. */
 export type NativeMediaFiles = Record<string, string | Uint8Array>;
 

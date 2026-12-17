@@ -19,6 +19,7 @@ import { WalletSheet } from '../apps/WalletSheet';
 import { AddAppSheet } from '../apps/AddAppSheet';
 import { ListenQuestion, ListeningBar } from './NativeListening';
 import { useNativeDictation } from './useNativeDictation';
+import { useNarratorSpeech } from './useNarratorSpeech';
 import { useAppOffer } from './useAppOffer';
 import { canRecord } from '../../lib/dictationRecorder';
 import type { NativeHost } from '../../lib/nativeHost';
@@ -200,7 +201,7 @@ export function NativeAppView({ slug, fullScreen = false, onDomain = false, onLo
         const was = project.storageScope;
         const inPlace = !project.site && !next.site && next.access === project.access && scope.appId === was.appId && scope.access === was.access &&
           (scope.access !== 'members' || (was.access === 'members' && scope.userId === was.userId)) &&
-          next.files === project.files && !!next.listen === !!project.listen && !!next.offers === !!project.offers &&
+          next.files === project.files && !!next.listen === !!project.listen && !!next.listenOnDevice === !!project.listenOnDevice && !!next.offers === !!project.offers &&
           (next.containerBackend ?? null) === (project.containerBackend ?? null) &&
           JSON.stringify(next.origins ?? []) === JSON.stringify(project.origins ?? []) &&
           JSON.stringify(next.formlogic ?? null) === JSON.stringify(project.formlogic ?? null);
@@ -426,16 +427,41 @@ export function NativeAppView({ slug, fullScreen = false, onDomain = false, onLo
   // members' app by the member too.
   const scope = project?.storageScope;
   const listenAppId = !scope ? null : scope.access === 'members' ? `${scope.appId}:${scope.userId}` : scope.appId;
-  const dictation = useNativeDictation({ slug, appId: listenAppId, enabled: listens, visitor: !plugin && !!project?.formlogic?.visitors });
+  const deviceEnabled = !plugin && !!project?.listenOnDevice;
+  const dictation = useNativeDictation({ slug, appId: listenAppId, enabled: listens, deviceEnabled, visitor: !plugin && !!project?.formlogic?.visitors });
+  const { say, stop: stopSpeaking, status: speechStatus, readAvatarSpeech, needsActivation, activate } = useNarratorSpeech();
   const offering = useAppOffer({ slug, appId: scope?.appId ?? '', hostName: name || 'This app', enabled: offers, who: `${userId ?? ''}/${generation}` });
   const { call: dictate, release: stopListening } = dictation;
   const { call: offerApp } = offering;
   const host = useMemo<NativeHost>(() => ({
     abilities: () => ({ dictate: listens && canRecord(), addApp: offers }),
     dictate,
+    readAvatarSpeech,
     addApp: offerApp,
-    gone: stopListening,
-  }), [listens, offers, dictate, offerApp, stopListening]);
+    narrator: async (action, input) => {
+      switch (action) {
+        case 'narratorCapabilities':
+          return { studio: true, speech: !!(window.AudioContext || 'webkitAudioContext' in window), dictation: deviceEnabled && canRecord() && typeof Worker === 'function', dictationStatus: true, speechStatus: true };
+        case 'narratorSpeak': return say(input.text, input.companion, input.settings);
+        case 'narratorSpeechStatus': return speechStatus(input.id);
+        case 'narratorSmallTalk': {
+          const modulePath = '/narrator-speech/small-talk.js';
+          const { findSmallTalk } = await import(/* @vite-ignore */ modulePath);
+          return findSmallTalk(input);
+        }
+        case 'narratorQuiet': stopSpeaking(); return { speaking: false };
+        case 'narratorListen': stopSpeaking(); return dictate({ op: 'start' }, true);
+        case 'narratorListenStatus': return dictate({ op: 'status' }, true);
+        case 'narratorFinish': {
+          const result = await dictate({ op: 'stop' }, true);
+          if ('reason' in result && result.reason === 'failed') throw new Error('Browser speech recognition failed.');
+          return { text: 'text' in result ? result.text : '' };
+        }
+        default: throw new Error('Unknown Narrator action.');
+      }
+    },
+    gone: () => { stopListening(); stopSpeaking(); },
+  }), [listens, deviceEnabled, offers, dictate, offerApp, stopListening, say, speechStatus, readAvatarSpeech, stopSpeaking]);
   const verify = current?.pass?.verifyPath ? `${current.pass.verifyPath}&return=` : null;
   const linkClass = 'mt-4 inline-flex min-h-11 items-center text-primary-600 dark:text-primary-300';
   if (project && filesAppId && answer === null) {
@@ -462,6 +488,7 @@ export function NativeAppView({ slug, fullScreen = false, onDomain = false, onLo
     {walletOpen && <WalletSheet slug={slug} appName={name || 'this app'} visitor={!!native?.visitor} onClose={closeWallet} />}
     {/* Listening: FormLogic's own question the first time, then its own sign for as long as the microphone is asked for or open. */}
     {dictation.view === 'question' && <ListenQuestion appName={name || 'this app'} onAnswer={dictation.answer} />}
+    {needsActivation && <button type="button" onClick={activate} className="absolute inset-x-0 top-2 z-30 mx-auto min-h-11 w-fit rounded-full bg-slate-900 px-5 text-sm font-semibold text-white shadow-lg focus-visible:ring-2 focus-visible:ring-primary-500">Enable Narrator audio</button>}
     {(dictation.view === 'opening' || dictation.view === 'listening') && <ListeningBar appName={name || 'This app'} listening={dictation.view === 'listening'} onStop={dictation.halt} />}
     {offering.offer?.open && <AddAppSheet offer={offering.offer} hostName={name || 'This app'} onAdd={() => void offering.add()} onUpdate={() => void offering.update()} onClose={offering.close} />}</div> : !error ? <AppSplash look={look} label={name ? `Opening ${name}` : 'Opening the app'} /> : <div className="p-6">
     {/* On a card of its own: the page around it may wear the app's loading colours, dark or light. */}

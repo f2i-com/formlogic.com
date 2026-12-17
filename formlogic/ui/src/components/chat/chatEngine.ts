@@ -23,6 +23,7 @@
 // and either expose the request id (e.g. onEnqueued) or set it on proposal frames.
 import { api, type ChatToolGrant, type DesktopAiApiResponse } from '../../lib/api';
 import { resolveBackendApiUrl } from '../../lib/apiBase';
+import { readCsrfToken } from '../../lib/csrf';
 import { logger } from '../../lib/logger';
 import { currentSessionGeneration } from '../../lib/sessionGeneration';
 import { generateId } from '../../lib/utils';
@@ -415,12 +416,6 @@ function firstString(...values: unknown[]): string | undefined {
     if (typeof value === 'string' && value !== '') return value;
   }
   return undefined;
-}
-
-function readCsrfToken(): string | null {
-  if (typeof document === 'undefined') return null;
-  const match = document.cookie.match(/(?:^|;\s*)formlogic_csrf=([^;]*)/);
-  return match ? decodeURIComponent(match[1]) : null;
 }
 
 // ---------------------------------------------------------------------------

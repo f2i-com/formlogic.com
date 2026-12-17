@@ -9,6 +9,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { NativeHost } from '../../lib/nativeHost';
 
 const mocks = vi.hoisted(() => ({ getNativeRuntime: vi.fn(), listenNative: vi.fn(), frames: [] as Array<{ host?: NativeHost }> }));
+const speech = vi.hoisted(() => ({
+  transcribeWav: vi.fn(), speak: vi.fn(), stopSpeaking: vi.fn(), unlockAudio: vi.fn(), audioUnlocked: vi.fn(), speechLevel: vi.fn(), readAvatarSpeech: vi.fn(),
+}));
+vi.mock('../../lib/narratorSpeech', () => ({ loadNarratorSpeech: async () => speech }));
 vi.mock('../../lib/api', () => ({ api: { getNativeRuntime: mocks.getNativeRuntime, getAppMembership: vi.fn(), listenNative: mocks.listenNative } }));
 vi.mock('./HostedAppFrame', () => ({
   HostedAppFrame: (props: { host?: NativeHost }) => { mocks.frames.push(props); return <div data-testid="frame">the app</div>; },
@@ -21,7 +25,7 @@ import { bumpSessionGeneration, setSessionOwner } from '../../lib/sessionGenerat
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-type Asks = { listen?: boolean; offers?: boolean; formlogic?: { visitors?: boolean } };
+type Asks = { listen?: boolean; listenOnDevice?: boolean; offers?: boolean; formlogic?: { visitors?: boolean } };
 const runtime = (asks: Asks, access: 'application' | 'members', appId: string, userId: string) => ({
   data: {
     name: 'Narrator',
@@ -126,6 +130,56 @@ describe('what the page can do for the app', () => {
 });
 
 describe('listening', () => {
+  it('recognizes in the browser after FormLogic Stop with the speech server disabled', async () => {
+    await open({ listenOnDevice: true });
+    const narratorCall = (action: string) => act(async () => host().narrator!(action, {}));
+    expect(await narratorCall('narratorListen')).toEqual({ state: 'asking' });
+    expect(getUserMedia).not.toHaveBeenCalled();
+    await press('Allow');
+    hear(1);
+    await press('Stop', bar()!);
+    expect(await narratorCall('narratorListenStatus')).toEqual({ state: 'ended' });
+    expect(await ask('stop')).toEqual({ text: '', reason: 'nothing' });
+    speech.transcribeWav.mockResolvedValueOnce(' a local transcript ');
+    expect(await narratorCall('narratorFinish')).toEqual({ text: 'a local transcript' });
+    const [wav, signal] = speech.transcribeWav.mock.calls.at(-1)!;
+    expect(new TextDecoder().decode(wav.subarray(0, 4))).toBe('RIFF');
+    expect(signal.aborted).toBe(false);
+    expect(mocks.listenNative).not.toHaveBeenCalled();
+    expect(released()).toBe(true);
+  });
+
+  it('requires the on-device owner setting and honors a denied microphone request', async () => {
+    await open({ listen: true });
+    expect(await act(async () => host().narrator!('narratorListen', {}))).toEqual({ state: 'refused', reason: 'off' });
+    await close();
+    await open({ listenOnDevice: true });
+    expect(await act(async () => host().narrator!('narratorListen', {}))).toEqual({ state: 'asking' });
+    await press('Not now');
+    expect(await act(async () => host().narrator!('narratorListenStatus', {}))).toEqual({ state: 'idle', reason: 'denied' });
+    expect(getUserMedia).not.toHaveBeenCalled();
+  });
+
+  it('reports playback while it runs and stops owned audio when the frame closes', async () => {
+    await open();
+    let end: () => void = () => {};
+    speech.speak.mockImplementationOnce(() => new Promise<void>(resolve => { end = resolve; }));
+    speech.audioUnlocked.mockReturnValue(true);
+    speech.speechLevel.mockReturnValue(0.6);
+    const mouth = { speech: { visemes: [0.3, 0.2] }, time: 0.25 };
+    speech.readAvatarSpeech.mockReturnValue(mouth);
+    expect(host().readAvatarSpeech!()).toBe(null);
+    const settings = { preset: 'bright', speed: 1.2, pitchHz: 220 };
+    const playing = await act(async () => host().narrator!('narratorSpeak', { text: 'hello', companion: 'aria', settings })) as { id: number };
+    expect(speech.speak).toHaveBeenCalledWith('hello', 'aria', settings);
+    expect(host().readAvatarSpeech!()).toBe(mouth);
+    expect(await host().narrator!('narratorSpeechStatus', { id: playing.id })).toMatchObject({ speaking: true, level: 0.6 });
+    await act(async () => { host().gone(); end(); });
+    expect(speech.stopSpeaking).toHaveBeenCalled();
+    expect(host().readAvatarSpeech!()).toBe(null);
+    expect(await host().narrator!('narratorSpeechStatus', { id: playing.id })).toMatchObject({ speaking: false });
+  });
+
   it('is refused where the owner has it off, and nobody is asked', async () => {
     await open({});
     expect(await ask('start')).toEqual({ state: 'refused', reason: 'off' });

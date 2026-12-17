@@ -19,6 +19,7 @@
 // outcome uncertain itself ({uncertain:true} — e.g. an op that expired while claimed);
 // that verdict wins over the status word.
 import { resolveBackendApiUrl } from '../../lib/apiBase';
+import { readCsrfToken } from '../../lib/csrf';
 import { generateId } from '../../lib/utils';
 
 /** Poll cadence while a relayed op is in flight. */
@@ -107,10 +108,8 @@ function firstString(...values: unknown[]): string | undefined {
 }
 
 function csrfHeaders(): Record<string, string> {
-  const csrf = typeof document !== 'undefined'
-    ? document.cookie.match(/(?:^|;\s*)formlogic_csrf=([^;]*)/)?.[1]
-    : undefined;
-  return csrf ? { 'X-CSRF-Token': decodeURIComponent(csrf) } : {};
+  const csrf = readCsrfToken();
+  return csrf ? { 'X-CSRF-Token': csrf } : {};
 }
 
 interface OpStatusData {

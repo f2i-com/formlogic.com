@@ -47,6 +47,8 @@ export interface NativeHost {
   abilities: () => HostAbilities;
   /** Throws for an `op` it does not know, as every bridge does: the app hears the message. */
   dictate: (input: Record<string, unknown>) => Promise<DictateAnswer>;
+  narrator?: (action: string, input: Record<string, unknown>) => Promise<unknown>;
+  readAvatarSpeech?: () => import('./narratorSpeech').AvatarSpeech;
   addApp: (input: Record<string, unknown>, read: AppReader) => AddAppAnswer;
   /** The frame that was asking has gone (closed, or opened again): the microphone is let go. */
   gone: () => void;

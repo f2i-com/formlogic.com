@@ -766,6 +766,29 @@ JS;
         $this->assertSame(['pcm', 'wav'], $formats);
     }
 
+    public function testALinkedComputerStreamsItsChatBeforeTheFinalDelivery(): void
+    {
+        $this->boot();
+        $app = $this->app(uses: ['chat'], parts: true);
+        $id = $this->queue($app['id'], 'chat');
+        $worker = $this->worker();
+        $worker->tick();
+        [$relay, , $pair] = $this->oaiyTakes('chat');
+        $this->oaiySends($relay, $pair, [0 => ['v' => 1, 'kind' => 'delta', 'delta' => 'Working on the counter']], null);
+        $worker->tick();
+        $worker->tick();
+        $this->assertSame('running', $this->job($id)['status']);
+        $this->assertSame(['Working on the counter'], array_column($this->appRows($app['id'], 'SELECT text FROM parts ORDER BY n'), 'text'));
+        $this->assertSame([], $this->appRows($app['id'], 'SELECT text FROM deliveries'));
+        $this->oaiySends($relay, $pair, [
+            1 => ['v' => 1, 'kind' => 'delta', 'delta' => '. Done.'],
+            2 => ['v' => 1, 'kind' => 'final', 'completion' => 'Working on the counter. Done.'],
+        ]);
+        $worker->tick();
+        $this->assertSame('done', $this->job($id)['status']);
+        $this->assertSame(['Working on the counter. Done.'], array_column($this->appRows($app['id'], 'SELECT text FROM deliveries'), 'text'));
+    }
+
     /** Where a line's sound may be cut to pass on what is before: in its last pause, once there is half a second to play. */
     public function testALinesSoundIsCutInItsPauses(): void
     {

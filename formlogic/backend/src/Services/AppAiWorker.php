@@ -6,6 +6,7 @@ namespace FormLogic\Services;
 
 use FormLogic\Database\MySQLConnection;
 use FormLogic\Support\DataEncryption;
+use FormLogic\Support\Environment;
 use PDO;
 use Psr\Log\LoggerInterface;
 
@@ -136,9 +137,16 @@ final class AppAiWorker
         $site = new AIService();
         $site->useSiteDesktop($desktop);
         $ai = AppAiService::standalone($mysql, $native);
+        // A local model may need several minutes to generate a complete file.
+        // Stay below Studio's 630-second deadline and the worker's backstop.
+        $chatTimeout = filter_var(Environment::get('APP_AI_CHAT_TIMEOUT', '120'), FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => 600, 'default' => 120],
+        ]);
         return new self(
             $mysql, $ai, new AppAiSiteSettings(), $native, new NativeRecordEventRouter(new FlowService($mysql), $ai),
-            $desktop, $computers, new AppAiUpstream(static fn(): ?array => $site->envUpstream(), speech: static fn(): ?array => $site->envSpeech()), self::resultsPath(), DataEncryption::fromEnvironment(),
+            $desktop, $computers, new AppAiUpstream(static fn(): ?array => $site->envUpstream(),
+                chatTimeout: $chatTimeout, speech: static fn(): ?array => $site->envSpeech()),
+            self::resultsPath(), DataEncryption::fromEnvironment(),
         );
     }
 
@@ -704,8 +712,11 @@ final class AppAiWorker
             $this->finish($job, $answer);
             $count++;
         }
-        $this->parts();
+        foreach ($this->env->progress() as $id => $progress) {
+            $this->passPart((string) $id, $progress);
+        }
         $running = $this->pdo()->query("SELECT * FROM app_ai_jobs WHERE status = 'running'")->fetchAll(PDO::FETCH_ASSOC);
+        $this->passed = array_intersect_key($this->passed, array_flip(array_column($running, 'id')));
         foreach ($running as $job) {
             $age = microtime(true) - (float) strtotime(substr((string) $job['started_at'], 0, 19) . ' UTC');
             if ($job['relay_id'] === null) {
@@ -769,6 +780,9 @@ final class AppAiWorker
                 $this->desktop->cancel((string) $job['relay_id'], (string) $job['relay_owner']);
                 $this->finish($job, ['ok' => false, 'code' => 'timeout', 'message' => 'The AI did not answer in time.']);
             } else {
+                if ($job['app_id'] !== null && $job['kind'] === 'chat' && $seen['content'] !== '') {
+                    $this->passPart((string) $job['id'], ['text' => $seen['content']], $job);
+                }
                 continue;
             }
             $count++;
@@ -819,34 +833,27 @@ final class AppAiWorker
      * rest is still being made. Parts are in order and best effort: an app that does not take one is
      * sent no more of that job's, and the whole answer follows as the job's delivery whatever happened.
      */
-    private function parts(): void
+    private function passPart(string $id, array $progress, ?array $job = null): void
     {
-        foreach (array_keys($this->passed) as $id) {
-            if (!$this->env->has((string) $id)) unset($this->passed[$id]);
+        $state = $this->passed[$id] ?? ['n' => 0, 'chars' => 0, 'bytes' => 0, 'at' => 0.0, 'off' => false];
+        if ($state['off']) return;
+        if (isset($progress['text'])) {
+            $length = mb_strlen($progress['text']);
+            if ($length <= $state['chars'] || microtime(true) - $state['at'] < self::PART_EVERY) return;
+            $body = ['text' => $progress['text']];
+            $state['chars'] = $length;
+        } else {
+            $cut = self::pauseIn($progress['pcm'], $state['bytes'], $progress['rate']);
+            if ($cut === null) return;
+            $body = self::soundPart(substr($progress['pcm'], $state['bytes'], $cut - $state['bytes']), $progress['rate']);
+            $state['bytes'] = $cut;
         }
-        foreach ($this->env->progress() as $id => $so) {
-            $id = (string) $id;
-            $state = $this->passed[$id] ?? ['n' => 0, 'chars' => 0, 'bytes' => 0, 'at' => 0.0, 'off' => false];
-            if ($state['off']) continue;
-            $body = null;
-            if (isset($so['text'])) {
-                $length = mb_strlen($so['text']);
-                if ($length <= $state['chars'] || microtime(true) - $state['at'] < self::PART_EVERY) continue;
-                $body = ['text' => $so['text']];
-                $state['chars'] = $length;
-            } else {
-                $cut = self::pauseIn($so['pcm'], $state['bytes'], $so['rate']);
-                if ($cut === null) continue;
-                $body = self::soundPart(substr($so['pcm'], $state['bytes'], $cut - $state['bytes']), $so['rate']);
-                $state['bytes'] = $cut;
-            }
-            $job = $this->job($id);
-            if ($job === null || $job['status'] !== 'running') continue;
-            $state['at'] = microtime(true);
-            if ($this->part($job, $state['n'], $body)) $state['n']++;
-            else $state['off'] = true;
-            $this->passed[$id] = $state;
-        }
+        $job ??= $this->job($id);
+        if ($job === null || $job['status'] !== 'running') return;
+        $state['at'] = microtime(true);
+        if ($this->part($job, $state['n'], $body)) $state['n']++;
+        else $state['off'] = true;
+        $this->passed[$id] = $state;
     }
 
     /** A piece of a line's sound as a part carries it: a WAV, as a data URL, and how long it plays. */

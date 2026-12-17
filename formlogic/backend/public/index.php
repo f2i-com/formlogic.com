@@ -1587,7 +1587,7 @@ $sessionOrigins = $sessionOriginConfig === null ? [] : array_map('trim', explode
 $connectedApp = static fn (string $host): ?array => $container->get(\FormLogic\Services\AppDomainService::class)->resolveAppSlugByHost($host);
 
 // Add CSRF middleware (validates tokens on state-changing requests).
-$app->add(new CsrfMiddleware('formlogic_csrf', 'X-CSRF-Token', $cookieName, $csrfSecret, $sessionOrigins,
+$app->add(new CsrfMiddleware($settings['settings']['cookie']['csrfName'], 'X-CSRF-Token', $cookieName, $csrfSecret, $sessionOrigins,
     static function (string $host) use ($connectedApp): ?array {
         $app = $connectedApp($host);
         return $app === null ? null : ['appId' => $app['id'], 'host' => $host];

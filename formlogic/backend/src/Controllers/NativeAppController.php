@@ -771,6 +771,7 @@ class NativeAppController
                 // signed-in person an app it made, which the page asks them about and adds to their
                 // own apps (settings.softnApps).
                 $asked = [
+                    'listenOnDevice' => $plugin === null && ($settings['softnListen'] ?? null) === 'allow',
                     'listen' => $plugin === null && $this->listening !== null && $this->listening->on($app),
                     'offers' => $plugin === null && ($settings['softnApps'] ?? null) === 'allow',
                 ];
