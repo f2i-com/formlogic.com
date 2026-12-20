@@ -3,7 +3,8 @@
 // workspace and App Studio show the same thing in place as their preview. They used to frame that
 // page instead, and a FormLogic page may not be framed (the web root sends frame-ancestors 'none'
 // for every page of the app shell), so on a real server the preview was refused by the browser.
-import { lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { lazyWithRetry } from '../../lib/lazyWithRetry';
+import { Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { DomainSignInContext, isAnotherAddress } from '../../lib/domainSignIn';
 import { Link } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
@@ -29,8 +30,8 @@ import { passAction, unmetRequirement } from '../../lib/passes';
 /** The codes an app refuses with when it requires a pass the member does not hold (AccessGateService). */
 const PASS_REFUSALS = ['pass_required', 'plugin_unavailable'];
 
-const PhoneRequests = lazy(() => import('../apps/PhoneRequests').then(m => ({ default: m.PhoneRequests })));
-const AppointmentCalendar = lazy(() => import('../apps/AppointmentCalendar').then(m => ({ default: m.AppointmentCalendar })));
+const PhoneRequests = lazyWithRetry(() => import('../apps/PhoneRequests').then(m => ({ default: m.PhoneRequests })));
+const AppointmentCalendar = lazyWithRetry(() => import('../apps/AppointmentCalendar').then(m => ({ default: m.AppointmentCalendar })));
 
 function phoneInbox(manifest?: string): 'food-orders' | 'dog-walking' | undefined {
   if (!manifest || (!manifest.includes('food-orders') && !manifest.includes('dog-walking'))) return;
