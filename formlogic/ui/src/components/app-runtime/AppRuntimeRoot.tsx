@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { listenForWalks } from '../apps/liveWalk';
+import { listenForAppointments } from '../apps/liveAppointments';
 import { Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { useAppRuntimeStore } from '../../stores/appRuntimeStore';
 import { startFlowDispatcher } from '../../client-runtime/flows/flowDispatcher';
@@ -54,6 +56,16 @@ export function AppRuntimeRoot() {
     if (!appSlug || !appId || !canRunFlows) return;
     return startFlowDispatcher(appSlug, { id: appId });
   }, [appSlug, appId, canRunFlows]);
+
+  const ownerDesk = config?.app.canManage === true && config.app.settings?.aokieWorkspace === true &&
+    config.app.slug === appSlug;
+  useEffect(() => {
+    if (!ownerDesk || !appId || !appSlug || !canRunFlows) return;
+    const desk = { id: appId, slug: appSlug };
+    const stopWalks = listenForWalks(desk);
+    const stopAppointments = listenForAppointments(desk);
+    return () => { stopWalks(); stopAppointments(); };
+  }, [appSlug, appId, canRunFlows, ownerDesk]);
 
   // Point the browser at THIS app's dynamic manifest + theme-color so an
   // installed PWA uses the owner-configured install name/theme instead of the

@@ -228,7 +228,7 @@ class MarketplaceSandboxService
 
     /**
      * Lazily install a bundled Free SoftN business pack's `.softn` archive under a deterministic
-     * internal demo app ID and seed its turnkey demo workspace (`POST /api/setup` + `POST /api/sample/load`)
+     * internal demo app ID and seed its turnkey demo workspace
      * ONCE so every sandbox visitor immediately explores a rich populated app in an isolated SQLite copy.
      *
      * $publicOrigin is the address the visitor reached this site by (McpOAuthService::publicOrigin):
@@ -237,7 +237,7 @@ class MarketplaceSandboxService
      */
     public function ensureBundledDemoInstalled(string $slug, string $archivePath, string $businessName, string $publicOrigin = ''): string
     {
-        $demoAppId = SoftnPackCatalog::demoAppIdFor($slug);
+        $demoAppId = SoftnPackCatalog::demoAppIdFor($slug, $archivePath);
         if ($this->native->project($demoAppId) !== null) {
             return $demoAppId;
         }
@@ -281,15 +281,21 @@ class MarketplaceSandboxService
                     'headers' => [['content-type', 'application/json']],
                     'bodyBase64' => base64_encode($setupPayload),
                 ] + $address, $ownerIdentity);
-                $this->native->containerRequest($demoAppId, [
+                $sampleRequest = [
                     'method' => 'POST',
                     'path' => '/api/sample/load',
                     'query' => '',
                     'headers' => [['content-type', 'application/json']],
                     'bodyBase64' => base64_encode('{}'),
-                ] + $address, $ownerIdentity);
+                ] + $address;
+                $sample = $this->native->containerRequest($demoAppId, $sampleRequest, $ownerIdentity);
+                // Newer turnkey demos use a different route. Do not repeat a successful or rejected load.
+                if (in_array($sample['status'], [404, 405], true)) {
+                    $sampleRequest['path'] = '/api/demo/load';
+                    $this->native->containerRequest($demoAppId, $sampleRequest, $ownerIdentity);
+                }
             } catch (\Throwable) {
-                // Non-turnkey or custom apps may not implement /api/setup or /api/sample/load; ignore cleanly.
+                // Setup and sample data are optional for custom apps.
             }
         }
 

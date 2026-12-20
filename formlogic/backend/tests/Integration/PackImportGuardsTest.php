@@ -10,7 +10,9 @@ use FormLogic\Database\SQLiteConnection;
 use FormLogic\Services\AppService;
 use FormLogic\Services\AppUserService;
 use FormLogic\Services\FormService;
+use FormLogic\Services\NativeAppService;
 use FormLogic\Services\PackService;
+use FormLogic\Services\SoftnPackCatalog;
 use PDO;
 use PHPUnit\Framework\TestCase;
 use Slim\Psr7\Response as SlimResponse;
@@ -151,5 +153,45 @@ final class PackImportGuardsTest extends TestCase
         self::assertArrayNotHasKey('publicRecords', $screen);
         self::assertArrayNotHasKey('publicRecordFields', $screen);
         self::$forms->deleteForm($result['forms'][0]['id']);
+    }
+
+    public function testOnlyTheOwnersSelectedDatabaseSurvivesALinkFormsInstall(): void
+    {
+        $apps = new AppService(self::$mysql, self::$forms);
+        $target = $apps->createApp(['name' => 'Owned database'], $this->userId)['id'];
+        $native = new NativeAppService(sys_get_temp_dir() . '/fl-pack-db-' . bin2hex(random_bytes(6)));
+        $packs = new PackService(self::$mysql, self::$forms, $apps, new AppUserService(self::$mysql), native: $native);
+        try {
+            $native->initFormAppDatabase($target);
+            $catalog = new SoftnPackCatalog();
+            foreach ([null, $target] as $selected) {
+                $pack = $catalog->buildInstallablePack('property-maintenance-softn', 'link_forms', $target);
+                $result = $packs->importPack($pack, $this->userId, approvedConnectorGrants: [], linkFormsTargetId: $selected);
+                try {
+                    $settings = $apps->getApp($result['apps'][0]['id'])['settings'];
+                    self::assertSame($selected, $settings['sharedDatabaseAppId'] ?? null);
+                    self::assertSame($selected, $settings['linkedSoftnAppId'] ?? null);
+                    self::assertNotEmpty($result['forms']);
+                    foreach ($result['forms'] as $form) {
+                        $binding = self::$forms->getForm($form['id'])['settings']['nativeTableBinding'] ?? null;
+                        self::assertSame($selected, $binding['appId'] ?? null);
+                    }
+                } finally {
+                    $packs->uninstallPack($result['installationId'], $this->userId);
+                }
+                self::assertTrue($native->hasManagedDatabase($target));
+            }
+
+            try {
+                $packs->importPack($pack, 'different-user', approvedConnectorGrants: [], linkFormsTargetId: $target);
+                self::fail('Cannot link another owner’s database');
+            } catch (\InvalidArgumentException $e) {
+                self::assertStringContainsString('database you own', $e->getMessage());
+            }
+            self::assertFalse(self::$pdo->inTransaction());
+        } finally {
+            $native->remove($target);
+            $apps->deleteApp($target);
+        }
     }
 }

@@ -49,6 +49,8 @@ class PackService
      *   CLI provisioning). Every HTTP import boundary MUST pass an explicit
      *   array — PackController fails closed with 400 grant_review_required
      *   when a request omits it.
+     * @param ?string $linkFormsTargetId Only for a bundled SoftN link_forms
+     *   install. This is the owner's selection, never a value from the pack.
      */
     public function importPack(
         array $packData,
@@ -56,7 +58,8 @@ class PackService
         ?string $catalogId = null,
         ?string $versionId = null,
         ?string $verifiedScreenTrust = null,
-        ?array $approvedConnectorGrants = null
+        ?array $approvedConnectorGrants = null,
+        ?string $linkFormsTargetId = null
     ): array
     {
         // Validate structure
@@ -110,6 +113,16 @@ class PackService
         }
 
         try {
+            // Check again under lock so the selected app still belongs to the
+            // installer when we attach its database to the new reports.
+            if ($linkFormsTargetId !== null) {
+                $owner = $this->mysql->prepare('SELECT owner_id FROM apps WHERE id = ? FOR UPDATE');
+                $owner->execute([$linkFormsTargetId]);
+                if ($owner->fetchColumn() !== $userId || !($this->native ??= new NativeAppService())->hasManagedDatabase($linkFormsTargetId)) {
+                    throw new \InvalidArgumentException('Choose an existing SoftN database you own.');
+                }
+            }
+
             // 1. Build form ID map: packFormId → new UUID
             $formIdMap = [];
             foreach ($packData['forms'] as $packForm) {
@@ -416,6 +429,12 @@ class PackService
             //     - Forms with `settings.nativeTableBinding.appId = "@packApp:<id>"` bind live to the installed SoftN app's SQLite table
             //     - Companion Form Apps with `settings.sharedDatabaseAppId` / `linkedSoftnAppId` bind to the installed SoftN app
             if ($appIdByPackId !== []) {
+                // Bundled reports linked after a standalone install have no
+                // in-pack SoftN app. Admit only the separately selected target.
+                $resolveApp = static function (string $ref) use ($appIdByPackId, $linkFormsTargetId): ?string {
+                    if ($ref === $linkFormsTargetId) return $linkFormsTargetId;
+                    return str_starts_with($ref, '@packApp:') ? ($appIdByPackId[substr($ref, 9)] ?? null) : null;
+                };
                 foreach ($packData['forms'] ?? [] as $packForm) {
                     $pfId = (string) ($packForm['packFormId'] ?? '');
                     $realFormId = $formIdMap[$pfId] ?? null;
@@ -423,9 +442,7 @@ class PackService
                     $ntb = is_array($packFormSettings['nativeTableBinding'] ?? null) ? $packFormSettings['nativeTableBinding'] : null;
                     if ($realFormId === null || $ntb === null) continue;
                     $ref = is_string($ntb['appId'] ?? null) ? $ntb['appId'] : '';
-                    if (!str_starts_with($ref, '@packApp:')) continue;
-                    $targetPackAppId = substr($ref, 9);
-                    $realTargetAppId = $appIdByPackId[$targetPackAppId] ?? null;
+                    $realTargetAppId = $resolveApp($ref);
                     if ($realTargetAppId === null) continue;
                     $existingForm = $this->formService->getForm($realFormId);
                     $resolvedSettings = is_array($existingForm['settings'] ?? null) ? $existingForm['settings'] : [];
@@ -449,22 +466,18 @@ class PackService
                     $changed = false;
                     $existingApp = $this->appService->getApp($realAppId);
                     $resolvedAppSettings = is_array($existingApp['settings'] ?? null) ? $existingApp['settings'] : [];
-                    if (str_starts_with($sharedRef, '@packApp:')) {
-                        $targetId = $appIdByPackId[substr($sharedRef, 9)] ?? null;
-                        if ($targetId !== null && $targetId !== $realAppId) {
-                            $resolvedAppSettings['sharedDatabaseAppId'] = $targetId;
-                            $changed = true;
-                            if (isset($packApp['nativeProject'])) {
-                                ($this->native ??= new NativeAppService())->setSharedDatabaseLink($realAppId, $targetId);
-                            }
+                    $targetId = $resolveApp($sharedRef);
+                    if ($targetId !== null && $targetId !== $realAppId) {
+                        $resolvedAppSettings['sharedDatabaseAppId'] = $targetId;
+                        $changed = true;
+                        if (isset($packApp['nativeProject'])) {
+                            ($this->native ??= new NativeAppService())->setSharedDatabaseLink($realAppId, $targetId);
                         }
                     }
-                    if (str_starts_with($linkedRef, '@packApp:')) {
-                        $targetId = $appIdByPackId[substr($linkedRef, 9)] ?? null;
-                        if ($targetId !== null && $targetId !== $realAppId) {
-                            $resolvedAppSettings['linkedSoftnAppId'] = $targetId;
-                            $changed = true;
-                        }
+                    $targetId = $resolveApp($linkedRef);
+                    if ($targetId !== null && $targetId !== $realAppId) {
+                        $resolvedAppSettings['linkedSoftnAppId'] = $targetId;
+                        $changed = true;
                     }
                     if ($changed) {
                         $this->appService->updateApp($realAppId, ['settings' => $resolvedAppSettings]);

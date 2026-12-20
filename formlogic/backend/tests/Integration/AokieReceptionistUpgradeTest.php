@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The in-place upgrade, tested the way it is used: install an OLD release of the
- * Aokie Receptionist (the signed marketplace records of 1.0.1 and 1.1.0, kept as
+ * Aokie Receptionist (the signed marketplace records up to 1.3.2, kept as
  * fixtures), upgrade it with the bundled pack, and compare the app with a fresh
  * install of the bundled pack - forms, fields, screens and their trust, app logic,
  * settings, roles, reports, flows and bindings. Records and everything an owner
@@ -121,7 +121,7 @@ final class AokieReceptionistUpgradeTest extends TestCase
     /** @return array<string,array{0:string}> */
     public static function oldReleases(): array
     {
-        return ['1.0.1' => ['1.0.1'], '1.1.0' => ['1.1.0']];
+        return ['1.0.1' => ['1.0.1'], '1.1.0' => ['1.1.0'], '1.2.0' => ['1.2.0'], '1.3.0' => ['1.3.0'], '1.3.1' => ['1.3.1'], '1.3.2' => ['1.3.2']];
     }
 
     #[DataProvider('oldReleases')]
@@ -132,6 +132,11 @@ final class AokieReceptionistUpgradeTest extends TestCase
         $appId = $this->install($this->oldRecord($oldVersion)['pack'], $owner);
         $formMap = $this->formMap($appId);
 
+        $hasOrders = version_compare($oldVersion, '1.3.0', '>=');
+        $order = $hasOrders ? self::$responses->createResponse($formMap['orders'], [
+            'answers' => ['source' => 'call', 'status' => 'new', 'call_id' => 'call_kept',
+                'order_items' => '[{"name":"Pizza","quantity":2}]', 'order_app_id' => 'food-store'],
+        ]) : null;
         // Operator data the upgrade must not touch.
         $settingsRow = self::$responses->createResponse($formMap['receptionist-settings'], [
             'answers' => ['business_name' => 'RETAIN-ME', 'active' => 'yes', 'greeting' => 'Hello from the owner'],
@@ -145,12 +150,20 @@ final class AokieReceptionistUpgradeTest extends TestCase
         $dryRun = self::$upgrade->run($appId, $record, false);
         $this->assertSame('dry-run', $dryRun['mode']);
         $this->assertSame($oldVersion, $dryRun['installedVersion']);
-        $this->assertSame('1.2.0', $dryRun['packVersion']);
+        $this->assertSame('1.4.1', $dryRun['packVersion']);
         $this->assertFalse($dryRun['applied']);
         $this->assertTrue($dryRun['changes']['installationVersion']);
-        $this->assertContains('sms-ack-sweep', $dryRun['changes']['flows']['created']);
-        $this->assertContains('delivery_note', $dryRun['changes']['forms']['sms-messages']['fieldsAdded']);
-        $this->assertContains('status', $dryRun['changes']['forms']['sms-messages']['fieldsUpdated']);
+        if (version_compare($oldVersion, '1.2.0', '<')) {
+            $this->assertContains('sms-ack-sweep', $dryRun['changes']['flows']['created']);
+            $this->assertContains('delivery_note', $dryRun['changes']['forms']['sms-messages']['fieldsAdded']);
+            $this->assertContains('status', $dryRun['changes']['forms']['sms-messages']['fieldsUpdated']);
+        }
+        if (!$hasOrders) {
+            $this->assertContains('order_items', $dryRun['changes']['forms']['orders']['fieldsAdded']);
+            $this->assertContains('order_app_id', $dryRun['changes']['forms']['receptionist-settings']['fieldsAdded']);
+        } else {
+            $this->assertContains('after-call-actions', $dryRun['changes']['flows']['updated']);
+        }
         $this->assertSame([], $dryRun['skipped']);
         $this->assertSame($before, $this->comparable($appId, $owner), 'a dry run writes nothing');
 
@@ -158,7 +171,9 @@ final class AokieReceptionistUpgradeTest extends TestCase
         $applied = self::$upgrade->run($appId, $record, true, null, $dryRun['connectorGrantsHeldBack']);
         $this->assertTrue($applied['applied']);
         $this->assertSame([], $applied['skipped']);
-        $this->assertNotEmpty($applied['snapshots']);
+        if (!$hasOrders) {
+            $this->assertNotEmpty($applied['snapshots']);
+        }
 
         // A fresh install of the bundled pack, by someone else.
         $freshOwner = $this->newUser();
@@ -182,11 +197,19 @@ final class AokieReceptionistUpgradeTest extends TestCase
         // One installation, now at the bundled version.
         $installations = self::$pdo->prepare('SELECT pack_version FROM pack_installations WHERE user_id = ? AND pack_id = ?');
         $installations->execute([$owner, AokieReceptionistUpgradeService::PACK_ID]);
-        $this->assertSame(['1.2.0'], $installations->fetchAll(PDO::FETCH_COLUMN));
+        $this->assertSame(['1.4.1'], $installations->fetchAll(PDO::FETCH_COLUMN));
 
         // The previous definition of each changed form is kept as a version.
-        $snapshot = self::$versions->getVersion($formMap['sms-messages'], $applied['snapshots']['sms-messages']['version']);
-        $this->assertNotContains('delivery_note', array_column($snapshot['data']['fields'], 'id'));
+        if ($order !== null) {
+            $this->assertSame($order['answers'], self::$responses->getResponse($formMap['orders'], $order['id'])['answers']);
+        } else {
+            $snapshot = self::$versions->getVersion($formMap['orders'], $applied['snapshots']['orders']['version']);
+            $this->assertNotContains('order_items', array_column($snapshot['data']['fields'], 'id'));
+        }
+        if (version_compare($oldVersion, '1.2.0', '<')) {
+            $sms = self::$versions->getVersion($formMap['sms-messages'], $applied['snapshots']['sms-messages']['version']);
+            $this->assertNotContains('delivery_note', array_column($sms['data']['fields'], 'id'));
+        }
 
         // A second run finds nothing to do.
         $again = self::$upgrade->run($appId, $record, true);
@@ -343,7 +366,9 @@ final class AokieReceptionistUpgradeTest extends TestCase
         $this->assertArrayHasKey('form:receptionist-settings screen', $skipped);
         $this->assertArrayHasKey('flow sms-ack-sweep', $skipped);
         $this->assertArrayHasKey('form:orders', $skipped);
-        $this->assertArrayHasKey('binding after-call-actions on aokie.call.transcript.settled', $skipped);
+        // The new flow itself reads Orders to suppress duplicate drafts. The
+        // upgrader skips it before binding changes when that form is absent.
+        $this->assertSame('it reads a form the installed app does not have', $skipped['flow after-call-actions']);
 
         // Left exactly as the owner had them.
         $this->assertSame('<p>Owner</p>', self::$forms->getForm($formMap['receptionist-settings'])['customScreen']['html']);

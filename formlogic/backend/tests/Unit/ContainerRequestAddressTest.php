@@ -11,6 +11,7 @@ use FormLogic\Services\MarketplaceSandboxService;
 use FormLogic\Services\MemberPluginService;
 use FormLogic\Services\NativeAppService;
 use FormLogic\Services\SoftnPackCatalog;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -139,7 +140,7 @@ final class ContainerRequestAddressTest extends TestCase
      *
      * @return array{0: MarketplaceSandboxService, 1: \ArrayObject<int, array{0: string, 1: string, 2: mixed}>}
      */
-    private function demos(array $project): array
+    private function demos(array $project, int $sampleStatus = 200): array
     {
         $this->sandboxes = sys_get_temp_dir() . '/fl-demo-address-' . bin2hex(random_bytes(6));
         mkdir($this->sandboxes, 0700, true);
@@ -155,8 +156,11 @@ final class ContainerRequestAddressTest extends TestCase
             return ['version' => 1];
         });
         foreach (['containerRequest', 'sandboxRequest', 'sandboxContainerRequest'] as $method) {
-            $native->method($method)->willReturnCallback(static function (string $appId, ...$rest) use ($calls, $method, $answer): array {
+            $native->method($method)->willReturnCallback(static function (string $appId, ...$rest) use ($calls, $method, $answer, $sampleStatus): array {
                 $calls[] = [$method, $appId, array_values(array_filter($rest, 'is_array'))[0]];
+                if ($method === 'containerRequest' && $rest[0]['path'] === '/api/sample/load') {
+                    return ['status' => $sampleStatus] + $answer;
+                }
                 return $method === 'sandboxRequest' ? ['status' => 200, 'body' => ['ok' => true]] : $answer;
             });
         }
@@ -192,9 +196,14 @@ final class ContainerRequestAddressTest extends TestCase
         $this->assertSame([['ownedBy', 'mkt_shop', MarketplaceSandboxService::DEMO_OWNER], 'sandboxRequest'], [$logicCalls[0], $logicCalls[1][0]]);
     }
 
-    public function testABundledDemosSetUpIsToldTheAddressAndCountedAsTheDemosAccount(): void
+    #[TestWith([200, false])]
+    #[TestWith([403, false])]
+    #[TestWith([404, true])]
+    #[TestWith([405, true])]
+    #[TestWith([500, false])]
+    public function testABundledDemosSetUpIsToldTheAddressAndCountedAsTheDemosAccount(int $sampleStatus, bool $fallback): void
     {
-        [$sandbox, $calls] = $this->demos(self::CONTAINER);
+        [$sandbox, $calls] = $this->demos(self::CONTAINER, $sampleStatus);
         $archive = $this->sandboxes . '/shop.softn';
         $zip = new \ZipArchive();
         $this->assertTrue($zip->open($archive, \ZipArchive::CREATE) === true);
@@ -217,6 +226,11 @@ final class ContainerRequestAddressTest extends TestCase
             $this->assertSame(['localhost:8080', false], [$setUp['host'] ?? null, $setUp['https'] ?? null]);
         }
         $this->assertSame(['/api/setup', '/api/sample/load'], [$calls[2][2]['path'], $calls[3][2]['path']]);
+        $this->assertCount($fallback ? 5 : 4, $calls);
+        if ($fallback) {
+            $expected = array_replace($calls[3][2], ['path' => '/api/demo/load']);
+            $this->assertSame(['containerRequest', $demoAppId, $expected], $calls[4]);
+        }
     }
 
     /**

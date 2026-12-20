@@ -3,7 +3,7 @@
 // workspace and App Studio show the same thing in place as their preview. They used to frame that
 // page instead, and a FormLogic page may not be framed (the web root sends frame-ancestors 'none'
 // for every page of the app shell), so on a real server the preview was refused by the browser.
-import { useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { DomainSignInContext, isAnotherAddress } from '../../lib/domainSignIn';
 import { Link } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
@@ -28,6 +28,17 @@ import { passAction, unmetRequirement } from '../../lib/passes';
 
 /** The codes an app refuses with when it requires a pass the member does not hold (AccessGateService). */
 const PASS_REFUSALS = ['pass_required', 'plugin_unavailable'];
+
+const PhoneRequests = lazy(() => import('../apps/PhoneRequests').then(m => ({ default: m.PhoneRequests })));
+const AppointmentCalendar = lazy(() => import('../apps/AppointmentCalendar').then(m => ({ default: m.AppointmentCalendar })));
+
+function phoneInbox(manifest?: string): 'food-orders' | 'dog-walking' | undefined {
+  if (!manifest || (!manifest.includes('food-orders') && !manifest.includes('dog-walking'))) return;
+  try {
+    const id = JSON.parse(manifest)?.id;
+    if (id === 'food-orders' || id === 'dog-walking') return id;
+  } catch { /* Unrelated or invalid manifest. */ }
+}
 
 /**
  * A person's answer to an app that asks to use files on this device (its owner's choice is 'ask'):
@@ -478,13 +489,26 @@ export function NativeAppView({ slug, fullScreen = false, onDomain = false, onLo
       </section>
     </div>;
   }
+  const frame = project && !project.site ? <HostedAppFrame initialPlace={startAt} navigateTo={fullScreen && !plugin ? navigateTo : undefined} onPlace={fullScreen && !plugin ? followRoute : undefined} onProblem={onSiteProblem} onConsole={onConsole} slug={slug} client={project.client} version={project.version} native={native} engine={current?.engine} bare={fullScreen} domain={ownDomain} plugin={plugin} onWallet={native?.wallet ? onWallet : undefined} host={plugin ? undefined : host} update={update} onUpdate={live ? onUpdate : undefined} showExtensionLicenseNotice={showExtensionLicenseNotice} /> : null;
+  // Only the signed-in owner in the full app can review calls. The app ID
+  // comes from the runtime response, never from the manifest or the sandbox.
+  const inbox = project && !project.site && !plugin && fullScreen && isOwner && !onDomain && project.storageScope?.appId &&
+    (phoneInbox(project.client['manifest.json']) ?? 'appointments');
   // (`relative`: the sign that the page is listening sits over the top of the app.)
   return project ? <div className="relative h-full">{project.site
     // A JavaScript app: the server's own pages in a frame, admitted by everything above as any app
     // is. Who is using it is said only to an app its members open; anyone's app is told nobody, and
     // what it keeps in the browser is kept for the app alone, as `storageScope` has it.
     ? <SiteAppFrame slug={slug} appId={project.storageScope?.appId ?? slug} name={name ?? ''} version={project.version} site={project.site} backendOrigins={project.origins} userId={project.access === 'members' ? userId ?? null : null} allowCredentialedUploads={Boolean(userId && (project.access === 'members' || current?.isOwner))} look={look} onProblem={onSiteProblem} onConsole={onConsole} onLost={siteLost} initialRoute={startAt} navigateTo={fullScreen ? navigateTo : undefined} onRoute={fullScreen ? followRoute : undefined} className={fullScreen ? undefined : 'min-h-[420px] rounded-2xl border border-slate-200 dark:border-slate-700'} />
-    : <HostedAppFrame initialPlace={startAt} navigateTo={fullScreen && !plugin ? navigateTo : undefined} onPlace={fullScreen && !plugin ? followRoute : undefined} onProblem={onSiteProblem} onConsole={onConsole} slug={slug} client={project.client} version={project.version} native={native} engine={current?.engine} bare={fullScreen} domain={ownDomain} plugin={plugin} onWallet={native?.wallet ? onWallet : undefined} host={plugin ? undefined : host} update={update} onUpdate={live ? onUpdate : undefined} showExtensionLicenseNotice={showExtensionLicenseNotice} />}
+    : inbox ? <div className="flex h-full flex-col">
+      <Suspense fallback={null}>
+        {inbox === 'appointments'
+          ? <AppointmentCalendar id={project.storageScope.appId} slug={slug} name={name || slug} manifest={project.client['manifest.json']} />
+          : <PhoneRequests kind={inbox} key={project.storageScope.appId} id={project.storageScope.appId} slug={slug}
+              name={name || (inbox === 'food-orders' ? 'Food Orders' : 'Dog Walking')} manifest={project.client['manifest.json']} />}
+      </Suspense>
+      <div className="relative min-h-0 flex-1">{frame}</div>
+    </div> : frame}
     {walletOpen && <WalletSheet slug={slug} appName={name || 'this app'} visitor={!!native?.visitor} onClose={closeWallet} />}
     {/* Listening: FormLogic's own question the first time, then its own sign for as long as the microphone is asked for or open. */}
     {dictation.view === 'question' && <ListenQuestion appName={name || 'this app'} onAnswer={dictation.answer} />}

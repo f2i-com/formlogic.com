@@ -85,7 +85,7 @@
     "aokie": {
       "path": "docs/contracts/aokie-connector-contract.v1.json",
       "contractVersion": 1,
-      "sha256": "07d2589987e19b28da7de1757f5fa4429769cf797d92c07600642ceab739f8a2"
+      "sha256": "6249e716dcabeafbdb1b689733f60d547a938ffa216b671d36696367544aaf88"
     },
     "siteZipp": {
       "pinnedBy": "the installed Softn release's ZIPP, copied to formlogic/ui/vendor/zipp (generated)",

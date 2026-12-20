@@ -1,0 +1,1252 @@
+{
+  "fl-001-equipment-hire": {
+    "service": "Equipment hire",
+    "mode": "booking",
+    "intake": "Ask which tools or machines they need, how many, which accessories and the hire dates. For a partial return, ask how many units came back and when."
+  },
+  "fl-002-party-hire-packages": {
+    "service": "Party hire",
+    "mode": "booking",
+    "intake": "Ask for the event date, delivery and collection days, guest count and package extras. List the shared pieces the hire team needs to check across the full hire period."
+  },
+  "fl-003-camera-lens-rental": {
+    "service": "Camera and lens hire",
+    "mode": "booking",
+    "intake": "Ask for shoot dates, camera bodies, lenses, batteries and chargers. Ask which substitute lenses would suit if the requested kit is unavailable."
+  },
+  "fl-004-costume-hire": {
+    "service": "Costume fitting and hire",
+    "mode": "booking",
+    "intake": "Ask about the costume, size and separate dates for fitting, rehearsal and performance. Ask for a preferred pickup time so wardrobe staff can check cleaning and fitting turnaround."
+  },
+  "fl-005-trailer-hire": {
+    "service": "Trailer hire",
+    "mode": "booking",
+    "intake": "Ask for the trailer type, pickup time and depot, hire duration and preferred return depot. Mention any one-way return in the request for depot staff."
+  },
+  "fl-006-portable-toilet-hire": {
+    "service": "Portable toilet hire and servicing",
+    "mode": "booking",
+    "intake": "Ask for the site, number of units, placement, dates and service frequency. For a blocked visit, ask when access will be possible and note that the service was missed."
+  },
+  "fl-007-scaffolding-hire": {
+    "service": "Scaffolding hire",
+    "mode": "booking",
+    "intake": "Ask for site dates and quantities of frames, braces and decks. For staged returns, ask how many of each component are due back on each date."
+  },
+  "fl-008-community-toy-library": {
+    "service": "Toy and game reservations",
+    "mode": "booking",
+    "intake": "Ask which game or toy the family would like and when they can collect it. If pieces were missing, ask which ones so a volunteer can check the box before release."
+  },
+  "fl-009-portable-building-hire": {
+    "service": "Site office and cabin hire",
+    "mode": "booking",
+    "intake": "Ask about site access, cabin layout, fit-out and delivery and removal dates. For an extension, ask for the new removal date so staff can check the next delivery."
+  },
+  "fl-010-musical-instrument-rental": {
+    "service": "Instrument hire and swaps",
+    "mode": "booking",
+    "intake": "Ask for the instrument, size, school or family hire arrangement and term dates. Ask whether a loaner is needed during repair so staff can treat it as part of the current hire."
+  },
+  "fl-011-pool-service-rounds": {
+    "service": "Pool servicing",
+    "mode": "booking",
+    "intake": "Ask for the suburb, pool type, visit frequency and preferred day. Ask whether the request concerns a skipped visit, routine service or a separate equipment quote."
+  },
+  "fl-012-lawn-mowing": {
+    "service": "Lawn mowing and garden care",
+    "mode": "booking",
+    "intake": "Ask for the suburb, garden size, mowing frequency, preferred weekday and extras such as hedge trimming. For a rain delay, ask which visit was missed and whether the usual rotation should continue."
+  },
+  "fl-013-electrical-contractor": {
+    "service": "Electrical service visits",
+    "mode": "booking",
+    "intake": "Ask for the property, requested work, preferred visit time and any known board or circuit label. For a label change, ask for the current wording and the requested wording."
+  },
+  "fl-014-pest-control-visits": {
+    "service": "Pest inspections and follow-ups",
+    "mode": "booking",
+    "intake": "Ask what was spotted, in which rooms and when access is available. Ask which areas were inaccessible last time so the technician can plan a return visit."
+  },
+  "fl-015-window-cleaning-quotes": {
+    "service": "Window cleaning quotes",
+    "mode": "enquiry",
+    "intake": "Ask about pane counts, floors, access and whether the job is inside, outside or both. For regular cleaning, ask whether the same scope applies to every visit."
+  },
+  "fl-016-air-conditioning-service": {
+    "service": "Air conditioning service",
+    "mode": "booking",
+    "intake": "Ask which indoor or outdoor unit needs attention, its installation date if known and a suitable visit time. For a replacement request, ask which component needs changing so staff can identify the right unit."
+  },
+  "fl-017-locksmith-key-register": {
+    "service": "Registered key orders",
+    "mode": "order",
+    "intake": "Ask for the quantity and collection preference. Leave key identification and collector authorisation to the locksmith without requesting key patterns or access codes."
+  },
+  "fl-018-house-painting-estimates": {
+    "service": "Painting estimates",
+    "mode": "enquiry",
+    "intake": "Ask which rooms and surfaces need painting, their approximate sizes and preferred colours and finishes. Ask which surfaces have changed since approval so the painting team can review the finish."
+  },
+  "fl-019-solar-panel-cleaning": {
+    "service": "Solar panel cleaning",
+    "mode": "booking",
+    "intake": "Ask for each building, roof section, panel count and available access times. Ask which arrays still need cleaning and list them by roof section in the request."
+  },
+  "fl-020-fence-installation-quotes": {
+    "service": "Fencing quotes",
+    "mode": "enquiry",
+    "intake": "Ask for each fence length, style, gates, removal work and finishes. Ask where adjoining runs meet so the estimator can account for shared posts."
+  },
+  "fl-021-builder-selections": {
+    "service": "Home finish selections",
+    "mode": "enquiry",
+    "intake": "Ask for the room, product and proposed change to the finish. Leave any allowance comparison or approval to the builder."
+  },
+  "fl-022-architectural-drawing-register": {
+    "service": "Drawing requests",
+    "mode": "support",
+    "intake": "Ask for the project reference, sheet number and issue date or revision needed. Ask whether they need a copy of an earlier issue or the latest drawings."
+  },
+  "fl-023-subcontractor-tenders": {
+    "service": "Trade tender enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the trade package, scope item and whether a price is missing, provisional or excluded. Leave figures and competing bids for private review."
+  },
+  "fl-024-concrete-pour-bookings": {
+    "service": "Concrete delivery slots",
+    "mode": "booking",
+    "intake": "Ask for the site, pour date, delivery window, volume and whether a receiving crew is available. For a discrepancy, ask which supplier docket relates to the affected load."
+  },
+  "fl-025-cabinetmaking-cut-lists": {
+    "service": "Cabinet workshop orders",
+    "mode": "order",
+    "intake": "Ask for the room, cabinet, panel dimensions, quantities, grain direction and edge finishes. Ask which pieces have different grain directions for the joiner to review."
+  },
+  "fl-026-flooring-roll-allocation": {
+    "service": "Flooring measure and quote",
+    "mode": "booking",
+    "intake": "Ask which rooms need measuring, approximate dimensions, preferred seam direction and a visit time. Mention unusually wide rooms for the estimator to compare with the roll width."
+  },
+  "fl-027-roofing-quotes": {
+    "service": "Roof replacement quotes",
+    "mode": "enquiry",
+    "intake": "Ask which roof faces need work, preferred sheet profile and colour, and whether removal is needed. For a colour change, ask whether the original quote has been accepted so the team can review it."
+  },
+  "fl-028-construction-handover": {
+    "service": "Handover defect reports",
+    "mode": "support",
+    "intake": "Ask for the room, defect, date noticed and whether a previous repair failed. Mention any previous repair in the message so staff can review whether to reopen the item."
+  },
+  "fl-029-survey-field-records": {
+    "service": "Survey site visits",
+    "mode": "booking",
+    "intake": "Ask for the parcel reference, fieldwork needed, site access window and required plan. Ask whether any expected field files are still outstanding for the survey team."
+  },
+  "fl-030-progress-claims-retention": {
+    "service": "Progress claim enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the work package, claim period and whether the issue concerns cumulative work, a new claim, retention or release. Leave financial details for the contract administrator."
+  },
+  "fl-031-removalist-quotes": {
+    "service": "Moving quotes",
+    "mode": "enquiry",
+    "intake": "Ask for both suburbs, moving date, stairs, access and a room-by-room furniture count. Ask about multiples of large items so the removalist can estimate volume."
+  },
+  "fl-032-skip-bin-hire": {
+    "service": "Skip bin hire and collection",
+    "mode": "booking",
+    "intake": "Ask for the site, bin size, waste type and requested dates. Ask whether a replacement bin is needed on the collection visit."
+  },
+  "fl-033-courier-dispatch-pod": {
+    "service": "Courier pickups and redelivery",
+    "mode": "booking",
+    "intake": "Ask for pickup and delivery suburbs, parcel count and preferred window. For a partial delivery, ask how many parcels are still missing."
+  },
+  "fl-034-furniture-delivery-assembly": {
+    "service": "Furniture delivery and assembly",
+    "mode": "booking",
+    "intake": "Ask for the order reference, delivery window, access and assembly or packaging removal needs. Ask which parts are missing so the crew can assess the need for a return visit."
+  },
+  "fl-035-freight-consolidation": {
+    "service": "Pallet freight bookings",
+    "mode": "booking",
+    "intake": "Ask for destination, departure preference, pallet count and whether the load can be split. Leave pallet space allocation to dispatch."
+  },
+  "fl-036-loading-dock-appointments": {
+    "service": "Loading dock appointments",
+    "mode": "booking",
+    "intake": "Ask for the purchase order reference, vehicle class, preferred bay and arrival window. For a delay, ask for the expected arrival time so staff can review alternative slots."
+  },
+  "fl-037-pallet-crate-exchange": {
+    "service": "Pallet and crate returns",
+    "mode": "support",
+    "intake": "Ask for the docket reference and counts issued, returned, disputed or unusable by container type. Summarise new issues and returns separately in the message for reconciliation."
+  },
+  "fl-038-mobile-storage-containers": {
+    "service": "Storage container appointments",
+    "mode": "booking",
+    "intake": "Ask whether they need delivery, yard access or final return, and their preferred date. Leave container location and access checks to the yard team."
+  },
+  "fl-039-newspaper-delivery-rounds": {
+    "service": "Newspaper delivery changes",
+    "mode": "support",
+    "intake": "Ask for the title, delivery days and exact pause dates or missed edition. Ask which edition they expect after a pause so staff can check the usual delivery pattern."
+  },
+  "fl-040-freight-damage-claims": {
+    "service": "Freight damage and shortage claims",
+    "mode": "support",
+    "intake": "Ask for the docket reference, expected and received carton counts and damage. Ask whether replacements have arrived and leave evidence and settlement details to the claims team."
+  },
+  "fl-041-car-detailing-bookings": {
+    "service": "Car detailing",
+    "mode": "booking",
+    "intake": "Ask for vehicle size, condition, preferred package, extras and appointment time. List only the treatments requested so staff can estimate cost and bay time."
+  },
+  "fl-042-tyre-storage-changeovers": {
+    "service": "Wheel storage and changeovers",
+    "mode": "booking",
+    "intake": "Ask for the vehicle, wheel set reference and preferred fitting time. Ask about any suspected mismatch for the tyre shop to investigate."
+  },
+  "fl-043-vehicle-sales-enquiries": {
+    "service": "Vehicle viewings and test drives",
+    "mode": "booking",
+    "intake": "Ask which listed vehicle they want to drive, their preferred time and whether they have a trade-in. Ask if they would consider a similar vehicle should their first choice be unavailable."
+  },
+  "fl-044-panel-beating-estimates-parts": {
+    "service": "Panel repair estimates",
+    "mode": "enquiry",
+    "intake": "Ask for the vehicle, damaged panels and any approval reference. Ask about any known delays so the workshop can check parts before discussing assembly dates."
+  },
+  "fl-045-windscreen-replacement": {
+    "service": "Mobile windscreen fitting",
+    "mode": "booking",
+    "intake": "Ask for the vehicle year, model, variant, glass options, suburb and fitting window. Leave matching the pane, checking stock and assigning a van to dispatch."
+  },
+  "fl-046-caravan-service-accessories": {
+    "service": "Caravan servicing and accessories",
+    "mode": "booking",
+    "intake": "Ask about the caravan model, existing equipment, inspection or installation needs and preferred date. Ask which alternatives the owner would consider and leave final approval to the workshop and owner."
+  },
+  "fl-047-marina-berth-allocation": {
+    "service": "Visitor berths",
+    "mode": "booking",
+    "intake": "Ask for arrival and departure dates, vessel length, beam and required services. Leave berth matching to marina staff, including the width check."
+  },
+  "fl-048-boat-yard-haul-out": {
+    "service": "Boat haul-out and hardstand",
+    "mode": "booking",
+    "intake": "Ask for vessel dimensions, proposed lift, contractor dates and relaunch. If relaunch is delayed, ask how long the space may be needed so the yard can check for clashes."
+  },
+  "fl-049-vehicle-auction-intake": {
+    "service": "Vehicle auction enquiries",
+    "mode": "enquiry",
+    "intake": "Ask whether this concerns listing, inspecting or collecting a vehicle and take the lot reference. Leave payment, collection authority and reserve approval checks to auction staff."
+  },
+  "fl-050-motorcycle-group-ride": {
+    "service": "Group ride places",
+    "mode": "booking",
+    "intake": "Ask for the ride, departure wave and any transfer request. For a transfer, ask for both the current and preferred waves so the organiser can avoid duplicate entries."
+  },
+  "fl-051-self-storage-unit-management": {
+    "service": "Self-storage unit hire",
+    "mode": "booking",
+    "intake": "Ask for the space needed, access preferences and planned move-in date. Leave vacancy and cleaning clearance checks to the storage team."
+  },
+  "fl-052-strata-requests-committee": {
+    "service": "Strata maintenance requests",
+    "mode": "support",
+    "intake": "Ask for the building, affected area and whether it concerns common property or a private lot. Leave private correspondence for the strata manager."
+  },
+  "fl-053-rental-property-inspections": {
+    "service": "Rental property inspections",
+    "mode": "booking",
+    "intake": "Ask whether this is an entry or exit inspection, the property reference and preferred time. For a dispute, ask which room and fixture are involved and leave evidence to the property manager."
+  },
+  "fl-054-physical-key-register": {
+    "service": "Property key loans",
+    "mode": "enquiry",
+    "intake": "Ask for the purpose of the loan and proposed pickup and return times. Leave key references, borrower details, authority and availability checks to the property office."
+  },
+  "fl-055-coworking-desks-credits": {
+    "service": "Coworking desks and meeting rooms",
+    "mode": "booking",
+    "intake": "Ask for a desk or room, date, hours and group size. For cancellation requests, ask which session is affected so reception can check prior credits."
+  },
+  "fl-056-open-home-follow-up": {
+    "service": "Open home follow-up",
+    "mode": "enquiry",
+    "intake": "Ask which property they inspected, whether they want to leave feedback and whether they want a callback. State their contact preference in the message for the agent."
+  },
+  "fl-057-commercial-lease-milestones": {
+    "service": "Commercial lease enquiries",
+    "mode": "enquiry",
+    "intake": "Ask which premises, milestone and document date the enquiry concerns. Distinguish proposed dates from active lease dates and leave confirmation to the property team."
+  },
+  "fl-058-holiday-home-owner-statements": {
+    "service": "Holiday property statements",
+    "mode": "support",
+    "intake": "Ask for the property reference, statement month and type of entry in question. Leave balances, supporting documents and adjustments for private review."
+  },
+  "fl-059-parking-permits-visitor-bookings": {
+    "service": "Visitor parking",
+    "mode": "booking",
+    "intake": "Ask for the building, visit window and number of visitor bays needed. Leave vehicle registration, visitor quotas and bay allocation to reception."
+  },
+  "fl-060-property-styling-staging": {
+    "service": "Property styling and staging",
+    "mode": "booking",
+    "intake": "Ask about the rooms, intended style, installation date and collection date. For an extension, ask for the revised collection date so staff can check furniture reservations."
+  },
+  "fl-061-caravan-park-reservations": {
+    "service": "Campsite and cabin stays",
+    "mode": "booking",
+    "intake": "Ask for dates, guests, site type, caravan length, power needs and any request for adjoining sites. Include the full vehicle length in the request so park staff can check site limits."
+  },
+  "fl-062-hostel-bed-allocation": {
+    "service": "Hostel beds and private rooms",
+    "mode": "booking",
+    "intake": "Ask for dates, guest count and whether the group wants shared beds or a private room. Ask if the group needs to stay together so staff can check beds against private room blocks."
+  },
+  "fl-063-guided-tour-departures": {
+    "service": "Guided tours",
+    "mode": "booking",
+    "intake": "Ask for the departure, party size and pickup point for each group of guests. Ask whether the group would consider separate departures if the guide has limited places."
+  },
+  "fl-064-travel-agent-itinerary": {
+    "service": "Travel itineraries and quotes",
+    "mode": "enquiry",
+    "intake": "Ask for destinations, dates, group size, accommodation, transfers and activities to compare. Ask which features matter most and leave package comparisons and supplier costs to the agent."
+  },
+  "fl-065-holiday-house-linen-exchange": {
+    "service": "Holiday house linen packs",
+    "mode": "order",
+    "intake": "Ask for the property, arrival date, bed setup and bundles to collect. For a bed change, ask which setup is needed for the next linen delivery."
+  },
+  "fl-066-charter-boat-seat-sales": {
+    "service": "Boat charters and individual seats",
+    "mode": "booking",
+    "intake": "Ask for the sailing, passenger count, gear needs and whether they want seats or a private charter. Ask about alternative dates so the operator can check private hire against existing seat bookings."
+  },
+  "fl-067-group-retreat-planner": {
+    "service": "Retreat accommodation and workshops",
+    "mode": "booking",
+    "intake": "Ask for the retreat, room preferences and workshop choices. For a room change, ask if workshop preferences are unchanged so staff can review clashes."
+  },
+  "fl-068-hotel-lost-property": {
+    "service": "Lost property claims",
+    "mode": "support",
+    "intake": "Ask when and where the item went missing and for a general description. Leave identifying details and collection arrangements for a private check with hotel staff."
+  },
+  "fl-069-visitor-centre-referrals": {
+    "service": "Local visitor referrals",
+    "mode": "enquiry",
+    "intake": "Ask about the area, day, activity and facilities needed. Leave booking confirmation to the local operator."
+  },
+  "fl-070-luggage-storage-tickets": {
+    "service": "Luggage storage",
+    "mode": "booking",
+    "intake": "Ask for the bag count and drop-off and collection windows. For a partial pickup, ask how many bags will remain on the ticket."
+  },
+  "fl-071-bakery-wholesale-orders": {
+    "service": "Wholesale bakery orders",
+    "mode": "order",
+    "intake": "Ask for products, quantities, delivery day and whether this is a standing order or a one-off change. Ask which date any extras apply to and leave cutoff checks to the bakery."
+  },
+  "fl-072-custom-cake-orders": {
+    "service": "Custom cakes",
+    "mode": "order",
+    "intake": "Ask for servings, flavours, tiers, design ideas and collection or delivery date. If a design has changed, ask what is different so the baker can arrange fresh approval."
+  },
+  "fl-073-coffee-roastery-batches": {
+    "service": "Wholesale coffee orders",
+    "mode": "order",
+    "intake": "Ask for the roast, roast date preference, bag size, quantity and delivery date. Ask if a partial delivery would suit if the roaster has fewer full bags than requested."
+  },
+  "fl-074-meal-prep-subscriptions": {
+    "service": "Weekly meal orders",
+    "mode": "order",
+    "intake": "Ask which week, meals and portions to order, swap or pause. Ask which delivery dates are affected so the kitchen can check the order cutoff."
+  },
+  "fl-075-butcher-cut-sheets": {
+    "service": "Butcher orders and collections",
+    "mode": "order",
+    "intake": "Ask for preferred cuts, pack sizes, approximate quantities and collection date. Leave the final weight and price to the butcher after packing."
+  },
+  "fl-076-market-stall-sales": {
+    "service": "Market stall stock enquiries",
+    "mode": "enquiry",
+    "intake": "Ask which market, trading day, product and quantity they are interested in. Ask when they would like to visit so the trader can check stock for that stall."
+  },
+  "fl-077-csa-box-orders": {
+    "service": "Weekly produce boxes",
+    "mode": "order",
+    "intake": "Ask for the week, box size, pickup point and any substitution or donation preference. For a donation, ask whether the request applies to one box or several weeks."
+  },
+  "fl-078-restaurant-set-menu-preorders": {
+    "service": "Group menu preorders",
+    "mode": "order",
+    "intake": "Ask for the group booking reference, seat and course choices. For a change, ask which dish it replaces and leave dietary details to the restaurant."
+  },
+  "fl-079-food-truck-pitch-prep": {
+    "service": "Food truck events",
+    "mode": "enquiry",
+    "intake": "Ask for the pitch, date, trading hours, expected covers and menu preferences. Ask about each shift separately so staff can plan preparation by location."
+  },
+  "fl-080-reusable-cup-deposit": {
+    "service": "Reusable cup returns",
+    "mode": "support",
+    "intake": "Ask for the cup number, return station, time and deposit issue. Ask if a return was already attempted at another stall so staff can check for a previous refund."
+  },
+  "fl-081-clothing-alterations-orders": {
+    "service": "Alterations and fittings",
+    "mode": "booking",
+    "intake": "Ask for a fitting time, each garment, requested alterations and separate deadlines. For a partial collection, ask which garments are needed now and which can wait."
+  },
+  "fl-082-laundry-dry-cleaning": {
+    "service": "Laundry and dry cleaning",
+    "mode": "order",
+    "intake": "Ask about garment counts, cleaning or pressing needs, existing marks and collection branch. Ask for the original tag reference if an item has been sent to a specialist."
+  },
+  "fl-083-florist-orders-deliveries": {
+    "service": "Flower arrangements and deliveries",
+    "mode": "order",
+    "intake": "Ask for the occasion, arrangement, delivery suburb, time window and acceptable flower alternatives. Leave recipient details, private card wording and substitution approval to the florist."
+  },
+  "fl-084-consignment-store-payouts": {
+    "service": "Consignment and payout enquiries",
+    "mode": "support",
+    "intake": "Ask for the item tag, statement period and whether the query concerns a markdown, sale, return or collection. Ask which items were returned so the store can review any effect on settlement."
+  },
+  "fl-085-bicycle-custom-builds": {
+    "service": "Custom bike fittings and builds",
+    "mode": "booking",
+    "intake": "Ask for a fitting time, riding preferences, chosen components and acceptable alternatives. For a wheelset change, note both choices so staff can review availability and any price difference."
+  },
+  "fl-086-jewellery-repairs-valuables": {
+    "service": "Jewellery repair appointments",
+    "mode": "booking",
+    "intake": "Ask for the item type, repair needed and preferred time for an in-person assessment. For collection, ask if a specialist was involved so the jeweller can verify the handover."
+  },
+  "fl-087-bookshop-special-orders": {
+    "service": "Special book orders",
+    "mode": "order",
+    "intake": "Ask for the title, author, ISBN or edition and number of copies. Ask whether they can wait for a later delivery if earlier requests take the available copies."
+  },
+  "fl-088-picture-framing-workshop": {
+    "service": "Picture framing quotes",
+    "mode": "enquiry",
+    "intake": "Ask for artwork dimensions, moulding, mount width, glazing and backing preferences. Ask which mount widths they want the framer to compare around the same artwork."
+  },
+  "fl-089-bridal-boutique-fittings": {
+    "service": "Bridal fittings",
+    "mode": "booking",
+    "intake": "Ask for the wedding date, gown or style, fabric preferences and fitting window. If the wedding date changes, ask which fittings need review by the bridal team."
+  },
+  "fl-090-local-shop-layby": {
+    "service": "Lay-by enquiries",
+    "mode": "support",
+    "intake": "Ask for the lay-by reference, item and date of the disputed instalment. Leave receipt matching and balance checks to the store."
+  },
+  "fl-091-factory-work-orders-routing": {
+    "service": "Production order enquiries",
+    "mode": "support",
+    "intake": "Ask for the order, product, required quantity and stage causing concern. Ask whether the query is about finished units, rejected work or items still awaiting rework."
+  },
+  "fl-092-bill-of-materials-costing": {
+    "service": "Product costing enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the product, component, proposed substitution and quote reference. Ask which assembly uses the part so the product team can check dependencies and costing."
+  },
+  "fl-093-metal-fabrication-quoting": {
+    "service": "Metal fabrication quotes",
+    "mode": "enquiry",
+    "intake": "Ask for part dimensions, material grade, operations and quantities to compare. Ask which parts are identical so the estimator can account for shared setup."
+  },
+  "fl-094-product-batch-traceability": {
+    "service": "Product batch enquiries",
+    "mode": "support",
+    "intake": "Ask for the product, batch or lot code, delivery reference and issue. Ask which shipments concern them so the team can trace the contributing lots."
+  },
+  "fl-095-supplier-sample-spec-approval": {
+    "service": "Supplier sample reviews",
+    "mode": "enquiry",
+    "intake": "Ask for the product, specification revision, sample reference and requirement to review. Ask whether the specification has changed since the previous sample so staff can arrange a new review."
+  },
+  "fl-096-packaging-label-version-control": {
+    "service": "Packaging label print requests",
+    "mode": "order",
+    "intake": "Ask for product, label size, language, artwork revision and print quantity. Include both size and language in the request so the printer can verify approval."
+  },
+  "fl-097-machine-maintenance-spares": {
+    "service": "Machinery maintenance requests",
+    "mode": "support",
+    "intake": "Ask for the machine reference, service need, meter reading and downtime. If the reading has fallen, ask whether the meter was reset or corrected."
+  },
+  "fl-098-warehouse-picking-replenishment": {
+    "service": "Warehouse picking discrepancies",
+    "mode": "support",
+    "intake": "Ask for the order line, bin, expected quantity and actual quantity picked. Ask which items are still needed so the warehouse can review replenishment."
+  },
+  "fl-099-wholesale-price-lists-portal": {
+    "service": "Wholesale orders",
+    "mode": "order",
+    "intake": "Ask for product codes, pack sizes, quantities and any previous order to repeat. Leave account-specific price checks to the sales team and keep other buyers’ terms private."
+  },
+  "fl-100-factory-tooling-calibration": {
+    "service": "Tool calibration and loan enquiries",
+    "mode": "support",
+    "intake": "Ask for the gauge number, workstation, relevant dates and certificate or loan request. Ask whether the gauge has a reported hold and leave issue decisions to quality staff."
+  },
+  "fl-101-plant-nursery-propagation": {
+    "service": "Nursery plant availability",
+    "mode": "enquiry",
+    "intake": "Ask about variety, pot size, quantity and desired collection date. Ask if they can wait for a later batch if the grower has too few saleable plants."
+  },
+  "fl-102-orchard-picking-bin-traceability": {
+    "service": "Orchard bin docket enquiries",
+    "mode": "support",
+    "intake": "Ask for the orchard block, bin number, picking date, docket and disputed weight or grade. Ask whether this is a correction to an earlier receipt so staff can check for duplicates."
+  },
+  "fl-103-livestock-agistment-billing": {
+    "service": "Livestock agistment",
+    "mode": "booking",
+    "intake": "Ask for stock type, head count, arrival and departure dates and paddock requirements. For a transfer, ask for the move date and both paddocks so staff can check the billing period."
+  },
+  "fl-104-farm-machinery-scheduling": {
+    "service": "Farm machinery contracting",
+    "mode": "booking",
+    "intake": "Ask about the district, crop, hectares, machinery needed and working window. For weather delays, ask separately about time lost and hectares already worked."
+  },
+  "fl-105-beekeeping-apiary-honey": {
+    "service": "Honey batch enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the jar batch code, harvest period if known and the origin question. Ask whether they need the source at harvest so the beekeeper can check earlier hive locations."
+  },
+  "fl-106-cut-flower-farm-orders": {
+    "service": "Florist stem and bunch orders",
+    "mode": "order",
+    "intake": "Ask for varieties, cutting week, stems per bunch, total quantity and acceptable alternatives. Ask for any shortfall in individual stems so the grower can review the exact quantity."
+  },
+  "fl-107-farm-gate-egg-sales": {
+    "service": "Farm gate egg orders",
+    "mode": "order",
+    "intake": "Ask for egg grade, carton size, quantity and collection day. Ask whether they need full cartons or can accept loose eggs."
+  },
+  "fl-108-vineyard-harvest-winery": {
+    "service": "Winery intake slots",
+    "mode": "booking",
+    "intake": "Ask for the harvest block, variety, expected tonnes, load reference and preferred receiving time. Ask for any reported weight discrepancy so weighbridge staff can compare gross and tare."
+  },
+  "fl-109-irrigation-water-usage": {
+    "service": "Irrigation meter enquiries",
+    "mode": "support",
+    "intake": "Ask for the zone, meter, reading dates and values before and after watering. If a meter changed, ask for the replacement date and opening reading."
+  },
+  "fl-110-shearing-shed-bales": {
+    "service": "Shearing tallies and bale enquiries",
+    "mode": "support",
+    "intake": "Ask for the shed, shift, run, wool line and bale number. For a part-filled bale, ask which shift began it so staff can trace the original entry."
+  },
+  "fl-111-mine-shift-handover": {
+    "service": "Mine shift handover follow-up",
+    "mode": "support",
+    "intake": "Ask for the work area, shift, equipment reference and outstanding action. Ask which shift first raised it so supervisors can trace the handover."
+  },
+  "fl-112-quarry-weighbridge-dockets": {
+    "service": "Quarry docket enquiries",
+    "mode": "support",
+    "intake": "Ask for the order, docket number, product, weight and reason for the query. For a void request, ask which original order staff should review."
+  },
+  "fl-113-mining-component-rebuilds": {
+    "service": "Equipment rebuild enquiries",
+    "mode": "support",
+    "intake": "Ask for the component serial number, machine, operating hours and rebuild stage. Ask where the component is currently fitted so staff can check for a conflicting assignment."
+  },
+  "fl-114-drill-core-sample-register": {
+    "service": "Drill core sample requests",
+    "mode": "enquiry",
+    "intake": "Ask for the hole and tray references, requested depth interval and laboratory destination. Ask about any reported gaps or overlaps for the geologist to review."
+  },
+  "fl-115-ore-stockpile-reconciliation": {
+    "service": "Stockpile reconciliation",
+    "mode": "support",
+    "intake": "Ask for the shift docket, source, destination and tonnes moved. Ask whether the issue involves a transfer or a separate survey adjustment."
+  },
+  "fl-116-haul-road-maintenance": {
+    "service": "Haul road maintenance",
+    "mode": "support",
+    "intake": "Ask which road section is affected, what was observed and whether a photo is available for the supervisor. Take a separate description for each affected section."
+  },
+  "fl-117-heavy-equipment-standby": {
+    "service": "Equipment delay reports",
+    "mode": "support",
+    "intake": "Ask for the machine, shift, start and end times and contributing reasons. Ask which stoppages overlapped so the supervisor can review actual downtime."
+  },
+  "fl-118-remote-work-camp-rooms": {
+    "service": "Work camp accommodation",
+    "mode": "booking",
+    "intake": "Ask for the roster period, arrival and departure dates and room needs. For an extension, ask for the revised departure so camp staff can check cleaning and incoming stays."
+  },
+  "fl-119-contract-mining-claims": {
+    "service": "Mining quantity claim enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the claim period, material class and docket reference. Ask which quantity is disputed and leave any approval or rates to the contract team."
+  },
+  "fl-120-industrial-shutdown-kitting": {
+    "service": "Shutdown parts requests",
+    "mode": "support",
+    "intake": "Ask for the job and kit references, missing part numbers and quantities. Ask which parts are essential and leave substitutes and readiness checks to the stores team."
+  },
+  "fl-121-commercial-waste-exceptions": {
+    "service": "Missed waste collections",
+    "mode": "support",
+    "intake": "Ask for the service suburb, container type, scheduled time and any access issue. Ask when a second attempt would suit and leave completion checks to dispatch."
+  },
+  "fl-122-scrap-metal-purchasing": {
+    "service": "Scrap metal sales",
+    "mode": "enquiry",
+    "intake": "Ask for the material, grade, approximate weight and intended yard visit or existing docket. For a statement query, ask for the intake date so yard staff can verify the original rate."
+  },
+  "fl-123-reusable-building-salvage": {
+    "service": "Salvaged materials and collection",
+    "mode": "booking",
+    "intake": "Ask for the piece reference or dimensions, condition preference and pickup window. Ask whether a similar piece would suit if yard staff find an existing hold."
+  },
+  "fl-124-community-compost-tracking": {
+    "service": "Community compost drop-offs",
+    "mode": "enquiry",
+    "intake": "Ask for the drop-off point, date, bucket count and whether the query concerns a contribution or collection. For a discrepancy, ask whether material moved between batches so staff can trace the original contribution."
+  },
+  "fl-125-environmental-sample-custody": {
+    "service": "Environmental sample collection",
+    "mode": "booking",
+    "intake": "Ask for the site, access window, sample types and expected container references. Ask which container references are missing or mismatched so staff can compare the manifest."
+  },
+  "fl-126-tree-inventory-arborist": {
+    "service": "Arborist visits",
+    "mode": "booking",
+    "intake": "Ask for the property, tree tag or location, observed issue and preferred visit time. Ask whether a tree marker has changed so the arborist can trace earlier observations."
+  },
+  "fl-127-solar-installation-enquiries": {
+    "service": "Solar installation proposals",
+    "mode": "enquiry",
+    "intake": "Ask about roof layout, approximate usage, available roof photos and equipment preferences. Ask what changed from the earlier proposal and leave approval to the customer and installer."
+  },
+  "fl-128-commercial-utility-meters": {
+    "service": "Utility reading discrepancies",
+    "mode": "support",
+    "intake": "Ask for the building, billing period and whether the query concerns a missing reading or a discrepancy. Leave meter figures and tenant records for private review."
+  },
+  "fl-129-habitat-restoration-monitoring": {
+    "service": "Habitat restoration monitoring",
+    "mode": "enquiry",
+    "intake": "Ask for the project, plot, species, observation date and photo point. Ask how many plants are replacements and how many were in the original planting."
+  },
+  "fl-130-appliance-reuse-donation": {
+    "service": "Appliance donations and requests",
+    "mode": "enquiry",
+    "intake": "Ask whether they are offering or seeking an appliance, its type, condition and accessories. Ask whether the item is intended for reuse or parts recovery and leave assessment and allocation to staff."
+  },
+  "fl-131-pet-boarding-kennel": {
+    "service": "Dog and cat boarding",
+    "mode": "booking",
+    "intake": "Ask for arrival and departure dates, pet numbers, sizes and which pets live together. Leave enclosure sharing and cleaning checks to the boarding team."
+  },
+  "fl-132-pet-grooming-styles": {
+    "service": "Pet grooming",
+    "mode": "booking",
+    "intake": "Ask for the pet’s size, coat, preferred style or changes from last time and a suitable date. Ask whether a wash is needed so staff can check both bath and grooming times."
+  },
+  "fl-133-horse-riding-lessons": {
+    "service": "Horse riding lessons",
+    "mode": "booking",
+    "intake": "Ask for riding experience, lesson type, group size and preferred times. Leave horse matching, workload limits and arena checks to the instructor."
+  },
+  "fl-134-animal-rescue-foster": {
+    "service": "Animal fostering and adoption",
+    "mode": "enquiry",
+    "intake": "Ask which animal interests them, whether they want to foster or adopt and what space they can offer. Leave placement and profile questions to the rescue team and keep carers’ locations private."
+  },
+  "fl-135-mobile-dog-wash-routes": {
+    "service": "Mobile dog washing",
+    "mode": "booking",
+    "intake": "Ask for the suburb, preferred day and frequency, then each dog’s size, coat and wash preferences. For multiple dogs, ask if they share a pickup location so staff can plan one stop with separate wash times."
+  },
+  "fl-136-equestrian-stable-boarding": {
+    "service": "Horse boarding",
+    "mode": "booking",
+    "intake": "Ask about the horses, boarding dates, stall or paddock needs, package and requested extras. Ask which services they expect the package to cover and leave charges to the stable manager."
+  },
+  "fl-137-pet-transport-handover": {
+    "service": "Pet transport",
+    "mode": "booking",
+    "intake": "Ask for the animal, carrier needs, pickup and destination suburbs, dates and planned transfers. Leave private handover details and confirmation of each leg to dispatch."
+  },
+  "fl-138-dog-training-progress": {
+    "service": "Dog training classes",
+    "mode": "booking",
+    "intake": "Ask about the dog’s age, current skills, training goals and preferred class times. Ask which exercise needs follow-up and leave private practice notes to the trainer."
+  },
+  "fl-139-aquarium-maintenance-tanks": {
+    "service": "Aquarium maintenance",
+    "mode": "booking",
+    "intake": "Ask for the site, preferred visit, tank sizes and any equipment or livestock concerns. Ask which tank each observation or parts request concerns."
+  },
+  "fl-140-livestock-show-judging": {
+    "service": "Livestock show entries",
+    "mode": "enquiry",
+    "intake": "Ask for the show, animal reference, class and whether this is an entry or correction. For a disputed placing, ask which result the officials should review."
+  },
+  "fl-141-allied-health-waitlist": {
+    "service": "Referral and waitlist enquiries",
+    "mode": "enquiry",
+    "intake": "Ask about the administrative request and preferred appointment times without collecting clinical details. If a time is unsuitable, ask whether they still want later offers so the coordinator can follow up."
+  },
+  "fl-142-mobility-equipment-loans": {
+    "service": "Mobility equipment loans",
+    "mode": "booking",
+    "intake": "Ask what type of equipment is needed, whether the request has been approved and when collection or return would suit. Leave suitability and clearance of returned devices to staff."
+  },
+  "fl-143-dental-lab-case-tracking": {
+    "service": "Dental laboratory orders",
+    "mode": "support",
+    "intake": "Ask whether the practice needs courier help, a remake or a progress update without collecting patient details. Leave case matching to the laboratory."
+  },
+  "fl-144-community-transport-bookings": {
+    "service": "Community transport",
+    "mode": "booking",
+    "intake": "Ask for the pickup and destination suburbs, travel window, total seats including companions, space needs and return plans. For a change, ask which legs the coordinator should review."
+  },
+  "fl-145-home-support-visits": {
+    "service": "Home support visits",
+    "mode": "booking",
+    "intake": "Ask which non-clinical service is needed and the preferred visit window without taking personal care details. For a cancellation, ask which visit is affected so staff can review the hours."
+  },
+  "fl-146-interpreter-health-bookings": {
+    "service": "Interpreter appointments",
+    "mode": "booking",
+    "intake": "Ask for the language, remote or in-person format, suburb if relevant, date, time and duration without collecting medical details. Leave availability checks across both formats to the booking officer."
+  },
+  "fl-147-optical-frame-orders": {
+    "service": "Optical frame collections",
+    "mode": "booking",
+    "intake": "Ask for the order reference, pair to collect and preferred time. For multiple pairs, ask whether separate collections would suit if staff find one pair still pending."
+  },
+  "fl-148-community-equipment-delivery": {
+    "service": "Equipment delivery and installation",
+    "mode": "booking",
+    "intake": "Ask for the delivery window, access needs and type of installation. Ask whether any fittings are missing so staff can assess a follow-up visit."
+  },
+  "fl-149-practice-room-bookings": {
+    "service": "Consulting room hire",
+    "mode": "booking",
+    "intake": "Ask for room requirements, dates, recurring hours and shared equipment. Ask which times are flexible so staff can check device availability across rooms."
+  },
+  "fl-150-medical-records-requests": {
+    "service": "Medical records request follow-up",
+    "mode": "enquiry",
+    "intake": "Ask only whether they need help making a records request or following one up. Leave identification, authority, clinical details and release decisions to the records team."
+  },
+  "fl-151-barber-walk-in-queue": {
+    "service": "Barber appointments and walk-ins",
+    "mode": "booking",
+    "intake": "Ask which service, preferred barber and whether they want a timed visit or walk-in place. Ask whether they prefer to wait for that barber or take the next available chair."
+  },
+  "fl-152-nail-art-design-quotes": {
+    "service": "Nail art consultations and appointments",
+    "mode": "booking",
+    "intake": "Ask about removal, shape, design by finger and preferred time. Ask which nails have changed so the artist can review the design and estimate."
+  },
+  "fl-153-mobile-wedding-beauty": {
+    "service": "Wedding hair and makeup",
+    "mode": "booking",
+    "intake": "Ask for the date, suburb, departure deadline, number of each service and trial needs. Ask about any venue changes so the stylist can allow for travel."
+  },
+  "fl-154-tattoo-enquiries-deposits": {
+    "service": "Tattoo design consultations",
+    "mode": "enquiry",
+    "intake": "Ask about the concept, size, reference ideas, artist preference and session plans. For a change, ask which session is affected so staff can check the original deposit privately."
+  },
+  "fl-155-wig-hairpiece-orders": {
+    "service": "Custom wigs and hairpieces",
+    "mode": "order",
+    "intake": "Ask for style, colour preference, fitting deadline and changes from any previous order. Leave personal measurements and comparisons with past orders to the specialist at a private fitting."
+  },
+  "fl-156-personal-styling-wardrobe": {
+    "service": "Personal styling sessions",
+    "mode": "booking",
+    "intake": "Ask for the occasion, season, budget, wardrobe gaps and preferred session time. Ask which pieces they would like to reuse across several outfits."
+  },
+  "fl-157-spa-packages-vouchers": {
+    "service": "Spa treatments and vouchers",
+    "mode": "booking",
+    "intake": "Ask for the treatment, preferred time and whether they plan to use a package or voucher. Leave voucher verification and a single redemption per appointment to reception."
+  },
+  "fl-158-beauty-chair-rentals": {
+    "service": "Salon chair and room hire",
+    "mode": "booking",
+    "intake": "Ask for the chair or room, required equipment, dates and recurring hours. For a release, ask whether it affects one week or the whole series."
+  },
+  "fl-159-fashion-sample-loans": {
+    "service": "Fashion sample loans",
+    "mode": "booking",
+    "intake": "Ask for the publication, sample pieces, shoot date, courier arrangements and return date. For a partial return, ask which garments or accessories are still outstanding."
+  },
+  "fl-160-made-to-measure-suits": {
+    "service": "Made-to-measure suit fittings",
+    "mode": "booking",
+    "intake": "Ask for the garment, fabric and style, fitting window and collection deadline. For a group fitting, ask which garment needs adjustment and leave personal measurements to the tailor."
+  },
+  "fl-161-dance-school-costumes": {
+    "service": "Dance class enrolments",
+    "mode": "booking",
+    "intake": "Ask for the term, dance style, class level, timetable preferences and recital costume needs. Ask whether one costume will be used in multiple performances so wardrobe staff can check quantities."
+  },
+  "fl-162-driving-lesson-packages": {
+    "service": "Driving lessons",
+    "mode": "booking",
+    "intake": "Ask for the pickup suburb, preferred start, lesson length and whether a package applies. Leave travel buffers and package deductions to the instructor."
+  },
+  "fl-163-music-recital-planner": {
+    "service": "Music practice and recitals",
+    "mode": "enquiry",
+    "intake": "Ask for the piece, section and practice question or recital duration. For a duet, ask for the total performance time without collecting student names."
+  },
+  "fl-164-workplace-competency-matrix": {
+    "service": "Workplace training enquiries",
+    "mode": "enquiry",
+    "intake": "Ask about the role, required learning area and whether a refresher or evidence review is needed. Leave competency decisions to the assessor even where attendance is recorded."
+  },
+  "fl-165-school-excursion-bus": {
+    "service": "Excursion permission changes",
+    "mode": "support",
+    "intake": "Ask for the trip reference, date and change requested without taking pupil details. Leave permission and bus seat checks to school staff."
+  },
+  "fl-166-exam-invigilation-seating": {
+    "service": "Exam timetable enquiries",
+    "mode": "support",
+    "intake": "Ask for the exam codes, dates, times and any room or scheduling issue. Ask which papers overlap so the exam officer can review the timetable privately."
+  },
+  "fl-167-apprenticeship-work-log": {
+    "service": "Apprentice work log enquiries",
+    "mode": "support",
+    "intake": "Ask for the work entry reference, date, learning area and correction needed. Ask whether the hours were previously approved so the supervisor can arrange a fresh review."
+  },
+  "fl-168-school-uniform-orders": {
+    "service": "School uniform orders",
+    "mode": "order",
+    "intake": "Ask for items, sizes, quantities and preferred pickup time. For an exchange, ask for both the returned size and the replacement size."
+  },
+  "fl-169-short-course-waitlists": {
+    "service": "Short course places and waitlists",
+    "mode": "booking",
+    "intake": "Ask for the course, session and alternate dates. Ask whether there is a timed offer or certificate query and leave waitlist and attendance checks to staff."
+  },
+  "fl-170-school-resource-kits": {
+    "service": "Classroom resource kit loans",
+    "mode": "booking",
+    "intake": "Ask which equipment, class period and number of kits are needed. Ask whether a smaller kit would work if staff find a required component missing."
+  },
+  "fl-171-sports-team-fixtures": {
+    "service": "Match availability and duties",
+    "mode": "support",
+    "intake": "Ask for the team, fixture and change to player availability, transport or volunteer duties. For a withdrawal, ask whether selection had already been announced so the coach can review coverage."
+  },
+  "fl-172-tennis-social-rotation": {
+    "service": "Tennis courts and social play",
+    "mode": "booking",
+    "intake": "Ask for the date, time, player count and whether this is coaching, a court hire or social play. For social doubles, ask whether the group is comfortable rotating when there are more players than places."
+  },
+  "fl-173-golf-competition-tee-sheets": {
+    "service": "Golf competition tee times",
+    "mode": "booking",
+    "intake": "Ask for the competition, preferred start, group size and whether there are pairing preferences. For a score query, ask which holes the scorer should review."
+  },
+  "fl-174-swimming-school-progression": {
+    "service": "Swimming lessons",
+    "mode": "booking",
+    "intake": "Ask for the current approved level, suitable days and any requested assessment. Ask which future sessions could suit after a level change and leave progression to the instructor."
+  },
+  "fl-175-martial-arts-grading": {
+    "service": "Martial arts grading enquiries",
+    "mode": "enquiry",
+    "intake": "Ask about current rank, grading date and any syllabus or reassessment question. Ask whether this concerns an invitation or a result and leave rank decisions to the grading panel."
+  },
+  "fl-176-community-race-timing": {
+    "service": "Race entries and results",
+    "mode": "enquiry",
+    "intake": "Ask for the race, distance, category and preferred or assigned wave. For a timing query, ask for the bib reference and actual start wave so officials can review elapsed time."
+  },
+  "fl-177-indoor-climbing-routes": {
+    "service": "Climbing route feedback",
+    "mode": "support",
+    "intake": "Ask for the wall section, hold colour, date climbed and grade feedback. Ask whether the route has since been reset so the gym can identify the right climb."
+  },
+  "fl-178-bowling-league-standings": {
+    "service": "Bowling league changes",
+    "mode": "support",
+    "intake": "Ask for the team, fixture and substitute request or disputed game score. Ask for the game number so the league can review the existing score sheet."
+  },
+  "fl-179-fishing-club-catch-log": {
+    "service": "Fishing competition entries",
+    "mode": "enquiry",
+    "intake": "Ask for the event, division, category, catch measurements and whether evidence is available. Leave photos, exact locations and verification to the judges."
+  },
+  "fl-180-sports-equipment-issue": {
+    "service": "Club kit loans and returns",
+    "mode": "support",
+    "intake": "Ask for the team, season, kit numbers and items to issue, swap or return. For a reassigned jersey, ask when it was returned so staff can check the latest handover."
+  },
+  "fl-181-club-membership-renewals": {
+    "service": "Club memberships and renewals",
+    "mode": "enquiry",
+    "intake": "Ask about the membership type, renewal year and whether household links need updating. For a family renewal, ask whether the whole household is covered and leave dependant details and fees to staff."
+  },
+  "fl-182-volunteer-shift-coordination": {
+    "service": "Volunteer shifts",
+    "mode": "enquiry",
+    "intake": "Ask for preferred roles, locations and available days and hours. Ask about other commitments during the same hours so the coordinator can check for clashes."
+  },
+  "fl-183-food-pantry-parcels": {
+    "service": "Food parcel collections",
+    "mode": "booking",
+    "intake": "Ask for the preferred collection window and any item swaps without asking about personal circumstances. For a cancellation, ask which date the pantry team should review."
+  },
+  "fl-184-community-grant-review": {
+    "service": "Community grant enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the funding round, application reference if available and eligibility or submission question. Ask whether they need a private callback about a conflict and leave details to the grant administrator."
+  },
+  "fl-185-committee-meetings-minutes": {
+    "service": "Committee agenda requests",
+    "mode": "enquiry",
+    "intake": "Ask for the meeting date, proposed item or outstanding action reference and requested outcome. Ask whether the item is new or a follow-up so the secretary can check previous minutes."
+  },
+  "fl-186-community-garden-plots": {
+    "service": "Community garden plots",
+    "mode": "enquiry",
+    "intake": "Ask for the season, preferred plot size and whether they want to join the queue, renew or release space. For shared beds, ask which portion the member would like to release."
+  },
+  "fl-187-charity-donation-sorting": {
+    "service": "Donated goods and collections",
+    "mode": "enquiry",
+    "intake": "Ask about the goods offered or needed, quantities and possible pickup times. Leave assessment and stock allocation to the volunteers before they confirm a pickup."
+  },
+  "fl-188-community-hall-bookings": {
+    "service": "Community hall hire",
+    "mode": "booking",
+    "intake": "Ask for the group activity, term dates, hours, recurrence and caretaker needs. For a closure or cancellation, ask whether the request affects one session or the whole series."
+  },
+  "fl-189-fundraising-pledges-benefits": {
+    "service": "Fundraising and sponsorship",
+    "mode": "enquiry",
+    "intake": "Ask which campaign, pledge, instalment or recognition benefit the enquiry concerns. Ask whether the query concerns a pledge or a receipt without taking payment details."
+  },
+  "fl-190-community-radio-roster": {
+    "service": "Radio studio and guest bookings",
+    "mode": "booking",
+    "intake": "Ask for the programme, date, studio hours and whether it is an interview, repeat or cover shift. For a presenter change, ask which broadcast dates the producer needs to review."
+  },
+  "fl-191-wedding-seating-guests": {
+    "service": "Wedding guest responses",
+    "mode": "enquiry",
+    "intake": "Ask for the event reference, number attending, meal choices and seating preferences. Ask about changes in headcount so the planner can review seating and catering."
+  },
+  "fl-192-festival-stallholders": {
+    "service": "Festival stall applications",
+    "mode": "enquiry",
+    "intake": "Ask for the stall category, frontage, dates, services and bump-in needs. Leave pitch approval, dimensions and spacing checks to the organisers."
+  },
+  "fl-193-live-music-bookings": {
+    "service": "Live music bookings",
+    "mode": "enquiry",
+    "intake": "Ask about the artist, venue, date, load-in and performance times. Ask whether this concerns a proposed hold or an existing show so staff can check competing requests."
+  },
+  "fl-194-stage-crew-cues": {
+    "service": "Stage calls and cue changes",
+    "mode": "support",
+    "intake": "Ask for the production, performance date, department and relevant call or cue number. Ask whether this concerns a draft or an issued running sheet and leave edits to the stage manager."
+  },
+  "fl-195-conference-programme": {
+    "service": "Conference speaker enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the proposed talk, track, duration, submission reference and availability. Ask which other sessions could clash so the programme team can check the timetable privately."
+  },
+  "fl-196-party-entertainment": {
+    "service": "Party entertainment",
+    "mode": "booking",
+    "intake": "Ask for the venue, event date and times, group size, activities and costume preference. Ask about arrival constraints so the agency can review travel time, package approval and props."
+  },
+  "fl-197-photo-booth-hire": {
+    "service": "Photo booth hire",
+    "mode": "booking",
+    "intake": "Ask for the venue, date, hours, backdrop, attendant needs and print layout. Leave availability and artwork approval checks to the booth team."
+  },
+  "fl-198-exhibition-stand-orders": {
+    "service": "Exhibition stand extras",
+    "mode": "order",
+    "intake": "Ask for the exhibition, stand number, furniture quantities, signage, services and contractor arrival window. For a cancellation, ask which items on that stand are affected."
+  },
+  "fl-199-independent-cinema-seats": {
+    "service": "Cinema tickets and private screenings",
+    "mode": "booking",
+    "intake": "Ask for the film, session, number of seats, seating preferences and any private hire request. Ask if alternative seats would suit and leave seat availability to the box office."
+  },
+  "fl-200-escape-room-sessions": {
+    "service": "Escape room sessions",
+    "mode": "booking",
+    "intake": "Ask for the room, group size and preferred session. Ask how flexible the start time is so the venue can check host availability and room reset."
+  },
+  "fl-201-printing-signage-proofs": {
+    "service": "Printing and signage orders",
+    "mode": "order",
+    "intake": "Ask for dimensions, quantity, finish, delivery date and artwork version. Ask which proof has changed so the printer can arrange separate approval for the new version."
+  },
+  "fl-202-photography-selections": {
+    "service": "Photography sessions",
+    "mode": "booking",
+    "intake": "Ask about the occasion, suburb, date and package. For gallery enquiries, ask how many extra images they want and leave private selections to the photographer."
+  },
+  "fl-203-video-editing-review": {
+    "service": "Video editing feedback",
+    "mode": "support",
+    "intake": "Ask for the cut version, exact timecode and requested change. Ask which comments are unresolved so the editor can review them against the original cut."
+  },
+  "fl-204-podcast-production": {
+    "service": "Podcast guest interviews",
+    "mode": "booking",
+    "intake": "Ask for the episode, proposed topic, recording availability and whether a biography needs correcting. Ask whether the episode is still in draft and leave changes to the producer."
+  },
+  "fl-205-design-agency-briefs": {
+    "service": "Design briefs and revisions",
+    "mode": "enquiry",
+    "intake": "Ask for deliverables, dimensions, availability of copy or examples and the deadline. Ask which comments belong to the same revision round so the agency can review scope."
+  },
+  "fl-206-art-gallery-consignments": {
+    "service": "Gallery artwork enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the exhibition, artist, work reference and interest in a hold or collection. Ask about suitable collection dates and leave ownership and availability checks to the gallery."
+  },
+  "fl-207-voiceover-script-pickups": {
+    "service": "Voice-over recording and retakes",
+    "mode": "order",
+    "intake": "Ask for the script version, line numbers, pronunciation notes and deadline. Ask which lines have changed or need another take so the artist can prepare the pickup script."
+  },
+  "fl-208-book-editing-manuscript": {
+    "service": "Manuscript editing quotes",
+    "mode": "enquiry",
+    "intake": "Ask for chapter word counts, editing passes and delivery dates. For a replacement file, ask which chapter and editing pass need review."
+  },
+  "fl-209-advertising-insertion-orders": {
+    "service": "Advertising space",
+    "mode": "booking",
+    "intake": "Ask for the issue date, ad size, position and artwork readiness. Ask whether another position would suit if production finds a page conflict."
+  },
+  "fl-210-recording-studio-mixes": {
+    "service": "Recording studio sessions",
+    "mode": "booking",
+    "intake": "Ask for dates, hours, room, number of musicians, equipment and required mixes. Ask which versions need review and leave individual approvals to the artist and engineer."
+  },
+  "fl-211-it-support-retainers": {
+    "service": "IT support requests",
+    "mode": "support",
+    "intake": "Ask for the affected service, symptoms and time first noticed without taking passwords or system details. Leave plan coverage and any quote for extra work to the team."
+  },
+  "fl-212-domain-hosting-renewals": {
+    "service": "Domain and hosting renewals",
+    "mode": "enquiry",
+    "intake": "Ask for the domain, service, provider and renewal notice date without taking login details. Ask whether they have received provider confirmation or only given permission to renew."
+  },
+  "fl-213-website-content-portal": {
+    "service": "Website content submissions",
+    "mode": "support",
+    "intake": "Ask which page, section and asset need attention. For a rejected asset, ask which file needs attention so the editor can review that item alone."
+  },
+  "fl-214-software-licence-seats": {
+    "service": "Software licence requests",
+    "mode": "enquiry",
+    "intake": "Ask for the product, department, seat count and whether seats are needed or being returned. Leave licence counts and seat allocation to IT and never request passwords."
+  },
+  "fl-215-computer-deployment-handover": {
+    "service": "Computer handovers and swaps",
+    "mode": "support",
+    "intake": "Ask about the rollout, equipment type, accessories and handover issue. For a swap, ask whether the old device has been returned and leave asset matching to IT."
+  },
+  "fl-216-uat-release-decisions": {
+    "service": "Software acceptance testing",
+    "mode": "support",
+    "intake": "Ask for the build reference, test scenario and a general description of the unexpected outcome without collecting test data. Ask which version needs a retest for the release team."
+  },
+  "fl-217-data-import-reconciliation": {
+    "service": "Data import enquiries",
+    "mode": "support",
+    "intake": "Ask for the import reference, row counts and error category without taking raw records. Ask how many rows were excluded so the team can reconcile totals."
+  },
+  "fl-218-agency-maintenance-portal": {
+    "service": "Website maintenance requests",
+    "mode": "support",
+    "intake": "Ask for the public page, requested change and preferred date without collecting private links. For a withdrawal, ask which request the agency should review before release."
+  },
+  "fl-219-meeting-room-av-checks": {
+    "service": "Meeting room AV support",
+    "mode": "booking",
+    "intake": "Ask for the room, meeting time, equipment needed and any reported faults. Ask whether a substitute device is needed and leave fault clearance to the technician."
+  },
+  "fl-220-shared-inbox-response-review": {
+    "service": "Enquiry follow-up",
+    "mode": "support",
+    "intake": "Ask for the conversation reference, general topic and follow-up needed without collecting correspondence. Leave draft and delivery checks to the team."
+  },
+  "fl-221-bookkeeping-client-docs": {
+    "service": "Bookkeeping document requests",
+    "mode": "support",
+    "intake": "Ask for the checklist month, document type and submission issue without taking account details. Ask which period the file covers and leave document matching to the bookkeeper."
+  },
+  "fl-222-legal-intake-conflict-review": {
+    "service": "Legal practice enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the broad matter type and any deadline, leaving party names and confidential details for private intake. Leave conflict checks and decisions about opening a matter to the practice."
+  },
+  "fl-223-translation-bilingual-delivery": {
+    "service": "Translation quotes",
+    "mode": "enquiry",
+    "intake": "Ask for the source and target languages, word count, file versions, glossary needs and deadline. Ask which source files have changed so staff can identify translations needing review."
+  },
+  "fl-224-consulting-scope-milestones": {
+    "service": "Consulting project enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the project, milestone, acceptance criteria and proposed change. Ask which dates could be affected and leave changes to the approved plan to the project team."
+  },
+  "fl-225-insurance-claim-evidence": {
+    "service": "Claim evidence enquiries",
+    "mode": "support",
+    "intake": "Ask which type of evidence is needed without collecting claim documents or personal information. Ask whether one receipt covers multiple items so staff can review it privately."
+  },
+  "fl-226-research-interview-management": {
+    "service": "Research interviews",
+    "mode": "booking",
+    "intake": "Ask for a preferred interview window or whether they need a private discussion about consent or withdrawal. Leave participant identification, study records and withdrawal handling to the research team."
+  },
+  "fl-227-brokerage-enquiry-access": {
+    "service": "Business sale enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the public listing reference or preferred industry, region and price range. Leave approval and release of private information to the broker."
+  },
+  "fl-228-interior-furniture-procurement": {
+    "service": "Furniture and finish orders",
+    "mode": "order",
+    "intake": "Ask for the room, selected option, quantities and preferred installation date. For partial deliveries, ask which units are still outstanding for supplier follow-up."
+  },
+  "fl-229-tender-response-coordination": {
+    "service": "Tender response coordination",
+    "mode": "support",
+    "intake": "Ask for the bid reference, requirement number, document version and due date. Ask whether an attachment has changed since review so staff can consider fresh approval."
+  },
+  "fl-230-induction-mentoring-programmes": {
+    "service": "Mentoring programme enquiries",
+    "mode": "enquiry",
+    "intake": "Ask whether they seek or offer mentoring, their goals, interests and availability. Leave matching to the coordinator and avoid collecting private reflections."
+  },
+  "fl-231-staff-rostering-swaps": {
+    "service": "Shift swap requests",
+    "mode": "enquiry",
+    "intake": "Ask for the shift date, role and kind of cover requested without taking other employees’ details. Leave assignment changes and approval to the supervisor."
+  },
+  "fl-232-casual-labour-placements": {
+    "service": "Casual staffing requests",
+    "mode": "enquiry",
+    "intake": "Ask for the site, role, shift hours and headcount. Ask how many positions still need cover without collecting candidate details."
+  },
+  "fl-233-employee-uniform-entitlements": {
+    "service": "Staff uniforms and equipment",
+    "mode": "order",
+    "intake": "Ask for the role, items, sizes, quantities and whether this is a first issue, replacement or exchange. For a size swap, ask whether the garment is unworn so stores staff can review the allowance."
+  },
+  "fl-234-timesheet-project-allocation": {
+    "service": "Timesheet enquiries",
+    "mode": "support",
+    "intake": "Ask which week and kind of entry need correction without taking pay details. Ask whether the query concerns approved hours or an entry returned for review."
+  },
+  "fl-235-new-starter-desk-access": {
+    "service": "New starter arrangements",
+    "mode": "enquiry",
+    "intake": "Ask for the start date, location, role and desk or equipment needs without requesting credentials. For a date change, ask which arrangements are still outstanding for staff to review."
+  },
+  "fl-236-employee-departure-returns": {
+    "service": "Departure and property returns",
+    "mode": "support",
+    "intake": "Ask which types of property need returning and when a handover would suit. Leave account closure, staff details and return checks to the responsible teams."
+  },
+  "fl-237-workplace-visitor-signin": {
+    "service": "Workplace visitor enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the site, host department and type of arrival or badge issue. Leave register and badge checks to reception."
+  },
+  "fl-238-staff-suggestions-trials": {
+    "service": "Workplace improvement suggestions",
+    "mode": "enquiry",
+    "intake": "Ask about the operational problem, proposed improvement and a way to measure results without taking staff names. Ask whether it relates to a previous suggestion so managers can review both."
+  },
+  "fl-239-work-vehicle-pool": {
+    "service": "Shared vehicle hire",
+    "mode": "booking",
+    "intake": "Ask for pickup location, dates and times, passenger capacity and project reference. Ask whether a different vehicle would suit if reception finds a late return."
+  },
+  "fl-240-employee-leave-planning": {
+    "service": "Seasonal leave requests",
+    "mode": "enquiry",
+    "intake": "Ask for the team, ranked dates and alternatives without collecting private reasons. Leave coverage checks and leave approval to the manager."
+  },
+  "fl-241-client-document-portal": {
+    "service": "Client portal help",
+    "mode": "support",
+    "intake": "Ask for the general type of document and the portal action they need help with. Leave document contents and access checks to the team in the verified client workspace."
+  },
+  "fl-242-online-quotes-options": {
+    "service": "Quote options and changes",
+    "mode": "enquiry",
+    "intake": "Ask for the quote version, chosen package and extras to include or decline. Ask whether the quote has already been accepted so staff can review later changes separately."
+  },
+  "fl-243-business-asset-register": {
+    "service": "Asset and label enquiries",
+    "mode": "support",
+    "intake": "Ask for the stocktake date, equipment type and discrepancy. Ask whether an item may have been scanned twice and leave asset checks to the team."
+  },
+  "fl-244-order-pickup-queue": {
+    "service": "Order collection",
+    "mode": "booking",
+    "intake": "Ask for the order reference, preferred collection window and items to pick up. Ask whether any bags have already been collected and leave release checks to the counter."
+  },
+  "fl-245-appointment-cancellation-waitlist": {
+    "service": "Earlier appointment requests",
+    "mode": "booking",
+    "intake": "Ask for the service, staff preference and suitable time windows without taking private appointment details. Leave offer timing and final confirmation to the desk."
+  },
+  "fl-246-service-contract-renewals": {
+    "service": "Service contract renewals",
+    "mode": "enquiry",
+    "intake": "Ask for the agreement reference, end date and requested changes to inclusions or terms. Ask whether the query concerns the current term or a proposed renewal and leave agreement changes to staff."
+  },
+  "fl-247-customer-warranty-returns": {
+    "service": "Warranty and return requests",
+    "mode": "support",
+    "intake": "Ask which item is affected and what went wrong. Leave serial number checks, inspection and remedy decisions to the returns team."
+  },
+  "fl-248-branch-opening-checklists": {
+    "service": "Branch checklist issues",
+    "mode": "support",
+    "intake": "Ask for the branch, shift date and general type of opening or closing issue without taking security details. Leave checklist history and follow-up to the shift lead."
+  },
+  "fl-249-supplier-reorder-comparison": {
+    "service": "Supplier quotes and reorders",
+    "mode": "enquiry",
+    "intake": "Ask for the product code, pack size, quantity and delivery requirements. Leave unit pricing, freight and minimum order comparisons to the buyer."
+  },
+  "fl-250-job-profitability-review": {
+    "service": "Job cost enquiries",
+    "mode": "enquiry",
+    "intake": "Ask for the job reference, estimate version and work or extra in question. Ask whether the extra was proposed or accepted and leave internal costs to the business."
+  }
+}

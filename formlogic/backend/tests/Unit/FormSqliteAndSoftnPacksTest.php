@@ -47,7 +47,8 @@ final class FormSqliteAndSoftnPacksTest extends TestCase
 
     public function testAll29FreeSoftnBusinessPacksLoadAndValidateWithSchemaMatchedForms(): void
     {
-        $catalog = new SoftnPackCatalog();
+        // This is a release inventory, independent of the developer's optional project directory.
+        $catalog = new SoftnPackCatalog(dirname(__DIR__, 2) . '/resources/softn-packs');
         $metaAll = $catalog->loadMeta();
         self::assertCount(29, $metaAll, 'Expected all 29 SoftN business packs under resources/softn-packs');
 

@@ -164,7 +164,9 @@ function FacetPicker({ label, value, facets, onChange }: { label: string; value:
     <select aria-label={label} value={value} onChange={event => onChange(event.target.value)}>
       <option value="">{label === 'Tag' ? 'All tags' : 'Category'}</option>
       {value && !facets.some(facet => facet.name === value) && <option value={value}>{value}</option>}
-      {facets.map(facet => <option key={facet.name} value={facet.name}>{facet.name} ({facet.count})</option>)}
+      {facets.map(facet => <option key={facet.name} value={facet.name}>
+        {label === 'Tag' && facet.name === 'turnkey' ? 'Turnkey apps' : facet.name} ({facet.count})
+      </option>)}
     </select>
     <ChevronDown aria-hidden="true" />
   </label>;
@@ -240,6 +242,7 @@ export default function PackGalleryPage() {
     tags: getStarterFacets(starterCatalog.flatMap(pack => pack.tags)),
   }, [browse.error]);
   const { categories, tags } = bundledFacets ?? facets;
+  const turnkey = tags.find(t => t.name === 'turnkey');
   const { packs, totalPages, total } = bundled ?? browse;
 
   useLayoutEffect(() => {
@@ -368,10 +371,12 @@ export default function PackGalleryPage() {
         </Link>
       </div>
       <h1 className="text-[clamp(1.875rem,4vw,2.875rem)] font-semibold leading-[1.1] tracking-[-0.045em]">
-          SoftN Apps, Plugins <span className="whitespace-nowrap text-primary-700 dark:text-primary-300">&amp; Templates</span>
+        {browse.softnOnly ? <>Ready-to-use <span className="text-primary-700 dark:text-primary-300">SoftN apps</span></> :
+          <>SoftN Apps, Plugins <span className="whitespace-nowrap text-primary-700 dark:text-primary-300">&amp; Templates</span></>}
       </h1>
       <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-        Find tools for your workspace. Try listings marked “Live sandbox” in a private preview.
+        {browse.softnOnly ? 'Search by trade or task. Try a live preview, then install the app in your own workspace.' :
+          <>Find tools for your workspace. Try listings marked “Live sandbox” in a private preview.</>}
       </p>
     </header>}
 
@@ -436,6 +441,16 @@ export default function PackGalleryPage() {
         <button type="button" onClick={browse.retry} className="min-h-9 text-primary-700 underline dark:text-primary-300">Retry live catalogue</button>
       </p>}
 
+      {turnkey && <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+        <button type="button" aria-pressed={tag === 'turnkey'}
+          onClick={() => filter({ tag: tag === 'turnkey' ? '' : 'turnkey', category: '', type: '', pricing: '' })}
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-primary-300 px-4 font-medium text-primary-800 aria-pressed:bg-primary-100 dark:text-primary-200 dark:aria-pressed:bg-primary-950">
+          <Box className="size-4" aria-hidden="true" />Turnkey apps ({turnkey.count})
+          {tag === 'turnkey' && <X className="size-4" aria-hidden="true" />}
+        </button>
+        {tag === 'turnkey' && <span className="text-slate-600 dark:text-slate-300">Each app offers optional Aokie phone reception.</span>}
+      </div>}
+
       <search aria-label="Marketplace catalogue" className="market-controls">
         <label className="market-search">
           <Search className="size-[18px] shrink-0" aria-hidden="true" />
@@ -446,7 +461,7 @@ export default function PackGalleryPage() {
               filter({ q: event.target.value }, true);
             }} />
         </label>
-        <FacetPicker label="Category" value={category} facets={categories} onChange={value => filter({ category: value, tag: '' })} />
+        <FacetPicker label="Category" value={category} facets={categories} onChange={value => filter({ category: value, tag: tag === 'turnkey' ? tag : '' })} />
         <FacetPicker label="Tag" value={tag} facets={tags} onChange={value => filter({ tag: value, category: '' })} />
         <label className="market-select market-sort">
           <ArrowUpDown aria-hidden="true" />
@@ -458,7 +473,7 @@ export default function PackGalleryPage() {
       </search>
 
       <div className="market-filters">
-        <div className="market-types" role="group" aria-label="Filter by product type">
+        {!browse.softnOnly && <div className="market-types" role="group" aria-label="Filter by product type">
           {([
             ['', 'All', Store],
             ['softn_app', 'SoftN apps', Box],
@@ -469,7 +484,7 @@ export default function PackGalleryPage() {
               <Icon className="size-4" aria-hidden="true" />{label}
             </button>
           ))}
-        </div>
+        </div>}
         <div className="market-pricing" role="group" aria-label="Filter by pricing">
           {[['', 'All prices'], ['free', 'Free'], ['paid', 'Paid']].map(([val, label]) => (
             <button key={val || 'any'} type="button" aria-pressed={pricing === val} onClick={() => filter({ pricing: val })}>

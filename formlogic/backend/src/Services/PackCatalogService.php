@@ -33,7 +33,8 @@ class PackCatalogService
         $page = max(1, min(10000, $page));
         $limit = max(1, min(100, $limit));
         $catalog = (new FolderPackCatalog())->load();
-        $entries = $catalog['entries'];
+        $softnOnly = SoftnPackCatalog::softnOnly();
+        $entries = $softnOnly ? [] : $catalog['entries'];
         $softnCatalog = new SoftnPackCatalog();
         $softnEntries = $softnCatalog->loadMeta();
         $filters['_folderSlugs'] = array_values(array_unique([...$catalog['reserved'], ...array_keys($softnEntries)]));
@@ -73,12 +74,13 @@ class PackCatalogService
             return $order ?: strcmp($a['id'], $b['id']);
         });
         $total = $db['total'] + count($folder) + count($softnPacks);
-        return ['packs' => array_slice($all, ($page - 1) * $limit, $limit), 'total' => $total, 'page' => $page, 'limit' => $limit, 'totalPages' => (int)ceil($total / $limit)];
+        return ($softnOnly ? ['softnOnly' => true] : []) + ['packs' => array_slice($all, ($page - 1) * $limit, $limit), 'total' => $total, 'page' => $page, 'limit' => $limit, 'totalPages' => (int)ceil($total / $limit)];
     }
 
     private function listDatabasePacks(array $filters, string $sort, int $page, int $limit): array
     {
         $where = ["pc.status = 'published'"];
+        if (SoftnPackCatalog::softnOnly()) $where[] = "pc.item_type = 'softn_app'";
         $params = [];
         if (!empty($filters['_folderSlugs'])) {
             $slots = [];
@@ -209,12 +211,15 @@ class PackCatalogService
         $folders = (new FolderPackCatalog())->load();
         $softnEntries = (new SoftnPackCatalog())->loadMeta();
         $reservedSlugs = array_values(array_unique([...$folders['reserved'], ...array_keys($softnEntries)]));
-        $rows = $this->mysql->query("SELECT slug, category, tags FROM pack_catalog WHERE status='published' AND visibility='public'")->fetchAll();
+        $softnOnly = SoftnPackCatalog::softnOnly();
+        $sql = "SELECT slug, category, tags FROM pack_catalog WHERE status='published' AND visibility='public'";
+        if ($softnOnly) $sql .= " AND item_type='softn_app'";
+        $rows = $this->mysql->query($sql)->fetchAll();
         $visible = [];
         foreach ($rows as $row) {
             if (!in_array($row['slug'], $reservedSlugs, true)) $visible[] = ['category' => $row['category'], 'tags' => json_decode($row['tags'] ?? '[]', true) ?: []];
         }
-        foreach ($folders['entries'] as $entry) $visible[] = $entry;
+        if (!$softnOnly) foreach ($folders['entries'] as $entry) $visible[] = $entry;
         foreach ($softnEntries as $entry) $visible[] = $entry;
         $categories = []; $tags = [];
         foreach ($visible as $entry) {

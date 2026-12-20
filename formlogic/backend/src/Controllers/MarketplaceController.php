@@ -746,7 +746,10 @@ class MarketplaceController
                         $packData['apps'][0]['name'] = mb_substr($customName, 0, 120);
                     }
                 }
-                $imported = $this->packs->importPack($packData, $userId, null, null, null, []);
+                $imported = $this->packs->importPack(
+                    $packData, $userId, approvedConnectorGrants: [],
+                    linkFormsTargetId: $mode === 'link_forms' ? $targetAppId : null
+                );
                 $softnApp = null;
                 $managementApp = null;
                 foreach ($imported['apps'] as $a) {

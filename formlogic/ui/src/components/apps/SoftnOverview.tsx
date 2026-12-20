@@ -3,7 +3,8 @@
 // an app's page costs a few small requests and never starts its runtime.
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { BarChart3, Braces, Check, ChevronRight, ClipboardList, Copy, Database, ExternalLink, Globe, History, KeyRound, Layers, Link2, PencilRuler, Puzzle, Rocket, Settings, ShieldCheck, Store, Table2, Users, Workflow, type LucideIcon } from 'lucide-react';
+import { BarChart3, Braces, Check, ChevronRight, ClipboardList, Copy, Database, ExternalLink, Globe, History, KeyRound, Layers, Link2, PencilRuler, PhoneCall, Puzzle, Rocket, Settings, ShieldCheck, Store, Table2, Users, Workflow, type LucideIcon } from 'lucide-react';
+import { AokieReceptionist } from './AokieReceptionist';
 import { Button } from '../ui/Button';
 import { PublishSoftnModal } from '../marketplace/PublishSoftnModal';
 import { followAppLink } from '../layout/useAppSectionSidebar';
@@ -260,6 +261,9 @@ export function SoftnOverview({ app, project, version, published, dirty, draftSt
             <Link to={`${settings}#settings-access`} className={link}>{ownerControls ? 'Change who can use it' : 'Access settings'}<ChevronRight className="size-3.5" aria-hidden="true" /></Link>
           </Panel>
 
+          {ownerControls && !api.isDemoMode() && <Panel title="Aokie receptionist" icon={PhoneCall}>
+            <AokieReceptionist key={app.id} app={app} formCount={formCount} manifest={project.files['manifest.json']} />
+          </Panel>}
           {ownerControls && <Panel title="Custom domains" icon={Globe} action={<Link to={softnWorkspacePath(app.id, 'domains')} className={link}>Domains<ChevronRight className="size-3.5" aria-hidden="true" /></Link>}>
             {domains?.length ? <ul className="divide-y divide-slate-200 dark:divide-slate-700">{domains.map(domain => <li key={domain.id} className="flex flex-wrap items-baseline justify-between gap-x-3 py-1">
               <span className="min-w-0 break-all font-mono text-xs">{domain.domain}</span>

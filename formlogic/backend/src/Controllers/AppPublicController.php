@@ -850,6 +850,33 @@ class AppPublicController
     /** Lazily built — the shared submission-idempotency ledger (audit FL-IDEM-001). */
     private ?SubmissionIdempotencyService $idempotencyLedger = null;
 
+    // Deliberately outside the offline submission queue. A timed-out phone
+    // command must not be delivered hours after the customer hung up.
+    public function phoneAppointment(Request $request, Response $response, array $args, \FormLogic\Services\NativeAppService $native): Response
+    {
+        $slug = $args['slug'];
+        $app = $this->validateSlug($slug) ? $this->appService->getAppBySlug($slug) : null;
+        $user = $request->getAttribute('userId');
+        if (!$app || !$user || $user !== ($app['ownerId'] ?? null) || $request->getAttribute('demoSandboxVerified') ||
+            !$this->appService->isRuntimeVisible($app, $user)) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'Owner access required.'], 403);
+        }
+        $service = new \FormLogic\Services\PhoneAppointmentService(
+            $this->appService, $this->appUserService, $this->formService, $this->responseService, $native
+        );
+        $submit = fn(string $form, array $answers, string $key) => $this->processSubmission($app, $form, [
+            'answers' => $answers, 'idempotencyKey' => $key,
+            'userAgent' => $request->getHeaderLine('User-Agent'), 'ipAddress' => IpResolver::fromEnvironment()->getClientIp($request),
+        ], $user);
+        try {
+            $result = $service->handle($app, $user, (array)$request->getParsedBody(), $submit);
+        } catch (\Throwable $e) {
+            error_log('Phone appointment could not be verified: ' . $e::class . ' at ' . basename($e->getFile()) . ':' . $e->getLine());
+            $result = ['status' => 'unknown'];
+        }
+        return $this->jsonResponse($response, $result)->withHeader('Cache-Control', 'no-store');
+    }
+
     private function idem(): SubmissionIdempotencyService
     {
         return $this->idempotencyLedger ??= new SubmissionIdempotencyService($this->mysql);

@@ -30,6 +30,94 @@ per-app SQLite API. Publishing requires `expectedVersion` to protect newer edits
 
 ## Bring Aokie into an existing app
 
+### Hosted SoftN apps
+
+Open the app as its owner and choose **Overview → Aokie receptionist → Set up Aokie**.
+The setup is optional and works with an uploaded `.softn` file or the main app
+from a business pack. A standalone container does not include FormLogic's owner tools.
+
+1. Choose a receptionist you own. If you need one, open **Aokie starter**, review
+   the permissions, install it and **Refresh list**. Use a separate receptionist
+   for each business to keep their records separate.
+2. Read the suggested questions for your business. You can edit and copy the
+   brief without sharing any records. To work from the business app, check
+   member permissions first. App-wide permissions can expose past and future
+   calls and appointments, including contact details. Order apps also share
+   Orders. Choose **Share** only after checking the full list. Automation and
+   device permissions stay in the Aokie source app.
+3. Open **Configure greeting and brief → Review Aokie settings**. Check the
+   selected receptionist and any existing wording before saving. A new record
+   uses OAIY with outbound SMS off. On order desks the reviewed settings include
+   a receiving app and, for Food Orders, business information. An active brief
+   can apply on the next call for everyone using that receptionist.
+4. In **Receptionist Settings**, add the business name, hours and verified service
+   details. Use **Device Setup** and the guide below to connect OAIY and a paired
+   phone. Choose **Save & apply now** in Receptionist Settings when ready.
+5. **Open front desk** shows the shared records. For an agreed booking time,
+   the booking brief asks Aokie to record an appointment request. Support and
+   enquiry briefs collect messages for staff. Order desks have **Open orders**.
+   Staff check availability and complete the transaction in the original app.
+
+**Dog Walking** also offers **Review walk requests** in the owner’s Overview.
+Choose a pending appointment and use **Read transcript** if it came from a
+call. Verify the date, time and customer details and enter the dogs, suburb
+and duration. Check the displayed finish time and allow for travel.
+**Confirm walk** checks one walker’s schedule,
+writes the walk and then marks the appointment confirmed. A repeated request
+cannot create another walk. If the second step fails, check both records before
+contacting the caller. Later edits and cancellations need updating in both places.
+Keep keys and access codes out of notes.
+
+### Phone orders and food pickup
+
+Use Aokie Receptionist **1.3.1** and Food Orders **1.1.0** or later for
+ticket recovery and improved call handling. Existing receptionist installations need the
+[reviewed upgrade](AOKIE_OPERATIONS.md#the-oaiy-route). Review any skipped
+changes, especially the Orders and Receptionist Settings forms, the
+`after-call-actions` flow and the appointment request flow.
+
+1. Share the records, then save the reviewed order brief. Saving the receiving
+   app ID switches this receptionist to order requests and stops new phone
+   appointment capture. Sharing alone does not change the receptionist.
+2. Choose **Check OAIY routing**. The connector should point at the Aokie
+   receptionist that owns the flows. If needed, review the current account-wide
+   assignment before confirming a change. Only one receptionist per connector
+   receives events on an account at a time. Check the desktop, phone and
+   background model using [Aokie operations](AOKIE_OPERATIONS.md#check-each-connection).
+3. For **Food Orders**, add dishes and prices to your live menu. In **Configure
+   greeting and brief** select **Review Aokie settings → Use current menu**.
+   Check the business information before saving. This copies a snapshot of
+   available dishes, excluding samples. Refresh and reapply it when prices or
+   availability change. If the 4,000-character limit is exceeded, enter a
+   shorter selection manually. Aokie should defer other questions to staff.
+4. After a completed incoming call, check **Open orders** and the receptionist's
+   follow-up tasks. **Read transcript** uses the owner's existing access to
+   the linked receptionist and shows only turns for this call. It shares no
+   extra forms. The transcript and model may be incomplete. Check the actual
+   request, callback number, dietary details, price and pickup time with the
+   customer and kitchen. For changes or cancellations, find the original ticket
+   and follow up directly.
+5. In **Food Orders → Overview → Review food orders**, match each line to the
+   live menu. **Refresh menu** keeps your customer details and notes. Review
+   changed prices and match any renamed dishes again. Editing the ticket clears
+   approval. Enter verified kitchen instructions separately. **Send to kitchen**
+   saves one ticket per source call and marks the shared request confirmed.
+   The kitchen verifies item names, prices and availability and calculates the
+   total. If updating Aokie fails, reopen the request and compare it with
+   the existing kitchen ticket. **Update Aokie only** checks the ticket
+   again and updates the request without placing another order. Cancelled
+   tickets cannot be confirmed this way. Manage preparation, collection
+   and later changes in Food Orders. No payment or notification is sent by this
+   action. Other order apps use the shared Orders form for manual fulfilment.
+
+To disconnect, review the brief and select **Turn off order routing on save** if
+applicable. Revise any order instructions and remove old menu details. Under
+**Manage Aokie → Manage attached forms**, detach Calls, Appointments and any
+shared Orders form from the destination. Records and phone service remain in
+Aokie. Manage answering separately in OAIY.
+
+### Forms apps
+
 1. Install the Aokie starter from the marketplace or MCP starter tools.
 2. In the destination app's Screens section, choose **Add from another app**.
 3. Select the Aokie source app and the forms to share. Sharing keeps automation

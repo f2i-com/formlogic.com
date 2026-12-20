@@ -108,6 +108,8 @@ export const AOKIE_EVENT_NAMES = [
   'aokie.call.waiting',
   'aokie.call.outbound.dialing',
   'aokie.appointment.requested',
+  'aokie.dogWalk.request',
+  'aokie.slot.request',
   'aokie.sms.received',
   'aokie.sms.sent',
   'aokie.sms.failed',
@@ -140,6 +142,8 @@ export const AOKIE_CONNECTOR_COMMANDS = [
   'call.hangup',
   'call.operatorSpeak',
   'call.configureAgent',
+  'call.dogWalkResult',
+  'call.slotResult',
   'call.dial',
   'sms.threads',
   'sms.thread',
@@ -280,6 +284,32 @@ export const FLOW_EVENT_CATALOG: readonly FlowEventCatalogEntry[] = [
     description:
       'The live receptionist recorded a caller-agreed appointment request. This means requested, not confirmed; bind a durable record write and human confirmation task here.',
     payloadHints: APPOINTMENT_REQUEST_HINTS,
+  },
+  {
+    kind: 'event',
+    id: 'aokie.dogWalk.request',
+    group: 'aokie.calls',
+    event: 'aokie.dogWalk.request',
+    label: 'Dog walk requested during a call',
+    description:
+      'The connected Dog Walking app handles availability checks and bookings during a live call. This event alone does not confirm a booking.',
+    payloadHints: [
+      '$event.data.callId', '$event.data.deskId', '$event.data.operation', '$event.data.queryId',
+      '$event.data.date', '$event.data.time', '$event.data.minutes', '$event.data.at',
+    ],
+  },
+  {
+    kind: 'event',
+    id: 'aokie.slot.request',
+    group: 'aokie.calls',
+    event: 'aokie.slot.request',
+    label: 'Appointment time requested during a call',
+    description:
+      'The connected app checks its schedule and handles the booking after the caller agrees. Aokie confirms only when the app reports a saved booking.',
+    payloadHints: [
+      '$event.data.callId', '$event.data.deskId', '$event.data.operation', '$event.data.queryId',
+      '$event.data.service', '$event.data.date', '$event.data.time', '$event.data.minutes', '$event.data.at',
+    ],
   },
   {
     kind: 'event',

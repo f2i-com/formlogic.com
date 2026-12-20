@@ -4,6 +4,47 @@ The live catalogue reads pack folders on each request. The 29 bundled business p
 
 The app workspace provides navigation, search, recent records, record details and a getting-started guide. **Dashboard & reports** opens the pack's specialist dashboard. Form rendering, specialist tools and existing reports continue to use FormLogic's components. Aokie's calls, SMS and voice services require OAIY, a configured phone and approved connector grants; installing a pack does not place calls or send messages.
 
+## Local SoftN catalogue
+
+For local development, set `APP_ENV=development` and `LOCAL_SOFTN_PACKS_DIR`
+in the backend’s ignored `.env` file. Point the latter at a trusted parent of
+`<project>/pack/{pack.json,install.json,<slug>.softn}`. The catalogue reads these
+files in place on loopback or CLI. They remain separate from the bundled packs.
+Keep the development server and any reverse proxy bound to loopback.
+
+Open **Marketplace → Turnkey apps** or `/packs?tag=turnkey`. Use the preview to try
+a workflow in an isolated session. Installing creates a new workspace. Rebuilding
+a local archive refreshes the preview and leaves existing workspaces alone.
+To add previews, place `preview-desktop.jpg` and `preview-mobile.jpg` in the local
+`pack/` directory. PNG files with the same base names also work. Use sample data
+and keep each file at or below 4 MiB. Unset the directory to remove local
+listings. To verify the three installation
+options and file hashes without installing, run
+`php formlogic/backend/bin/check-local-softn-packs.php` from the repository root.
+
+The optional [Aokie setup](CONNECTED_APPS.md#hosted-softn-apps) is available in
+the main app’s Overview. The profiles in
+`formlogic/ui/src/data/turnkeyReceptionists.json` are keyed by pack slug. Keep
+the manifest ID stable across updates so that renaming a workspace preserves
+the suggested questions.
+
+## Publish a site catalogue
+
+Set `PUBLISHED_SOFTN_PACKS_DIR` to an absolute path outside the web root and
+outside the release directories. Each project has a `pack/` folder as described
+above. Provide only reviewed, public, deployable files. Make the tree read-only
+to the web worker. Do not use an upload directory. The site offers the source
+archives publicly and can run the apps in the sandbox. The setting is independent
+of `LOCAL_SOFTN_PACKS_DIR`, which remains restricted to development.
+
+Set `SOFTN_CATALOG_ONLY=true` to list just SoftN apps and use those examples
+on the landing page. Bundled SoftN apps keep their slugs when projects collide.
+Form-only listings leave the gallery, search and filters. Companion forms stay
+linked to their apps. Direct links to supporting packs such as the Aokie
+Receptionist starter still work. Neither option deletes installed records.
+Run the site checks against a copy before changing the active directory.
+Verify the count, preview images, an interactive demo and installation.
+
 ## Add or change a pack
 
 - Bundled source: `formlogic/backend/resources/packs/<id>/`.

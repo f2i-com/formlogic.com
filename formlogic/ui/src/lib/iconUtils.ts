@@ -37,6 +37,11 @@ import {
   Dumbbell, Tractor, Wheat, Sprout, Fuel, Construction, Route,
   Timer, ListChecks, CalendarClock, CalendarCheck, NotebookPen, ClipboardPen,
   Camera,
+  Apple, Box, Cake, CheckCircle2, CheckSquare, Clapperboard, Disc, Droplets, Factory,
+  Fence, FileCheck2, FileSpreadsheet, Film, FolderLock, Frame, Gem, Gift, GitBranch,
+  Glasses, HeartHandshake, Hexagon, Languages, MonitorSpeaker, Music, PackageCheck,
+  PackageX, Paintbrush, Palette, Pickaxe, Printer, QrCode, Recycle, Shirt, ShoppingBag,
+  Sofa, Tent, ToyBrick, Trees,
 } from 'lucide-react';
 
 // Explicit icon map. Importing lucide's `{ icons }` barrel and looking up by
@@ -80,6 +85,11 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Dumbbell, Tractor, Wheat, Sprout, Fuel, Construction, Route,
   Timer, ListChecks, CalendarClock, CalendarCheck, NotebookPen, ClipboardPen,
   Camera,
+  Apple, Box, Cake, CheckCircle2, CheckSquare, Clapperboard, Disc, Droplets, Factory,
+  Fence, FileCheck2, FileSpreadsheet, Film, FolderLock, Frame, Gem, Gift, GitBranch,
+  Glasses, HeartHandshake, Hexagon, Languages, MonitorSpeaker, Music, PackageCheck,
+  PackageX, Paintbrush, Palette, Pickaxe, Printer, QrCode, Recycle, Shirt, ShoppingBag,
+  Sofa, Tent, ToyBrick, Trees,
 };
 
 export function getLucideIcon(name: string): LucideIcon | null {

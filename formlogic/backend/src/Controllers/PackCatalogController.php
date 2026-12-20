@@ -330,6 +330,16 @@ class PackCatalogController
     public function download(Request $request, Response $response, array $args): Response
     {
         $slug = $args['slug'] ?? '';
+        $params = $request->getQueryParams();
+        if (($params['format'] ?? '') === 'preview') {
+            $view = $params['view'] ?? '';
+            $shot = is_string($view) ? (new \FormLogic\Services\SoftnPackCatalog())->localPreview($slug, $view) : null;
+            if (!$shot) return $this->jsonResponse($response, ['message' => 'Preview not found'], 404);
+            $response->getBody()->write($shot['bytes']);
+            return $response->withHeader('Content-Type', $shot['mime'])
+                ->withHeader('X-Content-Type-Options', 'nosniff')
+                ->withHeader('Cache-Control', 'private, no-store');
+        }
         $folders = (new \FormLogic\Services\FolderPackCatalog())->load();
         $slug = \FormLogic\Services\FolderPackCatalog::resolveSlug($folders, $slug);
         if (isset($folders['entries'][$slug])) {

@@ -389,7 +389,7 @@ class AuthController
      */
     public function demoApps(Request $request, Response $response): Response
     {
-        if (!$this->demoEnabled() || $this->appService === null) {
+        if (!$this->demoEnabled() || $this->appService === null || \FormLogic\Services\SoftnPackCatalog::softnOnly()) {
             return $this->jsonResponse($response, ['apps' => []]);
         }
 

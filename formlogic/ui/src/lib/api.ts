@@ -4045,6 +4045,10 @@ class ApiClient {
     };
   }
 
+  async phoneAppointment(slug: string, payload: Record<string, unknown>): Promise<ApiResponse<{ status: string; revision?: string }>> {
+    return this.request(`/app/${seg(slug)}/phone-appointment`, { method: 'POST', body: JSON.stringify(payload) });
+  }
+
   async createAppResponse(slug: string, formId: string, data: Record<string, unknown>): Promise<ApiResponse<{ response: unknown }>> {
     if (this._demoMode && !this._demoSandboxTokens.has(slug)) {
       // Keep demo submissions in this browser only — never touch the shared demo on the server.
@@ -7075,6 +7079,7 @@ interface PackVersionInfo {
 }
 
 interface PackCatalogBrowseResult {
+  softnOnly?: boolean;
   packs: CatalogPack[];
   total: number;
   page: number;

@@ -42,6 +42,7 @@ export interface PackBrowseOptions {
 }
 
 export interface PackBrowseResult {
+  softnOnly?: boolean;
   packs: CatalogPack[];
   total: number | null;
   totalPages: number;
@@ -55,6 +56,7 @@ export interface PackBrowseResult {
 
 /** A completed result, tagged with the query it answered. */
 interface SettledResult {
+  softnOnly?: boolean;
   key: string;
   packs: CatalogPack[];
   total: number | null;
@@ -120,6 +122,7 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
               : {
                   key,
                   packs: result.data?.packs ?? [],
+                  softnOnly: result.data?.softnOnly,
                   total: result.data?.total ?? null,
                   totalPages: result.data?.totalPages ?? 1,
                   error: null,
@@ -156,6 +159,7 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
   const answered = settled !== null && settled.key === key;
   return {
     packs: answered ? settled.packs : [],
+    softnOnly: settled?.softnOnly,
     total: answered ? settled.total : null,
     totalPages: answered ? settled.totalPages : 1,
     // Disabled means nothing is pending: not loading, simply without an answer.

@@ -27,6 +27,20 @@ const EVENT_LIMIT = 500;
 
 type IngestFn = (envelope: unknown) => void;
 
+// These phone commands belong only to an open owner desk. Do not route them
+// through app-authored flows, SSE or the local event simulator.
+const slotListeners = new Set<IngestFn>();
+export function subscribeSlotQueries(listener: IngestFn): () => void {
+  slotListeners.add(listener);
+  return () => { slotListeners.delete(listener); };
+}
+
+const walkListeners = new Set<IngestFn>();
+export function subscribeWalkQueries(listener: IngestFn): () => void {
+  walkListeners.add(listener);
+  return () => { walkListeners.delete(listener); };
+}
+
 let running = false;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let ingest: IngestFn | null = null;
@@ -81,7 +95,15 @@ async function tick(onEnvelope: IngestFn, requireRunning = false): Promise<void>
   // Only poll a runtime we're actually paired with — otherwise the privileged
   // events route 403s and there's nothing to consume.
   if (!oaiyRouteAvailable()) return;
+  const token = getOaiyToken();
+  const base = getOaiyBaseUrl();
   const res = await fetchOaiyEvents(cursor);
+  if (!oaiyRouteAvailable() || token !== getOaiyToken() || base !== getOaiyBaseUrl()) {
+    // Never dispatch a command from a previous desktop into a new pairing.
+    primed = false;
+    cursor = 0;
+    return;
+  }
   if (res === null || (requireRunning && !running)) return;
   if (!primed) {
     // Adopt the tail without firing anything — history must not trigger flows.
@@ -91,7 +113,11 @@ async function tick(onEnvelope: IngestFn, requireRunning = false): Promise<void>
   }
   for (const envelope of res.envelopes) {
     if (requireRunning && !running) return;
-    if (envelope !== undefined) onEnvelope(envelope);
+    if ((envelope as { name?: unknown })?.name === 'aokie.dogWalk.request') {
+      for (const listener of walkListeners) listener(envelope);
+    } else if ((envelope as { name?: unknown })?.name === 'aokie.slot.request') {
+      for (const listener of slotListeners) listener(envelope);
+    } else if (envelope !== undefined) onEnvelope(envelope);
   }
   cursor = res.next;
 }

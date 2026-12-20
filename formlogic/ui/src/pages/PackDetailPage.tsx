@@ -49,6 +49,7 @@ import { useAppStore } from '../stores/appStore';
 import { useAuthStore } from '../stores/authStore';
 import { useInstalledNodeStore } from '../stores/installedNodeStore';
 import { deferEffect } from '../lib/deferredEffect';
+import { profileForPack, requestTypes } from '../components/apps/receptionistProfile';
 
 type PackDetail = CatalogPack & {
   versions: PackVersionInfo[];
@@ -579,6 +580,18 @@ function PackDetailContent() {
   const needsPurchase = isSoftnMarketplaceItem && isPaid && !isPublisher && !activeLicense;
   const priceText = formatPriceLabel(pack.priceCents, pack.billingModel, pack.currency);
   const compatiblePlugins = pack.compatiblePlugins ?? [];
+  const reception = pack.bundledSoftnPack && pack.tags.includes('turnkey')
+    ? profileForPack(pack.name, pack.slug) : null;
+  const receptionPanel = reception && <aside className="mt-3 rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+    <h3 className="font-semibold">Optional Aokie receptionist · {requestTypes[reception.profile.mode]}</h3>
+    <p className="my-1">{reception.profile.intake}</p>
+    {reception.walkSchedule && <p>Review requests and confirm a walk against your schedule in FormLogic.</p>}
+    {reception.foodOrders && <p>Give Aokie your menu, check pickup requests against current prices and send approved orders to the kitchen.</p>}
+    <p>After installation, open the main app’s Overview and choose <strong>Set up Aokie</strong>. Phone answering requires OAIY and a paired phone.</p>
+    <Link className="inline-flex min-h-10 items-center gap-1 font-medium text-primary-700 hover:underline dark:text-primary-300" to="/aokie">
+      Setup guide <ArrowRight className="size-4" aria-hidden="true" />
+    </Link>
+  </aside>;
 
   // Only offer the legacy shared-demo link to signed-out / demo visitors — starting that swaps the
   // auth cookie. SoftN Marketplace listings use the inline <MarketplaceDemoFrame> instead (works for everyone!).
@@ -1171,6 +1184,7 @@ function PackDetailContent() {
                 {pack.description && (
                   <p className="mt-3 whitespace-pre-line wrap-anywhere text-sm leading-6 text-gray-700 dark:text-slate-300">{pack.description}</p>
                 )}
+                {receptionPanel}
                 {pack.tags.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {pack.tags.map((tag) => (
@@ -1324,6 +1338,7 @@ function PackDetailContent() {
 
         {companionBanner}
         {bundledInstallOptions}
+        {receptionPanel}
         {liveSandboxPanel}
         {pack.folderSource && <p className="rounded-xl border border-primary-200 bg-primary-50 p-4 text-sm leading-6 text-primary-950 dark:border-primary-800 dark:bg-primary-950/40 dark:text-primary-100">Includes an editable app workspace, linked forms and record storage. Install to create your own copy, then customise its screens, backend actions, forms and automations in App Studio. The source download includes each editable app as a project ZIP and the complete installation package.</p>}
         {consentPanel}

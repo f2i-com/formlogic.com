@@ -5086,6 +5086,12 @@ $app->group('/api/app/{slug}', function (RouteCollectorProxy $group) use ($conta
         return $container->get(AppPublicController::class)->createResponse($request, $response, $getArgs($request));
     })->add($cloudWriteGate)->add($appSubmissionRateLimiter)->add($authRequired);
 
+    $group->post('/phone-appointment', function ($request, $response) use ($container, $getArgs) {
+        return $container->get(AppPublicController::class)->phoneAppointment(
+            $request, $response, $getArgs($request), $container->get(\FormLogic\Services\NativeAppService::class)
+        );
+    })->add($cloudWriteGate)->add($appSubmissionRateLimiter)->add($authRequired);
+
     // Offline sync: flush a batch of queued submissions in one request (idempotent per key).
     $group->post('/sync/batch', function ($request, $response) use ($container, $getArgs) {
         return $container->get(AppPublicController::class)->syncBatch($request, $response, $getArgs($request));

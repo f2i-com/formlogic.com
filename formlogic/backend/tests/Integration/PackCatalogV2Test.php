@@ -94,6 +94,29 @@ class PackCatalogV2Test extends TestCase
         return null;
     }
 
+    public function testSoftnOnlyBrowseKeepsCompanionsAndExtensionsAvailableByDirectLink(): void
+    {
+        $before = $_ENV;
+        try {
+            $slug = 'ext-' . substr($this->userId, 4);
+            $this->publish($this->bundledAggregate(), $slug, ['only-this-extension']);
+            $_ENV['SOFTN_CATALOG_ONLY'] = 'true';
+            $public = self::$catalog->listPublicPacks([], 'newest', 1, 100);
+            self::assertTrue($public['softnOnly']);
+            self::assertNotEmpty($public['packs']);
+            self::assertSame(['softn_app'], array_values(array_unique(array_column($public['packs'], 'itemType'))));
+            self::assertSame(0, self::$catalog->listPublicPacks(['itemType'=>'application_package'])['total']);
+            self::assertNotContains('only-this-extension', array_column(self::$catalog->getFacets()['tags'], 'name'));
+            self::assertNotNull(self::$catalog->getPackDetail($slug));
+            self::assertNotNull(self::$catalog->getPackDetail('aokie-receptionist'));
+            self::assertNull(self::$catalog->getPackDetail('property-maintenance-softn')['companionPackSlug']);
+            $_ENV['SOFTN_CATALOG_ONLY'] = 'false';
+            self::assertNotNull($this->find($slug));
+        } finally {
+            $_ENV = $before;
+        }
+    }
+
     public function testAV2AggregateIsListedAsV2WithItsNodeCount(): void
     {
         $slug = 'v2-' . substr($this->userId, 4);

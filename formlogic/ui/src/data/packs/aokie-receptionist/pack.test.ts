@@ -477,6 +477,194 @@ describe('aokieReceptionistPack â€” deterministic Realtime appointment requ
     settings: { responses: [{ id: 'settings-1', answers: { business_name: 'Test Business', default_country_code: '61', active: 'yes' } }] },
   });
 
+  describe.each(['walk', 'slot'] as const)('automatic %s desk', kind => {
+    function settle(status: 'requested' | 'confirmed' | 'none', callback = false, intent = 'appointment') {
+      const input = baseInput();
+      const instructions = kind === 'walk'
+        ? '[FormLogic Dog Walking v1: 09e04a9d-34d1-43b0-94a3-8b66df0ba9a1]\n[Dog Walking app: bd2c2faf-4541-4335-8c86-ad72b73f23ad]'
+        : '[FormLogic Appointments v1: 09e04a9d-34d1-43b0-94a3-8b66df0ba9a1]\n[Appointment app: bd2c2faf-4541-4335-8c86-ad72b73f23ad]';
+      const nodes = {
+        ...emptyNodes(input.callId),
+        settings: { responses: [{ answers: { instructions, active: 'yes', sms_enabled: 'yes' } }] },
+        direct_appts: { responses: status === 'none' ? [] : [{ answers: { status, call_id: input.callId,
+          request_id: kind + '_' + 'a'.repeat(32), date: input.date, time: '11:00' } }] },
+        turns: { responses: [{ answers: { call_id: input.callId, speaker: 'caller', turn_index: 0, text: 'How about 11?' } }] },
+      };
+      const ctx = evaluate(exprFor('after-call-actions', 'ctx'), input, nodes);
+      expect(ctx.liveWalkDesk).toBe(kind === 'walk');
+      expect(ctx.liveSlotDesk).toBe(kind === 'slot');
+      const extract = JSON.stringify({ intent, callback_requested: callback, summary: 'A booking',
+        appointments: [{ date: input.date, time: '10:00' }, { date: input.date, time: '11:00' }] });
+      return evaluate(exprFor('after-call-actions', 'plan'), input, { ...nodes, ctx, extract });
+    }
+    it.each(['confirmed', 'none'] as const)('does not infer extra appointments, texts or confirmation tasks (%s)', status => {
+      expect(settle(status)).toMatchObject({ hasAppointment: false, hasKickoffSms: false, hasTask: false });
+    });
+    it.each(['confirmed', 'none'] as const)('never turns a hire into an order (%s)', status => {
+      expect(settle(status, false, 'order')).toMatchObject({ hasOrder: false, hasAppointment: false, hasTask: false, hasKickoffSms: false });
+      expect(settle(status, true, 'order')).toMatchObject({ hasOrder: false, hasTask: true });
+    });
+    it('preserves explicit callbacks and flags uncertain saves for staff', () => {
+      expect(settle('confirmed', true)).toMatchObject({ hasTask: true, hasAppointment: false });
+      expect(settle('requested')).toMatchObject({ hasTask: true, hasAppointment: false, hasKickoffSms: false });
+    });
+  });
+
+  describe('order desk', () => {
+    const settings = { responses: [{ answers: { active: 'yes', order_app_id: 'shop', sms_enabled: 'yes' } }] };
+    const call = (answers = {}, overrides = {}, moreInputs = {}) => {
+      const input = { ...baseInput(), ...moreInputs };
+      const turn = (speaker: string, turn_index: number, text: string) => ({ answers: { call_id: input.callId, speaker, text, turn_index } });
+      const nodes = {
+        ...emptyNodes(input.callId), settings,
+        turns: { responses: [turn('caller', 1, 'Actually make it three.'), turn('caller', 0, 'Two pizzas please.')] },
+        ...overrides,
+      };
+      const ctx = evaluate(exprFor('after-call-actions', 'ctx'), input, nodes);
+      const extract = JSON.stringify({
+        intent: 'order', caller_name: 'Jo', order_items: [{ name: 'Pizza', quantity: 3, price: 100 }],
+        pickup_date: input.date, pickup_time: '18:30', summary: 'Three pizzas',
+        appointments: [{ date: input.date, time: '18:30' }], status: 'confirmed', total: 300, order_app_id: 'untrusted',
+        ...answers,
+      });
+      return { ctx, ...evaluate(exprFor('after-call-actions', 'plan'), input, { ...nodes, ctx, extract }) };
+    };
+
+    it('keeps turn zero, uses the final quantities and ignores invented prices, status, route and appointments', () => {
+      const result = call();
+      expect(result.ctx.transcript).toMatch(/Two pizzas please[\s\S]+Actually make it three/);
+      expect(result).toMatchObject({ hasOrder: true, hasTask: true, hasAppointment: false, hasKickoffSms: false });
+      expect(result.order).toMatchObject({ source: 'call', status: 'new', pickup_time: '18:30',
+        call_id: baseInput().callId, order_app_id: 'shop', caller_name: 'Jo' });
+      expect(result.order.total).toBeUndefined();
+      expect(JSON.parse(result.order.order_items)).toEqual([{ name: 'Pizza', quantity: 3 }]);
+      expect(call({}, { callOrders: { responses: [{ answers: result.order }] } })).toMatchObject({ hasOrder: false, hasTask: false });
+    });
+
+    it('accepts desktop response arrays, including a corrected turn and an existing customer', () => {
+      const call_id = baseInput().callId;
+      const result = call({}, {
+        settings: settings.responses,
+        turns: [
+          { answers: { call_id, turn_index: 2, speaker: 'caller', text: 'Three pizzas', stt_text: 'Tree pizzas', source: 'audio_model' } },
+          { answers: { call_id: 'other', turn_index: 1, speaker: 'caller', text: 'One soup' } },
+          { answers: { call_id, turn_index: 1, speaker: 'caller', text: 'Two pizzas' } },
+        ],
+        customers: [{ id: 'customer-1', answers: { name: 'Jo' } }],
+        calls: [{ id: 'call-row', answers: { call_id } }],
+      });
+      expect(result.ctx.transcript).toBe('caller: Two pizzas\ncaller: Three pizzas');
+      expect(result).toMatchObject({ hasOrder: true, hasCustomerCreate: false, hasCall: true,
+        order: { customer_link: 'customer-1', order_app_id: 'shop' }, task: { call_link: 'call-row' } });
+    });
+
+    it('does not reclassify a replayed order as a booking, send a text or clear its follow-up', () => {
+      const stored = call().order;
+      const result = call({ intent: 'appointment', callback_requested: true }, {
+        settings: [], callOrders: [{ answers: stored }],
+        direct_tasks: [{ answers: { call_id: stored.call_id, status: 'open' } }],
+      });
+      expect(result).toMatchObject({ hasCall: false, hasOrder: false, hasAppointment: false, hasCustomerCreate: false,
+        hasTask: false, hasKickoffSms: false, hasPriorTaskClose: false });
+    });
+
+    it('retains the follow-up indicator if a repeated request already has its call task', () => {
+      const result = call({}, { direct_tasks: [{ answers: { call_id: baseInput().callId, status: 'open' } }] });
+      expect(result).toMatchObject({ hasOrder: true, hasTask: false, callUpdate: { follow_up_required: ['yes'] } });
+    });
+
+    it('does not make orders out of bot-only transcripts, price questions or existing order changes', () => {
+      const turns = { responses: [{ answers: { call_id: baseInput().callId, speaker: 'bot', text: 'Want a pizza?' } }] };
+      for (const intent of ['order', 'appointment', 'message']) {
+        expect(call({ intent, callback_requested: true }, { turns })).toMatchObject({
+          hasOrder: false, hasCustomerCreate: false, hasTask: false, hasAppointment: false, hasKickoffSms: false,
+        });
+      }
+      for (const intent of ['question', 'message']) expect(call({ intent }).hasOrder).toBe(false);
+    });
+
+    it('makes ambiguous model output a staff task only and rejects non-text fields', () => {
+      for (const intent of ['purchase', null, ['order']]) {
+        const result = call({ intent, caller_name: {}, summary: { unsafe: true } });
+        expect(result).toMatchObject({ hasTask: true, hasOrder: false, hasAppointment: false, hasCustomerCreate: false, hasKickoffSms: false });
+        expect(result.task.summary).toMatch(/transcript/);
+        expect(result.task.summary).not.toContain('[object Object]');
+      }
+    });
+
+    it('does not pick an order destination from conflicting active settings', () => {
+      const conflicting = [...settings.responses, { answers: { active: 'yes', order_app_id: 'other' } }];
+      const result = call({}, { settings: conflicting });
+      expect(result).toMatchObject({ hasTask: true, hasOrder: false, hasAppointment: false, hasKickoffSms: false, hasCustomerCreate: false });
+      expect(result.task.summary).toMatch(/settings/i);
+      const input = baseInput();
+      const direct = evaluate(exprFor('appointment-request-apply', 'plan'), input, {
+        ...emptyNodes(input.callId), settings: [{ answers: { active: 'yes' } }, ...conflicting],
+      });
+      expect(direct).toMatchObject({ ok: false, hasAppointment: false, hasKickoffSms: false });
+      const inactive = [{ answers: { active: 'no', order_app_id: 'other' } }, ...settings.responses];
+      expect(call({}, { settings: inactive }).order.order_app_id).toBe('shop');
+    });
+
+    it('drops invented allergy assurances and keeps actual dietary concerns for staff', () => {
+      const result = call({ summary: 'Three pizzas without olives. No allergies mentioned.' });
+      expect(result.order.notes).toContain('without olives');
+      expect(call({ summary: 'Three pizzas. Caller stated no allergies. No olives.' }).order.notes).toBe(
+        'Confirm dietary details directly with the caller. Three pizzas. No olives.',
+      );
+      for (const notes of [result.order.notes, result.task.summary, result.customer.notes]) expect(notes).not.toMatch(/no allergies/i);
+      const turns = [{ answers: { call_id: baseInput().callId, turn_index: 1, speaker: 'caller', text: 'Three pizzas. I have a severe nut allergy.' } }];
+      expect(call({ summary: 'Caller has a severe nut allergy.' }, { turns }).order.notes).toContain('severe nut allergy');
+      expect(call({ summary: 'Three pizzas. No allergies mentioned.' }, { turns }).order.notes).toMatch(/dietary/i);
+    });
+
+    it('flags incomplete transcripts and a requested callback without routing to a model-provided number', () => {
+      const call_id = baseInput().callId;
+      const turns = [
+        { answers: { call_id, turn_index: 1, speaker: 'caller', text: 'Two pizzas please.' } },
+        { answers: { call_id, turn_index: 3, speaker: 'caller', text: 'Make it three. Call me back on 0400111222.' } },
+      ];
+      const result = call({ callback_requested: false, phone: '0400111222' }, { turns });
+      expect(result.order.notes).toMatch(/transcript.*incomplete/i);
+      expect(result.order.notes).toMatch(/callback number/i);
+      expect(result.task.summary).toMatch(/callback number/i);
+      expect(result.order.phone).toBe(baseInput().from);
+      expect(result.hasKickoffSms).toBe(false);
+    });
+
+    it('requires manual review for incomplete dishes, invalid times and transcript timeouts', () => {
+      const result = call({ order_items: [{ name: 'Dish', quantity: 1 }, { name: 'Pizza', quantity: 51 }],
+        pickup_time: '24:67', pickup_date: '2026-02-31' }, {}, { correctionTimedOut: true });
+      expect(result.order.order_items).toBe('[]');
+      expect(result.order.notes).toMatch(/correction timed out.*Verify all items/);
+      expect(result.order.pickup_time).toBeUndefined();
+      expect(result.order.pickup_date).toBeUndefined();
+      expect(result.hasTask).toBe(true);
+    });
+
+    it('intercepts appointment misclassification in both real-time and after-call paths', () => {
+      const input = baseInput();
+      const direct = evaluate(exprFor('appointment-request-apply', 'plan'), input, { ...emptyNodes(input.callId), settings });
+      expect(direct).toMatchObject({ ok: false, hasTask: false, hasAppointment: false });
+      expect(call({ intent: 'appointment' })).toMatchObject({
+        hasOrder: false, hasAppointment: false, hasTask: true, hasKickoffSms: false,
+      });
+    });
+
+    it('ignores outbound, manager, short and unsuccessful calls', () => {
+      const binding = pack.flowBindings!.find(b => b.flow === 'after-call-actions')!;
+      const applies = new Function('event', 'return ' + (binding.condition as { expr: string }).expr);
+      const data = { durationSeconds: 25, outcome: 'completed', direction: 'inbound' };
+      expect(applies({ data })).toBe(true);
+      expect(applies({ data: { durationSeconds: 25, status: 'completed' } })).toBe(true);
+      for (const item of [{ manager: true }, { direction: 'outbound' }, { durationSeconds: 5 },
+        { outcome: 'unknown' }, { status: 'blocked' }, { reason: 'screened' }, { reason: 'blocked' },
+        ...['failed', 'rejected', 'no_answer', 'screened', 'blocked', 'missed', 'terminated_abuse'].map(outcome => ({ outcome }))]) {
+        expect(applies({ data: { ...data, ...item } })).toBe(false);
+      }
+    });
+  });
+
   it('uses no LLM and writes Appointment before its confirmation task', () => {
     const flow = (pack.flows ?? []).find((f) => f.slug === 'appointment-request-apply')!;
     expect(flow.flowJson.nodes.some((node) => node.type === 'llm_chat')).toBe(false);
@@ -2315,6 +2503,28 @@ describe('aokieReceptionistPack â€” Phase 0.5 record-driven screening & SMS
       });
     const lance = { id: 'c1', answers: { name: 'Lance Baker', phone: '+61400000000', status: 'active' } };
 
+    it.each(['Appointments', 'Dog Walking'])('keeps live %s guidance and fills late caller ID only on a blank, active call', kind => {
+      const lookup = (overrides = {}, known = false) => evalExpr(makeExpr, {
+        inputs: { callId: 'call_abc', from: '+61400000000' },
+        nodes: {
+          customers: { responses: known ? [lance] : [] },
+          settings: { responses: [{ answers: { call_route: 'oaiy', active: 'yes',
+            instructions: '[FormLogic ' + kind + ' v1: 09e04a9d-34d1-43b0-94a3-8b66df0ba9a1]\nOnly book after a fresh check.' } }] },
+          calls: { responses: [{ id: 'c1', answers: { call_id: 'call_abc', status: 'answered', ...overrides } }] },
+        },
+      });
+      for (const known of [true, false]) {
+        const r = lookup({}, known);
+        expect(r.persona).toContain('Only book after a fresh check.');
+        expect(r.persona).not.toMatch(/request_appointment|lookup_business_data|CALENDAR OCCUPANCY/);
+        expect(r.hasCallName).toBe(true);
+        expect(r.callNameUpdate.caller_phone).toBe('+61400000000');
+      }
+      for (const change of [{ caller_phone: '0411111111' }, { ended_at: '2026-12-01' }, { status: 'ended' }, { call_id: 'other' }]) {
+        expect(lookup(change).hasCallName).toBe(false);
+      }
+    });
+
     it('matched customer + Calls row â†’ hasCallName with the update payload', () => {
       const r = run([lance], [{ id: 'call-resp-1', answers: { call_id: 'call_abc' } }]);
       expect(r.hasCallName).toBe(true);
@@ -2525,7 +2735,6 @@ describe('aokieReceptionistPack â€” Phase 0.5 record-driven screening & SMS
         (b) => b.flow === 'after-call-actions' && b.event === 'aokie.call.transcript.settled'
       )!;
       const expr = String((binding.condition as { expr: string }).expr);
-      expect(expr).toContain("!== 'terminated_abuse'");
       // Evaluate the REAL expression the runners run.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const evalCond = (data: Record<string, unknown>): any =>
@@ -2726,15 +2935,15 @@ describe('aokieReceptionistPack â€” Phase 0.5 record-driven screening & SMS
     it('Receptionist Settings appends an independent background provider reference and optional model override', () => {
       const settings = pack.forms.find((f) => f.packFormId === 'receptionist-settings')!;
       const ids = settings.fields.map((field) => field.id);
-      expect(ids.slice(-3, -1)).toEqual(['background_ai_source', 'background_ai_model']);
+      expect(ids.slice(-4, -2)).toEqual(['background_ai_source', 'background_ai_model']);
       expect(settings.fields.find((field) => field.id === 'background_ai_source')?.type).toBe('short_text');
       expect(settings.fields.find((field) => field.id === 'background_ai_model')?.type).toBe('short_text');
     });
 
-    it('Receptionist Settings appends call_route LAST, as free text (no option validation on older installs)', () => {
+    it('Receptionist Settings appends the route and optional order desk without changing existing field IDs', () => {
       const settings = pack.forms.find((f) => f.packFormId === 'receptionist-settings')!;
       const ids = settings.fields.map((field) => field.id);
-      expect(ids[ids.length - 1]).toBe('call_route');
+      expect(ids.slice(-2)).toEqual(['call_route', 'order_app_id']);
       const field = settings.fields.find((f) => f.id === 'call_route')!;
       expect(field.type).toBe('short_text');
       expect(field.required).toBe(false);

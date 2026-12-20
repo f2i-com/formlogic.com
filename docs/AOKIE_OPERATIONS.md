@@ -22,6 +22,27 @@ The GUI process is `oaiy-desktop.exe`; the headless alternative is `oaiy-server.
 
 OAIY serves two local ports. Its API (default `17972`) serves the UI, pairing and the chat-completions provider gateway. Its voice gateway (`127.0.0.1:17872`) serves one route: the realtime call stream Aokie opens on the OAIY route, `ws://127.0.0.1:17872/api/ai/providers/oaiy/v1/realtime/stream`. Aokie attaches its gateway token only to `17872`. Aokie's own speech route (the older path) uses separate LLM, STT and TTS endpoints instead. See [AI setup](FREE_PLANS_AND_AI_SETUP.md), [OAIY's call design](https://github.com/f2i-com/oaiy.com/blob/main/docs/CALLS.md) and the [OAIY README](https://github.com/f2i-com/oaiy.com#readme).
 
+### Verify an order desk
+
+In the business app, choose **Overview → Manage Aokie → Check OAIY routing**.
+The event destination must be the source Aokie app with the active flow
+bindings. The optional assignment action changes the account-wide destination
+after confirmation and preserves the desktop pin. A recent heartbeat does
+not establish that the plugin is running, the phone is paired or speech works.
+Check these separately in OAIY. Keep an active FormLogic flow runner and a
+working background AI source for the after-call extraction.
+
+Use [Phone orders and food pickup](CONNECTED_APPS.md#phone-orders-and-food-pickup)
+to configure the receiving app. With a test caller, try a new order, a quantity
+correction and a pickup time. Check that the final transcript settles, that
+`after-call-actions` finishes and that one new order appears for review. The
+appointment list should be unchanged and no booking confirmation text should
+start. For a missing order, check the call length, outcome, transcript, active
+settings, receiving app ID and model result. Calls lasting five seconds or less,
+outbound calls, manager calls and unsuccessful calls are skipped. A new order
+is never sent directly to a kitchen. Requests to amend an existing order
+require human follow-up.
+
 ## The OAIY route
 
 The OAIY route is the recommended way to run the receptionist. It is the first choice under **Receptionist Settings → Where calls go**, and a new receptionist starts on it.
@@ -74,7 +95,7 @@ php bin/upgrade-aokie-receptionist.php --app=<app-uuid> --dry-run
 php bin/upgrade-aokie-receptionist.php --app=<app-uuid> --apply
 ```
 
-The upgrade brings the app to what a fresh install of the bundled pack (1.2.0) has, in place, keeping the app, form and flow ids and every record:
+The 1.3.1 upgrade keeps the app, form and flow IDs and existing records. It adds optional order fields, including the receiving app ID and source call ID. Existing installations stay in their current mode until an owner configures an order desk.
 
 - **Forms**: missing pack fields are added (the blank `call_route` among them), changed ones take the pack's definition, and the pack's fields are laid out in the pack's order. A field you added stays after the field it followed, and a choice you added to a pack dropdown is kept. Missing form settings are added; ones you set are left alone. Each changed form's previous definition is kept as a form version.
 - **Screens**: the Receptionist Settings, Device Setup, Live Call and call transcript screens and the dashboards are replaced when they are the pack's own, and stamped with the trust their signature gives them. A screen you wrote yourself is left as it is.
@@ -154,6 +175,38 @@ The sweep has no timer: it runs when a call rings or ends, or a text arrives. A 
 8. Review and test each automation before enabling it. Auto-answer is off by default. Call waiting/hold and callbacks need separate live checks on the actual handset/carrier. On the OAIY route, switch missed-call callbacks on in OAIY → Agent → Phone.
 
 On the OAIY route, the model is the one in OAIY's Engines, and OAIY Voice uses Parakeet and Qwen3-TTS. Aokie's own route was tested with Qwen3.5-9B Q4, NVIDIA Parakeet and Pocket TTS for incoming and outbound conversations, interruptions and SMS. These are tested choices, not required dependencies. Carrier-specific waiting/hold and automatic missed-call callbacks still need additional live validation.
+
+## Enable live appointment booking
+
+Automatic booking is optional. Use the Aokie Receptionist 1.4 starter, a FormLogic server and browser with the phone appointment endpoint, and local OAIY and Aokie builds with the appointment tools. A phone line uses one active desk. Use a dedicated receptionist for each business and check routing before switching businesses.
+
+1. As the owner of both apps, choose **Set up Aokie** on the business app overview. Choose the dedicated receptionist, review member access and share Calls and Appointments. The records remain on the desk and are visible in both apps. Keep the connector and event bindings on the receptionist.
+2. Select **Manage Aokie → Automatic appointments → Review appointment settings**. Choose one service, its duration, working days, start and finish times and the local time zone of the OAIY computer. Use a service name that accurately describes what staff can promise. For Barber Walk-In Queue 1.1, enable timed appointments in the shop and select an active barber, chair and service.
+3. Compare the briefs before enabling. Save a copy of any custom instructions you need to reuse. **Enable automatic bookings** replaces the instructions while retaining the greeting and business details. **Turn off automatic bookings** restores the suggested manual brief.
+4. Check the dedicated desk's phone routing and connector permissions, including permission to apply Aokie settings. Select **OAIY** and **Save & apply now** in **Receptionist Settings**. Keep one paired owner front desk open for that line. A linked desktop alone cannot answer these live availability queries.
+5. In the business app choose **View calendar → Add or block time** to add staff commitments and time off. Use the local date, start time, duration in minutes and **Confirmed**. Missing start time blocks the day. Missing duration blocks from the start through closing. Check requested appointments too. Only cancellations and no-shows release their time in this shared calendar.
+
+The caller needs a visible incoming number. Aokie checks the requested time and reads back the service, date, time and length. Availability is provisional. A separate affirmative response authorises a second check and one booking for the call. If another booking intervenes, ask for another time. If a save is uncertain, check the call and both calendars before trying again.
+
+**Staff appointment** reserves one staff member's time in the shared diary. Some apps also check their operational schedules for conflicts. Only the direct booking options below reserve inventory or rooms. Barber appointments write directly to the shop schedule. Dog Walking and order desks keep their dedicated workflows.
+
+### Reserve equipment or a room in the business app
+
+Use Aokie Receptionist **1.4.1** and the updated OAIY, Aokie and FormLogic components together. Upgrade the business app to **1.1.0**. Set up a real active resource in that app first. Each dedicated desk offers one selection at a time. Choose a short, distinct name that callers can say.
+
+In **Manage Aokie → Automatic appointments → Review appointment settings**, change **Booking type** from **Staff appointment** to **Reserve equipment for one day** or **Reserve a room directly**. Choose the resource from the app and any required person, project or group. Check **Name callers hear**, minutes and opening hours. Keep the business and OAIY computer in the same time zone. Save the appointment settings, then use **Receptionist Settings → Save & apply now**. Repeat after a rename or a change of assignment. Inactive or missing choices require review.
+
+| Business app | What the caller can reserve | What the owner sets up |
+| --- | --- | --- |
+| FL-001 Equipment Hire | One unit or a particular serial for one calendar day | Select inventory and pickup minutes. A later pickup does not release stock for another hire that day. Staff handle handover, bond, payment and returns. |
+| FL-149 Practice Room & Shared Equipment | A timed room booking with an optional piece of equipment | Select a room, a staff-managed practitioner and optionally one compatible item. A conflict on any of them blocks the slot. |
+| FL-188 Community Hall | One session in the selected space | Choose a staff-managed group. Whole-hall closures also apply. Use Sydney time. Staff arrange recurring series and charges. |
+| FL-210 Recording Studio | A timed session in one room | Use a project for phone bookings. Arrange engineering and additional gear separately. |
+| FL-219 Meeting Room AV | One meeting for one attendee | Choose a room. The app checks preparation time as well as meeting time. Staff arrange extra attendees and AV services. |
+
+Ask for the full resource name, a date, a time and the caller's name. For example, “I'd like to book the Blue Room with a projector tomorrow at 11 am.” When the time is unavailable, the caller can suggest another. Aokie reads back the selection and waits for agreement. The business app rechecks availability before saving. The desk checks the saved record and a shared diary entry before confirming. This does not collect fees or authorise handover.
+
+Refresh the business schedule to see a new reservation. For changes, check the original reservation in that app and update the shared diary as well. Cancelling only the diary entry leaves the native booking in place. A matching native cancellation releases its phone hold during availability checks, but the diary still needs updating. If the connection drops during a save, check both records by caller and time before making a replacement. The same request can recover a missing diary entry. A new call has a separate request ID.
 
 ## Diagnose without changing state
 

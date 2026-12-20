@@ -20,12 +20,12 @@ interface AokieManifest {
   connectors: Array<{ id: string; commands: string[] }>;
 }
 
-function manifest(): AokieManifest {
+function manifest(version = 3): AokieManifest {
   return JSON.parse(
     // The plugin manifest is a cross-repo contract; its canonical copy lives in the aokie
     // repo and this tracked copy under docs/contracts is what the UI catalog is held to
     // (the desktop app that used to bundle it is gone).
-    readFileSync(join(__dirname, '../../../../../docs/contracts/aokie-plugin-manifest.v3.json'), 'utf8')
+    readFileSync(join(__dirname, `../../../../../docs/contracts/aokie-plugin-manifest.v${version}.json`), 'utf8')
   ) as AokieManifest;
 }
 
@@ -56,6 +56,21 @@ describe('flowEventCatalog parity', () => {
     expect([...AOKIE_EVENT_NAMES]).toEqual(declaredEvents);
     expect(new Set(catalogEvents)).toEqual(declared);
     expect(catalogEvents).toHaveLength(declared.size);
+  });
+
+  it('keeps live booking queries and replies consistent in both plugin manifest versions', () => {
+    for (const version of [3, 4]) {
+      const snapshot = manifest(version);
+      expect(snapshot.events).toEqual([...AOKIE_EVENT_NAMES]);
+      expect(snapshot.connectors.find(c => c.id === 'aokie')?.commands).toEqual([...AOKIE_CONNECTOR_COMMANDS]);
+    }
+    const walk = eventEntries().find(e => e.event === 'aokie.dogWalk.request');
+    expect(walk?.payloadHints).toContain('$event.data.queryId');
+    expect(AOKIE_CONNECTOR_COMMANDS).toContain('call.dogWalkResult');
+    const appointment = eventEntries().find(e => e.event === 'aokie.slot.request');
+    expect(appointment?.payloadHints).toContain('$event.data.queryId');
+    expect(appointment?.payloadHints).toContain('$event.data.service');
+    expect(AOKIE_CONNECTOR_COMMANDS).toContain('call.slotResult');
   });
 
   it('does not contain undeclared Aokie event names', () => {
