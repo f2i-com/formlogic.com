@@ -10,7 +10,7 @@ let stopCurrentOutput: (() => void) | null = null;
 export function useNarratorSpeech() {
   const job = useRef<Utterance>({ id: 0, speaking: false });
   const [needsActivation, setNeedsActivation] = useState(false);
-  const stop = useCallback(() => {
+  const stop = useCallback(function stop() {
     const current = job.current;
     if (current.speaking) {
       current.speaking = false;

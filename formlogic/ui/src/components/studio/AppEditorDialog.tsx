@@ -105,7 +105,7 @@ export function AppEditorDialog({ kind, name, bundle, onApply, onClose, brief, p
       const message = reason instanceof Error ? reason.message : 'Could not return your changes.';
       acknowledgeSave(saveId, false, message);
       setError(message);
-      throw new Error(message);
+      throw new Error(message, { cause: reason });
     }
     finally { lock.current = false; setBusy(false); }
   }
