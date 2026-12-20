@@ -72,10 +72,13 @@ test.describe('launch golden paths', () => {
     await page.context().clearCookies();
     await page.evaluate(() => { try { localStorage.clear(); } catch { /* ignore */ } });
     await page.goto('/');
-    // The headline is editable per installation. The hero's signup link proves the session ended.
+    // The headline is editable per installation. The public signup link in the navigation proves the session ended.
     const hero = page.getByRole('group', { name: 'FormLogic overview', exact: true });
     await expect(hero.getByRole('heading', { level: 1, name: /\S/ })).toBeVisible({ timeout: 20_000 });
-    await expect(hero.getByRole('link', { name: 'Start building free' })).toHaveAttribute('href', '/signup');
+    const nav = page.getByRole('navigation', { name: 'FormLogic primary navigation' });
+    const menu = nav.getByRole('button', { name: 'Open navigation' });
+    if (await menu.isVisible()) await menu.click();
+    await expect(nav.getByRole('link', { name: 'Start free', exact: true })).toHaveAttribute('href', '/signup');
   });
 
   test('build → publish → submit public response → view', async ({ page }) => {
