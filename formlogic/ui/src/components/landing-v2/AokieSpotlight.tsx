@@ -15,10 +15,10 @@ import {
 import { SectionLabel } from './shared';
 
 const CHECKS = [
-  ['Custom AI receptionist', 'with your greeting, voice and instructions.'],
-  ['Live call console', 'for answer, reject, hang-up and monitoring.'],
-  ['Calls become work', '— transcripts, summaries, appointment requests and follow-ups.'],
-  ['Remote visibility', 'through the FormLogic app while Desktop handles the local connection.'],
+  ['Bookings.', 'Aokie checks the schedule and waits for the caller to agree before saving the booking.'],
+  ['Rooms and equipment.', 'On supported apps, choose a room, a piece of equipment or both for the receptionist to reserve.'],
+  ['Food orders.', 'Staff review the requested items and quantities against the menu before sending a ticket to the kitchen.'],
+  ['Call history.', 'Review the transcript, summary and follow-up tasks in FormLogic.'],
 ] as const;
 
 const READINESS = [
@@ -36,10 +36,10 @@ export function AokieSpotlight() {
         <div className="lv2-split__copy" data-reveal="">
           <SectionLabel>Meet Aokie</SectionLabel>
           <span className="lv2-new-badge">Hardware beta · Desktop-powered</span>
-          <h2 className="lv2-h2">Turn the phone you already use into a smarter front desk.</h2>
+          <h2 className="lv2-h2">Take bookings and orders by phone.</h2>
           <p className="lv2-lead">
-            Aokie can answer business calls, recognise returning callers and capture what happens as
-            structured FormLogic records — so flows and your team can take the next step.
+            Connect your phone to OAIY Desktop and choose how Aokie greets callers.
+            Keep the paired front desk open to check availability during calls.
           </p>
           <ul className="lv2-checks">
             {CHECKS.map(([lead, rest]) => (
@@ -55,7 +55,7 @@ export function AokieSpotlight() {
             <Link to="/aokie" className="lv2-btn lv2-btn--primary">
               Explore Aokie <ArrowRight size={17} />
             </Link>
-            <span>Requires OAIY Desktop on Windows and compatible Bluetooth hardware — the guide covers it all.</span>
+            <span>Requires OAIY Desktop on Windows and compatible Bluetooth hardware.</span>
           </div>
         </div>
 
@@ -67,7 +67,7 @@ export function AokieSpotlight() {
             </span>
             <div>
               <strong>Aokie Receptionist</strong>
-              <small>Brightside Dental</small>
+              <small>Harbour Hire</small>
             </div>
             <span className="lv2-ready-badge">
               <i /> Ready
@@ -86,25 +86,24 @@ export function AokieSpotlight() {
             <div className="lv2-console__caller">
               <span>JW</span>
               <div>
-                <small>Recent call · 4m ago</small>
+                <small>Example call</small>
                 <strong>Jordan Wells</strong>
-                <p>Appointment request captured</p>
+                <p>Equipment hire confirmed</p>
               </div>
               <span className="lv2-console__duration">02:18</span>
             </div>
             <div className="lv2-console__summary">
               <Sparkles size={16} />
               <p>
-                Returning customer requested a Tuesday afternoon check-up. Preferred time:
-                2:30&nbsp;pm.
+                The drill was booked on Monday. Jordan chose Tuesday instead and confirmed a 2&nbsp;pm pickup for a one-day hire.
               </p>
             </div>
             <div className="lv2-console__results">
               <span>
-                <CalendarCheck size={16} /> Appointment request
+                <CalendarCheck size={16} /> Pickup booked
               </span>
               <span>
-                <MessageSquareText size={16} /> Reply draft
+                <MessageSquareText size={16} /> Transcript
               </span>
               <span>
                 <CheckCircle2 size={16} /> Call record
@@ -115,7 +114,7 @@ export function AokieSpotlight() {
             <span>
               <ShieldCheck size={15} /> Auto-answer is always opt-in
             </span>
-            <Link to="/packs/aokie-receptionist">Preview receptionist template</Link>
+            <Link to="/packs/aokie-receptionist">View receptionist starter</Link>
           </div>
         </div>
       </div>

@@ -17,7 +17,7 @@ export interface HeroContent {
 export const DEFAULT_HERO: HeroContent = {
   intervalMs: 6000,
   slides: [
-    { pre: 'Turn forms into ', em: 'business apps.' },
+    { pre: 'Business apps, ', em: 'ready to run.' },
     { pre: 'From form, to app, to ', em: 'flow — with logic.' },
     { pre: 'Every call answered. ', em: 'Every booking captured.' },
     { pre: 'Forms in. Apps out. ', em: 'Logic all the way down.' },

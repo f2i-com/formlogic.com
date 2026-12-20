@@ -142,7 +142,7 @@
   .lv2-nav__links .lv2-nav__mobile-start { display: flex; color: var(--fl-intro-accent); font-weight: 650; }
 }
 
-/* The hero illustration sits alongside the configurable headline. */
+/* Keep the configurable headline and sample phone call readable at equal weight. */
 .fl-intro {
   overflow: clip;
   scroll-margin-top: 5rem;
@@ -222,7 +222,7 @@
 }
 .fl-intro__terms span { margin-inline: 3px; }
 .fl-intro__terms svg { color: var(--fl-intro-accent); }
-.fl-intro__art { position: relative; isolation: isolate; pointer-events: none; }
+.fl-intro__art { position: relative; isolation: isolate; width: min(100%, 530px); justify-self: end; }
 .fl-intro__art::before, .fl-intro__art::after {
   content: '';
   position: absolute;
@@ -234,7 +234,82 @@
   background: radial-gradient(circle, var(--fl-intro-grid) .95px, transparent 1.2px) center / 22px 22px;
   mask-image: radial-gradient(ellipse, #000 30%, transparent 72%);
 }
-.fl-intro__art img { display: block; width: 112%; height: auto; max-width: none; margin: -4.95% -6%; }
+.fl-call {
+  --pad: clamp(16px, 2vw, 26px);
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--fl-intro-line);
+  background: var(--lv2-card);
+  box-shadow: 0 18px 48px -16px #2f226f40, 0 4px 12px #2f226f0a;
+}
+.fl-call header {
+  background: radial-gradient(ellipse at 90% 140%, #9066ff 0%, transparent 72%),
+    linear-gradient(115deg, #221f53, #342d87);
+  padding: 19px var(--pad) 15px;
+  color: white;
+}
+.fl-call__topline, .fl-call__request, .fl-call__result, .fl-call__result div,
+.fl-call__selection li, .fl-call__guide, .fl-call button { display: flex; align-items: center; gap: 8px; }
+.fl-call__topline { font-size: 14px; font-weight: 600; }
+.fl-call__topline span {
+  margin-left: auto;
+  color: #f5f2ff;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: #ffffff21;
+}
+.fl-call header p {
+  font-size: clamp(19px, 1.65vw, 23px);
+  line-height: 1.34;
+  text-wrap: balance;
+  min-height: 2.68em;
+  margin: 17px 0 13px;
+  font-weight: 510;
+  letter-spacing: -.025em;
+}
+.fl-call__audio { width: 100%; height: 31px; color: #c6c0ff; }
+.fl-call__body { padding: 18px var(--pad) 20px; }
+.fl-call__tabs, .fl-call__slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fl-call__tabs { padding: 4px; background: var(--lv2-band-tint); border: 1px solid var(--lv2-line); border-radius: 12px; gap: 4px; }
+.lv2 .fl-call button { border-radius: 8px; justify-content: center; font-weight: 590; font-size: 13px; min-height: 40px; }
+.lv2 .fl-call button:disabled { cursor: default; }
+.lv2 .fl-call button:focus-visible, .lv2 .fl-call__guide:focus-visible { outline: 2px solid var(--fl-intro-accent); outline-offset: 2px; }
+.fl-call__tabs button { background: transparent; color: var(--fl-intro-body); }
+.fl-call__tabs button:hover { color: var(--fl-intro-accent); }
+.fl-call__tabs button[aria-pressed=true] {
+  background: var(--lv2-card); color: var(--fl-intro-accent);
+  box-shadow: 0 2px 8px #1916321a, 0 0 0 1px var(--fl-intro-line);
+}
+.fl-call__request { margin-block: 18px 13px; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
+.fl-call__request strong { font-size: 16px; font-weight: 630; letter-spacing: -.02em; }
+.fl-call__request span { color: var(--fl-intro-body); font-size: 13px; }
+.fl-call__selection { min-height: 65px; }
+.lv2 .fl-call__slots button {
+  flex-direction: column; gap: 2px; min-height: 65px; padding: 7px 2px;
+  line-height: 1.2; font-size: 12px; font-weight: 490;
+  border: 1px solid var(--fl-intro-line); color: var(--fl-intro-body);
+}
+.fl-call__slots strong { color: var(--fl-intro-ink); font-size: 15px; font-weight: 620; }
+.fl-call__slots button:first-child strong { text-decoration: line-through; color: var(--fl-intro-muted); }
+.lv2 .fl-call__slots button[aria-pressed=true], .lv2 .fl-call__slots button:enabled:hover {
+  border-color: var(--fl-intro-accent); color: var(--fl-intro-accent); background: var(--fl-intro-accent-soft);
+}
+.fl-call__slots button[aria-pressed=true] strong { color: inherit; }
+.fl-call__selection ul { display: flex; min-height: 65px; flex-wrap: wrap; align-items: center; gap: 6px 18px; border-block: 1px solid var(--fl-intro-line); }
+.fl-call__selection li { font-size: 14px; font-weight: 550; }
+.fl-call__selection li svg, .fl-call__result div svg { color: var(--fl-intro-accent); flex: none; }
+.fl-call__result { justify-content: space-between; margin-top: 17px; font-size: 13px; font-weight: 560; }
+.lv2 .fl-call__result button {
+  background: var(--fl-intro-ink);
+  color: var(--fl-intro-bg);
+  padding: 9px 14px;
+  flex-shrink: 0;
+}
+.lv2 .fl-call__result button:hover { background: var(--fl-intro-accent); }
+.fl-call__guide { width: max-content; max-width: 100%; margin: 4px auto -10px; min-height: 44px; color: var(--fl-intro-body); font-size: 13px; font-weight: 560; }
+.fl-call__guide:hover { color: var(--fl-intro-accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 899px) {
   .fl-intro__layout, .fl-sample__layout {
     grid-template-columns: minmax(0, 1fr);
@@ -247,7 +322,7 @@
   .fl-intro__copy > p { margin: 18px auto 0; }
   .fl-intro__actions, .fl-intro__terms { justify-content: center; }
   .fl-intro__actions { margin-top: 23px; }
-  .fl-intro__art { width: min(100%, 450px); }
+  .fl-intro__art { justify-self: center; }
 }
 @media (max-width: 540px) {
   .fl-intro__layout { padding-block: 38px 30px; }
@@ -256,7 +331,23 @@
   .fl-intro__actions a { min-height: 47px; padding-inline: 14px; gap: 8px; font-size: 14px; }
   .fl-intro__copy .fl-intro__terms { font-size: 12px; gap: 5px; margin-top: 12px; }
 }
+@media (max-width: 460px) {
+  .fl-call { --pad: 14px; border-radius: 16px; }
+  .fl-call__tabs button svg { display: none; }
+  .fl-call__slots { gap: 5px; }
+  .fl-call__slots strong { font-size: 13px; }
+  .lv2 .fl-call__slots button { font-size: 11px; }
+  .lv2 .fl-call__result button { padding-inline: 10px; }
+  .fl-call__request { flex-direction: column; align-items: start; }
+  .fl-call header p { font-size: 18px; margin-block: 13px 9px; }
+  .fl-call__audio { height: 25px; }
+  .fl-call__body { padding-block: 14px; }
+}
 @media (max-width: 370px) {
+  .fl-call__topline, .fl-call__result, .lv2 .fl-call__tabs button { font-size: 12px; }
+  .fl-call__topline span { padding: 3px 5px; }
+  .fl-call__result svg, .fl-intro__actions svg { display: none; }
+  .fl-intro__actions a { flex: 1; }
   .fl-intro__actions a { font-size: 13px; padding-inline: 8px; gap: 5px; }
   .fl-intro__copy .fl-intro__terms { flex-wrap: wrap; font-size: 11px; }
 }

@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../../lib/api';
+import type { AppExample } from './StarterExamples';
 import { LiveDemoSection } from './LiveDemoSection';
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
@@ -11,13 +12,13 @@ import { LiveDemoSection } from './LiveDemoSection';
 let root: Root | null = null;
 let host: HTMLElement | null = null;
 
-async function renderSection(apps: { slug: string; name: string; description: string; logoUrl: null; softnAppSlug?: string }[] = [{ slug: 'crm', name: 'CRM', description: '', logoUrl: null }]) {
+async function renderSection(apps: { slug: string; name: string; description: string; logoUrl: null; softnAppSlug?: string }[] = [{ slug: 'crm', name: 'CRM', description: '', logoUrl: null }], examples?: AppExample[]) {
   vi.spyOn(api, 'getDemoApps').mockResolvedValue({ data: { apps } });
   host = document.createElement('div');
   document.body.appendChild(host);
   await act(async () => {
     root = createRoot(host!);
-    root.render(<MemoryRouter><LiveDemoSection /></MemoryRouter>);
+    root.render(<MemoryRouter><LiveDemoSection examples={examples} /></MemoryRouter>);
   });
 }
 
@@ -35,9 +36,10 @@ afterEach(() => {
 
 describe('LiveDemoSection launch', () => {
   it('offers public starter previews when this installation has no demo apps', async () => {
-    await renderSection([]);
+    const example = { itemType: 'softn_app', slug: 'meeting-room', name: 'Meeting Room', description: null, icon: null, screenshot: null, screenshots: [] };
+    await renderSection([], [example, { ...example, slug: 'form-only', itemType: 'application_package' }, { ...example, slug: 'food-orders' }]);
     expect(Array.from(host!.querySelectorAll('a'), link => link.getAttribute('href'))).toEqual([
-      '/packs', '/packs/event-management', '/packs/customer-service', '/packs/sitepulse-site-diary',
+      '/packs', '/packs/meeting-room', '/packs/food-orders',
     ]);
   });
 

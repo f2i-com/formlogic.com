@@ -79,7 +79,9 @@
   .fl-demo-toolbar input:placeholder-shown { padding-right: 6px; }
 }
 .lv2 .lv2-starters { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); }
-.lv2 .lv2-starters a { color: var(--lv2-ink); text-decoration: none; }
+.lv2 .lv2-starters a { color: var(--lv2-ink); text-decoration: none; overflow-wrap: anywhere; }
+.lv2 .lv2-starter-feature:only-child { grid-column: 1 / -1; }
+.lv2 .lv2-starters p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .lv2 .lv2-starter-feature {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .87fr); align-items: stretch;
   overflow: hidden; border: 1px solid var(--lv2-line); border-radius: 14px; background: var(--lv2-card);

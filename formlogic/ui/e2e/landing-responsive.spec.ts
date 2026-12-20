@@ -1,5 +1,37 @@
 import { expect, test } from '@playwright/test';
 
+test('the app-only home uses the published app count and shows interactive call examples without saving data', async ({ page }) => {
+  const packs = [
+    { slug: 'practice-room', itemType: 'softn_app', name: 'Practice Room' },
+    { slug: 'food-orders', itemType: 'softn_app', name: 'Food Orders' },
+  ];
+  await page.route('**/api/packs/catalog?*', route => route.fulfill({ json: { softnOnly: true, packs, total: 2 } }));
+  const writes: string[] = [];
+  await page.route('**/api/demo/**', route => { writes.push(route.request().url()); return route.abort(); });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Browse 2 apps' })).toHaveAttribute('href', '/packs?type=softn_app');
+  await expect(page.locator('#live-demo a[href^="/packs/"]')).toHaveCount(2);
+  await expect(page.locator('#live-demo a[href="/packs/practice-room"]')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Try live demo', exact: true })).toHaveCount(0);
+  const sample = page.getByRole('region', { name: 'Interactive Aokie call examples' });
+  page.on('request', request => { if (request.method() !== 'GET') writes.push(request.url()); });
+  await expect(sample.getByRole('button', { name: /Projector in use/ })).toBeDisabled();
+  await sample.getByRole('button', { name: '2 pm Available' }).click();
+  await sample.getByRole('button', { name: 'Confirm booking' }).click();
+  await expect(sample.getByRole('status')).toHaveText('Room and projector booked');
+  await expect(sample.getByRole('button', { name: '2 pm Reserved' })).toBeDisabled();
+  await sample.getByRole('button', { name: 'Equipment' }).click();
+  await sample.getByRole('button', { name: 'Reserve drill' }).click();
+  await expect(sample.getByRole('status')).toHaveText('Drill reserved for pickup');
+  await sample.getByRole('button', { name: 'Food' }).click();
+  await sample.getByRole('button', { name: 'Send for staff review' }).click();
+  await expect(sample.getByRole('status')).toHaveText('Order ready for staff review');
+  await sample.getByRole('button', { name: 'Reset' }).click();
+  await expect(sample.getByRole('status')).toHaveText('Food Orders');
+  expect(writes).toEqual([]);
+});
+
 test('the landing demo link has a useful destination when the site has no live demos', async ({ page }) => {
   await page.route('**/api/demo/apps', route => route.fulfill({ json: { apps: [] } }));
   await page.setViewportSize({ width: 390, height: 844 });

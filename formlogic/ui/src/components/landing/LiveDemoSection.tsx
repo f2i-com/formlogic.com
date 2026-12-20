@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Search, Play, X } from 'lucide-react';
 import { api } from '../../lib/api';
+import { StarterExamples, type AppExample } from './StarterExamples';
 import { DynamicIcon } from '../ui/DynamicIcon';
-import { StarterExamples } from './StarterExamples';
 
 const PAGE_SIZE = 6;
 
@@ -110,7 +110,7 @@ function DemoAppCard({ app }: { app: DemoApp }) {
 
 // DemoEntry starts the session in the new tab. Opening the link directly keeps
 // the user's click intact even on browsers that block popups after a fetch.
-export function LiveDemoSection() {
+export function LiveDemoSection({ examples }: { examples?: AppExample[] }) {
   const [apps, setApps] = useState<DemoApp[]>([]);
   const [loaded, setLoaded] = useState(false);
   const search = useRef<HTMLInputElement>(null);
@@ -129,7 +129,7 @@ export function LiveDemoSection() {
   }, []);
 
   if (!loaded) return <div id="demo" role="status" className="lv2-examples lv2-container text-sm text-slate-600 dark:text-slate-300">Loading examples…</div>;
-  if (!apps.length) return <StarterExamples />;
+  if (!apps.length) return <StarterExamples examples={examples} />;
 
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filtered = terms.length ? apps.filter(app => {
@@ -157,7 +157,7 @@ export function LiveDemoSection() {
         <div className="lv2-guide-head">
           <div>
             <h2 className="lv2-guide-title" id="demo-title">Explore a live app.</h2>
-            <p>Choose an example to open in a new tab with sample data. You can try the app or explore its forms and charts without signing up.</p>
+            <p>Choose an example to open in a new tab. Try the app with sample data before you sign up.</p>
           </div>
           <a href="/demo" target="_blank" rel="noopener" className="lv2-btn lv2-btn--primary">
             <Play size={16} aria-hidden="true" /> Launch the live demo

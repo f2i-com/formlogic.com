@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
+import { api, type PackCatalogBrowseResult } from '../lib/api';
 import '../styles/landing-v2.css';
 import '../styles/landing-refresh.css';
 import '../styles/landing-guides.css';
+import { StarterExamples } from '../components/landing/StarterExamples';
 import { LiveDemoSection } from '../components/landing/LiveDemoSection';
 import { FormExamplesSection } from '../components/landing/FormExamplesSection';
 import { AokieSpotlight } from '../components/landing-v2/AokieSpotlight';
@@ -20,20 +23,32 @@ export function Landing() {
   useLandingFragment();
   useReveal();
   const beta = useBetaMode();
+  const [catalogue, setCatalogue] = useState<PackCatalogBrowseResult | null>();
+
+  // One small request supplies both the live count and genuine, public app links.
+  // Self-hosted catalogues may have different apps or no demo workspace at all.
+  useEffect(() => {
+    let active = true;
+    void api.browsePacks({ itemType: 'softn_app', sort: 'popular', limit: 3 }).then(({ data }) => {
+      if (active) setCatalogue(data ?? null);
+    }).catch(() => { if (active) setCatalogue(null); });
+    return () => { active = false; };
+  }, []);
 
   return (
     <div className="lv2">
       <a href="#main-content" className="fl-skip">Skip to content</a>
       <LandingNav />
       <main id="main-content">
-        <LandingHero beta={beta} />
+        <LandingHero beta={beta} appCount={catalogue?.total} appOnly={catalogue === undefined || catalogue?.softnOnly} />
         <div id="platform" data-bot-showcase="platform"><ProductTour /></div>
         <SampleWorkspace />
         <div id="live-demo" data-bot-showcase="live-demo" className="lv2-band--alt lv2-demo-band">
-          <LiveDemoSection />
+          {catalogue?.softnOnly ? <StarterExamples examples={catalogue.packs} /> :
+            catalogue !== undefined && <LiveDemoSection examples={catalogue?.packs} />}
         </div>
         <div data-bot-showcase="form-examples" className="lv2-band lv2-demo-band">
-          <FormExamplesSection />
+          {catalogue !== undefined && !catalogue?.softnOnly && <FormExamplesSection />}
         </div>
         <div data-bot-showcase="portable-apps"><PortableAppsSpotlight /></div>
         <div data-bot-showcase="aokie"><AokieSpotlight /></div>

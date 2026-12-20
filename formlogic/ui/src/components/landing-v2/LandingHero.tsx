@@ -4,6 +4,7 @@ import { ArrowRight, Check, ChevronRight, Layers, Play } from 'lucide-react';
 import { api } from '../../lib/api';
 import { coerceHeroContent, DEFAULT_HERO } from './heroSlides';
 import { useAuthStore } from '../../stores/authStore';
+import { BookingPreview } from './BookingPreview';
 import '../../styles/landing-hero.css';
 
 /**
@@ -11,7 +12,7 @@ import '../../styles/landing-hero.css';
  * (backend/resources/landing-hero.json → GET /api/landing/hero); the baked
  * defaults render instantly and remain if the fetch fails.
  */
-export function LandingHero({ beta }: { beta: boolean }) {
+export function LandingHero({ beta, appCount = 0, appOnly }: { beta: boolean; appCount?: number; appOnly?: boolean }) {
   const [hero, setHero] = useState(DEFAULT_HERO);
   const signedIn = useAuthStore((s) => !!s.user && !s.user.isDemo);
   const headline = hero.slides[0];
@@ -38,13 +39,13 @@ export function LandingHero({ beta }: { beta: boolean }) {
             {headline.pre}<em>{headline.em}</em>{headline.post}
           </h1>
           <p>
-            Collect requests, give your team a live dashboard and automate follow-ups. Start with a template or bring your own code.
+            Book rooms, hire out equipment and manage food orders. Tailor forms and dashboards to your team, and add Aokie for optional phone reception.
           </p>
           <div className="fl-intro__actions">
-            <Link to={signedIn ? '/' : '/signup'} className="fl-intro__start">
-              {signedIn ? 'Open your workspace' : 'Start building free'} <ArrowRight size={17} aria-hidden="true" />
+            <Link to={appCount > 0 ? '/packs?type=softn_app' : '/packs'} className="fl-intro__start">
+              {appCount > 0 ? `Browse ${appCount} ${appCount === 1 ? 'app' : 'apps'}` : 'Browse apps'} <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            {signedIn ? (
+            {signedIn || appOnly ? (
               <a href="#live-demo" className="fl-intro__demo">
                 <Play size={16} aria-hidden="true" /> Explore examples
               </a>
@@ -63,9 +64,7 @@ export function LandingHero({ beta }: { beta: boolean }) {
           )}
         </div>
 
-        <div className="fl-intro__art" aria-hidden="true">
-          <img src="/images/formlogic-stack.svg" width="680" height="560" alt="" fetchPriority="high" />
-        </div>
+        <BookingPreview />
       </div>
     </section>
   );
