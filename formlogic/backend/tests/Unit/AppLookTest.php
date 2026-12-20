@@ -389,7 +389,8 @@ final class AppLookTest extends TestCase
             $this->assertMatchesRegularExpression('~<meta ' . preg_quote($which, '~') . ' content="' . preg_quote($name, '~') . '" data-fl-original="[^"]+" data-fl-applied="' . preg_quote($name, '~') . '"~', $html, $which);
         }
         foreach (['name="description"', 'property="og:description"', 'name="twitter:description"'] as $which) {
-            $this->assertMatchesRegularExpression('~<meta ' . preg_quote($which, '~') . ' content="First &lt;Light&gt;\." data-fl-original="Turn forms[^"]*" data-fl-applied="First &lt;Light&gt;\."~', $html, $which);
+            $this->assertSame(1, preg_match('~<meta ' . preg_quote($which, '~') . ' content="([^"]+)"~', $site, $original), $which);
+            $this->assertStringContainsString('<meta ' . $which . ' content="First &lt;Light&gt;." data-fl-original="' . $original[1] . '" data-fl-applied="First &lt;Light&gt;."', $html, $which);
         }
         $this->assertStringContainsString('<link rel="manifest" href="/manifest.json" data-fl-original="/manifest.webmanifest" data-fl-applied="/manifest.json">', $html);
         // Nothing else of the page is touched: its scripts, its body, the rest of its head.

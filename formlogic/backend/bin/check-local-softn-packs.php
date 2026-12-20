@@ -7,7 +7,11 @@ use FormLogic\Services\PackService;
 use FormLogic\Services\SoftnPackCatalog;
 
 // Read-only. Runs without MySQL, never imports a pack or starts an app backend.
-if (PHP_SAPI !== 'cli' || isset($_SERVER['REQUEST_METHOD'])) {
+if (isset($_SERVER['REQUEST_METHOD'])) {
+    http_response_code(404);
+    exit;
+}
+if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
