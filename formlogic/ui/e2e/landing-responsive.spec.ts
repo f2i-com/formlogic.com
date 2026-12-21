@@ -195,6 +195,16 @@ test('the hosted example starts near the viewport and supports retry and reset',
     await expect.poll(() => frame.boundingBox()).toEqual({ x: 0, y: 0, ...size });
     await expect(exit).toBeInViewport({ ratio: 1 });
   }
+  const bounds = (await exit.boundingBox())!;
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(20, 20, { steps: 8 });
+  await page.mouse.up();
+  await expect.poll(async () => (await exit.boundingBox())!.x).toBeLessThan(30);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(exit).toBeInViewport({ ratio: 1 });
+  await exit.press('ArrowRight');
+  await expect.poll(async () => (await exit.boundingBox())!.x).toBeGreaterThan(310);
   await exit.click();
   await expect(expand).toBeFocused();
   await expect.poll(async () => (await frame.boundingBox())!.width).toBeLessThan(844);

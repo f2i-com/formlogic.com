@@ -6,6 +6,58 @@ import { PreviewViewport } from '../marketplace/PreviewViewport';
 
 const LANDING_DEMO_SLUG = 'landing-pottery-studio';
 
+// Keep the exit clear of the price column and let visitors move it out of
+// the way. Relative coordinates keep it reachable after rotating the phone.
+function PreviewExit({ onExit }: { onExit: () => void }) {
+  const [position, setPosition] = useState({ x: 50, y: 91 });
+  const start = useRef<{ x: number; y: number; pointer: number } | null>(null);
+  const moved = useRef(false);
+
+  return (
+    <div className="pointer-events-none absolute inset-[0.5rem] z-10 mt-[env(safe-area-inset-top)] mr-[env(safe-area-inset-right)] mb-[env(safe-area-inset-bottom)] ml-[env(safe-area-inset-left)]">
+      <button
+        type="button"
+        className="pointer-events-auto absolute inline-flex size-11 touch-none cursor-grab items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-lg select-none hover:bg-slate-100 active:cursor-grabbing dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+        style={{ left: `${position.x}%`, top: `${position.y}%`, transform: `translate(-${position.x}%, -${position.y}%)` }}
+        aria-label="Exit full screen"
+        title="Exit full screen · Drag or use the arrow keys to move"
+        onPointerDown={event => {
+          if (!event.isPrimary || event.button !== 0) return;
+          moved.current = false;
+          start.current = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerMove={event => {
+          const origin = start.current;
+          if (!origin || origin.pointer !== event.pointerId) return;
+          if (!moved.current && Math.hypot(event.clientX - origin.x, event.clientY - origin.y) < 6) return;
+          moved.current = true;
+          const button = event.currentTarget;
+          const area = button.parentElement!.getBoundingClientRect();
+          const percent = (center: number, total: number, size: number) =>
+            Math.min(100, Math.max(0, (center - size / 2) * 100 / Math.max(1, total - size)));
+          setPosition({
+            x: percent(event.clientX - area.left, area.width, button.offsetWidth),
+            y: percent(event.clientY - area.top, area.height, button.offsetHeight),
+          });
+        }}
+        onLostPointerCapture={() => { start.current = null; }}
+        onClick={event => { if (!moved.current || event.detail === 0) onExit(); }}
+        onKeyDown={event => {
+          if (event.key === 'ArrowLeft') setPosition({ ...position, x: 0 });
+          else if (event.key === 'ArrowRight') setPosition({ ...position, x: 100 });
+          else if (event.key === 'ArrowUp') setPosition({ ...position, y: 0 });
+          else if (event.key === 'ArrowDown') setPosition({ ...position, y: 100 });
+          else return;
+          event.preventDefault();
+        }}
+      >
+        <Minimize2 size={18} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 /**
  * Real embedded FormLogic SoftN app (Kiln & Wheel Pottery Studio) backed by an isolated
  * per-visitor SQLite database via MarketplaceSandboxService. Visitors can browse the live
@@ -114,15 +166,7 @@ export function HostedAppPreview() {
       <PreviewViewport active={expanded} onExit={() => setExpanded(false)}
         name="Pottery Studio" className="lv2-hosted-example__stage">
         {/* Focus the exit first. Keystrokes inside the opaque guest stay in the guest. */}
-        {expanded && <button
-          type="button"
-          className="absolute right-[max(0.5rem,env(safe-area-inset-right))] top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-lg hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
-          aria-label="Exit full screen"
-          title="Exit full screen"
-          onClick={() => setExpanded(false)}
-        >
-          <Minimize2 size={18} aria-hidden="true" />
-        </button>}
+        {expanded && <PreviewExit onExit={() => setExpanded(false)} />}
         {session ? (
           <iframe
             key={`${session.token}:${frameKey}`}
