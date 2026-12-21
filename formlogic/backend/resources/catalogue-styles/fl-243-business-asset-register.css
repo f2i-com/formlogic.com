@@ -23,6 +23,7 @@
   html[data-fl-app="fl-243-business-asset-register"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#24205c; border-color:#24205c }
   html[data-fl-app="fl-243-business-asset-register"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:5px; max-width:100% }
   html[data-fl-app="fl-243-business-asset-register"] .ar-scanner-hero { min-width:0; border:1px solid #24205c40; border-radius:12px; box-shadow:0 7px 14px #24205c25; padding:18px }
+  html[data-fl-app="fl-243-business-asset-register"] .ar-scanner-hero > h2 { color:inherit }
   html[data-fl-app="fl-243-business-asset-register"] .ar-row-card { min-width:0; border-radius:3px 13px 13px 3px; border-left-style:dashed; border-left-width:3px; padding:13px }
   html[data-fl-app="fl-243-business-asset-register"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
   html[data-fl-app="fl-243-business-asset-register"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }

@@ -116,8 +116,8 @@ final class MarketplaceDemoPlanTest extends TestCase
     public function testWizardOnlyCreatesRequestedSampleData(): void
     {
         foreach ([
-            'fl-130-appliance-reuse-donation', 'fl-219-meeting-room-av-checks',
-            'fl-231-staff-rostering-swaps', 'fl-239-work-vehicle-pool',
+            'fl-130-appliance-reuse-donation', 'fl-197-photo-booth-hire',
+            'fl-219-meeting-room-av-checks', 'fl-231-staff-rostering-swaps', 'fl-239-work-vehicle-pool',
         ] as $slug) {
             $plan = MarketplaceDemoPlan::resolve($slug);
             self::assertTrue($plan->setup('Sample')['load_demo']);
@@ -125,9 +125,49 @@ final class MarketplaceDemoPlanTest extends TestCase
             self::assertNotSame($plan->revision(), $empty->revision());
             self::assertArrayNotHasKey('load_demo', $empty->setup('Sample'));
             self::assertArrayNotHasKey('initial_categories', $empty->setup('Sample'));
+            self::assertArrayNotHasKey('seed_starter_kits', $empty->setup('Sample'));
+            if ($slug !== 'fl-197-photo-booth-hire') {
+                self::assertArrayNotHasKey('seed_starter_kits', $plan->setup('Sample'));
+            }
         }
         $appliances = MarketplaceDemoPlan::resolve('fl-130-appliance-reuse-donation')->setup('Sample');
         self::assertSame(['CAT-WHITE', 'CAT-KITCH', 'CAT-FLOOR'], array_column($appliances['initial_categories'], 'category_code'));
+    }
+
+    public function testPhotoBoothSampleSkipsLiveStarterKitsAndUsesOneSetupCall(): void
+    {
+        $slug = 'fl-197-photo-booth-hire';
+        $plan = MarketplaceDemoPlan::resolve($slug);
+        self::assertNotSame('', $plan->revision());
+        self::assertFalse($plan->setup('Sample')['seed_starter_kits']);
+        $this->sandbox(['/api/setup' => [200, '{"demo_counts":{"events":3}}']])
+            ->ensureBundledDemoInstalled($slug, $this->archive(), 'Sample');
+        self::assertSame([['/api/setup', $plan->setup('Sample')]], $this->calls);
+        $required = MarketplaceDemoPlan::resolve($slug, ['seed' => 'required', 'expectedRows' => ['events' => 3]]);
+        self::assertArrayNotHasKey('seed_starter_kits', $required->setup('Sample'));
+        self::assertArrayNotHasKey('load_demo', $required->setup('Sample'));
+    }
+
+    /** @dataProvider wizardReplies */
+    public function testNestedWizardCountsDetermineGuestStatus(string $reply, string $status): void
+    {
+        $slug = 'fl-219-meeting-room-av-checks';
+        $api = $this->sandbox(['/api/setup' => [200, $reply]]);
+        $id = $api->ensureBundledDemoInstalled($slug, $this->archive(), 'Sample');
+        $catalog = ['slug' => $slug, 'demo_enabled' => true, 'demo_app_id' => $id];
+        self::assertSame($status, $api->createSession($catalog)['seedStatus']);
+    }
+
+    public static function wizardReplies(): array
+    {
+        return [
+            ['{"demo":{"loaded":true,"counts":{"rooms":3,"events":2}}}', 'ready'],
+            ['{"demo":{"loaded":false,"counts":{"rooms":3}}}', 'partial'],
+            ['{"demo":{"loaded":true,"counts":{"rooms":0}}}', 'partial'],
+            ['{"demo":{"loaded":true,"counts":{"rooms":"3"}}}', 'partial'],
+            ['{"demo":{"loaded":true}}', 'partial'],
+            ['{"settings":{"setup_completed":0},"demo":{"loaded":true,"counts":{"rooms":3}}}', 'partial'],
+        ];
     }
 
     public function testBranchChecklistUsesItsOwnCompletionRoute(): void

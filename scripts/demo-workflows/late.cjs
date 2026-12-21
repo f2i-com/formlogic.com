@@ -44,6 +44,13 @@ module.exports = async function run({ page, frame, slug, width, assert, folder }
   // Demo titles and currencies are those of the site's guest template.
   if (!wizard && id === 173) flow = flow.replaceAll('Bayside Links Golf Club', 'Golf Competition Tee Sheets & Results');
   if (!wizard && id === 182) flow = flow.replaceAll('Southern Bayside Community Relief', 'Volunteer Shift & Availability Coordination');
+  // "returned" already appears on the Pantry summary before cancellation.
+  // Require the success message after the stock release and its refresh.
+  if (id === 183) {
+    const match = "await waitShadowText('returned');";
+    assert(flow.includes(match), 'Review the pantry cancellation assertion');
+    flow = flow.replace(match, "await waitShadowText('reserved unit(s) to available stock.');");
+  }
   if (!wizard && id === 191) flow = flow.replaceAll('Charlotte & Liam', 'Wedding Reception');
   if (!wizard && id === 249) flow = flow.replace("txt.includes('$2.00')", "txt.includes('USD 2.00')");
   if (!wizard && id === 250) {
@@ -51,7 +58,12 @@ module.exports = async function run({ page, frame, slug, width, assert, folder }
     assert(restore > 0);
     flow = flow.slice(0, restore).replaceAll('A$', 'US$') + flow.slice(restore);
   }
-  if (!wizard && [195, 197].includes(id)) await frame.locator('#btn-scope-demo').click();
+  if (!wizard && [195, 197].includes(id)) {
+    // Opening on an empty live calendar conceals the sample bookings.
+    // Do not switch tabs here. The visitor must see the data immediately.
+    const active = id === 195 ? '.is-active' : '.pb-btn-primary';
+    await frame.locator('#btn-scope-demo' + active).waitFor({ state: 'visible', timeout: 8000 });
+  }
   if (!wizard && id === 241) flow = flow.replace("initialFees.includes('A$')", () => "initialFees.includes('US$')");
   // An anonymous visitor does not inherit an installer's reviewer name.
   if (id === 201) {

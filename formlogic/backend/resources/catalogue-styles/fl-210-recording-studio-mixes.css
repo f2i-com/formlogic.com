@@ -21,3 +21,4 @@ html {
 .fl-timeline-card { border-inline-start: 5px solid #6350ae; border-radius: 10px }
 .fl-mix-card { background: #f2eefa; border-radius: 11px }
 .fl-timeline-grid { gap: 14px }
+.fl-mix-card.is-superseded { opacity: 1; border-style: dashed }

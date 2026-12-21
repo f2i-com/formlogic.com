@@ -55,8 +55,8 @@ final class MarketplaceDemoPlan
     // Creating live resources before their samples are loaded can leave the
     // first screen on an empty live schedule. Use the apps' wizard option.
     private const WIZARD_SAMPLE = [
-        'fl-130-appliance-reuse-donation', 'fl-219-meeting-room-av-checks',
-        'fl-231-staff-rostering-swaps', 'fl-239-work-vehicle-pool',
+        'fl-130-appliance-reuse-donation', 'fl-197-photo-booth-hire',
+        'fl-219-meeting-room-av-checks', 'fl-231-staff-rostering-swaps', 'fl-239-work-vehicle-pool',
     ];
     private const QUARRY_DEFAULTS = [
         'currency' => 'AUD', 'locale' => 'en-AU', 'timezone' => 'Australia/Sydney',
@@ -72,7 +72,9 @@ final class MarketplaceDemoPlan
         private readonly ?int $setupVersion,
         public readonly string $setupPath,
         public readonly bool $wizardSample,
+        public readonly bool $sessionSample,
         private readonly bool $seedApplianceCategories,
+        private readonly bool $skipPhotoBoothStarterKits,
     ) {}
 
     public static function fromPack(string $slug, ?string $archive): self
@@ -129,14 +131,20 @@ final class MarketplaceDemoPlan
         return new self(
             $defaults, $seed, $expectedRows, self::NAME_FIELDS[$slug] ?? null, self::FIRST_VERSION[$slug] ?? null,
             $sampleFirst ? '/api/demo/load' : ($slug === 'fl-248-branch-opening-checklists' ? '/api/setup/complete' : '/api/setup'),
-            $wizardSample, $wizardSample && $slug === 'fl-130-appliance-reuse-donation',
+            $wizardSample, $slug === 'fl-149-practice-room-bookings' && $seed !== 'empty',
+            $wizardSample && $slug === 'fl-130-appliance-reuse-donation',
+            $wizardSample && $slug === 'fl-197-photo-booth-hire',
         );
     }
 
     public function revision(): string
     {
+        if ($this->sessionSample) {
+            // The shared template now contains setup only. Leave prior sessions intact.
+            return ':session-sample-v1:' . hash('sha256', json_encode([$this->defaults, $this->seed, $this->expectedRows], JSON_THROW_ON_ERROR));
+        }
         if ($this->wizardSample) {
-            return ($this->seedApplianceCategories ? ':workshop-sample-v2:' : ':wizard-sample-v1:') . hash('sha256', json_encode($this->defaults, JSON_THROW_ON_ERROR));
+            return ($this->seedApplianceCategories ? ':workshop-sample-v2:' : ':wizard-sample-v2:') . hash('sha256', json_encode($this->defaults, JSON_THROW_ON_ERROR));
         }
         // Preserve the old cache for unchanged legacy apps. New settings must never update the previous template.
         if (($this->nameField !== null || $this->setupVersion !== null || $this->setupPath !== '/api/setup') && $this->seed !== 'empty') {
@@ -159,6 +167,9 @@ final class MarketplaceDemoPlan
             'load_sample' => $this->seed === 'optional',
         ];
         if ($this->wizardSample) $payload['load_demo'] = true;
+        // Photo Booth defaults to live when setup creates even one live
+        // booth or layout. Match the sample option in its own setup wizard.
+        if ($this->skipPhotoBoothStarterKits) $payload['seed_starter_kits'] = false;
         if ($this->seedApplianceCategories) {
             // Mirror the workshop's three setup categories. Without these the
             // intake selector has no standard options for a new donation.

@@ -20,4 +20,5 @@
 .radar-card__est { font: 700 15px var(--guest-font); }
 .radar-item + .radar-item { border-top: 1px dashed #e0ddd8; }
 .po-stepper__item { line-height: 1.4; }
+.radar-item__sug { color: var(--guest-ink); }
 @media (min-width: 1410px) { .ip-split { grid-template-columns: minmax(0, 1fr) 310px; } }

@@ -20,4 +20,6 @@
 .cs-tkt-drawer { background: #f6f8ff; border-top: 1px dashed #ced7fa; }
 .cs-tkt-drawer .reply-composer { background: white; border-radius: 12px; }
 .cs-rail-item + .cs-rail-item { border-top: 1px solid #e3e6f2; }
+.k-btn--sm.k-btn--danger { background: #be2445; }
+.k-btn--sm.k-btn--danger:hover { background: #a01a36; }
 @media (min-width: 1290px) { .cs-split { grid-template-columns: minmax(0, 1fr) 287px; } }

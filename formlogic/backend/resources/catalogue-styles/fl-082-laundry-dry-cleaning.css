@@ -22,3 +22,6 @@ html {
 .dc-hero { background: #20496d; border-radius: 22px 22px 4px 4px }
 .dc-search-row { padding: 7px; border-radius: 12px; background: #ffffff1c }
 .dc-search-row input { min-height: 45px }
+@media screen and (max-width: 600px) {
+  .dc-kpi-sub button { display: inline-block !important; min-height: 40px !important; }
+}

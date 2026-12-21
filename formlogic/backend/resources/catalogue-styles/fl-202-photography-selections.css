@@ -23,3 +23,14 @@ html {
 .ps-frame-card { border-radius: 4px; box-shadow: 0 3px 13px #372e2410; padding: 7px }
 .ps-contact-grid { gap: 16px }
 .ps-frame-title { font-family: var(--display) }
+.ps-thumb-wm {
+  margin: auto;
+  width: fit-content;
+  max-width: 86%;
+  height: fit-content;
+  padding: 5px 10px;
+  background: #201915b8;
+  color: white;
+  border-radius: 3px;
+  transform: rotate(-8deg);
+}

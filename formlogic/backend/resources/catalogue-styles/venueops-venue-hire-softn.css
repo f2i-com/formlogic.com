@@ -21,4 +21,5 @@
 .vo-tl-track .vo-tl-block { border-radius: 5px; box-shadow: 0 2px 4px #34236a26; }
 .vo-tl-wrap { overscroll-behavior-x: contain; }
 .vo-tl-controls .k-btn { min-height: 36px; }
+.vo-tl-open-btn { color: var(--k-muted); }
 @media (max-width: 640px) { .vo-tl-controls { gap: 7px; width: 100%; } }

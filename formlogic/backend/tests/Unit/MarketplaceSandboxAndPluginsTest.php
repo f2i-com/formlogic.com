@@ -166,6 +166,7 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         self::assertSame(200, $html['status']);
         self::assertSame(1, $session['frameSignal']);
         self::assertStringContainsString('fl-demo:failed', $html['body']);
+        self::assertStringContainsString('<meta name="formlogic-preview" content="sandbox">', $html['body']);
         self::assertStringContainsString('"softn:api"', $html['body']);
         self::assertStringContainsString('["if-match","idempotency-key"]', $html['body']);
         self::assertStringContainsString('query:api.query,headers:headers,body:body', $html['body']);

@@ -48,6 +48,8 @@
   .food .shell, .walking .page { padding: 16px 12px 32px }
   .food .card, .walking .panel { border-radius: 15px }
   .walking button { min-height: 44px }
+  .walking .picker button { min-width: clamp(32px, 50vw - 128px, 44px) }
+  :is(.walking, .food) header button[aria-label^="Refresh"] { min-width: 44px }
   :is(.food, .walking) :is(input,textarea,select) { min-width: 0; max-width: 100%; font-size: 16px }
 }
 @media (prefers-reduced-motion: no-preference) {

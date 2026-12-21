@@ -317,11 +317,7 @@ HTML;
             return 'unsupported';
         }
 
-        $ownerIdentity = [
-            'demo' => true, 'sandbox' => true, 'authenticated' => true,
-            'userId' => self::DEMO_OWNER, 'roleId' => 'owner',
-            'formlogic' => ['appId' => $demoAppId, 'userId' => self::DEMO_OWNER, 'roleId' => 'owner'],
-        ];
+        $ownerIdentity = self::guestOwner($demoAppId);
         $address = NativeAppService::containerAddress($publicOrigin);
         $send = function (string $path, array $input = []) use ($demoAppId, $address, $ownerIdentity): array {
             return $this->native->containerRequest($demoAppId, [
@@ -333,11 +329,12 @@ HTML;
         try {
             $setup = $send($plan->setupPath, $plan->setup($businessName));
             if ($plan->wizardSample || $plan->setupPath === '/api/demo/load') {
-                $this->checkSeedReply($setup, 'sample', true);
+                $this->checkSeedReply($setup, 'sample', true, $plan->wizardSample);
                 return 'ready';
             }
             $setupMissing = in_array($setup['status'] ?? 0, [404,405], true);
             if (!$setupMissing || $required) $this->checkSeedReply($setup, 'setup', $required);
+            if ($plan->sessionSample) return 'ready';
             $sample = $send('/api/sample/load');
             if (in_array($sample['status'] ?? 0, [404,405], true)) {
                 $sample = $send('/api/demo/load');
@@ -363,7 +360,7 @@ HTML;
         }
     }
 
-    private function checkSeedReply(array $response, string $stage, bool $required): void
+    private function checkSeedReply(array $response, string $stage, bool $required, bool $wizardSample = false): void
     {
         $status = (int) ($response['status'] ?? 0);
         if ($status === 429) throw new MarketplaceDemoFailure('busy');
@@ -374,10 +371,19 @@ HTML;
             || ($json['success'] ?? true) !== true || ($json['loaded'] ?? true) !== true) {
             throw new MarketplaceDemoFailure($stage);
         }
-        if ($stage === 'setup' && is_array($json['settings'] ?? null)
+        if (($stage === 'setup' || $wizardSample) && is_array($json['settings'] ?? null)
             && array_key_exists('setup_completed', $json['settings'])
             && !in_array($json['settings']['setup_completed'], [true,1], true)) {
             throw new MarketplaceDemoFailure($stage);
+        }
+        // Room checks, rosters and vehicle bookings return the sample result
+        // inside the wizard response. Validate its counts just like a direct load.
+        if ($wizardSample && !array_key_exists('demo_counts', $json)) {
+            $demo = $json['demo'] ?? null;
+            if (!is_array($demo) || ($demo['loaded'] ?? false) !== true || !empty($demo['error'])) {
+                throw new MarketplaceDemoFailure($stage);
+            }
+            $json['demo_counts'] = $demo['counts'] ?? null;
         }
         if ($stage === 'sample' && array_key_exists('demo_counts', $json)) {
             $counts = $json['demo_counts'];
@@ -705,18 +711,7 @@ HTML;
         }
 
         $dataDir = $session['dir'] . '/private/data';
-        $identity = [
-            'demo' => true,
-            'sandbox' => true,
-            'authenticated' => true,
-            'userId' => self::DEMO_OWNER,
-            'roleId' => 'owner',
-            'formlogic' => [
-                'appId' => $demoAppId,
-                'userId' => self::DEMO_OWNER,
-                'roleId' => 'owner',
-            ],
-        ];
+        $identity = self::guestOwner($demoAppId);
         // The request runs in one of the site's workers: counted in the demos' account's share.
         $this->native->ownedBy($demoAppId, self::DEMO_OWNER);
 
@@ -860,6 +855,15 @@ HTML;
         return $this->sandboxRoot . '/' . $sessionId;
     }
 
+    private static function guestOwner(string $demoAppId): array
+    {
+        return [
+            'demo' => true, 'sandbox' => true, 'authenticated' => true,
+            'userId' => self::DEMO_OWNER, 'roleId' => 'owner',
+            'formlogic' => ['appId' => $demoAppId, 'userId' => self::DEMO_OWNER, 'roleId' => 'owner'],
+        ];
+    }
+
     private function seedSandboxDatabase(string $demoAppId, string $targetDataDir, array $catalog): void
     {
         $this->ensureDir($targetDataDir);
@@ -869,7 +873,21 @@ HTML;
             : null;
         try {
             $this->native->snapshotDatabase($demoAppId, $targetDb);
+            if ($plan?->sessionSample) {
+                // The practice room grid always starts this week. Let its own
+                // seeder create matching bookings, holds and invoices in this
+                // new visitor copy, never in the shared template or an install.
+                $this->native->ownedBy($demoAppId, self::DEMO_OWNER);
+                $reply = $this->native->sandboxContainerRequest($demoAppId, $targetDataDir, [
+                    'method' => 'POST', 'path' => '/api/demo/load', 'query' => '',
+                    'headers' => [['content-type', 'application/json']],
+                    'bodyBase64' => base64_encode('{}'),
+                ], self::guestOwner($demoAppId));
+                $this->checkSeedReply($reply, 'sample', true);
+            }
             $plan?->verifyRows($targetDb);
+        } catch (MarketplaceDemoFailure $e) {
+            throw $e;
         } catch (\Throwable) {
             // A static or lazy app may have no SQLite DB. Failure to copy an existing DB is different.
             $this->recordDemoFailure($demoAppId, 'copy');
@@ -1149,7 +1167,9 @@ JS;
             $reqUrlJson = json_encode($reqUrl, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
             $tokenJson = json_encode($token, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP);
             $baseHref = htmlspecialchars($frameBase, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-            $inject = self::FRAME_SIGNAL . '<base href="' . $baseHref . '">'
+            // Presentation hint for choosing the initial sample tab. Authorisation
+            // and data isolation always come from the verified server session.
+            $inject = self::FRAME_SIGNAL . '<meta name="formlogic-preview" content="sandbox"><base href="' . $baseHref . '">'
                 . '<script type="importmap">{"imports":{"softn:api":"' . $baseHref . '__fl_softn_api.mjs"}}</script>'
                 . '<script>(function(){'
                 . 'var REQ=' . $reqUrlJson . ';var TOK=' . $tokenJson . ';var origFetch=window.fetch.bind(window);'

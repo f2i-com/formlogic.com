@@ -65,3 +65,7 @@
   html[data-fl-app="fl-188-community-hall-bookings"] .toolbar-card { min-width:0; max-width:100%; padding-inline:12px }
   html[data-fl-app="fl-188-community-hall-bookings"] .series-card { padding:11px }
 }
+
+@media (max-width: 700px) {
+  html[data-fl-app="fl-188-community-hall-bookings"] #root .toolbar-card > .toolbar-filters { flex-basis: 100% }
+}

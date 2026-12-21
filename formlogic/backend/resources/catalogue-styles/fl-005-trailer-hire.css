@@ -23,3 +23,4 @@ html {
 .th-depot-code { font: 750 1.08rem var(--fl-font-mono); letter-spacing: .06em }
 .th-depot-head { border-bottom: 1px dashed #b6a58c; padding-bottom: 8px }
 .th-depot-strip { gap: 9px }
+.th-metric-val.is-warn { color: #99420b }

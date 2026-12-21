@@ -1,4 +1,4 @@
-"""Build the reviewed Strata and Packaging Label fixes without altering pinned source packs."""
+"""Build the reviewed Strata, Packaging Label and Conference Programme fixes without altering pinned source packs."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -11,6 +11,7 @@ import zipfile
 VIEWS = {
     'FL-052': 'public/src/components/LotDirectoryDecisionView.tsx',
     'FL-096': 'public/src/views/ArtworkWorkbenchView.tsx',
+    'FL-195': 'public/src/App.tsx',
 }
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = '1.0.1'
@@ -60,8 +61,18 @@ def build(apps, staged, out, project):
                 raise ValueError('Review request detail action')
             files[view] = files[view].replace(anchor, anchor +
                 b' disabled={detailLoading || detail?.request.id !== activeReq.id}')
-    else:
+    elif project == 'FL-096':
         files[view] = fix_labels(files[view])
+    elif project == 'FL-195':
+        # Choose the initial tab only. The real app keeps its live default
+        # and the user can still switch scope in either environment.
+        initial = b"const [scope, setScope] = useState<'live' | 'demo'>('live');"
+        if files[view].count(initial) != 1:
+            raise ValueError('Review conference programme scope')
+        files[view] = files[view].replace(initial, b"""const [scope, setScope] = useState<'live' | 'demo'>(() =>
+    typeof document !== 'undefined' && document.querySelector('meta[name="formlogic-preview"][content="sandbox"]')
+      ? 'demo' : 'live'
+  );""")
     files['manifest.json'] = files['manifest.json'].replace(b'"version": "1.0.0"', b'"version": "1.0.1"', 1)
     original['version'] = VERSION
     with zipfile.ZipFile(work / 'pack' / file, 'w', zipfile.ZIP_DEFLATED) as archive:

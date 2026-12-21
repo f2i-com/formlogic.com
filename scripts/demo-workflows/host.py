@@ -151,6 +151,8 @@ def main():
     parser.add_argument('--workers', type=int, choices=range(1, 17), default=3)
     parser.add_argument('--label', default='run-' + secrets.token_hex(5))
     parser.add_argument('--widths', default='1440,390')
+    parser.add_argument('--dashboard', action='store_true', help='Enter through the guest dashboard and its app viewer')
+    parser.add_argument('--screenshots', action='store_true', help='Keep default, customised and workflow screenshots')
     parser.add_argument('group', nargs='?', default='all')
     args = parser.parse_args()
     args.dist, args.staged = args.dist.resolve(), args.staged.resolve()
@@ -162,8 +164,9 @@ def main():
         prepare(api, args.php_engine)
         create = stack.enter_context(database(tmp, args.mysql.resolve()))
         ports = [start(stack, tmp, api, args, create()) for _ in range(args.workers)]
+        options = [flag for flag, enabled in [('--dashboard', args.dashboard), ('--screenshots', args.screenshots)] if enabled]
         result = subprocess.run(['node', Path(__file__).with_name('run.cjs'), args.label, ','.join(ports),
-                                 args.group, args.widths], cwd=ROOT, creationflags=HIDDEN,
+                                 args.group, args.widths, *options], cwd=ROOT, creationflags=HIDDEN,
                                 env={**os.environ, 'FORMLOGIC_APP_SOURCES': str(args.projects.resolve())})
         return result.returncode
 

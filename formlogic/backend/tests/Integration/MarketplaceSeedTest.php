@@ -16,8 +16,8 @@ final class MarketplaceSeedTest extends TestCase
     public static function namedTemplates(): iterable
     {
         foreach ([
-            '001', '024', '032', '036', '040', '047', '054', '125', '130', '153', '186', '191',
-            '193', '202', '209', '215', '219', '222', '223', '226', '228', '231', '234', '235', '239', '245', '248',
+            '001', '024', '032', '036', '040', '047', '054', '125', '130', '149', '153', '186', '191',
+            '193', '197', '202', '209', '215', '219', '222', '223', '226', '228', '231', '234', '235', '239', '245', '248',
         ] as $number) {
             yield 'FL-' . $number => ['FL-' . $number];
         }
@@ -60,8 +60,46 @@ final class MarketplaceSeedTest extends TestCase
         };
         [$setup, $count] = $native->withDatabase($id, $read);
         self::assertTrue($setup);
+        if ($app === 'FL-149') {
+            self::assertSame(0, $count, 'The permanent template must not cache a calendar week');
+            $catalog = ['slug' => $slug, 'demo_enabled' => true, 'demo_app_id' => $id,
+                '_bundledSoftnPack' => true, '_archivePath' => $archives[0]];
+            $session = $sandbox->createSession($catalog);
+            foreach (['initial', 'reset'] as $step) {
+                if ($step === 'reset') $sandbox->resetSession($catalog, $session['token']);
+                $result = $sandbox->handleBackendRequest($catalog, $session['token'], [
+                    'method' => 'GET', 'path' => '/api/bootstrap',
+                ], 'http://127.0.0.1:4444');
+                self::assertSame(200, $result['status']);
+                $monday = (new \DateTimeImmutable('monday this week', new \DateTimeZone('UTC')))->format('Y-m-d');
+                self::assertSame($monday, $result['body']['week_start']);
+                self::assertContains($monday, array_column($result['body']['bookings'], 'booking_date'));
+            }
+            self::assertSame([true, 0], $native->withDatabase($id, $read));
+            return;
+        }
         self::assertGreaterThan(0, $count);
         self::assertSame($id, $open());
         self::assertSame([true, $count], $native->withDatabase($id, $read));
+
+        // The app can have sample rows yet open an empty live calendar.
+        // Exercise the first request made by a fresh guest, without scope overrides.
+        $schedule = match ($app) {
+            'FL-197', 'FL-219' => 'events',
+            'FL-231' => 'shifts',
+            'FL-239' => 'bookings',
+            default => null,
+        };
+        if ($schedule !== null) {
+            $catalog = ['slug' => $slug, 'demo_enabled' => true, 'demo_app_id' => $id];
+            $session = $sandbox->createSession($catalog);
+            $response = $sandbox->handleBackendRequest($catalog, $session['token'], [
+                'method' => 'GET', 'path' => '/api/bootstrap',
+            ], 'http://127.0.0.1:4444');
+            self::assertSame(200, $response['status']);
+            self::assertSame('demo', $response['body']['summary_scope']);
+            self::assertNotEmpty($response['body'][$schedule]);
+            self::assertSame('ready', $session['seedStatus']);
+        }
     }
 }

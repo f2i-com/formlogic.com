@@ -19,4 +19,10 @@
 .cs-run-card .cs-run-card__head { padding-block: 13px; }
 .cs-pipeline .cs-pipe-step { border-radius: 20px; min-height: 27px; align-content: center; }
 .cs-rail-item { padding-block: 14px; }
+.cs-pipe-step.is-now { background: var(--guest-ink); }
+.cs-stars { color: #96530a; }
+.cs-stars__empty { color: #64748b; }
+.cs-window { color: #115972; }
+.cs-step-btn--inspect { background: #087667; }
+.cs-step-btn--inspect:hover { background: #075f52; }
 @media (min-width: 1350px) { .cs-split { grid-template-columns: minmax(0, 1fr) 288px; } }

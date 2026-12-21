@@ -286,6 +286,14 @@
     & :is(.k-btn, .tk-card, .tk-row, .tk-metric, .tk-ticket):hover { transform: none; }
     & .k-btn--primary { box-shadow: 0 1px 2px rgb(0 0 0 / .1); }
     & .k-btn--sm { min-height: 33px; font-size: 12.5px; }
+    & .tk-avatar { color: white; background: var(--guest-ink); }
+    & .k-btn--primary.k-btn--sm {
+      color: white;
+      background: var(--guest-ink);
+      border-color: var(--guest-ink);
+    }
+    & .k-btn--primary.k-btn--sm:hover { background: color-mix(in srgb, var(--guest-ink) 84%, black); }
+    & .k-btn--soft { color: var(--guest-ink); }
     & :is(.tk-search, .tk-topbar__search) { border-radius: 9px; min-height: 38px; }
     & .tk-sheet { border-radius: 12px; }
     & .tk-sheet__title { font-size: 17px; font-weight: 660; letter-spacing: -.015em; }
@@ -311,10 +319,15 @@
       color: var(--guest-ink);
       box-shadow: 0 1px 3px rgb(15 23 42 / .12);
     }
+    /* The kit writes filter counts with inline opacity. Keep the count as
+       legible as its label on both selected and unselected filters. */
+    & .tk-pill > span[style*="opacity"] { opacity: 1 !important; font-variant-numeric: tabular-nums; }
     & .tk-table th { font-size: 12.5px; font-weight: 600; text-transform: none; letter-spacing: normal; }
     & .tk-table td { font-size: 13.5px; }
     & .tk-table-wrap { overscroll-behavior-x: contain; }
     & .tk-tag { font-size: 11.5px; letter-spacing: normal; }
+    & .tk-tag--sample { color: color-mix(in srgb, var(--k-muted) 72%, var(--k-text)); }
+    & .tk-tag--accent { color: var(--guest-ink); }
     & .tk-sheet__actions { flex-wrap: wrap; }
 
     /* The chair book combines two date controls, view tabs and a second
@@ -347,10 +360,13 @@
     scroll-padding-block-end: calc(74px + env(safe-area-inset-bottom, 0px));
     & .tk-rail { padding-block-end: calc(18px + env(safe-area-inset-bottom, 0px)); }
     & .tk-topbar { min-height: 50px; padding-left: 55px; }
-    & .tk-topbar__brand { font-size: 16.5px; line-height: 1.15; white-space: normal; }
-    & .tk-nav-trigger { width: 39px; height: 39px; top: 6px; }
+    & .tk-topbar__brand { display: inline-flex; align-items: center; min-height: 40px; font-size: 16.5px; line-height: 1.15; white-space: normal; }
+    & .tk-nav-trigger { width: 42px; height: 42px; top: 4px; }
+    & .tk-topbar .k-icon-btn { min-height: 40px; min-width: 40px; }
+    & .tk-page .k-btn--sm { min-height: 38px; }
     & .tk-tabbar { padding-top: 4px; }
-    & .tk-tabbar__item { border-radius: 9px; font-size: 11px; }
+    & .tk-tabbar__item { border-radius: 9px; font-size: 11.5px; }
+    & .tk-tabbar__item.is-on { color: var(--guest-ink); }
     & .tk-page { padding-top: 7px; }
     & .tk-sample-bar { margin-bottom: 7px; }
     & .tk-main :is([class$="-masthead"], [class*="-masthead "]):has(> [class*="-masthead__pods"]) {
@@ -402,7 +418,7 @@
       gap: 6px;
       line-height: 1.35;
     }
-    & .tk-sample-bar__btn { font-size: 11.5px; padding-inline: 7px; flex-shrink: 0; min-height: 34px; }
+    & .tk-sample-bar__btn { font-size: 11.5px; padding-inline: 7px; flex-shrink: 0; min-height: 38px; }
     & .tk-topbar__actions > :is(a, button):not(.k-icon-btn) { font-size: 11.5px; }
     & :is(input, select, textarea):not([type="button"],[type="submit"],[type="checkbox"],[type="radio"]) { font-size: 16px; }
     & .tk-toolbar, & .tk-btn-row { row-gap: 8px; }

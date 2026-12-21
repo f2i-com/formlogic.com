@@ -77,3 +77,17 @@ html:not([data-fl-brand]) .st-tabs .st-tab:is(.active,.is-active,.wr-tab-active,
   html[data-fl-app] .st-top-actions { display: flex; flex-flow: row nowrap; justify-content: flex-start; gap: 6px; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-block: 3px; }
   html[data-fl-app] .st-top-actions button { flex: 0 0 auto; min-height: 42px; padding-inline: 12px; }
 }
+
+@media (max-width: 700px) {
+  html[data-fl-app="fl-156-personal-styling-wardrobe"] #root .st-core-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  html[data-fl-app="fl-156-personal-styling-wardrobe"] #root .st-core-chip {
+    flex: 0 0 auto;
+    max-width: 85%;
+    white-space: normal;
+    scroll-snap-align: start;
+  }
+}

@@ -21,4 +21,5 @@
 .dispatch-card .job-code { border-radius: 3px; padding: 4px 7px; }
 .van-copy-row .copy-chip { border-radius: 6px; min-height: 32px; }
 .pl-tech-chip__av { border-radius: 50%; }
+.emergency-strip__tag { color: #fff; background: #a81922; }
 @media (min-width: 1300px) { .pl-split { grid-template-columns: minmax(0, 1fr) 288px; } }

@@ -23,3 +23,4 @@ html {
 .rc-card { border-radius: 11px; border-left: 5px solid #266391 }
 .rc-card-title { font-style: italic }
 .rc-scope-pill { font-family: var(--fl-font-mono) }
+.rc-kpi-sub { color: #536378 }

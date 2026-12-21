@@ -22,3 +22,8 @@ html {
 .pr-week-bar { border-bottom: 2px solid #c4bfdd; padding-bottom: 12px }
 .pr-day-strip { padding: 6px; border-radius: 15px; background: #e6e3f4 }
 .pr-day-pill { min-height: 48px }
+.pr-day-pill.is-active .pr-pill-count { background: #ffffff24 }
+@media screen and (max-width: 520px) {
+  .fl-brand { flex-wrap: wrap; gap: 6px 10px }
+  .fl-brand > div { flex: 1 1 calc(100% - 50px) }
+}

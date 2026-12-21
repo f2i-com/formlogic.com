@@ -61,3 +61,15 @@
 }
 
 .resolved-cut-badge { color: #126244; background: #e5f9ef; }
+
+/* Preserve marker centres and artwork while enlarging the tap area. */
+html[data-fl-app="fl-203-video-editing-review"] #root :is(.timeline-pin, .timeline-comment-dot) {
+  width: 24px;
+  height: 24px;
+  background-clip: padding-box;
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px #0f172a;
+}
+html[data-fl-app="fl-203-video-editing-review"] #root .timeline-pin { top: -20px; border-width: 5px }
+html[data-fl-app="fl-203-video-editing-review"] #root .timeline-comment-dot { bottom: -20px; border-width: 6px; border-radius: 9px }
+html[data-fl-app="fl-203-video-editing-review"] #root .marker-item > button { flex-shrink: 0 }

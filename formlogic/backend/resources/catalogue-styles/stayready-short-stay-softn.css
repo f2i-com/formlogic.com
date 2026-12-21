@@ -22,4 +22,7 @@
 .sr-handoff > * { border-radius: 10px; border-inline-start: 3px solid #a5977e; }
 .sr-handoff > :last-child { border-inline-start-color: #438990; background: #f0f9f9; }
 .sr-win-card__foot { border-top: 1px dashed #e1cebb; }
+.sr-window-badge--tight { background: #9b5006; }
+.sr-timeline-pill__arrow { opacity: 1; }
+.sr-plat--airbnb { background: #c31d46; }
 @media (min-width: 1300px) { .sr-split { grid-template-columns: minmax(0, 1fr) 300px; } }

@@ -25,3 +25,4 @@ html {
 .fl-stranded-banner { border-left: 5px solid #a54f1c; border-radius: 7px }
 .fl-stranded-row { border-bottom: 1px dashed #d6ab92 }
 .fl-section-head { padding-bottom: 12px }
+.fl-stop-item.is-cancelled { opacity: 1; border-style: dashed }

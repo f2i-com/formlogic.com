@@ -25,7 +25,7 @@ function Swatch({ name, value, preview, onChange }: {
         <input aria-label={name + ' picker'} type="color" value={preview} onChange={event => onChange(event.target.value)}
           className="h-9 w-10 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent p-0" />
         <input aria-label={name + ' hex code'} aria-invalid={invalid} value={value} maxLength={7} spellCheck={false}
-          autoComplete="off" placeholder="#245347" className="min-w-0 flex-1 bg-transparent font-mono text-sm text-slate-900 outline-none dark:text-slate-100"
+          autoComplete="off" placeholder="#245347" className="min-w-0 flex-1 bg-transparent font-mono text-base text-slate-900 outline-none sm:text-sm dark:text-slate-100"
           onChange={event => {
             const text = event.target.value.trim();
             onChange(/^[0-9a-f]{6}$/i.test(text) ? '#' + text : text);
@@ -75,7 +75,7 @@ export function CatalogueBrandPanel({ name, design, saved, disabled, onSave, pre
     }
   };
   return (
-    <fieldset disabled={locked} className="@container min-w-0 space-y-5">
+    <fieldset disabled={locked} className={cn('@container min-w-0', preview ? 'space-y-3' : 'space-y-5')}>
       <legend className="sr-only">Customise this app</legend>
       <p className={hint}>{preview
         ? 'Try your colours and logo in this demo. Your design disappears when you close or reload the viewer.'
@@ -116,7 +116,7 @@ export function CatalogueBrandPanel({ name, design, saved, disabled, onSave, pre
           })}
         </div>
       </div>
-      <div className="grid gap-3 @min-[23rem]:grid-cols-2">
+      <div className="grid gap-3 @min-[19rem]:grid-cols-2">
         <Swatch name="Main colour" value={a} preview={primary} onChange={primary => update({ primary, secondary: b })} />
         <Swatch name="Accent colour" value={b} preview={secondary} onChange={secondary => update({ primary: a, secondary })} />
       </div>
@@ -126,15 +126,18 @@ export function CatalogueBrandPanel({ name, design, saved, disabled, onSave, pre
       {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">
         {preview ? 'Couldn’t apply this preview. Try again.' : 'Couldn’t save this design. Your changes are still here. Try again.'}
       </p>}
-      <div className={cn('flex flex-wrap items-center gap-3', preview && 'sticky bottom-0 border-t border-slate-200 bg-white py-2 dark:border-slate-700 dark:bg-slate-900')}>
+      <div className={cn('flex flex-wrap items-center gap-3', preview && 'sticky bottom-0 gap-2 border-t border-slate-200 bg-white py-2 dark:border-slate-700 dark:bg-slate-900')}>
         <Button size="sm" onClick={() => void save()} disabled={!valid || processing || !changed || locked} isLoading={saving}>
           {preview ? 'Apply preview' : 'Save app design'}
         </Button>
-        {changed && <button type="button" className="min-h-10 text-sm font-medium text-primary-600 dark:text-primary-300"
+        {changed && <button type="button" className="min-h-11 text-sm font-medium text-primary-600 dark:text-primary-300"
           disabled={processing} onClick={() => { setEdit(null); setError(false); }}>Discard</button>}
         <button type="button" disabled={processing || (!hasColours && !draft.logo)} onClick={() => { setEdit({}); setError(false); }}
-          className="inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-slate-600 hover:underline disabled:opacity-50 dark:text-slate-300">
-          <RotateCcw className="size-3.5" aria-hidden="true" /> Restore original design
+          title="Restore original design"
+          className={cn('inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-xs font-medium text-slate-600 hover:underline disabled:opacity-50 dark:text-slate-300',
+            preview && 'ml-auto')}>
+          <RotateCcw className="size-4" aria-hidden="true" />
+          <span className={preview ? 'sr-only @min-[18rem]:not-sr-only' : undefined}>Restore<span className={preview ? 'sr-only @min-[24rem]:not-sr-only' : undefined}> original design</span></span>
         </button>
       </div>
     </fieldset>

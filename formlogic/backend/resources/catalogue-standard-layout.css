@@ -136,8 +136,40 @@ html[data-fl-guest="standard"] {
   .fl-brand::after { display: none }
   .fl-brand-title { font-size: clamp(1.12rem, 3vw, 1.4rem) }
   .fl-brand::before { background-size: 21px, auto }
-  .fl-topbar .fl-nav { flex-wrap: nowrap; align-items: stretch; padding: 4px; overscroll-behavior-inline: contain }
-  .fl-topbar .fl-nav-btn { flex: none; scroll-margin-inline: 8px }
+  .fl-topbar .fl-nav {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 4px;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
+  }
+  .fl-topbar .fl-nav-btn {
+    flex: none;
+    max-width: calc(100% - 28px);
+    min-height: 44px;
+    scroll-margin-inline: 30px;
+    scroll-snap-align: start;
+  }
+  /* A browser can consider a partly visible tab close enough to focus.
+     Snap directly to the keyboard target without trapping touch scrolling. */
+  .fl-topbar .fl-nav:has(:focus-visible) { scroll-snap-type: x mandatory }
+  .fl-topbar .fl-nav:has(:focus-visible) .fl-nav-btn:not(:focus-visible) { scroll-snap-align: none }
+}
+/* The kit resets all animations under reduced motion. These three static
+   masks simply indicate which edges overflow, without any timed movement.
+   No scroll range means no mask. Leave keyboard focus and high contrast clear. */
+@supports (animation-timeline: scroll(self inline)) {
+  @media screen and (max-width: 960px) and (forced-colors: none) {
+    .fl-topbar .fl-nav:not(:has(:focus-visible)) {
+      animation: fl-tab-edges auto steps(1, end) both !important;
+      animation-timeline: scroll(self inline) !important;
+    }
+    @keyframes fl-tab-edges {
+      from { mask-image: linear-gradient(to right, black calc(100% - 34px), transparent) }
+      .1%, 99.9% { mask-image: linear-gradient(to right, transparent, black 34px, black calc(100% - 34px), transparent) }
+      to { mask-image: linear-gradient(to right, transparent, black 34px) }
+    }
+  }
 }
 @media (max-width: 600px) {
   .fl-topbar { padding-block: 12px 5px; row-gap: 7px }
@@ -152,7 +184,14 @@ html[data-fl-guest="standard"] {
   .fl-demo-banner > div:last-child:not(:only-child) { max-width: 7rem; justify-content: end }
   .fl-demo-banner .fl-btn { line-height: 1.22; font-size: .78rem; padding: 6px 10px }
   .fl-main { padding-top: 13px }
-  .fl-nav-btn { min-height: 41px; padding-inline: 11px }
+  .fl-nav-btn { padding-inline: 11px }
+  html[data-fl-guest="standard"][data-fl-logo] .fl-topbar .fl-brand::before { width: 39px; height: 39px }
+  .fl-shell :is(button, a):is(
+    .fl-btn-sm, .btn-sm, .kb-btn-sm, .is-sm, .dt-header-btn, .subtab-btn, .fl-scope-btn,
+    .fl-sselect-btn, .bl-select-trigger, .ir-mode-btn, .tr-chip-btn, .fl-filter-pill,
+    .th-pill-btn, .pill-btn, .lk-pill, .kr-pill, .cb-pill, .dc-pill, .kb-occupant-chip,
+    .dt-select-trigger, .safe-select-trigger, .at-btn, .ex-btn, .dj-btn, .fl-ver-btn
+  ) { min-height: 40px }
 
   /* Keep the work surface in reach on a phone. Preserve the status colours,
      secondary figures and controls when a summary wraps to a second row. */
@@ -179,6 +218,17 @@ html[data-fl-guest="standard"] {
     margin-block: 2px;
   }
   .fl-main :is([class$="kpi-sub"],[class$="kpi-hint"]) { line-height: 1.28; margin-block: 0 }
+}
+/* Only compact rows made of summary cards, leaving data entry grids alone.
+   Keep a single column on the narrowest phones for long quantities. */
+@media screen and (min-width: 350px) and (max-width: 600px) {
+  .fl-main :is(.fl-kpi-grid, .mi-kpi-strip, .fn-kpi-strip, .rt-grid-5, .bt-grid-5,
+    .dc-grid-5, .cm-grid-4, .cp-grid-4, .ex-kpi-grid, .rc-kpi-grid, .ob-kpi-grid):has(> [class*="-kpi"]:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    & > [class*="-kpi"] { padding: 9px 10px; min-width: 0; overflow-wrap: anywhere }
+    & > :nth-child(odd):last-child { grid-column: 1 / -1 }
+  }
 }
 @media (max-width: 420px) {
   .fl-main :is([class*="kpi-grid"],[class*="kpi-strip"],[class*="kpi-row"]) > :nth-child(odd):last-child {

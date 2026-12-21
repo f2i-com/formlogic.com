@@ -120,7 +120,7 @@ function SandboxViewer({ session, name, busy, reload, replace }: {
           className="min-h-0 w-full flex-1 border-0 bg-white"
         />
         {expanded && (
-          <div id={panelId} className="absolute inset-0 overflow-y-auto overscroll-contain scroll-pb-28 bg-white px-3 pt-4 dark:bg-slate-900">
+          <div id={panelId} className="absolute inset-0 overflow-y-auto overscroll-contain scroll-pb-20 bg-white px-3 pt-3 dark:bg-slate-900">
             <div className="mx-auto max-w-2xl">
               <CatalogueBrandPanel preview name={name} design={preview.design} disabled={busy} saved={current}
                 onSave={async brand => {
@@ -419,14 +419,14 @@ function SandboxFrame({
       ) : (
         <div className={cn(
           'flex flex-col items-center bg-slate-100/90 dark:bg-slate-950',
-          fullHeight ? 'min-h-72 flex-1 p-0' : 'p-3 sm:p-4'
+          fullHeight ? 'min-h-[min(15rem,50dvh)] flex-1' : 'sm:p-3'
         )}>
           <div
             className={cn(
               'overflow-hidden bg-white transition-all',
               fullHeight
                 ? 'h-full w-full'
-                : 'h-[540px] rounded-xl border border-slate-200 shadow-inner dark:border-slate-800',
+                : 'h-[clamp(19rem,78dvh,56rem)] sm:rounded-xl sm:border sm:border-slate-200 sm:shadow-inner dark:sm:border-slate-800',
               !fullHeight && (device === 'mobile' ? 'w-[390px] max-w-full' : 'w-full')
             )}
           >
@@ -440,7 +440,7 @@ function SandboxFrame({
             />
           </div>
           {!fullHeight && !compact && (
-            <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-3 pb-2.5 text-center text-xs text-slate-600 sm:p-0 dark:text-slate-400">
               <span>Your copy is private and temporary. Reset to start over.</span>
               {sourceProtected && <span>Source code stays on the server.</span>}
             </p>

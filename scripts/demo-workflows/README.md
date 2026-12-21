@@ -6,7 +6,7 @@ These checks launch the actual marketplace sandbox and run one core scenario in 
 
 Install the normal backend and UI dependencies and the Chromium browser for the UI's Playwright version. Use the release UI built with `VITE_API_URL=/api`, the prepared native runtime and a local installation of MySQL 8.4. Use the exact matching trusted application sources. The runner executes their `tests/browser-flow.mjs` code in Node.
 
-The two fixes to the external SoftN apps are staged as new versions. FL-052 waits for the selected request's detail and shortlist before opening a committee decision or action. FL-096 waits until both revisions belong to the selected label before comparing them. The script checks the published source archive against the reviewed schema inventory. It preserves the original packs, their databases, and all unrelated files.
+The three fixes to the external SoftN apps are staged as new versions. FL-052 waits for the selected request's detail and shortlist before opening a committee decision or action. FL-096 waits until both revisions belong to the selected label before comparing them. FL-195 opens its sample schedule when the guest viewer supplies its preview marker. Installed apps still open on their live schedule. The script checks the published source archive against the reviewed schema inventory. It preserves the original packs, their databases, and all unrelated files.
 
 From the repository root in PowerShell, set `$env:MYSQL_HOME` to the local MySQL installation directory. Use a fresh output directory for each build.
 
@@ -18,7 +18,7 @@ python scripts/demo-workflows/stage-fixes.py --projects $apps --staged $baseline
 if ($LASTEXITCODE) { throw "Staging failed" }
 $catalogue = Join-Path $build "catalogue"
 Copy-Item -LiteralPath $baseline -Destination $catalogue -Recurse
-foreach ($app in 'FL-052','FL-096') {
+foreach ($app in 'FL-052','FL-096','FL-195') {
     Copy-Item -Path "$build/staged/$app/pack/*" -Destination "$catalogue/$app/pack" -Force
 }
 node scripts/catalogue-appearance.mjs $catalogue --check
@@ -52,6 +52,16 @@ python scripts/demo-workflows/host.py --projects $apps --staged $catalogue --php
 Replace `all` with `1-150`, `151-250`, `bundled`, `local`, a comma-separated set of application numbers, or a list of slugs for targeted checks. The script creates its own data directory, credentials, databases and PHP workers bound only to loopback. It closes the workers and database before removing the temporary files. Use a local filesystem that supports hard links.
 
 Reports go to `.git/workspace/workflows/<label>` or `FLOW_REPORTS`. The default label is unique. Reusing `--label` resumes an interrupted run by skipping passed cases. Always use a fresh label after changing code, assets or test inputs. Failed cases include an error, the stage, a short screen excerpt and a screenshot where available. Raw reports are for local use.
+
+## Guest dashboard
+
+Use `--dashboard` to follow **Try live demo**, search for each app in **Explore apps** and launch its private copy from the dashboard. This also checks the modal width, return to the catalogue and the absence of page overflow. The worker reuses only its local demo cookies. Each case has a fresh browser context and guest copy.
+
+```powershell
+python scripts/demo-workflows/host.py --projects $apps --staged $catalogue --php-engine $engine --dashboard --screenshots --workers 3 local
+```
+
+With either entry point, `--screenshots` saves three JPEGs per screen size alongside the local results. They show the initial view, a custom palette and logo, and the outcome of the workflow after restoring the design. Use a new label when switching entry points to keep both sets of results.
 
 ## What the checks cover
 

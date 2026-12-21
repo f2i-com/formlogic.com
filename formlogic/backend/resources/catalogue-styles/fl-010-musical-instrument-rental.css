@@ -22,3 +22,4 @@ html {
 .mi-toolbar { background: #fff; padding: 14px; border-bottom: 2px solid #ad92cd; border-radius: 14px 14px 0 0 }
 .mi-actions .fl-btn { border-radius: 25px }
 .mi-kpi-val { font: 600 1.55rem var(--display) }
+.fl-main { --fl-warning: #99420b }

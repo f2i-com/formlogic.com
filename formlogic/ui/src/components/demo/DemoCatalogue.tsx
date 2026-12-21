@@ -166,7 +166,7 @@ export function DemoCatalogue() {
         <label className="relative col-span-full min-w-0 @min-[1020px]/catalogue:col-span-1">
           <Search className="pointer-events-none absolute top-3 left-3.5 size-5 text-slate-500" aria-hidden="true" />
           <input type="search" aria-label="Search apps" value={search} maxLength={150} placeholder="Search apps, e.g. hairdressing"
-            onChange={event => change('q', event.target.value)} className={cn(control, 'w-full pr-3 pl-10 placeholder:text-slate-500 dark:placeholder:text-slate-400')} />
+            onChange={event => change('q', event.target.value)} className={cn(control, 'w-full pr-3 pl-10 text-base placeholder:text-slate-500 sm:text-sm dark:placeholder:text-slate-400')} />
         </label>
         {!!(facets?.industries?.length || industry) && <Filter name="Industry" options={facets?.industries ?? []} value={industry} onChange={value => change('industry', value)} />}
         <Filter name="Category" options={facets?.categories ?? []} value={category} onChange={value => change('category', value)} />
@@ -214,16 +214,27 @@ export function DemoCatalogue() {
           Next <ChevronRight className="size-4" aria-hidden="true" />
         </button>
       </nav>}
-      <Modal isOpen={!!preview} title={preview?.name} onClose={() => setPreview(undefined)} size="window">
-        {preview && <div className="h-[min(68dvh,58rem)]">
-          <MarketplaceDemoFrame slug={preview.slug} name={preview.name} sourceProtected={preview.sourceVisibility === 'private'}
-            hasBackend={preview.pluginMeta?.hasBackend} backendRuntime={preview.pluginMeta?.backendRuntime}
-            renderMode={preview.pluginMeta?.renderMode} compact fullHeight autoLaunch />
-        </div>}
-        {preview && <div className="flex flex-wrap items-center justify-between gap-x-2 border-t border-slate-200 px-4 text-xs dark:border-slate-800">
-          <span className={secondary}>Temporary copy · Use sample data</span>
-          <Link className="inline-flex min-h-11 items-center font-medium text-primary-700 hover:underline dark:text-primary-300"
-            to={'/packs/' + encodeURIComponent(preview.slug)}>App details</Link>
+      <Modal isOpen={!!preview} ariaLabel={preview?.name ?? 'App preview'} onClose={() => setPreview(undefined)} size="preview" showCloseButton={false}>
+        {preview && <div className="grid h-full grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)] items-center gap-x-1">
+          <button type="button" aria-label="Close modal" onClick={() => setPreview(undefined)}
+            className="ml-1 inline-flex size-11 cursor-pointer items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 focus-visible:outline-2 dark:text-slate-300 dark:hover:bg-slate-800">
+            <X className="size-5" aria-hidden="true" />
+          </button>
+          <div className="py-2">
+            <h2 className="line-clamp-2 text-sm leading-tight font-semibold break-words text-slate-900 sm:text-base dark:text-white">{preview.name}</h2>
+            <p className={cn('mt-0.5 text-xs [@media(max-height:31rem)]:hidden', secondary)}>Temporary copy · Use sample data</p>
+          </div>
+          <div className="col-span-full row-start-2 h-full min-h-0 border-t border-slate-200 dark:border-slate-800">
+            <MarketplaceDemoFrame slug={preview.slug} name={preview.name} sourceProtected={preview.sourceVisibility === 'private'}
+              hasBackend={preview.pluginMeta?.hasBackend} backendRuntime={preview.pluginMeta?.backendRuntime}
+              renderMode={preview.pluginMeta?.renderMode} compact fullHeight autoLaunch />
+          </div>
+          {/* Keep a focusable control after the sandbox so Tab reaches the frame before the dialog wraps. */}
+          <Link aria-label="App details" to={'/packs/' + encodeURIComponent(preview.slug)}
+            className="col-start-3 row-start-1 mr-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs font-medium text-primary-700 hover:underline focus-visible:outline-2 sm:mr-2 sm:text-sm dark:text-primary-300">
+            <span className="hidden sm:inline">App details</span><span className="sm:hidden">Details</span>
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>}
       </Modal>
     </section>

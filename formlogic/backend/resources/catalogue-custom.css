@@ -299,3 +299,136 @@ html[data-fl-guest="custom"] #root :is(.field,[class$="-field"]) > label {
     font-size: 16px;
   }
 }
+
+/* Group a phone's navigation with its header. Only move tabs past a
+   read-only summary so that focusable controls stay in document order. */
+@media (max-width: 700px) {
+  html[data-fl-guest="custom"] #root :is(main, div):has(> [class*="kpi"] + nav):not(:has(> [class*="kpi"] :is(a, button, input, select, [role="button"], [tabindex]))) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  html[data-fl-guest="custom"] #root :is(main, div):has(> [class*="kpi"] + nav):not(:has(> [class*="kpi"] :is(a, button, input, select, [role="button"], [tabindex])))
+    > :is(:has(~ [class*="kpi"] + nav), [class*="kpi"] + nav) {
+    order: -1;
+  }
+  html[data-fl-guest="custom"] #root :is(nav, .nav-bar-inner, [class$="-nav-inner"], [class$="-tabs-inner"]) {
+    scroll-padding-inline: 8px;
+    overscroll-behavior-inline: contain;
+  }
+  html[data-fl-guest="custom"] #root :is(nav, .nav-bar-inner, [class$="-nav-inner"], [class$="-tabs-inner"]) > button {
+    flex-shrink: 0;
+    min-height: 44px;
+    line-height: 1.35;
+    scroll-margin-inline: 6px;
+  }
+  /* Keep the mark beside the title and three header actions on one row. */
+  html[data-fl-guest="custom"] #root header :is(.brand, [class$="-brand"]):has(> :is(.brand-mark, [class$="-brand-mark"], .cl-mark, .rm-logo) + div:last-child) {
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 10px;
+  }
+  html[data-fl-guest="custom"] #root header :is(.brand-mark, [class$="-brand-mark"], .cl-mark, .rm-logo) + div:last-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  html[data-fl-guest="custom"] #root header :is([class$="-header-actions"], [class$="-topbar-actions"]):has(> button:first-child + button + button:last-child) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+    align-items: stretch;
+  }
+  html[data-fl-guest="custom"] #root header :is([class$="-header-actions"], [class$="-topbar-actions"]):has(> button:first-child + button + button:last-child) > button {
+    padding: 5px;
+    min-height: 44px;
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  html[data-fl-guest="custom"] #root .fab-nav > .fab-actor-pill { flex-shrink: 0; align-self: center }
+
+  /* Fit the sample label and its single action alongside one another. */
+  html[data-fl-guest="custom"] #root :is(.demo-banner, [class*="-demo-banner"]):has(> :is(div, span):first-child + button:last-child, > div:first-child + div:last-child > button:only-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(90px, 29%);
+    align-items: center;
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  html[data-fl-guest="custom"] #root :is(.demo-banner, [class*="-demo-banner"]) > :is(div, span):first-child + button:last-child,
+  html[data-fl-guest="custom"] #root :is(.demo-banner, [class*="-demo-banner"]) > div:first-child + div:last-child > button:only-child {
+    min-width: 0;
+    width: 100%;
+    padding: 7px;
+    white-space: normal;
+    line-height: 1.25;
+    min-height: 42px;
+  }
+
+  html[data-fl-guest="custom"] #root button:is([class*="pill"], [class*="chip"], [class*="subtab"]):not(.nav-pill) {
+    min-height: 38px;
+    min-width: 38px;
+    line-height: 1.3;
+    font-size: max(.75rem, 12px);
+  }
+}
+
+/* Keep compact table and filter actions easy to select. */
+@media (min-width: 701px) {
+  html[data-fl-guest="custom"] #root button:is(.rm-btn-xs, .tc-btn-xs, .cp-link-btn, .sol-link-btn, .swm-btn.sm, .wd-btn.is-xs, .fl-stand-code-btn, .fl-chip, .tc-chip, .perm-pill) {
+    min-height: 30px;
+    min-width: 30px;
+  }
+}
+html[data-fl-guest="custom"] #root a[target="_blank"] {
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 5px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+html[data-fl-guest="custom"] #root button.point-pin { min-height: 26px; padding-inline: 6px; font-size: 11px; }
+html[data-fl-guest="custom"] #root .cg-route-chip > button,
+html[data-fl-guest="custom"] #root .qr-lane-link { min-height: 34px }
+html[data-fl-guest="custom"] #root .doc-chip > button {
+  min-height: 32px;
+  min-width: 32px;
+  flex-shrink: 0;
+}
+
+/* Fade the edge when more tabs can scroll into view. Show the whole
+   focus ring on keyboard navigation. Other browsers keep native scrolling. */
+@supports (animation-timeline: scroll(self inline)) {
+  @keyframes catalogue-tabs {
+    0% { mask-image: linear-gradient(to left, transparent, black 18px); }
+    1%, 99% { mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent); }
+    100% { mask-image: linear-gradient(to right, transparent, black 18px); }
+  }
+  html[data-fl-guest="custom"] #root :is(nav, .nav-bar-inner, [class$="-nav-inner"], [class$="-tabs-inner"]):has(> button):not(:focus-within) {
+    animation: catalogue-tabs auto linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+/* Responsive action tables already scroll within their cards. Preserve
+   the width of the longest word on buttons instead of splitting labels. */
+html[data-fl-guest="custom"] #root :is(.table-wrap, .table-scroll, [class$="-table-wrap"], [class$="-table-scroll"]) td button:is(.btn, [class*="-btn"]) {
+  min-width: min-content;
+  overflow-wrap: normal;
+}
+html[data-fl-guest="custom"] #root :is(.task-row, .stg-piece-top, .bk-slip-line) > button {
+  flex-shrink: 0;
+}
+html[data-fl-guest="custom"] #root .vic-tabs .vic-tab-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+html[data-fl-guest="custom"] #root .bk-matrix-top { flex-wrap: wrap }
+@media (max-width: 700px) {
+  html[data-fl-guest="custom"] #root .dt-booking-strip .dt-booking-chip,
+  html[data-fl-guest="custom"] #root .cw-booking-top,
+  html[data-fl-guest="custom"] #root .au-lot-card > :first-child { flex-wrap: wrap }
+}

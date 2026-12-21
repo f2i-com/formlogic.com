@@ -23,3 +23,4 @@ html {
 .fl-monitor-grid .fl-card { border-top: 4px solid #678563 }
 .fl-card-head { border-bottom: 1px solid #c8d3b9; padding-bottom: 12px }
 .fl-kpi-val { font-family: var(--display) }
+.fl-pill:is(.is-active, .is-completed, .is-recorded) { color: #126b36 }

@@ -31,10 +31,23 @@ async function fixtures(page: Page) {
       return route.fulfill({ json: {
         slug: barber.slug, token: 'fixture', expiresAt: new Date(Date.now() + 3600000).toISOString(),
         framePath: '/api/packs/catalog/' + barber.slug + '/demo/frame/fixture/', renderMode: 'sandbox_web',
+        catalogueDesign: {
+          slug: barber.slug, primary: '#243959', secondary: '#bad2ee',
+          choices: [{ name: 'Coastal', primary: '#076582', secondary: '#8cdeec' }],
+        },
       } });
     }
     if (pathname.endsWith('/demo/frame/fixture/')) {
-      return route.fulfill({ contentType: 'text/html', body: '<button>Book a haircut</button>' });
+      return route.fulfill({ contentType: 'text/html', body: `<button>Book a haircut</button>
+        <script>
+          const channel = new MessageChannel();
+          channel.port1.onmessage = ({data}) => {
+            document.body.dataset.colour = data.colours?.primary || '';
+            document.body.dataset.logo = data.logo ? 'custom' : '';
+            channel.port1.postMessage(data.id);
+          };
+          parent.postMessage('fl-demo:design', '*', [channel.port2]);
+        </script>` });
     }
     if (pathname === '/api/auth/me') return route.fulfill({ json: { user: {
       id: 'guest', email: 'demo@example.test', name: 'Demo', isDemo: true,
@@ -94,9 +107,29 @@ for (const width of [320, 390, 1440]) {
     await expect(page.locator('iframe')).toHaveCount(0);
     await launch.click();
     const dialog = page.getByRole('dialog', { name: barber.name });
-    await expect(dialog.frameLocator('iframe').getByText('Book a haircut')).toBeVisible();
+    const sandbox = dialog.frameLocator('iframe');
+    await expect(sandbox.getByText('Book a haircut')).toBeVisible();
     await expect(dialog.locator('iframe')).toHaveAttribute('sandbox', 'allow-scripts allow-forms');
     await expect(dialog.getByRole('button', { name: 'Close modal' })).toBeInViewport();
+    const toggle = dialog.getByRole('button', { name: 'Try colours and logo' });
+    await expect(toggle).toBeVisible();
+    const frame = dialog.locator('iframe');
+    await expect.poll(async () => (await frame.boundingBox())?.width).toBeGreaterThanOrEqual(width < 640 ? width - 1 : width - 40);
+    await expect.poll(async () => (await frame.boundingBox())?.height).toBeGreaterThan(680);
+    await expect(frame).toBeInViewport({ ratio: 0.99 });
+    await toggle.click();
+    await dialog.getByRole('button', { name: 'Coastal' }).click();
+    await dialog.getByRole('button', { name: 'Store', exact: true }).click();
+    const apply = dialog.getByRole('button', { name: 'Apply preview' });
+    const restore = dialog.getByRole('button', { name: 'Restore original design' });
+    await expect(apply).toBeEnabled();
+    await expect(apply).toBeInViewport();
+    await expect(restore).toBeInViewport();
+    expect(Math.abs((await apply.boundingBox())!.y - (await restore.boundingBox())!.y)).toBeLessThan(12);
+    await apply.click();
+    await expect(sandbox.locator('body')).toHaveAttribute('data-colour', '#076582');
+    await expect(sandbox.locator('body')).toHaveAttribute('data-logo', 'custom');
+    await expect(toggle).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);
     await expect(launch).toBeFocused();

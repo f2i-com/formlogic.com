@@ -21,4 +21,7 @@
 .rb-stepper .rb-stepper__bars { gap: 4px; }
 .rb-stepper .rb-stepper__labels { font-weight: 600; }
 .rb-ticket .rb-cond-tag { border-radius: 4px; line-height: 1.5; }
+.rb-stepper .rb-stepper__lbl { color: #445e72; }
+.rb-stepper .rb-stepper__lbl.is-now, .rb-serial-chip__lbl { color: var(--guest-ink); }
+.rb-priority-express { background: #b82832; }
 @media (max-width: 640px) { .rb-filter-bar .rb-filter-bar__row { gap: 5px; } }

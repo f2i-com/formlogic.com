@@ -72,3 +72,10 @@ html:not([data-fl-brand]) .cl-tabs .cl-tab:is(.active,.is-active,.wr-tab-active,
   html[data-fl-app] .cl-tabs { display: flex; flex-flow: row nowrap; justify-content: flex-start; overflow-x: auto; gap: 5px; scroll-padding-inline: 8px; overscroll-behavior-x: contain; }
   html[data-fl-app] .cl-tabs .cl-tab { flex: 0 0 auto; min-width: 0; min-height: 44px; max-width: 84%; white-space: normal; padding-inline: 12px; font-size: 13px; }
 }
+
+@media (max-width: 700px) {
+  html[data-fl-app="fl-040-freight-damage-claims"] #root .cl-header .cl-header-actions:has(> button:first-child + button + button:last-child) {
+    grid-template-columns: 1.45fr 1fr .85fr;
+  }
+}
+html[data-fl-app="fl-040-freight-damage-claims"] #root table.cl-table button.cl-btn[data-replace-sku] { min-width: 138px }

@@ -19,10 +19,21 @@ module.exports = async function early({page,frame,slug,width,folder,assert}) {
     lines.splice(start,last-start+1);
     if (fresh.includes(id)) {
       const clear = frame.getByRole('button',{name:/^(Reset|Clear) Demo Data$/i}).first();
-      await clear.click({timeout:4000});
+      // Dashboard polling can keep the parent page busy. Wait for this
+      // app's reset and the resulting bootstrap, even on a fast response.
+      let resetSeen = false;
+      const [reload] = await Promise.all([
+        page.waitForResponse(response => {
+          if (response.frame() !== frame || !response.url().endsWith('/demo/request')) return false;
+          const {method, path} = response.request().postDataJSON();
+          if (method === 'POST' && path === '/api/demo/reset' && response.ok()) resetSeen = true;
+          return resetSeen && method === 'GET' && path === '/api/bootstrap';
+        },{timeout:15000}),
+        clear.click({timeout:4000}),
+      ]);
+      assert(reload.ok(), 'Could not reload after clearing demo data');
+      await reload.finished();
       await clear.waitFor({state:'hidden',timeout:4500});
-      // The reset triggers a background bootstrap. Let it finish before editing.
-      await page.waitForLoadState('networkidle',{timeout:10000});
     }
   }
   // A seeded workspace can sort a different record first. Select the exact

@@ -21,4 +21,5 @@
 .pm-table-body { padding: 13px; }
 .pm-arrival-card { border-radius: 8px; box-shadow: none; }
 .pm-arrival-note { font-style: italic; font-size: 13px; }
+.pm-pulse-chip > span { opacity: 1 !important; }
 @media (min-width: 1340px) { .pm-floor-split { grid-template-columns: minmax(0, 1fr) 305px; } }

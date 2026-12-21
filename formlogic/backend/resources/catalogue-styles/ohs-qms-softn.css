@@ -20,6 +20,8 @@
 .ohs-masthead .ohs-masthead__eyebrow--ok { color: #065f46; background: #dcfce7; border-color: #86efac; }
 .rm-wrap .rm-grid { gap: 6px; padding: 8px; background: #fcfcfd; border-radius: 6px; }
 .rm-grid .rm-cell { border-radius: 5px; box-shadow: none; }
+.rm-grid .rm-cell__score { opacity: 1; }
+.rm-grid :is(.rm-heat-6, .rm-heat-7) .rm-cell__score { color: #281610; }
 .rm-wrap .rm-legend { padding-top: 10px; border-top: 1px solid var(--guest-line); }
 .ohs-rail-item { padding-block: 14px; }
 .ohs-rail-item--red { background: #fff6f3; }

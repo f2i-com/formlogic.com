@@ -22,3 +22,4 @@
 .bay-progress .bay-progress__seg { height: 8px; border-radius: 2px; }
 .bay-card__complaint { line-height: 1.5; font-size: 13.5px; }
 .mw-rail-item .rego-plate { transform: none; }
+.veh-header__dot { color: var(--k-muted); }

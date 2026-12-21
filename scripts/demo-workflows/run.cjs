@@ -6,6 +6,8 @@ const path = require('node:path');
 const { chromium, expect } = require('node:module').createRequire(path.resolve(__dirname, '../../formlogic/ui/package.json'))('@playwright/test');
 const designs = require('../../formlogic/backend/resources/catalogue-palettes.json');
 const [label, workers, group, sizes = '1440,390'] = process.argv.slice(2);
+const dashboard = process.argv.includes('--dashboard');
+const screenshots = process.argv.includes('--screenshots');
 assert(/^[\w-]+$/.test(label) && workers && group, 'run.cjs <label> <localhost ports> <all|1-150|151-250|bundled|local|slugs> [1440,390]');
 const out = path.resolve(process.env.FLOW_REPORTS || '.git/workspace/workflows', label);
 fs.mkdirSync(out, {recursive:true});
@@ -73,18 +75,27 @@ async function branding(page, frame, row) {
 
 async function run(browser, port) {
   const base = 'http://127.0.0.1:' + port;
+  // Reuse only this disposable worker's guest sign-in, never its app storage.
+  let guestCookies;
   let last = 0;
   while (cases.length && !fs.existsSync(path.join(out, 'stop'))) {
     const item = cases.shift();
     const {slug, width} = item;
-    const row = {...item, actions:[], issues:[]};
+    const row = {...item, entry:dashboard?'dashboard':'listing', actions:[], issues:[]};
     const id = slug+'-'+width;
     const file = path.join(out, id+'.json');
-    if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file)).ok) continue;
+    if (fs.existsSync(file)) {
+      const prior = JSON.parse(fs.readFileSync(file));
+      if (prior.ok && (prior.entry ?? 'listing') === row.entry &&
+        (!screenshots || fs.existsSync(path.join(out,id+'-checked.jpg')))) continue;
+    }
     await delay(Math.max(0, last+4150-Date.now()));
     last = Date.now();
     const page = await browser.newPage({viewport:{width,height: width > 600 ? 960 : 844},hasTouch:width < 600,
       reducedMotion:'reduce',serviceWorkers:'block'});
+    const capture = async (suffix = '') => {
+      if (screenshots) await page.screenshot({path:path.join(out,id+suffix+'.jpg'),quality:86,animations:'disabled'});
+    };
     page.setDefaultTimeout(12500);
     page.on('pageerror', e => row.issues.push(clean(e.message)));
     page.on('dialog', d => d.accept());
@@ -117,20 +128,50 @@ async function run(browser, port) {
     let frame;
     try {
       row.stage = 'launch';
-      await page.goto(base+'/packs/'+slug,{waitUntil:'domcontentloaded',timeout:30000});
-      await page.getByRole('button',{name:'Launch Live Sandbox'}).first().click();
+      if (dashboard) {
+        if (!guestCookies) {
+          await page.goto(base+'/login',{waitUntil:'domcontentloaded'});
+          await page.getByRole('link',{name:'Try live demo'}).first().click();
+          await page.waitForURL(base+'/dashboard',{timeout:30000});
+          guestCookies = await page.context().cookies(base);
+        } else {
+          await page.context().addCookies(guestCookies);
+        }
+        await page.goto(base+'/dashboard?q='+encodeURIComponent(slug),{waitUntil:'domcontentloaded'});
+        const card = page.getByRole('region',{name:'Explore apps'}).locator('article')
+          .filter({has:page.locator('a[href="/packs/'+slug+'"]')});
+        await card.getByRole('button',{name:/^Try /}).click({timeout:30000});
+      } else {
+        await page.goto(base+'/packs/'+slug,{waitUntil:'domcontentloaded',timeout:30000});
+        await page.getByRole('button',{name:'Launch Live Sandbox'}).first().click();
+      }
       await page.getByRole('button',{name:'Try colours and logo'}).first().waitFor({timeout:30000});
       const el = await page.locator('iframe[src*="/demo/frame/"]').first().elementHandle();
       frame = await el.contentFrame();
       await frame.waitForFunction(() => document.body.innerText.trim().length > 75 && document.readyState === 'complete',null,{timeout:20000});
       await expect(frame.locator('html')).toHaveAttribute('data-fl-app',slug);
-      row.frameWidth = await frame.evaluate(() => innerWidth);
       // A text-heavy loading screen can meet the initial readiness condition.
       // Wait for the app shell before measuring, including the real logo slot.
       await frame.locator('header, .fl-topbar, .tk-topbar, .tk-door, .tk-brand, .tk-rail').filter({visible:true}).first().waitFor({timeout:20000});
+      if (dashboard) {
+        // The viewer can finish loading the document before the window
+        // animation and stylesheet finish sizing the iframe.
+        await frame.waitForFunction(w => innerHeight > 200 && innerWidth >= Math.min(w * 0.9, 1680), width);
+        const bounds = await el.boundingBox();
+        assert(bounds && bounds.x >= -1 && bounds.x + bounds.width <= width + 1, 'Viewer extends beyond screen');
+        if (width <= 600) assert(bounds.width >= width - 1, 'Phone viewer should use the full width');
+        row.frameHeight = Math.round(bounds.height);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Dashboard overflow');
+      }
+      await frame.waitForFunction(() => !document.querySelector('.k-skeleton'));
+      assert.equal(await page.getByText('The sample could not be fully loaded.', {exact:false}).count(), 0,
+        'The sandbox reported incomplete sample data');
       row.original = await frame.evaluate(require('./layout.cjs'));
+      row.frameWidth = row.original.width;
+      await capture();
       row.stage = 'branding';
       const restore = await branding(page,frame,row);
+      await capture('-custom');
       row.stage = 'workflow';
       const number = Number(/^fl-(\d+)/.exec(slug)?.[1]);
       const family = number ? number <= 150 ? 'early' : 'late' : local.includes(slug) ? 'local' : 'bundled';
@@ -142,12 +183,18 @@ async function run(browser, port) {
       row.stage = 'restore';
       await restore();
       row.final = await frame.evaluate(require('./layout.cjs'));
+      await capture('-checked');
       assert.equal(loads,1,'Unexpected viewer reload');
       for (const view of [row.original,row.applied,row.final]) {
         assert.deepEqual(view.serif, [], 'Serif type detected: '+view.serif);
         assert(view.overflow <= 1, 'Horizontal overflow: '+view.overflow);
       }
       assert.equal(row.session,201);
+      if (dashboard) {
+        await page.getByRole('button',{name:'Close modal'}).click();
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+        await expect(page.getByRole('region',{name:'Explore apps'})).toBeVisible();
+      }
       assert.deepEqual(row.issues,[]);
       row.ok = true;
       row.stage = 'complete';

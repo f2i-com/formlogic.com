@@ -83,3 +83,5 @@ html:not([data-fl-brand]) #root button.cm-btn-amber:not(:disabled):hover { backg
   html[data-fl-app] .cm-header-actions { display: flex; flex-flow: row nowrap; justify-content: flex-start; gap: 6px; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-block: 3px; }
   html[data-fl-app] .cm-header-actions button { flex: 0 0 auto; min-height: 42px; padding-inline: 12px; }
 }
+
+html[data-fl-app="fl-164-workplace-competency-matrix"] #root .cm-matrix-cell { min-width: 124px }

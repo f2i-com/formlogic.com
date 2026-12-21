@@ -29,3 +29,4 @@
   .sl-split { grid-template-columns: minmax(0, 1fr) minmax(290px, 27%); }
   .sl-chairs { gap: 16px; }
 }
+.sl-chair__avatar { background: linear-gradient(135deg, #862443, #a05c35); }
