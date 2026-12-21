@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace FormLogic\Tests\Integration;
 
+use FormLogic\Tests\Suites\SuiteConsentFixture;
+
 use FormLogic\Services\AppUserService;
 use FormLogic\Services\Workspace\{AuthorityLookup,MiningContract,WorkspaceService};
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -192,9 +194,16 @@ final class AuthorityLookupTest extends TestCase
         if ($recipe==='C071') $this->denied('exact_code_required',fn()=>$preview(['target'=>'wrong']));
         $activate=$input+['operation'=>'activate','enrol'=>true,'confirmedSite'=>true,'confirm'=>$preview()['digest']];
         $this->denied('stale_preview',fn()=>$links->run($s,$this->user,['confirm'=>'bad']+$activate));
-        $link=$links->run($s,$this->user,$activate);
+        $proof=null;
+        if ($recipe==='C041' && SuiteConsentFixture::requested()) {
+            $proof=new SuiteConsentFixture($this->mysql,$this->native,$this->pack,$this->user,$this->tmp,$s,$input+['confirmedSite'=>true]);
+            $link=$proof->activate($preview()['reviewFields']);
+        } else {
+            $link=$links->run($s,$this->user,$activate);
+        }
         $request=['link'=>$link['id'],'revision'=>$link['revision']];
         $read=fn(string $app)=>$links->run($app,$this->user,$request+['operation'=>'inspect'])['state'];
+        $proof?->verify($link,fn()=>$read($d));
         self::assertTrue($read($s)['destinationOnly']);
         $state=$read($d);
         self::assertSame($state,$read($d));

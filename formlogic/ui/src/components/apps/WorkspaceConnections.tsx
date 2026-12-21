@@ -16,7 +16,8 @@ import { softnWorkspacePath } from '../../lib/hostedAppPaths';
 import { api } from '../../lib/api';
 import { measurePilot } from '../../lib/pilotMetrics';
 import { reconciliation, reportCsv, tonnes } from './workspaceModel';
-import type { Choice, Connection, Inspection, Overview, Page, Preview, ReconciliationPage, ReportRow } from './workspaceModel';
+import type { SuiteDecision } from '../../lib/suites';
+import type { Choice, Connection, Inspection, Installation, Overview, Page, Preview, Recipe, ReconciliationPage, ReportRow } from './workspaceModel';
 
 const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-800 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2';
 const action = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700';
@@ -173,6 +174,13 @@ function Picker({app, business, recipe, instance, name, onChange, value, load}: 
   </div>;
 }
 
+// Keep in sync with WorkspaceService::matchesReceiver. The newer depot still
+// supports register lookups. Earlier depots cannot receive kit reservations.
+function acceptsReceiver(key:string, contract:Recipe, item:Installation) {
+  return item.type===contract.destination || (key==='C001' && contract.source==='register' &&
+    contract.destination==='hire' && item.type==='kitHire' && item.version==='1.1.1');
+}
+
 function SuitePlan({app,overview,choose}:{app:string;overview:Overview;choose:(recipe:string)=>void}) {
   const current=overview.instances.find(i=>i.id===app);
   return <details className={panel}>
@@ -183,8 +191,8 @@ function SuitePlan({app,overview,choose}:{app:string;overview:Overview;choose:(r
         const available=overview.instances.filter(i=>!i.unavailable && i.site===current?.site
           && (!i.business || !current?.business || i.business===current.business));
         const sources=available.filter(i=>i.type===recipe.source);
-        const targets=available.filter(i=>i.type===recipe.destination);
-        if (!sources.length || !targets.length || ![recipe.source,recipe.destination].includes(current?.type??'')) return null;
+        const targets=available.filter(i=>acceptsReceiver(key,recipe,i));
+        if (!sources.length || !targets.length || ![...sources,...targets].some(i=>i.id===app)) return null;
         const active=overview.links.filter(i=>i.recipe===key && ['read','commands'].includes(i.status)).length;
         return <li className="space-y-1" key={key}>
           <p className="font-medium">{overview.recipes[key]?.title??labels[key]}</p>
@@ -243,15 +251,42 @@ function expiredGrant(timestamp:number) {
   return !Number.isSafeInteger(timestamp) || timestamp*1000<=Date.now();
 }
 
-function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()=>void}) {
+const lookupMatch: Record<string, string> = {
+  C121: 'I matched an active cup return kiosk to a pitch at the same event and zone. No opening hours or money are exchanged.',
+  C229: 'I matched one scheduled bowling fixture to the local home or away fixture at the same time. Venue details stay local.',
+  C138: 'I matched the label, product and variant to this planned run.',
+  C142: 'I matched this gauge to the local manufacturing operation.',
+  C358: 'I matched this direct input lot and exact unit to the receiving stock item.',
+  C315: 'I verified these two approved drawing copies are the same issued revision.',
+  C345: 'I matched this pack and grind to the receiving item in grams.',
+  C363: 'I matched this saleable batch and variety to the receiving stock item in individual plants.',
+  C180: 'I verified the source species and receiving variety correspond and measure demand in stems.',
+};
+
+interface SuiteBinding {
+  reviewOnly?: boolean;
+  installationId: string;
+  revision: number;
+  routeId: string;
+  recipe: string;
+  businessId: string;
+  destinationId: string;
+  requires?: string | null;
+  stage?: (decision: SuiteDecision, mapping: string) => void;
+}
+
+export function Wizard({app,overview,onDone,binding}: {
+  app:string; overview:Overview; onDone:()=>void; binding?:SuiteBinding;
+}) {
   const source=overview.instances.find(i=>i.id===app);
-  const recipes=Object.entries(overview.recipes).filter(([,r])=>r.source===source?.type
-    && overview.instances.some(i=>i.type===r.destination && !i.unavailable && i.site===source.site
+  const recipes=Object.entries(overview.recipes).filter(([key,r])=>r.source===source?.type
+    && overview.instances.some(i=>acceptsReceiver(key,r,i) && !i.unavailable && i.site===source.site
       && (!source.business || !i.business || i.business===source.business)));
   const [business,setBusiness]=useState(source?.business || '');
   const [company,setCompany]=useState('');
-  const [recipe,setRecipe]=useState(recipes[0]?.[0] ?? '');
-  const [destination,setDestination]=useState('');
+  const [recipe,setRecipe]=useState(binding?.recipe ?? recipes[0]?.[0] ?? '');
+  const [destination,setDestination]=useState(binding?.destinationId ?? '');
+  const [stockPair,setStockPair]=useState(false);
   const [reference,setReference]=useState('');
   const [target,setTarget]=useState('');
   const [holding,setHolding]=useState('');
@@ -272,6 +307,15 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
   const mediaDeadline=['C254','C256','C261','C428'].includes(recipe);
   const needsSchedule=recipe==='C085'||recipe==='C228'||mediaDeadline;
   const [checkPeriodConfirmed,setCheckPeriodConfirmed]=useState(false);
+  const [confirmedHandoff,setConfirmedHandoff]=useState(false);
+  const [confirmedDuty,setConfirmedDuty]=useState(false);
+  const duty=['C224','C227','C230','C236','C237','C405','C409'].includes(recipe);
+  const [limitedConsent,setLimitedConsent]=useState(false);
+  const inbox=binding?.reviewOnly===true;
+  const projectOnly=binding?.requires==='projectOnly';
+  const limited=inbox || projectOnly;
+  const lookupPeriod=['C138','C142','C358','C345','C363'].includes(recipe);
+  const needsZone=['C002','C303','C121','C229','C138','C315','C345','C358','C180'].includes(recipe);
   const [roadRequest,setRoadRequest]=useState(false);
   const [ticketSubjectConfirmed,setTicketSubjectConfirmed]=useState(false);
   const [hardwareConfirmed,setHardwareConfirmed]=useState(false);
@@ -281,7 +325,7 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
   const reminder=recipe==='C312'||recipe==='C385';
   const [avSessions,setAvSessions]=useState(false);
   const [hallSessions,setHallSessions]=useState(false);
-  const clearSubject=()=>{setFactoryMatch(false);setConfirmedService(false);setMaterialMatch(false);setPriority('');setScheduledFor('');setAvSessions(false);setHallSessions(false);setConfirmedGate(false);setTicketSubjectConfirmed(false);setHardwareConfirmed(false);};
+  const clearSubject=()=>{setCheckPeriodConfirmed(false);setConfirmedHandoff(false);setConfirmedDuty(false);setLimitedConsent(false);setFactoryMatch(false);setConfirmedService(false);setMaterialMatch(false);setPriority('');setScheduledFor('');setAvSessions(false);setHallSessions(false);setConfirmedGate(false);setTicketSubjectConfirmed(false);setHardwareConfirmed(false);};
   const [assessment,setAssessment]=useState(false);
   const [completionEvidence,setCompletionEvidence]=useState(false);
   const clearScope=()=>{clearSubject();setAssessment(false);setCompletionEvidence(false);setRoadRequest(false);setRequired(false);setOptional(false);setExpiry('');setConfirmedSite(false);setZone('');setCheckPeriodConfirmed(false);};
@@ -290,21 +334,30 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
   const form=useRef<HTMLFormElement>(null);
   const review=useRef<HTMLHeadingElement>(null);
   const def=overview.recipes[recipe];
-  const candidates=overview.instances.filter(i=>i.type===def?.destination && !i.unavailable && i.site===source?.site
+  const candidates=overview.instances.filter(i=>def && acceptsReceiver(recipe,def,i) && !i.unavailable && i.site===source?.site
     && (!i.business || i.business===business));
   const optional=overview.optionalFields?.[recipe]??[];
   const selection={fields:required?def.fields.filter(f=>includeOptional||!optional.includes(f)):[],targetFields:required?def.targetFields.filter(f=>includeOptional||!optional.includes(f)):[]};
   const expiresAt=expiry?Math.floor(new Date(expiry).getTime()/1000):null;
   const stock=recipe==='stockpile';
+  const dependsOnReference=duty || ['C002','C005','C303'].includes(recipe);
+  const expiryRequired=!!binding || !!(recipe==='C062'||recipe==='C362'||recipe==='C209'||def?.desk||def?.ticket||def?.factoryLookup||def?.hireReview);
+  const declinedAction=binding ? 'Required for this suite operation.' : 'Leave unchecked for review only.';
   const reset=()=>{setPreview(undefined);setError('');setConsent(false);};
   const data={business,recipe,destination,reference,target,holding,delegate,role,selection,expiresAt,
+    ...(inbox && limitedConsent ? {reviewOnly:true}:{}),
+    ...(projectOnly && limitedConsent ? {projectOnly:true}:{}),
+    ...(binding && stock && stockPair ? {stockPair}:{}),
     ...(recipe==='rebuild' && assessment?{assessment}:{}),
     ...(recipe==='C157' && completionEvidence?{completionEvidence}:{}),
     ...(recipe==='road' && roadRequest?{roadRequest}:{}),
     ...(def?.ticket?{ticketSubjectConfirmed,hardwareConfirmed}:{}),
     ...(recipe==='C062'?{confirmedGate,zone}:{}), ...(def?.factoryLookup?{factoryMatch}:{}),
     ...(reminder?{confirmedService}:{}),
-    ...(recipe==='C089'||def?.desk||def?.calendar||def?.hireReview?{zone}:{}), ...(recipe==='C362'?{checkPeriodConfirmed}:{}),
+    ...(recipe==='C089'||def?.desk||def?.calendar||def?.hireReview||needsZone?{zone}:{}),
+    ...(recipe==='C362'||recipe==='C002'||lookupPeriod?{checkPeriodConfirmed}:{}),
+    ...(recipe==='C303'?{confirmedHandoff}:{}),
+    ...(duty?{confirmedDuty}:{}),
     ...(needsMatch?{materialMatch}:{}), ...(needsSchedule?{scheduledFor}:{}), ...(recipe==='C337'?{priority}:{}),
     ...(def?.avSessions && avSessions ? {avSessions}:{}),
     ...(def?.hallSessions && hallSessions ? {hallSessions}:{}),
@@ -313,8 +366,12 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
   function changeRecipe(value:string) {
     reset();clearScope();setRecipe(value);setDelegate('');setRole('read');setDestination('');setTarget('');setReference('');setHolding('');
   }
-  const suite=<SuitePlan app={app} overview={overview} choose={changeRecipe}/>;
+  const suite=!binding && <SuitePlan app={app} overview={overview} choose={changeRecipe}/>;
   if (!source || !def) return <><p className={muted}>Choose a compatible source at this site to set up a link. You can still review existing connections here.</p>{source && suite}</>;
+  if (binding && (!overview.owner || source.business!==binding.businessId ||
+    !recipes.some(([key])=>key===recipe) || !candidates.some(i=>i.id===destination && i.business===business))) {
+    return <p role="alert">Access required. Check both apps belong to this business and site.</p>;
+  }
   if (source.unavailable) return <p role="alert">{message(source.unavailable)}</p>;
 
   async function addBusiness() {
@@ -326,11 +383,23 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
     if (![...overview.businesses,...extra].some(i=>i.id===item.id)) setExtra([...extra,item]);
     clearScope();setDestination('');setTarget('');setHolding('');setBusiness(item.id);setCompany('');reset();
   }
+  const needsConfirmation=(limited && !limitedConsent) || ((lookupPeriod || recipe==='C002') && !checkPeriodConfirmed)
+    || (recipe==='C303' && !confirmedHandoff) || (duty && !confirmedDuty);
   async function submit() {
-    if (!required || !form.current?.reportValidity()) return;
+    if (busy || !required || (preview && !consent) || needsConfirmation || !form.current?.reportValidity()) return;
     if (expiresAt!=null && expiredGrant(expiresAt)) {reset();setError(message('grant_expired'));return;}
     setBusy(true);setError('');
-    if (!preview) {
+    if (binding) {
+      const response=await api.suiteReview(binding.installationId,[{
+        ...data,routeId:binding.routeId,revision:binding.revision,
+        ...(preview ? {operation:'activate',confirm:preview.digest,enrol:true} : {operation:'preview'}),
+      }]);
+      const result=response.data?.results[0];
+      if (!result?.success) {reset();setError(message(result?.code || response.code));}
+      else if (preview) onDone();
+      else if (result.preview) setPreview(result.preview);
+      else setError(message());
+    } else if (!preview) {
       const result=await api.workspace<Preview>(app,{...data,operation:'preview'});
       if (result.data) setPreview(result.data);
       else setError(message(result.code));
@@ -343,10 +412,10 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
   }
 
   return <form ref={form} onSubmit={e=>{e.preventDefault();void submit();}} className="mt-4 space-y-4">
-    <div className={muted}>Connect one pair or plan the suite. Customer details, pricing and unrelated records stay private.</div>
+    {!binding && <div className={muted}>Connect one pair or plan the suite. Customer details, pricing and unrelated records stay private.</div>}
     {!busy && suite}
     <fieldset disabled={busy} onChange={reset} className="grid min-w-0 gap-4 sm:grid-cols-2">
-      <legend className="mb-2 font-medium">1. Choose a business and two installed apps</legend>
+      <legend className="mb-2 font-medium">{binding ? '1. Check the business and installed apps' : '1. Choose a business and two installed apps'}</legend>
       <label>Business<select className={control} value={business} onChange={e=>{clearScope();setDestination('');setTarget('');setHolding('');setBusiness(e.target.value);}} required disabled={!!source.business}>
         <option value="">Choose or create a business</option>
         {[...overview.businesses,...extra].map(i=><option key={i.id} value={i.id}>{i.label}</option>)}
@@ -354,10 +423,10 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
       {!source.business && <div className="flex items-end gap-2"><label className="min-w-0 grow">New business<input className={control} maxLength={100} value={company} onChange={e=>setCompany(e.target.value)}/></label>
         <button className={action} type="button" disabled={!company.trim()} onClick={()=>void addBusiness()}>Create</button></div>}
       <div className={muted+' sm:col-span-2'}><strong>{source.name}</strong> · {source.site} · v{source.version} · You own this primary database · {source.installation}</div>
-      <label>Workflow<select className={control} value={recipe} onChange={e=>changeRecipe(e.target.value)}>
+      <label>Workflow<select className={control} value={recipe} disabled={!!binding} onChange={e=>changeRecipe(e.target.value)}>
         {recipes.map(([key])=><option key={key} value={key}>{overview.recipes[key]?.title??labels[key]}</option>)}
       </select></label>
-      <label>Receiving app<select className={control} required value={destination} disabled={!business} onChange={e=>{clearScope();setDestination(e.target.value);setTarget('');setHolding('');}}>
+      <label>Receiving app<select className={control} required value={destination} disabled={!!binding || !business} onChange={e=>{clearScope();setDestination(e.target.value);setTarget('');setHolding('');}}>
         <option value="">Choose an installation</option>
         {candidates.map(i=><option key={i.id} value={i.id}>{i.name} · {i.site} · v{i.version} · {i.installation}</option>)}
       </select></label>
@@ -370,14 +439,22 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
           <span>I confirm both installations cover one site, <strong>{source.site}</strong>. I checked the site in both apps.</span>
         </label>}
         <Picker key={recipe+business+destination+'-source'} business={business} recipe={recipe} app={app} instance={app} name={def.sourceLabel??lookupLabels[recipe]?.[0]??(recipe==='C157'?'Completed rebuild':def.lookup?(def.source==='register'?'Register asset':recipe==='C160'?'Road section':'Plant record'):stock?'Product':'Outstanding shift action')} value={reference}
-          onChange={id=>{setReference(id);clearSubject();if(recipe==='C005')setTarget('');}}/>
-        {recipe==='C005' && !reference ? <p className={muted}>Choose a ready load to check its matching consignment.</p>
-          : <Picker key={recipe+business+destination+(recipe==='C005'?reference:'')} load={recipe==='C005'?reference:undefined}
+          onChange={id=>{setReference(id);clearSubject();if(dependsOnReference)setTarget('');}}/>
+        {dependsOnReference && !reference ? <p className={muted}>{duty
+          ? 'Choose an event to check matching duties and shift times.' : recipe==='C002'
+          ? 'Choose a damaged return to check its matching machine.' : recipe==='C005'
+          ? 'Choose a ready load to check its matching consignment.'
+          : 'Choose an issued line to check its matching courier stop.'}</p>
+          : <Picker key={recipe+business+destination+(dependsOnReference?reference:'')} load={dependsOnReference?reference:undefined}
             business={business} recipe={recipe} app={app} instance={destination} name={def.destinationLabel??lookupLabels[recipe]?.[1]??(recipe==='C157'?'Original unresolved action':def.lookup?'Matching local record':stock?'Source stockpile':recipe==='road'?'Road section':'Equipment with the same code')} value={target} onChange={id=>{clearSubject();setTarget(id);}}/>}
+        {binding && stock && <label className="flex items-start gap-2 sm:col-span-2">
+          <input type="checkbox" required checked={stockPair} onChange={e=>setStockPair(e.target.checked)}/>
+          I reviewed both the outbound stock movement (C161) and reversal of its original approved movement (C162). Each operation needs its own approval.
+        </label>}
         {stock && <Picker key={destination+'-hold'} business={business} recipe={recipe} app={app} instance={destination} name="Outbound holding pile" value={holding} onChange={setHolding}/>}
         {recipe==='rebuild' && candidates.some(i=>i.id===destination && i.version==='1.0.2') && <label className="flex items-start gap-2 sm:col-span-2">
-          <input type="checkbox" className="mt-1" checked={assessment} onChange={e=>setAssessment(e.target.checked)}/>
-          <span>Allow the owner to select a removed component and an optional workshop fault code in Component Rebuilds. Each new internal assessment needs separate approval. Leave unchecked for review only.</span>
+          <input type="checkbox" className="mt-1" required={!!binding} checked={assessment} onChange={e=>setAssessment(e.target.checked)}/>
+          <span>Allow the owner to select a removed component and an optional workshop fault code in Component Rebuilds. Each new internal assessment needs separate approval. {declinedAction}</span>
         </label>}
         {recipe==='C157' && source.version==='1.0.2' && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" required className="mt-1" checked={completionEvidence} onChange={e=>setCompletionEvidence(e.target.checked)}/>
@@ -399,17 +476,17 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
           <input type="checkbox" className="mt-1" required disabled={!reference || !target} checked={hardwareConfirmed} onChange={e=>setHardwareConfirmed(e.target.checked)}/>
           <span>I verified the failed item in this branch checklist version concerns IT hardware.</span>
         </label>}
-        {def.avSessions && <label className="flex items-start gap-2 sm:col-span-2">
-          <input type="checkbox" className="mt-1" disabled={!reference || !target} checked={avSessions} onChange={e=>setAvSessions(e.target.checked)}/>
-          <span>Allow the AV owner to confirm one event and seed the local room checklist after review. The AV owner supplies the organiser, title, platform and attendance. Leave unchecked for review only.</span>
+        {def.avSessions && !limited && <label className="flex items-start gap-2 sm:col-span-2">
+          <input type="checkbox" className="mt-1" disabled={!reference || !target} required={binding?.requires==='avSessions'} checked={avSessions} onChange={e=>setAvSessions(e.target.checked)}/>
+          <span>Allow the AV owner to confirm one event and seed the local room checklist after review. The AV owner supplies the organiser, title, platform and attendance. {declinedAction}</span>
         </label>}
-        {def.hallSessions && <label className="flex items-start gap-2 sm:col-span-2">
-          <input type="checkbox" className="mt-1" disabled={!reference || !target} checked={hallSessions} onChange={e=>setHallSessions(e.target.checked)}/>
-          <span>Allow the hall owner to book one session in the selected space after accepting the request. The owner must supply a local group and title, then confirm the booking in the hall app. Leave unchecked for review only.</span>
+        {def.hallSessions && !limited && <label className="flex items-start gap-2 sm:col-span-2">
+          <input type="checkbox" className="mt-1" disabled={!reference || !target} required={binding?.requires==='hallSessions'} checked={hallSessions} onChange={e=>setHallSessions(e.target.checked)}/>
+          <span>Allow the hall owner to book one session in the selected space after accepting the request. The owner must supply a local group and title, then confirm the booking in the hall app. {declinedAction}</span>
         </label>}
         {recipe==='road' && <label className="flex items-start gap-2 sm:col-span-2">
-          <input type="checkbox" className="mt-1" checked={roadRequest} onChange={e=>setRoadRequest(e.target.checked)}/>
-          <span>Allow the owner to queue open requests in Haul Road Maintenance after enabling commands. Each request needs separate approval. Leave unchecked for review only.</span>
+          <input type="checkbox" className="mt-1" required={!!binding} checked={roadRequest} onChange={e=>setRoadRequest(e.target.checked)}/>
+          <span>Allow the owner to queue open requests in Haul Road Maintenance after enabling commands. Each request needs separate approval. {declinedAction}</span>
         </label>}
         <p className={muted+' sm:col-span-2'}>{def.effect} {stock?'Integer kg only. Both piles need the same material. No currency conversion.':recipe==='C160'?'Check the area and road section manually. No match is inferred from either name.':'Codes are text, including leading zeros. Empty codes cannot be matched.'}</p>
         <div className={panel+' space-y-2 sm:col-span-2'}>
@@ -417,17 +494,17 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
           <p className={muted}>Required source fields · {def.fields.filter(f=>!optional.includes(f) && (!(def.desk||def.factoryLookup)||!def.targetFields.includes(f))).join(', ')}</p>
           <p className={muted}>Required local fields · {def.targetFields.filter(f=>!optional.includes(f)).join(', ')}</p>
           <p className={muted}>{stock?'The stock register supplies both local pile references. No customer or financial fields are shared.':'Each app keeps ownership of its records.'}</p>
-          <button type="button" className={action} aria-pressed={required} onClick={()=>{reset();setRequired(!required);setOptional(false);}}>
+          <button type="button" className={action} aria-pressed={required} onClick={()=>{reset();setRequired(!required);setOptional(false);setLimitedConsent(false);}}>
             {required?'Clear selected fields':'Select required fields'}
           </button>
           {required && optional.length>0 && <label className="flex items-center gap-2"><input type="checkbox" checked={includeOptional} onChange={e=>setOptional(e.target.checked)}/>Also include {optional.join(', ')}</label>}
           <p role="status" className={muted}>{new Set([...selection.fields,...selection.targetFields]).size} fields selected</p>
         </div>
-        {(recipe==='C089' || recipe==='C062' || def.desk || def.calendar || def.hireReview) && <label>Site time zone<input className={control} value={zone} required placeholder="Australia/Sydney" maxLength={100} onChange={e=>setZone(e.target.value)}/></label>}
+        {(recipe==='C089' || recipe==='C062' || def.desk || def.calendar || def.hireReview || needsZone) && <label>Site time zone<input className={control} value={zone} required placeholder="Australia/Sydney" maxLength={100} onChange={e=>setZone(e.target.value)}/></label>}
         {def.factoryLookup && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" required disabled={!reference||!target} checked={factoryMatch} onChange={e=>setFactoryMatch(e.target.checked)}/>
-          {recipe==='C136'?'I verified this specific shipment line and unit against the local delivery.':
-            'I verified the production specification and revision independently against this local component.'}
+          {lookupMatch[recipe] ?? (recipe==='C136'?'I verified this specific shipment line and unit against the local delivery.':
+            'I verified the production specification and revision independently against this local component.')}
         </label>}
         {needsMatch && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" required disabled={!reference||!target} checked={materialMatch} onChange={e=>setMaterialMatch(e.target.checked)}/>
@@ -448,12 +525,37 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
             <option value="high">High</option><option value="critical">Critical</option>
           </select>
         </label>}
+        {recipe==='C002' && <label className="flex items-start gap-2 sm:col-span-2">
+          <input type="checkbox" required disabled={!reference || !target} checked={checkPeriodConfirmed} onChange={e=>setCheckPeriodConfirmed(e.target.checked)}/>
+          I confirmed one damaged serialised unit, its matching machine and an open maintenance period. This requests an assessment only. No work order is created.
+        </label>}
+        {duty && <label className="flex items-start gap-2 sm:col-span-2">
+          <input type="checkbox" required disabled={!reference || !target} checked={confirmedDuty} onChange={e=>setConfirmedDuty(e.target.checked)}/>
+          I confirm this event needs the selected duty and shift times. This only requests review and does not assign a volunteer.
+        </label>}
+        {recipe==='C303' && <label className="flex items-start gap-2 sm:col-span-2">
+          <input type="checkbox" required disabled={!reference || !target} checked={confirmedHandoff} onChange={e=>setConfirmedHandoff(e.target.checked)}/>
+          I matched both records and independently checked the courier stop appointment, recipient and address. This creates no booking or dispatch.
+        </label>}
+        {lookupPeriod && <label className="flex items-start gap-2 sm:col-span-2">
+          <input type="checkbox" required disabled={!reference || !target} checked={checkPeriodConfirmed} onChange={e=>setCheckPeriodConfirmed(e.target.checked)}/>
+          I checked that the reporting period is open for this read-only comparison. No stock movement or release is authorised.
+        </label>}
         {recipe==='C362' && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" required checked={checkPeriodConfirmed} onChange={e=>setCheckPeriodConfirmed(e.target.checked)}/>
           I verified the active check period and the single matching asset. Access will end within that period.
         </label>}
-        <label>{recipe==='C062'||recipe==='C362'||recipe==='C209'||def.desk||def.ticket||def.factoryLookup||def.hireReview?'Access ends (required, local time)':'Access ends (optional, local time)'}<input className={control} required={recipe==='C062'||recipe==='C362'||recipe==='C209'||def.desk||def.ticket||def.factoryLookup||def.hireReview} type="datetime-local" value={expiry} onChange={e=>setExpiry(e.target.value)}/></label>
-        {recipe!=='C157' && !def.ownerOnly && <label>Optional member ID<input className={control} value={delegate} onChange={e=>{setRole('read');setDelegate(e.target.value);}} maxLength={36}/></label>}
+        <label>{expiryRequired?'Access ends (required, local time)':'Access ends (optional, local time)'}<input className={control} required={expiryRequired} type="datetime-local" value={expiry} onChange={e=>setExpiry(e.target.value)}/></label>
+        {limited && <label className="flex items-start gap-2 sm:col-span-2">
+          <input type="checkbox" required disabled={!reference || !target || !required} checked={limitedConsent}
+            onChange={e=>setLimitedConsent(e.target.checked)}/>
+          {projectOnly ? <span>I approve a project drawing revision lookup only. The drawing register (FL-022) has no room key.</span>
+            : <span>I agree to an inbox review only for these records.
+            {recipe==='C005' ? ' The courier may acknowledge the handoff. Collection and dispatch remain separate.'
+              : ' The recipient reviews a request. No underlying action is authorised.'}
+          </span>}
+        </label>}
+        {!binding && recipe!=='C157' && !def.ownerOnly && <label>Optional member ID<input className={control} value={delegate} onChange={e=>{setRole('read');setDelegate(e.target.value);}} maxLength={36}/></label>}
         {delegate && <label>Allow this member to<select value={role} onChange={e=>setRole(e.target.value)} className={control}>
           <option value="read">View the mapped references</option>
           {def.actions.length>0 && <option value="propose">View and propose for review</option>}
@@ -492,8 +594,19 @@ function Wizard({app,overview,onDone}: {app:string; overview:Overview; onDone:()
       <label className="flex items-start gap-2"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-1"/>I confirm both installations belong to this business and approve this read-only link{delegate?' with the specified member':''}. Commands require separate approval.</label>
     </div>}
     {error && <p role="alert" className="text-rose-700 dark:text-rose-300">{error}</p>}
-    <button type="submit" className={primary} disabled={busy || !required || !destination || !business || (def.confirmSite && !confirmedSite) || (recipe==='C062' && (!confirmedGate || !expiry || !zone)) || (reminder && !confirmedService) || (def.ticket && (!ticketSubjectConfirmed || !expiry || (recipe==='C300' && !hardwareConfirmed))) || (!!preview && !consent)}>
-      {busy?'Checking…':preview?'Connect read-only':'Preview mapping'}<ChevronRight className="size-4" aria-hidden="true"/>
+    {preview && !limited && binding?.stage && <button type="button" className={action+' mr-2'}
+      disabled={busy || !consent} onClick={()=>{
+        if (!form.current?.reportValidity() || !expiresAt || expiredGrant(expiresAt)) {
+          reset(); setError(message('grant_expired')); return;
+        }
+        binding.stage?.({
+          ...data, routeId:binding.routeId, revision:binding.revision,
+          operation:'activate', confirm:preview.digest, enrol:true,
+        },preview.map.source.code+' → '+preview.map.destination.code);
+      }}>Add to reviewed group</button>}
+    <button type="submit" className={primary} disabled={busy || !required || !destination || !business ||
+      needsConfirmation || (def.confirmSite && !confirmedSite) || (recipe==='C062' && (!confirmedGate || !expiry || !zone)) || (reminder && !confirmedService) || (def.ticket && (!ticketSubjectConfirmed || !expiry || (recipe==='C300' && !hardwareConfirmed))) || (!!preview && !consent)}>
+      {busy?'Checking…':preview?(inbox?'Connect for inbox review':'Connect read-only'):'Preview mapping'}<ChevronRight className="size-4" aria-hidden="true"/>
     </button>
   </form>;
 }
@@ -835,10 +948,14 @@ export default function WorkspaceConnections({app,linkedOnly=false}:{app:string;
     });
     return ()=>{active=false;pageRequest.current=null;};
   },[app,revision,linkedOnly]);
-  const refresh=()=>{pageRequest.current=null;setPaging(false);setPageFailure(false);setOverview(undefined);setSelected('');setFailure(false);setRevision(r=>r+1);};
+  const refresh=()=>{pageRequest.current=null;setPaging(false);setPageFailure(false);setOverview(undefined);setSelected(requested);setFailure(false);setRevision(r=>r+1);};
   if (linkedOnly && !overview?.linksNext && !overview?.links.some(i=>['read','commands'].includes(i.status))) return null;
   if (failure) return <button className={action} onClick={refresh}>Retry connections</button>;
   if (!overview) return null;
+  // The manifest list includes opt-in packs. An owner may have workspace
+  // access while this particular pack is off. Keep existing links manageable.
+  if (overview.owner && !overview.links.length && !overview.linksNext &&
+      !overview.instances.some(item=>item.id===app)) return null;
   const current=overview.links.find(i=>i.id===selected);
   return <section aria-label="Connections" className={panel+' space-y-3 break-words text-sm text-slate-900 dark:text-slate-100 [overflow-wrap:anywhere]'}
     onKeyDown={e=>{if (e.key==='Escape' && open) {setOpen(false);button.current?.focus();}}}>

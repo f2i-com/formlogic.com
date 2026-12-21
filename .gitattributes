@@ -26,3 +26,10 @@ docs/connections/**/*.md text eol=lf
 docs/connections/explorer.html text eol=lf
 docs/connections/design/connections.csv -text
 formlogic/backend/resources/workspace/*.json text eol=lf
+
+# Offline suite releases and installation evidence are content-addressed.
+docs/suites/**/*.json text eol=lf
+docs/suites/design/extension-designs.txt text eol=lf
+formlogic/backend/resources/suites/*.json text eol=lf
+formlogic/backend/tests/fixtures/suites/*.json text eol=lf
+scripts/suites/pickup/** text eol=lf

@@ -1,0 +1,264 @@
+"""Rebuild the offline release ledger. No customers, credentials or DB connection."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+BASE = Path(__file__).resolve().parents[2]
+DOC = BASE / 'docs/suites'
+RES = BASE / 'formlogic/backend/resources'
+CAT, PINS = RES / 'suites/catalogue.v1.json', RES / 'suites/pack-pins.json'
+AD, EXT = RES / 'workspace/suite-adapters.v1.json', RES / 'workspace/suite-extensions.v1.json'
+EVIDENCE = DOC / 'verification.json'
+TRACK = DOC / 'progress.json'
+
+
+def read(p):
+    return json.loads(p.read_text(encoding='utf8'))
+
+
+def digest(p):
+    return hashlib.sha256(p.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def emit(p, v, check=False):
+    body = json.dumps(v, indent=2, ensure_ascii=False) + '\n'
+    if check:
+        require(p.exists() and p.read_text(encoding='utf8') == body, f'Out of date: {p.name}')
+    else:
+        p.write_bytes(body.encode())
+
+
+def record(logs, presets, hashes):
+    rows = {}
+    assertions = 0
+    for log in logs:
+        raw = log.read_text(encoding='utf8')
+        result = re.search(r'OK \(1 test, ([0-9]+) assertions\)\s*$', raw)
+        require(result, f'Incomplete shard: {log}')
+        assertions += int(result.group(1))
+        for line in raw.splitlines():
+            if not line.startswith('Verified '):
+                continue
+            key, apps, routes, plan, submit, home = json.loads(line[9:])
+            require(key in presets and key not in rows, f'Unknown or repeated {key}')
+            require((apps, routes) == (len(presets[key]['apps']), len(presets[key]['routes'])), key)
+            rows[key] = dict(apps=apps, routes=routes, planMs=plan, enqueueWithReplayMs=submit, workerAndHomeMs=home)
+    require(len(rows) == 200, 'Record all 200 starts together')
+    head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=BASE, text=True).strip()
+    emit(EVIDENCE, dict(baseCommit=head, source='working tree including local suite changes',
+                        test='SuiteInstallationTest::testReleasedCoresAndIndependentStarts',
+                        scope='Disposable MySQL and SQLite. No grants. Pack import, reuse, job replay and home only.',
+                        inputs=hashes, shards=len(logs), assertions=assertions, starts=dict(sorted(rows.items()))))
+
+
+TRIALS = {
+    'S01': 'SuiteRoutesTest. Existing FL-243 reused for C001 with no serial disclosed. Private C004 reserved one kit on replay. Two good drills became available and one damaged drill stayed in maintenance. No C002 work order or C003 cost posting.',
+    'S03': 'SuiteSiteDiaryTest. The private X001 CLI test links one verified property and a separately installed site diary. No defect closure or sign-off.',
+    'S08': 'SuitePickupReviewTest. Separate private X002 tested the ready transition and one review ticket. The cake and batch chain remains outstanding.',
+    'S10': 'SuiteFactoryTest. The C137 lookup exposed approved revision A without changing the receiving component. Revision B required fresh approval. Six unavailable routes rejected preview.',
+    'S12': 'SuiteRoutesTest and SuiteQuarryTest. Nine private core subsets plus a separate stock movement and compensating reversal through C161 and C162. No production grants.',
+    'S25': 'SuiteRoutesTest. An accepted FL-242 version remained unchanged after actuals informed a future estimate. FL-250 used manual entry. C294 did not post any costs.',
+}
+
+
+def industry_report(data, proof, status):
+    lines = ['# Industry scenarios and release limits', '',
+             'Each start below passed installation and home checks. A guide example identifies the intended outcome. '
+             'Only the additional evidence column reports suite-level business tests. '
+             'All other guide scenarios still need end-to-end qualification. Individual app and adapter tests are tracked separately.',
+             '', '[Machine-readable ledger](progress.json) · [Connection evidence](route-verification.md) · [Installation samples](verification.json)', '',
+             '| Industry | Starts tested | Guide example | Additional evidence |',
+             '| --- | ---: | --- | --- |']
+    for s in sorted(data['suites'].values(), key=lambda s: s['id']):
+        key = s['id']
+        starts = [key] + [o['id'] for o in s['options']]
+        require(all(i in proof['starts'] for i in starts), key)
+        available = [r for r in s['core']['routes'] if r in status['publicVersionMatch']]
+        suffix = 'Core with matching version and local eligibility – ' + ', '.join(available) + '.' if available else 'No eligible core route matches the public versions.'
+        limited = [r for r in s['core']['routes'] if r in status['publicTrialMatch']]
+        if limited:
+            suffix += ' Limited owner reviews or lookups tested with the installed pair - ' + ', '.join(limited) + '.'
+        example = s['acceptance'].replace('|', r'\|')
+        lines.append(f"| {key} · {s['name']} | {len(starts)} | {example} | {TRIALS.get(key, 'Installer only.')} {suffix} |")
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--record', nargs='+', type=Path, metavar='PASSING-SHARD-LOG')
+    parser.add_argument('--resume', nargs='?', const='next', metavar='CONNECTION-ID',
+                        help='Show the pending queues or the current evidence and next action for an ID')
+    args = parser.parse_args()
+    data, pins, adapters, extensions = read(CAT), read(PINS), read(AD)['routes'], read(EXT)
+    hashes = {p.name: digest(p) for p in [CAT, PINS, AD, EXT]}
+    ledger = {r['id']: r for r in read(BASE / 'docs/connections/ledger.json')['connections']}
+    presets = {}
+    suites = {}
+    apps = {key: dict(slug=a['slug'], version=pins[a['slug']]['version'], starts=[])
+            for key, a in data['apps'].items()}
+    imports = read(DOC / 'imports.json')
+    guests = read(DOC / 'guest.json')
+    public = read(DOC / 'public-browser.json')
+    require(guests['apps'] == 281 and guests['sha256']['pins'] == hashes[PINS.name]
+            and set(guests['viewports']) == {'390', '1440'}
+            and all(v['passed'] == 281 for v in guests['viewports'].values()), 'Guest report does not cover these pins')
+    require(not public['errors'] and not public['plans'] and public['uniqueRoutesCompared'] == len(adapters)
+            and len(public['verified']) == 25, 'Public browser evidence is incomplete')
+    observed = {r['slug']: r for r in public['verified']}
+    require(len(pins) == len(apps) == 281 and imports['inputs']['resources/suites/pack-pins.json'] == hashes[PINS.name],
+            'Check pack pins and importer evidence')
+    for key, app in apps.items():
+        require(all(imports['apps'][key][col] == app[col] for col in ('slug', 'version')), key)
+        app['verifiedImportShard'] = imports['apps'][key]['shard']
+        app['proposals'] = sorted(k for k, ext in extensions.items() if key in [ext['source'], ext['destination']])
+    for spec in data['suites'].values():
+        key = spec['id']
+        case = observed[spec['slug']]
+        require(sorted(case['widths']) == [360, 1440] and case['apps'] == len(spec['core']['apps'])
+                and case['routes'] == len(spec['core']['routes']), f'{key} public browser mismatch')
+        suites[key] = dict(slug=spec['slug'], phase=spec['phase'], acceptance=spec['acceptance'],
+                           core=spec['core']['routes'], optionalProposals=spec['optional_proposals'],
+                           evidence=TRIALS.get(key, 'Installation and home only. Domain scenario needs separate evidence.'))
+        for start in [dict(id=key, kind='core', **spec['core'])] + spec['options']:
+            k = start['id']
+            require(k not in presets, k)
+            presets[k] = {s: start[s] for s in ['kind', 'apps', 'routes']}
+            for app in start['apps']:
+                apps[app]['starts'].append(k)
+    require(len(suites) == 25 and len(presets) == 200, 'Incomplete starts')
+    require(sum(bool(app['starts']) for app in apps.values()) == 250
+            and all(a['starts'] or a['proposals'] for a in apps.values()), 'Listing without a start or proposal')
+    require(sorted(k for s in suites.values() for k in s['optionalProposals']) == sorted(extensions), 'Extension drift')
+    require(set(data['routes']) == set(adapters) == set(ledger) | set(extensions), 'Route inventory drift')
+    if args.record:
+        require(not args.check, 'Use --record and --check separately')
+        record(args.record, presets, hashes)
+    proof = read(EVIDENCE)
+    require(proof['inputs'] == hashes, 'Release changed. Repeat installed preset matrix before recording.')
+    require(proof['assertions'] > 0, 'Missing matrix assertions')
+    require(presets.keys() == proof['starts'].keys(), 'Missing installation evidence')
+    for key, row in proof['starts'].items():
+        require([row['apps'], row['routes']] == [len(presets[key][f]) for f in ('apps', 'routes')], key)
+    subprocess.run([sys.executable, '-B', str(BASE / 'scripts/suites/verify-inbox.py'), '--check'], cwd=BASE, check=True)
+    live = json.loads(subprocess.check_output(['php', 'scripts/suites/trials.php'], cwd=BASE))
+    trials = read(DOC / 'inbox.json')['routes']
+    require(set(live) == set(ledger), 'Missing adapter version checks')
+    progress = {}
+    lists = {name: [] for name in ['fullyVerified', 'eligibleSubset', 'installedIneligible', 'noInstalledPath',
+                                   'proposalOnly', 'privateReviewTrial', 'publicVersionMatch', 'limitedReview',
+                                   'limitedLookup', 'privateVersionRequired', 'publicTrialMatch']}
+    for key, detail in sorted(adapters.items()):
+        spec = data['routes'][key]
+        require(not spec['enabled'], key)
+        for col in ('source', 'destination', 'fields', 'stage', 'workflow'):
+            require(detail[col] == spec[col], f'{key} {col}')
+        versions = {end: apps[spec[end]]['version'] for end in ('source', 'destination')}
+        starts = sorted(k for k, v in presets.items() if key in v['routes'])
+        require(starts == sorted(spec['requested_by']), key)
+        if key in ledger:
+            original = ledger[key]
+            require(starts and original['stage'] == detail['stage'] and original['fingerprint'] == detail['fingerprint'], key)
+            bucket = ('eligibleSubset' if detail['eligible'] else 'installedIneligible'
+                      if detail['workflow'] else 'noInstalledPath')
+            version_match = live[key]['baselineMatch']
+            require(not version_match or detail['eligible'], f'Implicit eligibility {key}')
+            if detail['eligible'] and not version_match:
+                lists['privateVersionRequired'].append(key)
+            if version_match:
+                lists['publicVersionMatch'].append(key)
+            todo = {'eligibleSubset': 'Verify current host and request explicit owner approval for the supported subset.'
+                    if version_match else 'Qualify required versions against released packages before review.',
+                    'installedIneligible': 'Resolve review or access limitations and requalify. Keep suite grant blocked.',
+                    'noInstalledPath': 'Qualify an installed source and receiver for the restricted contract, denial and replay.'}[bucket]
+            restriction = spec['limit']
+            command = f'python -B scripts/connections/recheck.py {key}'
+            evidence = 'docs/connections/' + original['checkpoint']
+            if key in trials:
+                trial = trials[key]
+                require(not detail['eligible'] and trial == live[key]['trial'], f'Unexpected trial {key}')
+                bucket = 'limitedReview' if trial['scope'] == 'review' else 'limitedLookup'
+                if trial['publicVersionMatch']:
+                    lists['publicTrialMatch'].append(key)
+                command = 'python -B scripts/suites/verify-inbox.py --check'
+                todo = ('Owner decision only. Qualify native action and recovery separately.' if bucket == 'limitedReview'
+                        else 'Lookup only. Qualify omitted fields and keep destination commands disabled.')
+                evidence = 'docs/suites/inbox.json#' + key
+            elif bucket == 'noInstalledPath':
+                todo = original['reason'] + ' Recheck the installed pair before adding an owner workflow.'
+        else:
+            bucket = 'privateReviewTrial' if key in ('X001', 'X002') else 'proposalOnly'
+            restriction = extensions[key]['blocker']
+            command = ('php formlogic/backend/vendor/bin/phpunit -c formlogic/backend/phpunit.xml '
+                       'formlogic/backend/tests/Unit/SuiteExtensionTest.php')
+            evidence = 'formlogic/backend/resources/workspace/suite-extensions.v1.json#' + key
+            todo = ('Qualify the private Food Orders 1.2.2 transition on a released pack. Review only.'
+                    if key == 'X002' else 'Replace the synthetic proposal with an installed, scoped review and replay test.')
+            if key == 'X001':
+                evidence = 'formlogic/backend/tests/Integration/SuiteSiteDiaryTest.php'
+                todo = 'Private CLI trial only. SitePulse needs a supported runtime binding, owner confirmation and UI.'
+        lists[bucket].append(key)
+        require((BASE / evidence.split('#')[0]).is_file(), f'Missing checkpoint for {key}')
+        progress[key] = dict(status=bucket, starts=starts, source=detail['source'], destination=detail['destination'],
+                             installedPath=detail['workflow'], evidenceVersions=detail['versions'], publicVersions=versions,
+                             mappedFields=detail['supported'], eligibleFields=detail['supported'] if detail['eligible'] else [],
+                             revision=detail['descriptorRevision'], limitation=restriction, next=todo,
+                             evidence=evidence, tests=detail['tests'], check=command)
+        if key in trials:
+            progress[key]['localTrial'] = trials[key]
+            progress[key]['installedPath'] = trials[key]['scope']
+            progress[key]['evidenceVersions'] = trials[key]['versions']
+        if key in ledger:
+            progress[key]['mode'] = ledger[key]['mode']
+            progress[key]['policies'] = ledger[key]['policies']
+    pending = {}
+    for key in lists['noInstalledPath']:
+        pending.setdefault(progress[key]['mode'], []).append(key)
+    require(sorted(k for group in ('limitedReview', 'limitedLookup', 'eligibleSubset', 'installedIneligible', 'noInstalledPath')
+                   for k in lists[group]) == sorted(ledger), 'Overlapping or unclassified C designs')
+    counts = dict(industries=len(suites), starts=len(presets), packages=len(apps), designs=len(progress),
+                  usages=sum(len(p['routes']) for p in presets.values()),
+                  **{name: len(ids) for name, ids in lists.items()})
+    require(counts['usages'] == 479 and len(ledger) == 450 and len(extensions) == 31, 'Incomplete release')
+    p95 = {k: sorted(r[k] for r in proof['starts'].values())[math.ceil(.95 * len(presets))-1]
+           for k in ['planMs', 'enqueueWithReplayMs', 'workerAndHomeMs']}
+    result = dict(schema=2, pendingByMode=pending, trialEvidence='inbox.json', release=hashes, verifiedBaseCommit=proof['baseCommit'], source=proof['source'],
+                  test=proof['test'], installationEvidence='verification.json', p95AcrossStarts=p95, counts=counts,
+                  guestEvidence='guest.json', browserEvidence='public-browser.json', guestViewports=guests['viewports'],
+                  scope='No full contract asserted. Version matches do not measure grants, availability or delivery.',
+                  routeLists=lists, suites=suites, apps=apps, presets=presets, routes=progress)
+    industries = DOC / 'industries.md'
+    lines = industry_report(data, proof, lists)
+    if args.check:
+        require(industries.exists() and industries.read_text(encoding='utf8') == lines, 'Regenerate the industry report')
+    else:
+        industries.write_bytes(lines.encode())
+    emit(TRACK, result, args.check)
+    print(counts, p95)
+    if args.resume:
+        if args.resume != 'next':
+            key = args.resume.upper()
+            require(key in progress, f'Unknown connection {key}')
+            print(json.dumps({key: progress[key]}, indent=2, ensure_ascii=False))
+            return
+        print('Read docs/suites/README.md and route-verification.md. Verify pins before editing.')
+        for mode, keys in sorted(pending.items()):
+            print(mode, len(keys), 'remaining.', keys[0], progress[keys[0]]['next'])
+        for group in ['installedIneligible', 'privateReviewTrial', 'proposalOnly']:
+            if lists[group]:
+                key = lists[group][0]
+                print(key, progress[key]['limitation'], progress[key]['next'])
+
+
+if __name__ == '__main__':
+    main()

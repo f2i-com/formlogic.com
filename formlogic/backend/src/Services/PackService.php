@@ -30,6 +30,12 @@ class PackService
         $this->appUserService = $appUserService;
     }
 
+    /** Use the same membership, role and access gate as ordinary installed app reads. */
+    public function canReadInstallationMember(string $appId, string $actor): bool
+    {
+        return $this->appUserService->hasPermission($appId, $actor, \FormLogic\Constants\AppPermissions::VIEW_ALL_RESPONSES);
+    }
+
     /**
      * Import a pack: create forms, apps, roles, and permissions.
      * Records the installation for future management/uninstall.
@@ -51,6 +57,8 @@ class PackService
      *   when a request omits it.
      * @param ?string $linkFormsTargetId Only for a bundled SoftN link_forms
      *   install. This is the owner's selection, never a value from the pack.
+     * @param ?\Closure(PDO, string, list<string>): void $receipt Trusted orchestration
+     *   callback only. Write the import receipt in the installation's transaction.
      */
     public function importPack(
         array $packData,
@@ -59,7 +67,8 @@ class PackService
         ?string $versionId = null,
         ?string $verifiedScreenTrust = null,
         ?array $approvedConnectorGrants = null,
-        ?string $linkFormsTargetId = null
+        ?string $linkFormsTargetId = null,
+        ?\Closure $receipt = null
     ): array
     {
         // Validate structure
@@ -509,6 +518,9 @@ class PackService
                 'app_ids' => json_encode($createdAppIds),
             ]);
 
+            if ($receipt !== null) {
+                $receipt($this->mysql, $installationId, $createdAppIds);
+            }
             $this->installCheckpoint('installation');
             if ($contract !== null) {
                 // Hold the native management lock through the actual commit too.

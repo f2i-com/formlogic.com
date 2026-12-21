@@ -282,10 +282,18 @@ final class SoftnPackCatalog
     }
 
     /** @return array<string, mixed>|null */
-    public function getMeta(string $slug): ?array
+    public function getMeta(string $slug, bool $fresh = false): ?array
     {
         $all = $this->loadMeta();
         $meta = $all[$slug] ?? null;
+        if ($fresh && $meta !== null) {
+            // Queued work must re-read visibility and pricing on every attempt.
+            if (is_link(dirname($meta['_folder']))) return null;
+            $current = self::readMeta($meta['_folder'], (bool) $meta['_local']);
+            if (($current['slug'] ?? null) !== $slug) return null;
+            $current['_published'] = $meta['_published'];
+            return $current;
+        }
         if (!empty($meta['_indexed'])) {
             // Do not use an index as authority for previews, downloads, installs or demos.
             if (is_link(dirname($meta['_folder']))) return null;
@@ -503,6 +511,30 @@ final class SoftnPackCatalog
         }
         unset($app);
         return $install;
+    }
+
+    /** The approved first-party path used by both single installs and suites.
+     * Target ownership for link_forms is checked by the caller and again by PackService.
+     */
+    public function openInstall(string $slug, string $mode, ?string $target, array $options): ?array
+    {
+        $meta = $this->getMeta($slug, true);
+        if (!$meta || ($meta['sourceVisibility'] ?? 'open') !== 'open') return null;
+        if (isset($options['revision']) && !is_string($options['revision'])) {
+            throw new InvalidArgumentException('Invalid project revision.');
+        }
+        $pack = $this->buildInstallablePack($slug, $mode, $target, $options['revision'] ?? null);
+        if ($pack === null) return null;
+        if (array_key_exists('copyId', $options)) {
+            if ($mode === 'link_forms' || !is_string($options['copyId'])
+                || !preg_match('/^[a-f0-9-]{32,36}$/D', $options['copyId'])) {
+                throw new InvalidArgumentException('Invalid copy request.');
+            }
+            $pack['packMeta']['id'] = $slug . '-copy-' . substr(hash('sha256', $options['copyId']), 0, 14);
+        }
+        $name = is_string($options['name'] ?? null) ? trim($options['name']) : '';
+        if ($name !== '' && isset($pack['apps'][0])) $pack['apps'][0]['name'] = mb_substr($name, 0, 120);
+        return $pack;
     }
 
     /** Path to the raw `.softn` archive on disk for direct free download. */

@@ -3,9 +3,10 @@ declare(strict_types=1);
 
 namespace FormLogic\Services\Workspace;
 
+use FormLogic\Services\Suites\SuiteFlags;
 use PDO;
 
-/** Only separately reviewed standard requests can use the host review inbox. */
+/** Only explicitly registered requests can use the host review inbox. */
 final class RequestCatalogue
 {
     private const TARGETS=[
@@ -40,19 +41,30 @@ final class RequestCatalogue
 
     public static function pack(string $code): array
     {
+        if (SuiteFlags::reviewInbox() && isset(DutyReview::packs()[$code])) return DutyReview::packs()[$code];
+        if ($code==='FL-097' && HireInbox::supports('C002')) return HireInbox::MACHINE;
+        if (isset(PickupReview::PACKS[$code]) && PickupReview::available()) return PickupReview::PACKS[$code];
+        if (FactoryLookup::available() && isset(FactoryLookup::PACKS[$code])) return FactoryLookup::PACKS[$code];
         return self::pickers()['apps'][$code]??[];
     }
 
     public static function identity(array $manifest,?string $app): ?string
     {
         if (($manifest['backend']['runtime']??null)!=='php' || array_key_exists('workspace',$manifest)) return null;
-        foreach (self::pickers()['apps'] as $code=>$pack) {
+        $packs=self::pickers()['apps'];
+        if (SuiteFlags::reviewInbox()) $packs+=DutyReview::packs();
+        if (HireInbox::supports('C002')) $packs['FL-097']=HireInbox::MACHINE;
+        if (PickupReview::available()) $packs+=PickupReview::PACKS;
+        if (FactoryLookup::available()) $packs+=FactoryLookup::PACKS;
+        foreach ($packs as $code=>$pack) {
             if ($pack['family']!==$code) continue; // Older families retain their existing version gates.
             $declared=$manifest['id']??null;
             $matches=$pack['manifest']!==null ? $declared===$pack['manifest']
                 : ($manifest['slug']??null)===$pack['slug'] && ($app===null
                     ? !array_key_exists('id',$manifest) : $app!=='' && $declared==='formlogic.app.'.$app);
-            if ($matches && ($manifest['version']??null)===$pack['version']
+            // The lot-directory UI update kept the existing v2 schema and reviewed backend.
+            $version = $code==='FL-052' && ($manifest['version']??null)==='1.0.1' ? '1.0.1' : $pack['version'];
+            if ($matches && ($manifest['version']??null)===$version
                 && ($manifest['databases'][0]['schemaVersion']??null)===$pack['schema']) return $code;
         }
         return null;
@@ -67,16 +79,33 @@ final class RequestCatalogue
 
     public static function supports(string $id): bool
     {
+        if (MatchedInbox::supports($id)) return true;
+        if ($id==='X002') return PickupReview::available();
         return isset(self::pickers()['routes'][$id]);
     }
 
     public static function plan(string $id): array
     {
         PolicyFailure::check(self::supports($id),'unknown_contract',422);
+        if (isset(DutyReview::PLANS[$id])) return ['source'=>DutyReview::PLANS[$id][0],'destination'=>'FL-182',
+            'reader'=>'DutyReview','local'=>null];
+        if (HireInbox::supports($id)) return ['source'=>'FL-001','destination'=>$id==='C002'?'FL-097':'FL-033',
+            'reader'=>'DispatchReader','local'=>null];
+        if ($id==='X002') return PickupReview::PLAN;
         return self::pickers()['routes'][$id];
     }
 
     public static function recipes(): array
+    {
+        $base=self::standardRecipes();
+        if (SuiteFlags::reviewInbox()) {
+            foreach (HireInbox::CONSENT+DutyReview::PLANS as $id=>$_) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (PickupReview::available()) $base['X002']=PickupReview::RECIPE;
+        return $base;
+    }
+
+    private static function standardRecipes(): array
     {
         static $cache;
         if ($cache!==null) return $cache;
@@ -111,6 +140,7 @@ final class RequestCatalogue
     /** The query fragments come only from the reviewed host resource. Bind all user input. */
     public static function choices(PDO $db,string $id,bool $source,string $key,bool $exact=false): array
     {
+        if (MatchedInbox::supports($id)) return MatchedInbox::rows($db,$id,$source,$key,$exact);
         if (isset(ServiceReminder::PLANS[$id])) return ServiceReminder::choices($db,$id,$source,$key,$exact);
         $p=self::plan($id);
         if ($p['reader']==='OperationsReview') return OperationsReview::choices($db,$id,$source,$key,$exact);

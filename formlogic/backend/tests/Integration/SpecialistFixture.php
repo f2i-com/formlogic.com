@@ -56,6 +56,15 @@ trait SpecialistFixture
         self::assertSame($expected['slug'],$slug);
         self::assertSame($expected['staged_archive_sha256'],hash_file('sha256',"$src/".$meta['softnArchive']));
         self::assertSame($expected['version'],$meta['version']);
+        // FL-052's patch changes presentation only. Test the actual released
+        // package after validating the original archive and pinning the new one.
+        if ($number==='052' && \FormLogic\Tests\Suites\SuiteConsentFixture::requested()) {
+            $src=getenv('FORMLOGIC_TEST_CATALOGUE')."/FL-052/pack";
+            $meta=json_decode(file_get_contents("$src/pack.json"),true,32,JSON_THROW_ON_ERROR);
+            self::assertSame($slug,$meta['slug']);
+            self::assertSame('1.0.1',$meta['version']);
+            self::assertSame($meta['softnArchiveSha256'],hash_file('sha256',"$src/".$meta['softnArchive']));
+        }
         $dest="$this->tmp/packs-$number/$slug";
         if (!is_dir($dest)) {
             mkdir($dest,0700,true);

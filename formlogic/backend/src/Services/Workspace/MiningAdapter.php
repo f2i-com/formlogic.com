@@ -121,8 +121,12 @@ final class MiningAdapter
         return $this->read($app, static fn(PDO $db) => self::rows($db, "$sql AND id>? ORDER BY id LIMIT 51", [$after]));
     }
 
-    public function hireStops(string $source,string $destination,string $ref,string $after): array
+    public function matchingTargets(string $source,string $destination,string $ref,string $after,string $recipe='C005'): array
     {
+        if (MatchedInbox::supports($recipe)) {
+            $from=$this->read($source,static fn(PDO $db)=>MatchedInbox::rows($db,$recipe,true,$ref,true));
+            return $this->read($destination,static fn(PDO $db)=>MatchedInbox::rows($db,$recipe,false,$after,false,$from));
+        }
         $load=$this->read($source,static fn(PDO $db)=>HireHost::rows($db,'C005',true,$ref,true));
         return $this->read($destination,static fn(PDO $db)=>HireHost::rows($db,'C005',false,$after,false,$load));
     }
@@ -137,6 +141,12 @@ final class MiningAdapter
         if (FactoryLookup::supports($recipe)) {
             return ['source'=>$this->read($source,static fn(PDO $db)=>FactoryLookup::choices($db,$recipe,true,$ref,true)),
                 'destination'=>$this->read($dest,static fn(PDO $db)=>FactoryLookup::choices($db,$recipe,false,$target,true))];
+        }
+        if (MatchedInbox::supports($recipe)) {
+            $from=$this->read($source,static fn(PDO $db)=>MatchedInbox::rows($db,$recipe,true,$ref,true));
+            $to=$this->read($dest,static fn(PDO $db)=>MatchedInbox::rows($db,$recipe,false,$target,true,$from));
+            unset($from['serial']);
+            return ['source'=>$from,'destination'=>$to];
         }
         if (RequestCatalogue::supports($recipe)) {
             return ['source'=>$this->read($source,static fn(PDO $db)=>RequestCatalogue::bind($db,$recipe,true,$ref)),

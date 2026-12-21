@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace FormLogic\Tests\Integration;
 
+use FormLogic\Tests\Suites\SuiteConsentFixture;
+
 use FormLogic\Services\Workspace\{MiningContract,PolicyFailure,WorkspaceService};
 use PDO;
 
@@ -60,6 +62,8 @@ trait HireHostChecks
         return [$party,$hire,$courier,$business,(string)$asset,(string)$component,(string)$reservation];
     }
 
+    private ?SuiteConsentFixture $courierProof=null;
+
     private function consent(string $source,array $data): array
     {
         $recipe=MiningContract::recipe($data['recipe']);
@@ -77,7 +81,13 @@ trait HireHostChecks
         $this->prohibited('invalid_instant',fn()=>$this->runHost($source,'preview',['zone'=>'Local']+$data));
         $preview=$this->runHost($source,'preview',$data);
         $this->prohibited('stale_preview',fn()=>$this->runHost($source,'activate',['confirm'=>'wrong','enrol'=>true]+$data));
-        $live=$this->runHost($source,'activate',['confirm'=>$preview['digest'],'enrol'=>true]+$data);
+        if ($data['recipe']==='C005' && SuiteConsentFixture::requested()) {
+            $this->courierProof=new SuiteConsentFixture($this->suiteDb,$this->native,$this->suitePacks,
+                $this->owner,$this->temporary,$source,$data,'West');
+            $live=$this->courierProof->activate($preview['reviewFields']);
+        } else {
+            $live=$this->runHost($source,'activate',['confirm'=>$preview['digest'],'enrol'=>true]+$data);
+        }
         $request=['link'=>$live['id'],'revision'=>$live['revision']];
         $before=$this->runHost($source,'inspect',$request);
         self::assertFalse($before['canPropose']);
@@ -208,6 +218,7 @@ trait HireHostChecks
         self::assertArrayNotHasKey('eta',$this->runHost($party,'inspect',$req)['state']);
         $this->prohibited('not_permitted',fn()=>$this->runHost($courier,'reserve',$req));
         self::assertSame('reviewed',$this->runHost($courier,'approve',$req)['status']);
+        $this->courierProof?->verify(['id'=>$req['link']],fn()=>$this->runHost($courier,'inspect',$req));
         self::assertSame(2,$this->guestCount($courier,'stops'));
         $query=$this->hostDb->prepare('SELECT payload_json FROM workspace_events WHERE link_id=?');
         $query->execute([$req['link']]);

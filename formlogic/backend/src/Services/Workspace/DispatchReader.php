@@ -55,7 +55,7 @@ final class DispatchReader extends ReviewedReader
 
     private static function ref(array $c, string $key, string $subject): string
     {
-        if (($c['hostBindings']??null) instanceof RequestBindings && in_array($c['route'],['C058','C061'],true)) {
+        if (($c['hostBindings']??null) instanceof RequestBindings && in_array($c['route'],['C002','C303','C058','C061'],true)) {
             $c=$c['hostBindings']->bind($c,[$key=>$subject]);
             $c['alias_bindings'][$key]['subject']=$subject;
         }

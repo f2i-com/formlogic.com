@@ -9,6 +9,8 @@ use PDO;
 /** No inherited approval, claim effect or blended-lot attribution. Resolve the exact pair each time. */
 final class FactoryLookup
 {
+    use SupplementalLookups;
+
     private const ROUTES=[
         'C136'=>['FL-094','FL-040','shipment_lines','deliveries','Shipment line and unit','Local delivery','delivery_ref',
             'Check a single input lot and the quantity dispatched on one line. No customer, supplier or claim details are shared.'],
@@ -18,18 +20,26 @@ final class FactoryLookup
 
     public static function supports(string $id): bool
     {
-        return isset(self::ROUTES[$id]);
+        return isset(self::ROUTES[$id]) || (self::supplemental($id) && self::available());
     }
 
     public static function recipes(): array
     {
+        return self::buildRecipes(self::ROUTES) + (self::available()?self::supplementalRecipes():[]);
+    }
+
+    private static function buildRecipes(array $routes): array
+    {
         $out=[];
-        foreach (self::ROUTES as $id=>[$a,$b,$from,$to,$left,$right,$local,$description]) {
+        foreach ($routes as $id=>[$a,$b,$from,$to,$left,$right,$local,$description]) {
             $row=RouteCatalogue::entry($id);
             PolicyFailure::check($row['source']===$a && $row['destination']===$b && $row['mode']==='Lookup'
-                && $row['policies']===['read-only']);
-            $out[$id]=['source'=>$a,'destination'=>$b,'title'=>$row['purpose'],'sourceLabel'=>$left,'destinationLabel'=>$right,
-                'provides'=>$from,'consumes'=>$to,'fields'=>$row['fields'],'targetFields'=>[$local],
+                && $row['policies']===(in_array($id,self::LEDGER,true)?['ledger','read-only']:['read-only']));
+            $family=match ($a) {'FL-100'=>'calibration','FL-022'=>'drawing',default=>$a};
+            $out[$id]=['source'=>$family,'destination'=>$b,'title'=>$row['purpose'],'sourceLabel'=>$left,'destinationLabel'=>$right,
+                'provides'=>$from,'consumes'=>$to,'fields'=>match ($id) {
+                    'C121'=>['station_ref','location_ref'],'C142'=>['gauge_ref','hold_status'],default=>$row['fields'],
+                },'targetFields'=>[$local],
                 'key'=>'id','targetKey'=>'id','ownerOnly'=>true,'confirmSite'=>true,'factoryLookup'=>true,
                 'lookup'=>true,'actions'=>[],'events'=>[],'effect'=>$description];
         }
@@ -57,7 +67,7 @@ final class FactoryLookup
                 AND r.is_latest=1 AND r.approval_status='approved' AND t.status='approved'
                 AND a.is_demo=0 AND r.is_demo=0 AND s.is_demo=0 AND t.is_demo=0",
             ['C137',false]=>"SELECT id,version,component_code code FROM components WHERE status='active' AND is_demo=0",
-            default=>throw new PolicyFailure('unknown_contract',422),
+            default=>self::query($id,$source),
         };
         $op=$exact?'=':'>';
         $stmt=$db->prepare("SELECT * FROM ($sql) q WHERE id$op? ORDER BY id LIMIT 51");
@@ -66,8 +76,11 @@ final class FactoryLookup
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
             PolicyFailure::check(is_string($r['code']) && trim($r['code'])!=='' && strlen($r['code'])<=120,'missing_mapping',409);
             if (!$exact) {
-                unset($r['shipment'],$r['unit']);
+                $r=array_intersect_key($r,array_flip(['id','code','version']));
                 $r['label']=$r['code'];
+            } elseif ($id==='C121') {
+                $r['festivalKey']=hash_hmac('sha256',MiningContract::canonical([$r['festival'],$r['venue']]),MiningContract::epoch());
+                unset($r['festival'],$r['venue']);
             }
             $rows[]=$r;
         }
@@ -98,6 +111,7 @@ final class FactoryLookup
             foreach (['business','site','project'] as $key) $c[$side.'_'.$key]=$inst[$key];
         }
         if (isset($p['factoryDigest'])) $c['expected_digest']=$p['factoryDigest'];
+        if (self::supplemental($id)) return self::comparison($native,$p,$c);
         return (new FactoryReader($native))->read($id,'lookup',$c,$fields);
     }
 }

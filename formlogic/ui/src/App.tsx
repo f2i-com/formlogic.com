@@ -93,6 +93,15 @@ const AppRecords = lazyWithRetry(() => import('./pages/apps/AppRecords').then(m 
 const AppRuntimeRoot = lazyWithRetry(() => import('./components/app-runtime/AppEntryRouter').then(m => ({ default: m.AppEntryRouter })));
 
 // Lazy load pack marketplace pages
+const Suites = lazyWithRetry(() => import('./pages/Suites'));
+const suiteCatalogue = <>
+  <Route path="/suites" element={<Suites />} />
+  <Route path="/suites/:slug" element={<Suites />} />
+</>;
+const suiteWorkspaces = <>
+  <Route path="/suite-jobs/:jobId" element={<Suites />} />
+  <Route path="/suite-installations/:installationId" element={<Suites />} />
+</>;
 const Industries = lazyWithRetry(() => import('./pages/Industries'));
 const PackGalleryPage = lazyWithRetry(() => import('./pages/PackGalleryPage'));
 const PackDetailPage = lazyWithRetry(() => import('./pages/PackDetailPage'));
@@ -395,6 +404,7 @@ function AppRoutes() {
           {workspacePages}
           {editorPages}
         </Route>
+        <Route element={<SignInFirst />}>{suiteWorkspaces}</Route>
         <Route path="/diagrams" element={<SignInFirst />} />
         <Route path="/trash" element={<SignInFirst />} />
         {/* Public form response route - accessible without auth */}
@@ -402,6 +412,7 @@ function AppRoutes() {
         {/* Pack marketplace (public) */}
         <Route path="/industries" element={<Industries />} />
           <Route path="/industries/:industry" element={<Industries />} />
+          {suiteCatalogue}
           <Route path="/packs" element={<PackGalleryPage />} />
         <Route path="/packs/:slug" element={<PackDetailPage />} />
         {/* Docs (public) */}
@@ -453,6 +464,7 @@ function AppRoutes() {
         <Route element={<AppShell />}>
           <Route path="/industries" element={<Industries />} />
           <Route path="/industries/:industry" element={<Industries />} />
+          {suiteCatalogue}
           <Route path="/packs" element={<PackGalleryPage />} />
           <Route path="/packs/:slug" element={<PackDetailPage />} />
           <Route path="/dashboard" element={<Dashboard />} />
@@ -498,8 +510,10 @@ function AppRoutes() {
       <Route element={<AppShell />}>
           <Route path="/industries" element={<Industries />} />
           <Route path="/industries/:industry" element={<Industries />} />
+          {suiteCatalogue}
           <Route path="/packs" element={<PackGalleryPage />} />
           <Route path="/packs/:slug" element={<PackDetailPage />} />
+        {suiteWorkspaces}
         <Route path="/" element={<Dashboard />} />
         <Route path="/dashboard" element={<Navigate to="/" replace />} />
         <Route path="/demo" element={<Navigate to="/" replace />} />

@@ -1,0 +1,1264 @@
+{
+  "X001": {
+    "source": "sitepulse-site-diary-softn",
+    "destination": "FL-028",
+    "fields": [
+      "site_ref",
+      "defect_ref",
+      "observed_at"
+    ],
+    "negative": "Reject a different site. Leave sign-off pending.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "sitepulse-site-diary-softn",
+        "version": "1.0.0",
+        "table": "defects",
+        "columns": {
+          "id": "INTEGER",
+          "project_id": "INTEGER",
+          "status": "TEXT",
+          "updated_at": "INTEGER"
+        },
+        "schema": "1c0c2174a4ca43c6c93f2f1068029f2bce289995b73d609fd2ffaa92b1857731",
+        "archive": "3b1b884e8bd39881bbd8197c2b810bd173d1b2f979298fd60c4c500f51381414"
+      },
+      "destination": {
+        "slug": "fl-028-construction-handover",
+        "version": "1.0.0",
+        "table": "defects",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "6ea90dbbdbbb53413ada4ab5454fbd8e8b71148fed16b2d1e9d412d7442bcce8",
+        "archive": "91c36545e8d2ed04c045f52d7d730535d9774a24875a00d7f529fc0e2b937a75"
+      }
+    },
+    "guard": "sameSite",
+    "blocker": "Project-to-property mapping and observed instant. Creation and due dates do not establish observation."
+  },
+  "X002": {
+    "source": "food-orders",
+    "destination": "FL-244",
+    "fields": [
+      "order_ref",
+      "ready_at",
+      "branch_ref"
+    ],
+    "negative": "Replay creates one ticket. Collection stays unconfirmed.",
+    "versions": {
+      "source": "1.2.1",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "food-orders",
+        "version": "1.2.1",
+        "table": "orders",
+        "columns": {
+          "id": "INTEGER",
+          "status": "TEXT",
+          "version": "INTEGER"
+        },
+        "schema": "cd31b2f316b2dea0309fc4430d52e5a6bf6b2fc9a995ac946a6be9b9a37d272e",
+        "archive": "7be3089c72d2d0071fab7869f8ddbff4fb8530bd9edbca5217ebae13eccf65ae"
+      },
+      "destination": {
+        "slug": "fl-244-order-pickup-queue",
+        "version": "1.0.0",
+        "table": "orders",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "5c0b853bdd50570c0410cd5858f3e9768be8fde34983db81ac17fd8f461ecdf3",
+        "archive": "97ffdee53c7314dfda48804dc6a8512d77d9d2836c6a585d2ad69ecaf14d8267"
+      }
+    },
+    "guard": "pickupEligible",
+    "blocker": "Ready transition timestamp, branch binding and explicit pickup choice. Pickup time is not the ready time."
+  },
+  "X003": {
+    "source": "brewdesk-cafe-ops-softn",
+    "destination": "FL-080",
+    "fields": [
+      "sale_ref",
+      "cup_count",
+      "branch_ref"
+    ],
+    "negative": "Reject fractional cups. Never post a deposit.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "brewdesk-cafe-ops-softn",
+        "version": "1.0.0",
+        "table": "cafe_orders",
+        "columns": {
+          "id": "INTEGER",
+          "order_number": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "28fe4b4d7a7246d583432b8e6c2501170181700e8a77582bfd4b37050fb892b0",
+        "archive": "32a474217ebd77c732064634d50f5aba3aefbbd7ae0feb6e55f6fad2c51f8582"
+      },
+      "destination": {
+        "slug": "fl-080-reusable-cup-deposit",
+        "version": "1.0.0",
+        "table": "issues",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "5ba5c4b522c6923d9d54c67afa09ee8f3a09dc874b77499bf29edeef4cd88acd",
+        "archive": "d256691c86789779b8ba9d19fe32a6f90cc31acb32fe4a4890bf98e62436887e"
+      }
+    },
+    "guard": "wholeCups",
+    "blocker": "Approved reusable cup count and station. Do not infer cups from sales or item text."
+  },
+  "X004": {
+    "source": "passmaster-restaurant-softn",
+    "destination": "FL-078",
+    "fields": [
+      "sitting_ref",
+      "party_size",
+      "service_date"
+    ],
+    "negative": "Overcapacity stays pending. Do not reserve tables.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "passmaster-restaurant-softn",
+        "version": "1.0.0",
+        "table": "reservations",
+        "columns": {
+          "id": "INTEGER",
+          "party_size": "INTEGER",
+          "res_date": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "a9366b90e7d77354d3a9bce42b191228597b52f5f9e7827b851de62d72b8c5ca",
+        "archive": "03cf39542fdab2570652bf8b6aa58c40cc884a4df2ee3b04c5de15383c68a228"
+      },
+      "destination": {
+        "slug": "fl-078-restaurant-set-menu-preorders",
+        "version": "1.0.0",
+        "table": "dining_groups",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "6e5efb9eed6191754e292e1dffa729a3a020241b26091968e2b62cd6f906449e",
+        "archive": "4899c1de216755b9e403a549aa05b5954ae39ae22c1d53c8d2d1423251219930"
+      }
+    },
+    "guard": "partyFits",
+    "blocker": "Confirmed sitting binding and current remaining capacity. Review cannot reserve seats."
+  },
+  "X005": {
+    "source": "catercraft-catering-softn",
+    "destination": "FL-072",
+    "fields": [
+      "event_ref",
+      "servings",
+      "due_at"
+    ],
+    "negative": "Past deadline blocks request. No order created.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "catercraft-catering-softn",
+        "version": "1.0.0",
+        "table": "catering_jobs",
+        "columns": {
+          "id": "INTEGER",
+          "event_date": "TEXT",
+          "guest_count": "INTEGER",
+          "status": "TEXT"
+        },
+        "schema": "d67763863c03b27ab7241634a77c60182301b581d31cc69f93d718a042db73e7",
+        "archive": "a372705ec3b0850625d21230c5bbd8fdfa432cff65070fe12901b881f74b7014"
+      },
+      "destination": {
+        "slug": "fl-072-custom-cake-orders",
+        "version": "1.0.0",
+        "table": "orders",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "280ca0f560c1d1ae283263f11989cbdf2a1c9d2985bc277c231cae71b73babdb",
+        "archive": "c24cb5d692d1739c147fb1917089674b691456c386d67a8db92b7c467c5d924e"
+      }
+    },
+    "guard": "inTime",
+    "blocker": "Owner-confirmed servings and zoned due time distinct from the event date."
+  },
+  "X006": {
+    "source": "grillstack-burger-ops-softn",
+    "destination": "FL-244",
+    "fields": [
+      "ticket_ref",
+      "branch_ref",
+      "ready_at"
+    ],
+    "negative": "Cancelled ticket clears pending offer only.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "grillstack-burger-ops-softn",
+        "version": "1.0.0",
+        "table": "shop_orders",
+        "columns": {
+          "id": "INTEGER",
+          "order_type": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "d7cb0e303a0079a7192d84e958933e4063ecbee90284285ca8128165a0df2ced",
+        "archive": "b48e4fec8b4df88a3697769ed1720f8bdc0fb06615497605f4ca896856f51f3e"
+      },
+      "destination": {
+        "slug": "fl-244-order-pickup-queue",
+        "version": "1.0.0",
+        "table": "orders",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "5c0b853bdd50570c0410cd5858f3e9768be8fde34983db81ac17fd8f461ecdf3",
+        "archive": "97ffdee53c7314dfda48804dc6a8512d77d9d2836c6a585d2ad69ecaf14d8267"
+      }
+    },
+    "guard": "ticketActive",
+    "blocker": "Precise ready timestamp and approved branch. Recheck cancellation at decision."
+  },
+  "X007": {
+    "source": "mechanic-workshop-softn",
+    "destination": "FL-042",
+    "fields": [
+      "job_ref",
+      "tyre_set_ref",
+      "required_at"
+    ],
+    "negative": "Wrong vehicle binding blocks retrieval.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "mechanic-workshop-softn",
+        "version": "1.0.0",
+        "table": "job_cards",
+        "columns": {
+          "id": "INTEGER",
+          "vehicle_id": "INTEGER",
+          "status": "TEXT"
+        },
+        "schema": "c40ab5fbdbdd1e2df331faf5887420ace521166fea7160e403f73a978ebf4fd8",
+        "archive": "cad00d3da06c076506c526d7a7b8aa0e6ee9e7f22209847aa883acb8ea78a0f8"
+      },
+      "destination": {
+        "slug": "fl-042-tyre-storage-changeovers",
+        "version": "1.0.0",
+        "table": "sets",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "ad221acaf7835df48a4c0b845dd484fe333ce7835abdd5d81aff479f2d37d07a",
+        "archive": "e9d8203a5802fd8eca102f992a714ff14ed20236e09822bdfb6e9dbd35ca114a"
+      }
+    },
+    "guard": "sameVehicle",
+    "blocker": "Explicit storage-set mapping, vehicle authority and required pickup time."
+  },
+  "X008": {
+    "source": "plumbing-field-service-softn",
+    "destination": "FL-242",
+    "fields": [
+      "visit_ref",
+      "quote_ref",
+      "revision"
+    ],
+    "negative": "A superseded estimate cannot be sent.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "plumbing-field-service-softn",
+        "version": "1.0.0",
+        "table": "site_visits",
+        "columns": {
+          "id": "INTEGER",
+          "job_id": "INTEGER",
+          "visit_date": "TEXT"
+        },
+        "schema": "8b21d6130f6d150ae6ef681444147ff2602fffb3cf30b96790637417db56647f",
+        "archive": "81e0511634073494bae4604c2c6f5a01c1c091ac0f294b675ea4ce01ee5448fa"
+      },
+      "destination": {
+        "slug": "fl-242-online-quotes-options",
+        "version": "1.0.0",
+        "table": "versions",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "91876f1587e28087415fc16f8f38c584e5900e34fda937256c194a4ac1e62143",
+        "archive": "46096eda87b74c84d1776ce1d8bb41323018101624e41678af7a4df89605c4b5"
+      }
+    },
+    "guard": "currentQuote",
+    "blocker": "Binding to an issued quote revision and explicit approval for release."
+  },
+  "X009": {
+    "source": "cleanshift-cleaning-softn",
+    "destination": "FL-246",
+    "fields": [
+      "site_ref",
+      "round_ref",
+      "interval_days"
+    ],
+    "negative": "Duplicate round creates no second agreement.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "cleanshift-cleaning-softn",
+        "version": "1.0.0",
+        "table": "cleaning_jobs",
+        "columns": {
+          "id": "INTEGER",
+          "scheduled_date": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "bc99f98642ae66804b33e85faa10127fda7d910118a7a124967a3aa37159319a",
+        "archive": "c76fc14f39a50a7c9d80071ef2d29cdd2bf872329739cb366dc5e1655cd131b6"
+      },
+      "destination": {
+        "slug": "fl-246-service-contract-renewals",
+        "version": "1.0.0",
+        "table": "agreements",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "d6f9699a4539720f184115fa3c96ce190c674b35e85c3e9c62a57b556eae1608",
+        "archive": "17269a66ea0633752a12cf2f98e2211e8e9ce70ad893e3d5a2f9eed2b849caa3"
+      }
+    },
+    "guard": "roundUnique",
+    "blocker": "Stable site and recurring round identifiers plus explicit interval."
+  },
+  "X010": {
+    "source": "fleetflow-fleet-softn",
+    "destination": "FL-033",
+    "fields": [
+      "vehicle_ref",
+      "available_from",
+      "available_to"
+    ],
+    "negative": "Conflicting allocation stays unresolved.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "fleetflow-fleet-softn",
+        "version": "1.0.0",
+        "table": "vehicles",
+        "columns": {
+          "id": "INTEGER",
+          "status": "TEXT",
+          "updated_at": "INTEGER"
+        },
+        "schema": "1645954ddb843e75f9c66754c95f633e46cfcc7192be89a31eef081f5f39cceb",
+        "archive": "c854d5dfbe13457b21f3ae01b4c9173e9c078c8989ceff13e3277b9f7c510f52"
+      },
+      "destination": {
+        "slug": "fl-033-courier-dispatch-pod",
+        "version": "1.0.0",
+        "table": "runs",
+        "columns": {
+          "id": "INTEGER"
+        },
+        "schema": "babd7cfdd25830ba416bc487b8d0b12d2a4400a6c892d84ca97c1f7e236d7f54",
+        "archive": "d7b2ed257ad8f2f749d063b1014ba80ea91dc0281f256c32f7c84bbec6699fba"
+      }
+    },
+    "guard": "fleetFree",
+    "blocker": "Verified vehicle calendar and non-overlapping availability interval."
+  },
+  "X011": {
+    "source": "property-maintenance-softn",
+    "destination": "FL-052",
+    "fields": [
+      "request_ref",
+      "job_ref",
+      "status_code"
+    ],
+    "negative": "Completion never closes a committee decision.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "property-maintenance-softn",
+        "version": "1.0.0",
+        "table": "work_orders",
+        "columns": {
+          "id": "INTEGER",
+          "request_id": "INTEGER",
+          "status": "TEXT",
+          "updated_at": "INTEGER"
+        },
+        "schema": "5fb1748360155b2e39e24a5d4fefac2e033c0f4c8206bdc1ad1817b336465f08",
+        "archive": "58e9dc914c16c1fec366dcde379989a9f332d8989dfdb0255b82cb7b443c537d"
+      },
+      "destination": {
+        "slug": "fl-052-strata-requests-committee",
+        "version": "1.0.0",
+        "table": "requests",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "78b123da24420696c904d2bb527868ce294038d4ddfe4264135cc84f9c75e731",
+        "archive": "4a347de650ccb305f7cbb5f3747cb41b6ae8552a682c3bedc3dca0ad238b8b96"
+      }
+    },
+    "guard": "progressOnly",
+    "blocker": "Cross-system strata request reference and approved status translation. No closure."
+  },
+  "X012": {
+    "source": "stayready-short-stay-softn",
+    "destination": "FL-065",
+    "fields": [
+      "property_ref",
+      "turnover_at",
+      "set_count"
+    ],
+    "negative": "Changed checkout invalidates old request.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "stayready-short-stay-softn",
+        "version": "1.0.0",
+        "table": "turnovers",
+        "columns": {
+          "id": "INTEGER",
+          "property_id": "INTEGER",
+          "turnover_date": "TEXT",
+          "start_time": "TEXT"
+        },
+        "schema": "723514f5d17738d2a0985a35f957ed7376898ee16e5ba9882d84787798d45a8b",
+        "archive": "6a44b2014916dd48c629f13f8f809cbc9ee4719c4aff6d5fb29526f6c6ed7e18"
+      },
+      "destination": {
+        "slug": "fl-065-holiday-house-linen-exchange",
+        "version": "1.0.0",
+        "table": "packs",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "6c71d13c1c84e33ecaf8e2d395e6953f2300c0045003ff8a23086a0cfdb6a4f2",
+        "archive": "40698222087a1f083bd80be9b788360093ffc426cf0e541b51214d35af60225c"
+      }
+    },
+    "guard": "currentCheckout",
+    "blocker": "Authoritative checkout revision, zoned turnaround and exact linen set count."
+  },
+  "X013": {
+    "source": "counterflow-retail-ops-softn",
+    "destination": "FL-090",
+    "fields": [
+      "sale_ref",
+      "branch_ref",
+      "revision"
+    ],
+    "negative": "No automatic charge or stock hold.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "counterflow-retail-ops-softn",
+        "version": "1.0.0",
+        "table": "stock_movements",
+        "columns": {
+          "id": "INTEGER",
+          "movement_type": "TEXT",
+          "move_date": "TEXT"
+        },
+        "schema": "790ec920750df68558495a8311fcf10d653d811fc15449d2315cd47c04b7ab3f",
+        "archive": "9062d66e3c2296030816a00f70b88eb9e7851b7e39ab5c56e8981803d0b1a614"
+      },
+      "destination": {
+        "slug": "fl-090-local-shop-layby",
+        "version": "1.0.0",
+        "table": "goods",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "cf5e466f586b01884a8b2c5dc04144cf7c4b5b23092346963f4358c1e6cb1207",
+        "archive": "b4e24c3464765fe22db86549aa9fae812ac71045c5dcfe6fe46e328459fc3bb8"
+      }
+    },
+    "guard": "noCharge",
+    "blocker": "Counterflow has movements but no qualified sale revision or branch-scoped sale record."
+  },
+  "X014": {
+    "source": "inventory-purchase-orders-softn",
+    "destination": "FL-091",
+    "fields": [
+      "item_ref",
+      "quantity",
+      "unit"
+    ],
+    "negative": "Unit mismatch blocks offer. Never release production.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "inventory-purchase-orders-softn",
+        "version": "1.0.0",
+        "table": "products",
+        "columns": {
+          "id": "INTEGER",
+          "stock_on_hand": "INTEGER",
+          "updated_at": "INTEGER"
+        },
+        "schema": "ecd28cec3ffc2c9021e2f91c149fbe1ac17b811e3ea8a1d29cdaa084aa7fbe35",
+        "archive": "46bb611aec2a6477cb41ea6f3da7715a80dd5f11b8faa376352fb566ea5ba1a0"
+      },
+      "destination": {
+        "slug": "fl-091-factory-work-orders-routing",
+        "version": "1.0.0",
+        "table": "products",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "45983a58d6c6085e4c3346878cae4f6836213e5d178d1e7eab8da9bfc1c67b49",
+        "archive": "3313424819f3f1450123c202fb10de30cf4cb97c9b0cb7cea7a1ab8d59dc3178"
+      }
+    },
+    "guard": "sameUnit",
+    "blocker": "Mapped stock unit, material and reconciled unallocated quantity."
+  },
+  "X015": {
+    "source": "agrilog-farm-softn",
+    "destination": "FL-104",
+    "fields": [
+      "field_ref",
+      "task_ref",
+      "required_at"
+    ],
+    "negative": "Conflicting booking never allocates a machine.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "agrilog-farm-softn",
+        "version": "1.0.0",
+        "table": "farm_jobs",
+        "columns": {
+          "id": "INTEGER",
+          "paddock_id": "INTEGER",
+          "scheduled_date": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "7ba6f2432acec4be59a8991f47457bf76daa73b01576d1e81ed1a69dd3e8c791",
+        "archive": "9671abb1ea2ae7f7ae0039f1029d5f2ee31cfdff5e9dc310ad074aa2ad9225dc"
+      },
+      "destination": {
+        "slug": "fl-104-farm-machinery-scheduling",
+        "version": "1.0.0",
+        "table": "fields",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "cc39bedb00514f2703a3f803d338ceac18eb8cd0ee6e640f4ec5f8aec6464202",
+        "archive": "82c66f72dffd90584c6f2aaf7ad5d23cec68f7698eed01e94ed2dcff85c7c3df"
+      }
+    },
+    "guard": "machineFree",
+    "blocker": "Reviewed machine calendar, field identity and requested instant."
+  },
+  "X016": {
+    "source": "dog-walking",
+    "destination": "FL-137",
+    "fields": [
+      "animal_ref",
+      "window_start",
+      "window_end"
+    ],
+    "negative": "Missing custodian approval blocks transfer.",
+    "versions": {
+      "source": "1.2.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "dog-walking",
+        "version": "1.2.0",
+        "table": "walks",
+        "columns": {
+          "id": "INTEGER",
+          "walk_date": "TEXT",
+          "start_time": "TEXT",
+          "minutes": "INTEGER",
+          "status": "TEXT",
+          "version": "INTEGER"
+        },
+        "schema": "5e9f7f1cdefe7bac3191f648205f6e299dbadaaba690ebf953cdac1ec5b0be75",
+        "archive": "a8a16b76c372154c9a11b04bfa8f3ba54a97bd19b3db789374ceb8d8fc1e0020"
+      },
+      "destination": {
+        "slug": "fl-137-pet-transport-handover",
+        "version": "1.0.0",
+        "table": "handovers",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "d2bbd6f11691177f4b5099e6cd0b4518489ed10a5b8607525d7c35ec00cda424",
+        "archive": "8fa2bba7cb6af46c2d111ee80a941a9614e4e895634936ff72f4aae6e45665ac"
+      }
+    },
+    "guard": "custodianConsent",
+    "blocker": "Stable pet reference and explicit current custodian permission. Dog name is not an identity."
+  },
+  "X017": {
+    "source": "pawroute-pet-care-softn",
+    "destination": "FL-135",
+    "fields": [
+      "animal_ref",
+      "zone_ref",
+      "service_date"
+    ],
+    "negative": "No address shared. Wrong zone rejected.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "pawroute-pet-care-softn",
+        "version": "1.0.0",
+        "table": "walks",
+        "columns": {
+          "id": "INTEGER",
+          "pet_id": "INTEGER",
+          "walk_date": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "2093a9e002239474e911e876ba3104eaa8bdaa57e1c45cb5c7846df81ce4eaa1",
+        "archive": "670ca5438c4d51021c53a5f7a729fecd121fec907051b88e1bdca7668e01238e"
+      },
+      "destination": {
+        "slug": "fl-135-mobile-dog-wash-routes",
+        "version": "1.0.0",
+        "table": "stops",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "3ee9cfa947b9690a43f00e88ff6f8155f63d4bef0b669c9c38874d2ee6e14185",
+        "archive": "7c5a973c836141ed3b1bac6d13b3a39c3cc1d5befe0504af205a49d5fe252492"
+      }
+    },
+    "guard": "sameZone",
+    "blocker": "Approved service zone and pet alias without addresses."
+  },
+  "X018": {
+    "source": "clinic-appointment-intake-softn",
+    "destination": "FL-149",
+    "fields": [
+      "slot_ref",
+      "start_at",
+      "end_at"
+    ],
+    "negative": "Reject patient fields. Never reserve on intake alone.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "clinic-appointment-intake-softn",
+        "version": "1.0.0",
+        "table": "appointments",
+        "columns": {
+          "id": "INTEGER",
+          "appt_date": "TEXT",
+          "appt_time": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "d3945e823751b3c1f05d1f957ee297f72c4b921d649150cb86272bb834eaa1b5",
+        "archive": "0f0c62402dffd1c96855264e8c386947cfa7b93ed65a308c5f0bba6a4d9a55b7"
+      },
+      "destination": {
+        "slug": "fl-149-practice-room-bookings",
+        "version": "1.1.0",
+        "table": "rooms",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "2a86e45c9553699c9783c559cfa1ff74eac506c45aa3e10aad0557b215e205ea",
+        "archive": "5f1644f4deb39458587ed45bc79f121bd8525cbe039defdd405c4126567b3a3a"
+      }
+    },
+    "guard": "noPatientFields",
+    "blocker": "Approved slot duration, room and time zone. Intake does not authorise clinical disclosure."
+  },
+  "X019": {
+    "source": "salon-beauty-studio-softn",
+    "destination": "FL-158",
+    "fields": [
+      "chair_ref",
+      "start_at",
+      "end_at"
+    ],
+    "negative": "Overlapping window rejected at confirmation.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "salon-beauty-studio-softn",
+        "version": "1.0.0",
+        "table": "appointments",
+        "columns": {
+          "id": "INTEGER",
+          "appt_date": "TEXT",
+          "appt_time": "TEXT",
+          "duration_minutes": "INTEGER",
+          "status": "TEXT"
+        },
+        "schema": "7591fac51b30a76b542064a66415276bae4c4867e8c65c336a9a435985bb4151",
+        "archive": "e4995a09b76c880b9fd637a2f4168a03a3b3238e9580e2f7a616e61f78977272"
+      },
+      "destination": {
+        "slug": "fl-158-beauty-chair-rentals",
+        "version": "1.0.0",
+        "table": "blocks",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "062b4309f660610b1e871de32f6529bbbb5a50e4840079a54a58e8d0b12156b8",
+        "archive": "889ce48c6503374791336328a856b114ecaa01eaea583aff76b35e5b92e4ac3e"
+      }
+    },
+    "guard": "chairFree",
+    "blocker": "Explicit chair assignment and overlap check. A stylist does not identify a chair."
+  },
+  "X020": {
+    "source": "tutortrack-tutoring-softn",
+    "destination": "FL-169",
+    "fields": [
+      "course_ref",
+      "session_ref",
+      "seat_count"
+    ],
+    "negative": "No student identity or automatic enrolment.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "tutortrack-tutoring-softn",
+        "version": "1.0.0",
+        "table": "lessons",
+        "columns": {
+          "id": "INTEGER",
+          "lesson_date": "TEXT",
+          "start_time": "TEXT",
+          "duration": "INTEGER"
+        },
+        "schema": "ac619bdeda4adbc6fd9217c67bc25018df4aca464ef94fb98b205d3dd81c5d43",
+        "archive": "fe79b0a8900b2af96212dbb4b40f3fc60b35467adc3ca920161e13d620645e5a"
+      },
+      "destination": {
+        "slug": "fl-169-short-course-waitlists",
+        "version": "1.0.0",
+        "table": "sessions",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "87a981c6e60e4ba3bac64848937bc3f77d75be40c78ac512ddc427335138d4af",
+        "archive": "41624e25c208c95fdef31e45d9c3f2d0b434fd31dd0940e2dac0b6b38f9fa94d"
+      }
+    },
+    "guard": "noEnrolment",
+    "blocker": "Approved course and session binding plus requested seats. No student data."
+  },
+  "X021": {
+    "source": "fitstudio-coaching-softn",
+    "destination": "FL-180",
+    "fields": [
+      "session_ref",
+      "item_ref",
+      "quantity"
+    ],
+    "negative": "Return shortfall remains visible.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "fitstudio-coaching-softn",
+        "version": "1.0.0",
+        "table": "sessions",
+        "columns": {
+          "id": "INTEGER",
+          "session_date": "TEXT",
+          "session_time": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "de40c085d9fa06dfc8b1b5f7af49af1773547bd3ba54c3cf702228a53c3a4542",
+        "archive": "9114a87f0b80c80156a0c585fda98ce3ae73f73ce9cfdc3f43009b76ae10fb12"
+      },
+      "destination": {
+        "slug": "fl-180-sports-equipment-issue",
+        "version": "1.0.0",
+        "table": "stock",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "a7935fb63d4c0d6b0b4f6961651ba3de75708bb2c6a825e40e4e9451094457b1",
+        "archive": "ad47283894dc97156bbaaa102f4d4b0a5382e462ffd8b1bccd75c6cd4a52b00a"
+      }
+    },
+    "guard": "showShortfall",
+    "blocker": "Owner-selected equipment item, quantity and current returns check."
+  },
+  "X022": {
+    "source": "event-management-softn",
+    "destination": "FL-194",
+    "fields": [
+      "event_ref",
+      "start_at",
+      "end_at"
+    ],
+    "negative": "Changing dates invalidates prior acceptance.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "event-management-softn",
+        "version": "1.0.0",
+        "table": "speakers",
+        "columns": {
+          "id": "INTEGER",
+          "session_slot": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "bb45e0aedc6ca42688626cb69653f38d791bf4e2d805edf31464ab0eb24ac598",
+        "archive": "12c737b32cc07cef36bea4d448a56f64972f9f90705e524ec30a511d0029fee3"
+      },
+      "destination": {
+        "slug": "fl-194-stage-crew-cues",
+        "version": "1.0.0",
+        "table": "productions",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "48a2ca2f535407acdc02da33ceb0a155f919132971bd7a9b859330bebc9d1596",
+        "archive": "828b526badceeb4c26dcee10e61b2ff7902ddec3ed26dd9f57b4cbe4c1b5203d"
+      }
+    },
+    "guard": "currentDates",
+    "blocker": "A speaker slot is not a versioned event calendar. Require event and exact zoned times."
+  },
+  "X023": {
+    "source": "venueops-venue-hire-softn",
+    "destination": "FL-188",
+    "fields": [
+      "hall_ref",
+      "start_at",
+      "end_at"
+    ],
+    "negative": "Conflict with a recurring booking blocks confirmation.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "venueops-venue-hire-softn",
+        "version": "1.0.0",
+        "table": "bookings",
+        "columns": {
+          "id": "INTEGER",
+          "space_id": "INTEGER",
+          "booking_date": "TEXT",
+          "start_time": "TEXT",
+          "end_time": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "672361aa41dfdcd751e5b46f5d5931683a47556572083155d96446dbfb32731a",
+        "archive": "5d57269cd7353a68c1a7b61849e70d76df7d852c057b4d41b296ed59c6a3cb50"
+      },
+      "destination": {
+        "slug": "fl-188-community-hall-bookings",
+        "version": "1.1.0",
+        "table": "sessions",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "087660d501ee39aeb0277bd73aaeb4e88366d01a502094ec61ef5a8d2e56dcf0",
+        "archive": "3e51918bfe76dc28abbfe137cb0312e83b209c8e2153adae8dee17c8feb6d2dc"
+      }
+    },
+    "guard": "recurrenceFree",
+    "blocker": "Reviewed space alias, time zone and recurring-series conflict check."
+  },
+  "X024": {
+    "source": "repairbench-device-repair-softn",
+    "destination": "FL-215",
+    "fields": [
+      "asset_ref",
+      "job_ref",
+      "status_code"
+    ],
+    "negative": "No automatic user assignment or wipe.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "repairbench-device-repair-softn",
+        "version": "1.0.0",
+        "table": "repair_jobs",
+        "columns": {
+          "id": "INTEGER",
+          "device_id": "INTEGER",
+          "status": "TEXT",
+          "updated_at": "INTEGER"
+        },
+        "schema": "026e58211c9b71947128df0e6d7b9fa28d21f276e8d0a866aa04cc932222f2bc",
+        "archive": "5c948abd7023df64a9e44a5484f5a7aaa1f00336ca62e3092b3f52ec2d2ce824"
+      },
+      "destination": {
+        "slug": "fl-215-computer-deployment-handover",
+        "version": "1.0.0",
+        "table": "devices",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "1e8cba6804121d0ffffdca9ce293a16d713093807f1e6953f12b2ca41d3ebd48",
+        "archive": "bcee866bd2a99678923436921f1b095fc4ba6da4c623ca51cf8e125ce2f1d4ed"
+      }
+    },
+    "guard": "noDeviceAction",
+    "blocker": "Verified physical asset alias and completion state. No deployment command."
+  },
+  "X025": {
+    "source": "finance-os-au-softn",
+    "destination": "FL-221",
+    "fields": [
+      "entity_ref",
+      "period_ref",
+      "currency"
+    ],
+    "negative": "Reject non-AUD scope. No posting or filing.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "finance-os-au-softn",
+        "version": "1.0.0",
+        "table": "au_annual_reviews",
+        "columns": {
+          "id": "INTEGER",
+          "review_date": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "837042fbccff839ca8f1a6f0d9189ea02fc5e776828275dfcf65189588de044c",
+        "archive": "fbc8a46a8b7a6554262090ac06911b1e3d592197178dd2c1f524b95942a481ab"
+      },
+      "destination": {
+        "slug": "fl-221-bookkeeping-client-docs",
+        "version": "1.0.0",
+        "table": "periods",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "9cebde0d29a9db65311b17ba2bbcce813807c40130ddb1bcb989f222bde0f758",
+        "archive": "3af39132b6dd2c2912e908e648961d030adee2e5dcdeb10044a1492637608439"
+      }
+    },
+    "guard": "australianEntity",
+    "blocker": "Explicit Australian entity, reporting period and AUD. Adviser reviews are not reporting periods."
+  },
+  "X026": {
+    "source": "finance-os-us-softn",
+    "destination": "FL-221",
+    "fields": [
+      "entity_ref",
+      "period_ref",
+      "currency"
+    ],
+    "negative": "Reject non-USD scope. No posting or filing.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "finance-os-us-softn",
+        "version": "1.0.0",
+        "table": "us_annual_reviews",
+        "columns": {
+          "id": "INTEGER",
+          "review_date": "TEXT",
+          "status": "TEXT"
+        },
+        "schema": "dfd7fb943b035b871b1cfe9343cbdff4f9979e77b68d76d27507bc57d3c3fe27",
+        "archive": "6ba0b2d8e5326cebb441490e8d8f1d6358a6831d1358b75a80d11a335d8d9119"
+      },
+      "destination": {
+        "slug": "fl-221-bookkeeping-client-docs",
+        "version": "1.0.0",
+        "table": "periods",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "9cebde0d29a9db65311b17ba2bbcce813807c40130ddb1bcb989f222bde0f758",
+        "archive": "3af39132b6dd2c2912e908e648961d030adee2e5dcdeb10044a1492637608439"
+      }
+    },
+    "guard": "usEntity",
+    "blocker": "Explicit US entity, reporting period and USD. Adviser reviews are not reporting periods."
+  },
+  "X027": {
+    "source": "hr-people-softn",
+    "destination": "FL-235",
+    "fields": [
+      "starter_ref",
+      "site_ref",
+      "start_date"
+    ],
+    "negative": "Revoked start blocks request. No credentials created.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "hr-people-softn",
+        "version": "1.0.0",
+        "table": "onboardings",
+        "columns": {
+          "id": "INTEGER",
+          "start_date": "TEXT",
+          "updated_at": "INTEGER"
+        },
+        "schema": "38325f368b98bf8a7f963fe503cf3d969c8da8112f3fda8fbd557e2fb74b6633",
+        "archive": "68b74494ae58a09a26f85969514be8df58d9c46b8a9d7a55b8f144707dbaa050"
+      },
+      "destination": {
+        "slug": "fl-235-new-starter-desk-access",
+        "version": "1.0.0",
+        "table": "starters",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "3d4c00d8269381680ea750d7b856de604fa66dca6de25d14bbf8d0d12ad00a63",
+        "archive": "857021df34bb1dde9c0070c99ea6903a84011d24a38be276fdd298926da9ec5d"
+      }
+    },
+    "guard": "approvedStart",
+    "blocker": "Stable approved-start revision, revocation source and site alias. No employee particulars."
+  },
+  "X028": {
+    "source": "ohs-qms-softn",
+    "destination": "FL-164",
+    "fields": [
+      "role_ref",
+      "course_ref",
+      "due_date"
+    ],
+    "negative": "No incident details. Never certify completion.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "ohs-qms-softn",
+        "version": "1.0.0",
+        "table": "ohs_training",
+        "columns": {
+          "id": "INTEGER",
+          "completion_date": "TEXT",
+          "is_mandatory": "TEXT"
+        },
+        "schema": "92aa865ddf779eef7ceb5138fd6cdfa32e87747606ed2d0b56335d9a4d9e374d",
+        "archive": "d85ee9c736abe24ce1f4c8773b7f7cc8e18fcdd1bf4a0999545f762e585703a9"
+      },
+      "destination": {
+        "slug": "fl-164-workplace-competency-matrix",
+        "version": "1.0.0",
+        "table": "requirements",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "c25ed63d42d19d950d028e19f0021bec2286ae0f4a2388291e5a5a9115a2a4f3",
+        "archive": "f20a78bb65aeb08b7867d768d879934f8b01f0128768226d04750a3acf2398d6"
+      }
+    },
+    "guard": "trainingOnly",
+    "blocker": "Approved role, course and requirement deadline. Completion and expiry do not prove competence."
+  },
+  "X029": {
+    "source": "customer-service-softn",
+    "destination": "FL-247",
+    "fields": [
+      "case_ref",
+      "product_ref",
+      "opened_at"
+    ],
+    "negative": "No refund or coverage decision.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "customer-service-softn",
+        "version": "1.0.0",
+        "table": "support_tickets",
+        "columns": {
+          "id": "INTEGER",
+          "status": "TEXT",
+          "created_at": "INTEGER"
+        },
+        "schema": "e0af898743a1ad79a99f2f45015af3524bc5df8c12fb36dc2efe61c13a5ddd50",
+        "archive": "b4d40ee5c139665e5d70e9dbffec37ae5b3d10e38d143d06e3e15900fbe96428"
+      },
+      "destination": {
+        "slug": "fl-247-customer-warranty-returns",
+        "version": "1.0.0",
+        "table": "requests",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "2dbdc0f9850bd70e50593bdcae1bef94a2f99665232c24d46384814fae16ba54",
+        "archive": "d92ac660f285ddbec3b47cb754ed83b17a2489499cd7e48453b0d27839955663"
+      }
+    },
+    "guard": "noRefund",
+    "blocker": "Product binding and authenticated opening instant with explicit time zone."
+  },
+  "X030": {
+    "source": "aokie-receptionist-softn",
+    "destination": "FL-245",
+    "fields": [
+      "request_ref",
+      "slot_ref",
+      "confirmed_at"
+    ],
+    "negative": "Expired slot returns a conflict. No transcript or call triggered.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "aokie-receptionist-softn",
+        "version": "1.0.0",
+        "table": "ak_appointments",
+        "columns": {
+          "id": "INTEGER",
+          "call_id": "INTEGER",
+          "status": "TEXT",
+          "appt_date": "TEXT",
+          "appt_time": "TEXT"
+        },
+        "schema": "14b845aa33f7e706df8a86891aa66d4d2f5fbcb84cbca45c45592b67c6d46bc8",
+        "archive": "2df2b819d7142c711deb34f8fbbb33bab295362c7061922a7d35f1a4f13f61b4"
+      },
+      "destination": {
+        "slug": "fl-245-appointment-cancellation-waitlist",
+        "version": "1.0.0",
+        "table": "openings",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "a89e7ee4ac99ddda5667872d4835b81f6607ecbc25aaef500933b3cdedac360d",
+        "archive": "5f7c5f4e7c305009dbc8bbd3d68c7c40fccd489f75e9f97951c886d98efe5b2a"
+      }
+    },
+    "guard": "callerConsent",
+    "blocker": "Qualified Aokie consent event, caller agreement time and unexpired slot. A missed call is insufficient."
+  },
+  "X031": {
+    "source": "job-invoice-management-softn",
+    "destination": "FL-250",
+    "fields": [
+      "job_ref",
+      "invoice_ref",
+      "currency"
+    ],
+    "negative": "An invoice cannot become an internal cost or payment.",
+    "versions": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": {
+      "source": {
+        "slug": "job-invoice-management-softn",
+        "version": "1.0.0",
+        "table": "invoices",
+        "columns": {
+          "id": "INTEGER",
+          "job_id": "INTEGER",
+          "status": "TEXT",
+          "updated_at": "INTEGER"
+        },
+        "schema": "50a86b60ebab1ba33166dd08efff57c400b905ca84269fb4934fa9bdd50e26c7",
+        "archive": "95ca8851cca373fcdde020f00ea4538efd06f9e731dbf64fd01281fefd531603"
+      },
+      "destination": {
+        "slug": "fl-250-job-profitability-review",
+        "version": "1.0.0",
+        "table": "jobs",
+        "columns": {
+          "id": "TEXT"
+        },
+        "schema": "6c86334874b3109516b0ffd17792e0888e1476ebd39956573de7b0f401a8eb46",
+        "archive": "05a8e51598a28bba13c6ae458b197a1066a4c906c9e4f50ea282142f9ec2a81b"
+      }
+    },
+    "guard": "noPosting",
+    "blocker": "Business currency, posted invoice revision and exact job binding. No cost or payment writes."
+  }
+}

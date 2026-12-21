@@ -1,0 +1,10 @@
+{
+  "steps": [
+    "Hire API recorded one damaged unit. Private engine created both machines via guest API",
+    "Confirmed damaged unit, machine and open period",
+    "Only matching target offered. Separate consent, expiry and read-only grant. No batch",
+    "Explicit enable, sender proposal, receiver acknowledgement, unchanged returned booking and work orders",
+    "Private PHP runtime in disposable host only"
+  ],
+  "errors": []
+}

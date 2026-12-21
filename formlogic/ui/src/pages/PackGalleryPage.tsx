@@ -1,3 +1,4 @@
+import { SuiteLink } from '../components/suites/SuiteLink';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import {
@@ -463,6 +464,7 @@ export default function PackGalleryPage() {
       </p>}
 
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <SuiteLink />
         <Link to={{ pathname: '/industries', search: context }} className="inline-flex min-h-10 items-center gap-2 font-medium text-primary-700 hover:underline dark:text-primary-300">Explore industries <ArrowRight className="size-4" aria-hidden="true" /></Link>
         {!offlineUnavailable && (categories.length > 0 || tags.length > 0) && <span className="text-xs text-slate-600 dark:text-slate-300">Filter counts cover the {browse.error ? 'bundled starters' : itemType ? 'selected product type' : 'whole catalogue'}.</span>}
       </div>

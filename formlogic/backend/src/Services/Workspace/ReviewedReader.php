@@ -276,14 +276,14 @@ abstract class ReviewedReader
         $fields=array_values(array_diff($entry['fields'],$excluded));
         PolicyFailure::check($fields!==[] && $selected===$fields && $selected===($context['permitted_fields']??null),'fields_required',422);
         foreach (['source','destination'] as $side) {
-            $this->assertPack($context[$side.'_install'],$entry[$side],$context[$side.'_project']??'', $context[$side.'_pack']??'');
+            $this->assertPack($context[$side.'_install'],$entry[$side],$context[$side.'_project']??'', $context[$side.'_pack']??'', $id);
         }
         PolicyFailure::check(is_string($context['record']??null) && $context['record']!==''
             && is_int($context['version']??null) && $context['version']>0,'stale_record',409);
         return $entry;
     }
 
-    private function assertPack(string $app,string $code,string $project,string $claimed): void
+    private function assertPack(string $app,string $code,string $project,string $claimed,string $route): void
     {
         PolicyFailure::check($claimed===$code && isset(self::BACKENDS[$code]) && $project!==''
             && $this->native->projectKey($app)===$project && $this->native->databaseAppId($app)===$app
@@ -297,6 +297,10 @@ abstract class ReviewedReader
             'FL-151'=>['1.1.1',3],
             default=>['1.0.0',2],
         };
+        // The maintenance and conference patch releases only changed the UI.
+        if (($manifest['version']??null)==='1.0.1' && (
+            ($code==='FL-052' && in_array($route,['C177','C334'],true))
+            || ($code==='FL-195' && $route==='C246'))) $version='1.0.1';
         PolicyFailure::check(($manifest['version']??null)===$version && ($manifest['backend']['entry']??null)==='backend/index.php'
             && ($manifest['databases'][0]['schemaVersion']??null)===$schema
             && self::BACKENDS[$code]===hash('sha256',json_encode($backend,JSON_THROW_ON_ERROR)),'unreviewed_backend',409);

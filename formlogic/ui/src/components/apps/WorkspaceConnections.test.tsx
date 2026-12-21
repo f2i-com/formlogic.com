@@ -261,6 +261,22 @@ describe('workspace connection decisions', () => {
     expect(workspace).toHaveBeenCalledTimes(1);
   });
 
+  it('hides a disabled trial even when the workspace supports other apps', async () => {
+    const known = overview();
+    workspace.mockResolvedValueOnce({data:{...known, owner:true, links:[],
+      instances:known.instances.filter(item=>item.id!=='quarry')}});
+    await mount();
+    expect(container.textContent).toBe('');
+    expect(workspace).toHaveBeenCalledTimes(1);
+  });
+
+  it('still exposes existing links when an owner disables a trial', async () => {
+    workspace.mockResolvedValueOnce({data:{...overview(),owner:true,instances:[],links:[config]}});
+    await mount();
+    await click('Manage connections');
+    expect(button('Outbound stock transfer')).toBeDefined();
+  });
+
   it('allows retry after an unavailable overview and does not expose raw errors', async () => {
     workspace.mockResolvedValueOnce({error:'database path secret'});
     await mount();

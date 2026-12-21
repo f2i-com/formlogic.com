@@ -1,0 +1,1416 @@
+{
+  "baseCommit": "1607b9ea9d6b583fe2e90850b0209bc0083303fc",
+  "source": "working tree including local suite changes",
+  "test": "SuiteInstallationTest::testReleasedCoresAndIndependentStarts",
+  "scope": "Disposable MySQL and SQLite. No grants. Pack import, reuse, job replay and home only.",
+  "inputs": {
+    "catalogue.v1.json": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8",
+    "pack-pins.json": "e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212",
+    "suite-adapters.v1.json": "9b7cd0a9fdea918a7993bdd5519bc14a859cbd657826a30cfc72aaf6dcdccde5",
+    "suite-extensions.v1.json": "9eea27949bc6f6ce184d710e0a78c52815de91d11a2e075595488dcd9ceed7d4"
+  },
+  "shards": 4,
+  "assertions": 6161,
+  "starts": {
+    "S01": {
+      "apps": 5,
+      "routes": 4,
+      "planMs": 460,
+      "enqueueWithReplayMs": 172,
+      "workerAndHomeMs": 21430
+    },
+    "S01-M01": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 183,
+      "enqueueWithReplayMs": 239,
+      "workerAndHomeMs": 10085
+    },
+    "S01-M02": {
+      "apps": 3,
+      "routes": 3,
+      "planMs": 136,
+      "enqueueWithReplayMs": 113,
+      "workerAndHomeMs": 12117
+    },
+    "S01-M03": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 1044,
+      "enqueueWithReplayMs": 123,
+      "workerAndHomeMs": 3164
+    },
+    "S01-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 182,
+      "enqueueWithReplayMs": 167,
+      "workerAndHomeMs": 4346
+    },
+    "S01-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 217,
+      "enqueueWithReplayMs": 170,
+      "workerAndHomeMs": 4404
+    },
+    "S01-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 220,
+      "enqueueWithReplayMs": 197,
+      "workerAndHomeMs": 4475
+    },
+    "S01-M07": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 209,
+      "enqueueWithReplayMs": 182,
+      "workerAndHomeMs": 4808
+    },
+    "S01-M08": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 173,
+      "enqueueWithReplayMs": 191,
+      "workerAndHomeMs": 2924
+    },
+    "S01-M09": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 217,
+      "enqueueWithReplayMs": 189,
+      "workerAndHomeMs": 6501
+    },
+    "S01-M10": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 257,
+      "enqueueWithReplayMs": 233,
+      "workerAndHomeMs": 2078
+    },
+    "S02": {
+      "apps": 5,
+      "routes": 5,
+      "planMs": 216,
+      "enqueueWithReplayMs": 200,
+      "workerAndHomeMs": 5246
+    },
+    "S02-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 187,
+      "enqueueWithReplayMs": 185,
+      "workerAndHomeMs": 1946
+    },
+    "S02-M02": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 171,
+      "enqueueWithReplayMs": 178,
+      "workerAndHomeMs": 1605
+    },
+    "S02-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 164,
+      "enqueueWithReplayMs": 206,
+      "workerAndHomeMs": 2907
+    },
+    "S02-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 186,
+      "enqueueWithReplayMs": 150,
+      "workerAndHomeMs": 4926
+    },
+    "S02-M05": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 237,
+      "enqueueWithReplayMs": 245,
+      "workerAndHomeMs": 3402
+    },
+    "S02-M06": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 171,
+      "enqueueWithReplayMs": 146,
+      "workerAndHomeMs": 3356
+    },
+    "S02-M07": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 195,
+      "enqueueWithReplayMs": 195,
+      "workerAndHomeMs": 3341
+    },
+    "S02-M08": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 183,
+      "enqueueWithReplayMs": 177,
+      "workerAndHomeMs": 3290
+    },
+    "S02-M09": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 204,
+      "enqueueWithReplayMs": 184,
+      "workerAndHomeMs": 1716
+    },
+    "S03": {
+      "apps": 6,
+      "routes": 5,
+      "planMs": 198,
+      "enqueueWithReplayMs": 198,
+      "workerAndHomeMs": 9340
+    },
+    "S03-M01": {
+      "apps": 6,
+      "routes": 6,
+      "planMs": 405,
+      "enqueueWithReplayMs": 304,
+      "workerAndHomeMs": 3560
+    },
+    "S03-M02": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 185,
+      "enqueueWithReplayMs": 198,
+      "workerAndHomeMs": 1542
+    },
+    "S03-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 260,
+      "enqueueWithReplayMs": 1032,
+      "workerAndHomeMs": 1852
+    },
+    "S03-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 168,
+      "enqueueWithReplayMs": 160,
+      "workerAndHomeMs": 3193
+    },
+    "S03-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 184,
+      "enqueueWithReplayMs": 305,
+      "workerAndHomeMs": 3097
+    },
+    "S03-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 173,
+      "enqueueWithReplayMs": 179,
+      "workerAndHomeMs": 507
+    },
+    "S03-M07": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 176,
+      "enqueueWithReplayMs": 211,
+      "workerAndHomeMs": 2011
+    },
+    "S03-M08": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 180,
+      "enqueueWithReplayMs": 183,
+      "workerAndHomeMs": 3196
+    },
+    "S04": {
+      "apps": 5,
+      "routes": 6,
+      "planMs": 252,
+      "enqueueWithReplayMs": 247,
+      "workerAndHomeMs": 5044
+    },
+    "S04-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 175,
+      "enqueueWithReplayMs": 183,
+      "workerAndHomeMs": 1749
+    },
+    "S04-M02": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 184,
+      "enqueueWithReplayMs": 195,
+      "workerAndHomeMs": 4751
+    },
+    "S04-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 226,
+      "enqueueWithReplayMs": 187,
+      "workerAndHomeMs": 2033
+    },
+    "S04-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 202,
+      "enqueueWithReplayMs": 193,
+      "workerAndHomeMs": 3308
+    },
+    "S04-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 189,
+      "enqueueWithReplayMs": 171,
+      "workerAndHomeMs": 5113
+    },
+    "S04-M06": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 225,
+      "enqueueWithReplayMs": 198,
+      "workerAndHomeMs": 1566
+    },
+    "S04-M07": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 218,
+      "enqueueWithReplayMs": 171,
+      "workerAndHomeMs": 331
+    },
+    "S04-M08": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 160,
+      "enqueueWithReplayMs": 197,
+      "workerAndHomeMs": 573
+    },
+    "S05": {
+      "apps": 4,
+      "routes": 5,
+      "planMs": 171,
+      "enqueueWithReplayMs": 192,
+      "workerAndHomeMs": 4943
+    },
+    "S05-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 194,
+      "enqueueWithReplayMs": 180,
+      "workerAndHomeMs": 3419
+    },
+    "S05-M02": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 196,
+      "enqueueWithReplayMs": 186,
+      "workerAndHomeMs": 4385
+    },
+    "S05-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 190,
+      "enqueueWithReplayMs": 185,
+      "workerAndHomeMs": 3399
+    },
+    "S05-M04": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 202,
+      "enqueueWithReplayMs": 203,
+      "workerAndHomeMs": 2246
+    },
+    "S05-M05": {
+      "apps": 3,
+      "routes": 3,
+      "planMs": 207,
+      "enqueueWithReplayMs": 200,
+      "workerAndHomeMs": 3201
+    },
+    "S05-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 175,
+      "enqueueWithReplayMs": 176,
+      "workerAndHomeMs": 4519
+    },
+    "S05-M07": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 264,
+      "enqueueWithReplayMs": 184,
+      "workerAndHomeMs": 1650
+    },
+    "S06": {
+      "apps": 5,
+      "routes": 5,
+      "planMs": 235,
+      "enqueueWithReplayMs": 235,
+      "workerAndHomeMs": 5614
+    },
+    "S06-M01": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 244,
+      "enqueueWithReplayMs": 200,
+      "workerAndHomeMs": 3292
+    },
+    "S06-M02": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 161,
+      "enqueueWithReplayMs": 142,
+      "workerAndHomeMs": 1654
+    },
+    "S06-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 176,
+      "enqueueWithReplayMs": 178,
+      "workerAndHomeMs": 4309
+    },
+    "S06-M04": {
+      "apps": 5,
+      "routes": 4,
+      "planMs": 207,
+      "enqueueWithReplayMs": 184,
+      "workerAndHomeMs": 6063
+    },
+    "S06-M05": {
+      "apps": 3,
+      "routes": 3,
+      "planMs": 182,
+      "enqueueWithReplayMs": 188,
+      "workerAndHomeMs": 3271
+    },
+    "S06-M06": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 203,
+      "enqueueWithReplayMs": 234,
+      "workerAndHomeMs": 4266
+    },
+    "S06-M07": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 128,
+      "enqueueWithReplayMs": 149,
+      "workerAndHomeMs": 273
+    },
+    "S07": {
+      "apps": 5,
+      "routes": 6,
+      "planMs": 211,
+      "enqueueWithReplayMs": 193,
+      "workerAndHomeMs": 7697
+    },
+    "S07-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 258,
+      "enqueueWithReplayMs": 226,
+      "workerAndHomeMs": 10174
+    },
+    "S07-M02": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 144,
+      "enqueueWithReplayMs": 193,
+      "workerAndHomeMs": 8407
+    },
+    "S07-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 182,
+      "enqueueWithReplayMs": 210,
+      "workerAndHomeMs": 8285
+    },
+    "S07-M04": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 133,
+      "enqueueWithReplayMs": 134,
+      "workerAndHomeMs": 365
+    },
+    "S07-M05": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 101,
+      "enqueueWithReplayMs": 451,
+      "workerAndHomeMs": 4892
+    },
+    "S07-M06": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 146,
+      "enqueueWithReplayMs": 117,
+      "workerAndHomeMs": 4788
+    },
+    "S08": {
+      "apps": 5,
+      "routes": 4,
+      "planMs": 276,
+      "enqueueWithReplayMs": 298,
+      "workerAndHomeMs": 5006
+    },
+    "S08-M01": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 277,
+      "enqueueWithReplayMs": 1096,
+      "workerAndHomeMs": 2065
+    },
+    "S08-M02": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 173,
+      "enqueueWithReplayMs": 180,
+      "workerAndHomeMs": 1882
+    },
+    "S08-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 254,
+      "enqueueWithReplayMs": 209,
+      "workerAndHomeMs": 1949
+    },
+    "S08-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 132,
+      "enqueueWithReplayMs": 153,
+      "workerAndHomeMs": 1703
+    },
+    "S08-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 143,
+      "enqueueWithReplayMs": 155,
+      "workerAndHomeMs": 3187
+    },
+    "S08-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 194,
+      "enqueueWithReplayMs": 190,
+      "workerAndHomeMs": 1799
+    },
+    "S08-M07": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 226,
+      "enqueueWithReplayMs": 239,
+      "workerAndHomeMs": 3395
+    },
+    "S08-M08": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 144,
+      "enqueueWithReplayMs": 168,
+      "workerAndHomeMs": 1734
+    },
+    "S08-M09": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 154,
+      "enqueueWithReplayMs": 171,
+      "workerAndHomeMs": 1827
+    },
+    "S09": {
+      "apps": 4,
+      "routes": 4,
+      "planMs": 260,
+      "enqueueWithReplayMs": 224,
+      "workerAndHomeMs": 2264
+    },
+    "S09-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 248,
+      "enqueueWithReplayMs": 491,
+      "workerAndHomeMs": 1851
+    },
+    "S09-M02": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 172,
+      "enqueueWithReplayMs": 179,
+      "workerAndHomeMs": 1449
+    },
+    "S09-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 197,
+      "enqueueWithReplayMs": 177,
+      "workerAndHomeMs": 3869
+    },
+    "S09-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 205,
+      "enqueueWithReplayMs": 174,
+      "workerAndHomeMs": 3515
+    },
+    "S09-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 157,
+      "enqueueWithReplayMs": 149,
+      "workerAndHomeMs": 1613
+    },
+    "S09-M06": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 133,
+      "enqueueWithReplayMs": 126,
+      "workerAndHomeMs": 1624
+    },
+    "S09-M07": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 160,
+      "enqueueWithReplayMs": 169,
+      "workerAndHomeMs": 1985
+    },
+    "S09-M08": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 171,
+      "enqueueWithReplayMs": 174,
+      "workerAndHomeMs": 3342
+    },
+    "S10": {
+      "apps": 8,
+      "routes": 7,
+      "planMs": 473,
+      "enqueueWithReplayMs": 199,
+      "workerAndHomeMs": 38516
+    },
+    "S10-M01": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 312,
+      "enqueueWithReplayMs": 143,
+      "workerAndHomeMs": 10892
+    },
+    "S10-M02": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 161,
+      "enqueueWithReplayMs": 146,
+      "workerAndHomeMs": 1765
+    },
+    "S10-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 240,
+      "enqueueWithReplayMs": 282,
+      "workerAndHomeMs": 2787
+    },
+    "S10-M04": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 194,
+      "enqueueWithReplayMs": 175,
+      "workerAndHomeMs": 1796
+    },
+    "S10-M05": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 591,
+      "enqueueWithReplayMs": 202,
+      "workerAndHomeMs": 1729
+    },
+    "S10-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 186,
+      "enqueueWithReplayMs": 168,
+      "workerAndHomeMs": 497
+    },
+    "S10-M07": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 158,
+      "enqueueWithReplayMs": 166,
+      "workerAndHomeMs": 1871
+    },
+    "S11": {
+      "apps": 4,
+      "routes": 4,
+      "planMs": 137,
+      "enqueueWithReplayMs": 186,
+      "workerAndHomeMs": 12126
+    },
+    "S11-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 124,
+      "enqueueWithReplayMs": 114,
+      "workerAndHomeMs": 12052
+    },
+    "S11-M02": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 188,
+      "enqueueWithReplayMs": 159,
+      "workerAndHomeMs": 9058
+    },
+    "S11-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 124,
+      "enqueueWithReplayMs": 182,
+      "workerAndHomeMs": 9891
+    },
+    "S11-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 205,
+      "enqueueWithReplayMs": 137,
+      "workerAndHomeMs": 3525
+    },
+    "S11-M05": {
+      "apps": 2,
+      "routes": 2,
+      "planMs": 176,
+      "enqueueWithReplayMs": 141,
+      "workerAndHomeMs": 3227
+    },
+    "S11-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 189,
+      "enqueueWithReplayMs": 168,
+      "workerAndHomeMs": 3694
+    },
+    "S11-M07": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 185,
+      "enqueueWithReplayMs": 182,
+      "workerAndHomeMs": 1898
+    },
+    "S11-M08": {
+      "apps": 3,
+      "routes": 3,
+      "planMs": 172,
+      "enqueueWithReplayMs": 177,
+      "workerAndHomeMs": 3500
+    },
+    "S11-M09": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 191,
+      "enqueueWithReplayMs": 169,
+      "workerAndHomeMs": 3465
+    },
+    "S12": {
+      "apps": 5,
+      "routes": 9,
+      "planMs": 446,
+      "enqueueWithReplayMs": 166,
+      "workerAndHomeMs": 19952
+    },
+    "S12-M01": {
+      "apps": 4,
+      "routes": 5,
+      "planMs": 170,
+      "enqueueWithReplayMs": 183,
+      "workerAndHomeMs": 22060
+    },
+    "S12-M02": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 141,
+      "enqueueWithReplayMs": 108,
+      "workerAndHomeMs": 7026
+    },
+    "S12-M03": {
+      "apps": 3,
+      "routes": 3,
+      "planMs": 145,
+      "enqueueWithReplayMs": 271,
+      "workerAndHomeMs": 3258
+    },
+    "S12-M04": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 252,
+      "enqueueWithReplayMs": 227,
+      "workerAndHomeMs": 4364
+    },
+    "S12-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 284,
+      "enqueueWithReplayMs": 200,
+      "workerAndHomeMs": 546
+    },
+    "S12-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 145,
+      "enqueueWithReplayMs": 166,
+      "workerAndHomeMs": 553
+    },
+    "S13": {
+      "apps": 5,
+      "routes": 4,
+      "planMs": 209,
+      "enqueueWithReplayMs": 235,
+      "workerAndHomeMs": 11258
+    },
+    "S13-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 182,
+      "enqueueWithReplayMs": 176,
+      "workerAndHomeMs": 3732
+    },
+    "S13-M02": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 163,
+      "enqueueWithReplayMs": 177,
+      "workerAndHomeMs": 3194
+    },
+    "S13-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 183,
+      "enqueueWithReplayMs": 178,
+      "workerAndHomeMs": 1981
+    },
+    "S13-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 166,
+      "enqueueWithReplayMs": 154,
+      "workerAndHomeMs": 3274
+    },
+    "S13-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 161,
+      "enqueueWithReplayMs": 190,
+      "workerAndHomeMs": 4829
+    },
+    "S13-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 195,
+      "enqueueWithReplayMs": 235,
+      "workerAndHomeMs": 2072
+    },
+    "S13-M07": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 185,
+      "enqueueWithReplayMs": 214,
+      "workerAndHomeMs": 3341
+    },
+    "S13-M08": {
+      "apps": 2,
+      "routes": 2,
+      "planMs": 145,
+      "enqueueWithReplayMs": 152,
+      "workerAndHomeMs": 3547
+    },
+    "S14": {
+      "apps": 5,
+      "routes": 5,
+      "planMs": 362,
+      "enqueueWithReplayMs": 327,
+      "workerAndHomeMs": 12782
+    },
+    "S14-M01": {
+      "apps": 2,
+      "routes": 2,
+      "planMs": 137,
+      "enqueueWithReplayMs": 123,
+      "workerAndHomeMs": 8220
+    },
+    "S14-M02": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 165,
+      "enqueueWithReplayMs": 322,
+      "workerAndHomeMs": 7080
+    },
+    "S14-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 128,
+      "enqueueWithReplayMs": 140,
+      "workerAndHomeMs": 8867
+    },
+    "S14-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 174,
+      "enqueueWithReplayMs": 180,
+      "workerAndHomeMs": 11099
+    },
+    "S14-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 162,
+      "enqueueWithReplayMs": 163,
+      "workerAndHomeMs": 3576
+    },
+    "S14-M06": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 178,
+      "enqueueWithReplayMs": 149,
+      "workerAndHomeMs": 2140
+    },
+    "S15": {
+      "apps": 3,
+      "routes": 3,
+      "planMs": 409,
+      "enqueueWithReplayMs": 165,
+      "workerAndHomeMs": 9236
+    },
+    "S15-M01": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 148,
+      "enqueueWithReplayMs": 154,
+      "workerAndHomeMs": 4687
+    },
+    "S15-M02": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 148,
+      "enqueueWithReplayMs": 183,
+      "workerAndHomeMs": 4719
+    },
+    "S15-M03": {
+      "apps": 5,
+      "routes": 4,
+      "planMs": 216,
+      "enqueueWithReplayMs": 249,
+      "workerAndHomeMs": 28749
+    },
+    "S15-M04": {
+      "apps": 5,
+      "routes": 4,
+      "planMs": 256,
+      "enqueueWithReplayMs": 390,
+      "workerAndHomeMs": 14785
+    },
+    "S15-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 213,
+      "enqueueWithReplayMs": 215,
+      "workerAndHomeMs": 6782
+    },
+    "S15-M06": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 217,
+      "enqueueWithReplayMs": 305,
+      "workerAndHomeMs": 13881
+    },
+    "S16": {
+      "apps": 5,
+      "routes": 5,
+      "planMs": 197,
+      "enqueueWithReplayMs": 367,
+      "workerAndHomeMs": 4882
+    },
+    "S16-M01": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 232,
+      "enqueueWithReplayMs": 264,
+      "workerAndHomeMs": 2153
+    },
+    "S16-M02": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 258,
+      "enqueueWithReplayMs": 304,
+      "workerAndHomeMs": 1894
+    },
+    "S16-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 206,
+      "enqueueWithReplayMs": 166,
+      "workerAndHomeMs": 4946
+    },
+    "S16-M04": {
+      "apps": 3,
+      "routes": 3,
+      "planMs": 157,
+      "enqueueWithReplayMs": 191,
+      "workerAndHomeMs": 8232
+    },
+    "S16-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 157,
+      "enqueueWithReplayMs": 173,
+      "workerAndHomeMs": 7261
+    },
+    "S16-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 175,
+      "enqueueWithReplayMs": 167,
+      "workerAndHomeMs": 4747
+    },
+    "S17": {
+      "apps": 5,
+      "routes": 5,
+      "planMs": 327,
+      "enqueueWithReplayMs": 310,
+      "workerAndHomeMs": 6752
+    },
+    "S17-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 193,
+      "enqueueWithReplayMs": 194,
+      "workerAndHomeMs": 3864
+    },
+    "S17-M02": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 201,
+      "enqueueWithReplayMs": 211,
+      "workerAndHomeMs": 2749
+    },
+    "S17-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 221,
+      "enqueueWithReplayMs": 200,
+      "workerAndHomeMs": 4025
+    },
+    "S17-M04": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 192,
+      "enqueueWithReplayMs": 149,
+      "workerAndHomeMs": 4109
+    },
+    "S17-M05": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 218,
+      "enqueueWithReplayMs": 219,
+      "workerAndHomeMs": 4821
+    },
+    "S17-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 164,
+      "enqueueWithReplayMs": 163,
+      "workerAndHomeMs": 4820
+    },
+    "S17-M07": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 275,
+      "enqueueWithReplayMs": 225,
+      "workerAndHomeMs": 4862
+    },
+    "S18": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 175,
+      "enqueueWithReplayMs": 150,
+      "workerAndHomeMs": 5349
+    },
+    "S18-M01": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 198,
+      "enqueueWithReplayMs": 211,
+      "workerAndHomeMs": 4108
+    },
+    "S18-M02": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 265,
+      "enqueueWithReplayMs": 259,
+      "workerAndHomeMs": 2058
+    },
+    "S18-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 234,
+      "enqueueWithReplayMs": 207,
+      "workerAndHomeMs": 2590
+    },
+    "S18-M04": {
+      "apps": 2,
+      "routes": 2,
+      "planMs": 191,
+      "enqueueWithReplayMs": 194,
+      "workerAndHomeMs": 3981
+    },
+    "S18-M05": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 229,
+      "enqueueWithReplayMs": 192,
+      "workerAndHomeMs": 2863
+    },
+    "S18-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 218,
+      "enqueueWithReplayMs": 216,
+      "workerAndHomeMs": 3935
+    },
+    "S18-M07": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 279,
+      "enqueueWithReplayMs": 237,
+      "workerAndHomeMs": 4502
+    },
+    "S18-M08": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 178,
+      "enqueueWithReplayMs": 200,
+      "workerAndHomeMs": 5052
+    },
+    "S19": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 304,
+      "enqueueWithReplayMs": 504,
+      "workerAndHomeMs": 2317
+    },
+    "S19-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 215,
+      "enqueueWithReplayMs": 212,
+      "workerAndHomeMs": 2446
+    },
+    "S19-M02": {
+      "apps": 2,
+      "routes": 2,
+      "planMs": 199,
+      "enqueueWithReplayMs": 194,
+      "workerAndHomeMs": 2378
+    },
+    "S19-M03": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 187,
+      "enqueueWithReplayMs": 210,
+      "workerAndHomeMs": 369
+    },
+    "S19-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 189,
+      "enqueueWithReplayMs": 206,
+      "workerAndHomeMs": 4462
+    },
+    "S19-M05": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 253,
+      "enqueueWithReplayMs": 200,
+      "workerAndHomeMs": 2161
+    },
+    "S19-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 320,
+      "enqueueWithReplayMs": 260,
+      "workerAndHomeMs": 7963
+    },
+    "S20": {
+      "apps": 6,
+      "routes": 5,
+      "planMs": 244,
+      "enqueueWithReplayMs": 311,
+      "workerAndHomeMs": 6782
+    },
+    "S20-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 175,
+      "enqueueWithReplayMs": 171,
+      "workerAndHomeMs": 499
+    },
+    "S20-M02": {
+      "apps": 3,
+      "routes": 3,
+      "planMs": 163,
+      "enqueueWithReplayMs": 179,
+      "workerAndHomeMs": 2213
+    },
+    "S20-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 143,
+      "enqueueWithReplayMs": 151,
+      "workerAndHomeMs": 3582
+    },
+    "S20-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 149,
+      "enqueueWithReplayMs": 167,
+      "workerAndHomeMs": 3488
+    },
+    "S20-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 188,
+      "enqueueWithReplayMs": 199,
+      "workerAndHomeMs": 2044
+    },
+    "S20-M06": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 165,
+      "enqueueWithReplayMs": 178,
+      "workerAndHomeMs": 3733
+    },
+    "S21": {
+      "apps": 5,
+      "routes": 5,
+      "planMs": 193,
+      "enqueueWithReplayMs": 182,
+      "workerAndHomeMs": 19596
+    },
+    "S21-M01": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 174,
+      "enqueueWithReplayMs": 181,
+      "workerAndHomeMs": 3863
+    },
+    "S21-M02": {
+      "apps": 3,
+      "routes": 3,
+      "planMs": 175,
+      "enqueueWithReplayMs": 192,
+      "workerAndHomeMs": 2225
+    },
+    "S21-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 160,
+      "enqueueWithReplayMs": 170,
+      "workerAndHomeMs": 485
+    },
+    "S21-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 163,
+      "enqueueWithReplayMs": 166,
+      "workerAndHomeMs": 3608
+    },
+    "S21-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 174,
+      "enqueueWithReplayMs": 159,
+      "workerAndHomeMs": 1934
+    },
+    "S21-M06": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 166,
+      "enqueueWithReplayMs": 163,
+      "workerAndHomeMs": 1859
+    },
+    "S22": {
+      "apps": 7,
+      "routes": 7,
+      "planMs": 317,
+      "enqueueWithReplayMs": 316,
+      "workerAndHomeMs": 14944
+    },
+    "S22-M01": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 190,
+      "enqueueWithReplayMs": 248,
+      "workerAndHomeMs": 21802
+    },
+    "S22-M02": {
+      "apps": 4,
+      "routes": 4,
+      "planMs": 302,
+      "enqueueWithReplayMs": 602,
+      "workerAndHomeMs": 20248
+    },
+    "S22-M03": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 472,
+      "enqueueWithReplayMs": 556,
+      "workerAndHomeMs": 899
+    },
+    "S22-M04": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 184,
+      "enqueueWithReplayMs": 226,
+      "workerAndHomeMs": 546
+    },
+    "S23": {
+      "apps": 5,
+      "routes": 5,
+      "planMs": 245,
+      "enqueueWithReplayMs": 206,
+      "workerAndHomeMs": 2316
+    },
+    "S23-M01": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 149,
+      "enqueueWithReplayMs": 128,
+      "workerAndHomeMs": 1814
+    },
+    "S23-M02": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 132,
+      "enqueueWithReplayMs": 158,
+      "workerAndHomeMs": 1829
+    },
+    "S23-M03": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 142,
+      "enqueueWithReplayMs": 199,
+      "workerAndHomeMs": 375
+    },
+    "S23-M04": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 172,
+      "enqueueWithReplayMs": 166,
+      "workerAndHomeMs": 327
+    },
+    "S23-M05": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 154,
+      "enqueueWithReplayMs": 147,
+      "workerAndHomeMs": 3574
+    },
+    "S23-M06": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 196,
+      "enqueueWithReplayMs": 173,
+      "workerAndHomeMs": 2058
+    },
+    "S23-M07": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 227,
+      "enqueueWithReplayMs": 237,
+      "workerAndHomeMs": 4070
+    },
+    "S23-M08": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 189,
+      "enqueueWithReplayMs": 186,
+      "workerAndHomeMs": 4489
+    },
+    "S24": {
+      "apps": 6,
+      "routes": 6,
+      "planMs": 268,
+      "enqueueWithReplayMs": 395,
+      "workerAndHomeMs": 20918
+    },
+    "S24-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 238,
+      "enqueueWithReplayMs": 219,
+      "workerAndHomeMs": 9811
+    },
+    "S24-M02": {
+      "apps": 4,
+      "routes": 4,
+      "planMs": 185,
+      "enqueueWithReplayMs": 339,
+      "workerAndHomeMs": 7122
+    },
+    "S24-M03": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 258,
+      "enqueueWithReplayMs": 216,
+      "workerAndHomeMs": 490
+    },
+    "S24-M04": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 241,
+      "enqueueWithReplayMs": 208,
+      "workerAndHomeMs": 14095
+    },
+    "S24-M05": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 241,
+      "enqueueWithReplayMs": 249,
+      "workerAndHomeMs": 1848
+    },
+    "S25": {
+      "apps": 5,
+      "routes": 6,
+      "planMs": 459,
+      "enqueueWithReplayMs": 176,
+      "workerAndHomeMs": 21102
+    },
+    "S25-M01": {
+      "apps": 3,
+      "routes": 2,
+      "planMs": 142,
+      "enqueueWithReplayMs": 132,
+      "workerAndHomeMs": 9956
+    },
+    "S25-M02": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 129,
+      "enqueueWithReplayMs": 147,
+      "workerAndHomeMs": 15904
+    },
+    "S25-M03": {
+      "apps": 2,
+      "routes": 2,
+      "planMs": 237,
+      "enqueueWithReplayMs": 131,
+      "workerAndHomeMs": 3166
+    },
+    "S25-M04": {
+      "apps": 4,
+      "routes": 3,
+      "planMs": 283,
+      "enqueueWithReplayMs": 200,
+      "workerAndHomeMs": 5582
+    },
+    "S25-M05": {
+      "apps": 2,
+      "routes": 1,
+      "planMs": 186,
+      "enqueueWithReplayMs": 180,
+      "workerAndHomeMs": 364
+    }
+  }
+}

@@ -5,11 +5,18 @@ declare(strict_types=1);
  * Generate a non-authoritative UI visibility hint from the host's reviewed identities.
  * No enabled flags, customer data, private backend files or runtime registration.
  */
-use FormLogic\Services\Workspace\{HireHost,MiningContract,ShiftAssessment};
+use FormLogic\Services\Workspace\{CalendarLookup,FactoryLookup,HireHost,MiningContract,PickupReview,ShiftAssessment};
 
 $root=dirname(__DIR__,2);
 require $root.'/formlogic/backend/vendor/autoload.php';
 
+// Compile the union of reviewed installation identities, including opt-in
+// recipes. These process-local flags only affect this CLI's metadata probe.
+// Actual availability and permissions always come from the authenticated host.
+if (PHP_SAPI !== 'cli') exit(1);
+foreach (['SUITES_DELIVERY','SUITES_EXTRA_LOOKUPS','SUITES_REVIEW_INBOX','SUITES_X002_TRIAL'] as $flag) {
+    $_ENV[$flag]='1';
+}
 $families=[];
 foreach (MiningContract::recipes() as $recipe) {
     foreach (['source','destination'] as $side) $families[$recipe[$side]]=false;
@@ -38,6 +45,9 @@ foreach ($mining['apps'] as $slug) $check($slug,$mining['appVersion'],$mining['s
 $assessment=ShiftAssessment::candidate();
 $check($assessment['slug'],$assessment['version'],$assessment['schema']);
 foreach (HireHost::PACKS as [$slug,$version,$schema]) $check($slug,$version,$schema);
+foreach (array_merge(PickupReview::PACKS,FactoryLookup::PACKS) as $pack) $check($pack['slug'],$pack['version'],$pack['schema']);
+[$conference,,$schema]=CalendarLookup::PACKS['conference'];
+$check($conference,'1.0.1',$schema);
 $missing=array_keys(array_filter($families,static fn(bool $v)=>!$v));
 if ($missing) throw new RuntimeException('Missing approved package identity for '.implode(', ',$missing));
 ksort($rows);

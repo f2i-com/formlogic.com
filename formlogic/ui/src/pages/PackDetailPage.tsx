@@ -1,3 +1,4 @@
+import { SuiteLink } from '../components/suites/SuiteLink';
 import { downloadPackProjects } from '../lib/packProjectDownload';
 import { measurePilot } from '../lib/pilotMetrics';
 import { API_BASE_URL } from '../lib/apiBase';
@@ -937,6 +938,7 @@ function PackDetailContent() {
   );
 
   const taskDetails = <>
+    {pack.industry && <div><SuiteLink industry={pack.industry.slug} /></div>}
     {pack.industry && <Link to={'/industries/' + pack.industry.slug + filters} className="inline-flex min-h-10 items-center gap-1 font-medium text-sm text-primary-700 hover:underline dark:text-primary-300">{pack.industry.name} apps <ArrowRight className="size-4" aria-hidden="true" /></Link>}
     {pack.task ? <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
       <p className="text-base font-medium">{pack.task.summary}</p>

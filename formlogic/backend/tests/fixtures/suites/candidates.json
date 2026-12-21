@@ -1,0 +1,72 @@
+{
+    "fl-001-equipment-hire": {
+        "version": "1.1.1",
+        "revision": "302833241920db2c99b3c49ef495ae71340bb44aa7ad9822745a9985dbf4944b",
+        "project": "39b52fb0907a2b33b1442252482e9079fdd7a2648f35f23b65f0b2864906c82e",
+        "runtime": "php",
+        "schema": 3,
+        "currency": "AUD",
+        "priceCents": 0,
+        "storageBytes": 782307
+    },
+    "fl-111-mine-shift-handover": {
+        "version": "1.0.1",
+        "revision": "f44f5d71a6c461669c638f23228801331ded98cfeaeb80b7930bb35ca784f4cd",
+        "project": "d75c4690d75936b41d688dee190ba9dc5a06c9d636c8e7dd1f83c20abb0b2af8",
+        "runtime": "php",
+        "schema": 2,
+        "currency": "AUD",
+        "priceCents": 0,
+        "storageBytes": 870273
+    },
+    "fl-112-quarry-weighbridge-dockets": {
+        "version": "1.0.1",
+        "revision": "2414c246878ca347a1b5fafdf5c969a20b73a8dfb680cdb6146e88e0b7e87ab3",
+        "project": "d531117756230673d98d0265ad317d81e7c9f4a87e423466068c6defcd9dc281",
+        "runtime": "php",
+        "schema": 2,
+        "currency": "AUD",
+        "priceCents": 0,
+        "storageBytes": 737205
+    },
+    "fl-113-mining-component-rebuilds": {
+        "version": "1.0.2",
+        "revision": "0954b86a09c59a42607dc6621cfbe37568ab33468bf2143d5d08c4dcfc9c7d07",
+        "project": "ebe5521ab0b682d57d1a07bfdd49c71d1348b53a388b89e2d66c2a2d13ee6959",
+        "runtime": "php",
+        "schema": 3,
+        "currency": "AUD",
+        "priceCents": 0,
+        "storageBytes": 672074
+    },
+    "fl-115-ore-stockpile-reconciliation": {
+        "version": "1.0.1",
+        "revision": "31475b5b022ec8414903a1c62996e853ffcfa1ba53a41a896c3d44e21def0196",
+        "project": "3f93598156ca9723d5bf2ffbe7a2529f3348f09f9c039888bda248999ea19c60",
+        "runtime": "php",
+        "schema": 2,
+        "currency": "AUD",
+        "priceCents": 0,
+        "storageBytes": 699573
+    },
+    "fl-116-haul-road-maintenance": {
+        "version": "1.0.1",
+        "revision": "40bbfbfef8a6a0122da98c3e79566139c06b92e1102e2be4ac04748ef04b89f0",
+        "project": "f55eac87ea9b13c690eeb2426e8cedb83e2f235a659cd25a2644f557058ad927",
+        "runtime": "php",
+        "schema": 2,
+        "currency": "AUD",
+        "priceCents": 0,
+        "storageBytes": 770685
+    },
+    "fl-117-heavy-equipment-standby": {
+        "version": "1.0.1",
+        "revision": "2a44985d92eb7b665dcf372448c7f91723825191a66c6ac38028c18971f1e98f",
+        "project": "07842b06bca4af38f6efdfbab4fc2fd017c32954ff724e3ca3aaaf68d044e43d",
+        "runtime": "php",
+        "schema": 2,
+        "currency": "AUD",
+        "priceCents": 0,
+        "storageBytes": 766862
+    }
+}

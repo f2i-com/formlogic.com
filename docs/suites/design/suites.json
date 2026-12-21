@@ -1,0 +1,3856 @@
+{
+  "version": "1.0.0",
+  "baseline_sha256": "3ac7588b25b2da95cb1a54c47ffe323d91bd6876dd2e4e123f46c6a39e92b1f7",
+  "defaults": {
+    "connectionState": "draft",
+    "transferHistory": false,
+    "autoApprove": false,
+    "scope": "one-business",
+    "externalCommunication": false
+  },
+  "additionalFieldTypes": {
+    "appointment_ref": "reference"
+  },
+  "suites": [
+    {
+      "id": "S01",
+      "version": "1.0.0",
+      "name": "Hire depot",
+      "industry": "Equipment hire & lending",
+      "home": "FL-001",
+      "lead": "Dispatch lead",
+      "phase": 1,
+      "core": {
+        "apps": [
+          "FL-001",
+          "FL-033",
+          "FL-097",
+          "FL-243",
+          "FL-250"
+        ],
+        "routes": [
+          "C001",
+          "C002",
+          "C303",
+          "C003"
+        ]
+      },
+      "options": [
+        {
+          "id": "S01-M01",
+          "name": "Party packages",
+          "apps": [
+            "FL-001",
+            "FL-002",
+            "FL-033",
+            "FL-188"
+          ],
+          "routes": [
+            "C004",
+            "C005",
+            "C305"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S01-M02",
+          "name": "Studio gear",
+          "apps": [
+            "FL-003",
+            "FL-202",
+            "FL-243"
+          ],
+          "routes": [
+            "C006",
+            "C007",
+            "C306"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S01-M03",
+          "name": "Supplier warranty",
+          "apps": [
+            "FL-001",
+            "FL-247"
+          ],
+          "routes": [
+            "C304"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S01-M04",
+          "name": "Costume desk",
+          "apps": [
+            "FL-004",
+            "FL-082",
+            "FL-245"
+          ],
+          "routes": [
+            "C008",
+            "C307"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S01-M05",
+          "name": "Trailer transfers",
+          "apps": [
+            "FL-005",
+            "FL-031",
+            "FL-239"
+          ],
+          "routes": [
+            "C010",
+            "C011"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S01-M06",
+          "name": "Site sanitation",
+          "apps": [
+            "FL-006",
+            "FL-121",
+            "FL-248"
+          ],
+          "routes": [
+            "C012",
+            "C308"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S01-M07",
+          "name": "Scaffolding",
+          "apps": [
+            "FL-007",
+            "FL-030",
+            "FL-035",
+            "FL-250"
+          ],
+          "routes": [
+            "C013",
+            "C014",
+            "C309"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S01-M08",
+          "name": "Portable buildings",
+          "apps": [
+            "FL-009",
+            "FL-035",
+            "FL-246"
+          ],
+          "routes": [
+            "C017",
+            "C018"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S01-M09",
+          "name": "Toy library",
+          "apps": [
+            "FL-008",
+            "FL-181",
+            "FL-244",
+            "FL-249"
+          ],
+          "routes": [
+            "C015",
+            "C016",
+            "C310"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S01-M10",
+          "name": "Instrument loans",
+          "apps": [
+            "FL-010",
+            "FL-097",
+            "FL-243",
+            "FL-246"
+          ],
+          "routes": [
+            "C019",
+            "C020",
+            "C311"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Ready units",
+        "unresolved inspections",
+        "outbound loads"
+      ],
+      "acceptance": "Return two of three drills and send the damaged one for inspection. Only the two cleared drills become available.",
+      "future": {
+        "id": "G01",
+        "source": "FL-097",
+        "destination": "FL-001",
+        "purpose": "Return repair outcome",
+        "fields": [
+          "order_ref",
+          "asset_ref",
+          "status"
+        ],
+        "trigger": "Closed repair",
+        "guard": "Keep asset unavailable until depot inspection passes",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S02",
+      "version": "1.0.0",
+      "name": "Field service",
+      "industry": "Trades & home services",
+      "home": "FL-015",
+      "lead": "Service coordinator",
+      "phase": 2,
+      "core": {
+        "apps": [
+          "FL-015",
+          "FL-231",
+          "FL-234",
+          "FL-242",
+          "FL-250"
+        ],
+        "routes": [
+          "C029",
+          "C030",
+          "C283",
+          "C286",
+          "C294"
+        ]
+      },
+      "options": [
+        {
+          "id": "S02-M01",
+          "name": "Pool rounds",
+          "apps": [
+            "FL-011",
+            "FL-249",
+            "FL-250"
+          ],
+          "routes": [
+            "C021",
+            "C022"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S02-M02",
+          "name": "Lawn crews",
+          "apps": [
+            "FL-012",
+            "FL-231",
+            "FL-242"
+          ],
+          "routes": [
+            "C023",
+            "C024"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S02-M03",
+          "name": "Electrical",
+          "apps": [
+            "FL-013",
+            "FL-028",
+            "FL-234"
+          ],
+          "routes": [
+            "C025",
+            "C026"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S02-M04",
+          "name": "Pest follow-up",
+          "apps": [
+            "FL-014",
+            "FL-052",
+            "FL-246"
+          ],
+          "routes": [
+            "C027",
+            "C028"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S02-M05",
+          "name": "Air conditioning",
+          "apps": [
+            "FL-016",
+            "FL-243",
+            "FL-246",
+            "FL-247"
+          ],
+          "routes": [
+            "C031",
+            "C032",
+            "C312"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S02-M06",
+          "name": "Key control",
+          "apps": [
+            "FL-017",
+            "FL-054"
+          ],
+          "routes": [
+            "C033"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S02-M07",
+          "name": "Painting",
+          "apps": [
+            "FL-018",
+            "FL-021",
+            "FL-242"
+          ],
+          "routes": [
+            "C034",
+            "C313"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S02-M08",
+          "name": "Solar cleaning",
+          "apps": [
+            "FL-019",
+            "FL-127",
+            "FL-250"
+          ],
+          "routes": [
+            "C035",
+            "C036"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S02-M09",
+          "name": "Fence estimating",
+          "apps": [
+            "FL-020",
+            "FL-242",
+            "FL-249"
+          ],
+          "routes": [
+            "C037",
+            "C038"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Unconfirmed quotes",
+        "unfilled rounds",
+        "labour variance"
+      ],
+      "acceptance": "Accept a window quote and roster a crew. Only approved hours reach job cost once.",
+      "future": {
+        "id": "G02",
+        "source": "FL-242",
+        "destination": "FL-015",
+        "purpose": "Confirm accepted window scope",
+        "fields": [
+          "quote_ref",
+          "version_ref",
+          "property_ref"
+        ],
+        "trigger": "Accepted version",
+        "guard": "Reject superseded quotes and retain existing rounds",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S03",
+      "version": "1.0.0",
+      "name": "Building projects",
+      "industry": "Building, design & construction",
+      "home": "FL-021",
+      "lead": "Site manager",
+      "phase": 2,
+      "core": {
+        "apps": [
+          "FL-021",
+          "FL-022",
+          "FL-025",
+          "FL-026",
+          "FL-028",
+          "FL-034"
+        ],
+        "routes": [
+          "C041",
+          "C042",
+          "C039",
+          "C040",
+          "C047"
+        ]
+      },
+      "options": [
+        {
+          "id": "S03-M01",
+          "name": "Tender and claims",
+          "apps": [
+            "FL-022",
+            "FL-023",
+            "FL-030",
+            "FL-229",
+            "FL-246",
+            "FL-250"
+          ],
+          "routes": [
+            "C043",
+            "C044",
+            "C054",
+            "C316",
+            "C315",
+            "C319"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S03-M02",
+          "name": "Cabinet costing",
+          "apps": [
+            "FL-025",
+            "FL-092"
+          ],
+          "routes": [
+            "C317"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S03-M03",
+          "name": "Concrete",
+          "apps": [
+            "FL-024",
+            "FL-030",
+            "FL-035"
+          ],
+          "routes": [
+            "C045",
+            "C046"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S03-M04",
+          "name": "Survey",
+          "apps": [
+            "FL-022",
+            "FL-029",
+            "FL-100"
+          ],
+          "routes": [
+            "C052",
+            "C053"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S03-M05",
+          "name": "Roofing",
+          "apps": [
+            "FL-027",
+            "FL-242",
+            "FL-249"
+          ],
+          "routes": [
+            "C049",
+            "C050"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S03-M06",
+          "name": "Floor costing",
+          "apps": [
+            "FL-021",
+            "FL-026",
+            "FL-250"
+          ],
+          "routes": [
+            "C040",
+            "C048"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S03-M07",
+          "name": "Furniture",
+          "apps": [
+            "FL-021",
+            "FL-034",
+            "FL-228"
+          ],
+          "routes": [
+            "C314",
+            "C280"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S03-M08",
+          "name": "Defect crews",
+          "apps": [
+            "FL-028",
+            "FL-052",
+            "FL-231"
+          ],
+          "routes": [
+            "C318",
+            "C051"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Open revisions",
+        "approved selections",
+        "outstanding defects"
+      ],
+      "acceptance": "Revise a drawing after cabinetry approval. Retain the prior selection and request a new review before cutting.",
+      "future": {
+        "id": "G03",
+        "source": "FL-034",
+        "destination": "FL-028",
+        "purpose": "Review cabinet delivery exceptions",
+        "fields": [
+          "order_ref",
+          "item_ref",
+          "exception_code"
+        ],
+        "trigger": "Delivery discrepancy",
+        "guard": "Open a draft defect only for the mapped project",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S04",
+      "version": "1.0.0",
+      "name": "Freight operations",
+      "industry": "Removals, freight & delivery",
+      "home": "FL-035",
+      "lead": "Dispatch manager",
+      "phase": 2,
+      "core": {
+        "apps": [
+          "FL-033",
+          "FL-035",
+          "FL-036",
+          "FL-037",
+          "FL-040"
+        ],
+        "routes": [
+          "C060",
+          "C062",
+          "C061",
+          "C321",
+          "C058",
+          "C063"
+        ]
+      },
+      "options": [
+        {
+          "id": "S04-M01",
+          "name": "Home moves",
+          "apps": [
+            "FL-031",
+            "FL-040",
+            "FL-242"
+          ],
+          "routes": [
+            "C055",
+            "C320"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S04-M02",
+          "name": "Skip bins",
+          "apps": [
+            "FL-032",
+            "FL-121",
+            "FL-250"
+          ],
+          "routes": [
+            "C056",
+            "C057"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S04-M03",
+          "name": "Furniture",
+          "apps": [
+            "FL-034",
+            "FL-036",
+            "FL-040"
+          ],
+          "routes": [
+            "C059",
+            "C322"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S04-M04",
+          "name": "Mobile storage",
+          "apps": [
+            "FL-031",
+            "FL-038",
+            "FL-237"
+          ],
+          "routes": [
+            "C064",
+            "C065"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S04-M05",
+          "name": "Paper rounds",
+          "apps": [
+            "FL-039",
+            "FL-220",
+            "FL-231"
+          ],
+          "routes": [
+            "C066",
+            "C325"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S04-M06",
+          "name": "Claims evidence",
+          "apps": [
+            "FL-040",
+            "FL-225"
+          ],
+          "routes": [
+            "C067"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S04-M07",
+          "name": "Gate desk",
+          "apps": [
+            "FL-036",
+            "FL-237"
+          ],
+          "routes": [
+            "C323"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S04-M08",
+          "name": "Warehouse custody",
+          "apps": [
+            "FL-037",
+            "FL-098"
+          ],
+          "routes": [
+            "C324"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Bay conflicts",
+        "outstanding pallets",
+        "damaged consignments"
+      ],
+      "acceptance": "Allocate a consignment to a departure and check it into a bay. Replaying a receipt must not double pallet custody.",
+      "future": {
+        "id": "G04",
+        "source": "FL-040",
+        "destination": "FL-033",
+        "purpose": "Display discrepancy resolution",
+        "fields": [
+          "consignment_ref",
+          "claim_ref",
+          "status"
+        ],
+        "trigger": "Claim settlement reviewed",
+        "guard": "Do not rewrite proof of delivery",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S05",
+      "version": "1.0.0",
+      "name": "Vehicle sales and preparation",
+      "industry": "Automotive & marine services",
+      "home": "FL-043",
+      "lead": "Sales manager",
+      "phase": 2,
+      "core": {
+        "apps": [
+          "FL-041",
+          "FL-043",
+          "FL-049",
+          "FL-242"
+        ],
+        "routes": [
+          "C068",
+          "C069",
+          "C326",
+          "C072",
+          "C330"
+        ]
+      },
+      "options": [
+        {
+          "id": "S05-M01",
+          "name": "Tyre hotel",
+          "apps": [
+            "FL-042",
+            "FL-239",
+            "FL-243"
+          ],
+          "routes": [
+            "C070",
+            "C071"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S05-M02",
+          "name": "Panel repairs",
+          "apps": [
+            "FL-044",
+            "FL-091",
+            "FL-225",
+            "FL-249"
+          ],
+          "routes": [
+            "C073",
+            "C074",
+            "C327"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S05-M03",
+          "name": "Glass van",
+          "apps": [
+            "FL-045",
+            "FL-098",
+            "FL-247"
+          ],
+          "routes": [
+            "C075",
+            "C076"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S05-M04",
+          "name": "Caravan workshop",
+          "apps": [
+            "FL-046",
+            "FL-242",
+            "FL-247",
+            "FL-249"
+          ],
+          "routes": [
+            "C077",
+            "C078",
+            "C328"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S05-M05",
+          "name": "Marina and boatyard",
+          "apps": [
+            "FL-047",
+            "FL-048",
+            "FL-231"
+          ],
+          "routes": [
+            "C079",
+            "C080",
+            "C329"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S05-M06",
+          "name": "Ride organiser",
+          "apps": [
+            "FL-050",
+            "FL-176",
+            "FL-182"
+          ],
+          "routes": [
+            "C082",
+            "C083"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S05-M07",
+          "name": "Auction collection",
+          "apps": [
+            "FL-049",
+            "FL-237"
+          ],
+          "routes": [
+            "C081"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Open offers",
+        "preparation bookings",
+        "auction lots"
+      ],
+      "acceptance": "Prepare a vehicle for delivery after sale. Two detail requests for the same lot require review instead of two appointments.",
+      "future": {
+        "id": "G05",
+        "source": "FL-041",
+        "destination": "FL-043",
+        "purpose": "Show vehicle preparation status",
+        "fields": [
+          "vehicle_ref",
+          "booking_ref",
+          "status"
+        ],
+        "trigger": "Detailing completed",
+        "guard": "Never mark the vehicle sold or released",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S06",
+      "version": "1.0.0",
+      "name": "Strata and inspections",
+      "industry": "Property, strata & storage",
+      "home": "FL-052",
+      "lead": "Property manager",
+      "phase": 2,
+      "core": {
+        "apps": [
+          "FL-023",
+          "FL-028",
+          "FL-052",
+          "FL-053",
+          "FL-057"
+        ],
+        "routes": [
+          "C332",
+          "C087",
+          "C051",
+          "C086",
+          "C334"
+        ]
+      },
+      "options": [
+        {
+          "id": "S06-M01",
+          "name": "Self storage",
+          "apps": [
+            "FL-051",
+            "FL-054",
+            "FL-246",
+            "FL-248"
+          ],
+          "routes": [
+            "C084",
+            "C085",
+            "C331"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S06-M02",
+          "name": "Key returns",
+          "apps": [
+            "FL-054",
+            "FL-236"
+          ],
+          "routes": [
+            "C088"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S06-M03",
+          "name": "Coworking",
+          "apps": [
+            "FL-055",
+            "FL-188",
+            "FL-219"
+          ],
+          "routes": [
+            "C089",
+            "C333"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S06-M04",
+          "name": "Open homes",
+          "apps": [
+            "FL-034",
+            "FL-056",
+            "FL-060",
+            "FL-220",
+            "FL-243"
+          ],
+          "routes": [
+            "C090",
+            "C091",
+            "C095",
+            "C336"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S06-M05",
+          "name": "Holiday statements",
+          "apps": [
+            "FL-058",
+            "FL-065",
+            "FL-250"
+          ],
+          "routes": [
+            "C093",
+            "C100",
+            "C335"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S06-M06",
+          "name": "Parking",
+          "apps": [
+            "FL-059",
+            "FL-237"
+          ],
+          "routes": [
+            "C094"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S06-M07",
+          "name": "Lease deadlines",
+          "apps": [
+            "FL-057",
+            "FL-246"
+          ],
+          "routes": [
+            "C092"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Inspection exceptions",
+        "committee actions",
+        "awarded scopes"
+      ],
+      "acceptance": "Review an inspection defect before raising a common-property request. Preserve one defect reference if referred twice.",
+      "future": {
+        "id": "G06",
+        "source": "FL-023",
+        "destination": "FL-052",
+        "purpose": "Return tender comparison status",
+        "fields": [
+          "package_ref",
+          "decision_ref",
+          "status"
+        ],
+        "trigger": "Package evaluated",
+        "guard": "Keep bidder pricing restricted and require committee vote",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S07",
+      "version": "1.0.0",
+      "name": "Tours and itineraries",
+      "industry": "Accommodation, tourism & travel",
+      "home": "FL-064",
+      "lead": "Travel coordinator",
+      "phase": 2,
+      "core": {
+        "apps": [
+          "FL-061",
+          "FL-063",
+          "FL-064",
+          "FL-066",
+          "FL-069"
+        ],
+        "routes": [
+          "C096",
+          "C105",
+          "C098",
+          "C099",
+          "C101",
+          "C342"
+        ]
+      },
+      "options": [
+        {
+          "id": "S07-M01",
+          "name": "Hostel desk",
+          "apps": [
+            "FL-062",
+            "FL-065",
+            "FL-070"
+          ],
+          "routes": [
+            "C097",
+            "C338"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S07-M02",
+          "name": "Retreat organiser",
+          "apps": [
+            "FL-062",
+            "FL-067",
+            "FL-078",
+            "FL-188"
+          ],
+          "routes": [
+            "C102",
+            "C103",
+            "C341"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S07-M03",
+          "name": "Lost luggage",
+          "apps": [
+            "FL-033",
+            "FL-068",
+            "FL-070"
+          ],
+          "routes": [
+            "C104",
+            "C106"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S07-M04",
+          "name": "Park turnover",
+          "apps": [
+            "FL-061",
+            "FL-248"
+          ],
+          "routes": [
+            "C337"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S07-M05",
+          "name": "Boat berths",
+          "apps": [
+            "FL-047",
+            "FL-066"
+          ],
+          "routes": [
+            "C340"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S07-M06",
+          "name": "Volunteer guides",
+          "apps": [
+            "FL-063",
+            "FL-182"
+          ],
+          "routes": [
+            "C339"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Unconfirmed services",
+        "open vouchers",
+        "changed sailings"
+      ],
+      "acceptance": "Confirm a tour and request a boat transfer. Show the confirmed sailing only after the vessel operator accepts the seat request.",
+      "future": {
+        "id": "G07",
+        "source": "FL-064",
+        "destination": "FL-063",
+        "purpose": "Request tour space",
+        "fields": [
+          "itinerary_ref",
+          "departure_ref",
+          "seat_count"
+        ],
+        "trigger": "Itinerary service proposed",
+        "guard": "No confirmation until departure capacity is locked",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S08",
+      "version": "1.0.0",
+      "name": "Bakery and fulfilment",
+      "industry": "Food production & hospitality",
+      "home": "FL-071",
+      "lead": "Production lead",
+      "phase": 2,
+      "core": {
+        "apps": [
+          "FL-033",
+          "FL-071",
+          "FL-072",
+          "FL-094",
+          "FL-244"
+        ],
+        "routes": [
+          "C108",
+          "C109",
+          "C107",
+          "C343"
+        ]
+      },
+      "options": [
+        {
+          "id": "S08-M01",
+          "name": "Coffee",
+          "apps": [
+            "FL-073",
+            "FL-094",
+            "FL-098",
+            "FL-099"
+          ],
+          "routes": [
+            "C110",
+            "C111",
+            "C345"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S08-M02",
+          "name": "Meal subscriptions",
+          "apps": [
+            "FL-033",
+            "FL-071",
+            "FL-074"
+          ],
+          "routes": [
+            "C112",
+            "C346"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S08-M03",
+          "name": "Butcher",
+          "apps": [
+            "FL-033",
+            "FL-075",
+            "FL-244"
+          ],
+          "routes": [
+            "C113",
+            "C347"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S08-M04",
+          "name": "Farm boxes",
+          "apps": [
+            "FL-077",
+            "FL-094",
+            "FL-244"
+          ],
+          "routes": [
+            "C115",
+            "C116"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S08-M05",
+          "name": "Dining totals",
+          "apps": [
+            "FL-071",
+            "FL-078",
+            "FL-191"
+          ],
+          "routes": [
+            "C117",
+            "C242"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S08-M06",
+          "name": "Market stalls",
+          "apps": [
+            "FL-076",
+            "FL-098",
+            "FL-250"
+          ],
+          "routes": [
+            "C114",
+            "C348"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S08-M07",
+          "name": "Food trucks",
+          "apps": [
+            "FL-079",
+            "FL-192",
+            "FL-249",
+            "FL-250"
+          ],
+          "routes": [
+            "C118",
+            "C119",
+            "C349"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S08-M08",
+          "name": "Cup deposits",
+          "apps": [
+            "FL-076",
+            "FL-080",
+            "FL-192"
+          ],
+          "routes": [
+            "C120",
+            "C121"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S08-M09",
+          "name": "Printed toppers",
+          "apps": [
+            "FL-072",
+            "FL-201"
+          ],
+          "routes": [
+            "C344"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Batch demand",
+        "pickup backlog",
+        "dispatch cutoffs"
+      ],
+      "acceptance": "Approve a bespoke cake, include it in one batch and stage it for pickup. Do not send the same order for delivery.",
+      "future": {
+        "id": "G08",
+        "source": "FL-071",
+        "destination": "FL-244",
+        "purpose": "Stage wholesale counter order",
+        "fields": [
+          "order_ref",
+          "pack_count",
+          "ready_at"
+        ],
+        "trigger": "Pickup batch ready",
+        "guard": "Exclude dispatched orders",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S09",
+      "version": "1.0.0",
+      "name": "Specialist retail",
+      "industry": "Retail & specialist shops",
+      "home": "FL-087",
+      "lead": "Shop manager",
+      "phase": 2,
+      "core": {
+        "apps": [
+          "FL-087",
+          "FL-244",
+          "FL-247",
+          "FL-249"
+        ],
+        "routes": [
+          "C129",
+          "C353",
+          "C296",
+          "C299"
+        ]
+      },
+      "options": [
+        {
+          "id": "S09-M01",
+          "name": "Alterations",
+          "apps": [
+            "FL-081",
+            "FL-244",
+            "FL-245"
+          ],
+          "routes": [
+            "C122",
+            "C350"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S09-M02",
+          "name": "Laundry",
+          "apps": [
+            "FL-082",
+            "FL-244"
+          ],
+          "routes": [
+            "C123"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S09-M03",
+          "name": "Floristry",
+          "apps": [
+            "FL-033",
+            "FL-083",
+            "FL-106"
+          ],
+          "routes": [
+            "C124",
+            "C351"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S09-M04",
+          "name": "Consignment",
+          "apps": [
+            "FL-084",
+            "FL-206",
+            "FL-250"
+          ],
+          "routes": [
+            "C125",
+            "C352"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S09-M05",
+          "name": "Bike builds",
+          "apps": [
+            "FL-085",
+            "FL-242",
+            "FL-249"
+          ],
+          "routes": [
+            "C126",
+            "C127"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S09-M06",
+          "name": "Jewellery",
+          "apps": [
+            "FL-086",
+            "FL-244"
+          ],
+          "routes": [
+            "C128"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S09-M07",
+          "name": "Framing",
+          "apps": [
+            "FL-088",
+            "FL-091",
+            "FL-242"
+          ],
+          "routes": [
+            "C130",
+            "C354"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S09-M08",
+          "name": "Bridal",
+          "apps": [
+            "FL-081",
+            "FL-089",
+            "FL-090",
+            "FL-244"
+          ],
+          "routes": [
+            "C131",
+            "C355",
+            "C132"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Outstanding orders",
+        "ready parcels",
+        "returns awaiting decision"
+      ],
+      "acceptance": "Receive a special order and stage collection. A pickup establishes handover history only, never automatic warranty approval.",
+      "future": {
+        "id": "G09",
+        "source": "FL-249",
+        "destination": "FL-087",
+        "purpose": "Attach supplier choice",
+        "fields": [
+          "title_ref",
+          "offer_ref",
+          "isbn_no"
+        ],
+        "trigger": "Buyer selected supplier",
+        "guard": "Do not place order or release hold",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S10",
+      "version": "1.0.0",
+      "name": "Factory and warehouse",
+      "industry": "Manufacturing & supply",
+      "home": "FL-091",
+      "lead": "Production planner",
+      "phase": 1,
+      "core": {
+        "apps": [
+          "FL-091",
+          "FL-092",
+          "FL-093",
+          "FL-094",
+          "FL-095",
+          "FL-096",
+          "FL-098",
+          "FL-100"
+        ],
+        "routes": [
+          "C137",
+          "C134",
+          "C135",
+          "C133",
+          "C138",
+          "C142",
+          "C358"
+        ]
+      },
+      "options": [
+        {
+          "id": "S10-M01",
+          "name": "Maintenance",
+          "apps": [
+            "FL-097",
+            "FL-098",
+            "FL-120",
+            "FL-249"
+          ],
+          "routes": [
+            "C139",
+            "C140",
+            "C359"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S10-M02",
+          "name": "Gauge register",
+          "apps": [
+            "FL-100",
+            "FL-243"
+          ],
+          "routes": [
+            "C362"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S10-M03",
+          "name": "Wholesale",
+          "apps": [
+            "FL-098",
+            "FL-099",
+            "FL-242"
+          ],
+          "routes": [
+            "C141",
+            "C361"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S10-M04",
+          "name": "Dispatch",
+          "apps": [
+            "FL-033",
+            "FL-098"
+          ],
+          "routes": [
+            "C360"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S10-M05",
+          "name": "Trace claims",
+          "apps": [
+            "FL-040",
+            "FL-094"
+          ],
+          "routes": [
+            "C136"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S10-M06",
+          "name": "Cost planning",
+          "apps": [
+            "FL-092",
+            "FL-093",
+            "FL-249"
+          ],
+          "routes": [
+            "C301",
+            "C357"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S10-M07",
+          "name": "Labour",
+          "apps": [
+            "FL-091",
+            "FL-234"
+          ],
+          "routes": [
+            "C356"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Work in progress",
+        "held gauges",
+        "accepted lots"
+      ],
+      "acceptance": "Release a job against an approved BOM and label. Reject a held gauge and keep rejected units out of traceable output.",
+      "future": {
+        "id": "G10",
+        "source": "FL-091",
+        "destination": "FL-098",
+        "purpose": "Stage finished stock receipt",
+        "fields": [
+          "batch_ref",
+          "product_ref",
+          "quantity",
+          "unit"
+        ],
+        "trigger": "Accepted production output",
+        "guard": "Never double post lot balances from FL-094",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S11",
+      "version": "1.0.0",
+      "name": "Orchard and packing",
+      "industry": "Agriculture & horticulture",
+      "home": "FL-102",
+      "lead": "Packhouse supervisor",
+      "phase": 2,
+      "core": {
+        "apps": [
+          "FL-033",
+          "FL-094",
+          "FL-098",
+          "FL-102"
+        ],
+        "routes": [
+          "C144",
+          "C364",
+          "C358",
+          "C360"
+        ]
+      },
+      "options": [
+        {
+          "id": "S11-M01",
+          "name": "Nursery",
+          "apps": [
+            "FL-098",
+            "FL-101",
+            "FL-129"
+          ],
+          "routes": [
+            "C143",
+            "C363"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S11-M02",
+          "name": "Agistment",
+          "apps": [
+            "FL-103",
+            "FL-136",
+            "FL-250"
+          ],
+          "routes": [
+            "C145",
+            "C365"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S11-M03",
+          "name": "Machinery",
+          "apps": [
+            "FL-097",
+            "FL-104",
+            "FL-231"
+          ],
+          "routes": [
+            "C146",
+            "C366"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S11-M04",
+          "name": "Honey",
+          "apps": [
+            "FL-040",
+            "FL-094",
+            "FL-105"
+          ],
+          "routes": [
+            "C147",
+            "C136"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S11-M05",
+          "name": "Cut flowers",
+          "apps": [
+            "FL-083",
+            "FL-106"
+          ],
+          "routes": [
+            "C148",
+            "C351"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S11-M06",
+          "name": "Eggs",
+          "apps": [
+            "FL-077",
+            "FL-094",
+            "FL-107"
+          ],
+          "routes": [
+            "C149",
+            "C367"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S11-M07",
+          "name": "Vineyard",
+          "apps": [
+            "FL-094",
+            "FL-098",
+            "FL-108"
+          ],
+          "routes": [
+            "C150",
+            "C358"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S11-M08",
+          "name": "Irrigation",
+          "apps": [
+            "FL-104",
+            "FL-109",
+            "FL-128"
+          ],
+          "routes": [
+            "C151",
+            "C179",
+            "C368"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S11-M09",
+          "name": "Wool",
+          "apps": [
+            "FL-035",
+            "FL-094",
+            "FL-110"
+          ],
+          "routes": [
+            "C152",
+            "C369"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Bins awaiting grading",
+        "traceable lots",
+        "outbound picks"
+      ],
+      "acceptance": "Receive a harvest bin once, trace its graded lot and prepare dispatch. A repeated receipt cannot increase stock.",
+      "future": {
+        "id": "G11",
+        "source": "FL-098",
+        "destination": "FL-102",
+        "purpose": "Reconcile stored harvest bins",
+        "fields": [
+          "bin_ref",
+          "lot_ref",
+          "status"
+        ],
+        "trigger": "Bin put away",
+        "guard": "Do not create a second harvest receipt",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S12",
+      "version": "1.0.0",
+      "name": "Mine operations",
+      "industry": "Mining, quarrying & heavy industry",
+      "home": "FL-111",
+      "lead": "Shift supervisor",
+      "phase": 1,
+      "core": {
+        "apps": [
+          "FL-111",
+          "FL-113",
+          "FL-116",
+          "FL-117",
+          "FL-243"
+        ],
+        "routes": [
+          "C153",
+          "C154",
+          "C155",
+          "C156",
+          "C157",
+          "C158",
+          "C159",
+          "C160",
+          "C371"
+        ]
+      },
+      "options": [
+        {
+          "id": "S12-M01",
+          "name": "Quarry and claims",
+          "apps": [
+            "FL-112",
+            "FL-115",
+            "FL-119",
+            "FL-250"
+          ],
+          "routes": [
+            "C161",
+            "C162",
+            "C163",
+            "C166",
+            "C170"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S12-M02",
+          "name": "Drill samples",
+          "apps": [
+            "FL-114",
+            "FL-125",
+            "FL-243"
+          ],
+          "routes": [
+            "C165",
+            "C372"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S12-M03",
+          "name": "Remote camp",
+          "apps": [
+            "FL-111",
+            "FL-118",
+            "FL-231"
+          ],
+          "routes": [
+            "C169",
+            "C370",
+            "C374"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S12-M04",
+          "name": "Shutdown stores",
+          "apps": [
+            "FL-098",
+            "FL-113",
+            "FL-120",
+            "FL-249"
+          ],
+          "routes": [
+            "C164",
+            "C171",
+            "C375"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S12-M05",
+          "name": "Standby claims",
+          "apps": [
+            "FL-117",
+            "FL-119",
+            "FL-250"
+          ],
+          "routes": [
+            "C168",
+            "C170"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S12-M06",
+          "name": "Road crews",
+          "apps": [
+            "FL-116",
+            "FL-117",
+            "FL-120"
+          ],
+          "routes": [
+            "C167",
+            "C373"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Open actions",
+        "downtime minutes",
+        "rebuilds pending review"
+      ],
+      "acceptance": "Carry a steering fault across two shifts. Produce one rebuild request, retain the original owner and require supervisor review before closure.",
+      "future": {
+        "id": "G12",
+        "source": "FL-117",
+        "destination": "FL-113",
+        "purpose": "Review repeat downtime",
+        "fields": [
+          "asset_ref",
+          "event_ref",
+          "reason_code"
+        ],
+        "trigger": "Downtime review confirmed",
+        "guard": "Match open rebuild and action before proposing a new one",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S13",
+      "version": "1.0.0",
+      "name": "Resource recovery",
+      "industry": "Waste, utilities & environment",
+      "home": "FL-130",
+      "lead": "Recovery coordinator",
+      "phase": 3,
+      "core": {
+        "apps": [
+          "FL-033",
+          "FL-097",
+          "FL-098",
+          "FL-130",
+          "FL-187"
+        ],
+        "routes": [
+          "C381",
+          "C181",
+          "C238",
+          "C139"
+        ]
+      },
+      "options": [
+        {
+          "id": "S13-M01",
+          "name": "Commercial waste",
+          "apps": [
+            "FL-032",
+            "FL-121",
+            "FL-220"
+          ],
+          "routes": [
+            "C172",
+            "C056"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S13-M02",
+          "name": "Scrap",
+          "apps": [
+            "FL-094",
+            "FL-122",
+            "FL-250"
+          ],
+          "routes": [
+            "C173",
+            "C376"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S13-M03",
+          "name": "Salvage",
+          "apps": [
+            "FL-033",
+            "FL-123",
+            "FL-228"
+          ],
+          "routes": [
+            "C174",
+            "C377"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S13-M04",
+          "name": "Compost",
+          "apps": [
+            "FL-094",
+            "FL-124",
+            "FL-186"
+          ],
+          "routes": [
+            "C175",
+            "C378"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S13-M05",
+          "name": "Field sampling",
+          "apps": [
+            "FL-101",
+            "FL-125",
+            "FL-129"
+          ],
+          "routes": [
+            "C176",
+            "C180"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S13-M06",
+          "name": "Arborists",
+          "apps": [
+            "FL-052",
+            "FL-126",
+            "FL-231"
+          ],
+          "routes": [
+            "C177",
+            "C379"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S13-M07",
+          "name": "Solar",
+          "apps": [
+            "FL-013",
+            "FL-127",
+            "FL-242"
+          ],
+          "routes": [
+            "C178",
+            "C380"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S13-M08",
+          "name": "Metering",
+          "apps": [
+            "FL-109",
+            "FL-128"
+          ],
+          "routes": [
+            "C179",
+            "C151"
+          ],
+          "kind": "alternative",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Awaiting assessment",
+        "repair backlog",
+        "cleared donations"
+      ],
+      "acceptance": "Inspect a donated appliance, repair it and obtain release approval before allocating it. A failed assessment blocks dispatch.",
+      "future": {
+        "id": "G13",
+        "source": "FL-097",
+        "destination": "FL-130",
+        "purpose": "Return appliance repair status",
+        "fields": [
+          "order_ref",
+          "item_ref",
+          "status"
+        ],
+        "trigger": "Repair closed",
+        "guard": "Retain independent clearance check",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S14",
+      "version": "1.0.0",
+      "name": "Pet boarding and grooming",
+      "industry": "Animal care & equestrian services",
+      "home": "FL-131",
+      "lead": "Kennel manager",
+      "phase": 3,
+      "core": {
+        "apps": [
+          "FL-131",
+          "FL-132",
+          "FL-137",
+          "FL-231",
+          "FL-245"
+        ],
+        "routes": [
+          "C188",
+          "C182",
+          "C183",
+          "C297",
+          "C382"
+        ]
+      },
+      "options": [
+        {
+          "id": "S14-M01",
+          "name": "Riding school",
+          "apps": [
+            "FL-133",
+            "FL-136"
+          ],
+          "routes": [
+            "C184",
+            "C187"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S14-M02",
+          "name": "Foster transfer",
+          "apps": [
+            "FL-131",
+            "FL-134",
+            "FL-137"
+          ],
+          "routes": [
+            "C185",
+            "C188"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S14-M03",
+          "name": "Mobile wash",
+          "apps": [
+            "FL-135",
+            "FL-239",
+            "FL-245"
+          ],
+          "routes": [
+            "C186",
+            "C383"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S14-M04",
+          "name": "Training",
+          "apps": [
+            "FL-138",
+            "FL-188",
+            "FL-245"
+          ],
+          "routes": [
+            "C189",
+            "C384"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S14-M05",
+          "name": "Aquarium service",
+          "apps": [
+            "FL-139",
+            "FL-246",
+            "FL-249"
+          ],
+          "routes": [
+            "C190",
+            "C385"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S14-M06",
+          "name": "Show transport",
+          "apps": [
+            "FL-137",
+            "FL-140"
+          ],
+          "routes": [
+            "C191"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Expected arrivals",
+        "unfilled appointments",
+        "turnover shifts"
+      ],
+      "acceptance": "Review a pet handover, book grooming during its stay and fill a cancelled appointment once. No double booking of the grooming station.",
+      "future": {
+        "id": "G14",
+        "source": "FL-132",
+        "destination": "FL-131",
+        "purpose": "Confirm grooming handback",
+        "fields": [
+          "stay_ref",
+          "appointment_ref",
+          "status"
+        ],
+        "trigger": "Appointment finished",
+        "guard": "Do not end stay or expose owner details",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S15",
+      "version": "1.0.0",
+      "name": "Community support logistics",
+      "industry": "Health & support service administration",
+      "home": "FL-142",
+      "lead": "Equipment coordinator",
+      "phase": 4,
+      "core": {
+        "apps": [
+          "FL-142",
+          "FL-148",
+          "FL-243"
+        ],
+        "routes": [
+          "C193",
+          "C199",
+          "C386"
+        ]
+      },
+      "options": [
+        {
+          "id": "S15-M01",
+          "name": "Allied waitlist",
+          "apps": [
+            "FL-141",
+            "FL-245"
+          ],
+          "routes": [
+            "C192"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S15-M02",
+          "name": "Dental dispatch",
+          "apps": [
+            "FL-033",
+            "FL-143"
+          ],
+          "routes": [
+            "C194"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S15-M03",
+          "name": "Transport and visits",
+          "apps": [
+            "FL-144",
+            "FL-145",
+            "FL-231",
+            "FL-234",
+            "FL-239"
+          ],
+          "routes": [
+            "C195",
+            "C196",
+            "C387",
+            "C388"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S15-M04",
+          "name": "Interpreter rooms",
+          "apps": [
+            "FL-146",
+            "FL-149",
+            "FL-219",
+            "FL-234",
+            "FL-245"
+          ],
+          "routes": [
+            "C197",
+            "C200",
+            "C389",
+            "C391"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S15-M05",
+          "name": "Optical orders",
+          "apps": [
+            "FL-147",
+            "FL-244",
+            "FL-249"
+          ],
+          "routes": [
+            "C198",
+            "C390"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S15-M06",
+          "name": "Records administration",
+          "apps": [
+            "FL-150",
+            "FL-241"
+          ],
+          "routes": [
+            "C201"
+          ],
+          "kind": "alternative",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Open loans",
+        "missing accessories",
+        "signoffs awaiting review"
+      ],
+      "acceptance": "Prepare a device and accessories for delivery. A signed visit creates a review item and never marks the loan returned.",
+      "future": {
+        "id": "G15",
+        "source": "FL-148",
+        "destination": "FL-142",
+        "purpose": "Report missing accessory",
+        "fields": [
+          "loan_ref",
+          "visit_ref",
+          "accessory_ref"
+        ],
+        "trigger": "Delivery exception confirmed",
+        "guard": "Do not close loan or include client address",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S16",
+      "version": "1.0.0",
+      "name": "Salon and chair scheduling",
+      "industry": "Beauty, fashion & personal care",
+      "home": "FL-151",
+      "lead": "Salon manager",
+      "phase": 3,
+      "core": {
+        "apps": [
+          "FL-151",
+          "FL-152",
+          "FL-158",
+          "FL-242",
+          "FL-245"
+        ],
+        "routes": [
+          "C202",
+          "C209",
+          "C203",
+          "C392",
+          "C393"
+        ]
+      },
+      "options": [
+        {
+          "id": "S16-M01",
+          "name": "Wedding team",
+          "apps": [
+            "FL-153",
+            "FL-231"
+          ],
+          "routes": [
+            "C204"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S16-M02",
+          "name": "Tattoo studio",
+          "apps": [
+            "FL-154",
+            "FL-245",
+            "FL-250"
+          ],
+          "routes": [
+            "C205",
+            "C394"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S16-M03",
+          "name": "Hairpieces",
+          "apps": [
+            "FL-155",
+            "FL-244",
+            "FL-245"
+          ],
+          "routes": [
+            "C206",
+            "C395"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S16-M04",
+          "name": "Styling samples",
+          "apps": [
+            "FL-082",
+            "FL-156",
+            "FL-159"
+          ],
+          "routes": [
+            "C207",
+            "C210",
+            "C397"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S16-M05",
+          "name": "Spa",
+          "apps": [
+            "FL-157",
+            "FL-245",
+            "FL-250"
+          ],
+          "routes": [
+            "C208",
+            "C396"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S16-M06",
+          "name": "Tailoring",
+          "apps": [
+            "FL-081",
+            "FL-160",
+            "FL-249"
+          ],
+          "routes": [
+            "C211",
+            "C398"
+          ],
+          "kind": "alternative",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Available chairs",
+        "appointment openings",
+        "unaccepted quotes"
+      ],
+      "acceptance": "Block a rented chair and cancel a barber slot. A free appointment cannot override a chair block.",
+      "future": {
+        "id": "G16",
+        "source": "FL-245",
+        "destination": "FL-151",
+        "purpose": "Recheck accepted opening",
+        "fields": [
+          "slot_ref",
+          "booking_ref",
+          "start_at"
+        ],
+        "trigger": "Offer accepted",
+        "guard": "Atomically recheck chair availability without customer details",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S17",
+      "version": "1.0.0",
+      "name": "Workplace training",
+      "industry": "Education & training",
+      "home": "FL-164",
+      "lead": "Training coordinator",
+      "phase": 4,
+      "core": {
+        "apps": [
+          "FL-164",
+          "FL-167",
+          "FL-169",
+          "FL-231",
+          "FL-234"
+        ],
+        "routes": [
+          "C218",
+          "C220",
+          "C401",
+          "C215",
+          "C402"
+        ]
+      },
+      "options": [
+        {
+          "id": "S17-M01",
+          "name": "Dance",
+          "apps": [
+            "FL-004",
+            "FL-161",
+            "FL-188"
+          ],
+          "routes": [
+            "C212",
+            "C009"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S17-M02",
+          "name": "Driving school",
+          "apps": [
+            "FL-162",
+            "FL-239",
+            "FL-245"
+          ],
+          "routes": [
+            "C213",
+            "C399"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S17-M03",
+          "name": "Recital",
+          "apps": [
+            "FL-010",
+            "FL-163",
+            "FL-194"
+          ],
+          "routes": [
+            "C214",
+            "C400"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S17-M04",
+          "name": "Excursions",
+          "apps": [
+            "FL-165",
+            "FL-239"
+          ],
+          "routes": [
+            "C216"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S17-M05",
+          "name": "Exam staffing",
+          "apps": [
+            "FL-166",
+            "FL-231"
+          ],
+          "routes": [
+            "C217"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S17-M06",
+          "name": "Uniform desk",
+          "apps": [
+            "FL-168",
+            "FL-244",
+            "FL-249"
+          ],
+          "routes": [
+            "C219",
+            "C403"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S17-M07",
+          "name": "Resource library",
+          "apps": [
+            "FL-097",
+            "FL-170",
+            "FL-249"
+          ],
+          "routes": [
+            "C221",
+            "C404"
+          ],
+          "kind": "alternative",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Missing evidence",
+        "review backlog",
+        "upcoming courses"
+      ],
+      "acceptance": "Review a completed course against a role requirement. An uploaded certificate alone must never confer competence.",
+      "future": {
+        "id": "G17",
+        "source": "FL-169",
+        "destination": "FL-167",
+        "purpose": "Stage completed learning activity",
+        "fields": [
+          "apprentice_ref",
+          "certificate_ref",
+          "issued_at"
+        ],
+        "trigger": "Certificate verified",
+        "guard": "Supervisor must approve time independently",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S18",
+      "version": "1.0.0",
+      "name": "Club and team operations",
+      "industry": "Sport & recreation",
+      "home": "FL-171",
+      "lead": "Club secretary",
+      "phase": 3,
+      "core": {
+        "apps": [
+          "FL-171",
+          "FL-180",
+          "FL-181",
+          "FL-243"
+        ],
+        "routes": [
+          "C232",
+          "C222",
+          "C231"
+        ]
+      },
+      "options": [
+        {
+          "id": "S18-M01",
+          "name": "Tennis",
+          "apps": [
+            "FL-172",
+            "FL-181",
+            "FL-182",
+            "FL-188"
+          ],
+          "routes": [
+            "C223",
+            "C411",
+            "C405"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S18-M02",
+          "name": "Bowling",
+          "apps": [
+            "FL-171",
+            "FL-178"
+          ],
+          "routes": [
+            "C229"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S18-M03",
+          "name": "Golf",
+          "apps": [
+            "FL-173",
+            "FL-182",
+            "FL-188"
+          ],
+          "routes": [
+            "C224",
+            "C406"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S18-M04",
+          "name": "Swimming",
+          "apps": [
+            "FL-174",
+            "FL-245"
+          ],
+          "routes": [
+            "C225",
+            "C407"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S18-M05",
+          "name": "Martial arts",
+          "apps": [
+            "FL-175",
+            "FL-249"
+          ],
+          "routes": [
+            "C226"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S18-M06",
+          "name": "Race day",
+          "apps": [
+            "FL-176",
+            "FL-182",
+            "FL-244"
+          ],
+          "routes": [
+            "C227",
+            "C408"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S18-M07",
+          "name": "Climbing",
+          "apps": [
+            "FL-177",
+            "FL-182",
+            "FL-248"
+          ],
+          "routes": [
+            "C228",
+            "C409"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S18-M08",
+          "name": "Fishing",
+          "apps": [
+            "FL-179",
+            "FL-181",
+            "FL-182"
+          ],
+          "routes": [
+            "C230",
+            "C410"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Upcoming fixtures",
+        "eligibility checks",
+        "outstanding kit"
+      ],
+      "acceptance": "Check membership before issuing match gear. A revised fixture must not duplicate equipment reservations.",
+      "future": {
+        "id": "G18",
+        "source": "FL-180",
+        "destination": "FL-171",
+        "purpose": "Show kit readiness",
+        "fields": [
+          "fixture_ref",
+          "team_ref",
+          "status"
+        ],
+        "trigger": "Team kit counted",
+        "guard": "No individual eligibility or team selection decisions",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S19",
+      "version": "1.0.0",
+      "name": "Community programmes",
+      "industry": "Community organisations & membership",
+      "home": "FL-185",
+      "lead": "Volunteer coordinator",
+      "phase": 3,
+      "core": {
+        "apps": [
+          "FL-181",
+          "FL-182",
+          "FL-185",
+          "FL-186"
+        ],
+        "routes": [
+          "C236",
+          "C414",
+          "C237"
+        ]
+      },
+      "options": [
+        {
+          "id": "S19-M01",
+          "name": "Food pantry",
+          "apps": [
+            "FL-183",
+            "FL-187",
+            "FL-245"
+          ],
+          "routes": [
+            "C234",
+            "C412"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S19-M02",
+          "name": "Grant rounds",
+          "apps": [
+            "FL-184",
+            "FL-185"
+          ],
+          "routes": [
+            "C235",
+            "C413"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S19-M03",
+          "name": "Donation pickup",
+          "apps": [
+            "FL-033",
+            "FL-187"
+          ],
+          "routes": [
+            "C238"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S19-M04",
+          "name": "Hall bookings",
+          "apps": [
+            "FL-188",
+            "FL-195",
+            "FL-219"
+          ],
+          "routes": [
+            "C239",
+            "C415"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S19-M05",
+          "name": "Fundraiser",
+          "apps": [
+            "FL-033",
+            "FL-189"
+          ],
+          "routes": [
+            "C240"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S19-M06",
+          "name": "Radio production",
+          "apps": [
+            "FL-182",
+            "FL-190",
+            "FL-204"
+          ],
+          "routes": [
+            "C233",
+            "C241"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Unfilled duties",
+        "active garden plots",
+        "pending actions"
+      ],
+      "acceptance": "Approve a committee action and request volunteer cover. An open request must not count as a confirmed assignment.",
+      "future": {
+        "id": "G19",
+        "source": "FL-182",
+        "destination": "FL-185",
+        "purpose": "Report volunteer coverage",
+        "fields": [
+          "action_ref",
+          "shift_ref",
+          "status"
+        ],
+        "trigger": "Assignments confirmed",
+        "guard": "Return aggregate status only",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S20",
+      "version": "1.0.0",
+      "name": "Live events",
+      "industry": "Events & entertainment",
+      "home": "FL-193",
+      "lead": "Show producer",
+      "phase": 3,
+      "core": {
+        "apps": [
+          "FL-193",
+          "FL-194",
+          "FL-195",
+          "FL-201",
+          "FL-219",
+          "FL-231"
+        ],
+        "routes": [
+          "C244",
+          "C245",
+          "C419",
+          "C246",
+          "C418"
+        ]
+      },
+      "options": [
+        {
+          "id": "S20-M01",
+          "name": "Wedding planner",
+          "apps": [
+            "FL-078",
+            "FL-188",
+            "FL-191"
+          ],
+          "routes": [
+            "C242",
+            "C416"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S20-M02",
+          "name": "Festival and expo",
+          "apps": [
+            "FL-192",
+            "FL-198",
+            "FL-237"
+          ],
+          "routes": [
+            "C243",
+            "C249",
+            "C417"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S20-M03",
+          "name": "Entertainment",
+          "apps": [
+            "FL-002",
+            "FL-196",
+            "FL-231"
+          ],
+          "routes": [
+            "C247",
+            "C420"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S20-M04",
+          "name": "Photo booth",
+          "apps": [
+            "FL-001",
+            "FL-197",
+            "FL-201"
+          ],
+          "routes": [
+            "C248",
+            "C421"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S20-M05",
+          "name": "Cinema",
+          "apps": [
+            "FL-199",
+            "FL-219",
+            "FL-250"
+          ],
+          "routes": [
+            "C250",
+            "C422"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S20-M06",
+          "name": "Escape rooms",
+          "apps": [
+            "FL-200",
+            "FL-231",
+            "FL-248"
+          ],
+          "routes": [
+            "C251",
+            "C423"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Upcoming shows",
+        "uncovered calls",
+        "AV requests"
+      ],
+      "acceptance": "Revise a show call after crew allocation. Show the change to the roster manager without silently moving an accepted shift.",
+      "future": {
+        "id": "G20",
+        "source": "FL-219",
+        "destination": "FL-195",
+        "purpose": "Show room readiness",
+        "fields": [
+          "session_ref",
+          "room_ref",
+          "status"
+        ],
+        "trigger": "AV check recorded",
+        "guard": "Never cancel the conference automatically",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S21",
+      "version": "1.0.0",
+      "name": "Creative studio",
+      "industry": "Creative production & media",
+      "home": "FL-205",
+      "lead": "Producer",
+      "phase": 3,
+      "core": {
+        "apps": [
+          "FL-203",
+          "FL-205",
+          "FL-207",
+          "FL-210",
+          "FL-242"
+        ],
+        "routes": [
+          "C257",
+          "C254",
+          "C259",
+          "C428",
+          "C426"
+        ]
+      },
+      "options": [
+        {
+          "id": "S21-M01",
+          "name": "Print and photography",
+          "apps": [
+            "FL-091",
+            "FL-201",
+            "FL-202",
+            "FL-203"
+          ],
+          "routes": [
+            "C253",
+            "C252",
+            "C424"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S21-M02",
+          "name": "Podcast",
+          "apps": [
+            "FL-204",
+            "FL-210",
+            "FL-237"
+          ],
+          "routes": [
+            "C255",
+            "C262",
+            "C425"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S21-M03",
+          "name": "Gallery",
+          "apps": [
+            "FL-033",
+            "FL-088",
+            "FL-206"
+          ],
+          "routes": [
+            "C258",
+            "C427"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S21-M04",
+          "name": "Publishing",
+          "apps": [
+            "FL-201",
+            "FL-208",
+            "FL-223"
+          ],
+          "routes": [
+            "C260",
+            "C429"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S21-M05",
+          "name": "Advertising",
+          "apps": [
+            "FL-201",
+            "FL-209",
+            "FL-242"
+          ],
+          "routes": [
+            "C261",
+            "C430"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S21-M06",
+          "name": "Web content",
+          "apps": [
+            "FL-205",
+            "FL-213"
+          ],
+          "routes": [
+            "C256"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Pending briefs",
+        "unapproved extras",
+        "open pickups"
+      ],
+      "acceptance": "Request a replacement voice line for an edit and associate the chosen take with its exact script revision. Keep earlier approvals intact.",
+      "future": {
+        "id": "G21",
+        "source": "FL-210",
+        "destination": "FL-203",
+        "purpose": "Stage approved mix reference",
+        "fields": [
+          "project_ref",
+          "mix_ref",
+          "version_ref"
+        ],
+        "trigger": "Mix approved",
+        "guard": "Reject wrong cut revision and omit media bytes",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S22",
+      "version": "1.0.0",
+      "name": "Managed IT services",
+      "industry": "IT & digital services",
+      "home": "FL-211",
+      "lead": "Service desk lead",
+      "phase": 3,
+      "core": {
+        "apps": [
+          "FL-211",
+          "FL-212",
+          "FL-218",
+          "FL-219",
+          "FL-220",
+          "FL-246",
+          "FL-250"
+        ],
+        "routes": [
+          "C432",
+          "C431",
+          "C264",
+          "C270",
+          "C271",
+          "C272",
+          "C263"
+        ]
+      },
+      "options": [
+        {
+          "id": "S22-M01",
+          "name": "Device provisioning",
+          "apps": [
+            "FL-214",
+            "FL-215",
+            "FL-243",
+            "FL-246"
+          ],
+          "routes": [
+            "C266",
+            "C267",
+            "C433"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S22-M02",
+          "name": "Web release",
+          "apps": [
+            "FL-213",
+            "FL-216",
+            "FL-217",
+            "FL-218"
+          ],
+          "routes": [
+            "C265",
+            "C268",
+            "C269",
+            "C435"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S22-M03",
+          "name": "AV assets",
+          "apps": [
+            "FL-211",
+            "FL-219",
+            "FL-243"
+          ],
+          "routes": [
+            "C437",
+            "C271"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S22-M04",
+          "name": "Maintenance quotes",
+          "apps": [
+            "FL-218",
+            "FL-242"
+          ],
+          "routes": [
+            "C436"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Open tickets",
+        "expiring contracts",
+        "unallocated time"
+      ],
+      "acceptance": "Convert an approved inbox item into one support ticket. Attribute billable time once and keep renewal notices separate.",
+      "future": {
+        "id": "G22",
+        "source": "FL-211",
+        "destination": "FL-218",
+        "purpose": "Return maintenance resolution",
+        "fields": [
+          "request_ref",
+          "ticket_ref",
+          "status"
+        ],
+        "trigger": "Ticket reviewed",
+        "guard": "Do not deploy or publish from a status message",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S23",
+      "version": "1.0.0",
+      "name": "Consulting and delivery",
+      "industry": "Professional & advisory services",
+      "home": "FL-224",
+      "lead": "Engagement lead",
+      "phase": 4,
+      "core": {
+        "apps": [
+          "FL-224",
+          "FL-229",
+          "FL-241",
+          "FL-242",
+          "FL-250"
+        ],
+        "routes": [
+          "C281",
+          "C293",
+          "C439",
+          "C276",
+          "C294"
+        ]
+      },
+      "options": [
+        {
+          "id": "S23-M01",
+          "name": "Bookkeeping",
+          "apps": [
+            "FL-221",
+            "FL-241"
+          ],
+          "routes": [
+            "C273"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S23-M02",
+          "name": "Legal intake",
+          "apps": [
+            "FL-222",
+            "FL-241"
+          ],
+          "routes": [
+            "C274"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S23-M03",
+          "name": "Translation",
+          "apps": [
+            "FL-223",
+            "FL-241"
+          ],
+          "routes": [
+            "C275"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S23-M04",
+          "name": "Insurance evidence",
+          "apps": [
+            "FL-225",
+            "FL-241"
+          ],
+          "routes": [
+            "C277"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S23-M05",
+          "name": "Research rooms",
+          "apps": [
+            "FL-149",
+            "FL-226"
+          ],
+          "routes": [
+            "C278"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S23-M06",
+          "name": "Brokerage",
+          "apps": [
+            "FL-227",
+            "FL-241"
+          ],
+          "routes": [
+            "C279"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S23-M07",
+          "name": "Interiors",
+          "apps": [
+            "FL-034",
+            "FL-228",
+            "FL-250"
+          ],
+          "routes": [
+            "C280",
+            "C440"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S23-M08",
+          "name": "Mentoring",
+          "apps": [
+            "FL-230",
+            "FL-231",
+            "FL-235"
+          ],
+          "routes": [
+            "C282",
+            "C441"
+          ],
+          "kind": "alternative",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Milestones due",
+        "pending submissions",
+        "budget variance"
+      ],
+      "acceptance": "Translate awarded requirements into milestones. A portal approval queues an internal review and cannot release payment.",
+      "future": {
+        "id": "G23",
+        "source": "FL-224",
+        "destination": "FL-241",
+        "purpose": "Request milestone evidence",
+        "fields": [
+          "project_ref",
+          "milestone_ref",
+          "due_date"
+        ],
+        "trigger": "Deliverable ready for review",
+        "guard": "Create an empty request without copying documents",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S24",
+      "version": "1.0.0",
+      "name": "Workforce operations",
+      "industry": "Staffing & workplace operations",
+      "home": "FL-231",
+      "lead": "Roster manager",
+      "phase": 4,
+      "core": {
+        "apps": [
+          "FL-164",
+          "FL-231",
+          "FL-232",
+          "FL-234",
+          "FL-240",
+          "FL-250"
+        ],
+        "routes": [
+          "C292",
+          "C447",
+          "C284",
+          "C442",
+          "C283",
+          "C286"
+        ]
+      },
+      "options": [
+        {
+          "id": "S24-M01",
+          "name": "Uniforms",
+          "apps": [
+            "FL-233",
+            "FL-236",
+            "FL-249"
+          ],
+          "routes": [
+            "C285",
+            "C443"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S24-M02",
+          "name": "Joiners and leavers",
+          "apps": [
+            "FL-215",
+            "FL-235",
+            "FL-236",
+            "FL-243"
+          ],
+          "routes": [
+            "C287",
+            "C444",
+            "C288",
+            "C434"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S24-M03",
+          "name": "Visitors",
+          "apps": [
+            "FL-059",
+            "FL-237"
+          ],
+          "routes": [
+            "C289"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S24-M04",
+          "name": "Improvement trials",
+          "apps": [
+            "FL-185",
+            "FL-238",
+            "FL-248"
+          ],
+          "routes": [
+            "C290",
+            "C445"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S24-M05",
+          "name": "Motor pool",
+          "apps": [
+            "FL-097",
+            "FL-239",
+            "FL-250"
+          ],
+          "routes": [
+            "C291",
+            "C446"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Coverage gaps",
+        "approved placements",
+        "time awaiting approval"
+      ],
+      "acceptance": "Approve an absence and fill its shift from an accepted placement. Only approved time contributes to cost. Never include the leave reason.",
+      "future": {
+        "id": "G24",
+        "source": "FL-234",
+        "destination": "FL-231",
+        "purpose": "Flag approved shift variance",
+        "fields": [
+          "shift_ref",
+          "duration_min",
+          "status"
+        ],
+        "trigger": "Timesheet approved",
+        "guard": "No pay rates or automatic roster changes",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    },
+    {
+      "id": "S25",
+      "version": "1.0.0",
+      "name": "Small business desk",
+      "industry": "Small business & customer service",
+      "home": "FL-242",
+      "lead": "Business owner",
+      "phase": 1,
+      "core": {
+        "apps": [
+          "FL-224",
+          "FL-241",
+          "FL-242",
+          "FL-246",
+          "FL-250"
+        ],
+        "routes": [
+          "C298",
+          "C294",
+          "C302",
+          "C293",
+          "C439",
+          "C276"
+        ]
+      },
+      "options": [
+        {
+          "id": "S25-M01",
+          "name": "Asset purchasing",
+          "apps": [
+            "FL-243",
+            "FL-249",
+            "FL-250"
+          ],
+          "routes": [
+            "C295",
+            "C450"
+          ],
+          "kind": "extension",
+          "selected": false
+        },
+        {
+          "id": "S25-M02",
+          "name": "Collections and returns",
+          "apps": [
+            "FL-033",
+            "FL-244",
+            "FL-247",
+            "FL-249"
+          ],
+          "routes": [
+            "C296",
+            "C299",
+            "C449"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S25-M03",
+          "name": "Appointment queue",
+          "apps": [
+            "FL-132",
+            "FL-245"
+          ],
+          "routes": [
+            "C183",
+            "C297"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S25-M04",
+          "name": "Branch operations",
+          "apps": [
+            "FL-211",
+            "FL-220",
+            "FL-231",
+            "FL-248"
+          ],
+          "routes": [
+            "C300",
+            "C272",
+            "C438"
+          ],
+          "kind": "alternative",
+          "selected": false
+        },
+        {
+          "id": "S25-M05",
+          "name": "Renewal inbox",
+          "apps": [
+            "FL-220",
+            "FL-246"
+          ],
+          "routes": [
+            "C448"
+          ],
+          "kind": "extension",
+          "selected": false
+        }
+      ],
+      "tiles": [
+        "Expiring agreements",
+        "accepted estimates",
+        "job variance"
+      ],
+      "acceptance": "Accept one quote version and compare it to actual job cost. A cost benchmark may suggest a future quote without changing the signed estimate.",
+      "future": {
+        "id": "G25",
+        "source": "FL-242",
+        "destination": "FL-224",
+        "purpose": "Draft accepted engagement",
+        "fields": [
+          "quote_ref",
+          "version_ref",
+          "job_ref"
+        ],
+        "trigger": "Quote accepted",
+        "guard": "Require unique project match and preserve agreed baseline",
+        "enabled": false,
+        "mode": "Restricted",
+        "state": "proposal-only"
+      }
+    }
+  ]
+}

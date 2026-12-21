@@ -1,0 +1,31 @@
+sitepulse-site-diary-softn 028|Refer a diary defect for handover review|site_ref,defect_ref,observed_at|Reject a different site. Leave sign-off pending.
+food-orders 244|Stage a prepared order for pickup review|order_ref,ready_at,branch_ref|Replay creates one ticket. Collection stays unconfirmed.
+brewdesk-cafe-ops-softn 080|Propose a cup issue count|sale_ref,cup_count,branch_ref|Reject fractional cups. Never post a deposit.
+passmaster-restaurant-softn 078|Check a service booking against a sitting|sitting_ref,party_size,service_date|Overcapacity stays pending. Do not reserve tables.
+catercraft-catering-softn 072|Request a cake quote for a function|event_ref,servings,due_at|Past deadline blocks request. No order created.
+grillstack-burger-ops-softn 244|Offer a ready takeaway for collection review|ticket_ref,branch_ref,ready_at|Cancelled ticket clears pending offer only.
+mechanic-workshop-softn 042|Request seasonal tyre retrieval|job_ref,tyre_set_ref,required_at|Wrong vehicle binding blocks retrieval.
+plumbing-field-service-softn 242|Submit a scoped plumbing estimate for review|visit_ref,quote_ref,revision|A superseded estimate cannot be sent.
+cleanshift-cleaning-softn 246|Request recurring service review|site_ref,round_ref,interval_days|Duplicate round creates no second agreement.
+fleetflow-fleet-softn 033|Offer a vehicle for dispatch review|vehicle_ref,available_from,available_to|Conflicting allocation stays unresolved.
+property-maintenance-softn 052|Report maintenance progress to a strata request|request_ref,job_ref,status_code|Completion never closes a committee decision.
+stayready-short-stay-softn 065|Propose turnover linen demand|property_ref,turnover_at,set_count|Changed checkout invalidates old request.
+counterflow-retail-ops-softn 090|Refer a sale for lay-by assessment|sale_ref,branch_ref,revision|No automatic charge or stock hold.
+inventory-purchase-orders-softn 091|Flag material availability for a work order|item_ref,quantity,unit|Unit mismatch blocks offer. Never release production.
+agrilog-farm-softn 104|Request machinery availability for fieldwork|field_ref,task_ref,required_at|Conflicting booking never allocates a machine.
+dog-walking 137|Request a pet handover window|animal_ref,window_start,window_end|Missing custodian approval blocks transfer.
+pawroute-pet-care-softn 135|Request a wash route stop|animal_ref,zone_ref,service_date|No address shared. Wrong zone rejected.
+clinic-appointment-intake-softn 149|Review a practice room time request|slot_ref,start_at,end_at|Reject patient fields. Never reserve on intake alone.
+salon-beauty-studio-softn 158|Request a chair window|chair_ref,start_at,end_at|Overlapping window rejected at confirmation.
+tutortrack-tutoring-softn 169|Request a course availability review|course_ref,session_ref,seat_count|No student identity or automatic enrolment.
+fitstudio-coaching-softn 180|Request equipment for a coaching session|session_ref,item_ref,quantity|Return shortfall remains visible.
+event-management-softn 194|Request crew planning for an event|event_ref,start_at,end_at|Changing dates invalidates prior acceptance.
+venueops-venue-hire-softn 188|Review a hall availability window|hall_ref,start_at,end_at|Conflict with a recurring booking blocks confirmation.
+repairbench-device-repair-softn 215|Refer repaired equipment for deployment review|asset_ref,job_ref,status_code|No automatic user assignment or wipe.
+finance-os-au-softn 221|Request review of an Australian reporting period|entity_ref,period_ref,currency|Reject non-AUD scope. No posting or filing.
+finance-os-us-softn 221|Request review of a US reporting period|entity_ref,period_ref,currency|Reject non-USD scope. No posting or filing.
+hr-people-softn 235|Request desk preparation for an approved start|starter_ref,site_ref,start_date|Revoked start blocks request. No credentials created.
+ohs-qms-softn 164|Refer a training requirement for review|role_ref,course_ref,due_date|No incident details. Never certify completion.
+customer-service-softn 247|Refer a support case for warranty assessment|case_ref,product_ref,opened_at|No refund or coverage decision.
+aokie-receptionist-softn 245|Propose an appointment after caller confirmation|request_ref,slot_ref,confirmed_at|Expired slot returns a conflict. No transcript or call triggered.
+job-invoice-management-softn 250|Request job margin reconciliation|job_ref,invoice_ref,currency|An invoice cannot become an internal cost or payment.

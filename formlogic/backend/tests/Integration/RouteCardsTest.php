@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace FormLogic\Tests\Integration;
 
+use FormLogic\Tests\Suites\SuiteConsentFixture;
+
 use FormLogic\Services\AppUserService;
 use FormLogic\Services\Workspace\{AuthorityLookup,MiningContract,RouteCards,WorkspaceService};
 use PHPUnit\Framework\TestCase;
@@ -37,6 +39,8 @@ final class RouteCardsTest extends TestCase
         return $this->host->run($app,$this->user,['operation'=>$operation]+$data);
     }
 
+    private ?SuiteConsentFixture $roomProof=null;
+
     private function link(string $a,string $b,string $recipe,string $ref,string $target): array
     {
         $definition=MiningContract::recipe($recipe);
@@ -64,6 +68,11 @@ final class RouteCardsTest extends TestCase
         $preview=$this->runHost($a,'preview',$data);
         self::assertStringNotContainsString('Secret',json_encode($preview,JSON_THROW_ON_ERROR));
         $this->denied('stale_preview',fn()=>$this->runHost($a,'activate',['enrol'=>true,'confirm'=>'stale']+$data));
+        if ($recipe==='C089' && SuiteConsentFixture::requested()) {
+            $this->roomProof=new SuiteConsentFixture($this->mysql,$this->native,$this->pack,$this->user,$this->tmp,$a,$data,'West');
+            $live=$this->roomProof->activate($preview['reviewFields']);
+            return ['link'=>$live['id'],'revision'=>$live['revision'],'confirm'=>$live['digest']];
+        }
         $live=$this->runHost($a,'activate',['enrol'=>true,'confirm'=>$preview['digest']]+$data);
         self::assertSame('read',$live['status']);
         return ['link'=>$live['id'],'revision'=>$live['revision'],'confirm'=>$preview['digest']];
@@ -96,6 +105,7 @@ final class RouteCardsTest extends TestCase
         self::assertSame('reviewed',$this->runHost($b,'acknowledge',$link)['status']);
         $this->denied('stale_record',fn()=>$this->runHost($b,'decline',['reason'=>'declined']+$link));
         self::assertSame(0,$this->native->withDatabase($b,static fn($db)=>$db->query('SELECT COUNT(*) FROM events')->fetchColumn(),true));
+        $this->roomProof?->verify(['id'=>$link['link']],fn()=>$this->runHost($b,'inspect',$link));
         $this->seed($a,"UPDATE bookings SET status='cancelled', version=version+1");
         $this->denied('mapping_missing',fn()=>$this->runHost($b,'inspect',$link));
     }

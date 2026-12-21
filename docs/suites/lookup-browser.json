@@ -1,0 +1,9 @@
+{
+  "verified": [
+    "C001 site assets created",
+    "Owner selected exact asset and SKU, expiry and consent",
+    "Live reference only, serial number, price and restricted notes absent",
+    "No commands or automatic approvals"
+  ],
+  "errors": []
+}

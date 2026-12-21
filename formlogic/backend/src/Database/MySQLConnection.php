@@ -12,7 +12,7 @@ class MySQLConnection
     /** Where the stamp is kept. See ensureSchemaCurrent(). */
     public const SCHEMA_STAMP_KEY = 'schema_stamp';
     /** md5 of this file with this value blanked. SchemaStampTest says what it should be. */
-    public const SCHEMA_STAMP = '610235de49918b7982bc1cb1a72d5e71';
+    public const SCHEMA_STAMP = '6d49a2bc6414b8f84cfaf1b18c7d527a';
 
     private static ?PDO $instance = null;
     private array $config;
@@ -148,6 +148,7 @@ class MySQLConnection
     {
         $pdo = $this->getConnection();
 
+        // Workspace schema v2 includes the opt-in suite installer and operation journal.
         WorkspaceSchema::ensure($pdo);
 
         // Users table

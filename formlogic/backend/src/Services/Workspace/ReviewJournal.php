@@ -41,12 +41,18 @@ final class ReviewJournal
     public function run(string $id, string $op, Closure $resolve, ?string $preview = null,
                         ?Closure $apply = null): array
     {
-        $entry = RouteCatalogue::entry($id);
+        $extension = str_starts_with($id, 'X');
+        $entry = $extension ? ExtensionReview::contract($id) : RouteCatalogue::entry($id);
+        if ($extension) PolicyFailure::check($apply === null && in_array($op, ['propose','review','accept','reject'], true), 'review_only');
         PolicyFailure::check(in_array($op,['lookup','propose','review','accept','reject','export','apply'],true),
             'operation_not_permitted');
         $this->db->beginTransaction();
         try {
             [$contract, $c, $reader] = $resolve($op);
+            if ($extension) {
+                PolicyFailure::check($contract === $entry, 'invalid_contract');
+                ExtensionReview::authorize($id, $op, $c);
+            }
             foreach (['id','mode','source','destination','policies'] as $key) {
                 PolicyFailure::check(($contract[$key] ?? null) === $entry[$key], 'invalid_contract');
             }
@@ -63,6 +69,7 @@ final class ReviewJournal
                 'uncommitted_or_replicated',409);
             [$source,$local] = $reader();
             $projection = RoutePolicy::project($contract,$op,$c,$fields,$source,$local);
+            if ($extension) ExtensionReview::validate($id, $projection['source'], $c['proof'] ?? []);
             if ($op === 'lookup') {
                 $result = ['fields'=>$projection['source'],'source'=>$c['source_install'],
                     'revision'=>$c['version'],'as_of'=>time()];

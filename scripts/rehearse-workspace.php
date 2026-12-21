@@ -22,7 +22,9 @@ foreach (['WORKSPACE_READ','WORKSPACE_WRITE','WORKSPACE_EVENTS'] as $flag) {
     verify(getenv($flag) === '0', 'Keep all gates off');
 }
 require __DIR__.'/../formlogic/backend/vendor/autoload.php';
+$priorWorkspace = getenv('WORKSPACE_SUITE_UPGRADE') === '1';
 if ($phase === 'populate' || $phase === 'rollback') {
+    if ($priorWorkspace) require "$root/WorkspaceSchema.php";
     require "$root/MySQLConnection.php";
     require "$root/SQLiteConnection.php";
 }
@@ -36,7 +38,28 @@ $mysql->ensureSchemaCurrent();
 $mysql->ensureSchemaCurrent();
 verify($db->query("SELECT meta_value FROM schema_meta WHERE meta_key='schema_stamp'")->fetchColumn() === MySQLConnection::schemaCodeStamp(), 'Incorrect schema stamp');
 $present = array_intersect(array_keys(WorkspaceSchema::tables()), $db->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN));
-verify(count($present) === ($phase === 'populate' ? 0 : 8), 'Unexpected workspace table count');
+verify(count($present) === ($phase === 'populate' && !$priorWorkspace ? 0 : 8), 'Unexpected workspace table count');
+$suites = array_intersect(array_keys(FormLogic\Database\SuiteSchema::tables()), $db->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN));
+verify(count($suites) === ($phase === 'populate' ? 0 : 8), 'Unexpected suite table count');
+if ($priorWorkspace && $phase === 'populate') {
+    $db->exec("INSERT INTO workspace_businesses VALUES('mine','owner','Existing business',1)");
+    $db->exec("INSERT INTO workspace_instances VALUES('app','mine','existing','North','owner',1)");
+}
+if ($priorWorkspace) {
+    verify($db->query("SELECT site FROM workspace_instances WHERE app_id='app'")->fetchColumn() === 'North', 'Lost membership');
+}
+if ($phase === 'upgrade') {
+    $db->exec("INSERT INTO suite_releases VALUES(REPEAT('a',64),'v1',REPEAT('b',64),'[]','paused',1)");
+    if ($priorWorkspace) {
+        $db->exec("INSERT INTO suite_import_receipts VALUES(REPEAT('c',64),REPEAT('d',64),'owner','mine','North','existing','app',1)");
+    }
+}
+if ($phase !== 'populate') {
+    verify($db->query("SELECT state FROM suite_releases")->fetchColumn() === 'paused', 'Rollback restored access');
+    if ($priorWorkspace) {
+        verify($db->query("SELECT app_id FROM suite_import_receipts")->fetchColumn() === 'app', 'Rollback lost import receipt');
+    }
+}
 $forms = new SQLiteConnection("$root/previous-forms");
 $form = $forms->getFormDatabase('existing-form', true);
 if ($phase === 'populate') {

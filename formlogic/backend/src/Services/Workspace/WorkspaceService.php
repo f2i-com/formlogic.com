@@ -8,6 +8,7 @@ use FormLogic\Constants\AppPermissions;
 use FormLogic\Database\MySQLConnection;
 use FormLogic\Services\AppUserService;
 use FormLogic\Services\NativeAppService;
+use FormLogic\Services\Suites\SuiteRoutes;
 use PDO;
 
 /** Explicit business membership and opt-in, non-transitive, fixed-field links. */
@@ -217,14 +218,15 @@ final class WorkspaceService
             $business=self::input($in,'business');
             PolicyFailure::check((bool)$this->one('SELECT id FROM workspace_businesses WHERE id=? AND owner_id=?',[$business,$actor]));
             $contract=MiningContract::recipe(self::input($in,'recipe'));
-            PolicyFailure::check($current['type']===$contract['source'] && ($id===$app || $instance['type']===$contract['destination']),'wrong_family',409);
+            PolicyFailure::check($current['type']===$contract['source'] && ($id===$app ||
+                self::matchesReceiver($in['recipe'],$contract,$instance)),'wrong_family',409);
             foreach ([$current,$instance] as $item) PolicyFailure::check(!$item['business'] || $item['business']===$business,'cross_business');
             PolicyFailure::check($current['site']===$instance['site'],'cross_site',409);
             $scope=$id.'/'.$business.'/'.$actor.'/'.$in['recipe'];
-            if ($in['recipe']==='C005' && $app!==$id) {
+            if (($in['recipe']==='C005' || MatchedInbox::supports($in['recipe'])) && $app!==$id) {
                 $ref=self::input($in,'reference');
                 $scope.='/'.$app.'/'.$ref;
-                return self::page($scope,$this->adapter->hireStops($app,$id,$ref,self::decodeCursor($scope,$in['cursor']??'')));
+                return self::page($scope,$this->adapter->matchingTargets($app,$id,$ref,self::decodeCursor($scope,$in['cursor']??''),$in['recipe']));
             }
             $after=self::decodeCursor($scope,$in['cursor'] ?? '');
             return self::page($scope,$this->adapter->choices($id,$instance['type'],$after,$in['recipe']));
@@ -291,16 +293,85 @@ final class WorkspaceService
         return $this->deliverCommand($op,$actor,$link,$policy,$in);
     }
 
-    private function negotiate(string $source,string $actor,array $in,bool $activate): array
+    /**
+     * Internal suite calls hold the suite and route locks in this same transaction.
+     * There is deliberately no HTTP operation accepting this trusted binding.
+     */
+    public function suiteCommand(string $source, string $actor, array $in, array $binding): array
+    {
+        PolicyFailure::check($this->db->inTransaction() && !NativeAppService::hasSandboxRootOverrides());
+        $op = $in['operation'] ?? '';
+        if (in_array($op, ['pause','revoke'], true)) {
+            // Revoking access must still work with reads and delivery switched off.
+            $link = $this->one('SELECT * FROM workspace_links WHERE id=? FOR UPDATE', [$in['link']]);
+            PolicyFailure::check($link && $actor === $link['approved_by'] && $source === $link['source_id']
+                && $binding['business'] === $link['business_id'] && $binding['destination'] === $link['destination_id']
+                && $in['revision'] === (int)$link['revision'] && $link['status'] !== 'revoked', 'stale_revision', 409);
+            $this->stopLink($link, $actor, $op === 'pause' ? 'paused' : 'revoked');
+            return [];
+        }
+        PolicyFailure::check(MiningContract::flags()['read'], 'connections_disabled');
+        if ($op === 'pickupStatus' || $op === 'setupPickup') {
+            PolicyFailure::check(PickupReview::available() && isset($binding['adapters']['X002'])
+                && $binding['recipe']==='X002','suite_review_required');
+            $this->app($source,$actor);
+            $install=$this->sql('SELECT id FROM pack_installations WHERE user_id=? AND JSON_CONTAINS(app_ids, JSON_QUOTE(?))',
+                [$actor,$source])->fetchAll(PDO::FETCH_COLUMN);
+            PolicyFailure::check($install===[$binding['sourceInstallation']] &&
+                MiningContract::identity($this->native->installedManifest($source),$source)==='FL-FoodOrders','incompatible_package',409);
+            $this->permission($source,$binding['destination'],$actor,'propose');
+            $ready=true;
+            try {
+                // describe() authenticates the exact backend before checking for the setup row.
+                $kitchen=$this->adapter->describe($source);
+                PolicyFailure::check($kitchen['ready'] && $kitchen['site']===$binding['site'],'cross_site',409);
+            } catch (PolicyFailure $e) {
+                if ($e->getMessage()!=='setup_required') throw $e;
+                $ready=false;
+            }
+            if ($op==='pickupStatus') return ['configured'=>$ready];
+            $desk=$this->instance($binding['destination'],$actor);
+            PolicyFailure::check($desk['type']==='FL-244' && $desk['installation']===$binding['destinationInstallation']
+                && $desk['version']===$binding['destinationVersion'],'incompatible_package',409);
+            PolicyFailure::check(!$desk['business'] || $desk['business']===$binding['business'],'cross_business',409);
+            PolicyFailure::check($desk['site']===$binding['site'],'cross_site',409);
+            if (!$ready) PickupReview::setup($this->native,$source,$actor,$binding['site']);
+            return ['configured'=>true];
+        }
+        if ($op === 'health') {
+            $link = $this->one('SELECT * FROM workspace_links WHERE id=? FOR UPDATE', [$in['link']]);
+            PolicyFailure::check($link && $actor === $link['approved_by'] && $source === $link['source_id']
+                && $binding['business'] === $link['business_id'] && $binding['destination'] === $link['destination_id']
+                && $binding['recipe'] === $link['recipe'] && $in['revision'] === (int)$link['revision'], 'stale_revision', 409);
+            $policy = $this->authorise($link, $actor, 'read');
+            if ($policy['contract']['lookup'] ?? false) $this->authorise($link, $actor, 'lookup');
+            if ($link['status'] === 'commands') $this->authorise($link, $actor, 'propose');
+            return $policy;
+        }
+        PolicyFailure::check(in_array($op, ['preview', 'activate'], true));
+        return $this->negotiate($source, $actor, $in, $op === 'activate', $binding);
+    }
+
+    private static function matchesReceiver(string $recipe, array $contract, array $receiver): bool
+    {
+        // The private hire release extends the same assets table. The inverse
+        // is deliberately false: an older depot cannot accept kit reservations.
+        return $receiver['type']===$contract['destination']
+            || ($recipe==='C001' && $contract['destination']==='hire'
+                && $receiver['type']==='kitHire' && $receiver['version']==='1.1.1');
+    }
+
+    private function negotiate(string $source,string $actor,array $in,bool $activate, ?array $suite=null): array
     {
         $business=self::input($in,'business');
         $destination=self::input($in,'destination');
         $recipe=self::input($in,'recipe');
         $contract=MiningContract::recipe($recipe);
+        PolicyFailure::check($recipe!=='X002' || isset($suite['adapters']['X002']), 'suite_review_required');
         PolicyFailure::check((bool)$this->one('SELECT id FROM workspace_businesses WHERE id=? AND owner_id=? FOR UPDATE',[$business,$actor]));
         $left=$this->instance($source,$actor);
         $right=$this->instance($destination,$actor);
-        PolicyFailure::check($left['type']===$contract['source'] && $right['type']===$contract['destination'],'wrong_family',409);
+        PolicyFailure::check($left['type']===$contract['source'] && self::matchesReceiver($recipe,$contract,$right),'wrong_family',409);
         foreach ([$left,$right] as $item) PolicyFailure::check(!$item['business'] || $item['business']===$business,'cross_business');
         PolicyFailure::check($left['site']===$right['site'],'cross_site',409);
         if ($contract['confirmSite']??false) {
@@ -377,12 +448,23 @@ final class WorkspaceService
         if (FactoryLookup::supports($recipe)) {
             PolicyFailure::check(($in['factoryMatch']??false)===true,'missing_mapping',409);
             $policy['factoryMatch']=true;
+            if (FactoryLookup::supplemental($recipe)) {
+                PolicyFailure::check(isset($suite['adapters'][$recipe]),'suite_review_required');
+                $policy += FactoryLookup::consent($recipe,$in);
+            }
             $projection=FactoryLookup::read($this->native,$policy);
             $reviewFields=$projection['source'];
             $policy['factoryDigest']=$projection['digest'];
         }
         if (RequestCatalogue::supports($recipe)) {
             $this->permission($source,$destination,$actor,'propose');
+            if (MatchedInbox::supports($recipe)) {
+                PolicyFailure::check(isset($suite['adapters'][$recipe]),'suite_review_required');
+                $consent=MatchedInbox::consent($recipe);
+                PolicyFailure::check(($in[$consent]??null)===true,'consent_required',422);
+                $policy[$consent]=true;
+                $policy['suite']=$suite;
+            }
             $policy['zone']=self::input($in,'zone');
             if (in_array($recipe,['C099','C117','C120','C175','C314','C346'],true)) {
                 PolicyFailure::check(($in['materialMatch']??null)===true,'missing_mapping',409);
@@ -439,6 +521,14 @@ final class WorkspaceService
             $policy['request']=$this->reviewedRequest($policy,$actor);
         }
         if (self::reconciliationSupported($recipe)) $policy['ownerExport']=true;
+        if ($suite !== null) {
+            PolicyFailure::check($suite['site'] === $left['site'] && $suite['business'] === $business
+                && $suite['recipe'] === $recipe && $suite['destination'] === $destination
+                && $suite['sourceInstallation'] === $left['installation'] && $suite['destinationInstallation'] === $right['installation']
+                && $suite['sourceVersion'] === $left['version'] && $suite['destinationVersion'] === $right['version'],
+                'suite_scope_changed', 409);
+            $policy['suite'] = $suite;
+        }
         $digest=hash('sha256',MiningContract::canonical($policy));
         if (!$activate) {
             return ['digest'=>$digest,'revision'=>$revision,'fields'=>$selection['fields'],'targetFields'=>$selection['targetFields'],'expiresAt'=>$expires,
@@ -480,8 +570,8 @@ final class WorkspaceService
         if (isset($policy['hallSessions'])) $actors[]=[$actor,'hall_book'];
         if (isset($policy['avSessions'])) $actors[]=[$actor,'av_book'];
         if (isset($policy['assessment'])) $actors[]=[$actor,'assess'];
-        if (in_array($recipe,['C062','C321'],true)) $actors[]=[$actor,'handoff'];
-        if ($recipe==='C362') $actors[]=[$actor,'ledger'];
+        if (in_array($recipe,['C062','C321','C303'],true)) $actors[]=[$actor,'handoff'];
+        if (in_array($recipe,['C362','C002'],true)) $actors[]=[$actor,'ledger'];
         if ($delegate!=='') $actors[]=[$delegate,'read'];
         if ($contract['lookup']??false) {
             $actors[]=[$actor,'lookup'];
@@ -552,6 +642,7 @@ final class WorkspaceService
         PolicyFailure::check($actor===$policy['actor'] || ($policy['delegate']!=='' && $actor===$policy['delegate']
             && (in_array($operation,['read','lookup'],true) || $policy['role']==='propose')) || ($operation==='deliver' && $actor==='@stock'));
         ConnectionScope::expires($policy['expiresAt']??null);
+        if (isset($policy['suite'])) SuiteRoutes::guard($this->db, $link, $policy['suite']);
         $selection=ConnectionScope::select($link['recipe'],$policy['selection']??null);
         $grant=$this->one('SELECT * FROM workspace_grants WHERE link_id=? AND actor=? AND operation=?'.$this->lock(),
             [$link['id'],$actor,$operation]);

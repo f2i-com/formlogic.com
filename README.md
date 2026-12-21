@@ -259,6 +259,8 @@ FormLogic defaults to free access and bring-your-own AI. Your provider may charg
 
 ## Start from a working business app
 
+See the [one-click business suites release report](docs/suites/README.md) for local installation, compatibility and remaining connection requirements.
+
 <!-- catalogue:start -->
 The repository includes **29 SoftN app packs** and **29 form pack projects**. The form projects define **32 apps** across their portals. Some of these describe the same business workflow as a SoftN app. These counts exclude site-published projects, database listings and demo sessions.
 <!-- catalogue:end -->

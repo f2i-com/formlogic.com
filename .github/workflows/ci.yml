@@ -127,6 +127,13 @@ jobs:
           python3 -B ../../scripts/connections/ledger.test.py
           python3 -B ../../scripts/connections/probe-schemas.test.py
 
+      - name: Verify suite catalogue, reviewed adapters and preset evidence
+        run: |
+          python3 -B ../../scripts/suites/compile.py --check
+          php ../../scripts/suites/adapters.php --check
+          python3 -B ../../scripts/suites/progress.py --check
+          php bin/suite-report.php --inventory
+
       - name: Tests (unit + DB integration)
         run: composer test
 

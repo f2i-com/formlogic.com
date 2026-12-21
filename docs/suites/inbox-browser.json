@@ -1,0 +1,8 @@
+{
+  "steps": [
+    "Real guest APIs created one packed load and two consignments",
+    "Only matching target offered. Separate consent, expiry and read-only grant. No batch",
+    "Explicit enable, sender proposal, receiver acknowledgement, unchanged loads and run"
+  ],
+  "errors": []
+}

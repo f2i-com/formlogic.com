@@ -1,3 +1,4 @@
+import { SuiteLink } from '../components/suites/SuiteLink';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Layers, Play, X } from 'lucide-react';
@@ -103,6 +104,7 @@ function Directory({ directory, search }: { directory: IndustryDirectory; search
               {preview ? <><X size={16} aria-hidden="true" />Close preview</> : <><Play size={16} aria-hidden="true" />Try {titleOf(lead)}</>}
             </button>
             <Link to={appLink(lead)}>Install options <ArrowRight size={16} aria-hidden="true" /></Link>
+            <SuiteLink industry={group.slug} label="Recommended suite" />
           </div>
         </div>
         <Screenshot pack={lead} eager />
@@ -137,6 +139,7 @@ function Directory({ directory, search }: { directory: IndustryDirectory; search
       {directory.groups.length > 1 && <><h2>Explore other industries</h2><IndustryLinks groups={directory.groups.filter(item => item.slug !== group.slug).slice(0, 3)} search={search} /></>}
     </> : <>
       <h1>Find business apps <em>by industry</em></h1>
+      <SuiteLink label="Explore business suites" />
       <p>Pick a task and try it with sample data before you install anything.</p>
       {directory.groups.length ? <IndustryLinks groups={directory.groups} search={search} /> : <p>No industry guides are published on this server yet.</p>}
       <Link className="industry-button" to="/packs?type=softn_app">Browse all apps <ArrowRight size={16} aria-hidden="true" /></Link>

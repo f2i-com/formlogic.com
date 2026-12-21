@@ -40,6 +40,8 @@ trait RequestInbox
             'codes'=>['priority_code'=>['low','normal','high','urgent']],
             'approved_codes'=>['exception_code'=>['missing','damaged_in_transit','short_shipped','wrong_variant_sensor'],
                 'fault_code'=>['damaged']],'unit'=>'panel','hostBindings'=>new RequestBindings()];
+        if (HireInbox::supports($id)) $c=HireInbox::context($p,$c);
+        if ($id==='X002') return PickupReview::project($this->native,$p,$c,$op);
         if ($key=$plan['local']) {
             $c['local'][$key]=['authority'=>$b['app'],'revision'=>$target['version'],'value'=>$target['id']];
             $c['local_revisions'][$key]=$target['version'];
@@ -74,6 +76,7 @@ trait RequestInbox
         if ($plan['reader']==='RenewalReader') $c=ServiceReminder::context($p,$c);
         RoutePolicy::authorizeRead(RouteCatalogue::entry($id),$op,$c,$fields);
         $c+=['reviewer'=>$p['actor'],'release_actor'=>$p['actor'],'local_review_only'=>true];
+        if ($plan['reader']==='DutyReview') return (new DutyReview($this->native))->project($p,$c,$read);
         if ($plan['reader']==='OperationsReview') return (new OperationsReview($this->native))->ownerReview($p,$read,$c,$fields);
         if ($plan['reader']==='MediaReader') return (new MediaReader($this->native))->ownerReview($p,$read,$c,$fields);
         $reader=match($plan['reader']) {
@@ -111,6 +114,7 @@ trait RequestInbox
             'propose'=>'propose','acknowledge'=>'accept','decline'=>'reject',default=>$sending?'propose':'review',
         };
         $this->authorise($link,$actor,$grant);
+        if (HireInbox::supports($p['recipe'])) $this->authorise($link,$actor,$p['recipe']==='C002'?'ledger':'handoff');
         if (in_array($grant,['accept','reject'],true)) $this->authorise($link,$actor,'review');
         $id=$this->requestKey($p);
         $e=$this->one('SELECT * FROM workspace_events WHERE id=? FOR UPDATE',[$id]);

@@ -1,0 +1,235 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -623,6 +623,20 @@
+ ]
+
+ [[package]]
++name = "getrandom"
++version = "0.3.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
++dependencies = [
++ "cfg-if",
++ "js-sys",
++ "libc",
++ "r-efi",
++ "wasip2",
++ "wasm-bindgen",
++]
++
++[[package]]
+ name = "gimli"
+ version = "0.32.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1211,12 +1225,18 @@
+ ]
+
+ [[package]]
++name = "r-efi"
++version = "5.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
++
++[[package]]
+ name = "rand_core"
+ version = "0.6.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+ dependencies = [
+- "getrandom",
++ "getrandom 0.2.17",
+ ]
+
+ [[package]]
+@@ -1633,6 +1653,15 @@
+ version = "0.11.1+wasi-snapshot-preview1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
++
++[[package]]
++name = "wasip2"
++version = "1.0.4+wasi-0.2.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487"
++dependencies = [
++ "wit-bindgen",
++]
+
+ [[package]]
+ name = "wasm-bindgen"
+@@ -2398,6 +2427,12 @@
+ checksum = "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
+
+ [[package]]
++name = "wit-bindgen"
++version = "0.57.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
++
++[[package]]
+ name = "zerocopy"
+ version = "0.8.66"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2569,6 +2604,7 @@
+  "argon2",
+  "dynasm",
+  "dynasmrt",
++ "getrandom 0.3.4",
+  "memchr",
+  "num-bigint",
+  "num-traits",
+--- a/crates/zipp-vm/Cargo.toml
++++ b/crates/zipp-vm/Cargo.toml
+@@ -103,7 +103,7 @@
+ python = ["dep:zipp-pyparse", "instrument", "zipp-bytecode/python"]
+ # Experimental PHP 8.x frontend & HTTP SAPI runtime (`lang/php`).
+ # Off by default so the JavaScript engine is unchanged.
+-php = ["dep:zipp-phpparse", "instrument", "zipp-bytecode/php"]
++php = ["dep:zipp-phpparse", "instrument", "zipp-bytecode/php", "dep:getrandom"]
+ # Experimental Rust language frontend & backend runtime (`lang/rust`).
+ # Off by default so the JavaScript engine is unchanged.
+ rust = ["dep:zipp-rsparse", "instrument", "zipp-bytecode/rust"]
+@@ -205,3 +205,6 @@
+     "regress/prohibit-unsafe",
+     "regress/bounded-backtracking",
+ ]
++
++[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
++getrandom = { version = "0.3.4", features = ["wasm_js"], optional = true }
+--- a/crates/zipp-vm/src/lang/php/vm/php_natives.rs
++++ b/crates/zipp-vm/src/lang/php/vm/php_natives.rs
+@@ -779,7 +779,7 @@
+             }
+             "random_bytes" => {
+                 let n = (self.to_number_coerce(a_v)? as usize).min(1 << 20);
+-                let bytes = csprng_bytes(n);
++                let bytes = csprng_bytes(n)?;
+                 Ok(self.alloc_str(bytes_to_js_bstr(&bytes)))
+             }
+             "aes_encrypt" | "aes_decrypt" => {
+@@ -2048,11 +2048,27 @@
+     out
+ }
+
++// PHP apps get a fresh WebAssembly instance per request. Source bytes
++// directly from the embedding host's Web Crypto implementation.
++#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
++fn csprng_bytes(len: usize) -> Result<Vec<u8>, Thrown> {
++    let mut bytes = vec![0; len];
++    getrandom::fill(&mut bytes)
++        .map_err(|_| Thrown("RandomException: System randomness unavailable".into()))?;
++    Ok(bytes)
++}
++
++#[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]
++fn csprng_bytes(len: usize) -> Result<Vec<u8>, Thrown> {
++    Ok(native_bytes(len))
++}
++
++#[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]
+ /// Cryptographic random bytes seeded from OS entropy (zero `unsafe`, zero extra deps):
+ /// draws 256 bits from `std::collections::hash_map::RandomState` (which invokes
+ /// BCryptGenRandom on Windows and getrandom/urandom on Unix) + monotonic counter,
+ /// expanded via SHA-256 CTR.
+-fn csprng_bytes(len: usize) -> Vec<u8> {
++fn native_bytes(len: usize) -> Vec<u8> {
+     use std::collections::hash_map::RandomState;
+     use std::hash::{BuildHasher, Hasher};
+     use std::sync::atomic::{AtomicU64, Ordering};
+--- a/crates/zipp-wasm/Cargo.lock
++++ b/crates/zipp-wasm/Cargo.lock
+@@ -73,6 +73,20 @@
+ ]
+
+ [[package]]
++name = "getrandom"
++version = "0.3.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
++dependencies = [
++ "cfg-if",
++ "js-sys",
++ "libc",
++ "r-efi",
++ "wasip2",
++ "wasm-bindgen",
++]
++
++[[package]]
+ name = "hashbrown"
+ version = "0.17.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -95,6 +109,12 @@
+ ]
+
+ [[package]]
++name = "libc"
++version = "0.2.191"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
++
++[[package]]
+ name = "memchr"
+ version = "2.8.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -157,6 +177,12 @@
+ dependencies = [
+  "proc-macro2",
+ ]
++
++[[package]]
++name = "r-efi"
++version = "5.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
+
+ [[package]]
+ name = "rustc-hash"
+@@ -204,6 +230,15 @@
+ version = "0.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "993ad287eb20e8ba755312801cfe1413e0f25d604075863acaddca10b04c1833"
++
++[[package]]
++name = "wasip2"
++version = "1.0.4+wasi-0.2.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487"
++dependencies = [
++ "wit-bindgen",
++]
+
+ [[package]]
+ name = "wasm-bindgen"
+@@ -251,6 +286,12 @@
+ ]
+
+ [[package]]
++name = "wit-bindgen"
++version = "0.57.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
++
++[[package]]
+ name = "zipp-bytecode"
+ version = "0.0.50"
+ dependencies = [
+@@ -307,6 +348,7 @@
+ name = "zipp-vm"
+ version = "0.0.50"
+ dependencies = [
++ "getrandom",
+  "memchr",
+  "num-bigint",
+  "num-traits",
+--- a/crates/zipp-wasm/tests/node/check-wasm-memory.cjs
++++ b/crates/zipp-wasm/tests/node/check-wasm-memory.cjs
+@@ -104,6 +104,8 @@
+ // loader), `kernels.zippTorchKernel(request)`. Bytes in, bytes out.
+ const exportNames = WebAssembly.Module.exports(new WebAssembly.Module(bytes)).map((entry) => entry.name);
+ if (exportNames.includes("addPythonPackage")) expectedImportStems.push("__wbg_zippTorchKernel");
++// The PHP runtime obtains random_bytes directly from Web Crypto.
++if (exportNames.includes("phpapp_new")) expectedImportStems.push("__wbg_getRandomValues");
+ expectedImportStems.sort();
+
+ for (const entry of moduleImports) {

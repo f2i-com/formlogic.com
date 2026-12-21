@@ -1,0 +1,232 @@
+{
+  "verified": [
+    {
+      "slug": "mining",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 9
+    },
+    {
+      "slug": "equipment-hire",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 4
+    },
+    {
+      "slug": "trades",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 5
+    },
+    {
+      "slug": "construction",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 6,
+      "routes": 5
+    },
+    {
+      "slug": "freight",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 6
+    },
+    {
+      "slug": "automotive",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 4,
+      "routes": 5
+    },
+    {
+      "slug": "property",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 5
+    },
+    {
+      "slug": "travel",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 6
+    },
+    {
+      "slug": "hospitality",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 4
+    },
+    {
+      "slug": "retail",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 4,
+      "routes": 4
+    },
+    {
+      "slug": "manufacturing",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 8,
+      "routes": 7
+    },
+    {
+      "slug": "agriculture",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 4,
+      "routes": 4
+    },
+    {
+      "slug": "environment",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 4
+    },
+    {
+      "slug": "animal-care",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 5
+    },
+    {
+      "slug": "health",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 3,
+      "routes": 3
+    },
+    {
+      "slug": "personal-care",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 5
+    },
+    {
+      "slug": "education",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 5
+    },
+    {
+      "slug": "sport",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 4,
+      "routes": 3
+    },
+    {
+      "slug": "community",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 4,
+      "routes": 3
+    },
+    {
+      "slug": "events",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 6,
+      "routes": 5
+    },
+    {
+      "slug": "creative",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 5
+    },
+    {
+      "slug": "technology",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 7,
+      "routes": 7
+    },
+    {
+      "slug": "professional-services",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 5
+    },
+    {
+      "slug": "staffing",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 6,
+      "routes": 6
+    },
+    {
+      "slug": "small-business",
+      "widths": [
+        1440,
+        360
+      ],
+      "apps": 5,
+      "routes": 6
+    }
+  ],
+  "uniqueRoutesCompared": 481,
+  "errors": [],
+  "plans": []
+}

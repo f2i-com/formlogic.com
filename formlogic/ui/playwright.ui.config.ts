@@ -10,6 +10,7 @@ export default defineConfig({
     'landing-responsive.spec.ts',
     'demo-catalogue.spec.ts',
     'industries.spec.ts',
+    'suites.spec.ts',
     'marketplace-sandbox.spec.ts',
     'guide-voice.spec.ts',
     'auth-responsive.spec.ts',

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace FormLogic\Tests\Integration;
 
 use FormLogic\Services\AppUserService;
+use FormLogic\Tests\Suites\SuiteConsentFixture;
 use FormLogic\Services\Workspace\RequestCatalogue;
 use FormLogic\Services\Workspace\WorkspaceService;
 
@@ -76,7 +77,14 @@ trait RequestWizardChecks
                 if (!str_ends_with($field,'_ref')) self::assertSame($value,$preview['reviewFields'][$field]);
             }
             $this->denied('stale_preview',fn()=>$run($a,'activate',$base+['enrol'=>true,'confirm'=>'wrong']));
-            $link=$run($a,'activate',$base+['enrol'=>true,'confirm'=>$preview['digest']]);
+            $proof = null;
+            if (SuiteConsentFixture::requested() && \FormLogic\Services\Suites\SuiteCatalogue::route($id)['workflow']==='review') {
+                $proof=new SuiteConsentFixture($this->mysql,$this->native,$this->pack,$this->user,$this->tmp,$a,$base);
+                $link=$proof->activate($preview['reviewFields']);
+                $preview['digest']=$link['digest'];
+            } else {
+                $link=$run($a,'activate',$base+['enrol'=>true,'confirm'=>$preview['digest']]);
+            }
             $q=['link'=>$link['id'],'revision'=>$link['revision']];
             $send=$q+['confirm'=>$preview['digest']];
             self::assertSame([],$run($b,'inspect',$q)['state']['references']);
@@ -107,6 +115,7 @@ trait RequestWizardChecks
             $payload=$events->fetchAll(\PDO::FETCH_COLUMN);
             self::assertCount(1,$payload);
             self::assertSame(['digest','grant'],array_keys(json_decode($payload[0],true,4,JSON_THROW_ON_ERROR)));
+            $proof?->verify($link,fn()=>$run($a,'inspect',$q));
             $run($b,'pause',$q);
             $this->denied('stale_revision',fn()=>$run($a,'inspect',$q));
             $this->denied('already_reviewed',fn()=>$run($a,'preview',$base));

@@ -18,6 +18,8 @@ final class HireConnectionsTest extends TestCase
     private NativeAppService $native;
     private string $temporary;
     private string $owner;
+    private \FormLogic\Database\MySQLConnection $suiteDb;
+    private \FormLogic\Services\PackService $suitePacks;
     private const DAY = '2030-10-05';
 
     private function install(): array
@@ -49,6 +51,8 @@ final class HireConnectionsTest extends TestCase
         $this->hostDb = $db;
         $installer = new PackService($sql, $forms, new AppService($sql, $forms), new AppUserService($sql),
             new HostedAppService(new SandboxRunner(), "$this->temporary/hosted"), $this->native);
+        $this->suiteDb=$sql;
+        $this->suitePacks=$installer;
         $ids = [];
         foreach (['FL-001','FL-002','FL-033'] as $code) {
             $path = "$packs/$code/pack";

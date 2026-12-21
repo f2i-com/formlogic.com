@@ -8,6 +8,7 @@ Open **explorer.html** directly in a browser. Search by connection, industry, ap
 
 ## What an owner can try locally
 
+- For a suite installation, see [suite connection verification](../suites/route-verification.md) for the permission gates, checked subsets, private test fixtures and release suspension behavior. Suite selection grants no access.
 - Start with two separately installed, supported primaries. Complete setup in each. Keep customer installations and operator directories out of the test. Follow the [pilot setup and gates](../workspace/mining.md).
 - Open the source app's **Overview → Manage connections**. Choose the business, workflow, exact installation and site. Check versions, selected records and the source and local sides of each mapping. Preview fields, access duration and consequences of disconnecting. Confirm only the displayed revision. A changed preview requires another review.
 - For a lookup, read from the receiving app. The [equipment and reference guide](authority.md), [calendar guide](calendar.md) and [card guide](cards.md) describe the supported subsets. A live result confers no authority to book or post. The [business directory](business-directory.png) supports reviewing and pausing links. Compare the [narrow](asset-reference-360.png) and [desktop](asset-reference-1440.png) views.

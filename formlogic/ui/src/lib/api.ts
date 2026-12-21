@@ -140,6 +140,8 @@ import type {
   VaultWire,
 } from '../types/e2ee';
 
+import type { DecisionResult, PlanInput, SuiteContext, SuiteDecision, SuiteDetail, SuiteDirectory, SuiteHome, SuiteJob, SuitePlan } from './suites';
+
 interface ApiResponse<T> {
   data?: T;
   error?: string;
@@ -5312,6 +5314,46 @@ class ApiClient {
     if (params?.limit) qs.set('limit', String(params.limit));
     const q = qs.toString();
     return this.request(`/packs/catalog${q ? `?${q}` : ''}`);
+  }
+
+  suiteDirectory() {
+    return this.request<SuiteDirectory>('/suites');
+  }
+
+  suiteDetail(slug: string) {
+    return this.request<SuiteDetail>('/suites/' + seg(slug));
+  }
+
+  suiteContext() {
+    return this.request<SuiteContext>('/suite-context');
+  }
+
+  suitePlan(input: PlanInput, installationId?: string) {
+    return this.request<SuitePlan>(installationId
+      ? '/suite-installations/' + seg(installationId) + '/change-plan'
+      : '/suite-plans', { method: 'POST', body: JSON.stringify(input) });
+  }
+
+  installSuite(plan: SuitePlan) {
+    return this.request<{ jobId: string }>('/suite-plans/' + seg(plan.planId) + '/install', {
+      method: 'POST',
+      headers: { 'Idempotency-Key': 'suite-' + plan.planId },
+      body: JSON.stringify({ digest: plan.digest }),
+    });
+  }
+
+  suiteJob(jobId: string, action?: 'retry' | 'cancel') {
+    return this.request<SuiteJob>('/suite-jobs/' + seg(jobId) + (action ? '/' + action : ''),
+      action ? { method: 'POST', body: '{}' } : {});
+  }
+
+  suiteHome(id: string) {
+    return this.request<SuiteHome>('/suite-installations/' + seg(id));
+  }
+
+  suiteReview(id: string, decisions: SuiteDecision[]) {
+    return this.request<{ results: DecisionResult[] }>('/suite-installations/' + seg(id) + '/review',
+      { method: 'POST', body: JSON.stringify({ decisions }) });
   }
 
   async industries(slug?: string): Promise<ApiResponse<IndustryDirectory>> {

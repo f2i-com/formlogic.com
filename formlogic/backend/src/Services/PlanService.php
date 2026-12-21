@@ -143,6 +143,12 @@ class PlanService
         return is_string($owner) && $owner !== '' ? $owner : null;
     }
 
+    /** Long-running workers must not keep the previous request's entitlement. */
+    public function refreshAccount(string $userId): void
+    {
+        unset($this->userCache[$userId]);
+    }
+
     /** Usage snapshot for the billing UI. */
     public function usage(string $userId): array
     {

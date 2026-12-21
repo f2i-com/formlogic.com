@@ -1,0 +1,27 @@
+{
+  "scope": "Local Chromium guest dashboard, one scenario per app at each viewport. No installed-suite, phone or provider verification.",
+  "successfulNonGet": "Cases with a 2xx guest response to a method other than GET. This includes queries sent by POST.",
+  "clippingFlags": "Potential clipped labels for manual review. These are separate from viewport overflow failures.",
+  "apps": 281,
+  "viewports": {
+    "1440": {
+      "passed": 281,
+      "successfulNonGet": 262,
+      "clippingFlags": []
+    },
+    "390": {
+      "passed": 281,
+      "successfulNonGet": 262,
+      "clippingFlags": []
+    }
+  },
+  "firstResultUtc": "2026-12-21T05:28:28+00:00",
+  "lastResultUtc": "2026-12-21T05:51:31+00:00",
+  "sha256": {
+    "pins": "e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212",
+    "results": "630f1b56c4f2684ed2fe785bbc8431800a894746f231ee78f90e84dd99380be2",
+    "uiIndex": "a56cca85d8b4d4ad70fec2fd3047edb49a420860be1a8d32670c6207c99abb40",
+    "privatePhpWasm": "2ee9aa8095fc934b389c5a7e6e1ef4ec4e4e23799048de37ec6f88d080d060c4",
+    "privatePhpGlue": "7fef00fbea2e95e4359832ec7fd2c940080e2084c2305e1f056aef72ca8d42b3"
+  }
+}

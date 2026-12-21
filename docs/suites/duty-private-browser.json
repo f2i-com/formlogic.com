@@ -1,0 +1,10 @@
+{
+  "steps": [
+    "Guest APIs created a club event, site, role and two shifts",
+    "Confirmed a duty and time within the selected event",
+    "Only matching target offered. Separate consent, expiry and read-only grant. No batch",
+    "Explicit enable, sender proposal, receiver acknowledgement, unchanged events, shifts and requests",
+    "Private PHP runtime in disposable host only"
+  ],
+  "errors": []
+}

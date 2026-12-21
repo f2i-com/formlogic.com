@@ -1,0 +1,9 @@
+{
+  "steps": [
+    "Real guest APIs created one issued hire line and two consignments",
+    "Separate courier appointment, address and recipient confirmation",
+    "Only matching target offered. Separate consent, expiry and read-only grant. No batch",
+    "Explicit enable, sender proposal, receiver acknowledgement, unchanged booking and run"
+  ],
+  "errors": []
+}

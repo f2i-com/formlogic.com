@@ -58,6 +58,9 @@ final class MiningContract
                 if (!$runner) continue;
                 $declared=$manifest['slug']??null;
             }
+            // Conference 1.0.1 changes the front end only. The adapter still
+            // verifies the exact PHP source digest and original schema version.
+            if ($family==='conference' && ($manifest['version']??null)==='1.0.1') $version='1.0.1';
             if ($declared===$slug && ($manifest['version']??null)===$version
                 && ($manifest['databases'][0]['schemaVersion']??null)===$schema
                 && ($manifest['backend']['runtime']??null)==='php' && !array_key_exists('workspace',$manifest)) return $family;

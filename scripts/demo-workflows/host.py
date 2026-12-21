@@ -129,14 +129,17 @@ def start(stack, tmp, api, args, config):
         'php', '-d', 'xdebug.mode=off', '-d', 'memory_limit=512M', '-d', 'max_execution_time=120',
         '-d', 'opcache.enable_cli=1', '-S', url[7:], '-t', args.dist, script,
     ], child / 'php.log', env=env, cwd=child))
-    for _ in range(120):
+    # First health can initialise the schema. Busy disposable Windows hosts
+    # may exceed one socket timeout while the same process is still healthy.
+    deadline = time.monotonic() + 90
+    while time.monotonic() < deadline:
         if proc.poll() is not None:
             raise RuntimeError('Temporary PHP host exited')
         try:
             with urllib.request.urlopen(url + '/api/health', timeout=15) as response:
                 if json.load(response)['status'] == 'ok' and proc.poll() is None:
                     return str(port)
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError):
             time.sleep(.25)
     raise TimeoutError('Temporary PHP host not ready')
 

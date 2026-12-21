@@ -1,0 +1,1381 @@
+{
+  "scope": "Installed local limited reviews and lookups. No release or native write approval.",
+  "inputs": {
+    "formlogic/backend/resources/suites/pack-pins.json": "e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212",
+    "formlogic/backend/resources/workspace/request-pickers.v1.json": "6c78f298a9fe4bb4b0122929873222ec2d3cd4c136f1ad1169d5adf41e2eaf3b",
+    "formlogic/backend/resources/workspace/suite-adapters.v1.json": "9b7cd0a9fdea918a7993bdd5519bc14a859cbd657826a30cfc72aaf6dcdccde5",
+    "formlogic/backend/src/Services/Suites/SuiteFlags.php": "f2451b20c50d1df53845290bcea811aa17e13c0ed7495eccf8b3f361cd29ba6d",
+    "formlogic/backend/src/Services/Suites/SuiteHome.php": "a60601edc8560a32763ee09f11bbcc1cbaa5e776354fd094271df120ae108ee1",
+    "formlogic/backend/src/Services/Suites/SuitePlanner.php": "184938984b066c734dee540acabd49a3f0278aecfe6172d1a1582070fef37bc4",
+    "formlogic/backend/src/Services/Suites/SuiteRoutes.php": "dc3665a6cac9e1713bbaeb97fc15b42306116856ba15a959edd8a9a0ec097994",
+    "formlogic/backend/src/Services/Workspace/DispatchReader.php": "e11cb6c48b08c25e2a9bc80ab9c0c3f63f842155d1eb828698a04f2f5cdbbb88",
+    "formlogic/backend/src/Services/Workspace/DutyReview.php": "2a09ec4d965c8736d1a4bad8b0d4c2c034f3441ca351cf8893cb3351ab85b9ad",
+    "formlogic/backend/src/Services/Workspace/FactoryLookup.php": "ceefc2cf7165e2c2e80d38331152aa9714a0ce45b498d3f20e2dcc54266d3c60",
+    "formlogic/backend/src/Services/Workspace/FactoryReader.php": "5ee629832297a7c8fb7445963e11e1f098b016a7ab701fb8dbdf2f73fa65a2d4",
+    "formlogic/backend/src/Services/Workspace/HireInbox.php": "2182b5e4be2c28b28ded62deb2da77d1bcc21aa3651304baba4fb236bd3a7069",
+    "formlogic/backend/src/Services/Workspace/MatchedInbox.php": "636854da990f9f6bdddd4cd2cda6638169c0c7102c66375ea30d1d8b849f8859",
+    "formlogic/backend/src/Services/Workspace/MiningAdapter.php": "44e66e4e915a581aab9f0bef8c1b82b26de125c0c4ed1dfb262f99aca70907fd",
+    "formlogic/backend/src/Services/Workspace/MiningContract.php": "f39c21c804034d87d65830bb6cb425ac8425569276e4e23987478ef6eb463140",
+    "formlogic/backend/src/Services/Workspace/RequestCatalogue.php": "288dbd0f693f8f686e084bdc04e4f3f0da21f6ce424f4266969659079c4cb22c",
+    "formlogic/backend/src/Services/Workspace/RequestInbox.php": "a9775df8b7d15d1b833e8861735d80c16d45fb5fef66211a749fdd92dd087bc9",
+    "formlogic/backend/src/Services/Workspace/ReviewedReader.php": "e0fba94dfd4ee8ed152df104f3647fbb7259befc99c5078b35bc3b09aaaa17fc",
+    "formlogic/backend/src/Services/Workspace/SupplementalLookups.php": "1205a9a463f4382459d1424d2f73eacf2a813d77cbeed8f9670bfae9108211ae",
+    "formlogic/backend/src/Services/Workspace/WorkspaceService.php": "3936d3f853f5d153836f4c020b4f7d6f6f9b621011c3c5a0a6796385483e1b27",
+    "formlogic/backend/tests/Integration/AuthorityLookupTest.php": "e83ed142fa55267a4b076e5546fb74ac9a37212b29bd48e09e05e01a2d50b0f2",
+    "formlogic/backend/tests/Integration/ChecklistTest.php": "1cfad35f7fe209535a9523b43ed8b119d367088bd959646153d8251a7139fe14",
+    "formlogic/backend/tests/Integration/DispatchRoutesTest.php": "ac094539b7932ed45c32bd2427d9da379ee98811ef93a5afe231cdf72b87b2c3",
+    "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php": "57c47bc2c20793205a8c6ab791f448149602fe4c80a6547c3a317053ddab809d",
+    "formlogic/backend/tests/Integration/FinanceEvidenceTest.php": "105def152c7e6ae9d6c6d4726c73104e56642ab7a849fa74457b8f101d66a105",
+    "formlogic/backend/tests/Integration/HireConnectionsTest.php": "d7c48a3a9b7b46dcd444f0df49b39bb555ba21ac105a426656fb73447e8c03c4",
+    "formlogic/backend/tests/Integration/HireHostChecks.php": "a8cf335561c4933245936350149d131e866661e260dd2c3696f9f979c5e469a3",
+    "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php": "00a816bd94df8762e0b0a08d56837ecc9fab63944a411ac016f41d505bc383f6",
+    "formlogic/backend/tests/Integration/MediaRoutesTest.php": "ca790d3c0b7ad2143d2b80eaeade062a50f9da13ae51e024387b5e297f1f56be",
+    "formlogic/backend/tests/Integration/OperationsReaderTest.php": "7c6947a9e0a86e3516e4ed61836679cfaefc4ceedccade257c7e33b58394796a",
+    "formlogic/backend/tests/Integration/RequestEvidenceTest.php": "6a5e14b9527c9b94c41a6b526aa4bd82253b569be85fa927090e8c80ee54da51",
+    "formlogic/backend/tests/Integration/RequestWizardChecks.php": "b9da9dd99988cf6dd14f6da41fb817bbe1cb188b101b785d25a4c8809ed5739e",
+    "formlogic/backend/tests/Integration/RouteCardsTest.php": "3ff0b79408b61000e284b05270851c01c809992d50f4c337365e3f9a856b2499",
+    "formlogic/backend/tests/Integration/ServiceProposalTest.php": "1acc5bee60766e5739ebeeed613e7c5c77da442045872d316d696f6f00c77e1d",
+    "formlogic/backend/tests/Integration/ServiceReminderTest.php": "0dc9401555fff52fd5caa141ab59416627289e9fe7e176a28965f35b5367cb62",
+    "formlogic/backend/tests/Integration/SessionEvidenceTest.php": "e33327a5604feb16b772d8cc5eae526759292e8634d2c422cec325ed4f3521bf",
+    "formlogic/backend/tests/Integration/SpecialistFixture.php": "6341bc19217138847497b3c0c6adf777e20c5b22dc8c511db6d5389aa8805bbd",
+    "formlogic/backend/tests/Integration/SuiteDutyTest.php": "ec75fbba4a605eaa66a196bfec51acb9592e1ba0af87771144a96941bf71b87b",
+    "formlogic/backend/tests/Integration/SuiteHireChecks.php": "910281a0bb125952a13f9ec99fb79d820a5fbc7fc787ba77d6df56d13ce74c6e",
+    "formlogic/backend/tests/Integration/SuiteLookupTest.php": "3f374a02340e60b5c9b05e7fdcb41e0e0307e805d4de0d4a8d684275d9dfb5b0",
+    "formlogic/backend/tests/Integration/SupportTest.php": "5afa3c614ddce1d14ab635d3d49f0a24593acbb152f2262b6b89b238555f22c7",
+    "formlogic/backend/tests/Suites/SuiteConsentFixture.php": "14ea6db37757d769b81b4d04ea60ec7c40d0eba0adfe4bb2cd1e2e875ab26a30",
+    "scripts/suites/trials.php": "3dc49ab474a3c88df007d2cf7b3353fadd644160b2a280b4d6b207b7859af11f",
+    "scripts/suites/verify-inbox.py": "aef605fe24e1d3381ee507a35f8516b9903bb343b3c13481dd47aaa6f79c1d7a"
+  },
+  "routes": {
+    "C002": {
+      "group": "matched",
+      "scope": "review",
+      "versions": {
+        "source": "1.1.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "e1094d10c3e104c2487b05c81f783f2b312fdc32666cd2d6f738b4b25092dbcd",
+      "fields": [
+        "asset_ref",
+        "fault_code",
+        "inspected_at"
+      ],
+      "requires": "checkPeriodConfirmed"
+    },
+    "C005": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "fdf893fa0ddd64b5546ec96a121d5c3712d5cd316f8ff97bbd2280dc748744ed",
+      "fields": [
+        "load_ref",
+        "stop_ref",
+        "window_at"
+      ],
+      "requires": null
+    },
+    "C023": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "7380135634bc82decfb55b253d7384f8e85e37c4a5047df80de690eee19aeb27",
+      "fields": [
+        "property_ref",
+        "service_code",
+        "quantity",
+        "unit"
+      ],
+      "requires": null
+    },
+    "C032": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "cc6d2daf88a371bc6c8fc34f8881ce17b2b3e59ea5c34e2925b4559a2cac1f82",
+      "fields": [
+        "unit_ref",
+        "warranty_ref",
+        "fault_code"
+      ],
+      "requires": null
+    },
+    "C039": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "ff4a9b7088571fd64cc0bed949c06e993bb44950489cbfb9d1dd6f0d6bf1f62d",
+      "fields": [
+        "project_ref",
+        "room_ref",
+        "choice_ref",
+        "revision_ref"
+      ],
+      "requires": null
+    },
+    "C040": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "7d88c3f65268615f5f3cc2c38d68e7ae1a4111f8b84ed6e91a56627719164586",
+      "fields": [
+        "room_ref",
+        "material_ref",
+        "approved_at"
+      ],
+      "requires": null
+    },
+    "C041": {
+      "group": "project",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "88f2f28d7ee12c034bcac953990e1e8670782ae1d470d1b9710b16a88908f80b",
+      "fields": [
+        "drawing_ref",
+        "revision_ref",
+        "project_ref",
+        "issued_at"
+      ],
+      "requires": "projectOnly"
+    },
+    "C042": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "6d4f4a77479625256ef1b2ff2c0a044550e141fa3204c4292c468de66ef2c15e",
+      "fields": [
+        "drawing_ref",
+        "revision_ref",
+        "issue_ref"
+      ],
+      "requires": null
+    },
+    "C047": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "d1e4411599400bad3685c6ac579abff7d2922991049cc538fb32c1425488013e",
+      "fields": [
+        "job_ref",
+        "pack_ref",
+        "piece_count",
+        "ready_at"
+      ],
+      "requires": null
+    },
+    "C053": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "a02c50a74a4f8885390a3e8d9b14283843f7b721f222fc8b9682af2153bf858f",
+      "fields": [
+        "instrument_ref",
+        "check_due_date"
+      ],
+      "requires": null
+    },
+    "C058": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "615779242595b54b00d7e7b997b4311dca1c1abb2fa50014a0a2023752d570a6",
+      "fields": [
+        "consignment_ref",
+        "attempt_ref",
+        "exception_code",
+        "occurred_at"
+      ],
+      "requires": null
+    },
+    "C059": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "758748f3f9f2dbd0cabba10a5b0cd196a5bc30bdb63ad90191ea2201486c7cd4",
+      "fields": [
+        "order_ref",
+        "item_ref",
+        "exception_code"
+      ],
+      "requires": null
+    },
+    "C061": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "35d1f861195c82d3f57aea71d69c6cb5add243339e30c4b6361236f0e5b5ee6a",
+      "fields": [
+        "pallet_ref",
+        "consignment_ref",
+        "quantity",
+        "unit"
+      ],
+      "requires": null
+    },
+    "C063": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "9adc6c2fef61cd575b2f01bb1d5c2a298220d3afeebb6cbd9aa4609ea9c61e3b",
+      "fields": [
+        "docket_ref",
+        "container_ref",
+        "difference_qty",
+        "unit"
+      ],
+      "requires": null
+    },
+    "C076": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "f6aaa2d195c2525d46daebe3341073cb962618806cb1c503c3b349152ea9a705",
+      "fields": [
+        "job_ref",
+        "part_ref",
+        "exception_code"
+      ],
+      "requires": null
+    },
+    "C085": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "078bfd8502b59bce786daecac241fd0d514f19b27d3565796366442678b9e186",
+      "fields": [
+        "unit_ref",
+        "inspection_ref",
+        "due_date"
+      ],
+      "requires": null
+    },
+    "C089": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.1.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "732adce504cf8c678b32a28713fc24401eccdc738911804c3e20975d50303873",
+      "fields": [
+        "room_ref",
+        "booking_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": null
+    },
+    "C099": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "df67048697ba1ec827c61996f3fb322d5eb89847860329483e0f5cffd488f056",
+      "fields": [
+        "itinerary_ref",
+        "sailing_ref",
+        "seat_count"
+      ],
+      "requires": null
+    },
+    "C105": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "8e257f1d9894dc7a44e0cea42480b62e6c4522c46180f6169b4e5ef4a9804b85",
+      "fields": [
+        "voucher_ref",
+        "departure_ref",
+        "party_count"
+      ],
+      "requires": null
+    },
+    "C108": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "c1f95a8a5d9228cf0fb84478a44508292f145e8e9052c77b8e8ad1cb7b85b3da",
+      "fields": [
+        "cake_ref",
+        "design_ref",
+        "portions_count",
+        "due_at"
+      ],
+      "requires": null
+    },
+    "C117": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "3e1770d4fdfabedee38b277a4954223c929b5f96e147e1282c9090428137ddd0",
+      "fields": [
+        "order_ref",
+        "product_ref",
+        "portions_count",
+        "due_at"
+      ],
+      "requires": null
+    },
+    "C120": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "2b8b24176f0f03e8202eebf54a511a56bab84ea13c1a5197e0d3d72a78e4c98c",
+      "fields": [
+        "station_ref",
+        "product_ref",
+        "quantity",
+        "returned_at",
+        "unit"
+      ],
+      "requires": null
+    },
+    "C121": {
+      "group": "lookup",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "9f921f6d4b42da9bf034e1b5870e8e0d2a725d27ecd4bf845964c3cb5a073597",
+      "fields": [
+        "station_ref",
+        "location_ref"
+      ],
+      "requires": "factoryMatch"
+    },
+    "C138": {
+      "group": "lookup",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.1",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "a63cb5140be4eddc71b67c7e6d95b04ba58648ffb8d391bd701b2ffee05769b4",
+      "fields": [
+        "product_ref",
+        "label_ref",
+        "revision_ref",
+        "effective_date"
+      ],
+      "requires": "factoryMatch"
+    },
+    "C142": {
+      "group": "lookup",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "b7b527c5f8a8aba78145c9046627e03d82611ca1f3c14d99e9c44118a99249c2",
+      "fields": [
+        "gauge_ref",
+        "hold_status"
+      ],
+      "requires": "factoryMatch"
+    },
+    "C148": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "1eee8127ff674290960dca8f453d661352a95b1246618dbdfe3079df4d5b8281",
+      "fields": [
+        "order_ref",
+        "variety_ref",
+        "stems_count"
+      ],
+      "requires": null
+    },
+    "C175": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "9048b68ed00869cd8e7b50b8d68687c76dba887e84273edf188de0af3840616e",
+      "fields": [
+        "plot_ref",
+        "batch_ref",
+        "quantity",
+        "unit"
+      ],
+      "requires": null
+    },
+    "C177": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.1"
+      },
+      "publicVersionMatch": true,
+      "revision": "d843cf26b450ef4c9e8057d8f384bd9ef8ccc9a498e128d45de8120e72d76af5",
+      "fields": [
+        "site_ref",
+        "tree_ref",
+        "request_ref",
+        "priority_code"
+      ],
+      "requires": null
+    },
+    "C180": {
+      "group": "lookup",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "1119a6a737b07b188e005e9fc3f193d9558f415e2482daf27a9d52495abab69d",
+      "fields": [
+        "species_ref",
+        "quantity",
+        "planting_date",
+        "unit"
+      ],
+      "requires": "factoryMatch"
+    },
+    "C203": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "21a63fc41f18171b25a535a7b20cf732349e28057dc69215e9533cb28ec0ac9c",
+      "fields": [
+        "station_ref",
+        "start_at",
+        "duration_min"
+      ],
+      "requires": null
+    },
+    "C224": {
+      "group": "matched",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "c8ab10ae9f915cbb2225a1d02375b6b0227e2771abde4ccf871bc0a01b6c8991",
+      "fields": [
+        "event_ref",
+        "checkpoint_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": "confirmedDuty"
+    },
+    "C227": {
+      "group": "matched",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "b9bbcfa5a4f245adbce1ea7584a529f93672768df424f3f2c0114edfe7b07043",
+      "fields": [
+        "event_ref",
+        "wave_ref",
+        "role_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": "confirmedDuty"
+    },
+    "C228": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "dc7ce390c7c2a540b782f1289ec1b43ca0db10d20b92651e4a2b5baa71247627",
+      "fields": [
+        "section_ref",
+        "checklist_ref",
+        "scheduled_at"
+      ],
+      "requires": null
+    },
+    "C229": {
+      "group": "lookup",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "079b877e06f67436c3732230172036e75595116141acbe3154d5e1be26b3e17c",
+      "fields": [
+        "fixture_ref",
+        "team_ref",
+        "start_at",
+        "venue_ref"
+      ],
+      "requires": "factoryMatch"
+    },
+    "C230": {
+      "group": "matched",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "fdc248437e5118050434577f72a809b8f36a198a0e38bb628f06b460d4752447",
+      "fields": [
+        "event_ref",
+        "duty_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": "confirmedDuty"
+    },
+    "C236": {
+      "group": "matched",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "8b645ab539975b1b2d74ace8e4afdb230027e22c9cc1d3ad340f375e1b029de0",
+      "fields": [
+        "action_ref",
+        "role_ref",
+        "shift_date",
+        "duration_min"
+      ],
+      "requires": "confirmedDuty"
+    },
+    "C237": {
+      "group": "matched",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "ef2265dcb47ccbc7df18e927c970059176b164a79df16a503531291336818515",
+      "fields": [
+        "plot_ref",
+        "duty_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": "confirmedDuty"
+    },
+    "C243": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "ec57330b53586f6d675f3890a887be8e0764d391b7268aab6d5597463ad23120",
+      "fields": [
+        "pitch_ref",
+        "exhibitor_ref",
+        "service_code",
+        "start_at"
+      ],
+      "requires": null
+    },
+    "C244": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "70f60deaf12dade321849b9842d6bea3904d4992807857c8ff724871a07b0bef",
+      "fields": [
+        "show_ref",
+        "venue_ref",
+        "doors_at",
+        "start_at"
+      ],
+      "requires": null
+    },
+    "C247": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "8555a928ca2a8a837c452ea5f87ded94cb70753b79aff15622fd5f61094923f1",
+      "fields": [
+        "booking_ref",
+        "kit_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": null
+    },
+    "C248": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.1.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "5bc875eb6920070379d609334d0a560301a8828533c163a8e4892416ba8cd268",
+      "fields": [
+        "event_ref",
+        "equipment_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": null
+    },
+    "C251": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "61d8f853d7d5ba14bd5ba3ce4a7919ca83305df174a1e3f9e045cc0d48b40a5f",
+      "fields": [
+        "room_ref",
+        "session_ref",
+        "checklist_ref",
+        "due_at"
+      ],
+      "requires": null
+    },
+    "C254": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "9902cc1cf40ff03cb2a8ba7146fbc24985778c57c54c1cfdb9c95ca759b4d46c",
+      "fields": [
+        "cut_ref",
+        "marker_ref",
+        "line_ref",
+        "due_at"
+      ],
+      "requires": null
+    },
+    "C256": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "e0edb833578f551e9411bd5b03f99a0c2a3c97db4bac30d5fcf70aa93fd8fd76",
+      "fields": [
+        "deliverable_ref",
+        "site_ref",
+        "revision_ref",
+        "due_at"
+      ],
+      "requires": null
+    },
+    "C257": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "7938b58917d7391a59f1bb6f2a4a7709c0d09d1650a882ecd77f240f59ff652b",
+      "fields": [
+        "brief_ref",
+        "project_ref",
+        "due_date"
+      ],
+      "requires": null
+    },
+    "C258": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "3f710f22e0edfcbccb0c9ddbc26f413e5fada2b5ada1f8c42fa9b13f6bde8b36",
+      "fields": [
+        "work_ref",
+        "frame_type",
+        "width_qty",
+        "height_qty",
+        "unit"
+      ],
+      "requires": null
+    },
+    "C261": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "ffd3ba3ece487ab5f2f97fd7c7396190850e4459c256c3e3255865666c4b70bb",
+      "fields": [
+        "artwork_ref",
+        "position_ref",
+        "revision_ref",
+        "due_at"
+      ],
+      "requires": null
+    },
+    "C265": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "def164f8c989ac1a4797a0927be516bcc351c22171348925dc85f2cceb393fc5",
+      "fields": [
+        "site_ref",
+        "revision_ref",
+        "decision_ref",
+        "reviewed_at"
+      ],
+      "requires": null
+    },
+    "C268": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "c5e6feaf30717a6b5c6dc2d07f6cfafef172aabfed302d77362b9203cafaa96e",
+      "fields": [
+        "build_ref",
+        "decision_ref",
+        "decision_code",
+        "decided_at"
+      ],
+      "requires": null
+    },
+    "C280": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "9d320cecb10da08d4a028fb31de5f23c44a25752aee28c40376c06a57aeba105",
+      "fields": [
+        "order_ref",
+        "room_ref",
+        "item_ref",
+        "delivery_date"
+      ],
+      "requires": null
+    },
+    "C303": {
+      "group": "matched",
+      "scope": "review",
+      "versions": {
+        "source": "1.1.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "f3efb1815a815998523037d5113bbd40aba629b069eafb2bd7bc22c2bff21982",
+      "fields": [
+        "booking_ref",
+        "asset_ref",
+        "delivery_at"
+      ],
+      "requires": "confirmedHandoff"
+    },
+    "C304": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.1.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "145c50c20530fed820353591d758d72163c8bde78b51593c724c49bf49d489bc",
+      "fields": [
+        "asset_ref",
+        "inspection_ref",
+        "fault_code"
+      ],
+      "requires": null
+    },
+    "C308": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "5cea21f0e08acc56a8989f2707ad72dadc9c0c58fa67a3c83a15faf061a3a23b",
+      "fields": [
+        "site_ref",
+        "unit_ref",
+        "due_date"
+      ],
+      "requires": null
+    },
+    "C312": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "1916d315d8ae462ab04688f2f836646ef45bdd187d5e890f37764bc89c054999",
+      "fields": [
+        "unit_ref",
+        "service_date",
+        "next_date"
+      ],
+      "requires": null
+    },
+    "C313": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "a47348556437a15f426f7d873652cc2788fdc85e7c79ee1f79d41257249b7da9",
+      "fields": [
+        "room_ref",
+        "finish_code",
+        "revision_ref"
+      ],
+      "requires": null
+    },
+    "C314": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "a61455e1226adadc03f368963cea0e0fd6645be820ce5392cf1f5d58867b25f1",
+      "fields": [
+        "room_ref",
+        "product_ref",
+        "quantity",
+        "unit"
+      ],
+      "requires": null
+    },
+    "C315": {
+      "group": "lookup",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "803c13160089deb2ee55a216a8befaa839371fdcdcea10c632437350b4c748d2",
+      "fields": [
+        "drawing_ref",
+        "revision_ref"
+      ],
+      "requires": "factoryMatch"
+    },
+    "C317": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "dfb51afe52bce321421cbbaa824e98e0f32c0ae3b883f796842de7b3d9c24c5b",
+      "fields": [
+        "panel_ref",
+        "material_ref",
+        "quantity",
+        "unit"
+      ],
+      "requires": null
+    },
+    "C334": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.1"
+      },
+      "publicVersionMatch": true,
+      "revision": "ac7da93c0aeddf6ba11653d10783738b752f06e90ba3d19a9acce0d69ef1e0d4",
+      "fields": [
+        "premises_ref",
+        "task_ref",
+        "due_date"
+      ],
+      "requires": null
+    },
+    "C337": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "8422f82ababe117bb44ab51dfcec937a6448cb88dee00c8cca229fe9612b0763",
+      "fields": [
+        "site_ref",
+        "request_ref",
+        "priority_code"
+      ],
+      "requires": null
+    },
+    "C339": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "74f72e2b8b29168e5092a0d5e4c512eaab8374a0e74a39a267a1aeafbeb9de31",
+      "fields": [
+        "departure_ref",
+        "role_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": null
+    },
+    "C340": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "479cc416e4e5b3151048ac12d977560b895bc3843d8e669bde35fed23835bd26",
+      "fields": [
+        "vessel_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": null
+    },
+    "C344": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "ac44c01e0e672420515a89eeb3652af3a3ca5e0b815311eb8b682051efcbda73",
+      "fields": [
+        "design_ref",
+        "revision_ref"
+      ],
+      "requires": null
+    },
+    "C345": {
+      "group": "lookup",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "614ddecb6bf1edaf1b67060335a99f807b44c70cf697d3def735af2b65ada15b",
+      "fields": [
+        "lot_ref",
+        "product_ref",
+        "weight_qty",
+        "unit"
+      ],
+      "requires": "factoryMatch"
+    },
+    "C346": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "12be9c29394f78aa716d94f9e5d629016cf14e3013871f477f88756fda7a7611",
+      "fields": [
+        "order_ref",
+        "product_ref",
+        "portions_count",
+        "due_date"
+      ],
+      "requires": null
+    },
+    "C358": {
+      "group": "lookup",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "aaa1053634093ac025c598457c1f0dd5f4b35d767ad59af89f5a8f16fbd38a6c",
+      "fields": [
+        "lot_ref",
+        "product_ref",
+        "quantity",
+        "unit"
+      ],
+      "requires": "factoryMatch"
+    },
+    "C363": {
+      "group": "lookup",
+      "scope": "lookup",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "7791f6132c008ec43518549ee35a4b09c1a29b632c45c75baf65edc0306e6441",
+      "fields": [
+        "batch_ref",
+        "variety_ref",
+        "quantity",
+        "unit"
+      ],
+      "requires": "factoryMatch"
+    },
+    "C367": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "cbb9d5eeb976289855097cd4dcc880938e1c0a0764a87ebaa52c866b7f61b9b1",
+      "fields": [
+        "product_ref",
+        "carton_count",
+        "delivery_date"
+      ],
+      "requires": null
+    },
+    "C385": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "e3db2089a133095333891c86a8313c651691a63e69b8b1b1f63bcdd3ddf40e1d",
+      "fields": [
+        "tank_ref",
+        "service_date",
+        "next_date"
+      ],
+      "requires": null
+    },
+    "C405": {
+      "group": "matched",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "87a568df4798c7e6efc68854992da17fb472a1186e256b54d8eea3cb1ab959b7",
+      "fields": [
+        "round_ref",
+        "role_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": "confirmedDuty"
+    },
+    "C409": {
+      "group": "matched",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "4a9a00157cdab779b64d1eb30739f2c953df48dc591862a0d8849b44e22e6275",
+      "fields": [
+        "section_ref",
+        "role_ref",
+        "start_at",
+        "end_at"
+      ],
+      "requires": "confirmedDuty"
+    },
+    "C421": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.0.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "f9ec85b1b60abd27bbac8f4d5abe9cd1d5a776c406949ce76a0974265684a46d",
+      "fields": [
+        "layout_ref",
+        "revision_ref"
+      ],
+      "requires": null
+    },
+    "C428": {
+      "group": "inbox",
+      "scope": "review",
+      "versions": {
+        "source": "1.0.0",
+        "destination": "1.1.0"
+      },
+      "publicVersionMatch": true,
+      "revision": "b9a3d51080a7cde8977322c7d2b0ab3d9f3af5b7f21006751515b0e28633d331",
+      "fields": [
+        "script_ref",
+        "due_at"
+      ],
+      "requires": null
+    }
+  },
+  "runs": [
+    {
+      "checks": 15,
+      "tests": 15,
+      "assertions": 1305,
+      "routes": [
+        "C002",
+        "C040",
+        "C058",
+        "C076",
+        "C108",
+        "C175",
+        "C228",
+        "C243",
+        "C251",
+        "C258",
+        "C280",
+        "C313",
+        "C339",
+        "C367",
+        "C428"
+      ]
+    },
+    {
+      "checks": 14,
+      "tests": 16,
+      "assertions": 1207,
+      "routes": [
+        "C023",
+        "C042",
+        "C059",
+        "C085",
+        "C117",
+        "C203",
+        "C230",
+        "C244",
+        "C254",
+        "C261",
+        "C303",
+        "C314",
+        "C340",
+        "C405"
+      ]
+    },
+    {
+      "checks": 14,
+      "tests": 17,
+      "assertions": 1164,
+      "routes": [
+        "C032",
+        "C047",
+        "C061",
+        "C099",
+        "C120",
+        "C224",
+        "C236",
+        "C247",
+        "C256",
+        "C265",
+        "C304",
+        "C317",
+        "C344",
+        "C409"
+      ]
+    },
+    {
+      "checks": 14,
+      "tests": 16,
+      "assertions": 1230,
+      "routes": [
+        "C039",
+        "C053",
+        "C063",
+        "C105",
+        "C148",
+        "C227",
+        "C237",
+        "C248",
+        "C257",
+        "C268",
+        "C308",
+        "C337",
+        "C346",
+        "C421"
+      ]
+    },
+    {
+      "checks": 6,
+      "tests": 6,
+      "assertions": 472,
+      "routes": [
+        "C041",
+        "C089",
+        "C177",
+        "C312",
+        "C334",
+        "C385"
+      ]
+    },
+    {
+      "checks": 1,
+      "tests": 1,
+      "assertions": 80,
+      "routes": [
+        "C005"
+      ]
+    },
+    {
+      "checks": 9,
+      "tests": 9,
+      "assertions": 327,
+      "routes": [
+        "C121",
+        "C138",
+        "C142",
+        "C180",
+        "C229",
+        "C315",
+        "C345",
+        "C358",
+        "C363"
+      ]
+    }
+  ]
+}

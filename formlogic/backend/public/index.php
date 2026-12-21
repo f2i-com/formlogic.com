@@ -1488,6 +1488,9 @@ $container->set(\FormLogic\Services\BlueprintMaterializeService::class, function
     );
 });
 
+// Workers must use the same install dependencies and permissions as the web entry point.
+if (PHP_SAPI === 'cli' && defined('FORMLOGIC_SUITE_WORKER')) return $container;
+
 // Create app
 $app = SlimBridge::create($container);
 
@@ -1803,7 +1806,7 @@ $app->add(function ($request, $handler) use ($oauthPublicPaths) {
     return $response
         ->withHeader('Access-Control-Allow-Origin', '*')
         ->withHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
-        ->withHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept, Origin, X-Requested-With, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID, X-CSRF-Token')
+        ->withHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept, Origin, X-Requested-With, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID, X-CSRF-Token, Idempotency-Key')
         ->withHeader('Access-Control-Expose-Headers', 'WWW-Authenticate, Mcp-Session-Id, MCP-Protocol-Version, X-FormLogic-Release, X-FormLogic-Chat-Tools')
         ->withHeader('Access-Control-Max-Age', '3600')
         ->withoutHeader('Access-Control-Allow-Credentials'); // '*' + credentials is an invalid CORS combo
@@ -4176,6 +4179,27 @@ $app->post('/api/app/{slug}/actions/{action}', function ($request, $response) us
 })->add($appAccessGate)->add($cloudWriteGate)->add($hostingRuntimeLimiter)->add($authRequired);
 
 // First-party projections only. No change to the app-scoped native data bridge.
+// Released suite metadata is public. All workspace state requires an authenticated owner.
+$suiteAction = static function (string $operation) use ($container, $getArgs) {
+    return static function ($request, $response) use ($operation, $container, $getArgs) {
+        return $container->get(\FormLogic\Controllers\SuiteController::class)
+            ->handle($request, $response, $operation, $getArgs($request));
+    };
+};
+$browseSuites = static function ($request, $response) use ($getArgs) {
+    return (new \FormLogic\Controllers\SuiteDiscoveryController())->browse($response,$getArgs($request)['slug'] ?? null);
+};
+$app->get('/api/suites', $browseSuites);
+$app->get('/api/suites/{slug}', $browseSuites);
+foreach (['suite-context'=>'context', 'suite-jobs/{id}'=>'status', 'suite-installations/{id}'=>'home'] as $path=>$operation) {
+    $app->get('/api/'.$path, $suiteAction($operation))->add($hostingReadLimiter)->add($authRequired);
+}
+foreach (['suite-plans'=>'plan', 'suite-plans/{id}/install'=>'install', 'suite-jobs/{id}/retry'=>'retry',
+    'suite-installations/{id}/review'=>'review', 'suite-installations/{id}/change-plan'=>'change-plan'] as $path=>$operation) {
+    $app->post('/api/'.$path, $suiteAction($operation))->add($cloudWriteGate)->add($hostingLimiter)->add($authRequired);
+}
+$app->post('/api/suite-jobs/{id}/cancel', $suiteAction('cancel'))->add($hostingLimiter)->add($authRequired);
+
 $app->get('/api/apps/{id}/workspace', function ($request, $response) use ($container, $getArgs) {
     return $container->get(\FormLogic\Controllers\WorkspaceController::class)->handle($request, $response, $getArgs($request));
 })->add($hostingReadLimiter)->add($authRequired);

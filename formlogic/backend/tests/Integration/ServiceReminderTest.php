@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace FormLogic\Tests\Integration;
 
+use FormLogic\Tests\Suites\SuiteConsentFixture;
+
 use FormLogic\Services\AppUserService;
 use FormLogic\Services\Workspace\{MiningContract,WorkspaceService};
 use PHPUnit\Framework\TestCase;
@@ -94,7 +96,14 @@ final class ServiceReminderTest extends TestCase
         self::assertSame($day,$preview['reviewFields']['next_date']);
         self::assertSame($spec['fields'],array_keys($preview['reviewFields']));
         self::assertStringNotContainsString('Private',json_encode($preview));
-        $link=$this->runHost($a,'activate',$data+['enrol'=>true,'confirm'=>$preview['digest']]);
+        $proof=null;
+        if (SuiteConsentFixture::requested()) {
+            $proof=new SuiteConsentFixture($this->mysql,$this->native,$this->pack,$this->user,$this->tmp,$a,$data,'West');
+            $link=$proof->activate($preview['reviewFields']);
+            $preview['digest']=$link['digest'];
+        } else {
+            $link=$this->runHost($a,'activate',$data+['enrol'=>true,'confirm'=>$preview['digest']]);
+        }
         $args=['link'=>$link['id'],'revision'=>$link['revision']];
         $view=fn()=>$this->runHost($b,'inspect',$args)['state'];
         self::assertSame([],$view()['references']);
@@ -118,6 +127,7 @@ final class ServiceReminderTest extends TestCase
             foreach (['notices','quotes','decisions'] as $table) self::assertSame(0,(int)$db->query("SELECT COUNT(*) FROM $table")->fetchColumn());
             self::assertSame(1,(int)$db->query('SELECT version FROM agreements')->fetchColumn());
         });
+        $proof?->verify($link,$view);
         $this->row($b,'notices',['id'=>'duplicate','notice_code'=>'N-1','agreement_id'=>'agreement','scheduled_date'=>$day]);
         $this->denied('agreement_unavailable',$view);
         $this->seed($a,$id==='C312'?"UPDATE units SET status='replaced'":"UPDATE tanks SET service_interval_days=14");

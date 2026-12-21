@@ -81,10 +81,15 @@ def require_runtime_assets(api):
         raise RuntimeError("The installed ZIPP release also requires ui/vendor/zipp-wasm-web")
 
 
-def migration_check(tmp, env):
+def migration_check(tmp, env, suite=False):
     # Only the original, pinned database layer from this repository is executed.
     baseline = '2788865859e00fa47a1209d89b79676bcd1b23f6'
-    for name in ('MySQLConnection.php', 'SQLiteConnection.php'):
+    names = ['MySQLConnection.php', 'SQLiteConnection.php']
+    if suite:
+        baseline = '1607b9ea9d6b583fe2e90850b0209bc0083303fc'
+        names.append('WorkspaceSchema.php')
+        env = dict(env, WORKSPACE_SUITE_UPGRADE='1')
+    for name in names:
         original = subprocess.check_output(
             ['git', 'show', f'{baseline}:formlogic/backend/src/Database/{name}'], cwd=backend)
         (tmp/name).write_bytes(original)
@@ -133,9 +138,10 @@ def run_tests(tmp, projects, suites, composer_test, browser, migration=False):
                    "DB_TEST_DATABASE":db, "DB_USERNAME":"root", "DB_PASSWORD":pwd, "DB_DATABASE":db,
                    "WORKSPACE_TEST_ROOT":str(tmp), "WORKSPACE_TEST_PACKS":str(projects),
                    "WORKSPACE_READ":"0", "WORKSPACE_WRITE":"0", "WORKSPACE_EVENTS":"0",
-                   "XDEBUG_MODE":"off", "APP_ENV":"testing", "PUBLISHED_SOFTN_PACKS_DIR":"", "LOCAL_SOFTN_PACKS_DIR":""}
+                   "SUITES_DISCOVERY":"0", "SUITES_INSTALL":"0", "SUITES_DELIVERY":"0", "SUITES_X002_TRIAL":"0",
+                   "WORKSPACE_SUITE_UPGRADE":"0", "XDEBUG_MODE":"off", "APP_ENV":"testing", "PUBLISHED_SOFTN_PACKS_DIR":"", "LOCAL_SOFTN_PACKS_DIR":""}
             if migration:
-                return migration_check(tmp, env)
+                return migration_check(tmp, env, migration == 'suites')
             if composer_test:
                 if (backend / ".env").exists():
                     raise RuntimeError("Use a disposable checkout without .env for the full suite")
@@ -175,6 +181,8 @@ if __name__ == "__main__":
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--composer-test", action="store_true")
     mode.add_argument("--migration", action="store_true", help="Rehearse populated upgrade and code rollback from the pinned original revision")
+    mode.add_argument("--suite-migration", action="store_const", dest="migration", const="suites",
+                      help="Rehearse upgrade from populated workspace v1 and roll back with suite records intact")
     mode.add_argument("--browser", action="store_true",help="Exercise real signed-in transfer UI in Chromium after npm run build")
     parser.add_argument("suites", nargs="*", default=["tests/Integration/MiningWorkspaceTest.php"])
     args=parser.parse_args()

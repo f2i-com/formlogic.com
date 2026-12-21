@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CircleCheck, CircleAlert, Radio } from 'lucide-react';
 import { api, type ConnectorAssignment, type ConnectorAssignments } from '../../lib/api';
-import { parseServerDate } from '../../lib/utils';
+import { desktopRoute } from '../../lib/desktopRoute';
 import type { App } from '../../types/app';
 import { Button } from '../ui/Button';
 
@@ -10,7 +10,6 @@ type Result = {
   sourceId: string; app: string; desktop: ReturnType<typeof desktopRoute>; checked: string;
   assigned?: ConnectorAssignment; candidates: string[]; verified: boolean;
 };
-type Connection = { id: string; aiOnly?: boolean };
 
 async function readRouting() {
   const { data, error } = await api.getConnectorAssignments();
@@ -48,33 +47,6 @@ function appRoute(source: App, data: ConnectorAssignments, assigned?: ConnectorA
   return eligible
     ? `Aokie is unassigned. ${source.name} is the only eligible app, so OAIY can select it automatically.`
     : `Aokie is unassigned. Only ${candidates[0].appName} is eligible. ${permissions}`;
-}
-
-function desktopRoute(data: ConnectorAssignments, assigned: ConnectorAssignment | undefined, links: Connection[] | undefined, now: number) {
-  const warn = (message: string) => ({ message, freshUntil: 0 });
-  if (!data.desktops.length) return warn('No linked desktops. In OAIY Desktop, open Connections and link this FormLogic account.');
-  // The assignments endpoint omits the AI-only flag. Those servers cannot run connector commands.
-  if (!links) return warn('Could not verify which linked desktops can run commands. Check Linked desktops and try again.');
-  const eligible = new Set(links.filter(link => !link.aiOnly).map(link => link.id));
-  const desktops = data.desktops.map(item => ({
-    ...item, freshUntil: item.lastSeenAt ? parseServerDate(item.lastSeenAt).getTime() + 90_000 : 0,
-  }));
-  if (assigned?.desktopConnectionId) {
-    const pinned = desktops.find(d => d.id === assigned.desktopConnectionId);
-    if (!pinned || !eligible.has(pinned.id)) return warn('The pinned desktop is missing or linked for AI only. Choose a linked OAIY Desktop under Connector routing.');
-    return pinned.freshUntil > now
-      ? { message: `Commands are pinned to ${pinned.deviceName}. Its heartbeat is recent.`, freshUntil: pinned.freshUntil }
-      : warn(`The pinned desktop ${pinned.deviceName} is offline. Open OAIY there or change the pin in Connector routing.`);
-  }
-  const online = desktops.filter(d => eligible.has(d.id) && d.freshUntil > now);
-  if (!online.length) return warn('No desktop is online for commands. Open OAIY Desktop and link this account. AI-only connections cannot run Aokie.');
-  if (online.length > 1) return warn(`${online.length} desktops are online. Command routing is ambiguous. ${assigned
-    ? 'Pin the machine running Aokie in Connector routing.'
-    : 'Assign the Aokie connector to an app, then pin the machine in Connector routing.'}`);
-  return {
-    message: `Commands can route automatically to ${online[0].deviceName}, the only desktop online for commands.`,
-    freshUntil: online[0].freshUntil,
-  };
 }
 
 function CheckResult({ ok, title, message }: { ok: boolean; title: string; message: string }) {

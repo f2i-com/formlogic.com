@@ -58,6 +58,11 @@ final class FactoryReader
         PolicyFailure::check(in_array($operation, ['propose','review','lookup'], true), 'operation_not_permitted');
         RoutePolicy::authorizeRead($entry, $operation, $context, $selected);
         $required = $id === 'C360' ? ['order_ref','ready_at'] : $entry['fields'];
+        if (($context['suite_comparison']??false)===true) {
+            PolicyFailure::check(FactoryLookup::available() && in_array($id,['C138','C142'],true),'unknown_contract',422);
+            // The actual hold action accepts calendar dates. Never guess an instant.
+            if ($id==='C142') $required=['gauge_ref','hold_status'];
+        }
         PolicyFailure::check(count($selected) === count($required) && !array_diff($required,$selected), 'fields_required', 422);
         PolicyFailure::check(is_string($context['reference_key'] ?? null) && strlen($context['reference_key']) >= 32
             && is_int($context['mapping_revision'] ?? null) && $context['mapping_revision'] > 0, 'missing_mapping', 409);
@@ -146,7 +151,10 @@ final class FactoryReader
         $files = $this->native->project($app)['files'] ?? [];
         $backend = array_filter($files, static fn($path) => str_starts_with($path, 'backend/'), ARRAY_FILTER_USE_KEY);
         ksort($backend);
-        PolicyFailure::check(($manifest['version'] ?? null) === ($code === 'FL-001' ? '1.1.0' : '1.0.0')
+        // The reviewed 1.0.1 label pack has the identical backend and schema.
+        $version=$code === 'FL-001' ? '1.1.0' : '1.0.0';
+        if ($code==='FL-096' && $c['route']==='C138' && ($c['suite_comparison']??false)===true) $version='1.0.1';
+        PolicyFailure::check(($manifest['version'] ?? null) === $version
             && ($manifest['databases'][0]['schemaVersion'] ?? null) === ($code === 'FL-001' ? 3 : 2)
             && ($manifest['backend']['entry'] ?? null) === 'backend/index.php'
             && self::BACKENDS[$code] === hash('sha256', json_encode($backend, JSON_THROW_ON_ERROR)),

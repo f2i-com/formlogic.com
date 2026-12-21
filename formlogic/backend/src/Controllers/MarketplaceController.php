@@ -816,23 +816,9 @@ class MarketplaceController
                 }
             }
             try {
-                $packData = $this->softnCatalog->buildInstallablePack($slug, $mode, $targetAppId, $opts['revision'] ?? null);
+                $packData = $this->softnCatalog->openInstall($slug, $mode, $targetAppId, $opts);
                 if ($packData === null) {
                     return $this->jsonError($response, 'Bundled SoftN pack could not be loaded.', 404);
-                }
-                // An explicit additional copy keeps a stable key across retries. Ordinary
-                // installs and link-to-target installations deduplicate by default.
-                if (array_key_exists('copyId', $opts)) {
-                    if ($mode === 'link_forms' || !is_string($opts['copyId']) || !preg_match('/^[a-f0-9-]{32,36}$/D', $opts['copyId'])) {
-                        return $this->jsonError($response, 'Invalid copy request.', 400);
-                    }
-                    $packData['packMeta']['id'] = $slug . '-copy-' . substr(hash('sha256', $opts['copyId']), 0, 14);
-                }
-                if (!empty($opts['name']) && is_string($opts['name'])) {
-                    $customName = trim($opts['name']);
-                    if ($customName !== '' && isset($packData['apps'][0])) {
-                        $packData['apps'][0]['name'] = mb_substr($customName, 0, 120);
-                    }
                 }
                 $imported = $this->packs->importPack(
                     $packData, $userId, approvedConnectorGrants: [],

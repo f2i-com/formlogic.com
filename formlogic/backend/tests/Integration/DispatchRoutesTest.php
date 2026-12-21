@@ -10,10 +10,11 @@ use PHPUnit\Framework\TestCase;
 
 require_once __DIR__.'/SpecialistFixture.php';
 require_once __DIR__.'/RequestWizardChecks.php';
+require_once __DIR__.'/SuiteHireChecks.php';
 
 final class DispatchRoutesTest extends TestCase
 {
-    use SpecialistFixture, RequestWizardChecks;
+    use SpecialistFixture, RequestWizardChecks, SuiteHireChecks;
 
     private function read(array $c, array $changes = []): array
     {
@@ -57,6 +58,7 @@ final class DispatchRoutesTest extends TestCase
         self::assertSame($c['alias_bindings']['asset_ref']['value'], $card['asset_ref']);
         self::assertSame($card, $this->read($c));
         $this->denied('unit_mismatch',fn()=>$this->read($c,['unit'=>'kg']));
+        $this->hireInbox('C002',$a,$b);
         $this->seed($a,"UPDATE asset_units SET status='available' WHERE id=2");
         $this->denied('stale_record',fn()=>$this->read($c));
         self::assertSame($before,$this->countRows($b,'orders'));
@@ -77,6 +79,10 @@ final class DispatchRoutesTest extends TestCase
         $this->seed($a,"UPDATE booking_lines SET status='returned',qty_returned=1 WHERE id=4");
         $this->denied('stale_record',fn()=>$this->read($c));
         self::assertSame(0,$this->countRows($b,'consignments'));
+        if (\FormLogic\Tests\Suites\SuiteConsentFixture::requested()) {
+            $this->seed($a,"UPDATE booking_lines SET status='out',qty_returned=0 WHERE id=4");
+            $this->hireInbox('C303',$a,$b);
+        }
     }
 
     public function testC058(): void

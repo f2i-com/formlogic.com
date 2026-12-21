@@ -1,3 +1,4 @@
+import { SuiteLink } from '../components/suites/SuiteLink';
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -898,6 +899,7 @@ function DemoHome() {
       <Header title="Home" />
       <PageBody>
         <DemoNavigation installed={false} />
+        <SuiteLink label="Explore business suites" />
         <DemoCatalogue />
       </PageBody>
     </div>
@@ -1443,6 +1445,7 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
           "12 forms · published" both truncated to nothing. Size against the real box. */}
       <PageBody className="@container/dash flex-1">
         {user?.isDemo && <DemoNavigation installed />}
+        {!user?.isDemo && storageMode === 'api' && <SuiteLink dashboard />}
 
         {(formsFailed || statsFailed) && (
           <div

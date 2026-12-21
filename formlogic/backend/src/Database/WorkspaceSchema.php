@@ -7,12 +7,12 @@ namespace FormLogic\Database;
 use PDO;
 
 /**
- * Additive v1. No cascading deletes. A restored project or missing app cannot
+ * Additive v2 (workspace plus suite orchestration). No cascading deletes. A restored project or missing app cannot
  * reactivate grants. Evidence survives revocation and app archival.
  */
 final class WorkspaceSchema
 {
-    public const VERSION = 1;
+    public const VERSION = 2;
 
     public static function tables(): array
     {
@@ -59,5 +59,6 @@ final class WorkspaceSchema
         foreach (self::tables() as $name => $body) {
             $db->exec("CREATE TABLE IF NOT EXISTS $name ($body)$suffix");
         }
+        SuiteSchema::ensure($db);
     }
 }
