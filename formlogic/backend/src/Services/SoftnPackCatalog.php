@@ -73,9 +73,10 @@ final class SoftnPackCatalog
      *
      * @return array<string, array<string, mixed>> keyed by slug
      */
-    public function loadMeta(): array
+    public function loadMeta(?array $reservedSlugs = null): array
     {
-        $key = $this->dir . "\0" . $this->localDir . "\0" . $this->publishedDir;
+        $revision = Environment::nonEmpty('PUBLISHED_SOFTN_PACKS_REVISION');
+        $key = $revision . "\0" . $this->dir . "\0" . $this->localDir . "\0" . $this->publishedDir;
         if (self::$metaCache !== null && self::$metaCacheDir === $key) {
             return self::$metaCache;
         }
@@ -90,7 +91,15 @@ final class SoftnPackCatalog
         }
         foreach ([$this->publishedDir, $this->localDir] as $root) {
             if ($root === null) continue;
-            $reserved ??= array_fill_keys((new FolderPackCatalog())->load()['reserved'], true);
+            $reserved ??= array_fill_keys($reservedSlugs ?? (new FolderPackCatalog())->load()['reserved'], true);
+            if ($root === $this->publishedDir && $revision !== null) {
+                $snapshot = self::readSnapshot($root, $revision);
+                if ($snapshot !== null) {
+                    $entries += array_diff_key($snapshot, $reserved);
+                    continue;
+                }
+                // Invalid pin or new schema. Read the current files, never an old index.
+            }
             foreach (glob($root . '/*/pack', GLOB_ONLYDIR) ?: [] as $folder) {
                 if (is_link(dirname($folder))) {
                     continue;
@@ -104,6 +113,60 @@ final class SoftnPackCatalog
         }
         self::$metaCache = $entries;
         self::$metaCacheDir = $key;
+        return $entries;
+    }
+
+    private const SNAPSHOT = '/.formlogic-index.json';
+
+    /** Only for a new, unpublished directory. Publish root and digest together. */
+    public static function indexRevision(string $root): string
+    {
+        if (!is_dir($root) || is_link($root) || dirname($root) === $root) throw new InvalidArgumentException('Invalid staging directory');
+        $snapshot = ['schema' => 1, 'projects' => []];
+        $seen = [];
+        foreach (glob($root . '/*/pack', GLOB_ONLYDIR) ?: [] as $folder) {
+            if (is_link(dirname($folder))) continue;
+            $meta = self::readMeta($folder, true);
+            if ($meta === null) continue;
+            $project = basename(dirname($folder));
+            if (!preg_match('/^[A-Za-z0-9_-]{1,120}$/D', $project) || isset($seen[$meta['slug']])) {
+                throw new InvalidArgumentException('Ambiguous project folder or duplicate slug');
+            }
+            unset($meta['_folder'], $meta['_archivePath'], $meta['_installPath']);
+            $seen[$meta['slug']] = true;
+            $snapshot['projects'][$project] = $meta;
+        }
+        $data = json_encode($snapshot, JSON_THROW_ON_ERROR);
+        $file = @fopen($root . self::SNAPSHOT, 'xb');
+        if (!$file) throw new \RuntimeException('Choose a new writable directory without an existing index');
+        try {
+            if (fwrite($file, $data) !== strlen($data)) throw new \RuntimeException('Incomplete index');
+        } finally {
+            fclose($file);
+        }
+        return hash('sha256', $data);
+    }
+
+    /** A pin refers to immutable content under operator control, never to development files. */
+    private static function readSnapshot(string $root, string $revision): ?array
+    {
+        $file = $root . self::SNAPSHOT;
+        if (is_link($file) || !is_file($file)) return null;
+        $data = @file_get_contents($file);
+        if (!is_string($data) || !hash_equals(hash('sha256', $data), $revision)) return null;
+        $snapshot = json_decode($data, true);
+        if (($snapshot['schema'] ?? null) !== 1 || !is_array($snapshot['projects'] ?? null)) return null;
+        $entries = [];
+        foreach ($snapshot['projects'] as $project => $meta) {
+            $slug = $meta['slug'] ?? null;
+            if (!preg_match('/^[A-Za-z0-9_-]{1,120}$/D', (string) $project)
+                || !is_string($slug) || !preg_match('/^[a-z0-9][a-z0-9-]{0,79}$/D', $slug)) return null;
+            $folder = $root . '/' . $project . '/pack';
+            $entries[$slug] = [
+                '_published' => true, '_local' => true, '_indexed' => true, '_folder' => $folder,
+                '_archivePath' => $folder . '/' . $slug . '.softn', '_installPath' => $folder . '/install.json',
+            ] + $meta;
+        }
         return $entries;
     }
 
@@ -136,8 +199,18 @@ final class SoftnPackCatalog
                 return null;
             }
             $meta['name'] = $meta['shortName'] ?? $meta['name'];
-            $meta['tags'] = array_values(array_unique([...$tags, 'turnkey']));
+            if (($meta['status'] ?? 'published') !== 'published' || ($meta['visibility'] ?? 'public') !== 'public'
+                || ($meta['sourceVisibility'] ?? 'open') !== 'open') return null;
+            // Legacy projects keep their historic filter membership during migration.
+            // From v2, only explicit operator readiness earns that tag. Never infer trust.
+            $version = $meta['catalogVersion'] ?? 1;
+            $ready = $version === 2 && ($meta['readiness'] ?? null) === 'ready';
+            $meta['_readiness'] = $version === 1 ? 'legacy' : ($ready ? 'ready' : 'unverified');
+            $tags = array_diff($tags, ['turnkey']);
+            if ($version === 1 || $ready) $tags[] = 'turnkey';
+            $meta['tags'] = array_values(array_unique($tags));
         }
+        unset($meta['_indexed']);
         $meta['slug'] = $slug;
         $meta['_local'] = $local;
         $meta['_published'] = false;
@@ -145,6 +218,37 @@ final class SoftnPackCatalog
         $meta['_archivePath'] = $folder . '/' . $archive;
         $meta['_installPath'] = $installFile;
         return $meta;
+    }
+
+    /** Browse and sort without probing preview files for hundreds of unseen cards. */
+    public static function listing(array $meta): array
+    {
+        $slug = (string) ($meta['slug'] ?? $meta['id'] ?? '');
+        $local = $meta['_local'] ?? false;
+        $published = $meta['_published'] ?? false;
+        static $profiles = null;
+        $profiles ??= json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/resources/catalogue-profiles.json'), true) ?: [];
+        $guide = IndustryDirectory::listing($slug);
+        if (($meta['demoEnabled'] ?? true) !== true) unset($guide['industry'], $guide['task']);
+        // A private project can reuse a public slug. Don't relabel a different development category.
+        if ($local && !$published && ($meta['category'] ?? null) !== ($guide['category'] ?? null)) {
+            unset($guide['category'], $guide['tags']);
+        }
+        $tags = is_array($meta['tags'] ?? null) ? array_filter($meta['tags'], 'is_string') : [];
+        $name = trim((string) ($meta['shortName'] ?? ''));
+        return [
+            'id' => 'softn-pack-' . $slug, 'slug' => $slug, 'name' => $name !== '' ? $name : (string) ($meta['name'] ?? $slug),
+            'description' => (string) ($meta['description'] ?? ''),
+            'tags' => array_values(array_unique([...$tags, ...($guide['tags'] ?? [])])),
+            'category' => $guide['category'] ?? $meta['category'] ?? 'Business apps', 'itemType' => 'softn_app',
+            'origin' => $published ? 'published' : ($local ? 'development' : 'bundled'),
+            'readiness' => $local ? ($meta['_readiness'] ?? 'unverified') : 'bundled',
+            'receptionistMode' => $profiles[$slug] ?? null,
+            'trustLevel' => $published ? 'community' : ($local ? 'private' : 'official'),
+            'downloadCount' => 0, 'avgRating' => 0, 'ratingCount' => 0,
+            'featured' => ($meta['featured'] ?? false) === true,
+            'createdAt' => CatalogueDiscovery::publishedAt($meta['publishedAt'] ?? null),
+        ] + $guide;
     }
 
     /** Only these fixed, opt-in screenshots from a local project may be served. */
@@ -181,7 +285,15 @@ final class SoftnPackCatalog
     public function getMeta(string $slug): ?array
     {
         $all = $this->loadMeta();
-        return $all[$slug] ?? null;
+        $meta = $all[$slug] ?? null;
+        if (!empty($meta['_indexed'])) {
+            // Do not use an index as authority for previews, downloads, installs or demos.
+            if (is_link(dirname($meta['_folder']))) return null;
+            $meta = self::readMeta($meta['_folder'], true);
+            if (($meta['slug'] ?? null) !== $slug) return null;
+            $meta['_published'] = true;
+        }
+        return $meta;
     }
 
     /**
@@ -222,34 +334,22 @@ final class SoftnPackCatalog
             }
         }
 
-        return [
-            'id' => 'softn-pack-' . $slug,
-            'slug' => $slug,
-            'name' => (string) ($meta['name'] ?? $slug),
-            'description' => (string) ($meta['description'] ?? ''),
+        return self::listing($meta) + [
             'icon' => $meta['icon'] ?? 'Layers',
-            'tags' => is_array($meta['tags'] ?? null) ? array_values($meta['tags']) : [],
-            'category' => $meta['category'] ?? 'Business apps',
-            'itemType' => 'softn_app',
-            'trustLevel' => $published ? 'community' : ($local ? 'private' : 'official'),
             'official' => !$local,
             'folderSource' => true,
             'bundledSoftnPack' => true,
             'visibility' => 'public',
-            'sourceVisibility' => 'open',
+            'sourceVisibility' => ($meta['sourceVisibility'] ?? 'open') === 'open' ? 'open' : 'private',
             'priceCents' => 0,
             'currency' => $meta['currency'] ?? 'USD',
             'billingModel' => 'free',
-            'demoEnabled' => true,
+            'demoEnabled' => ($meta['demoEnabled'] ?? true) === true,
             'compatibleWith' => null,
             'pluginMeta' => null,
             'companionPackSlug' => !self::softnOnly() && is_string($meta['companionPackSlug'] ?? null) ? $meta['companionPackSlug'] : null,
             'tables' => $tables,
             'status' => 'published',
-            'downloadCount' => 0,
-            'avgRating' => 0,
-            'ratingCount' => 0,
-            'featured' => ($meta['featured'] ?? false) === true,
             'publisherId' => '',
             'publisherName' => $published ? 'Server catalogue' : ($local ? 'Local workspace' : 'FormLogic Official'),
             'latestVersion' => (string) ($meta['version'] ?? '1.0.0'),
@@ -260,7 +360,6 @@ final class SoftnPackCatalog
             'screenshot' => $shots[0]['url'] ?? null,
             'screenshots' => $shots,
             'versions' => [],
-            'createdAt' => '',
             'updatedAt' => '',
             'formTitles' => $formTitles,
             'appNames' => $appNames,
@@ -288,7 +387,7 @@ final class SoftnPackCatalog
             'price_cents' => 0,
             'currency' => $meta['currency'] ?? 'USD',
             'billing_model' => 'free',
-            'demo_enabled' => 1,
+            'demo_enabled' => ($meta['demoEnabled'] ?? true) === true ? 1 : 0,
             'demo_app_id' => self::demoAppIdFor($slug, $meta['_archivePath']),
             '_archivePath' => (string) $meta['_archivePath'],
             '_bundledSoftnPack' => true,
@@ -297,6 +396,13 @@ final class SoftnPackCatalog
 
     public static function demoAppIdFor(string $slug, ?string $archivePath = null): string
     {
+        try {
+            $slug .= MarketplaceDemoPlan::fromPack($slug, $archivePath)->revision();
+        } catch (MarketplaceDemoFailure) {
+            // Existing frame URLs must stop resolving on a bad config. Provisioning still validates
+            // and returns a sanitised configuration error before it can mint any new token.
+            $slug .= ':invalid-demo-configuration';
+        }
         // A bundled demo is installed once and reused. Rebuilt local archives need a fresh
         // demo without invalidating the bundled demos or modifying any user's installed app.
         foreach ([self::localDirectory(), self::publishedDirectory()] as $root) {
@@ -320,7 +426,7 @@ final class SoftnPackCatalog
      *
      * @return array<string, mixed>|null
      */
-    public function buildInstallablePack(string $slug, string $mode = 'bundle', ?string $existingTargetAppId = null): ?array
+    public function buildInstallablePack(string $slug, string $mode = 'bundle', ?string $existingTargetAppId = null, ?string $revision = null): ?array
     {
         $meta = $this->getMeta($slug);
         if ($meta === null) {
@@ -330,11 +436,22 @@ final class SoftnPackCatalog
         if (!is_array($install)) {
             return null;
         }
+        SoftnInstallContract::mode(['mode' => $mode]);
+        $project = NativeAppService::extractProjectFromArchive((string) $meta['_archivePath']);
+        $contract = SoftnInstallContract::fromProject($meta, $install, $project);
+        if ($revision !== null && !hash_equals($contract->revision, $revision)) {
+            throw new \RuntimeException('The package changed. Refresh before installing.', 409);
+        }
+        if (!in_array($mode, $contract->modes, true)) {
+            throw new InvalidArgumentException('This project does not support the selected installation mode.');
+        }
+        if ($mode !== 'link_forms') {
+            $project['files'] = CataloguePresentation::decorate($slug, $project['files']);
+        }
         $softnPackAppId = (string) ($meta['softnPackAppId'] ?? ($slug . '-app'));
         $formsPackAppId = (string) ($meta['formsPackAppId'] ?? ($slug . '-forms'));
 
         if ($mode === 'softn_only') {
-            $project = NativeAppService::extractProjectFromArchive((string) $meta['_archivePath']);
             $softnApp = null;
             foreach ($install['apps'] ?? [] as $app) {
                 if (($app['packAppId'] ?? '') === $softnPackAppId) {
@@ -348,7 +465,7 @@ final class SoftnPackCatalog
             }
             $install['forms'] = [];
             $install['apps'] = [$softnApp];
-            $install['packMeta']['id'] = $slug . '-app-only-' . substr(bin2hex(random_bytes(4)), 0, 6);
+            $install['packMeta']['id'] = $slug . '-app-only-' . substr($contract->revision, 0, 10);
             return $install;
         }
 
@@ -373,12 +490,12 @@ final class SoftnPackCatalog
                 }
             }
             $install['apps'] = $formsApp !== null ? [$formsApp] : [];
-            $install['packMeta']['id'] = $slug . '-linked-' . substr(bin2hex(random_bytes(4)), 0, 6);
+            $install['packMeta']['id'] = $slug . '-linked-' . substr(hash('sha256', $targetId . $contract->revision), 0, 12);
+            $install['_softnLinkContract'] = $contract;
             return $install;
         }
 
         // Default `bundle`: both SoftN App + Schema-Matched Forms & Management Charts App
-        $project = NativeAppService::extractProjectFromArchive((string) $meta['_archivePath']);
         foreach ($install['apps'] as &$app) {
             if (($app['packAppId'] ?? '') === $softnPackAppId) {
                 $app['nativeProject'] = $project;

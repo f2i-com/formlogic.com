@@ -424,7 +424,13 @@ class NativeAppService
         $root = $this->root($appId);
         $file = $root . '/private/' . self::SHARED_DATABASE_FILE;
         if ($targetAppId === null || $targetAppId === '') {
-            if (is_file($file) && !is_link($file)) @unlink($file);
+            if (!is_file($file) || is_link($file)) return;
+            $lock = $this->exclusiveLock($root, 'The app is busy. Try again shortly.');
+            try {
+                if (!unlink($file)) throw new RuntimeException('Could not unlink the database.');
+            } finally {
+                flock($lock, LOCK_UN); fclose($lock);
+            }
             return;
         }
         if ($targetAppId === $appId || !preg_match('/^[a-zA-Z0-9_-]{1,100}$/D', $targetAppId)) {
@@ -434,8 +440,12 @@ class NativeAppService
             throw new InvalidArgumentException('That app already shares another app\'s database. Link directly to the primary database app instead.');
         }
         $this->directory($root);
-        $this->directory($root . '/private');
-        $this->writeExact($file, json_encode(['appId' => $targetAppId, 'linkedAt' => gmdate('c')], JSON_THROW_ON_ERROR), 0600);
+        $lock = $this->exclusiveLock($root, 'The app is busy. Try again shortly.');
+        try {
+            $this->writeExact($file, json_encode(['appId' => $targetAppId, 'linkedAt' => gmdate('c')], JSON_THROW_ON_ERROR), 0600);
+        } finally {
+            flock($lock, LOCK_UN); fclose($lock);
+        }
     }
 
     /**
@@ -3030,6 +3040,12 @@ class NativeAppService
         return [$files, $decoded, $manifest, $capabilities];
     }
 
+    public function packStorageExists(string $appId): bool
+    {
+        $root = $this->root($appId);
+        return file_exists($root) || is_link($root);
+    }
+
     /** Caller must own and be deleting this app, or be rolling back its newly generated ID. */
     public function remove(string $appId): void
     {
@@ -4161,9 +4177,12 @@ JS;
      * @param callable(PDO): T $use
      * @return T
      */
-    public function withDatabase(string $appId, callable $use): mixed
+    public function withDatabase(string $appId, callable $use, bool $requirePrimary = false): mixed
     {
         $dbAppId = $this->databaseAppId($appId);
+        if ($requirePrimary && ($appId !== $dbAppId || self::hasSandboxRootOverrides())) {
+            throw new RuntimeException('Independent primary required', 409);
+        }
         if (($sandboxRoot = self::sandboxRootOverride($dbAppId)) !== null) {
             $path = $sandboxRoot . '/private/data/application.sqlite';
             if (!is_file($path)) throw new RuntimeException('This demo sandbox has no database yet', 409);
@@ -4575,10 +4594,13 @@ JS;
      *
      * @return array{status: int, headers: list<array{0: string, 1: string}>, bodyBase64: string}
      */
-    public function containerRequest(string $appId, array $request, array $identity = [], ?int $generation = null, array $subscriptions = []): array
+    public function containerRequest(string $appId, array $request, array $identity = [], ?int $generation = null, array $subscriptions = [], bool $requirePrimary = false): array
     {
         [$root, $dbAppId, $dbRoot, $locks] = $this->openWithDatabase($appId, null, false);
         try {
+            if ($requirePrimary && ($appId !== $dbAppId || self::hasSandboxRootOverrides())) {
+                throw new RuntimeException('Independent primary required', 409);
+            }
             $project = $this->runtimeCache($root)['project'];
             if ($generation !== null && (int) ($project['version'] ?? 0) !== $generation) throw new RuntimeException('The app was updated while this request was in flight. Reload and try again.', 409);
             if (!self::hasContainerBackend($project)) throw new RuntimeException('This app has no container backend', 404);

@@ -71,8 +71,6 @@ class PackService
             if (isset($app['nativeProject'])) NativeAppService::validateProject($app['nativeProject']);
             if (isset($app['nativeProject'], $app['hostedProject'])) throw new \InvalidArgumentException('Choose one hosted project per app');
         }
-        $createdHostedIds = [];
-        $createdNativeIds = [];
         $createdFormIds = [];
         $createdAppIds = [];
 
@@ -90,7 +88,6 @@ class PackService
         // may have no packMeta.id, which would otherwise fall back to matching by
         // name); direct JSON imports fall back to the embedded id/name.
         $dedupeKey = $catalogId ?? ($meta['id'] ?? $meta['name'] ?? 'custom');
-        $installLock = ($dedupeKey !== 'custom') ? $this->acquireInstallLock($dedupeKey, $userId) : null;
         [$screenTrust, $screenProvenance] = $verifiedScreenTrust !== null
             ? [$verifiedScreenTrust, ['source' => 'signed-package', 'trust' => $verifiedScreenTrust]]
             : $this->screenTrustForImport($catalogId, $versionId, $userId);
@@ -101,26 +98,29 @@ class PackService
         // component is judged by its OWN bytes at stamp time.
         $packSigning = $verifiedScreenTrust !== null ? null : $this->verifyPackSigning($packData);
 
-        $this->mysql->beginTransaction();
-
-        $alreadyInstalled = $catalogId !== null
-            ? $this->isCatalogPackInstalled($catalogId, $userId)
-            : ($dedupeKey !== 'custom' ? $this->isPackInstalled($dedupeKey, $userId) : null);
-        if ($alreadyInstalled) {
-            $this->mysql->rollBack();
-            $this->releaseInstallLock($installLock);
-            throw new \RuntimeException('This pack is already installed');
-        }
-
+        $installLock = $this->acquireInstallLock($dedupeKey, $userId);
+        $journal = null;
         try {
+            $journal = $this->formService->packJournal($installLock, $this->native ??= new NativeAppService(), $hosting);
+            $journal->recover();
+            $this->mysql->beginTransaction();
+            $alreadyInstalled = $catalogId !== null
+                ? $this->isCatalogPackInstalled($catalogId, $userId)
+                : ($dedupeKey !== 'custom' ? $this->isPackInstalled($dedupeKey, $userId) : null);
+            if ($alreadyInstalled) throw new \RuntimeException('This pack is already installed', 409);
+            $contract = null;
             // Check again under lock so the selected app still belongs to the
             // installer when we attach its database to the new reports.
             if ($linkFormsTargetId !== null) {
-                $owner = $this->mysql->prepare('SELECT owner_id FROM apps WHERE id = ? FOR UPDATE');
+                $owner = $this->mysql->prepare('SELECT owner_id, status FROM apps WHERE id = ? FOR UPDATE');
                 $owner->execute([$linkFormsTargetId]);
-                if ($owner->fetchColumn() !== $userId || !($this->native ??= new NativeAppService())->hasManagedDatabase($linkFormsTargetId)) {
+                $linkTarget = $owner->fetch(PDO::FETCH_ASSOC);
+                if (!$linkTarget || $linkTarget['owner_id'] !== $userId) {
                     throw new \InvalidArgumentException('Choose an existing SoftN database you own.');
                 }
+                $contract = $packData['_softnLinkContract'] ?? null;
+                if (!$contract instanceof SoftnInstallContract) throw new \InvalidArgumentException('Choose a verified reporting package.');
+                $contract->checkTarget($this->native, $linkFormsTargetId, $linkTarget['status']);
             }
 
             // 1. Build form ID map: packFormId → new UUID
@@ -168,7 +168,9 @@ class PackService
                     'fields' => $fields,
                 ];
 
+                $journal->reserve('form', $newFormId);
                 $this->formService->createForm($formData);
+                $this->installCheckpoint('form');
                 if (!empty($formData['customScreen'])) {
                     [$formScreenTrust, $formScreenProv] = $this->componentScreenTrust(
                         'form:' . (string) $packForm['packFormId'],
@@ -345,8 +347,7 @@ class PackService
                     }
 
                     // APP-502: strip unapproved connector grants from the role's
-                    // permission set — this feeds BOTH setRolePermissions and
-                    // setConnectorGrants, so a withheld grant persists in neither.
+                    // permission set before storing built-in and connector grants.
                     if ($approvedSet !== null) {
                         $kept = [];
                         foreach ($permissions as $p) {
@@ -372,10 +373,7 @@ class PackService
                         $target = $sysRolesByName[$packRole['name'] ?? ''] ?? null;
                         // Never let an import escalate Owner; only Admin/Member overrides apply.
                         if ($target && ($target['name'] ?? '') !== 'Owner' && !empty($permissions)) {
-                            $this->appUserService->setRolePermissions($target['id'], $permissions, true);
-                            // Connector capability grants (connector.<id>.<command>) go through the
-                            // owner-only path so pack-defined member connector access actually persists.
-                            $this->appUserService->setConnectorGrants($target['id'], $permissions, true);
+                            $this->appUserService->initializePackRole($appId, $target['id'], $userId, $permissions);
                         }
                         continue;
                     }
@@ -387,9 +385,7 @@ class PackService
                     if (!empty($permissions)) {
                         // The importer owns the freshly created app, so they may grant the app-level
                         // permissions the pack defines (else an admin-style role would be uninstallable).
-                        $this->appUserService->setRolePermissions($role['id'], $permissions, true);
-                        // ...and the connector capability grants (owner-only path).
-                        $this->appUserService->setConnectorGrants($role['id'], $permissions, true);
+                        $this->appUserService->initializePackRole($appId, $role['id'], $userId, $permissions);
                     }
                 }
 
@@ -413,15 +409,16 @@ class PackService
                 }
 
                 if (isset($packApp['hostedProject'])) {
-                    $createdHostedIds[] = $appId;
+                    $journal->reserve('hosted', $appId);
                     $hosting->publish($appId, $packApp['hostedProject'], 0);
                     $appSettings['hostedDashboard'] = true;
                     $this->appService->updateApp($appId, ['settings' => $appSettings]);
                 }
                 if (isset($packApp['nativeProject'])) {
-                    $createdNativeIds[] = $appId;
+                    $journal->reserve('native', $appId);
                     ($this->native ??= new NativeAppService())->install($appId, $packApp['nativeProject'], 0, null, ['by' => $userId, 'how' => 'pack']);
                 }
+                $this->installCheckpoint('app');
                 $appSummary[] = ['id' => $appId, 'name' => $packApp['name']];
             }
 
@@ -454,6 +451,7 @@ class PackService
                         'settings' => json_encode($resolvedSettings, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
                         'id' => $realFormId,
                     ]);
+                    $this->installCheckpoint('binding');
                 }
 
                 foreach ($packData['apps'] ?? [] as $packApp) {
@@ -471,7 +469,8 @@ class PackService
                         $resolvedAppSettings['sharedDatabaseAppId'] = $targetId;
                         $changed = true;
                         if (isset($packApp['nativeProject'])) {
-                            ($this->native ??= new NativeAppService())->setSharedDatabaseLink($realAppId, $targetId);
+                            $this->native->setSharedDatabaseLink($realAppId, $targetId);
+                            $this->installCheckpoint('shared-file');
                         }
                     }
                     $targetId = $resolveApp($linkedRef);
@@ -481,6 +480,7 @@ class PackService
                     }
                     if ($changed) {
                         $this->appService->updateApp($realAppId, ['settings' => $resolvedAppSettings]);
+                        $this->installCheckpoint('settings');
                     }
                 }
             }
@@ -509,8 +509,15 @@ class PackService
                 'app_ids' => json_encode($createdAppIds),
             ]);
 
-            $this->mysql->commit();
-            $this->releaseInstallLock($installLock);
+            $this->installCheckpoint('installation');
+            if ($contract !== null) {
+                // Hold the native management lock through the actual commit too.
+                $contract->checkTarget($this->native, $linkFormsTargetId, $linkTarget['status'], fn() => $this->mysql->commit());
+            } else {
+                $this->mysql->commit();
+            }
+            $this->installCheckpoint('committed');
+            $journal->finish();
 
             $withheld = array_keys($withheldGrants);
             sort($withheld, SORT_STRING);
@@ -525,26 +532,17 @@ class PackService
 
         } catch (\Throwable $e) {
             if ($this->mysql->inTransaction()) $this->mysql->rollBack();
-            $this->releaseInstallLock($installLock);
-            foreach ($createdHostedIds as $id) {
-                try { $hosting->remove($id); } catch (\Throwable $cleanupError) { error_log("Pack project cleanup failed"); }
-            }
-
-            foreach ($createdNativeIds as $id) {
-                try { $this->native?->remove($id); } catch (\Throwable $cleanupError) { error_log('New native pack cleanup failed'); }
-            }
-
-            // Clean up any created forms (SQLite databases)
-            foreach ($createdFormIds as $fid) {
-                try {
-                    $this->formService->deleteForm($fid);
-                } catch (\Exception $cleanupError) {
-                    // Ignore cleanup errors
-                }
-            }
-
+            try { $journal?->recover(); }
+            catch (\Throwable) { error_log('Pack cleanup pending. Retry the installation to recover.'); }
             throw $e;
+        } finally {
+            $this->releaseInstallLock($installLock);
         }
+    }
+
+    /** Fault injection seam for cross-store integration tests. */
+    protected function installCheckpoint(string $step): void
+    {
     }
 
     /**

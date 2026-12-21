@@ -1495,6 +1495,15 @@ class UpgradeService
                         $afterTable((string) $table);
                     }
                 }
+                // A restored database may have older, missing or cloned guest files.
+                // Preserve the exact snapshot above, then suspend capabilities on import.
+                if (in_array('workspace_links', $tables, true)) {
+                    $write("-- Require new consent before using restored workspace connections\n");
+                    $write("UPDATE workspace_links SET status='paused', revision=revision+1 WHERE status IN ('read','commands');\n");
+                    if (in_array('workspace_events', $tables, true)) {
+                        $write("UPDATE workspace_events SET status='held', failure_code='restore_review' WHERE status IN ('queued','review','failed','pending','accepted');\n");
+                    }
+                }
                 $write("SET FOREIGN_KEY_CHECKS=1;\n");
             } finally {
                 // Read-only snapshot: rolling back simply releases it.

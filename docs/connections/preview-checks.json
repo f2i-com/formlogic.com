@@ -1,0 +1,1702 @@
+{
+  "date": "2026-12-21",
+  "scope": "Initial guest launches on disposable hosts, then fresh templates and browser sessions for all affected apps. No installed customer data.",
+  "initial": {
+    "viewers": 252,
+    "requestsOk": 350
+  },
+  "verifiedFixes": {
+    "viewers": 22,
+    "requestsOk": 24
+  },
+  "apps": {
+    "dog-walking": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-001-equipment-hire": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "depot_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-002-party-hire-packages": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-003-camera-lens-rental": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-004-costume-hire": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-005-trailer-hire": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-006-portable-toilet-hire": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-007-scaffolding-hire": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-008-community-toy-library": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-009-portable-building-hire": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-010-musical-instrument-rental": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-011-pool-service-rounds": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-012-lawn-mowing": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-013-electrical-contractor": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-014-pest-control-visits": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-015-window-cleaning-quotes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-016-air-conditioning-service": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-017-locksmith-key-register": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-018-house-painting-estimates": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-019-solar-panel-cleaning": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-020-fence-installation-quotes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-021-builder-selections": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-022-architectural-drawing-register": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-023-subcontractor-tenders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-024-concrete-pour-bookings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "company_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-025-cabinetmaking-cut-lists": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-026-flooring-roll-allocation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-027-roofing-quotes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-028-construction-handover": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-029-survey-field-records": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-030-progress-claims-retention": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-031-removalist-quotes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-032-skip-bin-hire": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "company_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-033-courier-dispatch-pod": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-034-furniture-delivery-assembly": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-035-freight-consolidation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-036-loading-dock-appointments": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-037-pallet-crate-exchange": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-038-mobile-storage-containers": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-039-newspaper-delivery-rounds": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-040-freight-damage-claims": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "company_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-041-car-detailing-bookings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-042-tyre-storage-changeovers": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-043-vehicle-sales-enquiries": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-044-panel-beating-estimates-parts": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-045-windscreen-replacement": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-046-caravan-service-accessories": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-047-marina-berth-allocation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "marina_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-048-boat-yard-haul-out": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-049-vehicle-auction-intake": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-050-motorcycle-group-ride": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-051-self-storage-unit-management": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-052-strata-requests-committee": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-053-rental-property-inspections": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-054-physical-key-register": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "office_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-055-coworking-desks-credits": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-056-open-home-follow-up": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 4,
+      "template": "ready"
+    },
+    "fl-057-commercial-lease-milestones": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-058-holiday-home-owner-statements": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-059-parking-permits-visitor-bookings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-060-property-styling-staging": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-061-caravan-park-reservations": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-062-hostel-bed-allocation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-063-guided-tour-departures": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-064-travel-agent-itinerary": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-065-holiday-house-linen-exchange": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-066-charter-boat-seat-sales": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-067-group-retreat-planner": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-068-hotel-lost-property": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-069-visitor-centre-referrals": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-070-luggage-storage-tickets": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-071-bakery-wholesale-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-072-custom-cake-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-073-coffee-roastery-batches": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-074-meal-prep-subscriptions": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-075-butcher-cut-sheets": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-076-market-stall-sales": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-077-csa-box-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-078-restaurant-set-menu-preorders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-079-food-truck-pitch-prep": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-080-reusable-cup-deposit": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-081-clothing-alterations-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-082-laundry-dry-cleaning": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-083-florist-orders-deliveries": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-084-consignment-store-payouts": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-085-bicycle-custom-builds": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-086-jewellery-repairs-valuables": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-087-bookshop-special-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-088-picture-framing-workshop": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-089-bridal-boutique-fittings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-090-local-shop-layby": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-091-factory-work-orders-routing": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-092-bill-of-materials-costing": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-093-metal-fabrication-quoting": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-094-product-batch-traceability": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-095-supplier-sample-spec-approval": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-096-packaging-label-version-control": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-097-machine-maintenance-spares": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-098-warehouse-picking-replenishment": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-099-wholesale-price-lists-portal": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-100-factory-tooling-calibration": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-101-plant-nursery-propagation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-102-orchard-picking-bin-traceability": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-103-livestock-agistment-billing": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-104-farm-machinery-scheduling": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-105-beekeeping-apiary-honey": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-106-cut-flower-farm-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-107-farm-gate-egg-sales": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-108-vineyard-harvest-winery": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-109-irrigation-water-usage": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-110-shearing-shed-bales": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-111-mine-shift-handover": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-112-quarry-weighbridge-dockets": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-113-mining-component-rebuilds": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-114-drill-core-sample-register": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-115-ore-stockpile-reconciliation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-116-haul-road-maintenance": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-117-heavy-equipment-standby": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-118-remote-work-camp-rooms": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-119-contract-mining-claims": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-120-industrial-shutdown-kitting": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-121-commercial-waste-exceptions": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-122-scrap-metal-purchasing": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-123-reusable-building-salvage": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-124-community-compost-tracking": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-125-environmental-sample-custody": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "org_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-126-tree-inventory-arborist": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-127-solar-installation-enquiries": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-128-commercial-utility-meters": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-129-habitat-restoration-monitoring": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-130-appliance-reuse-donation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-131-pet-boarding-kennel": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-132-pet-grooming-styles": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-133-horse-riding-lessons": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 4,
+      "template": "ready"
+    },
+    "fl-134-animal-rescue-foster": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-135-mobile-dog-wash-routes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-136-equestrian-stable-boarding": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-137-pet-transport-handover": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-138-dog-training-progress": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-139-aquarium-maintenance-tanks": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-140-livestock-show-judging": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-141-allied-health-waitlist": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-142-mobility-equipment-loans": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-143-dental-lab-case-tracking": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-144-community-transport-bookings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-145-home-support-visits": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-146-interpreter-health-bookings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-147-optical-frame-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-148-community-equipment-delivery": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-149-practice-room-bookings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-150-medical-records-requests": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-151-barber-walk-in-queue": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-152-nail-art-design-quotes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-153-mobile-wedding-beauty": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "organisation_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-154-tattoo-enquiries-deposits": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-155-wig-hairpiece-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-156-personal-styling-wardrobe": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-157-spa-packages-vouchers": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-158-beauty-chair-rentals": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-159-fashion-sample-loans": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-160-made-to-measure-suits": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-161-dance-school-costumes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-162-driving-lesson-packages": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-163-music-recital-planner": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-164-workplace-competency-matrix": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-165-school-excursion-bus": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-166-exam-invigilation-seating": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-167-apprenticeship-work-log": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-168-school-uniform-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-169-short-course-waitlists": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-170-school-resource-kits": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-171-sports-team-fixtures": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-172-tennis-social-rotation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-173-golf-competition-tee-sheets": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-174-swimming-school-progression": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-175-martial-arts-grading": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-176-community-race-timing": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-177-indoor-climbing-routes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-178-bowling-league-standings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-179-fishing-club-catch-log": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-180-sports-equipment-issue": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-181-club-membership-renewals": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-182-volunteer-shift-coordination": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-183-food-pantry-parcels": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-184-community-grant-review": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-185-committee-meetings-minutes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-186-community-garden-plots": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-187-charity-donation-sorting": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-188-community-hall-bookings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-189-fundraising-pledges-benefits": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-190-community-radio-roster": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-191-wedding-seating-guests": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-192-festival-stallholders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-193-live-music-bookings": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-194-stage-crew-cues": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-195-conference-programme": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-196-party-entertainment": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-197-photo-booth-hire": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-198-exhibition-stand-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-199-independent-cinema-seats": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-200-escape-room-sessions": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-201-printing-signage-proofs": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-202-photography-selections": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-203-video-editing-review": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 3,
+      "template": "ready"
+    },
+    "fl-204-podcast-production": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-205-design-agency-briefs": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-206-art-gallery-consignments": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-207-voiceover-script-pickups": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-208-book-editing-manuscript": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-209-advertising-insertion-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 2,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-210-recording-studio-mixes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-211-it-support-retainers": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-212-domain-hosting-renewals": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-213-website-content-portal": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-214-software-licence-seats": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-215-computer-deployment-handover": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-216-uat-release-decisions": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-217-data-import-reconciliation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-218-agency-maintenance-portal": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-219-meeting-room-av-checks": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-220-shared-inbox-response-review": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-221-bookkeeping-client-docs": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-222-legal-intake-conflict-review": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-223-translation-bilingual-delivery": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-224-consulting-scope-milestones": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-225-insurance-claim-evidence": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-226-research-interview-management": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "organisation_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-227-brokerage-enquiry-access": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-228-interior-furniture-procurement": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-229-tender-response-coordination": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-230-induction-mentoring-programmes": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-231-staff-rostering-swaps": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-232-casual-labour-placements": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-233-employee-uniform-entitlements": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-234-timesheet-project-allocation": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "organisation_name",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-235-new-starter-desk-access": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-236-employee-departure-returns": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-237-workplace-visitor-signin": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-238-staff-suggestions-trials": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-239-work-vehicle-pool": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-240-employee-leave-planning": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-241-client-document-portal": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-242-online-quotes-options": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-243-business-asset-register": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    },
+    "fl-244-order-pickup-queue": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-245-appointment-cancellation-waitlist": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "failed",
+      "fix": "version=1",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 1,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-246-service-contract-renewals": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-247-customer-warranty-returns": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-248-branch-opening-checklists": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready",
+      "fix": "POST /api/setup/complete",
+      "after": {
+        "viewer": "ready",
+        "session": 201,
+        "requestsOk": 2,
+        "template": "ready",
+        "setupCompleted": true
+      }
+    },
+    "fl-249-supplier-reorder-comparison": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "fl-250-job-profitability-review": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 1,
+      "template": "ready"
+    },
+    "food-orders": {
+      "viewer": "ready",
+      "session": 201,
+      "requestsOk": 2,
+      "template": "ready"
+    }
+  }
+}

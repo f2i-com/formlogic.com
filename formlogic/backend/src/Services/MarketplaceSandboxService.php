@@ -41,6 +41,25 @@ class MarketplaceSandboxService
      */
     public const DEMO_OWNER = 'marketplace-sandbox-owner';
 
+    // iframe.onload also fires for an HTTP error or blocked page. Only the framed document
+    // can report its own startup. These two fixed notices carry no URL, token or guest data.
+    private const FRAME_SIGNAL = <<<'HTML'
+<script>(function(){
+  var failed=false;
+  function fail(event){
+    if(event.type==='error' && event.target!==window && event.target.tagName!=='SCRIPT')return;
+    failed=true;
+  }
+  window.addEventListener('error',fail,true);
+  window.addEventListener('unhandledrejection',fail);
+  window.addEventListener('load',function(){
+    window.removeEventListener('error',fail,true);
+    window.removeEventListener('unhandledrejection',fail);
+    if(window.parent!==window)window.parent.postMessage(failed?'fl-demo:failed':'fl-demo:ready','*');
+  },{once:true});
+})();</script>
+HTML;
+
     private const WEB_MIME = [
         'html' => 'text/html; charset=utf-8',
         'htm' => 'text/html; charset=utf-8',
@@ -238,68 +257,137 @@ class MarketplaceSandboxService
     public function ensureBundledDemoInstalled(string $slug, string $archivePath, string $businessName, string $publicOrigin = ''): string
     {
         $demoAppId = SoftnPackCatalog::demoAppIdFor($slug, $archivePath);
-        if ($this->native->project($demoAppId) !== null) {
+        $plan = MarketplaceDemoPlan::fromPack($slug, $archivePath);
+        $this->ensureDir($this->sandboxRoot);
+        $state = $this->templateState($demoAppId);
+        $lock = fopen($state . '.lock', 'c');
+        if (!$lock) throw new MarketplaceDemoFailure('storage');
+        try {
+            if (!flock($lock, LOCK_EX | LOCK_NB)) throw new MarketplaceDemoFailure('busy');
+            $previous = is_file($state) ? trim((string) file_get_contents($state)) : '';
+            if ($this->native->project($demoAppId) !== null) {
+                if (in_array($previous, ['ready', 'unsupported', 'empty', 'partial', 'failed'], true)
+                    || ($previous === '' && $plan->revision() === '')) return $demoAppId;
+                // Only our never-published disposable template is retried. Never seed a partial DB again.
+                if ($previous !== 'preparing') throw new MarketplaceDemoFailure('storage');
+                $this->native->remove($demoAppId);
+            }
+            if (!file_put_contents($state, 'preparing')) throw new MarketplaceDemoFailure('storage');
+            try {
+                $status = $this->installTemplate($demoAppId, $archivePath, $businessName, $publicOrigin, $plan);
+            } catch (MarketplaceDemoFailure $e) {
+                $this->recordDemoFailure($demoAppId, $e->reason);
+                throw $e;
+            } catch (\Throwable $e) {
+                $this->recordDemoFailure($demoAppId, 'failed');
+                throw new MarketplaceDemoFailure($e->getCode() === 429 ? 'busy' : 'failed');
+            }
+            if (!file_put_contents($state, $status)) throw new MarketplaceDemoFailure('storage');
             return $demoAppId;
+        } finally {
+            fclose($lock);
         }
+    }
+
+    private function templateState(string $demoAppId): string
+    {
+        return $this->sandboxRoot . '/template-' . hash('sha256', $demoAppId);
+    }
+
+    private function recordDemoFailure(string $demoAppId, string $reason): void
+    {
+        error_log('Marketplace sandbox preparation: ' . $reason . ' template=' . substr(hash('sha256', $demoAppId), 0, 12));
+    }
+
+    private function installTemplate(string $demoAppId, string $archivePath, string $businessName, string $publicOrigin, MarketplaceDemoPlan $plan): string
+    {
         $project = NativeAppService::extractProjectFromArchive($archivePath);
         $project['home'] = true;
         $project['access'] = 'members';
-        // The install's check and the setup below each run in one of the site's workers: the demos' account's.
         $this->native->ownedBy($demoAppId, self::DEMO_OWNER);
         $this->native->install($demoAppId, $project, 0, null, [
             'by' => 'marketplace-bundled',
             'how' => 'pack',
             'summary' => 'Bundled Free SoftN Marketplace demo bundle',
         ]);
-
-        if (NativeAppService::hasContainerBackend($project)) {
-            $ownerIdentity = [
-                'demo' => true,
-                'sandbox' => true,
-                'authenticated' => true,
-                'userId' => self::DEMO_OWNER,
-                'roleId' => 'owner',
-                'formlogic' => [
-                    'appId' => $demoAppId,
-                    'userId' => self::DEMO_OWNER,
-                    'roleId' => 'owner',
-                ],
-            ];
-            $address = NativeAppService::containerAddress($publicOrigin);
-            try {
-                $setupPayload = json_encode([
-                    'business_name' => $businessName !== '' ? $businessName : 'Demo Workspace',
-                    'owner_name' => 'Demo Owner',
-                    'currency' => 'USD',
-                    'timezone' => 'UTC',
-                    'load_sample' => true,
-                ], JSON_THROW_ON_ERROR);
-                $this->native->containerRequest($demoAppId, [
-                    'method' => 'POST',
-                    'path' => '/api/setup',
-                    'query' => '',
-                    'headers' => [['content-type', 'application/json']],
-                    'bodyBase64' => base64_encode($setupPayload),
-                ] + $address, $ownerIdentity);
-                $sampleRequest = [
-                    'method' => 'POST',
-                    'path' => '/api/sample/load',
-                    'query' => '',
-                    'headers' => [['content-type', 'application/json']],
-                    'bodyBase64' => base64_encode('{}'),
-                ] + $address;
-                $sample = $this->native->containerRequest($demoAppId, $sampleRequest, $ownerIdentity);
-                // Newer turnkey demos use a different route. Do not repeat a successful or rejected load.
-                if (in_array($sample['status'], [404, 405], true)) {
-                    $sampleRequest['path'] = '/api/demo/load';
-                    $this->native->containerRequest($demoAppId, $sampleRequest, $ownerIdentity);
-                }
-            } catch (\Throwable) {
-                // Setup and sample data are optional for custom apps.
-            }
+        if ($plan->seed === 'empty') return 'empty';
+        $required = $plan->seed === 'required';
+        if (!NativeAppService::hasContainerBackend($project)) {
+            if ($required) throw new MarketplaceDemoFailure('unsupported');
+            return 'unsupported';
         }
 
-        return $demoAppId;
+        $ownerIdentity = [
+            'demo' => true, 'sandbox' => true, 'authenticated' => true,
+            'userId' => self::DEMO_OWNER, 'roleId' => 'owner',
+            'formlogic' => ['appId' => $demoAppId, 'userId' => self::DEMO_OWNER, 'roleId' => 'owner'],
+        ];
+        $address = NativeAppService::containerAddress($publicOrigin);
+        $send = function (string $path, array $input = []) use ($demoAppId, $address, $ownerIdentity): array {
+            return $this->native->containerRequest($demoAppId, [
+                'method' => 'POST', 'path' => $path, 'query' => '',
+                'headers' => [['content-type', 'application/json']],
+                'bodyBase64' => base64_encode(json_encode((object) $input, JSON_THROW_ON_ERROR)),
+            ] + $address, $ownerIdentity);
+        };
+        try {
+            $setup = $send($plan->setupPath, $plan->setup($businessName));
+            $setupMissing = in_array($setup['status'] ?? 0, [404,405], true);
+            if (!$setupMissing || $required) $this->checkSeedReply($setup, 'setup', $required);
+            $sample = $send('/api/sample/load');
+            if (in_array($sample['status'] ?? 0, [404,405], true)) {
+                $sample = $send('/api/demo/load');
+            }
+            if (!$required && in_array($sample['status'] ?? 0, [404,405], true)) return 'unsupported';
+            $this->checkSeedReply($sample, 'sample', $required);
+            if ($required) {
+                $snapshot = $this->templateState($demoAppId) . '-' . bin2hex(random_bytes(8)) . '.sqlite';
+                try {
+                    $this->native->snapshotDatabase($demoAppId, $snapshot);
+                    $plan->verifyRows($snapshot);
+                } finally {
+                    if (is_file($snapshot)) unlink($snapshot);
+                }
+            }
+            return 'ready';
+        } catch (\Throwable $e) {
+            if ($required) throw $e;
+            // Older custom containers have no standard seeding API. Surface failures but keep them runnable.
+            $reason = $e instanceof MarketplaceDemoFailure ? $e->reason : 'failed';
+            $this->recordDemoFailure($demoAppId, $reason);
+            return $reason === 'sample' ? 'partial' : 'failed';
+        }
+    }
+
+    private function checkSeedReply(array $response, string $stage, bool $required): void
+    {
+        $status = (int) ($response['status'] ?? 0);
+        if ($status === 429) throw new MarketplaceDemoFailure('busy');
+        if ($status < 200 || $status >= 300) throw new MarketplaceDemoFailure($stage);
+        if (!$required) return;
+        $json = json_decode((string) base64_decode((string) ($response['bodyBase64'] ?? ''), true), true);
+        if (!is_array($json) || !empty($json['error']) || ($json['ok'] ?? true) !== true
+            || ($json['success'] ?? true) !== true || ($json['loaded'] ?? true) !== true) {
+            throw new MarketplaceDemoFailure($stage);
+        }
+        if ($stage === 'setup' && is_array($json['settings'] ?? null)
+            && array_key_exists('setup_completed', $json['settings'])
+            && !in_array($json['settings']['setup_completed'], [true,1], true)) {
+            throw new MarketplaceDemoFailure($stage);
+        }
+        if ($stage === 'sample' && array_key_exists('demo_counts', $json)) {
+            $counts = $json['demo_counts'];
+            if (!is_array($counts) || array_is_list($counts) || count($counts) > 128) throw new MarketplaceDemoFailure($stage);
+            foreach ($counts as $count) {
+                if (!is_int($count) || $count < 0) throw new MarketplaceDemoFailure($stage);
+            }
+            if (max($counts) === 0) throw new MarketplaceDemoFailure($stage);
+        }
+        $ok = ($json['ok'] ?? false) === true || ($json['success'] ?? false) === true;
+        $complete = $stage === 'setup'
+            ? is_array($json['settings'] ?? null) && in_array($json['settings']['setup_completed'] ?? null, [true,1], true)
+            : ($json['loaded'] ?? false) === true || (is_array($json['demo_counts'] ?? null) && $json['demo_counts'] !== []);
+        if (!$ok && !$complete) throw new MarketplaceDemoFailure($stage);
     }
 
     /**
@@ -380,10 +468,19 @@ class MarketplaceSandboxService
             'createdAt' => time(),
         ];
         file_put_contents($sessionDir . '/meta.json', json_encode($meta, JSON_THROW_ON_ERROR));
-        $this->seedSandboxDatabase($demoAppId, $sessionDir . '/private/data');
+        try {
+            $this->seedSandboxDatabase($demoAppId, $sessionDir . '/private/data', $catalog);
+        } catch (MarketplaceDemoFailure $e) {
+            $this->removeDirRecursive($sessionDir);
+            throw $e;
+        }
+        $state = $this->templateState($demoAppId);
+        $seedStatus = is_file($state) ? trim((string) file_get_contents($state)) : 'unknown';
 
         return [
             'token' => $token,
+            'frameSignal' => 1,
+            'seedStatus' => in_array($seedStatus, ['ready','empty','unsupported','partial','failed'], true) ? $seedStatus : 'unknown',
             'expiresAt' => gmdate('c', $expiresAt),
             'renderMode' => $info['renderMode'],
             'hasBackend' => $info['hasBackend'],
@@ -414,7 +511,7 @@ class MarketplaceSandboxService
                 @unlink($f);
             }
         }
-        $this->seedSandboxDatabase($session['demoAppId'], $dataDir);
+        $this->seedSandboxDatabase($session['demoAppId'], $dataDir, $catalog);
         return [
             'reset' => true,
             'expiresAt' => gmdate('c', $session['expiresAt']),
@@ -516,6 +613,9 @@ class MarketplaceSandboxService
         $manifest = json_decode((string) ($files['manifest.json'] ?? '{}'), true);
         $entryHtml = is_array($manifest) && is_string($manifest['main'] ?? null) ? $manifest['main'] : 'index.html';
         $rel = $cleanPath === '' ? $entryHtml : $cleanPath;
+        if ($rel === 'index.html' || !str_contains(basename($rel), '.')) {
+            $files = CataloguePresentation::decorate($slug, $files);
+        }
 
         if (isset($files[$rel]) && !self::isForbiddenWebPath($rel)) {
             return $this->formatWebResponse($rel, (string) $files[$rel], $publicOrigin, $slug, $token, $frameBase);
@@ -723,7 +823,7 @@ class MarketplaceSandboxService
         $sessionId = $m[1];
         $expiresAt = (int) $m[2];
         $sig = $m[3];
-        if ($expiresAt < time()) {
+        if ($expiresAt <= time()) {
             throw new RuntimeException('This sandbox demo session has expired. Click Reset Sandbox to start a fresh session.', 410);
         }
         $expected = $this->signToken($slug, $demoAppId, $sessionId, $expiresAt);
@@ -753,14 +853,20 @@ class MarketplaceSandboxService
         return $this->sandboxRoot . '/' . $sessionId;
     }
 
-    private function seedSandboxDatabase(string $demoAppId, string $targetDataDir): void
+    private function seedSandboxDatabase(string $demoAppId, string $targetDataDir, array $catalog): void
     {
         $this->ensureDir($targetDataDir);
         $targetDb = $targetDataDir . '/application.sqlite';
+        $plan = !empty($catalog['_bundledSoftnPack'])
+            ? MarketplaceDemoPlan::fromPack($catalog['slug'], $catalog['_archivePath'])
+            : null;
         try {
             $this->native->snapshotDatabase($demoAppId, $targetDb);
+            $plan?->verifyRows($targetDb);
         } catch (\Throwable) {
-            // App may not have created a SQLite DB yet (lazy creation on first backend call)
+            // A static or lazy app may have no SQLite DB. Failure to copy an existing DB is different.
+            $this->recordDemoFailure($demoAppId, 'copy');
+            throw new MarketplaceDemoFailure('partial');
         }
     }
 
@@ -884,6 +990,7 @@ class MarketplaceSandboxService
     private function buildDomSsrDocument(string $title, string $html, string $css, string $publicOrigin, string $slug, string $token): string
     {
         $safeTitle = htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $frameSignal = self::FRAME_SIGNAL;
         $eventUrl = rtrim($publicOrigin, '/') . '/api/packs/catalog/' . rawurlencode($slug) . '/demo/ui-event';
         $eventUrlJson = json_encode($eventUrl, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
         $tokenJson = json_encode($token, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP);
@@ -897,6 +1004,7 @@ class MarketplaceSandboxService
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{$safeTitle}</title>
+  {$frameSignal}
   <style>{$safeCss}
   .fl-demo-busy { opacity: 0.72; pointer-events: none; transition: opacity 0.12s ease; }
   </style>
@@ -1034,7 +1142,7 @@ JS;
             $reqUrlJson = json_encode($reqUrl, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
             $tokenJson = json_encode($token, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP);
             $baseHref = htmlspecialchars($frameBase, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-            $inject = '<base href="' . $baseHref . '">'
+            $inject = self::FRAME_SIGNAL . '<base href="' . $baseHref . '">'
                 . '<script type="importmap">{"imports":{"softn:api":"' . $baseHref . '__fl_softn_api.mjs"}}</script>'
                 . '<script>(function(){'
                 . 'var REQ=' . $reqUrlJson . ';var TOK=' . $tokenJson . ';var origFetch=window.fetch.bind(window);'

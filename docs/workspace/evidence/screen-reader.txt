@@ -1,0 +1,31 @@
+Grid
+- article:
+  - heading "Quarry Weighbridge & Customer Dockets" [level=3]:
+    - link "Quarry Weighbridge & Customer Dockets":
+      - /url: /packs/fl-112-quarry-weighbridge-dockets?type=softn_app&q=weigh+ticket
+  - paragraph: SoftN + Forms · Mining, quarrying & heavy industry
+  - text: Free
+  - paragraph: Issue a numbered dispatch docket and check daily outbound tonnes.
+  - text: Numbered docket. Remaining order quantity. Daily tonnes by truck
+  - paragraph: Optional Aokie · Support calls
+  - text: 7 forms Live sandbox
+List
+- article:
+  - heading "Quarry Weighbridge & Customer Dockets" [level=3]:
+    - link "Quarry Weighbridge & Customer Dockets":
+      - /url: /packs/fl-112-quarry-weighbridge-dockets?type=softn_app&q=weigh+ticket
+  - paragraph: SoftN + Forms · Mining, quarrying & heavy industry
+  - text: Free
+  - paragraph: Issue a numbered dispatch docket and check daily outbound tonnes.
+  - text: Numbered docket. Remaining order quantity. Daily tonnes by truck
+  - paragraph: Optional Aokie · Support calls
+  - text: 7 forms Live sandbox
+Details
+- paragraph: Issue a numbered dispatch docket and check daily outbound tonnes.
+- list:
+  - listitem: Numbered docket
+  - listitem: Remaining order quantity
+  - listitem: Daily tonnes by truck
+- paragraph: Set up accounts, materials and trucks. Weighbridge staff record loads. Restrict voids to authorised staff.
+- paragraph: Apps start independently. Aokie can take optional phone requests for review. It cannot approve a void or release equipment.
+- group: Full application details

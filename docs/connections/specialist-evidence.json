@@ -1,0 +1,820 @@
+{
+  "scope": "Local disposable MySQL + imported FormLogic guest installations only. Synthetic records. No new routes enabled. Coverage pertains to the named operations only.",
+  "runs": {
+    "SpecialistRoutesTest": {
+      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/SpecialistRoutesTest.php",
+      "passed": 7,
+      "assertions": 251
+    },
+    "MiningWorkspaceTest": {
+      "command": "python scripts/test-workspace.py --projects .git/workspace/mining3/staged tests/Integration/MiningWorkspaceTest.php tests/Unit/MiningContractTest.php",
+      "passed": 10,
+      "assertions": 394,
+      "skipped": [
+        "FL-243 and FL-001 absent in mining pilot fixture",
+        "Optional browser suite disabled"
+      ]
+    },
+    "MiningSupplyTest": {
+      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/MiningSupplyTest.php",
+      "passed": 7,
+      "assertions": 152,
+      "scope": "Five paired evidence checks and two explicit schema denial cases."
+    },
+    "ServiceProposalTest": {
+      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/ServiceProposalTest.php",
+      "passed": 7,
+      "assertions": 150,
+      "scope": "Six paired proposal previews and one explicit schema denial."
+    },
+    "VacancyTest": {
+      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/VacancyTest.php",
+      "passed": 14,
+      "assertions": 344,
+      "scope": "Read-only capacity checks in 14 installed pairs including two lookup-only routes."
+    }
+  },
+  "routes": {
+    "C097": {
+      "stage": "schema-verified",
+      "tests": [
+        "ServiceProposalTest::testC097CleaningChecklistIsNotMeasuredLinen"
+      ],
+      "fixture": "ServiceProposalTest",
+      "source": {
+        "pack": "FL-062",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-062.json",
+        "archive_sha256": "27bebee99e8b3b2937d6f7f6d1ed6f4fa13750542259e92495a3358bdc83b116",
+        "backend_sha256": "a6eb45d51621ac6017e11a0477ff11ffc3b6eb9e2ce40c6440298295912a6d09"
+      },
+      "destination": {
+        "pack": "FL-065",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-065.json",
+        "archive_sha256": "5ea4146acaa1031948047320bf87fdecf26088b211d6c2a9a47fa735c6ebc3bc",
+        "backend_sha256": "679d2100a903871fc14d3b8a74a3545d3b9c9f443ed2d9df3a88a2c655b0007e"
+      }
+    },
+    "C099": {
+      "stage": "pack-tested",
+      "tests": [
+        "ServiceProposalTest::testC099SelectedSailingPreviewRespectsConfirmedSeats"
+      ],
+      "fixture": "ServiceProposalTest",
+      "source": {
+        "pack": "FL-064",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-064.json",
+        "archive_sha256": "5884357be0466ae4e289a5a6c28500673b40f6dab350c339cb1501d2eb712b01",
+        "backend_sha256": "a39ddcf614d9de3778a5a922ce9f59cd5e8505c2cfd29fc64ee616c803056acd"
+      },
+      "destination": {
+        "pack": "FL-066",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-066.json",
+        "archive_sha256": "d0a69df628ea05022267d60524ff9bbbcef73b7bd05d5c1da79d5acb70fe337a",
+        "backend_sha256": "fbcd497e355c13e3caf08f250f51b467cb669d84ce0c127b9f2109533e490bcb"
+      }
+    },
+    "C131": {
+      "stage": "pack-tested",
+      "tests": [
+        "ServiceProposalTest::testC131PrivateFittingStopsAtDateConflict"
+      ],
+      "fixture": "ServiceProposalTest",
+      "source": {
+        "pack": "FL-089",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-089.json",
+        "archive_sha256": "b30f030fa06e6b1e1aefd7c95cf2c5c7cde21284060d7a257ec76648417619aa",
+        "backend_sha256": "550275257dfe8313d078be62c7b8aab8f3adfcff409b992b821bbdcf7e2dd5f7"
+      },
+      "destination": {
+        "pack": "FL-081",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-081.json",
+        "archive_sha256": "c04a66c3795760ded020ef2ce71b9848af1f3506b9681060a0eb0c14e713d040",
+        "backend_sha256": "65f105716a8e36a3595bf0de2c49b9f9b44535dfe6538f55a5d5b3c8ca14113a"
+      }
+    },
+    "C161": {
+      "stage": "pack-tested",
+      "tests": [
+        "MiningWorkspaceTest::testC161C162TypedFactsAndOriginalPackRules",
+        "MiningWorkspaceTest::testRealDispatchLostAcknowledgementAndReversal",
+        "MiningWorkspaceTest::testVoidsCancelUnpostedTransfersWithoutInventingReturns"
+      ],
+      "fixture": "MiningWorkspaceTest",
+      "source": {
+        "pack": "FL-112",
+        "version": "1.0.1",
+        "schema": "docs/connections/schemas/pilot/FL-112.json",
+        "archive_sha256": "03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9",
+        "backend_sha256": "adbc25a656a5932b18a967da9936bb7c1f01f913a7870b9a02170dc7904fc195"
+      },
+      "destination": {
+        "pack": "FL-115",
+        "version": "1.0.1",
+        "schema": "docs/connections/schemas/pilot/FL-115.json",
+        "archive_sha256": "2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d",
+        "backend_sha256": "d6325ca478070f7cf54c8c85e4c7e7405d48ae5d758fdacbfa9c0158ed6ef363"
+      }
+    },
+    "C162": {
+      "stage": "pack-tested",
+      "tests": [
+        "MiningWorkspaceTest::testC161C162TypedFactsAndOriginalPackRules",
+        "MiningWorkspaceTest::testRealDispatchLostAcknowledgementAndReversal",
+        "MiningWorkspaceTest::testVoidsCancelUnpostedTransfersWithoutInventingReturns"
+      ],
+      "fixture": "MiningWorkspaceTest",
+      "source": {
+        "pack": "FL-112",
+        "version": "1.0.1",
+        "schema": "docs/connections/schemas/pilot/FL-112.json",
+        "archive_sha256": "03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9",
+        "backend_sha256": "adbc25a656a5932b18a967da9936bb7c1f01f913a7870b9a02170dc7904fc195"
+      },
+      "destination": {
+        "pack": "FL-115",
+        "version": "1.0.1",
+        "schema": "docs/connections/schemas/pilot/FL-115.json",
+        "archive_sha256": "2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d",
+        "backend_sha256": "d6325ca478070f7cf54c8c85e4c7e7405d48ae5d758fdacbfa9c0158ed6ef363"
+      }
+    },
+    "C163": {
+      "stage": "pack-tested",
+      "tests": [
+        "MiningSupplyTest::testC163IssuedDocketIsExactEvidenceOnce"
+      ],
+      "fixture": "MiningSupplyTest",
+      "source": {
+        "pack": "FL-112",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-112.json",
+        "archive_sha256": "3c666ac631c2fd8ea0c933d355319ab34f995ca7d0a1112b74c401616ef6f828",
+        "backend_sha256": "1385d95102dc0ddd855ba984137d165e236249163ef2469d090f4b3633988992"
+      },
+      "destination": {
+        "pack": "FL-119",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-119.json",
+        "archive_sha256": "a1f2350023c3faef1e4e73921ac4abe38b70a5bde11e5002bbfbeba31e99b37c",
+        "backend_sha256": "cae108370434990a6a2f1ab0c8b0e265cd138e16bb94d9b30b5b8c149eb9bca3"
+      }
+    },
+    "C164": {
+      "stage": "schema-verified",
+      "tests": [
+        "MiningSupplyTest::testC164NoPartsFromUnstructuredScope"
+      ],
+      "fixture": "MiningSupplyTest",
+      "source": {
+        "pack": "FL-113",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-113.json",
+        "archive_sha256": "2b939f0b67c6bd7658f77d0ca1b6f9caf0df2c75b15dd1da113f437c0954ee4d",
+        "backend_sha256": "3a1447bc6b26ea2709ef6ea2769f2e1ae85c1250cd3c49a5417edeed67f8e06c"
+      },
+      "destination": {
+        "pack": "FL-120",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-120.json",
+        "archive_sha256": "347e4a3713523ccfba68a3da3b2a9f370a4da4210cd9b641acfc5afa718c876c",
+        "backend_sha256": "9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9"
+      }
+    },
+    "C166": {
+      "stage": "pack-tested",
+      "tests": [
+        "MiningSupplyTest::testC166SurveyCannotRoundOrReuseApproval"
+      ],
+      "fixture": "MiningSupplyTest",
+      "source": {
+        "pack": "FL-115",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-115.json",
+        "archive_sha256": "f598cc6eadfc6ab41734d68b86f5f7db44c8f4cb6c8bf88676b435b9fec8c871",
+        "backend_sha256": "b3fa0dac3456358e932cf9f18d09dd399c29d0f53fb47205a2ea506b43e0c392"
+      },
+      "destination": {
+        "pack": "FL-119",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-119.json",
+        "archive_sha256": "a1f2350023c3faef1e4e73921ac4abe38b70a5bde11e5002bbfbeba31e99b37c",
+        "backend_sha256": "cae108370434990a6a2f1ab0c8b0e265cd138e16bb94d9b30b5b8c149eb9bca3"
+      }
+    },
+    "C168": {
+      "stage": "schema-verified",
+      "tests": [
+        "MiningSupplyTest::testC168NoEventPaymentFromShiftReview"
+      ],
+      "fixture": "MiningSupplyTest",
+      "source": {
+        "pack": "FL-117",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-117.json",
+        "archive_sha256": "b315dc4258c6aaa8a53b9ed51fa105c6516b40315a21c87b7765e4ccd6843818",
+        "backend_sha256": "b6235ff902df75b7322e8fc9380ac4cd0860fc026a80cff036aca05abac89201"
+      },
+      "destination": {
+        "pack": "FL-119",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-119.json",
+        "archive_sha256": "a1f2350023c3faef1e4e73921ac4abe38b70a5bde11e5002bbfbeba31e99b37c",
+        "backend_sha256": "cae108370434990a6a2f1ab0c8b0e265cd138e16bb94d9b30b5b8c149eb9bca3"
+      }
+    },
+    "C170": {
+      "stage": "pack-tested",
+      "tests": [
+        "MiningSupplyTest::testC170OnlyApprovedSubtotalForOpenJob"
+      ],
+      "fixture": "MiningSupplyTest",
+      "source": {
+        "pack": "FL-119",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-119.json",
+        "archive_sha256": "a1f2350023c3faef1e4e73921ac4abe38b70a5bde11e5002bbfbeba31e99b37c",
+        "backend_sha256": "cae108370434990a6a2f1ab0c8b0e265cd138e16bb94d9b30b5b8c149eb9bca3"
+      },
+      "destination": {
+        "pack": "FL-250",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-250.json",
+        "archive_sha256": "ee43c12f97c7e7e52e8bbaf6383d9d37503c5a03c3787eefa56339ddb74781f4",
+        "backend_sha256": "ae4689adbfe65c26f4145797c413d61381c369bad0fe9bdcc6726954631e0d05"
+      }
+    },
+    "C171": {
+      "stage": "pack-tested",
+      "tests": [
+        "MiningSupplyTest::testC171NoSecondPick"
+      ],
+      "fixture": "MiningSupplyTest",
+      "source": {
+        "pack": "FL-120",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-120.json",
+        "archive_sha256": "347e4a3713523ccfba68a3da3b2a9f370a4da4210cd9b641acfc5afa718c876c",
+        "backend_sha256": "9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9"
+      },
+      "destination": {
+        "pack": "FL-098",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-098.json",
+        "archive_sha256": "c6b0ea2f41a6f80bc7f692667b3f4f9f9ba7192774c5570928f7d4bf5d46f44a",
+        "backend_sha256": "2797525eb672ec6293325fbb294588470ab7d9a6d8bc036e0a5b3b94f7a79004"
+      }
+    },
+    "C183": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC183SharedBathIsRechecked"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-132",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-132.json",
+        "archive_sha256": "f921b7e059ff8013dc06edfdfa67b9a7b43924c7981e2e34b5ad7720df6d1d73",
+        "backend_sha256": "8f752eb6d3028f83f521d8a35f8b214edba52a588473472f492b8a5118152731"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C186": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC186CancelledTravelLineCannotCreateWindow"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-135",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-135.json",
+        "archive_sha256": "8fc4f0e0682f3b10520685d39aa73f830a124fa3f8c4166942c4f458562c9df2",
+        "backend_sha256": "d57df3a91cce98bfdeb8a7ccd483857eb28ad0f9da728497b14e912c608808aa"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C192": {
+      "stage": "pack-tested",
+      "tests": [
+        "ServiceProposalTest::testC192ClinicOnlyReleasesOneFreeSlot"
+      ],
+      "fixture": "ServiceProposalTest",
+      "source": {
+        "pack": "FL-141",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-141.json",
+        "archive_sha256": "e9d36283a539b7e4ff7bc9cbfbadfc39f176f82487b6b015f9bc0baf6d91fb8f",
+        "backend_sha256": "e6635ac4a89021b4b76b3dcc1a46a3387f31668ba44b80c861e258e2a44b8d09"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C201": {
+      "stage": "pack-tested",
+      "tests": [
+        "SpecialistRoutesTest::testC201AdministrativeDeadlineOnly"
+      ],
+      "fixture": "SpecialistRoutesTest",
+      "source": {
+        "pack": "FL-150",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-150.json",
+        "archive_sha256": "22d2ac2f662ab80c5d0b758c78e5a3cee999c5c1626c82422ecd5e27ee3a3c34",
+        "backend_sha256": "46a637711bafdba0d7afa87fc9b60cbf71fea107cb598d1dfb3ba621a32512e0"
+      },
+      "destination": {
+        "pack": "FL-241",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-241.json",
+        "archive_sha256": "c2191ff58987cab340936c1de8befdd21117da2097642d7bfba12f60e3cf8368",
+        "backend_sha256": "16f077e83ef9c8f23ea9ef232befbc00feea2050fb51cb26ccf8ac2d90a44735"
+      }
+    },
+    "C205": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC205NoCreditOrDeposit"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-154",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-154.json",
+        "archive_sha256": "07b6442c8b0c5e8f459f9dd7daaf14bef7293454709a3595ebd5ba2c607dff0f",
+        "backend_sha256": "4e3d38fe7d934e2fb8fe29f8d3bf2cfad08dcda3b773f355a3c65b9ad612a67c"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C206": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC206VoidedFittingNeedsApprovedSpan"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-155",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-155.json",
+        "archive_sha256": "15a757d9c587f87f45656cba55f0ecae874e182ce223504b0799e78eb712c24a",
+        "backend_sha256": "66493ccbde011f1b72dd73388171c3aee6a3bb4bf5a7deed02b626cb3061b576"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C208": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC208ReadOnlyVoucherWindow"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-157",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-157.json",
+        "archive_sha256": "9b264ada84728d811e5dcd5889d02eee6605bd35d17ef48c0359ac3992e8bd6e",
+        "backend_sha256": "f2ce8948a3502eedfd961d443920eb72aa002e84c009789c57b0874555d74872"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C225": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC225AvailableClassPlacesRecounted"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-174",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-174.json",
+        "archive_sha256": "66bfc1002150ea51fa199af3cf7fa33dc6db7bf981132321282f346b71ef67f3",
+        "backend_sha256": "d129837ec15e853b49c65c0eddb80cfbf0095ae16701f313100d23e6d1f28263"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C229": {
+      "stage": "pack-tested",
+      "tests": [
+        "SpecialistRoutesTest::testC229LeagueFixtureIsAReadOnlyReference"
+      ],
+      "fixture": "SpecialistRoutesTest",
+      "source": {
+        "pack": "FL-178",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-178.json",
+        "archive_sha256": "91876234ac8fd4b8fef4bf59beb898a2f39ed030f4485ecfa7723171465cb995",
+        "backend_sha256": "b87d653b60c5f5bf212e5a878558bcd180669b412ce1fc6a6cadbf839f223b9f"
+      },
+      "destination": {
+        "pack": "FL-171",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-171.json",
+        "archive_sha256": "ff3afda1b293e000cdd7b8f7354232f3c93d8a6c885dd01f9f34983ce4a56c98",
+        "backend_sha256": "05a76da1f374fb692573cd414b0205d622ea298dcc426584a1923c40b62197e7"
+      }
+    },
+    "C242": {
+      "stage": "pack-tested",
+      "tests": [
+        "SpecialistRoutesTest::testC242ReleasesOnlyFinalMealCounts"
+      ],
+      "fixture": "SpecialistRoutesTest",
+      "source": {
+        "pack": "FL-191",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-191.json",
+        "archive_sha256": "166983738d5fb0e025bc0642b2beb7b399173f383f2ea43a0f44ba6d56dd6715",
+        "backend_sha256": "eade61808505ba489f414b692c423c5b07abaa99a22a6dd5fa88cc16d11c2d2f"
+      },
+      "destination": {
+        "pack": "FL-078",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-078.json",
+        "archive_sha256": "994817783918e43a0ba83fa39d7b9236c6d2d5b32843b2bbf777399270f6f1ac",
+        "backend_sha256": "ab02b07a5a50f1c6f81a27a4490757c025040538aec286e044026ce58f07a066"
+      }
+    },
+    "C246": {
+      "stage": "pack-tested",
+      "tests": [
+        "ServiceProposalTest::testC246PublishedSessionNeedsOperationalRoom"
+      ],
+      "fixture": "ServiceProposalTest",
+      "source": {
+        "pack": "FL-195",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-195.json",
+        "archive_sha256": "1af63f779ea61889adaa765aae92179f67ee1a15c1254e5e91445cd4c35ba619",
+        "backend_sha256": "f622380b8327d4325c38f76a0d6f1731df60d15edc057b9c94c3e045de4ca2e8"
+      },
+      "destination": {
+        "pack": "FL-219",
+        "version": "1.1.0",
+        "schema": "docs/connections/schemas/FL-219.json",
+        "archive_sha256": "b5131ec06bec85543ee1af86ceccc6a81483af2c0a7d394c7d17d180c4ff6500",
+        "backend_sha256": "05e174a927d84d87453d1b13236c00ffe77f2af251b45fda0c43ac5f54a84708"
+      }
+    },
+    "C274": {
+      "stage": "pack-tested",
+      "tests": [
+        "SpecialistRoutesTest::testC274MatterRequiresPriorClearance"
+      ],
+      "fixture": "SpecialistRoutesTest",
+      "source": {
+        "pack": "FL-222",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-222.json",
+        "archive_sha256": "bab2fddd63bf267f9b68685f8f539aea0a09545c55e3753029f81bb0e11785c5",
+        "backend_sha256": "228e76c4bbe9710c2087382878d8c816d613a2bfd283799d34e815cd1fc274af"
+      },
+      "destination": {
+        "pack": "FL-241",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-241.json",
+        "archive_sha256": "c2191ff58987cab340936c1de8befdd21117da2097642d7bfba12f60e3cf8368",
+        "backend_sha256": "16f077e83ef9c8f23ea9ef232befbc00feea2050fb51cb26ccf8ac2d90a44735"
+      }
+    },
+    "C279": {
+      "stage": "pack-tested",
+      "tests": [
+        "SpecialistRoutesTest::testC279DecisionReferenceCannotGrantFileAccess"
+      ],
+      "fixture": "SpecialistRoutesTest",
+      "source": {
+        "pack": "FL-227",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-227.json",
+        "archive_sha256": "ea4e44431b34144e0c5df451cbac6914e5e08f34bb85affa34cfeb49bab03c65",
+        "backend_sha256": "e56567a75d1405352b89eb25a9fc85e6b0d97960dc034e6a315f64396f59eb8b"
+      },
+      "destination": {
+        "pack": "FL-241",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-241.json",
+        "archive_sha256": "c2191ff58987cab340936c1de8befdd21117da2097642d7bfba12f60e3cf8368",
+        "backend_sha256": "16f077e83ef9c8f23ea9ef232befbc00feea2050fb51cb26ccf8ac2d90a44735"
+      }
+    },
+    "C283": {
+      "stage": "pack-tested",
+      "tests": [
+        "SpecialistRoutesTest::testC283PlannedShiftDoesNotApproveHours"
+      ],
+      "fixture": "SpecialistRoutesTest",
+      "source": {
+        "pack": "FL-231",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-231.json",
+        "archive_sha256": "5e69d099f5b2f71f0c64831d222ade388bd1e5d03e495f8064bec4778598f860",
+        "backend_sha256": "602f0069b5a127a31c684b79e4d5d54dc6220c6d2cf9416892b8fa67a4bbf80b"
+      },
+      "destination": {
+        "pack": "FL-234",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-234.json",
+        "archive_sha256": "42259e42045783e6782063b59a5d4b520a2a33b2417edee273770114af252d05",
+        "backend_sha256": "efefd01e883522f4b36964de87356aace7947ffd93fba8731cfe6620dbcb92f0"
+      }
+    },
+    "C286": {
+      "stage": "pack-tested",
+      "tests": [
+        "ServiceProposalTest::testC286NoCostFromRosterOrRejectedEntry"
+      ],
+      "fixture": "ServiceProposalTest",
+      "source": {
+        "pack": "FL-234",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-234.json",
+        "archive_sha256": "42259e42045783e6782063b59a5d4b520a2a33b2417edee273770114af252d05",
+        "backend_sha256": "efefd01e883522f4b36964de87356aace7947ffd93fba8731cfe6620dbcb92f0"
+      },
+      "destination": {
+        "pack": "FL-250",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-250.json",
+        "archive_sha256": "ee43c12f97c7e7e52e8bbaf6383d9d37503c5a03c3787eefa56339ddb74781f4",
+        "backend_sha256": "ae4689adbfe65c26f4145797c413d61381c369bad0fe9bdcc6726954631e0d05"
+      }
+    },
+    "C292": {
+      "stage": "pack-tested",
+      "tests": [
+        "SpecialistRoutesTest::testC292OnlyPublishedUnavailability"
+      ],
+      "fixture": "SpecialistRoutesTest",
+      "source": {
+        "pack": "FL-240",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-240.json",
+        "archive_sha256": "2346896d21045527d3d760f5f5ab86eb2b800c2f49ad11c8b770c550ad91df8d",
+        "backend_sha256": "8918e4558ef364a9cb2e9d8cadad2adc2e49c0c1e17838a224e568473792e50c"
+      },
+      "destination": {
+        "pack": "FL-231",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-231.json",
+        "archive_sha256": "5e69d099f5b2f71f0c64831d222ade388bd1e5d03e495f8064bec4778598f860",
+        "backend_sha256": "602f0069b5a127a31c684b79e4d5d54dc6220c6d2cf9416892b8fa67a4bbf80b"
+      }
+    },
+    "C307": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC307CostumeFittingNotGarmentAvailability"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-004",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-004.json",
+        "archive_sha256": "72c11af782f129e154e2c46e8fa0f7ef2b964fcb64fdbdf9eaba7607a57d2376",
+        "backend_sha256": "31be24fcbed07a509e0ae343b97f381a0061b1fc7cf87168def3f586e898c4a5"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C314": {
+      "stage": "pack-tested",
+      "tests": [
+        "ServiceProposalTest::testC314ApprovedSelectionOnlyAndExactWholeUnits"
+      ],
+      "fixture": "ServiceProposalTest",
+      "source": {
+        "pack": "FL-021",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-021.json",
+        "archive_sha256": "472ff3154da103d88de1754178f011e160fd60a856684bee2afcf7cd6a378290",
+        "backend_sha256": "4569bc086553cedb76e43fa5802b41f222bfb15009fcc6d4a9d275cbad050238"
+      },
+      "destination": {
+        "pack": "FL-228",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-228.json",
+        "archive_sha256": "ef052bf95f86eb28c9602df1c3b1fc63e29f57334c08070f508baa01856f9a84",
+        "backend_sha256": "94d775943c072164e272eee20fa5aecf4291aaa3b41514cc6dd1f78731d1ddd5"
+      }
+    },
+    "C350": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC350CancelledTailoringSlot"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-081",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-081.json",
+        "archive_sha256": "c04a66c3795760ded020ef2ce71b9848af1f3506b9681060a0eb0c14e713d040",
+        "backend_sha256": "65f105716a8e36a3595bf0de2c49b9f9b44535dfe6538f55a5d5b3c8ca14113a"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C375": {
+      "stage": "pack-tested",
+      "tests": [
+        "MiningSupplyTest::testC375NoPackConversionOrPurchase"
+      ],
+      "fixture": "MiningSupplyTest",
+      "source": {
+        "pack": "FL-120",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-120.json",
+        "archive_sha256": "347e4a3713523ccfba68a3da3b2a9f370a4da4210cd9b641acfc5afa718c876c",
+        "backend_sha256": "9aa34897f147292a08fb1906a9a9f8c6d2a1c773347b9eb29c7923261668d1c9"
+      },
+      "destination": {
+        "pack": "FL-249",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-249.json",
+        "archive_sha256": "87039107cf2a24cf2acf1beeb5d5d0ae2b9914a88a97af68994656de3f67293a",
+        "backend_sha256": "a726616352e80df930dc989f8a1644458dbbe599ac9a4cc4a1ee865940ab5744"
+      }
+    },
+    "C384": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC384CohortRequiresWithdrawal"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-138",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-138.json",
+        "archive_sha256": "15fd3badb8fac442d423c97c04c1f965572a1f4a2e152b0fc6923634b885c3ba",
+        "backend_sha256": "8343e37fe0f385c3c993129abe1a3774636a3182f5a0049bc402412810b1caca"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C391": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC391ReleasedOccurrenceWithoutEquipment"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-149",
+        "version": "1.1.0",
+        "schema": "docs/connections/schemas/FL-149.json",
+        "archive_sha256": "d4d130d52645877a8e7d224cfa072d9724278a594ee6a0741ac8971962320cb6",
+        "backend_sha256": "9451584f09e087daeaafac39bbcda870d56c054da3c1ec550792b64c3ce651b5"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C392": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC392BarberQueueHasPriority"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-151",
+        "version": "1.1.1",
+        "schema": "docs/connections/schemas/FL-151.json",
+        "archive_sha256": "203eedfdb9893298e4c8999d1bc0820be9a3afac832b78aeb30e60e80b251d11",
+        "backend_sha256": "8f312bc56864d0e088763c0b03f7764822dfd8b262ecf8a4b7e0e0fcb036748f"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C399": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC399TravelBufferProtectsDrivingLesson"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-162",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-162.json",
+        "archive_sha256": "7e632ac1509c580f4c584ee071491b2cea729b289e2a86bc9d55d17dbdf7918f",
+        "backend_sha256": "bf46842d4e82ec3682634b349a2edd46af4f060c73d689fc51a4f6eee404f119"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C407": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC407ReleasedPlaceRequiresCompletedTransfer"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-174",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-174.json",
+        "archive_sha256": "66bfc1002150ea51fa199af3cf7fa33dc6db7bf981132321282f346b71ef67f3",
+        "backend_sha256": "d129837ec15e853b49c65c0eddb80cfbf0095ae16701f313100d23e6d1f28263"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    },
+    "C412": {
+      "stage": "pack-tested",
+      "tests": [
+        "VacancyTest::testC412AnonymousPickupWindow"
+      ],
+      "fixture": "VacancyTest",
+      "source": {
+        "pack": "FL-183",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-183.json",
+        "archive_sha256": "0f8100860d7f049c82df4537123384f01d2f200493e2797e5f33e77be3cc37cd",
+        "backend_sha256": "5bd18c88a22d22bf130d3dfd37f804308d9c8d8bb885e61aea6e5c25ec413dd8"
+      },
+      "destination": {
+        "pack": "FL-245",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-245.json",
+        "archive_sha256": "b0982e72c2df86b334a9e63f69de72649f6bb949c6b42eaa0fd1db278d91e7d3",
+        "backend_sha256": "9204064b9fe39d9fe6b5932d840a202c502c82aa216a4eba96959cd4ed5f9be7"
+      }
+    }
+  }
+}

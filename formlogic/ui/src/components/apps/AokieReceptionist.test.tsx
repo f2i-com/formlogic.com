@@ -91,6 +91,24 @@ describe('shared front desk state', () => {
     expect(api.composeApps).not.toHaveBeenCalled();
   });
 
+  it('rechecks permission after the user reviews sharing', async () => {
+    api.getAppForms.mockImplementation(async id => ({ data: { forms: id === source.id ? forms : [] } }));
+    await mount(0, 'fl-112-quarry-weighbridge-dockets');
+    await approveAccess();
+    api.getApps.mockResolvedValueOnce({ data: { apps: [{ ...source, canManage: false }] } });
+    await click('Share calls and appointments');
+    expect(document.body.textContent).toContain('Aokie access or forms changed');
+    expect(api.composeApps).not.toHaveBeenCalled();
+  });
+
+  it('refuses a reviewed brief if the shared forms have since been removed', async () => {
+    await review();
+    api.getAppForms.mockImplementation(async id => ({ data: { forms: id === source.id ? forms : [] } }));
+    await click('Save reviewed settings');
+    expect(document.body.textContent).toContain('Aokie access or forms changed');
+    expect(api.updateAppResponse).not.toHaveBeenCalled();
+  });
+
   it('keeps another business’s order desk out of a booking workspace', async () => {
     api.getAppForms.mockImplementation(async id => ({ data: { forms: id === source.id ? forms : [] } }));
     api.getAppResponses.mockResolvedValue(settings({ order_app_id: 'other' }));

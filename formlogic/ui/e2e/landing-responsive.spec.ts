@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('the app-only home uses the published app count and shows interactive call examples without saving data', async ({ page }) => {
+  await page.route('**/api/health', route => route.fulfill({ json: { status: 'ok', demoEnabled: false } }));
   const packs = [
     { slug: 'practice-room', itemType: 'softn_app', name: 'Practice Room' },
     { slug: 'food-orders', itemType: 'softn_app', name: 'Food Orders' },
@@ -30,6 +31,46 @@ test('the app-only home uses the published app count and shows interactive call 
   await sample.getByRole('button', { name: 'Reset' }).click();
   await expect(sample.getByRole('status')).toHaveText('Food Orders');
   expect(writes).toEqual([]);
+});
+
+test('workspace demo entry remains available on a SoftN-only site', async ({ page }) => {
+  let starts = 0;
+  const user = { id: 'demo', name: 'Demo', email: 'demo@example.test', isDemo: true };
+  const responses: Record<string, unknown> = {
+    '/api/health': { status: 'ok', demoEnabled: true },
+    '/api/packs/catalog': {
+      softnOnly: true, packs: [{ slug: 'food-orders', itemType: 'softn_app', name: 'Food Orders' }], total: 1,
+    },
+    '/api/forms': { forms: [], count: 0 },
+    '/api/apps': { apps: [], count: 0 },
+    '/api/dashboard/activity': { activity: {} },
+  };
+  await page.route('**/api/**', route => {
+    const path = new URL(route.request().url()).pathname;
+    if (path === '/api/demo/start' && route.request().method() === 'POST') {
+      starts++;
+      return route.fulfill({ json: { user } });
+    }
+    if (route.request().method() !== 'GET') return route.fulfill({ status: 405 });
+    if (path === '/api/auth/me') return starts
+      ? route.fulfill({ json: { user } }) : route.fulfill({ status: 401, json: { message: 'Sign in' } });
+    return route.fulfill({ json: responses[path] ?? { notices: [], installations: [] } });
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('#live-demo a[href="/packs/food-orders"]')).toBeVisible();
+  const demo = page.getByRole('link', { name: 'Try live demo', exact: true });
+  await expect(demo).toHaveAttribute('href', '/demo');
+  await expect(demo).toBeVisible();
+  await page.goto('/login');
+  await expect(demo).toHaveAttribute('href', '/demo');
+  expect(starts).toBe(0);
+  await demo.click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByText('Live demo', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Live demo', { exact: true })).toBeVisible();
+  expect(starts).toBe(1);
 });
 
 test('the landing demo link has a useful destination when the site has no live demos', async ({ page }) => {
@@ -95,6 +136,7 @@ test('a phone can page and search demos and open either side of a paired example
 });
 
 test('an unavailable demo offers the in-browser notebook', async ({ page }) => {
+  await page.route('**/api/health', route => route.fulfill({ json: { status: 'ok', demoEnabled: true } }));
   await page.route('**/api/demo/start', route => route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
   await page.goto('/');
   await page.getByRole('link', { name: 'Try live demo', exact: true }).first().click();

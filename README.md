@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-public_beta-7657F6?style=for-the-badge&labelColor=090F1D" alt="Public beta" />
-  <img src="https://img.shields.io/badge/marketplace-58+_apps_%26_packs-4CC7D8?style=for-the-badge&labelColor=090F1D" alt="58+ marketplace apps and packs" />
+  <img src="https://img.shields.io/badge/marketplace-SoftN_apps-4CC7D8?style=for-the-badge&labelColor=090F1D" alt="SoftN marketplace apps" />
   <img src="https://img.shields.io/badge/form_builder-24_field_types-C9FB68?style=for-the-badge&labelColor=090F1D" alt="24 form field types" />
   <img src="https://img.shields.io/badge/deploy-cloud_%7C_self--hosted-8268FF?style=for-the-badge&labelColor=090F1D" alt="Cloud or self-hosted" />
 </p>
@@ -259,7 +259,11 @@ FormLogic defaults to free access and bring-your-own AI. Your provider may charg
 
 ## Start from a working business app
 
-FormLogic ships **29 marketplace packs** backed by real forms, linked records, roles, dashboards, reports and populated demos. Several packs include more than one portal, producing **32 demo apps** in the no-signup gallery.
+<!-- catalogue:start -->
+The repository includes **29 SoftN app packs** and **29 form pack projects**. The form projects define **32 apps** across their portals. Some of these describe the same business workflow as a SoftN app. These counts exclude site-published projects, database listings and demo sessions.
+<!-- catalogue:end -->
+
+The hosted catalogue observed on 21 December 2026 listed 281 SoftN apps, including 252 tagged turnkey. Self-hosted sites choose which additional projects to publish. [Browse the current catalogue](https://formlogic.com/packs?type=softn_app) or [explore industries](https://formlogic.com/industries).
 
 | Trades & field service | Hospitality & food | Health, beauty & fitness |
 |---|---|---|
@@ -270,7 +274,7 @@ FormLogic ships **29 marketplace packs** backed by real forms, linked records, r
 | Inventory, retail-store and fleet operations | OHS/quality, construction and agriculture | Billing, repairs, HR, service, events, finance and Aokie |
 
 <details>
-<summary><strong>View all 29 marketplace packs</strong></summary>
+<summary><strong>Browse the bundled business pack families</strong></summary>
 
 | App | Category | What it runs |
 |---|---|---|

@@ -1,0 +1,227 @@
+[
+  {
+    "industry": "mining",
+    "outcome": "passed",
+    "hero": "fl-111-mine-shift-handover",
+    "apps": 7,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "rendered"
+  },
+  {
+    "industry": "construction",
+    "outcome": "passed",
+    "hero": "fl-021-builder-selections",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "rendered"
+  },
+  {
+    "industry": "hospitality",
+    "outcome": "passed",
+    "hero": "food-orders",
+    "apps": 6,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "rendered"
+  },
+  {
+    "industry": "automotive",
+    "outcome": "passed",
+    "hero": "fl-041-car-detailing-bookings",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "rendered"
+  },
+  {
+    "industry": "equipment-hire",
+    "outcome": "passed",
+    "hero": "fl-001-equipment-hire",
+    "apps": 3,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "trades",
+    "outcome": "passed",
+    "hero": "fl-011-pool-service-rounds",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "freight",
+    "outcome": "passed",
+    "hero": "fl-031-removalist-quotes",
+    "apps": 3,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "property",
+    "outcome": "passed",
+    "hero": "fl-051-self-storage-unit-management",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "travel",
+    "outcome": "passed",
+    "hero": "fl-061-caravan-park-reservations",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "retail",
+    "outcome": "passed",
+    "hero": "fl-081-clothing-alterations-orders",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "manufacturing",
+    "outcome": "passed",
+    "hero": "fl-091-factory-work-orders-routing",
+    "apps": 3,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "agriculture",
+    "outcome": "passed",
+    "hero": "fl-101-plant-nursery-propagation",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "environment",
+    "outcome": "passed",
+    "hero": "fl-121-commercial-waste-exceptions",
+    "apps": 3,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "animal-care",
+    "outcome": "passed",
+    "hero": "dog-walking",
+    "apps": 5,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "health",
+    "outcome": "passed",
+    "hero": "fl-141-allied-health-waitlist",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "personal-care",
+    "outcome": "passed",
+    "hero": "fl-151-barber-walk-in-queue",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "education",
+    "outcome": "passed",
+    "hero": "fl-161-dance-school-costumes",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "sport",
+    "outcome": "passed",
+    "hero": "fl-171-sports-team-fixtures",
+    "apps": 3,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "community",
+    "outcome": "passed",
+    "hero": "fl-181-club-membership-renewals",
+    "apps": 3,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "events",
+    "outcome": "passed",
+    "hero": "fl-191-wedding-seating-guests",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "creative",
+    "outcome": "passed",
+    "hero": "fl-201-printing-signage-proofs",
+    "apps": 3,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "technology",
+    "outcome": "passed",
+    "hero": "fl-211-it-support-retainers",
+    "apps": 3,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "professional-services",
+    "outcome": "passed",
+    "hero": "fl-221-bookkeeping-client-docs",
+    "apps": 3,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "staffing",
+    "outcome": "passed",
+    "hero": "fl-231-staff-rostering-swaps",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  },
+  {
+    "industry": "small-business",
+    "outcome": "passed",
+    "hero": "fl-241-client-document-portal",
+    "apps": 4,
+    "initialHtml": 200,
+    "detail": 200,
+    "preview": "not exercised"
+  }
+]

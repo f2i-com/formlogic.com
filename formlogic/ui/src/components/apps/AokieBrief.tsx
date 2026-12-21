@@ -8,11 +8,11 @@ import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 import { Textarea } from '../ui/Textarea';
 import { getMenu, hasCopiedMenu, menuInfo, removeCopiedMenu } from './foodMenu';
-import { suggestedBrief, type ReceptionistProfile } from './receptionistProfile';
+import { reviewMarker, suggestedBrief, type ReceptionistProfile } from './receptionistProfile';
 import { readSettings, type Saved } from './receptionistSettings';
 
-export function AokieBrief({ walkDeskId, profile, slug, settings, app, orders, foodOrders, connected, busy, setBusy }: {
-  app: App; walkDeskId?: string; orders?: string; foodOrders: boolean;
+export function AokieBrief({ recheck, walkDeskId, profile, slug, settings, app, orders, foodOrders, connected, busy, setBusy }: {
+  recheck: () => Promise<boolean>; app: App; walkDeskId?: string; orders?: string; foodOrders: boolean;
   profile: ReceptionistProfile; slug: string; settings: string; connected: boolean; busy: boolean; setBusy: (value: boolean) => void;
 }) {
   const [brief, setBrief] = useState(() => suggestedBrief(profile));
@@ -88,7 +88,12 @@ export function AokieBrief({ walkDeskId, profile, slug, settings, app, orders, f
       }
       if ((current?.instructions.startsWith('[FormLogic Appointments v1:') || brief.includes('[FormLogic Appointments v1:')) &&
           brief.trim() !== current?.instructions) throw new Error('Use Automatic appointments to change or turn off this schedule.');
+      if ((profile.mode === 'enquiry' || profile.mode === 'support') &&
+          (!brief.trim().startsWith(reviewMarker) || /\[FormLogic (?:Appointments|Dog Walking) v1:/.test(brief))) {
+        throw new Error('Keep the first line of the review brief and remove automatic booking instructions.');
+      }
       if (walkDeskId) await validateWalkBrief(brief, walkDeskId, app.id, app.slug, current?.route);
+      if (!await recheck()) return;
       const answers = { greeting: greeting.trim(), instructions: brief.trim(),
         ...(orders ? { order_app_id: target } : {}), ...(foodOrders ? { business_info: info } : {}) };
       const result = current

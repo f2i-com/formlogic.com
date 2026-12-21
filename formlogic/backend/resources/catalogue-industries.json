@@ -1,0 +1,583 @@
+{
+  "mining": {
+    "name": "Mining & quarrying",
+    "headline": "Pass the shift on with the right records",
+    "workflows": [
+      "Carry open actions to the next shift",
+      "Check outbound tonnes by truck",
+      "Compare movement totals with survey estimates"
+    ],
+    "listings": [
+      "fl-111-mine-shift-handover",
+      "fl-112-quarry-weighbridge-dockets",
+      "fl-115-ore-stockpile-reconciliation",
+      "fl-113-mining-component-rebuilds",
+      "fl-116-haul-road-maintenance",
+      "fl-117-heavy-equipment-standby",
+      "fl-114-drill-core-sample-register",
+      "fl-118-remote-work-camp-rooms",
+      "fl-119-contract-mining-claims",
+      "fl-120-industrial-shutdown-kitting"
+    ],
+    "category": "Mining, quarrying & heavy industry"
+  },
+  "construction": {
+    "name": "Construction",
+    "headline": "Keep site decisions and revisions together",
+    "workflows": [
+      "Record the client’s selections",
+      "Check the current drawing revision",
+      "Compare subcontractor tenders"
+    ],
+    "listings": [
+      "fl-021-builder-selections",
+      "fl-022-architectural-drawing-register",
+      "fl-023-subcontractor-tenders",
+      "sitepulse-site-diary-softn",
+      "fl-024-concrete-pour-bookings",
+      "fl-025-cabinetmaking-cut-lists",
+      "fl-026-flooring-roll-allocation",
+      "fl-027-roofing-quotes",
+      "fl-028-construction-handover",
+      "fl-029-survey-field-records",
+      "fl-030-progress-claims-retention"
+    ],
+    "category": "Building, design & construction"
+  },
+  "hospitality": {
+    "name": "Hospitality",
+    "headline": "Take an order from enquiry to pickup",
+    "workflows": [
+      "Review pickup orders",
+      "Schedule custom cakes",
+      "Plan wholesale bakery deliveries"
+    ],
+    "listings": [
+      "food-orders",
+      "fl-072-custom-cake-orders",
+      "fl-071-bakery-wholesale-orders",
+      "fl-073-coffee-roastery-batches",
+      "brewdesk-cafe-ops-softn",
+      "passmaster-restaurant-softn",
+      "catercraft-catering-softn",
+      "fl-074-meal-prep-subscriptions",
+      "fl-075-butcher-cut-sheets",
+      "fl-076-market-stall-sales",
+      "fl-077-csa-box-orders",
+      "fl-078-restaurant-set-menu-preorders",
+      "fl-079-food-truck-pitch-prep",
+      "fl-080-reusable-cup-deposit",
+      "grillstack-burger-ops-softn"
+    ],
+    "category": "Food production & hospitality"
+  },
+  "automotive": {
+    "name": "Automotive & marine",
+    "headline": "Organise bookings and workshop follow-up",
+    "workflows": [
+      "Book a detailing service",
+      "Track tyre storage",
+      "Follow up vehicle enquiries"
+    ],
+    "listings": [
+      "fl-041-car-detailing-bookings",
+      "fl-042-tyre-storage-changeovers",
+      "fl-043-vehicle-sales-enquiries",
+      "mechanic-workshop-softn",
+      "fl-044-panel-beating-estimates-parts",
+      "fl-045-windscreen-replacement",
+      "fl-046-caravan-service-accessories",
+      "fl-047-marina-berth-allocation",
+      "fl-048-boat-yard-haul-out",
+      "fl-049-vehicle-auction-intake",
+      "fl-050-motorcycle-group-ride"
+    ],
+    "category": "Automotive & marine services"
+  },
+  "equipment-hire": {
+    "name": "Equipment hire",
+    "headline": "Keep hire dates and returns in view",
+    "workflows": [
+      "Check equipment availability",
+      "Plan a party package",
+      "Reserve a camera kit"
+    ],
+    "listings": [
+      "fl-001-equipment-hire",
+      "fl-002-party-hire-packages",
+      "fl-003-camera-lens-rental",
+      "fl-004-costume-hire",
+      "fl-005-trailer-hire",
+      "fl-006-portable-toilet-hire",
+      "fl-007-scaffolding-hire",
+      "fl-008-community-toy-library",
+      "fl-009-portable-building-hire",
+      "fl-010-musical-instrument-rental"
+    ],
+    "category": "Equipment hire & lending"
+  },
+  "trades": {
+    "name": "Trades & home services",
+    "headline": "Plan a round of service visits",
+    "workflows": [
+      "Schedule a pool service",
+      "Organise mowing visits",
+      "Manage electrical jobs"
+    ],
+    "listings": [
+      "fl-011-pool-service-rounds",
+      "fl-012-lawn-mowing",
+      "fl-013-electrical-contractor",
+      "plumbing-field-service-softn",
+      "cleanshift-cleaning-softn",
+      "fl-014-pest-control-visits",
+      "fl-015-window-cleaning-quotes",
+      "fl-016-air-conditioning-service",
+      "fl-017-locksmith-key-register",
+      "fl-018-house-painting-estimates",
+      "fl-019-solar-panel-cleaning",
+      "fl-020-fence-installation-quotes"
+    ],
+    "category": "Trades & home services"
+  },
+  "freight": {
+    "name": "Freight & delivery",
+    "headline": "Keep collections and deliveries on track",
+    "workflows": [
+      "Quote a removal",
+      "Organise a skip collection",
+      "Review proof of delivery"
+    ],
+    "listings": [
+      "fl-031-removalist-quotes",
+      "fl-032-skip-bin-hire",
+      "fl-033-courier-dispatch-pod",
+      "fl-034-furniture-delivery-assembly",
+      "fl-035-freight-consolidation",
+      "fl-036-loading-dock-appointments",
+      "fl-037-pallet-crate-exchange",
+      "fl-038-mobile-storage-containers",
+      "fl-039-newspaper-delivery-rounds",
+      "fl-040-freight-damage-claims",
+      "fleetflow-fleet-softn"
+    ],
+    "category": "Removals, freight & delivery"
+  },
+  "property": {
+    "name": "Property & storage",
+    "headline": "Manage units and property inspections",
+    "workflows": [
+      "Track storage units",
+      "Follow up strata requests",
+      "Document a rental inspection"
+    ],
+    "listings": [
+      "fl-051-self-storage-unit-management",
+      "fl-052-strata-requests-committee",
+      "fl-053-rental-property-inspections",
+      "property-maintenance-softn",
+      "fl-054-physical-key-register",
+      "fl-055-coworking-desks-credits",
+      "fl-056-open-home-follow-up",
+      "fl-057-commercial-lease-milestones",
+      "fl-058-holiday-home-owner-statements",
+      "fl-059-parking-permits-visitor-bookings",
+      "fl-060-property-styling-staging"
+    ],
+    "category": "Property, strata & storage"
+  },
+  "travel": {
+    "name": "Travel & accommodation",
+    "headline": "Match visitors to places and departures",
+    "workflows": [
+      "Reserve a caravan site",
+      "Allocate a hostel bed",
+      "Plan a guided tour"
+    ],
+    "listings": [
+      "fl-061-caravan-park-reservations",
+      "fl-062-hostel-bed-allocation",
+      "fl-063-guided-tour-departures",
+      "stayready-short-stay-softn",
+      "fl-064-travel-agent-itinerary",
+      "fl-065-holiday-house-linen-exchange",
+      "fl-066-charter-boat-seat-sales",
+      "fl-067-group-retreat-planner",
+      "fl-068-hotel-lost-property",
+      "fl-069-visitor-centre-referrals",
+      "fl-070-luggage-storage-tickets"
+    ],
+    "category": "Accommodation, tourism & travel"
+  },
+  "retail": {
+    "name": "Retail & specialist shops",
+    "headline": "Manage orders from counter to collection",
+    "workflows": [
+      "Record clothing alterations",
+      "Track dry cleaning",
+      "Plan flower deliveries"
+    ],
+    "listings": [
+      "fl-081-clothing-alterations-orders",
+      "fl-082-laundry-dry-cleaning",
+      "fl-083-florist-orders-deliveries",
+      "counterflow-retail-ops-softn",
+      "fl-084-consignment-store-payouts",
+      "fl-085-bicycle-custom-builds",
+      "fl-086-jewellery-repairs-valuables",
+      "fl-087-bookshop-special-orders",
+      "fl-088-picture-framing-workshop",
+      "fl-089-bridal-boutique-fittings",
+      "fl-090-local-shop-layby"
+    ],
+    "category": "Retail & specialist shops"
+  },
+  "manufacturing": {
+    "name": "Manufacturing & supply",
+    "headline": "Plan work orders and material costs",
+    "workflows": [
+      "Route a factory job",
+      "Cost a bill of materials",
+      "Quote a fabrication job"
+    ],
+    "listings": [
+      "fl-091-factory-work-orders-routing",
+      "fl-092-bill-of-materials-costing",
+      "fl-093-metal-fabrication-quoting",
+      "fl-094-product-batch-traceability",
+      "fl-095-supplier-sample-spec-approval",
+      "fl-096-packaging-label-version-control",
+      "fl-097-machine-maintenance-spares",
+      "fl-098-warehouse-picking-replenishment",
+      "fl-099-wholesale-price-lists-portal",
+      "fl-100-factory-tooling-calibration",
+      "inventory-purchase-orders-softn"
+    ],
+    "category": "Manufacturing & supply"
+  },
+  "agriculture": {
+    "name": "Agriculture & horticulture",
+    "headline": "Track farm work by batch and location",
+    "workflows": [
+      "Record plant propagation",
+      "Trace a picking bin",
+      "Review agistment billing"
+    ],
+    "listings": [
+      "fl-101-plant-nursery-propagation",
+      "fl-102-orchard-picking-bin-traceability",
+      "fl-103-livestock-agistment-billing",
+      "agrilog-farm-softn",
+      "fl-104-farm-machinery-scheduling",
+      "fl-105-beekeeping-apiary-honey",
+      "fl-106-cut-flower-farm-orders",
+      "fl-107-farm-gate-egg-sales",
+      "fl-108-vineyard-harvest-winery",
+      "fl-109-irrigation-water-usage",
+      "fl-110-shearing-shed-bales"
+    ],
+    "category": "Agriculture & horticulture"
+  },
+  "environment": {
+    "name": "Waste & environment",
+    "headline": "Follow waste exceptions and recovered materials",
+    "workflows": [
+      "Resolve collection exceptions",
+      "Record scrap purchases",
+      "List reusable building materials"
+    ],
+    "listings": [
+      "fl-121-commercial-waste-exceptions",
+      "fl-122-scrap-metal-purchasing",
+      "fl-123-reusable-building-salvage",
+      "fl-124-community-compost-tracking",
+      "fl-125-environmental-sample-custody",
+      "fl-126-tree-inventory-arborist",
+      "fl-127-solar-installation-enquiries",
+      "fl-128-commercial-utility-meters",
+      "fl-129-habitat-restoration-monitoring",
+      "fl-130-appliance-reuse-donation"
+    ],
+    "category": "Waste, utilities & environment"
+  },
+  "animal-care": {
+    "name": "Animal care",
+    "headline": "Organise visits and animal care bookings",
+    "workflows": [
+      "Reserve kennel space",
+      "Record grooming preferences",
+      "Book a riding lesson"
+    ],
+    "listings": [
+      "dog-walking",
+      "fl-131-pet-boarding-kennel",
+      "fl-132-pet-grooming-styles",
+      "fl-133-horse-riding-lessons",
+      "pawroute-pet-care-softn",
+      "fl-134-animal-rescue-foster",
+      "fl-135-mobile-dog-wash-routes",
+      "fl-136-equestrian-stable-boarding",
+      "fl-137-pet-transport-handover",
+      "fl-138-dog-training-progress",
+      "fl-139-aquarium-maintenance-tanks",
+      "fl-140-livestock-show-judging"
+    ],
+    "category": "Animal care & equestrian services"
+  },
+  "health": {
+    "name": "Health & support administration",
+    "headline": "Organise appointments and equipment loans",
+    "workflows": [
+      "Manage a waiting list",
+      "Record mobility loans",
+      "Track dental lab cases"
+    ],
+    "listings": [
+      "fl-141-allied-health-waitlist",
+      "fl-142-mobility-equipment-loans",
+      "fl-143-dental-lab-case-tracking",
+      "clinic-appointment-intake-softn",
+      "fl-144-community-transport-bookings",
+      "fl-145-home-support-visits",
+      "fl-146-interpreter-health-bookings",
+      "fl-147-optical-frame-orders",
+      "fl-148-community-equipment-delivery",
+      "fl-149-practice-room-bookings",
+      "fl-150-medical-records-requests"
+    ],
+    "category": "Health & support service administration"
+  },
+  "personal-care": {
+    "name": "Beauty & personal care",
+    "headline": "Turn walk-ins and enquiries into a day plan",
+    "workflows": [
+      "Organise the barber queue",
+      "Quote a nail design",
+      "Schedule a wedding booking"
+    ],
+    "listings": [
+      "fl-151-barber-walk-in-queue",
+      "fl-152-nail-art-design-quotes",
+      "fl-153-mobile-wedding-beauty",
+      "salon-beauty-studio-softn",
+      "fl-154-tattoo-enquiries-deposits",
+      "fl-155-wig-hairpiece-orders",
+      "fl-156-personal-styling-wardrobe",
+      "fl-157-spa-packages-vouchers",
+      "fl-158-beauty-chair-rentals",
+      "fl-159-fashion-sample-loans",
+      "fl-160-made-to-measure-suits"
+    ],
+    "category": "Beauty, fashion & personal care"
+  },
+  "education": {
+    "name": "Education & training",
+    "headline": "Organise lessons and performances",
+    "workflows": [
+      "Allocate costumes",
+      "Track lesson packages",
+      "Plan a recital"
+    ],
+    "listings": [
+      "fl-161-dance-school-costumes",
+      "fl-162-driving-lesson-packages",
+      "fl-163-music-recital-planner",
+      "tutortrack-tutoring-softn",
+      "fl-164-workplace-competency-matrix",
+      "fl-165-school-excursion-bus",
+      "fl-166-exam-invigilation-seating",
+      "fl-167-apprenticeship-work-log",
+      "fl-168-school-uniform-orders",
+      "fl-169-short-course-waitlists",
+      "fl-170-school-resource-kits"
+    ],
+    "category": "Education & training"
+  },
+  "sport": {
+    "name": "Sport & recreation",
+    "headline": "Set up the next round of play",
+    "workflows": [
+      "Prepare team fixtures",
+      "Rotate tennis players",
+      "Set golf tee times"
+    ],
+    "listings": [
+      "fl-171-sports-team-fixtures",
+      "fl-172-tennis-social-rotation",
+      "fl-173-golf-competition-tee-sheets",
+      "fitstudio-coaching-softn",
+      "fl-174-swimming-school-progression",
+      "fl-175-martial-arts-grading",
+      "fl-176-community-race-timing",
+      "fl-177-indoor-climbing-routes",
+      "fl-178-bowling-league-standings",
+      "fl-179-fishing-club-catch-log",
+      "fl-180-sports-equipment-issue"
+    ],
+    "category": "Sport & recreation"
+  },
+  "community": {
+    "name": "Community organisations",
+    "headline": "Coordinate members and volunteers",
+    "workflows": [
+      "Track membership renewals",
+      "Fill volunteer shifts",
+      "Organise food parcels"
+    ],
+    "listings": [
+      "fl-181-club-membership-renewals",
+      "fl-182-volunteer-shift-coordination",
+      "fl-183-food-pantry-parcels",
+      "fl-184-community-grant-review",
+      "fl-185-committee-meetings-minutes",
+      "fl-186-community-garden-plots",
+      "fl-187-charity-donation-sorting",
+      "fl-188-community-hall-bookings",
+      "fl-189-fundraising-pledges-benefits",
+      "fl-190-community-radio-roster"
+    ],
+    "category": "Community organisations & membership"
+  },
+  "events": {
+    "name": "Events & entertainment",
+    "headline": "Plan guest lists and event bookings",
+    "workflows": [
+      "Arrange wedding seating",
+      "Allocate festival stalls",
+      "Manage music bookings"
+    ],
+    "listings": [
+      "fl-191-wedding-seating-guests",
+      "fl-192-festival-stallholders",
+      "fl-193-live-music-bookings",
+      "event-management-softn",
+      "fl-194-stage-crew-cues",
+      "fl-195-conference-programme",
+      "fl-196-party-entertainment",
+      "fl-197-photo-booth-hire",
+      "fl-198-exhibition-stand-orders",
+      "fl-199-independent-cinema-seats",
+      "fl-200-escape-room-sessions",
+      "venueops-venue-hire-softn"
+    ],
+    "category": "Events & entertainment"
+  },
+  "creative": {
+    "name": "Creative production",
+    "headline": "Manage briefs and approvals by job",
+    "workflows": [
+      "Approve signage proofs",
+      "Review photo selections",
+      "Track editing feedback"
+    ],
+    "listings": [
+      "fl-201-printing-signage-proofs",
+      "fl-202-photography-selections",
+      "fl-203-video-editing-review",
+      "fl-204-podcast-production",
+      "fl-205-design-agency-briefs",
+      "fl-206-art-gallery-consignments",
+      "fl-207-voiceover-script-pickups",
+      "fl-208-book-editing-manuscript",
+      "fl-209-advertising-insertion-orders",
+      "fl-210-recording-studio-mixes"
+    ],
+    "category": "Creative production & media"
+  },
+  "technology": {
+    "name": "IT & digital services",
+    "headline": "Keep client services and renewals current",
+    "workflows": [
+      "Track support retainers",
+      "Review hosting renewals",
+      "Gather website content"
+    ],
+    "listings": [
+      "fl-211-it-support-retainers",
+      "fl-212-domain-hosting-renewals",
+      "fl-213-website-content-portal",
+      "fl-214-software-licence-seats",
+      "fl-215-computer-deployment-handover",
+      "fl-216-uat-release-decisions",
+      "fl-217-data-import-reconciliation",
+      "fl-218-agency-maintenance-portal",
+      "fl-219-meeting-room-av-checks",
+      "fl-220-shared-inbox-response-review",
+      "repairbench-device-repair-softn"
+    ],
+    "category": "IT & digital services"
+  },
+  "professional-services": {
+    "name": "Professional services",
+    "headline": "Prepare a client file for review",
+    "workflows": [
+      "Request bookkeeping documents",
+      "Record an intake review",
+      "Track translation delivery"
+    ],
+    "listings": [
+      "fl-221-bookkeeping-client-docs",
+      "fl-222-legal-intake-conflict-review",
+      "fl-223-translation-bilingual-delivery",
+      "finance-os-au-softn",
+      "finance-os-us-softn",
+      "fl-224-consulting-scope-milestones",
+      "fl-225-insurance-claim-evidence",
+      "fl-226-research-interview-management",
+      "fl-227-brokerage-enquiry-access",
+      "fl-228-interior-furniture-procurement",
+      "fl-229-tender-response-coordination",
+      "fl-230-induction-mentoring-programmes"
+    ],
+    "category": "Professional & advisory services"
+  },
+  "staffing": {
+    "name": "Staffing & workplace operations",
+    "headline": "Organise rosters and shift coverage",
+    "workflows": [
+      "Review shift swaps",
+      "Manage casual placements",
+      "Track uniform entitlements"
+    ],
+    "listings": [
+      "fl-231-staff-rostering-swaps",
+      "fl-232-casual-labour-placements",
+      "fl-233-employee-uniform-entitlements",
+      "hr-people-softn",
+      "fl-234-timesheet-project-allocation",
+      "fl-235-new-starter-desk-access",
+      "fl-236-employee-departure-returns",
+      "fl-237-workplace-visitor-signin",
+      "fl-238-staff-suggestions-trials",
+      "fl-239-work-vehicle-pool",
+      "fl-240-employee-leave-planning",
+      "ohs-qms-softn"
+    ],
+    "category": "Staffing & workplace operations"
+  },
+  "small-business": {
+    "name": "Small business & customer service",
+    "headline": "Move client requests through the office",
+    "workflows": [
+      "Collect client files",
+      "Prepare quote options",
+      "Record business assets"
+    ],
+    "listings": [
+      "fl-241-client-document-portal",
+      "fl-242-online-quotes-options",
+      "fl-243-business-asset-register",
+      "customer-service-softn",
+      "aokie-receptionist-softn",
+      "fl-244-order-pickup-queue",
+      "fl-245-appointment-cancellation-waitlist",
+      "fl-246-service-contract-renewals",
+      "fl-247-customer-warranty-returns",
+      "fl-248-branch-opening-checklists",
+      "fl-249-supplier-reorder-comparison",
+      "fl-250-job-profitability-review",
+      "job-invoice-management-softn"
+    ],
+    "category": "Small business & customer service"
+  }
+}

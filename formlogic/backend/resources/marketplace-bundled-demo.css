@@ -1,0 +1,490 @@
+/* Shared by reviewed SoftN templates in previews and new installations.
+   Preserve each app's accent, status colours and masthead artwork.
+   Existing installations and print layouts retain their original styles. */
+@media screen {
+  html[data-fl-guest="bundled"] {
+    --t-page-x: clamp(18px, 2.2vw, 36px);
+    --t-rail-width: clamp(212px, 18vw, 248px);
+    --t-gap: 16px;
+    --t-card-shadow: 0 2px 4px rgb(15 23 42 / .035);
+    --t-card-shadow-hover: 0 5px 14px rgb(15 23 42 / .08);
+    --k-shadow-xs: 0 1px 2px rgb(15 23 42 / .045);
+    --guest-ink: color-mix(in srgb, var(--k-accent) 64%, var(--k-text));
+    --guest-line: color-mix(in srgb, var(--k-text) 13%, transparent);
+    --guest-focus: color-mix(in srgb, var(--k-accent) 76%, var(--k-text));
+    --guest-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    scroll-padding-block: 70px 20px;
+
+    & body {
+      font: 14px/1.48 var(--guest-font);
+      font-variant-numeric: tabular-nums;
+    }
+    & :focus-visible {
+      outline: 3px solid var(--guest-focus);
+      outline-offset: 2px;
+    }
+    & :is(.tk-rail, [class*="-masthead"]):not(.tk-settings-masthead) :focus-visible {
+      outline-color: currentColor;
+      outline-offset: 3px;
+    }
+    & :is(button, input, select, textarea) {
+      font-family: inherit;
+      font-variant-numeric: inherit;
+    }
+    & .tk-page {
+      padding-block-start: 12px;
+      margin-inline: auto;
+      animation: none;
+    }
+    & .tk-main {
+      background: color-mix(in srgb, var(--k-bg) 85%, var(--k-surface));
+    }
+    & .tk-rail {
+      gap: 8px;
+      padding: 18px 10px 14px;
+      background: linear-gradient(158deg, color-mix(in srgb, var(--t-rail) 84%, var(--k-accent)), var(--t-rail) 45%);
+    }
+    & .tk-brand {
+      align-items: center;
+      padding: 4px 9px 18px;
+      margin: 0;
+      gap: 12px;
+      border-color: rgb(255 255 255 / .14);
+    }
+    & .tk-brand__mark {
+      margin: 0;
+      border: 1px solid rgb(255 255 255 / .19);
+      box-shadow: none;
+    }
+    & .tk-brand__name {
+      font-size: 18px;
+      line-height: 1.18;
+      letter-spacing: -.015em;
+    }
+    & :is(.tk-brand__sub, .tk-user-chip__role, .tk-nav__group) {
+      color: color-mix(in srgb, var(--t-rail-muted) 70%, var(--t-rail-on));
+    }
+    & .tk-brand__sub { font-size: 12px; line-height: 1.42; }
+    & .tk-nav { gap: 4px; }
+    & .tk-nav__group { padding: 14px 12px 6px; font-size: 10.5px; letter-spacing: .12em; }
+    & .tk-nav__item {
+      padding: 8px 11px;
+      gap: 10px;
+      min-height: 42px;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.32;
+      border-radius: 8px;
+    }
+    & .tk-nav__item.is-on {
+      background: color-mix(in srgb, var(--k-accent) 35%, rgb(255 255 255 / .16));
+      box-shadow: inset 3px 0 color-mix(in srgb, var(--k-accent) 35%, white);
+      font-weight: 650;
+    }
+    & .tk-nav__count { min-width: 22px; line-height: 18px; font-size: 11px; box-shadow: none; }
+    & .tk-nav__count--alert { background: #bd2345; }
+    & .tk-rail__foot { padding-top: 8px; }
+    & .tk-user-chip { gap: 11px; padding: 10px; }
+    & .tk-topbar {
+      min-height: 54px;
+      background: var(--k-surface);
+      backdrop-filter: none;
+      border-color: var(--guest-line);
+    }
+    & .tk-topbar__actions { gap: 7px; }
+    & .tk-topbar__actions > :is(a, button) {
+      min-height: 34px;
+      border-radius: 8px;
+      box-shadow: none;
+    }
+    & .tk-topbar__actions > :is(a, button):not(.k-icon-btn) { font-size: 12.5px; }
+    & .tk-sample-bar {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+      background: none;
+      backdrop-filter: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      font-size: 12.5px;
+      font-weight: 450;
+    }
+    & .tk-sample-bar strong { color: var(--guest-ink); }
+    & .tk-sample-bar__btn {
+      margin-inline-start: auto;
+      min-height: 32px;
+      padding-inline: 10px;
+      font-size: 12px;
+      border-radius: 7px;
+      box-shadow: none;
+    }
+
+    /* All 29 packs namespace the same masthead pattern. Flatten its
+       presentation wrapper so the action group shares the heading row.
+       A 12-column grid keeps two, three and four metrics equally spaced. */
+    & :is([class$="-masthead"], [class*="-masthead "]):has(> [class*="-masthead__pods"]) {
+      container: preview-head / inline-size;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 15px 10px;
+      align-items: center;
+      padding: clamp(16px, 1.65vw, 26px);
+      margin-bottom: 16px;
+      border-radius: 15px;
+      box-shadow: 0 2px 5px rgb(15 23 42 / .08);
+    }
+    & [class*="-masthead__copy"] {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      min-width: 0;
+      gap: 5px;
+    }
+    & [class*="-masthead__copy"]:has(+ [class*="-masthead__pods"] > :not([class*="-pod"])) {
+      grid-column-end: 8;
+    }
+    & [class*="-masthead__copy"] [class$="-masthead__eyebrow"] {
+      width: fit-content;
+      max-width: 100%;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      border-radius: 0;
+      font-size: 10.5px;
+      font-weight: 650;
+      letter-spacing: .11em;
+      line-height: 1.45;
+      white-space: normal;
+      text-wrap: pretty;
+      box-shadow: none;
+    }
+    & [class*="-masthead__copy"] [class*="-masthead__title"] {
+      margin: 0;
+      font-size: clamp(24px, 3.6cqi, 34px);
+      font-weight: 700;
+      letter-spacing: -.022em;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+    & [class*="-masthead__copy"] [class*="-masthead__meta"] {
+      font-size: 13px;
+      font-weight: 450;
+      line-height: 1.4;
+      row-gap: 3px;
+      color: rgb(255 255 255 / .84);
+    }
+    & [class*="-masthead__pods"] {
+      display: contents;
+      --guest-span: 3;
+    }
+    & [class*="-masthead__pods"]:not(:has(> [class*="-pod"]:nth-child(4))) { --guest-span: 4; }
+    & [class*="-masthead__pods"]:not(:has(> [class*="-pod"]:nth-child(3))) { --guest-span: 6; }
+    & [class*="-masthead__pods"] > :not([class*="-pod"]) {
+      grid-column: 8 / -1;
+      grid-row: 1;
+      justify-self: end;
+      justify-content: flex-end;
+      align-self: center;
+      gap: 8px;
+      max-width: 100%;
+      min-width: 0;
+    }
+    & [class*="-masthead__pods"] .k-btn {
+      min-height: 40px;
+      padding: 9px 14px;
+      justify-content: center;
+      font: 650 13.5px/1.3 var(--guest-font);
+      white-space: normal;
+      text-align: center;
+      border-radius: 9px;
+      box-shadow: 0 2px 3px rgb(0 0 0 / .08);
+    }
+    & [class*="-masthead__pods"] > [class*="-pod"] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-column: span var(--guest-span);
+      align-self: stretch;
+      justify-content: start;
+      justify-items: start;
+      align-content: center;
+      min-width: 0;
+      max-width: 100%;
+      padding: 11px clamp(10px, 1.5cqi, 18px);
+      border-radius: 10px;
+      box-shadow: none;
+      backdrop-filter: none;
+      text-align: start;
+      line-height: 1.3;
+      row-gap: 3px;
+    }
+    & [class*="-masthead__pods"] > :is(a, button)[class*="-pod"]:hover {
+      border-color: rgb(255 255 255 / .55);
+      box-shadow: none;
+      transform: none;
+    }
+    & [class*="-masthead__pods"] > [class*="-pod"] :is([class*="-pod__lbl"], [class*="-pod__val"], [class*="-pod__sub"]) {
+      max-width: 100%;
+      min-width: 0;
+      margin: 0;
+      white-space: normal;
+      overflow: visible;
+      text-wrap: pretty;
+    }
+    & [class*="-masthead__pods"] [class*="-pod__lbl"] {
+      display: flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 650;
+      letter-spacing: .055em;
+    }
+    & [class*="-masthead__pods"] [class*="-pod__val"] {
+      display: block;
+      font: 680 clamp(17px, 2.4cqi, 24px)/1.18 var(--guest-font);
+      letter-spacing: -.025em;
+      font-variant-numeric: tabular-nums;
+    }
+    & [class*="-masthead__pods"] [class*="-pod__sub"] {
+      display: block;
+      font-size: 12px;
+      font-weight: 450;
+    }
+    & [class*="-masthead__pods"] > [class*="-pod"]:has(.tk-ring) {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      column-gap: 10px;
+    }
+    & [class*="-masthead__pods"] .tk-ring { flex: none; }
+    & [class*="-masthead__pods"] .tk-ring + * { min-width: 0; display: grid; row-gap: 3px; }
+    & .ev-progress-strip { grid-column: 1 / -1; }
+
+    /* Controls, data surfaces and focus targets shared by the turnkey kit. */
+    & .k-btn { border-radius: 8px; font-weight: 600; }
+    & :is(.k-btn, .tk-card, .tk-row, .tk-metric, .tk-ticket):hover { transform: none; }
+    & .k-btn--primary { box-shadow: 0 1px 2px rgb(0 0 0 / .1); }
+    & .k-btn--sm { min-height: 33px; font-size: 12.5px; }
+    & :is(.tk-search, .tk-topbar__search) { border-radius: 9px; min-height: 38px; }
+    & .tk-sheet { border-radius: 12px; }
+    & .tk-sheet__title { font-size: 16px; letter-spacing: -.012em; }
+    & .tk-row__meta { font-size: 12.5px; line-height: 1.45; }
+    & .tk-segmented {
+      background: color-mix(in srgb, var(--k-surface-2) 73%, var(--k-bg));
+      border-radius: 10px;
+      border-color: var(--guest-line);
+      gap: 2px;
+    }
+    & .tk-segmented .tk-pill {
+      min-height: 31px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 550;
+      line-height: 1.35;
+      border-radius: 7px;
+      color: var(--k-muted);
+    }
+    & .tk-segmented .tk-pill.is-on {
+      font-weight: 650;
+      background: var(--k-surface);
+      color: var(--guest-ink);
+      box-shadow: 0 1px 3px rgb(15 23 42 / .12);
+    }
+    & .tk-table th { font-size: 11.5px; letter-spacing: .045em; }
+    & .tk-table td { font-size: 13px; }
+    & .tk-table-wrap { overscroll-behavior-x: contain; }
+    & .tk-tag { font-size: 11.5px; letter-spacing: normal; }
+    & .tk-sheet__actions { flex-wrap: wrap; }
+
+    /* The chair book combines two date controls, view tabs and a second
+       filter strip. Let the date and actions align without fixed widths. */
+    & .sl-masthead__title, & .sl-chair__name {
+      font-family: Georgia, Cambria, var(--k-font-display);
+    }
+    & .sl-daybar__row > input[type="date"] { min-width: 0; color-scheme: light; }
+    & .sl-chair { border-radius: 13px; }
+    & .sl-chair__head {
+      margin: 0;
+      border: 0;
+      border-bottom: 1px solid var(--guest-line);
+      border-radius: 0;
+      padding: 14px;
+      background: color-mix(in srgb, var(--k-accent-soft) 64%, var(--k-surface));
+    }
+    & .sl-chair__rev { background: transparent; border: 0; padding: 0; border-radius: 0; flex-wrap: wrap; }
+    & .sl-chair__role { font-size: 12.5px; font-weight: 500; }
+    & .sl-chair__rev-meta { font-size: 12px; }
+    & .sl-appt-card { border-radius: 9px; padding: 13px; }
+    & .sl-rebook-pill { min-height: 31px; min-width: 42px; border-radius: 7px; }
+    & .sl-mini-formula { font-size: 12.5px; background: var(--sl-blush); }
+    & .sl-rail-card__head { background: var(--k-surface); padding-block: 14px; }
+    & .sl-rail-card__title { font-size: 11.5px; letter-spacing: .07em; }
+    & .sl-rail-item__name { font-size: 14px; }
+    & .sl-rail-item__sub { font-size: 12.5px; }
+  }
+}
+
+@media screen and (max-width: 920px) {
+  html[data-fl-guest="bundled"] {
+    --t-page-x: clamp(12px, 2.5vw, 20px);
+    scroll-padding-block-end: calc(74px + env(safe-area-inset-bottom, 0px));
+    & .tk-rail { padding-block-end: calc(18px + env(safe-area-inset-bottom, 0px)); }
+    & .tk-topbar { min-height: 50px; padding-left: 55px; }
+    & .tk-topbar__brand { font-size: 16.5px; line-height: 1.15; white-space: normal; }
+    & .tk-nav-trigger { width: 39px; height: 39px; top: 6px; }
+    & .tk-tabbar { padding-top: 4px; }
+    & .tk-tabbar__item { border-radius: 9px; font-size: 11px; }
+    & .tk-page { padding-top: 7px; }
+    & .tk-sample-bar { margin-bottom: 7px; }
+    & .tk-main :is([class$="-masthead"], [class*="-masthead "]):has(> [class*="-masthead__pods"]) {
+      padding: 14px;
+      gap: 12px 8px;
+      margin-bottom: 12px;
+    }
+  }
+}
+
+@media screen {
+  @container preview-head (width < 650px) {
+    html[data-fl-guest="bundled"] {
+      & [class*="-masthead__copy"]:has(+ [class*="-masthead__pods"] > :not([class*="-pod"])) {
+        grid-column-end: -1;
+      }
+      & [class*="-masthead__pods"] > :not([class*="-pod"]) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: stretch;
+        justify-content: center;
+      }
+      & [class*="-masthead__pods"] .k-btn { flex: 1 1 auto; min-height: 38px; padding: 8px 10px; }
+      & [class*="-masthead__pods"] > [class*="-pod"] {
+        grid-column: span 6;
+        padding: 8px 10px;
+        row-gap: 2px;
+        border-radius: 8px;
+      }
+      & [class*="-masthead__pods"] > [class*="-pod"]:has(.tk-ring) { column-gap: 7px; }
+      & [class*="-masthead__pods"] .tk-ring { width: 38px; height: 38px; }
+      & [class*="-masthead__pods"] .tk-ring__val { font-size: 10.5px; }
+      & [class*="-masthead__pods"] > [class*="-pod"]:nth-child(odd):not(:has(~ [class*="-pod"])) {
+        grid-column: 1 / -1;
+      }
+      & [class*="-masthead__pods"] [class*="-pod__lbl"] { font-size: 10px; letter-spacing: .03em; }
+      & [class*="-masthead__pods"] [class*="-pod__val"] { font-size: 17px; }
+      & [class*="-masthead__pods"] [class*="-pod__sub"] { font-size: 11.5px; }
+    }
+  }
+}
+
+@media screen and (max-width: 640px) {
+  html[data-fl-guest="bundled"] {
+    & .tk-sample-bar {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      font-size: 12px;
+      gap: 6px;
+      line-height: 1.35;
+    }
+    & .tk-sample-bar__btn { font-size: 11.5px; padding-inline: 7px; flex-shrink: 0; min-height: 34px; }
+    & .tk-topbar__actions > :is(a, button):not(.k-icon-btn) { font-size: 11.5px; }
+    & :is(input, select, textarea):not([type="button"],[type="submit"],[type="checkbox"],[type="radio"]) { font-size: 16px; }
+    & .tk-toolbar, & .tk-btn-row { row-gap: 8px; }
+    & .tk-main :is(.tk-segmented, .tk-pills) {
+      border-radius: 10px;
+      row-gap: 4px;
+    }
+    & .tk-main .tk-segmented .tk-pill {
+      flex: 1 1 auto;
+      padding: 5px 7px;
+      min-height: 34px;
+      white-space: normal;
+      text-align: center;
+    }
+    & .tk-segmented:has(> :nth-child(5)) .tk-pill { flex-basis: 28%; }
+    & .tk-segmented:has(> :nth-child(4):last-child) .tk-pill { flex-basis: 40%; }
+    & .tk-segmented:has(> :nth-child(5)), & .tk-segmented:has(> :nth-child(4):last-child) {
+      text-wrap: balance;
+    }
+    & .sl-daybar__row { gap: 7px; }
+    & .sl-daybar__row > .k-btn { min-width: 36px; min-height: 38px; padding-inline: 8px; }
+    & .sl-daybar__row > input { flex: 1 1 117px; }
+    & .sl-daybar__row > strong { flex: 1 0 auto; }
+    & .sl-daybar__row:first-child .tk-segmented { width: auto; flex: 1 1 162px; }
+    & .tk-main :is([class$="-masthead"], [class*="-masthead "]):has(> [class*="-masthead__pods"]) {
+      gap: 10px 7px;
+      padding: 12px;
+      border-radius: 12px;
+    }
+    & [class*="-masthead__copy"] [class*="-masthead__meta"] { font-size: 12.5px; }
+    & .tk-nav__item { min-height: 44px; }
+    /* Pair short fields in booking sheets. Longer selectors and free text
+       retain the full width of the sheet. */
+    & .k-dialog__body > .k-form {
+      gap: 11px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    & .k-dialog__body .k-form__row:has(> :first-child input[type="number"]):has(> :nth-child(2):last-child input[type="number"]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .k-dialog__body .k-form__actions {
+      flex-flow: row wrap;
+      border-top: 1px solid var(--guest-line);
+      padding-top: 12px;
+    }
+    & .k-dialog__body .k-form__actions .k-btn {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      min-height: 42px;
+      white-space: normal;
+    }
+    @media (min-width: 374px) {
+      & .k-dialog__body .k-form__row:has(> :first-child input[type="date"]):has(> :nth-child(2):last-child input[type="time"]) {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 400px) {
+  html[data-fl-guest="bundled"] {
+    & .tk-topbar__brand { font-size: 15px; }
+    & .tk-topbar__actions { gap: 4px; }
+    & [class*="-masthead__pods"] > [class*="-pod"] { padding: 8px; }
+    & [class*="-masthead__pods"] > [class*="-pod"]:has(.tk-ring) {
+      column-gap: 5px;
+      padding-inline: 7px;
+    }
+    & [class*="-masthead__pods"] .tk-ring { width: 33px; height: 33px; }
+    & [class*="-masthead__pods"] .tk-ring__val { font-size: 10px; }
+    & [class*="-masthead__pods"] [class*="-pod__val"] { font-size: 16px; }
+    & :is(.sl-daybar, .sl-chair__body) { padding: 9px; }
+  }
+}
+
+/* The original packs supply a paper-coloured working area and their own
+   status, chart and form colours. In dark viewers tint the navigation with
+   the pack's rail palette and keep data on its native surface. */
+@media screen and (prefers-color-scheme: dark) {
+  html[data-fl-guest="bundled"] {
+    & .tk-tabbar {
+      background: var(--t-rail);
+      border-color: rgb(255 255 255 / .16);
+      box-shadow: 0 -3px 14px rgb(0 0 0 / .14);
+    }
+    & .tk-tabbar__item { color: var(--t-rail-text); }
+    & .tk-tabbar__item.is-on { color: var(--t-rail-on); background: var(--t-rail-active); }
+    & .tk-tabbar__item:focus-visible { outline-color: var(--t-rail-on); }
+    & .tk-rail { background: var(--t-rail); }
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  html[data-fl-guest="bundled"] :is(.tk-pulse-dot, .tk-rail, .tk-nav-scrim, .tk-nav-close) {
+    animation: none;
+    transition: none;
+  }
+}

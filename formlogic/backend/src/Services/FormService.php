@@ -1026,6 +1026,11 @@ class FormService
         return $updatedForm;
     }
 
+    public function packJournal(string $lock, NativeAppService $native, HostedAppService $hosting): PackInstallJournal
+    {
+        return new PackInstallJournal($this->mysql, $lock, $this->sqlite, $native, $hosting);
+    }
+
     /**
      * Delete a form — a durable cross-store saga (audit FL-DATA-001).
      *

@@ -8,6 +8,7 @@ use FormLogic\Helpers\AppUrl;
 use FormLogic\Services\AppDomainService;
 use FormLogic\Services\AppLookService;
 use FormLogic\Services\AppService;
+use FormLogic\Services\IndustryDirectory;
 use FormLogic\Services\SoftnSeoService;
 use FormLogic\Support\DeploymentLayout;
 use InvalidArgumentException;
@@ -179,6 +180,30 @@ final class AppLookController
             ->withHeader('X-Content-Type-Options', 'nosniff');
     }
 
+    /** The same reviewed inventory supplies the SPA, initial HTML and sitemap. */
+    public function industries(Request $request, Response $response, ?string $slug, bool $json): Response
+    {
+        $base = AppUrl::configuredBase();
+        $platform = $this->domains->isPlatformHost($request->getUri()->getHost());
+        if (!$json && $base !== null && !$platform) return $this->notFound($response);
+        $directory = IndustryDirectory::browse($slug);
+        if ($directory === null) {
+            $response = $response->withHeader('X-Robots-Tag', 'noindex');
+            if ($json) return $this->notFound($response);
+            $response->getBody()->write('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                . '<title>Industry guide unavailable | FormLogic</title></head><body>'
+                . '<main><h1>Industry guide unavailable</h1><a href="/industries">Browse industries</a></main></body></html>');
+            return $response->withStatus(404)->withHeader('Content-Type', 'text/html; charset=utf-8')->withHeader('Cache-Control', 'no-store');
+        }
+        if ($json) {
+            $response->getBody()->write(json_encode($directory, JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR));
+            return $response->withHeader('Content-Type', 'application/json')->withHeader('Cache-Control', 'no-store');
+        }
+        $seo = IndustryDirectory::seo($directory, $base, $platform && $request->getUri()->getQuery() === '');
+        return $this->sitePage($response, null, $seo, true);
+    }
+
     /** GET /sitemap.xml (custom domain) and GET /app/{slug}/sitemap.xml (platform host). */
     public function sitemap(Request $request, Response $response, array $args): Response
     {
@@ -193,7 +218,16 @@ final class AppLookController
         try {
             if ($slug === null) {
                 if ($host === '' || $this->domains->isThisSiteHost($host)) {
-                    $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n</urlset>\n";
+                    $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
+                    $base = AppUrl::configuredBase();
+                    $groups = IndustryDirectory::browse(null)['groups'] ?? [];
+                    if ($groups && $base !== null) {
+                        foreach (['', ...array_column($groups, 'slug')] as $id) {
+                            $url = $base . '/industries' . ($id === '' ? '' : '/' . $id);
+                            $xml .= '<url><loc>' . htmlspecialchars($url, ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</loc></url>\n";
+                        }
+                    }
+                    $xml .= "</urlset>\n";
                     $response->getBody()->write($xml);
                     return $response
                         ->withHeader('Content-Type', 'application/xml; charset=utf-8')
@@ -323,7 +357,7 @@ final class AppLookController
      * @param array{name: string, description: string, themeColor: ?string}|null $head
      * @param array{indexable: bool, robots: string, title: string, description: string, canonicalUrl: string, ogImage: ?string, themeColor: ?string, jsonLd: ?string, snapshotHtml: string, pagePath: string}|null $seoPage
      */
-    private function sitePage(Response $response, ?array $head = null, ?array $seoPage = null): Response
+    private function sitePage(Response $response, ?array $head = null, ?array $seoPage = null, bool $industry = false): Response
     {
         $html = false;
         // A proxied API can have a different DOCUMENT_ROOT from its frontend.
@@ -338,6 +372,17 @@ final class AppLookController
             $html = self::withAppHead($html, $head);
         }
         if ($seoPage !== null) {
+            if ($industry) {
+                // Keep the ordinary site's manifest and icons. Replace default sharing
+                // tags instead of appending conflicting titles or duplicate images.
+                $title = htmlspecialchars($seoPage['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $description = htmlspecialchars($seoPage['description'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $html = preg_replace('~<title>[^<]*</title>|<meta (?:property|name)="(?:description|og:(?:title|description|image(?::width|:height)?)|twitter:(?:title|description|image))"[^>]*>~i', '', $html) ?? $html;
+                $tags = '<title>' . $title . '</title><meta property="og:title" content="' . $title . '">'
+                    . '<meta name="twitter:title" content="' . $title . '"><meta name="description" content="' . $description . '">'
+                    . '<meta property="og:description" content="' . $description . '"><meta name="twitter:description" content="' . $description . '">';
+                $html = str_replace('</head>', $tags . '</head>', $html);
+            }
             $html = self::withSeoEnvelope($html, $seoPage);
         }
         $response->getBody()->write($html);

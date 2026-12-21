@@ -1,0 +1,54 @@
+/* The two local apps share paper and ink colours and custom illustrations. */
+.food, .walking {
+  --paper: #fffefa;
+  --line: #d6ddd5;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.walking {
+  --mint: #dcefe0;
+  --pine: #10533f;
+  background: radial-gradient(ellipse at 8% 0%, #e1efdd, transparent 520px), #f6f5ed;
+}
+.food {
+  --forest: #124c40;
+  --dim: #4d625b;
+  background: radial-gradient(ellipse at 8% 0%, #f9e7cf, transparent 570px), #f8f6ef;
+}
+:is(.food,.walking) h1 { font-size: clamp(1.78rem, 3.4vw, 2.35rem); letter-spacing: -.04em }
+:is(.food,.walking) h2 { font-size: clamp(1.38rem, 2.65vw, 1.85rem) }
+:is(.food,.walking) h3 { letter-spacing: -.022em }
+.walking .panel, .food .card {
+  min-width: 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px #153a2e05, 0 8px 24px #153a2e08;
+}
+.walking .dog { filter: drop-shadow(0 2px 1px #173c3217) }
+.walking .week { border-radius: 16px }
+.walking .day { border-radius: 12px; min-width: 0 }
+.walking .walk, .food .ticket {
+  min-width: 0;
+  border-radius: 15px;
+  box-shadow: 0 1px 2px #163a340a, 0 4px 12px #163a3408;
+}
+.food .lane { border-radius: 18px; min-width: 0 }
+.food .laneTitle { letter-spacing: -.01em }
+.food .ticket .total { letter-spacing: -.025em }
+.food .ticket .notes { line-height: 1.55 }
+.food .ticket .name, .walking .walk h3 { line-height: 1.35 }
+:is(.food, .walking) button.primary { box-shadow: inset 0 1px #ffffff21, 0 2px 4px #153a2e19 }
+:is(.food,.walking) :is(button,select,input,textarea):focus-visible {
+  outline: 3px solid #a4430d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+@media (max-width: 640px) {
+  .food .shell, .walking .page { padding: 16px 12px 32px }
+  .food .card, .walking .panel { border-radius: 15px }
+  .walking button { min-height: 44px }
+  :is(.food, .walking) :is(input,textarea,select) { min-width: 0; max-width: 100%; font-size: 16px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walking button, .food button { transition: border-color .16s, background-color .16s, box-shadow .16s }
+}

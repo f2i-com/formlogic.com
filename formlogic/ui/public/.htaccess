@@ -186,7 +186,7 @@ Options -Indexes
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
   RewriteCond %{DOCUMENT_ROOT}/api/public/index.php -f
   RewriteCond %{DOCUMENT_ROOT}/api/.env -f
-  RewriteRule ^(robots\.txt|sitemap\.xml|app/[^/]+/sitemap\.xml)$ api/public/index.php [QSA,L]
+  RewriteRule ^(robots\.txt|sitemap\.xml|app/[^/]+/sitemap\.xml|industries(?:/.*)?)$ api/public/index.php [QSA,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
   RewriteCond %{REQUEST_FILENAME} !-f

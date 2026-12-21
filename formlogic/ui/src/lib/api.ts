@@ -1175,6 +1175,15 @@ class ApiClient {
     return this._isAuthenticated;
   }
 
+  async pilotEvent(event: import('./pilotMetrics').PilotEvent) {
+    return this.request('/pilot/count', { method: 'POST', body: JSON.stringify({ event }) });
+  }
+
+  async workspace<T>(appId: string, data?: Record<string, unknown>) {
+    return this.request<T>('/apps/' + encodeURIComponent(appId) + '/workspace', data
+      ? { method: 'POST', body: JSON.stringify(data) } : {});
+  }
+
   private async request<T>(
     endpoint: string,
     options: RequestInit = {},
@@ -1198,6 +1207,10 @@ class ApiClient {
     // Include CSRF token on state-changing credentialed requests
     const method = (options.method || 'GET').toUpperCase();
     const requestCredentials = options.credentials ?? 'include';
+    // Private previews still need the viewer's cookies. A rejected guest token or companion
+    // request belongs to the sandbox and cannot expire the host account.
+    const sandboxRequest = !!headers['X-Demo-Sandbox-Token'] || /^\/packs\/catalog\/[^/?#]+\/demo\//.test(endpoint);
+    const ownsSession = requestCredentials !== 'omit' && !sandboxRequest;
     if (requestCredentials !== 'omit' && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
       const csrfToken = this.getCsrfToken();
       if (csrfToken) {
@@ -1219,7 +1232,7 @@ class ApiClient {
         data = await response.json();
       } catch {
         if (!response.ok) {
-          if (response.status === 401 && requestCredentials !== 'omit') {
+          if (response.status === 401 && ownsSession) {
             this.handleUnauthorized(generation);
           }
           return { error: `Server error (${response.status})`, status: response.status };
@@ -1228,7 +1241,7 @@ class ApiClient {
       }
 
       if (!response.ok) {
-        if (response.status === 401 && requestCredentials !== 'omit') {
+        if (response.status === 401 && ownsSession) {
           this.handleUnauthorized(generation);
         }
         const d = data as Record<string, unknown>;
@@ -1237,7 +1250,7 @@ class ApiClient {
         }
         // Reading can wait with the server. A page that gave up here showed a signed-in person a
         // 404, and stayed on it after the update had finished. A write is left to the person.
-        if (d?.code === MIGRATION_IN_PROGRESS && method === 'GET' && migrationWaits < MIGRATION_WAITS) {
+        if (!sandboxRequest && d?.code === MIGRATION_IN_PROGRESS && method === 'GET' && migrationWaits < MIGRATION_WAITS) {
           const seconds = Number(response.headers?.get?.('Retry-After')) || 5;
           await new Promise((done) => setTimeout(done, seconds * 1000));
           return this.request<T>(endpoint, options, confirmedAgain, migrationWaits + 1);
@@ -1255,6 +1268,8 @@ class ApiClient {
 
       return { data };
     } catch (error) {
+      // Network errors can contain the full request URL, including an ephemeral guest token.
+      if (sandboxRequest) return { error: 'Sandbox network error', transportFailure: true };
       logRequestFailure(error);
       return { error: error instanceof Error ? error.message : 'Network error', transportFailure: true };
     }
@@ -2184,7 +2199,7 @@ class ApiClient {
   }
 
   // Health check
-  async healthCheck(): Promise<ApiResponse<{ status: string; timestamp: string; plans?: PlatformPlans; betaMode?: boolean; /** E2EE Private Forms beta flag (plan D9); absent on servers that predate it. */ privateForms?: boolean; emailConfigured?: boolean; supportEmail?: string; maintenanceMode?: boolean; maintenanceMessage?: string | null }>> {
+  async healthCheck(): Promise<ApiResponse<{ status: string; timestamp: string; plans?: PlatformPlans; betaMode?: boolean; demoEnabled?: boolean; /** E2EE Private Forms beta flag (plan D9); absent on servers that predate it. */ privateForms?: boolean; emailConfigured?: boolean; supportEmail?: string; maintenanceMode?: boolean; maintenanceMessage?: string | null }>> {
     return this.request('/health');
   }
 
@@ -5283,10 +5298,11 @@ class ApiClient {
   }
 
   // Pack Marketplace
-  async browsePacks(params?: { search?: string; category?: string; tag?: string; itemType?: string; pricing?: string; compatibleWith?: string; sort?: string; page?: number; limit?: number }): Promise<ApiResponse<PackCatalogBrowseResult>> {
+  async browsePacks(params?: { search?: string; industry?: string; category?: string; tag?: string; itemType?: string; pricing?: string; compatibleWith?: string; sort?: string; page?: number; limit?: number }): Promise<ApiResponse<PackCatalogBrowseResult>> {
     const qs = new URLSearchParams();
     if (params?.search) qs.set('search', params.search);
     if (params?.category) qs.set('category', params.category);
+    if (params?.industry) qs.set('industry', params.industry);
     if (params?.tag) qs.set('tag', params.tag);
     if (params?.itemType) qs.set('itemType', params.itemType);
     if (params?.pricing) qs.set('pricing', params.pricing);
@@ -5298,8 +5314,12 @@ class ApiClient {
     return this.request(`/packs/catalog${q ? `?${q}` : ''}`);
   }
 
-  async getPackFacets(): Promise<ApiResponse<PackFacets>> {
-    return this.request('/packs/catalog/facets');
+  async industries(slug?: string): Promise<ApiResponse<IndustryDirectory>> {
+    return this.request(slug ? '/industries/' + encodeURIComponent(slug) : '/industries');
+  }
+
+  async getPackFacets(itemType?: string): Promise<ApiResponse<PackFacets>> {
+    return this.request('/packs/catalog/facets' + (itemType ? '?itemType=' + encodeURIComponent(itemType) : ''));
   }
 
   async getPackDetail(slug: string): Promise<ApiResponse<{ pack: CatalogPack & { versions: PackVersionInfo[]; formTitles?: string[]; appNames?: string[]; compatiblePlugins?: CatalogPack[] } }>> {
@@ -5475,19 +5495,33 @@ class ApiClient {
     });
   }
 
+  private async previewRequest<T>(endpoint: string, timeoutMs: number, options: RequestInit = {}): Promise<ApiResponse<T>> {
+    if (typeof AbortSignal.timeout === 'function') {
+      return this.request<T>(endpoint, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+    }
+    // Older browsers and embedded webviews may support abortable fetch without timeout().
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await this.request<T>(endpoint, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async startMarketplaceDemo(slug: string): Promise<ApiResponse<MarketplaceDemoSession>> {
-    return this.request(`/packs/catalog/${seg(slug)}/demo/session`, { method: 'POST' });
+    return this.previewRequest(`/packs/catalog/${seg(slug)}/demo/session`, 60_000, { method: 'POST' });
   }
 
   async resetMarketplaceDemo(slug: string, token: string): Promise<ApiResponse<{ reset: boolean; expiresAt: string }>> {
-    return this.request(`/packs/catalog/${seg(slug)}/demo/reset`, {
+    return this.previewRequest(`/packs/catalog/${seg(slug)}/demo/reset`, 25_000, {
       method: 'POST',
       body: JSON.stringify({ token }),
     });
   }
 
   async getMarketplaceDemoTables(slug: string, token: string): Promise<ApiResponse<MarketplaceDemoTablesResult>> {
-    return this.request(`/packs/catalog/${seg(slug)}/demo/tables?token=${encodeURIComponent(token)}`);
+    return this.previewRequest(`/packs/catalog/${seg(slug)}/demo/tables?token=${encodeURIComponent(token)}`, 15_000);
   }
 
   async createMarketplaceDemoRecord(
@@ -5534,10 +5568,21 @@ class ApiClient {
     });
   }
 
+  async getSoftnInstallOptions(slug: string): Promise<ApiResponse<{
+    revision: string;
+    hasInstallation: boolean;
+    instances: Array<{ id: string; name: string; version: string; kind: 'softn' | 'reports' }>;
+    targets: Array<{ id: string; name: string; reason: string | null }>;
+  }>> {
+    return this.request(`/packs/catalog/${seg(slug)}/install-options`);
+  }
+
   async installMarketplaceItem(slug: string, options?: {
     appName?: string;
     name?: string;
     mode?: 'bundle' | 'softn_only' | 'link_forms';
+    revision?: string;
+    copyId?: string;
     targetAppId?: string;
     attachToAppId?: string;
     shareDatabase?: boolean;
@@ -7003,9 +7048,26 @@ interface AppDatabaseState {
   synced?: Array<{ formId: string; title: string; table: string; columnsAdded: number; rowsMigrated: number }>;
 }
 
+export interface IndustryOverview {
+  slug: string;
+  name: string;
+  headline: string;
+  count: number;
+}
+export interface IndustryDirectory {
+  groups: IndustryOverview[];
+  selected: (Omit<IndustryOverview, 'count'> & { workflows: string[]; apps: CatalogPack[] }) | null;
+}
+
 interface CatalogPack {
+  industry?: {slug: string; name: string};
+  task?: {summary: string; outputs: string[]; setup: string; roles: string};
+  origin?: 'bundled' | 'published' | 'development';
+  readiness?: 'bundled' | 'legacy' | 'ready' | 'unverified';
+  receptionistMode?: 'booking' | 'order' | 'enquiry' | 'support' | null;
   folderSource?: boolean;
   bundledSoftnPack?: boolean;
+  installation?: { runtime: string; modes: ('bundle' | 'softn_only' | 'link_forms')[]; revision: string } | null;
   companionPackSlug?: string | null;
   companionSoftnSlug?: string | null;
   tables?: string[];
@@ -7079,6 +7141,7 @@ interface PackVersionInfo {
 }
 
 interface PackCatalogBrowseResult {
+  order?: string;
   softnOnly?: boolean;
   packs: CatalogPack[];
   total: number;
@@ -7093,6 +7156,7 @@ interface PackFacet {
 }
 
 interface PackFacets {
+  industries?: Array<PackFacet & { slug: string }>;
   categories: PackFacet[];
   tags: PackFacet[];
 }
@@ -7600,6 +7664,8 @@ export function resolveFileUrl(url?: string | null): string {
 
 interface MarketplaceDemoSession {
   token: string;
+  frameSignal?: 1;
+  seedStatus?: 'ready' | 'unsupported' | 'empty' | 'failed' | 'partial' | 'unknown';
   expiresAt: string;
   renderMode: 'dom_ssr' | 'sandbox_web';
   hasBackend: boolean;

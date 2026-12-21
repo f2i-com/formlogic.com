@@ -1,0 +1,810 @@
+{
+  "C214": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "First scheduled slot of a locked recital",
+    "predicate": "Exactly one non-cancelled opening slot with positive duration and an active work.",
+    "paths": {
+      "recital_ref": "recitals.id",
+      "slot_ref": "performances.id",
+      "start_at": "recitals.recital_date+recitals.start_time"
+    },
+    "transforms": "Use two private aliases and the zoned recital opening. A duet is one slot.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Draft production spanning the recital date.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "Cancelling the slot denies release.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No stage_ref. FL-163 stores venue text without a canonical stage. Later slots lack authoritative start clocks. No performers or cues."
+  },
+  "C241": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Scheduled broadcast of an active show",
+    "predicate": "Active studio and show. Same-day slot clocks and elapsed duration must agree.",
+    "paths": {
+      "show_ref": "shows.id",
+      "slot_ref": "slots.id",
+      "air_at": "slots.broadcast_date+slots.start_time",
+      "duration_min": "slots.duration_mins"
+    },
+    "transforms": "Alias the selected show and slot. Read the actual broadcast clock and minutes, excluding presenter data.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Active podcast series with the same approved show code.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "The one-hour broadcast projects 60 minutes. Cancelling the selected slot invalidates it.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No presenter, series owner, recording or sponsor copy. No changes to an existing episode."
+  },
+  "C243": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "One allocated powered pitch",
+    "predicate": "Approved applicant and exactly one active allocation link to the selected pitch. Verified compliance and sufficient power with no service gap.",
+    "paths": {
+      "pitch_ref": "allocations.start_pitch_id",
+      "exhibitor_ref": "allocations.applicant_id",
+      "service_code": "local.services.service_code",
+      "start_at": "events.bump_in_date+allocations.bump_in_slot"
+    },
+    "transforms": "Scoped references and an explicit HH:mm bump-in clock only. Resolve service code locally.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Approved active power service.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "Releasing the allocation blocks display.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "Single-pitch power service only. Text ranges are not interpreted. No stand, exhibitor or supplier order is created."
+  },
+  "C244": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Confirmed show at an active venue",
+    "predicate": "Require confirmed status and strict ordering of doors and set on the same date.",
+    "paths": {
+      "show_ref": "shows.id",
+      "venue_ref": "shows.venue_id",
+      "doors_at": "shows.show_date+shows.doors_time",
+      "start_at": "shows.show_date+shows.set_time"
+    },
+    "transforms": "Separate venue and show references. Map both clocks with the approved zone.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Draft production whose date range includes the show.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "Set before doors is refused.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No competing hold, artist, fee or issue-sheet changes. Overnight sets need a day offset."
+  },
+  "C247": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Confirmed entertainment booking with a reserved prop",
+    "predicate": "Single reserved prop with a verified onsite interval including setup and packdown. Require exact prop and kit code match.",
+    "paths": {
+      "booking_ref": "bookings.id",
+      "kit_ref": "local.kits.id",
+      "start_at": "prop_allocations.party_date+prop_allocations.onsite_start_min",
+      "end_at": "prop_allocations.party_date+prop_allocations.onsite_end_min"
+    },
+    "transforms": "Validate minute bounds and convert to the approved local clock. Keep the kit mapping with the receiver.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Active mapped hire kit.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "Releasing the prop invalidates the preview.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No shared component availability guarantee or hold. Travel feasibility, availability and confirmation remain native actions."
+  },
+  "C248": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "read": "Single unpacked equipment requirement",
+    "predicate": "Confirmed or ready event and active booth. Bound item code and unit, ordered event minutes, clocks matching bump-in and packdown.",
+    "paths": {
+      "event_ref": "events.id",
+      "equipment_ref": "equipment.id",
+      "start_at": "events.event_date+events.bump_in_time",
+      "end_at": "events.event_date+events.packdown_time"
+    },
+    "transforms": "Scoped event and equipment references with the complete requested occupancy window.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Matching active equipment SKU and unit.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "An already packed item is refused.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "One requested unit only. No asset checkout, reservation, guaranteed stock or release."
+  },
+  "C252": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Queued print ticket",
+    "predicate": "Current approved proof and signed revision. Check job, client, proof, approval, released checksum, quantity, dimensions, bleed and revision. Exclude revoked or newer revisions.",
+    "paths": {
+      "ticket_ref": "tickets.id",
+      "proof_ref": "proofs.id",
+      "revision_ref": "revisions.id",
+      "quantity": "tickets.quantity",
+      "unit": "tickets.unit_label"
+    },
+    "transforms": "Expose only scoped references and exact whole units. Verify ledger authorization and exact unit match.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Active factory product with the approved unit.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "120 units survive. A new current revision or changed unit blocks review.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "Review only. No production order or inventory posting. The print app remains the authority for proof approval."
+  },
+  "C253": {
+    "stage": "schema-verified",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "No licensed print projection",
+    "predicate": "Refuse an otherwise approved selection even with a private grant.",
+    "paths": {
+      "selection_ref": "Withheld. selections.id establishes selection only",
+      "release_ref": "Unavailable. No print licence on selections",
+      "print_size": "Unavailable. previews.width_px and height_px do not identify a print size",
+      "quantity": "Unavailable. No print quantity on selections",
+      "unit": "Unavailable. No approved print unit"
+    },
+    "transforms": "No conversion of an extra-image approval into a release or print right.",
+    "command": "No projection. Explicit refusal only.",
+    "destination": "Draft print job stays unchanged.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "A locked selection approved as an extra still fails with print_licence_required.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "FL-202 selections have no release_ref or print licence. Pixel dimensions cannot establish print_size. No authorized quantity or unit."
+  },
+  "C254": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Sound task on a cut under review",
+    "predicate": "Match selected external audio marker to the task on both original cut and timestamp. Require a live project, open marker and unresolved task.",
+    "paths": {
+      "cut_ref": "tasks.source_cut_id",
+      "marker_ref": "markers.id",
+      "line_ref": "local.lines.id",
+      "due_at": "tasks.due_date+approved_clock"
+    },
+    "transforms": "Keep the destination script line local. Bind the clock decision to the due date.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Recorded or approved line in a script under review, approved or awaiting pickups, without an open or recorded pickup on this line.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "The native trigger rejects moving the marker. Resolving it blocks the preview.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "The date has no time. Requires separate owner approval of the exact clock. No script, timecode or comments transferred."
+  },
+  "C255": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "read": "Active podcast segment",
+    "predicate": "Segment on a live pre-production episode of an active show. Require unpublished episode and whole positive minutes.",
+    "paths": {
+      "episode_ref": "segments.episode_id",
+      "segment_ref": "segments.id",
+      "duration_min": "segments.duration_secs/60",
+      "due_at": "episodes.record_date+approved_clock"
+    },
+    "transforms": "Private aliases and exact recording minutes. Restrict the owner-approved deadline to the selected recording day.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Active studio room.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "360 seconds project as six minutes. 361 seconds cannot be rounded.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "Recording day alone cannot establish a due instant. Requires an approved clock. No studio availability assurance or booking."
+  },
+  "C256": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Approved digital deliverable",
+    "predicate": "Approved brief and deliverable for an active client. The selected site and brief must have the same due date.",
+    "paths": {
+      "deliverable_ref": "deliverables.id",
+      "site_ref": "local.sites.id",
+      "revision_ref": "deliverables.id+deliverables.version",
+      "due_at": "briefs.due_date+approved_clock"
+    },
+    "transforms": "Scope the revision to the current approved deliverable row version. Require an explicit due clock.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Site actively collecting content.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "A deliverable back in review is excluded.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No independent file revision in FL-205. Reference identifies the approved record version only. No copy, URL, assets or publication."
+  },
+  "C257": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Active design brief",
+    "predicate": "Design in progress and active client. The deadline must be within both the brief and receiving project dates.",
+    "paths": {
+      "brief_ref": "briefs.id",
+      "project_ref": "local.projects.id",
+      "due_date": "briefs.due_date"
+    },
+    "transforms": "Keep the approved project mapping local and preserve the date without converting to midnight.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Active editing project.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "Cancelling the brief invalidates the preview.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No creative text or client data. Requires a mapped project. No automatic creation of a project."
+  },
+  "C258": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Available consigned work in an exhibition",
+    "predicate": "Available live placement and work. Active artist, positive dimensions, consignment spanning planned or open exhibition.",
+    "paths": {
+      "work_ref": "works.id",
+      "frame_type": "local.profiles.profile_code",
+      "width_qty": "works.width_mm",
+      "height_qty": "works.height_mm",
+      "unit": "works.width_mm[basis:mm]"
+    },
+    "transforms": "Require exact integer dimensions and millimetres. Use a separately approved local profile for frame_type.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Active frame profile.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "A 300 by 400 mm work disappears from the preview after sale.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No mount or frame dimension calculation, price, quote or sale. The framing app owns those calculations."
+  },
+  "C260": {
+    "stage": "schema-verified",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "No approved edition projection",
+    "predicate": "A current delivered chapter with proofread signoff still lacks edition authority.",
+    "paths": {
+      "book_ref": "Withheld. deliveries.book_id identifies only the manuscript",
+      "edition_ref": "Unavailable. No approved edition on chapter deliveries",
+      "proof_ref": "Unavailable. The chapter proofread pass grants no print authorization",
+      "quantity": "Unavailable. deliveries.word_count is unrelated to print quantity",
+      "unit": "Unavailable. No approved print unit"
+    },
+    "transforms": "No inference from the chapter version or number of words.",
+    "command": "No projection. Explicit refusal only.",
+    "destination": "Draft print job stays unchanged.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "Delivered chapter fails with edition_authority_required.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "FL-208 deliveries describe chapter files. There is no approved print edition, proof-run authorization, quantity or unit."
+  },
+  "C261": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Submitted advertisement artwork",
+    "predicate": "Confirmed order, open issue, active position and advertiser. Check submitted revision, matching slot geometry, dimensions and deadline.",
+    "paths": {
+      "artwork_ref": "artwork.id",
+      "position_ref": "orders.position_id",
+      "revision_ref": "artwork.id+artwork.revision_no",
+      "due_at": "orders.artwork_due_date+approved_clock"
+    },
+    "transforms": "Issue a scoped reference to the exact submitted revision. Require a clock decision on the artwork due date.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Draft print job for an active client, equal dimensions and no live ticket.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "A failed preflight withdraws the preview.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "Clock must be supplied separately. No page allocation, file transfer, proof approval or print authorization."
+  },
+  "C262": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.1.0",
+      "destination": "1.0.0"
+    },
+    "read": "Dispatched approved studio mix",
+    "predicate": "Finalized and dispatched manifest excluding raw sessions. Require matching track, deliverable type, approved version and checksum on the manifest item, mix and external decision.",
+    "paths": {
+      "mix_ref": "mixes.id",
+      "episode_ref": "local.episodes.id",
+      "version_ref": "mixes.id+mixes.version_no",
+      "released_at": "deliveries.dispatched_at"
+    },
+    "transforms": "Private mix and version aliases. Use the actual UTC dispatch instant and a local episode mapping.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Unpublished podcast episode in editing under an active show.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "A radio edit cannot be substituted for a full master. A finalized but undispatched delivery is excluded.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No audio files, links, recipient or internal notes. Does not publish an episode."
+  },
+  "C344": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Approved cake design revision",
+    "predicate": "The active design, latest revision, order signoff and active approval must refer to the same version. Exclude superseded or invalidated approvals.",
+    "paths": {
+      "design_ref": "designs.id",
+      "revision_ref": "revisions.id"
+    },
+    "transforms": "Expose only scoped design and approved revision references.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Draft print job for an active client without a live ticket.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "Invalidating the approval blocks the preview.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No print quantity or unit. Servings cannot be used as topper quantity. Design signoff alone does not authorize printing."
+  },
+  "C418": {
+    "stage": "schema-verified",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "No cleared poster projection",
+    "predicate": "A confirmed show alone cannot supply a print release.",
+    "paths": {
+      "show_ref": "Withheld. shows.id identifies the booking only",
+      "artwork_ref": "Unavailable. No approved artwork on shows",
+      "quantity": "Unavailable. Ticket count cannot establish poster quantity",
+      "unit": "Unavailable. No approved poster unit"
+    },
+    "transforms": "No inference of poster rights from a booking.",
+    "command": "No projection. Explicit refusal only.",
+    "destination": "Draft print job stays unchanged.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "Confirmed show fails with artwork_release_required.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "FL-193 shows have no cleared artwork reference, print quantity or print unit. A separate approved artwork authority is needed."
+  },
+  "C419": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Confirmed speaker slot on a published session",
+    "predicate": "Require confirmed active appearance and active speaker, room and track. Reject overlapping assignments for this speaker on any track.",
+    "paths": {
+      "session_ref": "appearances.session_id",
+      "room_ref": "sessions.room_id",
+      "start_at": "sessions.session_date+sessions.start_time",
+      "end_at": "sessions.session_date+sessions.end_time"
+    },
+    "transforms": "Only session and room aliases plus the published time window. Check both minute fields against the wall clocks.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Draft production covering the session date.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "Removing the appearance blocks the call preview.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No speaker name, contact, access code, session title or changes to schedules or issued sheets."
+  },
+  "C421": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Approved booth layout and proof",
+    "predicate": "Current recorded approval, ready event, active layout and approved exact revision. Artwork references and revision numbers must agree.",
+    "paths": {
+      "layout_ref": "proofs.layout_id",
+      "revision_ref": "proofs.id"
+    },
+    "transforms": "Only the layout and approved revision references. Verify matching dimensions locally.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Draft print job of the same dimensions for an active client without a live ticket.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "The native trigger rejects changing the approved revision. Cancelling the event blocks the preview.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No quantity or unit in the approval. The destination job count cannot stand in for an authorized print run."
+  },
+  "C424": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Approved edit in a locked gallery",
+    "predicate": "Active matching selection and visible preview. A paid extra must be explicitly approved.",
+    "paths": {
+      "project_ref": "local.projects.id",
+      "selection_ref": "edits.selection_id"
+    },
+    "transforms": "Expose an alias for the reviewed selection. Keep the destination project mapping local.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Active video project.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "Moving an approved extra back to pending approval blocks access.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No authoritative edit due_at. Selection deadlines are unrelated. No image, licence or permission to reuse or publish media."
+  },
+  "C428": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "read": "Single open pickup for a script",
+    "predicate": "Script and line require a pickup. Verify the exact current line number and revision and a nonempty pickup due date.",
+    "paths": {
+      "script_ref": "pickups.script_id",
+      "due_at": "pickups.due_date+approved_clock"
+    },
+    "transforms": "Bind the script reference and externally approved clock to this pickup.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Active recording room.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "A newer line revision invalidates the old pickup.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No authoritative duration_min. Do not estimate from words or previous takes. Requires an approved clock. No text transfer or reservation."
+  },
+  "C429": {
+    "stage": "pack-tested",
+    "owner": "Source owner and approved recipient",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Locked delivered chapter",
+    "predicate": "Current delivery for a delivered book, well-formed file checksum and approved proofreading on this exact file version. Reject pending review work.",
+    "paths": {
+      "chapter_ref": "chapters.id",
+      "revision_ref": "deliveries.id",
+      "language_code": "local.languages.target_lang_code"
+    },
+    "transforms": "Private chapter and revision aliases. Resolve the approved target language inside the translation app.",
+    "command": "Review preview only. No host registration, application mutation or grant.",
+    "destination": "Active approved language pair.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "Reopening the proofread pass invalidates the transfer.",
+      "testMediaProposal checks both installed packs, grants, scope, field minimization and identical guest state before and after the read."
+    ],
+    "evidence": [
+      "docs/connections/media.md",
+      "formlogic/backend/src/Services/Workspace/MediaReader.php",
+      "formlogic/backend/src/Services/Workspace/MediaQueries.php",
+      "formlogic/backend/tests/Integration/MediaFixture.php",
+      "formlogic/backend/tests/Integration/MediaRoutesTest.php"
+    ],
+    "limitations": "No manuscript, author, file or word count. The receiving app owns document creation and revision review."
+  }
+}

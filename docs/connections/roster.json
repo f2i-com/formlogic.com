@@ -1,0 +1,641 @@
+{
+  "C024": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "pack-tested",
+    "read": "SELECT c.id cycle_ref, s.scheduled_date service_date, p.estimated_minutes duration_min FROM stops s JOIN cycles c ON c.id=s.cycle_id AND s.property_id=c.property_id JOIN services p ON p.id=c.service_id AND p.id=s.service_id WHERE s.id=? AND s.version=? AND s.status IN ('scheduled','rescheduled') AND c.status='active' AND p.active=1 AND c.is_demo=0 AND p.is_demo=0 AND s.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND s.status IN ('scheduled','rescheduled') AND c.status='active' AND p.active=1 AND c.is_demo=0 AND p.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "paths": {
+      "cycle_ref": "c.id cycle_ref",
+      "service_date": "s.scheduled_date service_date",
+      "duration_min": "p.estimated_minutes duration_min",
+      "role_ref": "Local roles.id at approved revision"
+    },
+    "transforms": {
+      "cycle_ref": "Revocable scoped reference",
+      "service_date": "Validated against the field contract",
+      "duration_min": "Validated against the field contract",
+      "role_ref": "Verify local revision and omit from transmission"
+    },
+    "command": "Review only at FL-231",
+    "limitations": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C024"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C030": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of rounds.id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "round_ref": "rounds.id (locator only, no release)"
+    },
+    "transforms": {
+      "round_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Next visit date and estimated duration give no published start time. Require a dated appointment.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C030"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C204": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "pack-tested",
+    "read": "SELECT e.id event_ref, e.event_date day, s.start_min first_min, s.end_min last_min, s.duration_min minutes FROM sessions s JOIN events e ON e.id=s.event_id WHERE s.id=? AND s.version=? AND e.status='confirmed' AND s.status='scheduled' AND e.is_demo=0 AND s.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND e.status='confirmed' AND s.status='scheduled' AND e.is_demo=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "paths": {
+      "event_ref": "e.id event_ref",
+      "role_ref": "Local roles.id at approved revision",
+      "start_at": "day and first_time or first_min",
+      "end_at": "day and last_time or last_min, or elapsed minutes from start"
+    },
+    "transforms": {
+      "event_ref": "Revocable scoped reference",
+      "role_ref": "Verify local revision and omit from transmission",
+      "start_at": "IANA zone and UTC instant, reject clock gaps and repeated hours",
+      "end_at": "IANA zone and UTC instant, reject clock gaps and repeated hours"
+    },
+    "command": "Review only at FL-231",
+    "limitations": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C204"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C215": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of reviews.staff_id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "worker_ref": "reviews.staff_id (locator only, no release)"
+    },
+    "transforms": {
+      "worker_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Date-only validity cannot provide valid_until. Obtain an approved eligibility code and expiry from the competency owner.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C215"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C217": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "pack-tested",
+    "read": "SELECT s.session_id session_ref, s.room_id room_ref, s.duty_date day, s.start_min first_min, s.end_min last_min FROM duties s JOIN sessions x ON x.id=s.session_id WHERE s.id=? AND s.version=? AND s.status='assigned' AND x.status='locked' AND x.exam_date=s.duty_date AND s.room_id IS NOT NULL AND s.is_demo=0 AND x.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND s.status='assigned' AND x.status='locked' AND x.exam_date=s.duty_date AND s.room_id IS NOT NULL AND s.is_demo=0 AND x.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "paths": {
+      "session_ref": "s.session_id session_ref",
+      "room_ref": "s.room_id room_ref",
+      "role_ref": "Local roles.id at approved revision",
+      "start_at": "day and first_time or first_min",
+      "end_at": "day and last_time or last_min, or elapsed minutes from start"
+    },
+    "transforms": {
+      "session_ref": "Revocable scoped reference",
+      "room_ref": "Revocable scoped reference",
+      "role_ref": "Verify local revision and omit from transmission",
+      "start_at": "IANA zone and UTC instant, reject clock gaps and repeated hours",
+      "end_at": "IANA zone and UTC instant, reject clock gaps and repeated hours"
+    },
+    "command": "Review only at FL-231",
+    "limitations": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C217"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C245": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "pack-tested",
+    "read": "SELECT s.production_id production_ref, s.call_date day, s.call_time first_time, s.duration_min minutes FROM calls s JOIN editions e ON e.id=s.edition_id AND e.production_id=s.production_id WHERE s.id=? AND s.version=? AND s.status='scheduled' AND e.status='issued' AND s.ack_status='acknowledged' AND s.is_demo=0 AND e.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND s.status='scheduled' AND e.status='issued' AND s.ack_status='acknowledged' AND s.is_demo=0 AND e.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "paths": {
+      "production_ref": "s.production_id production_ref",
+      "role_ref": "Local roles.id at approved revision",
+      "start_at": "day and first_time or first_min",
+      "end_at": "day and last_time or last_min, or elapsed minutes from start"
+    },
+    "transforms": {
+      "production_ref": "Revocable scoped reference",
+      "role_ref": "Verify local revision and omit from transmission",
+      "start_at": "IANA zone and UTC instant, reject clock gaps and repeated hours",
+      "end_at": "IANA zone and UTC instant, reject clock gaps and repeated hours"
+    },
+    "command": "Review only at FL-231",
+    "limitations": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C245"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C284": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "pack-tested",
+    "read": "SELECT s.worker_id worker_ref, s.site_id site_ref, s.shift_date day, s.start_time first_time, s.end_time last_time, s.shift_minutes minutes FROM placements s JOIN offers o ON o.id=s.offer_id AND o.request_id=s.request_id AND o.worker_id=s.worker_id AND o.site_id=s.site_id WHERE s.id=? AND s.version=? AND s.status='confirmed' AND s.is_internal=0 AND o.status='accepted' AND o.is_internal=0 AND s.is_demo=0 AND o.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND s.status='confirmed' AND s.is_internal=0 AND o.status='accepted' AND o.is_internal=0 AND s.is_demo=0 AND o.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "paths": {
+      "worker_ref": "s.worker_id worker_ref",
+      "role_ref": "Local roles.id at approved revision",
+      "site_ref": "s.site_id site_ref",
+      "start_at": "day and first_time or first_min",
+      "end_at": "day and last_time or last_min, or elapsed minutes from start"
+    },
+    "transforms": {
+      "worker_ref": "Revocable scoped reference",
+      "role_ref": "Verify local revision and omit from transmission",
+      "site_ref": "Revocable scoped reference",
+      "start_at": "IANA zone and UTC instant, reject clock gaps and repeated hours",
+      "end_at": "IANA zone and UTC instant, reject clock gaps and repeated hours"
+    },
+    "command": "Review only at FL-231",
+    "limitations": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C284"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C318": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of assignments.id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "assignment_ref": "assignments.id (locator only, no release)"
+    },
+    "transforms": {
+      "assignment_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Due date provides neither due instant nor duration. Require an appointed repair slot.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C318"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C325": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of runs.id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "run_ref": "runs.id (locator only, no release)"
+    },
+    "transforms": {
+      "run_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "The run date and stop counts do not establish planned start and duration. Use the schedule owner.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C325"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C329": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of lifts.id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "lift_ref": "lifts.id (locator only, no release)"
+    },
+    "transforms": {
+      "lift_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A lift time alone cannot establish the end of the operator booking. Require a crane booking interval.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C329"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C366": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of bookings.machine_id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "machine_ref": "bookings.machine_id (locator only, no release)"
+    },
+    "transforms": {
+      "machine_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Calendar day boundaries cannot stand in for shift start and end. Use the approved machine schedule.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C366"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C374": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of cleaning.room_id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "room_ref": "cleaning.room_id (locator only, no release)"
+    },
+    "transforms": {
+      "room_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Cleaning deadline alone cannot establish start and duration. Require an explicit turnaround appointment.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C374"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C379": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of visits.site_id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "site_ref": "visits.site_id (locator only, no release)"
+    },
+    "transforms": {
+      "site_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Visit dates and recorded work hours cannot prove an approved crew schedule. Require a dispatch window.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C379"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C382": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of turnovers.enclosure_id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "enclosure_ref": "turnovers.enclosure_id (locator only, no release)"
+    },
+    "transforms": {
+      "enclosure_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Completed sanitation evidence has no planned start or duration. Require a scheduled task.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C382"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C387": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of assignments.trip_id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "trip_ref": "assignments.trip_id (locator only, no release)"
+    },
+    "transforms": {
+      "trip_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Morning or afternoon labels have no precise bounds. Require explicit departure and return times.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C387"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C420": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "pack-tested",
+    "read": "SELECT s.id booking_ref, s.party_date day, s.start_min-s.setup_mins first_min, s.end_min+s.packdown_mins last_min FROM bookings s WHERE s.id=? AND s.version=? AND s.status='confirmed' AND s.confirmed_at<>'' AND s.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND s.status='confirmed' AND s.confirmed_at<>'' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "paths": {
+      "booking_ref": "s.id booking_ref",
+      "role_ref": "Local roles.id at approved revision",
+      "start_at": "day and first_time or first_min",
+      "end_at": "day and last_time or last_min, or elapsed minutes from start"
+    },
+    "transforms": {
+      "booking_ref": "Revocable scoped reference",
+      "role_ref": "Verify local revision and omit from transmission",
+      "start_at": "IANA zone and UTC instant, reject clock gaps and repeated hours",
+      "end_at": "IANA zone and UTC instant, reject clock gaps and repeated hours"
+    },
+    "command": "Review only at FL-231",
+    "limitations": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C420"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C423": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "pack-tested",
+    "read": "SELECT s.room_id room_ref, s.session_date day, s.start_min first_min, s.end_min last_min, s.duration_min minutes FROM sessions s WHERE s.id=? AND s.version=? AND s.status='booked' AND s.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND s.status='booked' AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "paths": {
+      "room_ref": "s.room_id room_ref",
+      "role_ref": "Local roles.id at approved revision",
+      "start_at": "day and first_time or first_min",
+      "end_at": "day and last_time or last_min, or elapsed minutes from start"
+    },
+    "transforms": {
+      "room_ref": "Revocable scoped reference",
+      "role_ref": "Verify local revision and omit from transmission",
+      "start_at": "IANA zone and UTC instant, reject clock gaps and repeated hours",
+      "end_at": "IANA zone and UTC instant, reject clock gaps and repeated hours"
+    },
+    "command": "Review only at FL-231",
+    "limitations": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C423"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C438": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of assignments.assigned_at",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "start_at": "Unavailable. assignments.assigned_at excluded"
+    },
+    "transforms": {
+      "start_at": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "An assignment timestamp is not a planned start or service duration. Require dated queue coverage.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C438"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C441": {
+    "owner": "Source publisher and named roster reviewer",
+    "stage": "pack-tested",
+    "read": "SELECT s.scheduled_date day, s.scheduled_time first_time, s.duration_mins minutes FROM meetings s WHERE s.id=? AND s.version=? AND s.status='scheduled' AND s.is_internal=0 AND s.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND s.status='scheduled' AND s.is_internal=0 AND s.is_demo=0 plus deliberate published release, named reviewer and live role mapping.",
+    "paths": {
+      "role_ref": "Local roles.id at approved revision",
+      "start_at": "day and first_time or first_min",
+      "end_at": "day and last_time or last_min, or elapsed minutes from start"
+    },
+    "transforms": {
+      "role_ref": "Verify local revision and omit from transmission",
+      "start_at": "IANA zone and UTC instant, reject clock gaps and repeated hours",
+      "end_at": "IANA zone and UTC instant, reject clock gaps and repeated hours"
+    },
+    "command": "Review only at FL-231",
+    "limitations": "Restricted roster preview only. Never assign a worker, grant access, infer competence or create payroll entries.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RosterEvidenceTest::testPublishedSchedule#C441"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RosterEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/RosterEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  }
+}

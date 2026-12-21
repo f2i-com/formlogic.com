@@ -12,7 +12,7 @@ import '../../styles/landing-hero.css';
  * (backend/resources/landing-hero.json → GET /api/landing/hero); the baked
  * defaults render instantly and remain if the fetch fails.
  */
-export function LandingHero({ beta, appCount = 0, appOnly }: { beta: boolean; appCount?: number; appOnly?: boolean }) {
+export function LandingHero({ beta, appCount = 0, demoEnabled }: { beta: boolean; appCount?: number; demoEnabled: boolean }) {
   const [hero, setHero] = useState(DEFAULT_HERO);
   const signedIn = useAuthStore((s) => !!s.user && !s.user.isDemo);
   const headline = hero.slides[0];
@@ -39,13 +39,14 @@ export function LandingHero({ beta, appCount = 0, appOnly }: { beta: boolean; ap
             {headline.pre}<em>{headline.em}</em>{headline.post}
           </h1>
           <p>
-            Book rooms, hire out equipment and manage food orders. Tailor forms and dashboards to your team, and add Aokie for optional phone reception.
+            Book rooms, hire out equipment and manage food orders. Tailor forms and dashboards to your team, and add Aokie for optional phone reception.{' '}
+            <Link to="/industries" className="font-medium underline decoration-1 underline-offset-4">Browse by industry</Link>
           </p>
           <div className="fl-intro__actions">
             <Link to={appCount > 0 ? '/packs?type=softn_app' : '/packs'} className="fl-intro__start">
               {appCount > 0 ? `Browse ${appCount} ${appCount === 1 ? 'app' : 'apps'}` : 'Browse apps'} <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            {signedIn || appOnly ? (
+            {signedIn || !demoEnabled ? (
               <a href="#live-demo" className="fl-intro__demo">
                 <Play size={16} aria-hidden="true" /> Explore examples
               </a>

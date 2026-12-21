@@ -1852,6 +1852,7 @@ $app->get('/api/health', function ($request, $response) use ($container) {
         'timestamp' => date('c'),
         'plans' => array_replace($container->get(\FormLogic\Services\PlatformPlansService::class)->status(), ['paymentsEnabled' => !(bool) ($settings['cloud']['betaMode'] ?? false) && $container->get(\FormLogic\Services\PlatformPlansService::class)->status()['paymentsEnabled']]),
         'betaMode' => (bool) ($settings['cloud']['betaMode'] ?? false),
+        'demoEnabled' => AuthController::demoEnabled(),
         // E2EE Private Forms beta flag (plan D9) — the SPA shows/hides the feature on this.
         'privateForms' => (bool) ($settings['cloud']['privateForms'] ?? false),
         // Encrypted data nodes flag (docs/FORMLOGIC_DATA_NODES.md §7).
@@ -2996,6 +2997,13 @@ $app->get('/', function ($request, $response) use ($container) {
         : $handler->handle($request);
 });
 
+foreach (['/industries' => false, '/api/industries' => true] as $industryRoute => $jsonDirectory) {
+    $app->get($industryRoute . '[/{industry:[a-z0-9-]+}]', function ($request, $response) use ($container, $getArgs, $jsonDirectory) {
+        $slug = $getArgs($request)['industry'] ?? null;
+        return $container->get(\FormLogic\Controllers\AppLookController::class)->industries($request, $response, $slug, $jsonDirectory);
+    });
+}
+
 $app->get('/robots.txt', function ($request, $response) use ($container) {
     return $container->get(\FormLogic\Controllers\AppLookController::class)->robots($request, $response);
 });
@@ -3264,6 +3272,15 @@ $app->delete('/api/packs/catalog/{slug}/ratings', function ($request, $response)
 // Marketplace live sandbox demos (private source-hidden hosting + ephemeral SQLite backend)
 $mktSandboxLimiter = new RateLimitMiddleware($rateLimiter, 180, 60, 'mkt_sandbox');
 $mktSessionLimiter = new RateLimitMiddleware($rateLimiter, 15, 60, 'mkt_sandbox_session');
+// Each bundled preview loads about 20 scripts and stylesheets. Budget up to
+// 30 per start, without consuming the quota for pages and backend requests.
+$mktAssetLimiter = new RateLimitMiddleware($rateLimiter, 15 * 30, 60, 'mkt_sandbox_assets');
+$mktFrameLimiter = function ($request, $handler) use ($getArgs, $mktAssetLimiter, $mktSandboxLimiter) {
+    $path = $getArgs($request)['path'] ?? '';
+    $asset = $request->getMethod() === 'GET' && preg_match('~\.(?:[cm]?js|css)$~iD', $path) === 1;
+    return ($asset ? $mktAssetLimiter : $mktSandboxLimiter)->process($request, $handler);
+};
+
 $app->post('/api/packs/catalog/{slug}/demo/session', function ($request, $response) use ($container, $getArgs) {
     return $container->get(\FormLogic\Controllers\MarketplaceController::class)->startDemo($request, $response, $getArgs($request));
 })->add($mktSessionLimiter)->add($authOptional);
@@ -3274,7 +3291,7 @@ $app->post('/api/packs/catalog/{slug}/demo/reset', function ($request, $response
 
 $app->get('/api/packs/catalog/{slug}/demo/frame/{token}[/{path:.*}]', function ($request, $response) use ($container, $getArgs) {
     return $container->get(\FormLogic\Controllers\MarketplaceController::class)->serveDemoFrame($request, $response, $getArgs($request));
-})->add($mktSandboxLimiter);
+})->add($mktFrameLimiter);
 
 $app->post('/api/packs/catalog/{slug}/demo/ui-event', function ($request, $response) use ($container, $getArgs) {
     return $container->get(\FormLogic\Controllers\MarketplaceController::class)->demoUiEvent($request, $response, $getArgs($request));
@@ -3305,6 +3322,10 @@ $app->delete('/api/packs/catalog/{slug}/demo/records', function ($request, $resp
 $mktCommerceLimiter = new RateLimitMiddleware($rateLimiter, 20, 60, 'mkt_commerce', true);
 $app->post('/api/packs/catalog/{slug}/purchase', function ($request, $response) use ($container, $getArgs) {
     return $container->get(\FormLogic\Controllers\MarketplaceController::class)->purchase($request, $response, $getArgs($request));
+})->add($mktCommerceLimiter)->add($authRequired);
+
+$app->get('/api/packs/catalog/{slug}/install-options', function ($request, $response) use ($container, $getArgs) {
+    return $container->get(\FormLogic\Controllers\MarketplaceController::class)->installOptions($request, $response, $getArgs($request));
 })->add($mktCommerceLimiter)->add($authRequired);
 
 $app->post('/api/packs/catalog/{slug}/install', function ($request, $response) use ($container, $getArgs) {
@@ -4148,6 +4169,16 @@ $app->get('/api/app/{slug}/hosting', function ($request, $response) use ($contai
 $app->post('/api/app/{slug}/actions/{action}', function ($request, $response) use ($container, $getArgs) {
     return $container->get(\FormLogic\Controllers\HostedAppController::class)->runtime($request, $response, $getArgs($request));
 })->add($appAccessGate)->add($cloudWriteGate)->add($hostingRuntimeLimiter)->add($authRequired);
+
+// First-party projections only. No change to the app-scoped native data bridge.
+$app->get('/api/apps/{id}/workspace', function ($request, $response) use ($container, $getArgs) {
+    return $container->get(\FormLogic\Controllers\WorkspaceController::class)->handle($request, $response, $getArgs($request));
+})->add($hostingReadLimiter)->add($authRequired);
+$app->post('/api/apps/{id}/workspace', function ($request, $response) use ($container, $getArgs) {
+    return $container->get(\FormLogic\Controllers\WorkspaceController::class)->handle($request, $response, $getArgs($request));
+})->add($cloudWriteGate)->add($hostingLimiter)->add($authRequired);
+$app->post('/api/pilot/count', [\FormLogic\Controllers\WorkspaceController::class, 'count'])
+    ->add(new RateLimitMiddleware($rateLimiter, 30, 60, 'pilot_metrics'));
 
 // Native SoftN app administration and isolated application requests.
 $app->get('/api/apps/{id}/native', function ($request, $response) use ($container, $getArgs) {

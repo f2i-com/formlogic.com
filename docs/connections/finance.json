@@ -1,0 +1,1433 @@
+{
+  "C022": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.started_at, s.completed_at from visits by selected ID. Revision s.version",
+    "predicate": "s.status='completed'",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "duration_min": "visits.completed_at minus visits.started_at",
+      "service_date": "visits.started_at"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "duration_min": "Validated against the field contract",
+      "service_date": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C022"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C023": {
+    "owner": "Service and quote owners",
+    "stage": "pack-tested",
+    "read": "Read s.property_id property_ref, p.service_code, CAST(s.quantity AS INTEGER) quantity, s.unit_label unit from extras JOIN services p ON p.id=s.service_id by selected ID. Revision s.version",
+    "predicate": "s.status='active' AND s.crew_verified_by<>'' AND p.active=1 AND p.is_demo=0 AND s.unit_label=p.unit_label AND s.quantity=CAST(s.quantity AS INTEGER) AND s.quantity BETWEEN 1 AND 10000",
+    "paths": {
+      "property_ref": "s.property_id property_ref",
+      "service_code": "p.service_code",
+      "quantity": "CAST(s.quantity AS INTEGER) quantity",
+      "unit": "s.unit_label"
+    },
+    "transforms": {
+      "property_ref": "Revocable scoped reference",
+      "service_code": "Validated against the field contract",
+      "quantity": "Exact positive integer rendered as a decimal string",
+      "unit": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C023"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C029": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id quote_ref, s.property_id property_ref, s.total_inc_gst_cents price_minor from quotes by selected ID. Revision s.version",
+    "predicate": "s.status='accepted' AND s.accepted_at<>''",
+    "paths": {
+      "quote_ref": "s.id quote_ref",
+      "property_ref": "s.property_id property_ref",
+      "price_minor": "s.total_inc_gst_cents price_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "quote_ref": "Revocable scoped reference",
+      "property_ref": "Revocable scoped reference",
+      "price_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C029"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C034": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of selections.room_id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "room_ref": "selections.room_id (locator only, no release)"
+    },
+    "transforms": {
+      "room_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Net area is a REAL value on a selection. Require exact versioned measurements and an approved finish vocabulary.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C034"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C036": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of visits.completed_date",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "visit_ref": "visits.id"
+    },
+    "transforms": {
+      "visit_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Access delay is not working time. Require an approved duration from the timesheet authority.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C036"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C038": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of estimates.id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "estimate_ref": "estimates.id (locator only, no release)"
+    },
+    "transforms": {
+      "estimate_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Run lengths are mutable. Require a length snapshot belonging to the exact accepted estimate.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C038"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C048": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read r.material_id material_ref, s.allocated_length_mm length_qty from allocations JOIN rolls r ON r.id=s.roll_id by selected ID. Revision s.version",
+    "predicate": "s.status='cut' AND s.source_type='roll' AND s.cut_on<>'' AND r.is_demo=0",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "material_ref": "r.material_id material_ref",
+      "length_qty": "s.allocated_length_mm length_qty",
+      "unit": "mm"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "material_ref": "Revocable scoped reference",
+      "length_qty": "Exact positive integer rendered as a decimal string",
+      "unit": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C048"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C050": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id quote_ref, j.id roof_ref, s.total_cents price_minor from quotes JOIN jobs j ON j.id=s.job_id by selected ID. Revision s.version",
+    "predicate": "s.status='accepted' AND j.accepted_quote_id=s.id AND s.accepted_at<>'' AND j.is_demo=0",
+    "paths": {
+      "quote_ref": "s.id quote_ref",
+      "roof_ref": "j.id roof_ref",
+      "price_minor": "s.total_cents price_minor",
+      "currency": "business_settings.currency"
+    },
+    "transforms": {
+      "quote_ref": "Revocable scoped reference",
+      "roof_ref": "Revocable scoped reference",
+      "price_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C050"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C054": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read p.id claim_ref, s.certified_payable_cents approved_minor from assessments JOIN claims p ON p.id=s.claim_id by selected ID. Revision p.version",
+    "predicate": "p.status IN ('certified','paid') AND p.contract_id=s.contract_id AND p.is_demo=0",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "claim_ref": "p.id claim_ref",
+      "approved_minor": "s.certified_payable_cents approved_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "claim_ref": "Revocable scoped reference",
+      "approved_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C054"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C055": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.move_id move_ref, s.id quote_ref, s.total_inc_gst_cents price_minor from quotes by selected ID. Revision s.version",
+    "predicate": "s.status='accepted'",
+    "paths": {
+      "move_ref": "s.move_id move_ref",
+      "quote_ref": "s.id quote_ref",
+      "price_minor": "s.total_inc_gst_cents price_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "move_ref": "Revocable scoped reference",
+      "quote_ref": "Revocable scoped reference",
+      "price_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C055"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C057": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id docket_ref, s.tip_cost_cents fee_minor from dockets by selected ID. Revision s.version",
+    "predicate": "s.status='verified'",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "docket_ref": "s.id docket_ref",
+      "fee_minor": "s.tip_cost_cents fee_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "docket_ref": "Revocable scoped reference",
+      "fee_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C057"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C069": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read b.vehicle_id vehicle_ref, x.id extra_ref, s.quoted_price_cents amount_minor from approvals JOIN bookings b ON b.id=s.booking_id JOIN extras x ON x.id=s.extra_id by selected ID. Revision s.version",
+    "predicate": "s.status='approved' AND s.decided_at<>'' AND b.status<>'cancelled' AND b.is_demo=0 AND x.is_demo=0",
+    "paths": {
+      "vehicle_ref": "b.vehicle_id vehicle_ref",
+      "extra_ref": "x.id extra_ref",
+      "amount_minor": "s.quoted_price_cents amount_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "vehicle_ref": "Revocable scoped reference",
+      "extra_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C069"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C077": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read r.caravan_id caravan_ref, s.id quote_ref, s.accessories_total_cents amount_minor from quotes JOIN requests r ON r.id=s.request_id by selected ID. Revision s.version",
+    "predicate": "s.status='approved' AND s.approved_at<>'' AND r.is_demo=0 AND r.status<>'cancelled'",
+    "paths": {
+      "caravan_ref": "r.caravan_id caravan_ref",
+      "quote_ref": "s.id quote_ref",
+      "amount_minor": "s.accessories_total_cents amount_minor",
+      "currency": "business_settings.currency"
+    },
+    "transforms": {
+      "caravan_ref": "Revocable scoped reference",
+      "quote_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C077"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C119": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.gross_revenue_cents revenue_minor, h.service_date from sales JOIN shifts h ON h.id=s.shift_id by selected ID. Revision s.version",
+    "predicate": "h.status='completed' AND h.is_demo=0 AND s.portions_sold*s.locked_unit_price_cents=s.gross_revenue_cents",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "revenue_minor": "s.gross_revenue_cents revenue_minor",
+      "currency": "settings.currency",
+      "service_date": "h.service_date"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "revenue_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract",
+      "service_date": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C119"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C127": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of options.build_id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "build_ref": "options.build_id (locator only, no release)"
+    },
+    "transforms": {
+      "build_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Build approval does not attest one option version. Require an immutable approved option list.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C127"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C263": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.ticket_id ticket_ref, s.billable_minutes duration_min from entries by selected ID. Revision s.version",
+    "predicate": "s.status='approved' AND s.is_internal=0 AND s.ticket_id<>''",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "ticket_ref": "s.ticket_id ticket_ref",
+      "duration_min": "s.billable_minutes duration_min"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "ticket_ref": "Revocable scoped reference",
+      "duration_min": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C263"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C276": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id milestone_ref, s.fee_cents budget_minor from milestones by selected ID. Revision s.version",
+    "predicate": "s.status='accepted' AND s.accepted_at<>'' AND s.is_internal=0 AND s.payment_status<>'void'",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "milestone_ref": "s.id milestone_ref",
+      "budget_minor": "s.fee_cents budget_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "milestone_ref": "Revocable scoped reference",
+      "budget_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C276"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C294": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read q.id quote_ref, v.id version_ref, s.subtotal_cents_snapshot net_minor, s.tax_cents_snapshot tax_minor from acceptances JOIN quotes q ON q.id=s.quote_id JOIN versions v ON v.id=s.version_id AND v.quote_id=q.id by selected ID. Revision q.version",
+    "predicate": "q.status='accepted' AND q.accepted_version_id=v.id AND q.accepted_package_id=s.package_id AND q.is_demo=0 AND v.is_demo=0 AND q.is_internal=0 AND v.is_internal=0 AND s.accepted_at<>'' AND q.accepted_subtotal_cents=s.subtotal_cents_snapshot AND q.accepted_tax_cents=s.tax_cents_snapshot AND q.accepted_total_cents=s.total_cents_snapshot AND s.total_cents_snapshot=s.subtotal_cents_snapshot+s.tax_cents_snapshot",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "quote_ref": "q.id quote_ref",
+      "version_ref": "v.id version_ref",
+      "net_minor": "s.subtotal_cents_snapshot net_minor",
+      "tax_minor": "s.tax_cents_snapshot tax_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "quote_ref": "Revocable scoped reference",
+      "version_ref": "Revocable scoped reference",
+      "net_minor": "Exact integer cents, AUD scale 2",
+      "tax_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C294"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C298": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.agreement_id agreement_ref, s.id decision_ref, a.start_date effective_date from decisions JOIN quotes q ON q.id=s.quote_id JOIN agreements a ON a.id=s.successor_agreement_id by selected ID. Revision q.version",
+    "predicate": "s.outcome='accepted' AND q.status='accepted' AND q.agreement_id=s.agreement_id AND q.successor_agreement_id=a.id AND a.predecessor_agreement_id=s.agreement_id AND q.proposed_start_date=a.start_date AND a.status='active' AND s.is_internal=0 AND q.is_internal=0 AND a.is_internal=0 AND q.is_demo=0 AND a.is_demo=0",
+    "paths": {
+      "agreement_ref": "s.agreement_id agreement_ref",
+      "decision_ref": "s.id decision_ref",
+      "effective_date": "a.start_date effective_date"
+    },
+    "transforms": {
+      "agreement_ref": "Revocable scoped reference",
+      "decision_ref": "Revocable scoped reference",
+      "effective_date": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C298"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C309": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id adjustment_ref, s.amount_cents amount_minor from adjustments by selected ID. Revision 1",
+    "predicate": "s.voided=0 Immutable source key plus independent digest of the current projected evidence.",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "adjustment_ref": "s.id adjustment_ref",
+      "amount_minor": "s.amount_cents amount_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "adjustment_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C309"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C316": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read b.id bid_ref, s.amount_cents amount_minor from prices JOIN bids b ON b.id=s.bid_id by selected ID. Revision b.version",
+    "predicate": "b.status='awarded' AND b.is_demo=0 AND s.price_status='priced'",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "bid_ref": "b.id bid_ref",
+      "amount_minor": "s.amount_cents amount_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "bid_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C316"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C326": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.vehicle_id vehicle_ref, s.id offer_ref, s.offer_price_cents amount_minor from offers by selected ID. Revision s.version",
+    "predicate": "s.status='accepted' AND s.trade_in_allowance_cents=0 AND s.finance_required=0",
+    "paths": {
+      "vehicle_ref": "s.vehicle_id vehicle_ref",
+      "offer_ref": "s.id offer_ref",
+      "amount_minor": "s.offer_price_cents amount_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "vehicle_ref": "Revocable scoped reference",
+      "offer_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C326"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C335": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id expense_ref, s.amount_cents amount_minor from expenses JOIN statements p ON p.id=s.statement_id by selected ID. Revision s.version",
+    "predicate": "s.status='posted' AND p.status IN ('issued','paid') AND p.owner_id=s.owner_id AND p.is_demo=0",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "expense_ref": "s.id expense_ref",
+      "amount_minor": "s.amount_cents amount_minor",
+      "currency": "p.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "expense_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C335"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C348": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read m.id market_ref, s.line_total_cents revenue_minor from sales JOIN markets m ON m.id=s.market_id by selected ID. Revision m.version",
+    "predicate": "m.status='closed' AND s.status='recorded' AND m.is_demo=0 AND s.qty*s.unit_price_cents=s.line_total_cents",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "market_ref": "m.id market_ref",
+      "revenue_minor": "s.line_total_cents revenue_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "market_ref": "Revocable scoped reference",
+      "revenue_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C348"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C352": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id payout_ref, s.net_payout_cents amount_minor from payouts by selected ID. Revision s.version",
+    "predicate": "s.status='paid' AND s.approved_by<>'' AND s.outstanding_cents=0 AND s.net_payout_cents=s.paid_cents",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "payout_ref": "s.id payout_ref",
+      "amount_minor": "s.net_payout_cents amount_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "payout_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C352"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C354": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id quote_ref, s.locked_total_cents price_minor from quotes by selected ID. Revision s.version",
+    "predicate": "s.status='approved' AND s.approved_at<>''",
+    "paths": {
+      "quote_ref": "s.id quote_ref",
+      "price_minor": "s.locked_total_cents price_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "quote_ref": "Revocable scoped reference",
+      "price_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C354"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C361": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.product_id product_ref, s.tier_id tier_ref, s.negotiated_unit_price_cents price_minor from prices by selected ID. Revision s.version",
+    "predicate": "s.scope_type='tier' AND s.status='active' AND s.min_cartons=1 AND COALESCE(s.account_id,'')='' AND s.effective_from<=:today AND (COALESCE(s.effective_to,'')='' OR s.effective_to>=:today)",
+    "paths": {
+      "product_ref": "s.product_id product_ref",
+      "tier_ref": "s.tier_id tier_ref",
+      "price_minor": "s.negotiated_unit_price_cents price_minor",
+      "currency": "app_settings.currency"
+    },
+    "transforms": {
+      "product_ref": "Revocable scoped reference",
+      "tier_ref": "Revocable scoped reference",
+      "price_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C361"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C365": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id period_ref, s.subtotal_cents revenue_minor from statements by selected ID. Revision s.version",
+    "predicate": "s.status IN ('issued','paid') AND s.reviewed_at<>'' AND s.waived_cents=0",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "period_ref": "s.id period_ref",
+      "revenue_minor": "s.subtotal_cents revenue_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "period_ref": "Revocable scoped reference",
+      "revenue_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C365"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C376": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id sale_ref, s.revenue_cents revenue_minor from sales by selected ID. Revision 1",
+    "predicate": "s.status='posted' Immutable source key plus independent digest of the current projected evidence.",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "sale_ref": "s.id sale_ref",
+      "revenue_minor": "s.revenue_cents revenue_minor",
+      "currency": "s.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "sale_ref": "Revocable scoped reference",
+      "revenue_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C376"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C380": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of proposals.id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "proposal_ref": "proposals.id (locator only, no release)"
+    },
+    "transforms": {
+      "proposal_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "No approved currency on the proposal or settings. Do not substitute the deposit for a quote total.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C380"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C393": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id estimate_ref, s.total_price_cents amount_minor from estimates by selected ID. Revision s.version",
+    "predicate": "s.status='approved' AND s.approved_date<>''",
+    "paths": {
+      "estimate_ref": "s.id estimate_ref",
+      "amount_minor": "s.total_price_cents amount_minor",
+      "currency": "s.currency"
+    },
+    "transforms": {
+      "estimate_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C393"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C394": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.amount_cents credit_minor from credits by selected ID. Revision s.version",
+    "predicate": "s.status='applied' AND s.amount_cents=(SELECT SUM(deposit_applied_cents) FROM sessions WHERE credit_id=s.id AND request_id=s.request_id AND currency=s.currency AND status='completed' AND is_demo=0)",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "credit_minor": "s.amount_cents credit_minor",
+      "currency": "s.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "credit_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C394"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C396": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id redemption_ref, s.value_used_cents amount_minor from redemptions by selected ID. Revision s.version",
+    "predicate": "s.entry_type='redemption' AND s.status='applied'",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "redemption_ref": "s.id redemption_ref",
+      "amount_minor": "s.value_used_cents amount_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "redemption_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C396"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C422": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.screening_id screening_ref, s.price_cents revenue_minor from tickets by selected ID. Revision s.version",
+    "predicate": "s.status='confirmed' AND s.payment_status='paid' AND s.paid_at<>'' AND COALESCE(s.refunded_at,'')=''",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "screening_ref": "s.screening_id screening_ref",
+      "revenue_minor": "s.price_cents revenue_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "screening_ref": "Revocable scoped reference",
+      "revenue_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C422"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C426": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.brief_id brief_ref, s.id extra_ref, s.quoted_cents price_minor from extras by selected ID. Revision s.version",
+    "predicate": "s.status='approved' AND s.approved_at<>''",
+    "paths": {
+      "brief_ref": "s.brief_id brief_ref",
+      "extra_ref": "s.id extra_ref",
+      "price_minor": "s.quoted_cents price_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "brief_ref": "Revocable scoped reference",
+      "extra_ref": "Revocable scoped reference",
+      "price_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C426"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C430": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id order_ref, s.position_id position_ref, s.net_total_cents amount_minor from orders by selected ID. Revision s.version",
+    "predicate": "s.status='confirmed' AND s.confirmed_at<>''",
+    "paths": {
+      "order_ref": "s.id order_ref",
+      "position_ref": "s.position_id position_ref",
+      "amount_minor": "s.net_total_cents amount_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "order_ref": "Revocable scoped reference",
+      "position_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C430"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C436": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.request_id request_ref, s.quoted_cents amount_minor from estimates by selected ID. Revision s.version",
+    "predicate": "s.status='approved' AND s.requires_approval=1 AND s.decided_at<>''",
+    "paths": {
+      "request_ref": "s.request_id request_ref",
+      "amount_minor": "s.quoted_cents amount_minor",
+      "currency": "app_settings.currency"
+    },
+    "transforms": {
+      "request_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C436"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C439": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.project_id job_ref, s.id change_ref, s.fee_delta_cents amount_minor from changes by selected ID. Revision s.version",
+    "predicate": "s.status='accepted' AND s.decided_at<>'' AND s.is_internal=0",
+    "paths": {
+      "job_ref": "s.project_id job_ref",
+      "change_ref": "s.id change_ref",
+      "amount_minor": "s.fee_delta_cents amount_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Revocable scoped reference",
+      "change_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-242",
+    "limitations": "Draft comparison only. No quote issue, renewal, approval or changes to accepted snapshots.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testQuoteReference#C439"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C440": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "schema-verified",
+    "read": "No release. Schema review of receipts.id",
+    "predicate": "Denied on an installed pair before any source values leave the app.",
+    "paths": {
+      "receipt_ref": "receipts.id (locator only, no release)"
+    },
+    "transforms": {
+      "receipt_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Physical receipt lacks an approved line expense. Require a reconciled supplier invoice.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C440"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C446": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.vehicle_id vehicle_ref, s.delta_km distance_qty from readings by selected ID. Revision s.version",
+    "predicate": "s.reading_type='return' AND s.is_internal=0 AND s.status='recorded' AND s.booking_id<>'' AND s.delta_km=s.odometer_km-s.previous_odometer_km",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "vehicle_ref": "s.vehicle_id vehicle_ref",
+      "distance_qty": "s.delta_km distance_qty",
+      "unit": "km"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "vehicle_ref": "Revocable scoped reference",
+      "distance_qty": "Exact positive integer rendered as a decimal string",
+      "unit": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C446"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C450": {
+    "owner": "Source operator and independent finance reviewer",
+    "stage": "pack-tested",
+    "read": "Read s.id basket_ref, s.total_landed_cents amount_minor from baskets by selected ID. Revision s.version",
+    "predicate": "s.status IN ('issued','completed') AND s.is_internal=0 AND s.issued_at<>''",
+    "paths": {
+      "job_ref": "Local jobs.id at approved revision",
+      "basket_ref": "s.id basket_ref",
+      "amount_minor": "s.total_landed_cents amount_minor",
+      "currency": "settings.currency"
+    },
+    "transforms": {
+      "job_ref": "Verify local revision and omit from transmission",
+      "basket_ref": "Revocable scoped reference",
+      "amount_minor": "Exact integer cents, AUD scale 2",
+      "currency": "Validated against the field contract"
+    },
+    "command": "Review only at FL-250",
+    "limitations": "Evidence only. A separate authorised destination action and atomic receipt are required before any cost allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "FinanceEvidenceTest::testInstalledPair#C450"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FinanceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FinanceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  }
+}

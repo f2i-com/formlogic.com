@@ -1,0 +1,139 @@
+{
+  "scope": "Local disposable MySQL + imported FormLogic guest installations only. Synthetic records. No new routes enabled. Coverage pertains to the named operations only.",
+  "runs": {
+    "ChecklistTest": {
+      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/ChecklistTest.php",
+      "passed": 6,
+      "assertions": 141,
+      "scope": "Read-only FL-248 checklist preparation in six installed pairs with published and locked versions."
+    }
+  },
+  "routes": {
+    "C085": {
+      "stage": "pack-tested",
+      "tests": [
+        "ChecklistTest::testC085VacatedUnitRequiresPendingCleaning"
+      ],
+      "fixture": "ChecklistTest",
+      "source": {
+        "pack": "FL-051",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-051.json",
+        "archive_sha256": "5cc755e43b8c06dc283a4b14dacf799b3b253829c9b63079e658326ca3c4bfa4",
+        "backend_sha256": "4ee65d18840e1bd26a140c4888f42ef174d521a7ec14edd160e1830814b7b813"
+      },
+      "destination": {
+        "pack": "FL-248",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-248.json",
+        "archive_sha256": "2239db552c815006261d1b1adb26b79dd59d5723e9c2e7fdd0be1f21bea01592",
+        "backend_sha256": "149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774"
+      }
+    },
+    "C228": {
+      "stage": "pack-tested",
+      "tests": [
+        "ChecklistTest::testC228ClimbingResetDateNeedsApprovedClock"
+      ],
+      "fixture": "ChecklistTest",
+      "source": {
+        "pack": "FL-177",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-177.json",
+        "archive_sha256": "5b64183d59b50d1f6e613b07e3ccca0bbeaf1d1b44a3c1d0336e57cb4f384bd7",
+        "backend_sha256": "c2aaee29ab566d0d067d20829300dd31e9cae4b34dab7c753363fa79f3161504"
+      },
+      "destination": {
+        "pack": "FL-248",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-248.json",
+        "archive_sha256": "2239db552c815006261d1b1adb26b79dd59d5723e9c2e7fdd0be1f21bea01592",
+        "backend_sha256": "149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774"
+      }
+    },
+    "C251": {
+      "stage": "pack-tested",
+      "tests": [
+        "ChecklistTest::testC251MissingPropNeverMarksRoomReady"
+      ],
+      "fixture": "ChecklistTest",
+      "source": {
+        "pack": "FL-200",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-200.json",
+        "archive_sha256": "4b256293621dc9ef89ce33a546083c8991edac769b52829d1f86e13c247b611f",
+        "backend_sha256": "8da8fab71c7a6f3e76c16fc7fc2b0bffb265f6b5b3eeed06339234e533d1054f"
+      },
+      "destination": {
+        "pack": "FL-248",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-248.json",
+        "archive_sha256": "2239db552c815006261d1b1adb26b79dd59d5723e9c2e7fdd0be1f21bea01592",
+        "backend_sha256": "149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774"
+      }
+    },
+    "C290": {
+      "stage": "pack-tested",
+      "tests": [
+        "ChecklistTest::testC290OnlyAdoptedTrialWithRollout"
+      ],
+      "fixture": "ChecklistTest",
+      "source": {
+        "pack": "FL-238",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-238.json",
+        "archive_sha256": "31f6ed17109dbf7c5566f955a31ab60eab78e2e69991cd6889a5b94dbff44d72",
+        "backend_sha256": "1c0120ec0d5ad761498aabd707485578d1739e7eb6804c59c87f2655d88d0e70"
+      },
+      "destination": {
+        "pack": "FL-248",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-248.json",
+        "archive_sha256": "2239db552c815006261d1b1adb26b79dd59d5723e9c2e7fdd0be1f21bea01592",
+        "backend_sha256": "149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774"
+      }
+    },
+    "C308": {
+      "stage": "pack-tested",
+      "tests": [
+        "ChecklistTest::testC308BlockedVisitRequiresScheduledRevisit"
+      ],
+      "fixture": "ChecklistTest",
+      "source": {
+        "pack": "FL-006",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-006.json",
+        "archive_sha256": "3f0366f4eb8eb4b80e69bf5f034a811f208fa5e1d7c9e42d86e1990509e2bac8",
+        "backend_sha256": "5e87f1868e070269921471a858bbe134551c22608661a8436fb6bbf55d1902f1"
+      },
+      "destination": {
+        "pack": "FL-248",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-248.json",
+        "archive_sha256": "2239db552c815006261d1b1adb26b79dd59d5723e9c2e7fdd0be1f21bea01592",
+        "backend_sha256": "149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774"
+      }
+    },
+    "C337": {
+      "stage": "pack-tested",
+      "tests": [
+        "ChecklistTest::testC337LongRigRemainsUnassignedToShortSite"
+      ],
+      "fixture": "ChecklistTest",
+      "source": {
+        "pack": "FL-061",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-061.json",
+        "archive_sha256": "82c82f0f8d012a382293b8da03ea703b42b38a406683414074cdf7a8e86c8f61",
+        "backend_sha256": "bade40cb6ff715f6b9f75d6121db478902d0d16cc1583ad0d4708cc908522334"
+      },
+      "destination": {
+        "pack": "FL-248",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-248.json",
+        "archive_sha256": "2239db552c815006261d1b1adb26b79dd59d5723e9c2e7fdd0be1f21bea01592",
+        "backend_sha256": "149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774"
+      }
+    }
+  }
+}

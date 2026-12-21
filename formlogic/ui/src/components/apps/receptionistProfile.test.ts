@@ -26,6 +26,16 @@ describe('turnkey receptionist profiles', () => {
     expect(instructions.length).toBeLessThan(1000);
   });
 
+  it('never elects a profile from a display name, partial code or conflicting ID', () => {
+    for (const title of ['Dog walking', 'FL-112 Quarry', 'FL-151', 'Food orders']) {
+      const missing = receptionistProfile(title, '{"id":"unexpected","name":"FL-151 Barber"}');
+      expect(missing).toMatchObject({ mapped: false, acceptsAppointments: false, reviewOnly: true, profile: { mode: 'enquiry' } });
+    }
+    const quarry = receptionistProfile('My renamed cafe', '{"id":"fl-112-quarry-weighbridge-dockets"}');
+    expect(quarry).toMatchObject({ mapped: true, reviewOnly: true, profile: { mode: 'support' } });
+    expect(suggestedBrief(quarry.profile)).toMatch(/^\[FormLogic Review only v1\]/);
+  });
+
   it('recognises the old photo booth manifest and keeps dog wash and walk bookings separate', () => {
     expect(receptionistProfile('Renamed', '{"name":"FL-217 · Data Import Mapping & Reconciliation"}').acceptsAppointments).toBe(true);
     expect(receptionistProfile('FL-217', '{}').acceptsAppointments).toBe(false);

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { resolve, dirname, basename } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { artifactFiles, assertNoInterruptedPromotion, checkEntryDocuments, checkRuntimeArtifact, checkZippTorchTree, checkZippTree, checkZippVariantTree, installRuntimeArtifact, isZippEngineWasm, isZippModuleRecord, LINKED_ASSET, wasmCustomSections, wasmStackBytes, writeRuntimeManifest, ZIPP_MODULE_TREE_REQUIRED, ZIPP_TREE_REQUIRED, zippReleaseIdentity, zippTorchIdentity, zippTreeRequired, zippVariantIdentity } from './hosted-runtime-artifact.mjs';
+import { hostedRuntimeCapabilities, artifactFiles, assertNoInterruptedPromotion, checkEntryDocuments, checkRuntimeArtifact, checkZippTorchTree, checkZippTree, checkZippVariantTree, installRuntimeArtifact, isZippEngineWasm, isZippModuleRecord, LINKED_ASSET, wasmCustomSections, wasmStackBytes, writeRuntimeManifest, ZIPP_MODULE_TREE_REQUIRED, ZIPP_TREE_REQUIRED, zippReleaseIdentity, zippTorchIdentity, zippTreeRequired, zippVariantIdentity } from './hosted-runtime-artifact.mjs';
 import { wasmModule, writeZippTree, zippEngineWasm, zippModuleReleaseFixture, zippReleaseFixture, zippTreeMap } from './zipp-release-fixture.mjs';
 
 const identity = { version: '0.0.17', sha256: 'a'.repeat(64) };
@@ -22,6 +22,22 @@ async function fixture(t) {
   await writeRuntimeManifest(directory, identity);
   return directory;
 }
+
+test('source-built manifests carry the capabilities declared by that exact SoftN host', async t => {
+  const directory = await fixture(t);
+  const init = [
+    "export const RUNTIME_ENGINES: readonly EngineId[] = ['zipp-web', 'host-js'];",
+    "export const RUNTIME_FEATURES: readonly string[] = ['links/1', 'host-zipp/1'];",
+  ].join('\n');
+  const glue = "export const ZIPP_GLUE_EXPORTS = [\n  'default',\n  'Engine',\n] as const;";
+  await writeRuntimeManifest(directory, identity, hostedRuntimeCapabilities(init, glue));
+  const manifest = await checkRuntimeArtifact(directory, identity);
+  assert.deepEqual(manifest.engines, ['host-js', 'zipp-web']);
+  assert.deepEqual(manifest.features, ['host-zipp/1', 'links/1']);
+  assert.deepEqual(manifest.zippGlueExports, ['default', 'Engine']);
+  assert.throws(() => hostedRuntimeCapabilities(init.replace('RUNTIME_FEATURES', 'ABSENT'), glue), /RUNTIME_FEATURES/);
+  assert.throws(() => hostedRuntimeCapabilities(init, "export const ZIPP_GLUE_EXPORTS = ['default', ...more];"), /ZIPP_GLUE_EXPORTS/);
+});
 
 test('accepts a complete build with the same engine identity', async t => {
   const directory = await fixture(t);

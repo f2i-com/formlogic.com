@@ -1,0 +1,281 @@
+{
+  "C064": {
+    "read": "Read FL-038 scheduled yard visit for a container still at the same active location under its stored booking, with no transit or duplicate bay occupancy.",
+    "predicate": "Active non-internal FL-237 host and reviewed contact at the same site. Current non-demo source, future same-day window and no offset ambiguity. Exact local host revision required.",
+    "paths": {
+      "booking_ref": "access_visits.booking_id",
+      "host_ref": "local FL-237 hosts.id",
+      "window_at": "access_visits.visit_date + parsed time_window start"
+    },
+    "transforms": {
+      "booking_ref": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "host_ref": "Destination-only, rechecked locally",
+      "window_at": "Strict calendar window in approved IANA zone to UTC"
+    },
+    "destination": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "command": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "VisitorTest::testC064ContainerMustRemainAtYard"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/VisitorTest.php",
+      "formlogic/backend/src/Services/Workspace/VisitorReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/visitor-evidence.json"
+    ],
+    "limitations": "Only a strictly formatted interval is usable. No visitor identity, seals, bay details or ID evidence. FL-237 has no pre-registration state. Front desk alone controls real access.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C081": {
+    "read": "Read FL-049 sold unreleased lot with verified collector, fully reconciled recorded settlement and vendor approval of the matching high bid below reserve.",
+    "predicate": "Active non-internal FL-237 host and reviewed contact at the same site. Current non-demo source, future same-day window and no offset ambiguity. Exact local host revision required.",
+    "paths": {
+      "pass_ref": "excluded because passes issue after release",
+      "lot_ref": "lots.id",
+      "pickup_at": "local approved receipt window start"
+    },
+    "transforms": {
+      "pass_ref": "Excluded. A gate pass indicates a completed release.",
+      "lot_ref": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "pickup_at": "Destination-only, rechecked locally"
+    },
+    "destination": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "command": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "VisitorTest::testC081BelowReserveRequiresVendorDecisionAndNoPass"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/VisitorTest.php",
+      "formlogic/backend/src/Services/Workspace/VisitorReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/visitor-evidence.json"
+    ],
+    "limitations": "A gate pass is a completed release, so any existing pass blocks the preview. No inferred arrival time, identity or amount. FL-237 has no pre-registration state. Front desk alone controls real access.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "pass_ref"
+    ]
+  },
+  "C094": {
+    "read": "Read an FL-059 confirmed reservation and live visitor-only bay. Block active resident permits and conflicting reservations.",
+    "predicate": "Active non-internal FL-237 host and reviewed contact at the same site. Current non-demo source, future same-day window and no offset ambiguity. Exact local host revision required.",
+    "paths": {
+      "bay_ref": "reservations.bay_id",
+      "booking_ref": "reservations.id",
+      "start_at": "reservations.booking_date + start_time",
+      "end_at": "reservations.booking_date + end_time"
+    },
+    "transforms": {
+      "bay_ref": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "booking_ref": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "start_at": "Strict calendar window in approved IANA zone to UTC",
+      "end_at": "Strict calendar window in approved IANA zone to UTC"
+    },
+    "destination": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "command": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "VisitorTest::testC094ResidentBayExcluded"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/VisitorTest.php",
+      "formlogic/backend/src/Services/Workspace/VisitorReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/visitor-evidence.json"
+    ],
+    "limitations": "Regular visitor bays only. No household, vehicle, resident permit or contact details. FL-237 has no pre-registration state. Front desk alone controls real access.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C249": {
+    "read": "Read an approved FL-198 contractor slot. Verify current induction, valid insurance, allocated stand when assigned, exact duration and no overlap.",
+    "predicate": "Active non-internal FL-237 host and reviewed contact at the same site. Current non-demo source, future same-day window and no offset ambiguity. Exact local host revision required.",
+    "paths": {
+      "slot_ref": "access_slots.id",
+      "contractor_ref": "access_slots.contractor_id",
+      "start_at": "access_slots.access_date + start_time",
+      "end_at": "access_slots.access_date + end_time"
+    },
+    "transforms": {
+      "slot_ref": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "contractor_ref": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "start_at": "Strict calendar window in approved IANA zone to UTC",
+      "end_at": "Strict calendar window in approved IANA zone to UTC"
+    },
+    "destination": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "command": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "VisitorTest::testC249ContractorInductionAndInsurance"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/VisitorTest.php",
+      "formlogic/backend/src/Services/Workspace/VisitorReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/visitor-evidence.json"
+    ],
+    "limitations": "No insurance document, licence, exhibitor, contractor or vehicle details. FL-237 has no pre-registration state. Front desk alone controls real access.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C323": {
+    "read": "Read FL-036 confirmed dock booking, active carrier and bay inside operating hours. Check minute offsets, pending delays and conflicts.",
+    "predicate": "Active non-internal FL-237 host and reviewed contact at the same site. Current non-demo source, future same-day window and no offset ambiguity. Exact local host revision required.",
+    "paths": {
+      "booking_ref": "bookings.id",
+      "carrier_ref": "bookings.carrier_id",
+      "start_at": "bookings.booking_date + start_time",
+      "end_at": "bookings.booking_date + end_time"
+    },
+    "transforms": {
+      "booking_ref": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "carrier_ref": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "start_at": "Strict calendar window in approved IANA zone to UTC",
+      "end_at": "Strict calendar window in approved IANA zone to UTC"
+    },
+    "destination": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "command": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "VisitorTest::testC323DelayedStandbyIsNotConfirmed"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/VisitorTest.php",
+      "formlogic/backend/src/Services/Workspace/VisitorReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/visitor-evidence.json"
+    ],
+    "limitations": "No standby or delayed booking. No vehicle, driver, proof or delivery details. FL-237 has no pre-registration state. Front desk alone controls real access.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C417": {
+    "read": "Read an active, compliant FL-192 allocation for an approved applicant and allocated event. Check pitch span, overlap, service gaps and absence of any completed arrival.",
+    "predicate": "Active non-internal FL-237 host and reviewed contact at the same site. Current non-demo source, future same-day window and no offset ambiguity. Exact local host revision required.",
+    "paths": {
+      "allocation_ref": "allocations.id",
+      "arrival_at": "events.bump_in_date + parsed allocations.bump_in_slot start"
+    },
+    "transforms": {
+      "allocation_ref": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "arrival_at": "Strict calendar window in approved IANA zone to UTC"
+    },
+    "destination": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "command": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "VisitorTest::testC417OnlyFullyAllocatedPreArrival"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/VisitorTest.php",
+      "formlogic/backend/src/Services/Workspace/VisitorReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/visitor-evidence.json"
+    ],
+    "limitations": "FL-192 may have no arrival until actual check-in. A recorded arrival blocks another visit. No stall owner, vehicle, permit or pitch details. FL-237 has no pre-registration state. Front desk alone controls real access.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C425": {
+    "read": "Read FL-204 active guest and confirmed, signed appearance for a pre-production episode. Check the approved local window matches the record date and guest availability.",
+    "predicate": "Active non-internal FL-237 host and reviewed contact at the same site. Current non-demo source, future same-day window and no offset ambiguity. Exact local host revision required.",
+    "paths": {
+      "guest_token": "guests.id",
+      "start_at": "local approved front desk appointment start",
+      "end_at": "local approved front desk appointment end"
+    },
+    "transforms": {
+      "guest_token": "Revocable pair alias scoped to subject, purpose, site and expiry",
+      "start_at": "Destination-only, rechecked locally",
+      "end_at": "Destination-only, rechecked locally"
+    },
+    "destination": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "command": "FL-237 private visitor preview only. No badge assignment, sign-in, checkout, fee, message or access grant.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "VisitorTest::testC425GuestPermissionAndExactLocalWindow"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/VisitorTest.php",
+      "formlogic/backend/src/Services/Workspace/VisitorReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/visitor-evidence.json"
+    ],
+    "limitations": "No guessed appointment from the episode date. No biography, fee, contact data, publication or content edits. FL-237 has no pre-registration state. Front desk alone controls real access.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  }
+}

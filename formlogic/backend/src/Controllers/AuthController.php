@@ -322,10 +322,12 @@ class AuthController
         return is_string($email) && $email !== '' ? $email : 'demo@formlogic.local';
     }
 
-    /** Whether the public no-signup demo is available. Defaults on. */
-    private function demoEnabled(): bool
+    /** The public workspace demo is independent of the types of packs listed in the catalogue. */
+    public static function demoEnabled(): bool
     {
-        return strtolower((string)($_ENV['DEMO_ENABLED'] ?? 'true')) !== 'false';
+        // Preserve the documented default on existing installations. An explicit
+        // negative or invalid value must disable both discovery and sign-in.
+        return filter_var(Environment::get('DEMO_ENABLED', 'true'), FILTER_VALIDATE_BOOLEAN);
     }
 
     /** User payload + `isDemo` (demo banner) and `isAdmin` (admin panel access) flags.
@@ -360,7 +362,7 @@ class AuthController
      */
     public function demoStart(Request $request, Response $response): Response
     {
-        if (!$this->demoEnabled()) {
+        if (!self::demoEnabled()) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'The live demo is not available right now.'], 403);
         }
 
@@ -389,7 +391,7 @@ class AuthController
      */
     public function demoApps(Request $request, Response $response): Response
     {
-        if (!$this->demoEnabled() || $this->appService === null || \FormLogic\Services\SoftnPackCatalog::softnOnly()) {
+        if (!self::demoEnabled() || $this->appService === null || \FormLogic\Services\SoftnPackCatalog::softnOnly()) {
             return $this->jsonResponse($response, ['apps' => []]);
         }
 
@@ -439,7 +441,7 @@ class AuthController
      */
     public function demoForms(Request $request, Response $response): Response
     {
-        if (!$this->demoEnabled() || $this->db === null) {
+        if (!self::demoEnabled() || $this->db === null) {
             return $this->jsonResponse($response, ['forms' => []]);
         }
 

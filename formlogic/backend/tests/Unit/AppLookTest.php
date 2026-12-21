@@ -251,6 +251,7 @@ final class AppLookTest extends TestCase
         $domains = $this->createMock(AppDomainService::class);
         $domains->method('resolveAppSlugByHost')->willReturnCallback(static fn(string $host) => $host === 'outerstead.example' && $domainApp ? ['slug' => $domainApp['slug']] + $domainApp + ['mode' => 'runtime_direct'] : null);
         $domains->method('isThisSiteHost')->willReturnCallback(static fn(string $host) => $host === 'forms.example');
+        $domains->method('isPlatformHost')->willReturnCallback(static fn(string $host) => $host === 'forms.example');
         $this->service = new AppLookService($this->install(['icon' => 'assets/icon.svg', 'description' => 'First <Light>.'], ['assets/icon.svg' => self::SVG, 'assets/art/logo.png' => self::png()]));
         return new AppLookController($apps, $this->service, $domains);
     }
@@ -261,6 +262,26 @@ final class AppLookTest extends TestCase
         foreach ($headers as $name => $value) $request = $request->withHeader($name, $value);
         parse_str((string) parse_url($uri, PHP_URL_QUERY), $query);
         return ($user !== null ? $request->withAttribute('userId', $user) : $request)->withQueryParams($query);
+    }
+
+    public function testIndustryDirectHtmlHasOneTitleAndNoFilteredCanonicalOrUnknownGuide(): void
+    {
+        $controller = $this->controller(self::app());
+        $this->builtSitePage();
+        $url = 'https://forms.example/industries/construction';
+        $response = $controller->industries($this->get($url), new Response(), 'construction', false);
+        self::assertSame(200, $response->getStatusCode());
+        $html = (string) $response->getBody();
+        self::assertStringContainsString('<title>Construction apps | FormLogic</title>', $html);
+        self::assertSame(1, substr_count($html, 'property="og:image"'));
+        self::assertStringContainsString('<link rel="canonical" href="' . $url . '">', $html);
+        self::assertStringContainsString('<h1>Keep site decisions and revisions together</h1>', $html);
+        self::assertStringContainsString('/packs/sitepulse-site-diary-softn', $html);
+        $filtered = $controller->industries($this->get($url . '?q=test'), new Response(), 'construction', false);
+        self::assertSame('noindex, nofollow', $filtered->getHeaderLine('X-Robots-Tag'));
+        self::assertStringNotContainsString('rel="canonical"', (string) $filtered->getBody());
+        self::assertSame(404, $controller->industries($this->get($url), new Response(), 'unreviewed', false)->getStatusCode());
+        self::assertSame(404, $controller->industries($this->get('https://outerstead.example/industries'), new Response(), null, false)->getStatusCode());
     }
 
     public function testAnSvgIconIsServedSoThatNothingInItEverRuns(): void

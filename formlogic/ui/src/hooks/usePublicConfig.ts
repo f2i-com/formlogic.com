@@ -8,6 +8,8 @@ import { api, DEFAULT_PLATFORM_PLANS, type PlatformPlans } from '../lib/api';
 export interface PublicConfig {
   /** BETA_MODE=true: Cloud is free and payments are disabled. */
   betaMode: boolean;
+  /** The server accepts passwordless entry to the shared demo workspace. */
+  demoEnabled: boolean;
   plans: PlatformPlans;
   /** Whether transactional email can actually be sent (MAIL_FROM_ADDRESS + a delivery path). */
   emailConfigured: boolean;
@@ -23,6 +25,7 @@ export interface PublicConfig {
 // to email support on an instance that can send mail, e.g. when /health is unreachable or old).
 const DEFAULTS: PublicConfig = {
   betaMode: false,
+  demoEnabled: false,
   plans: DEFAULT_PLATFORM_PLANS,
   emailConfigured: true,
   supportEmail: 'hello@formlogic.com',
@@ -33,7 +36,8 @@ const DEFAULTS: PublicConfig = {
 let cached: PublicConfig | null = null;
 
 export function usePublicConfig(): PublicConfig {
-  const [cfg, setCfg] = useState<PublicConfig>(cached ?? DEFAULTS);
+  // Only advertise the workspace demo when the current server confirms it.
+  const [cfg, setCfg] = useState<PublicConfig>(() => ({ ...(cached ?? DEFAULTS), demoEnabled: false }));
   useEffect(() => {
     /* Refresh on mount so admin edits appear without restarting the SPA. */
     let active = true;
@@ -42,6 +46,7 @@ export function usePublicConfig(): PublicConfig {
         if (!active) return;
         cached = {
           betaMode: !!res.data?.betaMode,
+          demoEnabled: res.data?.demoEnabled === true,
           plans: res.data?.plans ?? DEFAULT_PLATFORM_PLANS,
           // Only treat email as unconfigured when the backend explicitly says so.
           emailConfigured: res.data?.emailConfigured !== false,

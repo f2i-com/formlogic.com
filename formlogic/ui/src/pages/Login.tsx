@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
 import { Input } from '../components/ui/Input';
 import { PasswordInput } from '../components/ui/PasswordInput';
-import { Mail, Lock, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { Mail, Lock, ShieldCheck, ArrowLeft, Play } from 'lucide-react';
 import { usePublicConfig } from '../hooks/usePublicConfig';
 import { signInDestination } from '../lib/authRedirect';
 import { useAppWelcome } from '../hooks/useAppWelcome';
@@ -21,7 +21,7 @@ export function Login() {
   const [mfaCode, setMfaCode] = useState('');
   const [rememberBrowser, setRememberBrowser] = useState(true);
   // For the two-factor lockout escape hatch below.
-  const { supportEmail } = usePublicConfig();
+  const { supportEmail, demoEnabled } = usePublicConfig();
 
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -212,6 +212,14 @@ export function Login() {
 
           <AuthSubmit isLoading={isLoading}>Sign in</AuthSubmit>
         </form>
+      )}
+      {demoEnabled && !mfaToken && !user && !isLoading && dest === '/' && (
+        <Link
+          to="/demo"
+          className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-primary-200 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50 dark:border-primary-800 dark:text-primary-300 dark:hover:bg-primary-950"
+        >
+          <Play className="size-4" aria-hidden="true" /> Try live demo
+        </Link>
       )}
     </AuthLayout>
   );

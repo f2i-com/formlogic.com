@@ -117,6 +117,45 @@ final class RateLimitMiddlewareTest extends TestCase
         $this->assertSame(429, $this->answer($limit, 'owner@example.com', '203.0.113.20', 'POST'), 'reads and writes, from any address, are one budget');
     }
 
+    public function testMarketplaceFrameImportsDoNotSpendPageOrBackendRequests(): void
+    {
+        $index = (string) file_get_contents(dirname(__DIR__, 2) . '/public/index.php');
+        $this->assertStringContainsString("\$mktSessionLimiter = new RateLimitMiddleware(\$rateLimiter, 15, 60, 'mkt_sandbox_session');", $index);
+        $this->assertStringContainsString("\$mktSandboxLimiter = new RateLimitMiddleware(\$rateLimiter, 180, 60, 'mkt_sandbox');", $index);
+        $this->assertStringContainsString("\$mktAssetLimiter = new RateLimitMiddleware(\$rateLimiter, 15 * 30, 60, 'mkt_sandbox_assets');", $index);
+        $this->assertSame(1, substr_count($index, '->add($mktFrameLimiter)'));
+        $this->assertMatchesRegularExpression('/->serveDemoFrame\([^\n]+\n\}\)->add\(\$mktFrameLimiter\);/', $index);
+        $this->assertSame(1, preg_match('/\$mktFrameLimiter = (function \(\$request, \$handler\).*?\n\};)/s', $index, $found));
+
+        $limiter = $this->createMock(RateLimiter::class);
+        $limiter->method('hit')->willReturnCallback(fn (string $key) => $this->hits[$key] = ($this->hits[$key] ?? 0) + 1);
+        $limiter->method('secondsUntilReset')->willReturn(30);
+        $mktAssetLimiter = new RateLimitMiddleware($limiter, 450, 60, 'mkt_sandbox_assets');
+        $mktSandboxLimiter = new RateLimitMiddleware($limiter, 180, 60, 'mkt_sandbox');
+        $getArgs = static fn ($request) => $request->getAttribute('args');
+        // Exercise the exact route middleware, as in the native version probe test.
+        $frame = eval('return ' . $found[1]);
+        $handler = new class implements RequestHandlerInterface {
+            public function handle(ServerRequestInterface $request): ResponseInterface { return new SlimResponse(); }
+        };
+        $request = (new ServerRequestFactory())->createServerRequest('GET', 'http://formlogic.local/', ['REMOTE_ADDR' => '203.0.113.10']);
+        $get = static fn (string $path) => $frame($request->withAttribute('args', ['path' => $path]), $handler);
+
+        // Fifteen previews, each loading the full allowance of CSS and modules.
+        foreach (range(1, 15) as $start) {
+            $this->assertSame(200, $get('')->getStatusCode());
+            foreach (range(0, 29) as $i) {
+                $path = ['kit/turnkey.css', 'js/main.js', '__fl_softn_api.mjs', 'lib/vendor.cjs'][$i % 4];
+                $this->assertSame(200, $get($path)->getStatusCode());
+            }
+        }
+        $this->assertSame(429, $get('js/main.js')->getStatusCode());
+        foreach (['index.html', 'schedule', 'book.js/view', 'index.html?foo=.css#section'] as $path) {
+            $this->assertSame('180', $get($path)->getHeaderLine('X-RateLimit-Limit'));
+        }
+        $this->assertSame('160', $mktSandboxLimiter->process($request->withMethod('POST'), $handler)->getHeaderLine('X-RateLimit-Remaining'));
+    }
+
     public function testARequestWithoutAnAccountIsKeyedByAddress(): void
     {
         $limit = $this->middleware(1);

@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "appVersion": "1.0.1",
+  "schemaVersion": 2,
+  "apps": {
+    "shift": "fl-111-mine-shift-handover",
+    "weighbridge": "fl-112-quarry-weighbridge-dockets",
+    "rebuild": "fl-113-mining-component-rebuilds",
+    "stockpile": "fl-115-ore-stockpile-reconciliation",
+    "road": "fl-116-haul-road-maintenance",
+    "standby": "fl-117-heavy-equipment-standby"
+  },
+  "recipes": {
+    "rebuild": {
+      "source": "shift",
+      "destination": "rebuild",
+      "provides": "machines",
+      "consumes": "actions",
+      "key": "equipment_tag",
+      "targetKey": "machine_code",
+      "fields": [
+        "id",
+        "action_code",
+        "origin_shift_id",
+        "current_shift_id",
+        "equipment_tag",
+        "status",
+        "version",
+        "open_actions"
+      ],
+      "targetFields": [
+        "id",
+        "machine_code",
+        "status",
+        "version",
+        "rebuild_ref",
+        "current_stage",
+        "opened_at",
+        "review_completion"
+      ],
+      "actions": [
+        "propose_rebuild"
+      ],
+      "events": [
+        "rebuild.requested"
+      ],
+      "effect": "Match equipment by exact plant code. Send a proposal for review. Only a supervisor in the original app can close an action."
+    },
+    "standby": {
+      "source": "shift",
+      "destination": "standby",
+      "provides": "assets",
+      "consumes": "actions",
+      "key": "equipment_tag",
+      "targetKey": "asset_code",
+      "fields": [
+        "id",
+        "action_code",
+        "origin_shift_id",
+        "current_shift_id",
+        "equipment_tag",
+        "status",
+        "version",
+        "open_actions"
+      ],
+      "targetFields": [
+        "id",
+        "asset_code",
+        "status",
+        "version",
+        "start_at",
+        "end_at",
+        "shift_code",
+        "minutes_by_shift"
+      ],
+      "actions": [],
+      "events": [],
+      "effect": "Read downtime and standby for mapped machines. This does not certify the equipment for service."
+    },
+    "road": {
+      "source": "shift",
+      "destination": "road",
+      "provides": "sections",
+      "consumes": "actions",
+      "key": "area_id",
+      "targetKey": "section_code",
+      "fields": [
+        "id",
+        "action_code",
+        "origin_shift_id",
+        "current_shift_id",
+        "area_id",
+        "status",
+        "version",
+        "area_code",
+        "open_actions"
+      ],
+      "targetFields": [
+        "id",
+        "section_code",
+        "status",
+        "version",
+        "request_id",
+        "request_status"
+      ],
+      "actions": [
+        "propose_inspection"
+      ],
+      "events": [
+        "road.requested"
+      ],
+      "effect": "Send a road issue for review against a selected section. The original action stays open."
+    },
+    "stockpile": {
+      "source": "weighbridge",
+      "destination": "stockpile",
+      "provides": "piles",
+      "consumes": "dockets",
+      "key": "product_id",
+      "targetKey": "pile_code",
+      "fields": [
+        "id",
+        "docket_number",
+        "product_id",
+        "dispatch_date",
+        "net_kg",
+        "status",
+        "version",
+        "product_code",
+        "reversal_date",
+        "restored_kg"
+      ],
+      "targetFields": [
+        "id",
+        "pile_code",
+        "material",
+        "status",
+        "version",
+        "opening_kg",
+        "movement_date",
+        "qty_kg",
+        "from_pile_id",
+        "to_pile_id",
+        "docket_ref",
+        "balance_kg"
+      ],
+      "actions": [
+        "approve_dispatch",
+        "approve_reversal"
+      ],
+      "events": [
+        "docket.issued",
+        "docket.voided"
+      ],
+      "effect": "After approval transfer whole kilograms to the nominated outbound holding pile. A separately reviewed reversal transfers them back. Prices and customer details stay private."
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FormLogic reviewed workspace contract extension v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "appVersion",
+    "schemaVersion",
+    "apps",
+    "recipes"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "appVersion": {
+      "const": "1.0.1"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "apps": {
+      "const": {
+        "shift": "fl-111-mine-shift-handover",
+        "weighbridge": "fl-112-quarry-weighbridge-dockets",
+        "rebuild": "fl-113-mining-component-rebuilds",
+        "stockpile": "fl-115-ore-stockpile-reconciliation",
+        "road": "fl-116-haul-road-maintenance",
+        "standby": "fl-117-heavy-equipment-standby"
+      }
+    },
+    "recipes": {
+      "type": "object",
+      "required": [
+        "rebuild",
+        "standby",
+        "road",
+        "stockpile"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rebuild": {
+          "$ref": "#/$defs/recipe"
+        },
+        "standby": {
+          "$ref": "#/$defs/recipe"
+        },
+        "road": {
+          "$ref": "#/$defs/recipe"
+        },
+        "stockpile": {
+          "$ref": "#/$defs/recipe"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "destination",
+        "provides",
+        "consumes",
+        "key",
+        "targetKey",
+        "fields",
+        "targetFields",
+        "actions",
+        "events",
+        "effect"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "destination": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "provides": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "consumes": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "targetKey": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "targetFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "uniqueItems": true
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "uniqueItems": true
+        },
+        "effect": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

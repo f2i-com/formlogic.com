@@ -1103,8 +1103,18 @@ class AppService
             $params['updated_at'] = date('Y-m-d H:i:s');
 
             $sql = "UPDATE apps SET " . implode(', ', $updates) . " WHERE id = :id";
-            $stmt = $this->mysql->prepare($sql);
-            $stmt->execute($params);
+            $archive = ($params['status'] ?? null) === 'archived';
+            $own = $archive && !$this->mysql->inTransaction();
+            if ($own) $this->mysql->beginTransaction();
+            try {
+                $stmt = $this->mysql->prepare($sql);
+                $stmt->execute($params);
+                if ($archive) Workspace\WorkspaceLifecycle::suspend($this->mysql, $appId);
+                if ($own) $this->mysql->commit();
+            } catch (\Throwable $e) {
+                if ($own && $this->mysql->inTransaction()) $this->mysql->rollBack();
+                throw $e;
+            }
         }
 
         return $this->getApp($appId);

@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Lock, Monitor, Play, RefreshCw, ShieldCheck, Smartphone, Sparkles, Database } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { resolveFileUrl, type MarketplaceDemoSession } from '../../lib/api';
-import { ensureSandboxSession, resetSandboxSession, writeStoredSandboxSession } from '../../lib/demoSandboxSession';
+import { sandboxSession, type SandboxIssue } from '../../lib/demoSandboxSession';
+import { currentSessionGeneration, subscribeSessionGeneration } from '../../lib/sessionGeneration';
+import { measurePilot } from '../../lib/pilotMetrics';
+import { SandboxTask } from './SandboxTask';
 import { cn } from '../../lib/utils';
 
 interface MarketplaceDemoFrameProps {
@@ -21,7 +24,69 @@ interface MarketplaceDemoFrameProps {
   onSessionReset?: () => void;
 }
 
-export function MarketplaceDemoFrame({
+export function MarketplaceDemoFrame(props: MarketplaceDemoFrameProps) {
+  const generation = useSyncExternalStore(subscribeSessionGeneration, currentSessionGeneration, currentSessionGeneration);
+  return <SandboxFrame key={`${generation}:${props.slug}`} {...props} />;
+}
+
+// Keep this separate from the session. Retrying a failed frame must not clear
+// the visitor's temporary records or mint a second guest session.
+function SandboxViewer({ session, name, busy, reload, replace }: {
+  session: MarketplaceDemoSession;
+  name: string;
+  busy: boolean;
+  reload: () => void;
+  replace: () => void;
+}) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [problem, setProblem] = useState<'slow' | 'failed'>();
+  useLayoutEffect(() => {
+    if (session.frameSignal !== 1) return;
+    let settled = false;
+    const timer = window.setTimeout(() => setProblem('slow'), 15_000);
+    const receive = (event: MessageEvent) => {
+      // No permissions or data flow through this channel. An opaque sandbox
+      // has origin "null", so also bind notices to this specific window.
+      if (settled || !event.source || event.source !== frame.current?.contentWindow || event.origin !== 'null') return;
+      if (event.data !== 'fl-demo:ready' && event.data !== 'fl-demo:failed') return;
+      settled = true;
+      window.clearTimeout(timer);
+      if (event.data === 'fl-demo:ready') {
+        setProblem(undefined);
+        measurePilot('sandbox_ready', session.slug);
+      } else setProblem('failed');
+    };
+    window.addEventListener('message', receive);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('message', receive);
+    };
+  }, [session]);
+  return (
+    <div className="flex h-full flex-col">
+      {problem && (
+        <div role="alert" className="space-y-2 border-b border-amber-200 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
+          <p>{problem === 'failed' ? 'The app encountered a problem while loading.' : 'Still waiting for the app to load.'} Reload the viewer to keep your temporary records, or start over with a new copy.</p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" disabled={busy} onClick={reload}>Reload viewer</Button>
+            <Button size="sm" variant="outline" disabled={busy} onClick={replace}>Start fresh copy</Button>
+          </div>
+        </div>
+      )}
+      <iframe
+        ref={frame}
+        title={name + ' live sandbox'}
+        src={resolveFileUrl(session.framePath)}
+        onLoad={session.frameSignal === 1 ? undefined : () => measurePilot('sandbox_ready', session.slug)}
+        sandbox="allow-scripts allow-forms"
+        referrerPolicy="no-referrer"
+        className="min-h-0 w-full flex-1 border-0 bg-white"
+      />
+    </div>
+  );
+}
+
+function SandboxFrame({
   slug,
   name,
   sourceProtected = true,
@@ -39,10 +104,17 @@ export function MarketplaceDemoFrame({
   const [session, setSession] = useState<MarketplaceDemoSession | null>(null);
   const [loading, setLoading] = useState(false);
   const [resetting, setResetting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [issue, setIssue] = useState<SandboxIssue | null>(null);
+  const [warning, setWarning] = useState(false);
+  const [expired, setExpired] = useState(false);
+  const restartButton = useRef<HTMLButtonElement>(null);
+  const resetButton = useRef<HTMLButtonElement>(null);
+  const [throttled, setThrottled] = useState(false);
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [frameKey, setFrameKey] = useState(0);
-  const autoLaunchedRef = useRef<string | null>(null);
+  const activeRequest = useRef(0);
+  const busy = useRef(false);
+  const restoreFocus = useRef(false);
   const lastResetSignalRef = useRef<number>(resetSignal);
   const onSessionReadyRef = useRef(onSessionReady);
   const onSessionResetRef = useRef(onSessionReset);
@@ -52,94 +124,115 @@ export function MarketplaceDemoFrame({
     onSessionResetRef.current = onSessionReset;
   }, [onSessionReady, onSessionReset]);
 
-  const commitSession = useCallback((next: MarketplaceDemoSession | null) => {
-    setSession(next);
-    writeStoredSandboxSession(slug, next);
-    onSessionReadyRef.current?.(next);
-  }, [slug]);
 
-  const [prevSlug, setPrevSlug] = useState(slug);
-  if (prevSlug !== slug) {
-    setPrevSlug(slug);
-    setLoading(false);
-    setResetting(false);
-  }
-  const reqSeqRef = useRef(0);
-  useEffect(() => {
-    reqSeqRef.current += 1;
-    return () => {
-      reqSeqRef.current += 1;
-    };
-  }, [slug]);
+  useEffect(() => () => {
+    ++activeRequest.current;
+    busy.current = false;
+  }, []);
 
-  const launch = useCallback(async (forceNew = false) => {
-    const seq = ++reqSeqRef.current;
-    setLoading(true);
-    setError(null);
+  const request = useCallback(async (operation: 'start' | 'reset' | 'replace') => {
+    if (busy.current || throttled) return;
+    restoreFocus.current = document.activeElement === resetButton.current || document.activeElement === restartButton.current;
+    busy.current = true;
+    const seq = ++activeRequest.current;
+    setLoading(operation !== 'reset');
+    setResetting(operation === 'reset');
+    setIssue(null);
     try {
-      const next = await ensureSandboxSession(slug, forceNew);
-      if (reqSeqRef.current !== seq) return;
-      if (!next) {
-        setError('Could not start the live sandbox demo.');
+      const result = await sandboxSession(slug, operation);
+      if (seq !== activeRequest.current) return;
+      if (result.issue) {
+        if (operation === 'reset' || operation === 'replace') {
+          // The reset may already have discarded this database. Never keep displaying a stale frame.
+          setSession(null);
+          onSessionReadyRef.current?.(null);
+        }
+        setIssue(result.issue);
+        setThrottled(!!result.issue.retryAfter);
         return;
       }
-      commitSession(next);
-      setFrameKey((k) => k + 1);
-    } catch (err) {
-      if (reqSeqRef.current !== seq) return;
-      setError(err instanceof Error ? err.message : 'Could not start the live sandbox demo.');
+      setSession(result.session);
+      setWarning(false);
+      setExpired(false);
+      setFrameKey(k => k + 1);
+      onSessionReadyRef.current?.(result.session);
+      if (operation === 'reset') onSessionResetRef.current?.();
     } finally {
-      if (reqSeqRef.current === seq) {
+      if (seq === activeRequest.current) {
+        busy.current = false;
+        setResetting(false);
         setLoading(false);
       }
     }
-  }, [slug, commitSession]);
+  }, [slug, throttled]);
 
   useEffect(() => {
-    if (!autoLaunch || autoLaunchedRef.current === slug) return;
-    autoLaunchedRef.current = slug;
-    void Promise.resolve().then(() => launch());
-  }, [autoLaunch, slug, launch]);
+    if (!issue?.retryAfter) return;
+    const wait = window.setTimeout(() => setThrottled(false), issue.retryAfter * 1000);
+    return () => window.clearTimeout(wait);
+  }, [issue]);
 
-  const reset = useCallback(async () => {
-    if (!session || resetting) return;
-    const seq = ++reqSeqRef.current;
-    setResetting(true);
-    setError(null);
-    try {
-      const next = await resetSandboxSession(slug);
-      if (reqSeqRef.current !== seq) return;
-      if (next) {
-        commitSession(next);
-        setFrameKey((k) => k + 1);
-      } else {
-        await launch(true);
-        if (reqSeqRef.current !== seq) return;
-      }
-      onSessionResetRef.current?.();
-    } catch {
-      if (reqSeqRef.current !== seq) return;
-      await launch(true);
-      if (reqSeqRef.current !== seq) return;
-      onSessionResetRef.current?.();
-    } finally {
-      if (reqSeqRef.current === seq) {
-        setResetting(false);
-      }
-    }
-  }, [slug, session, resetting, commitSession, launch]);
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!autoLaunch || autoStarted.current) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      autoStarted.current = true;
+      void request('start');
+    });
+    return () => { cancelled = true; };
+  }, [autoLaunch, request]);
 
   useEffect(() => {
-    if (resetSignal !== lastResetSignalRef.current) {
-      lastResetSignalRef.current = resetSignal;
-      void Promise.resolve().then(() => (session ? reset() : launch(true)));
-    }
-  }, [resetSignal, session, reset, launch]);
+    if (resetSignal === lastResetSignalRef.current) return;
+    lastResetSignalRef.current = resetSignal;
+    void Promise.resolve().then(() => request(session ? 'reset' : 'replace'));
+  }, [resetSignal, session, request]);
 
+  useEffect(() => {
+    if (!session) return;
+    let timer: number;
+    let disposed = false;
+    const sync = () => {
+      if (disposed) return;
+      window.clearTimeout(timer);
+      const remaining = Date.parse(session.expiresAt) - Date.now();
+      if (remaining <= 0) {
+        disposed = true;
+        setSession(null);
+        setWarning(false);
+        setExpired(true);
+        onSessionReadyRef.current?.(null);
+        return;
+      }
+      const warn = remaining <= 120_000;
+      setWarning(warn);
+      timer = window.setTimeout(sync, warn ? remaining : remaining - 120_000);
+    };
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('focus', sync);
+    queueMicrotask(sync);
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', sync);
+      window.removeEventListener('pageshow', sync);
+      window.removeEventListener('focus', sync);
+    };
+  }, [session]);
+
+  useEffect(() => {
+    if (loading || resetting || throttled || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    if (document.activeElement === document.body) {
+      (session ? resetButton : restartButton).current?.focus({ preventScroll: true });
+    }
+  }, [loading, resetting, throttled, session]);
   const activeMode = session?.renderMode ?? renderMode;
   const activeBackend = session?.hasBackend ?? hasBackend;
   const activeRuntime = session?.backendRuntime ?? backendRuntime;
-  const frameUrl = session ? resolveFileUrl(session.framePath) : '';
 
   return (
     <section
@@ -147,7 +240,7 @@ export function MarketplaceDemoFrame({
       className={cn(
         'overflow-hidden bg-white dark:bg-slate-900',
         fullHeight
-          ? 'flex h-full flex-col'
+          ? 'flex h-full flex-col overflow-y-auto'
           : 'rounded-2xl border border-primary-200/80 shadow-sm dark:border-primary-500/30'
       )}
     >
@@ -207,7 +300,9 @@ export function MarketplaceDemoFrame({
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => void reset()}
+                ref={resetButton}
+                onClick={() => void request('reset')}
+                disabled={throttled}
                 isLoading={resetting}
                 leftIcon={<RefreshCw className="h-4 w-4" />}
               >
@@ -218,11 +313,25 @@ export function MarketplaceDemoFrame({
         </div>
       </div>}
 
-      {error && (
+      {issue && (
         <div role="alert" className="border-b border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
-          {error}
+          {issue.message}
         </div>
       )}
+
+      {session && warning && (
+        <p role="status" className="bg-amber-50 px-4 py-2 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+          Your temporary copy expires at <time dateTime={session.expiresAt}>{new Date(session.expiresAt).toLocaleTimeString()}</time>. Its changes will be discarded.
+        </p>
+      )}
+      {session && (session.seedStatus === 'partial' || session.seedStatus === 'failed' || session.seedStatus === 'empty' || session.seedStatus === 'unsupported') && (
+        <p role="status" className="px-4 py-2 text-sm text-slate-700 dark:text-slate-200">
+          {session.seedStatus === 'empty' ? 'This example starts empty by design.' :
+            session.seedStatus === 'unsupported' ? 'This app manages its own example data.' :
+              'The sample could not be fully loaded. You may need to finish setup in the app.'}
+        </p>
+      )}
+      {session && !compact && session.seedStatus !== 'failed' && session.seedStatus !== 'partial' && session.seedStatus !== 'empty' && <SandboxTask slug={slug} onDismiss={() => resetButton.current?.focus()} />}
 
       {!session ? (
         <div className={cn('flex flex-col items-center justify-center gap-4 px-6 py-12 text-center', fullHeight && 'flex-1')}>
@@ -231,7 +340,7 @@ export function MarketplaceDemoFrame({
           </div>
           <div className="max-w-lg space-y-1.5">
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-              {loading ? `Starting ${name} live sandbox…` : `Try ${name} live in a private sandbox`}
+              {loading ? `Starting ${name} live sandbox…` : expired ? 'This temporary demo has expired.' : `Try ${name} live in a private sandbox`}
             </h3>
             <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
               Interact with the real app{activeBackend ? ' and its isolated temporary database' : ''} right here.
@@ -243,21 +352,23 @@ export function MarketplaceDemoFrame({
           <Button
             variant="primary"
             size="lg"
-            onClick={() => void launch()}
+            ref={restartButton}
+            onClick={() => void request(expired ? 'replace' : 'start')}
+            disabled={throttled}
             isLoading={loading}
             leftIcon={<Play className="h-5 w-5" />}
           >
-            {loading ? 'Starting Sandbox…' : 'Launch Live Sandbox'}
+            {loading ? 'Starting Sandbox…' : expired ? 'Restart sandbox' : issue ? 'Retry sandbox' : 'Launch Live Sandbox'}
           </Button>
           <p className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            Temporary sandbox resets automatically after 30 minutes · Your login stays untouched
+            Temporary changes are discarded on expiry · Your login stays untouched
           </p>
         </div>
       ) : (
         <div className={cn(
           'flex flex-col items-center bg-slate-100/90 dark:bg-slate-950',
-          fullHeight ? 'min-h-0 flex-1 p-0' : 'p-3 sm:p-4'
+          fullHeight ? 'min-h-72 flex-1 p-0' : 'p-3 sm:p-4'
         )}>
           <div
             className={cn(
@@ -268,20 +379,19 @@ export function MarketplaceDemoFrame({
               !fullHeight && (device === 'mobile' ? 'w-[390px] max-w-full' : 'w-full')
             )}
           >
-            <iframe
+            <SandboxViewer
               key={`${session.token}:${frameKey}:${refreshSignal}`}
-              title={`${name} live sandbox`}
-              src={frameUrl}
-              sandbox="allow-scripts allow-forms"
-              referrerPolicy="no-referrer"
-              className="h-full w-full border-0 bg-white"
+              session={session}
+              name={name}
+              busy={loading || resetting || throttled}
+              reload={() => setFrameKey(key => key + 1)}
+              replace={() => void request('replace')}
             />
           </div>
           {!fullHeight && !compact && (
             <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-              <span>Isolated sandbox session · Changes are temporary and private to you</span>
-              <span>·</span>
-              <span>{sourceProtected ? 'Source code protected on server' : 'Reset any time with 1 click'}</span>
+              <span>Your copy is private and temporary. Reset to start over.</span>
+              {sourceProtected && <span>Source code stays on the server.</span>}
             </p>
           )}
         </div>

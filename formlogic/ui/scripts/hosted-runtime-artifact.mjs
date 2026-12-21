@@ -785,12 +785,29 @@ export function assertNoInterruptedPromotion(repositoryRoot) {
   }
 }
 
-export async function writeRuntimeManifest(directory, zipp) {
+// Match SoftN's release packager for source builds. File hashes alone cannot tell the
+// host whether a click stays in the frame or what the installed ZIPP must export.
+export function hostedRuntimeCapabilities(engineInit, glue) {
+  function list(source, key) {
+    const values = source.match(new RegExp('export const ' + key + '\\b[^=;]*=\\s*\\[([^\\]]*)\\]'))?.[1];
+    if (!values || !/^\s*(?:['"][\w$/.-]+['"]\s*,\s*)*['"][\w$/.-]+['"]\s*,?\s*$/.test(values)) {
+      throw new Error('Expected a non-empty literal list for ' + key);
+    }
+    return Array.from(values.matchAll(/['"]([\w$/.-]+)['"]/g), match => match[1]);
+  }
+  return {
+    engines: list(engineInit, 'RUNTIME_ENGINES').sort(),
+    features: list(engineInit, 'RUNTIME_FEATURES').sort(),
+    zippGlueExports: list(glue, 'ZIPP_GLUE_EXPORTS'),
+  };
+}
+
+export async function writeRuntimeManifest(directory, zipp, capabilities = {}) {
   const paths = await artifactFiles(directory);
   if (!paths.includes('index.html')) throw new Error('The hosted runtime index is missing.');
   const files = {};
   for (const path of paths) files[path] = digest(await readFile(resolve(directory, path)));
-  await writeFile(resolve(directory, manifestName), JSON.stringify({ formatVersion: 1, zipp: runtimeIdentity(zipp), files }, null, 2) + '\n');
+  await writeFile(resolve(directory, manifestName), JSON.stringify({ formatVersion: 1, zipp: runtimeIdentity(zipp), engines: capabilities.engines, features: capabilities.features, zippGlueExports: capabilities.zippGlueExports, files }, null, 2) + '\n');
 }
 
 /**

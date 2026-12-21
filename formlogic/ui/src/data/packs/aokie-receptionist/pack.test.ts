@@ -510,6 +510,55 @@ describe('aokieReceptionistPack â€” deterministic Realtime appointment requ
     });
   });
 
+  describe('human review policy', () => {
+    const review = '[FormLogic Review only v1]';
+    const input = baseInput();
+    function process(text: string, instructions = review, overrides = {}) {
+      const nodes = {
+        ...emptyNodes(input.callId),
+        settings: [{ answers: { active: 'yes', instructions, sms_enabled: 'yes' } }],
+        turns: [{ answers: { call_id: input.callId, speaker: 'caller', text } }],
+        ...overrides,
+      };
+      const ctx = evaluate(exprFor('after-call-actions', 'ctx'), input, nodes);
+      const extract = JSON.stringify({ intent: 'order', order_items: [{ name: 'Stone', quantity: 1 }],
+        appointments: [{ date: input.date, time: input.time }], callback: true, summary: 'Already voided' });
+      const plan = evaluate(exprFor('after-call-actions', 'plan'), input, { ...nodes, ctx, extract });
+      const outputs = pack.flowBindings!.find(b => b.flow === 'after-call-actions')!.outputActions ?? [];
+      const writes = outputs.filter(action => plan[String(action.when).replace('$result.', '')]);
+      return { plan, writes };
+    }
+
+    it.each([review, 'An older custom brief'])('routes a docket void to exactly one review task for %s', brief => {
+      const message = 'Please void docket 191 and release that order.';
+      const { plan, writes } = process(message, brief);
+      expect(writes).toMatchObject([{ type: 'formlogic.submitResponse', form: '@pack:follow-up-tasks' }]);
+      expect(plan.task).toEqual({ request_id: 'review_' + input.callId, call_id: input.callId, call_link: 'call-response-1',
+        priority: 'high', status: 'open', summary: expect.stringContaining('Review the requested docket void') });
+      for (const status of ['open', 'done']) {
+        const direct_tasks = [{ answers: { ...plan.task, status } }];
+        expect(process(message, brief, { direct_tasks }).writes).toEqual([]);
+      }
+      expect(process(message, brief, { calls: [] }).writes).toEqual([]);
+    });
+
+    it('discards delayed actions once the review desk has been deactivated', () => {
+      const settings = [{ answers: { active: 'no', instructions: review } }];
+      expect(process('Please void this docket', review, { settings }).writes).toEqual([]);
+      const direct = evaluate(exprFor('appointment-request-apply', 'plan'), input, { ...emptyNodes(input.callId), settings });
+      expect(direct).toMatchObject({ ok: false, hasTask: false, hasAppointment: false, hasKickoffSms: false });
+    });
+
+    it('records a message only even if the model inferred an order or an appointment', () => {
+      const { plan, writes } = process('Could you look at my last order?');
+      expect(plan.task.summary).toContain('Review the caller');
+      expect(writes).toMatchObject([{ form: '@pack:follow-up-tasks' }]);
+      const direct = evaluate(exprFor('appointment-request-apply', 'plan'), input,
+        { ...emptyNodes(input.callId), settings: [{ answers: { active: 'yes', instructions: review } }] });
+      expect(direct).toMatchObject({ ok: false, hasTask: false, hasAppointment: false, hasKickoffSms: false });
+    });
+  });
+
   describe('order desk', () => {
     const settings = { responses: [{ answers: { active: 'yes', order_app_id: 'shop', sms_enabled: 'yes' } }] };
     const call = (answers = {}, overrides = {}, moreInputs = {}) => {

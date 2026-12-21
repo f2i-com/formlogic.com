@@ -313,6 +313,45 @@ class ApplicationPackageTest extends TestCase
         $this->assertContains($res['slug'], array_column($connectors['packs'], 'slug'));
     }
 
+    public function testMixedCatalogUsesOneOrderAcrossAllPages(): void
+    {
+        $saved = $_ENV;
+        try {
+            $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = $_ENV['LOCAL_SOFTN_PACKS_DIR'] = '';
+            $_ENV['SOFTN_CATALOG_ONLY'] = 'true';
+            $pack = ['formatVersion' => 1, 'packMeta' => ['name' => 'Mixed order', 'version' => '1.0.0'],
+                'forms' => [['packFormId' => 'f', 'title' => 'F', 'fields' => []]]];
+            $prefix = 'fixture-' . bin2hex(random_bytes(4));
+            foreach (['Zed', 'Élodie', 'Cafe', 'cafe', 'Café', 'Alfa', 'Amber', 'Zoe', 'Secret'] as $i => $name) {
+                $published = self::$catalog->publishPack($pack, $this->userId, ['name' => "$prefix-$i"]);
+                self::$pdo->prepare("UPDATE pack_catalog SET name=?, slug=?, item_type='softn_app', category='Weighbridge', visibility=?, tags='[\"Über %_!\"]', created_at='2025-01-02 00:00:00' WHERE slug=?")
+                    ->execute([$name, "$prefix-$i", $i === 8 ? 'unlisted' : 'public', $published['slug']]);
+            }
+            foreach (['name', 'newest', 'popular', 'top_rated', 'curated'] as $order) {
+                $all = self::$catalog->listPublicPacks([], $order, 1, 100);
+                $full = array_column($all['packs'], 'slug');
+                self::assertContains('agrilog-farm-softn', $full);
+                self::assertContains("$prefix-4", $full);
+                self::assertNotContains("$prefix-8", $full);
+                self::assertSame($all['total'], count(array_unique($full)));
+                $paged = [];
+                for ($page = 1; count($paged) < count($full); $page++) {
+                    $next = self::$catalog->listPublicPacks([], $order, $page, 5);
+                    self::assertNotEmpty($next['packs']);
+                    array_push($paged, ...array_column($next['packs'], 'slug'));
+                }
+                self::assertSame($full, $paged);
+            }
+            foreach (["$prefix-2", 'über    %_!', 'weigh ticket', 'DOCKET'] as $q) {
+                $found = self::$catalog->listPublicPacks(['search' => $q, 'category' => 'Weighbridge'], 'name', 1, 50);
+                self::assertContains("$prefix-2", array_column($found['packs'], 'slug'));
+                self::assertNotContains("$prefix-8", array_column($found['packs'], 'slug'));
+            }
+        } finally {
+            $_ENV = $saved;
+        }
+    }
+
     private function cleanupUser(string $uid): void
     {
         $appIds = self::$pdo->prepare('SELECT id FROM apps WHERE owner_id = ?');

@@ -1,0 +1,221 @@
+{
+  "C085": {
+    "read": "Read pending FL-051 vacate-cleaning inspection, matched vacated agreement, move-out and unit still awaiting cleaning.",
+    "predicate": "Current primary installations, source record/version, duplicate check and current active published locked template, branch and version. No existing non-cancelled run on this date.",
+    "paths": {
+      "unit_ref": "inspections.unit_id",
+      "inspection_ref": "inspections.id",
+      "due_date": "Source supervisor approved_schedule.day on or after agreements.move_out_date"
+    },
+    "transforms": {
+      "unit_ref": "Scoped reference as exact text",
+      "inspection_ref": "Scoped reference as exact text",
+      "due_date": "Validated local calendar date"
+    },
+    "destination": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "command": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "ChecklistTest::testC085VacatedUnitRequiresPendingCleaning"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/ChecklistTest.php",
+      "formlogic/backend/src/Services/Workspace/ChecklistReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/checklist-evidence.json"
+    ],
+    "limitations": "No native inspection due date exists. Requires explicit source scheduling approval tied to record, version, installation and zone. No inventory availability change.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    }
+  },
+  "C228": {
+    "read": "Read FL-177 planned reset on an active section and matching wall.",
+    "predicate": "Current primary installations, source record/version, duplicate check and current active published locked template, branch and version. No existing non-cancelled run on this date.",
+    "paths": {
+      "section_ref": "resets.section_id",
+      "checklist_ref": "local FL-248 templates.id and active published version",
+      "scheduled_at": "resets.scheduled_date + approved_schedule.time"
+    },
+    "transforms": {
+      "section_ref": "Scoped reference as exact text",
+      "checklist_ref": "Destination-only revision checked in local scope",
+      "scheduled_at": "UTC instant and original IANA zone retained"
+    },
+    "destination": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "command": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "ChecklistTest::testC228ClimbingResetDateNeedsApprovedClock"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/ChecklistTest.php",
+      "formlogic/backend/src/Services/Workspace/ChecklistReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/checklist-evidence.json"
+    ],
+    "limitations": "Only the day exists natively. Requires explicit source clock confirmation on the same day. No wall reopening or feedback migration.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    }
+  },
+  "C251": {
+    "read": "Check FL-200 in-progress reset for a room requiring reset after the same completed session.",
+    "predicate": "Current primary installations, source record/version, duplicate check and current active published locked template, branch and version. No existing non-cancelled run on this date.",
+    "paths": {
+      "room_ref": "resets.room_id",
+      "session_ref": "resets.session_id",
+      "checklist_ref": "local FL-248 templates.id and active published version",
+      "due_at": "resets.started_at + target_minutes"
+    },
+    "transforms": {
+      "room_ref": "Scoped reference as exact text",
+      "session_ref": "Scoped reference as exact text",
+      "checklist_ref": "Destination-only revision checked in local scope",
+      "due_at": "UTC instant and original IANA zone retained"
+    },
+    "destination": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "command": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "ChecklistTest::testC251MissingPropNeverMarksRoomReady"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/ChecklistTest.php",
+      "formlogic/backend/src/Services/Workspace/ChecklistReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/checklist-evidence.json"
+    ],
+    "limitations": "Missing or damaged props remain for the native staff workflow. The preview cannot mark rooms ready.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    }
+  },
+  "C290": {
+    "read": "Read FL-238 adopted trial, matching adopted suggestion and decision, and exact rollout date following approval.",
+    "predicate": "Current primary installations, source record/version, duplicate check and current active published locked template, branch and version. No existing non-cancelled run on this date.",
+    "paths": {
+      "trial_ref": "trials.id",
+      "checklist_ref": "local FL-248 templates.id and active published version",
+      "effective_date": "decisions.rollout_date"
+    },
+    "transforms": {
+      "trial_ref": "Revocable purpose and installation bound alias",
+      "checklist_ref": "Destination-only revision checked in local scope",
+      "effective_date": "Validated local calendar date"
+    },
+    "destination": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "command": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "ChecklistTest::testC290OnlyAdoptedTrialWithRollout"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/ChecklistTest.php",
+      "formlogic/backend/src/Services/Workspace/ChecklistReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/checklist-evidence.json"
+    ],
+    "limitations": "Private alias and date only. No suggestion text, contributor identities or edits to locked template versions.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    }
+  },
+  "C308": {
+    "read": "Check FL-006 active unit placement and scheduled visit on the exact due date. A revisit requires the original blocked visit and matching unresolved exception.",
+    "predicate": "Current primary installations, source record/version, duplicate check and current active published locked template, branch and version. No existing non-cancelled run on this date.",
+    "paths": {
+      "site_ref": "placements.site_id",
+      "unit_ref": "placements.unit_id",
+      "due_date": "placements.next_service_due = visits.scheduled_date"
+    },
+    "transforms": {
+      "site_ref": "Scoped reference as exact text",
+      "unit_ref": "Scoped reference as exact text",
+      "due_date": "Validated local calendar date"
+    },
+    "destination": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "command": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "ChecklistTest::testC308BlockedVisitRequiresScheduledRevisit"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/ChecklistTest.php",
+      "formlogic/backend/src/Services/Workspace/ChecklistReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/checklist-evidence.json"
+    ],
+    "limitations": "Blocked visits cannot mark the unit serviced. No service completion, fee or evidence update.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    }
+  },
+  "C337": {
+    "read": "Check FL-061 pending specific-site request that exceeds the requested active site length on a confirmed booking.",
+    "predicate": "Current primary installations, source record/version, duplicate check and current active published locked template, branch and version. No existing non-cancelled run on this date.",
+    "paths": {
+      "site_ref": "requests.requested_site_id",
+      "request_ref": "requests.id",
+      "priority_code": "local reviewed severity code in FL-248 vocabulary"
+    },
+    "transforms": {
+      "site_ref": "Scoped reference as exact text",
+      "request_ref": "Scoped reference as exact text",
+      "priority_code": "Destination-only revision checked in local scope"
+    },
+    "destination": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "command": "FL-248 checklist preparation preview. No runs, answers, exception resolution, sign-off or edits to published versions.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "ChecklistTest::testC337LongRigRemainsUnassignedToShortSite"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/ChecklistTest.php",
+      "formlogic/backend/src/Services/Workspace/ChecklistReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/checklist-evidence.json"
+    ],
+    "limitations": "Long-rig mismatch only. Priority is set by the local reviewer. No relocation, guest data or site reservation.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    }
+  }
+}

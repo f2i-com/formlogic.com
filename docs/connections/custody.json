@@ -1,0 +1,495 @@
+{
+  "C088": {
+    "read": "No guest records selected. Private workforce scope permits only necessary availability or eligibility.",
+    "predicate": "Deny with workforce_scope_required before accessing guest tables.",
+    "paths": {
+      "key_ref": "returns.key_id",
+      "return_ref": "returns.id",
+      "returned_at": "returns.returned_at"
+    },
+    "transforms": {
+      "key_ref": "Blocked by workforce_scope_required. No data released.",
+      "return_ref": "Blocked by workforce_scope_required. No data released.",
+      "returned_at": "Blocked by workforce_scope_required. No data released."
+    },
+    "destination": "Blocked. No FL-236 record read or mutation.",
+    "command": "Blocked. No FL-236 record read or mutation.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "CustodyTest::testC088KeysCannotUseSchedulePermission"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "Key return time is not a schedule window. Reconcile receipts locally, retaining security details in FL-054. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
+    "stage": "schema-verified",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "key_ref",
+      "return_ref",
+      "returned_at"
+    ]
+  },
+  "C231": {
+    "read": "Completed same-day return of one stock item on its closed issue with matching team, clean stock and no reissue.",
+    "predicate": "Current installed owners and explicit field scope, pinned code and selected record version, open period and verified item/site/unit. Check destination history for manual duplicates.",
+    "paths": {
+      "asset_ref": "returns.stock_id",
+      "team_ref": "returns.team_id",
+      "quantity": "count of completed returns per issue",
+      "returned_at": "returns.created_at = issues.closed_at, date matches returns.returned_date",
+      "unit": "one serialised stock record = unit"
+    },
+    "transforms": {
+      "asset_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "team_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "quantity": "Exact count of completed issue returns. Only one physical stock unit.",
+      "returned_at": "Validate instant, offset and zone. Preserve UTC and originating zone.",
+      "unit": "Physical unit, no conversion"
+    },
+    "destination": "FL-243 counts review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-243 counts review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "CustodyTest::testC231StocktakeHasNoDuplicateScans"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "Requires active mapped asset at the stocktake location and no prior count. Provides review evidence only, never substitutes for a physical scan.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C267": {
+    "read": "Active worker and assigned issued device with acknowledged handover, active or completed batch and passed mandatory checks.",
+    "predicate": "Current installed owners and explicit field scope, pinned code and selected record version, open period and verified item/site/unit. Check destination history for manual duplicates.",
+    "paths": {
+      "device_ref": "handovers.device_id",
+      "worker_ref": "handovers.worker_id",
+      "handover_at": "handovers.acknowledged_at"
+    },
+    "transforms": {
+      "device_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "worker_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "handover_at": "Validate instant, offset and zone. Preserve UTC and originating zone."
+    },
+    "destination": "FL-243 transfers review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-243 transfers review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "ledger"
+    ],
+    "tests": [
+      "CustodyTest::testC267OnlyAcknowledgedAssignedDevice"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "Acknowledgement is the reviewed custody event. The asset must be unassigned, destination custodian active, with no intervening or reversed transfers.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C285": {
+    "read": "No guest records selected. Private workforce scope permits only necessary availability or eligibility.",
+    "predicate": "Deny with workforce_scope_required before accessing guest tables.",
+    "paths": {
+      "worker_ref": "issues.worker_id",
+      "issue_ref": "issues.id",
+      "item_ref": "issues.variant_id",
+      "quantity": "issues.qty less exchanges and returns",
+      "unit": "issues.unit"
+    },
+    "transforms": {
+      "worker_ref": "Blocked by workforce_scope_required. No data released.",
+      "issue_ref": "Blocked by workforce_scope_required. No data released.",
+      "item_ref": "Blocked by workforce_scope_required. No data released.",
+      "quantity": "Blocked by workforce_scope_required. No data released.",
+      "unit": "Blocked by workforce_scope_required. No data released."
+    },
+    "destination": "Blocked. No FL-236 record read or mutation.",
+    "command": "Blocked. No FL-236 record read or mutation.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "CustodyTest::testC285UniformsCannotUseSchedulePermission"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "A uniform loan is neither availability nor eligibility. Reconcile unreturned quantities in FL-233. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
+    "stage": "schema-verified",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "worker_ref",
+      "issue_ref",
+      "item_ref",
+      "quantity",
+      "unit"
+    ]
+  },
+  "C288": {
+    "read": "Full recorded offboarding receipt for one returned, tagged item. Exclude damaged, voided and disputed records.",
+    "predicate": "Current installed owners and explicit field scope, pinned code and selected record version, open period and verified item/site/unit. Check destination history for manual duplicates.",
+    "paths": {
+      "asset_ref": "receipts.item_id",
+      "receipt_ref": "receipts.id",
+      "returned_at": "excluded because items.returned_at = receipts.received_date contains only a date"
+    },
+    "transforms": {
+      "asset_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "receipt_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "returned_at": "Excluded from grant and payload"
+    },
+    "destination": "FL-243 transfers review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-243 transfers review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "ledger"
+    ],
+    "tests": [
+      "CustodyTest::testC288ReturnDateNeverBecomesAnInstant"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "Requires current mapped holder. Same-day or later transfers require local reconciliation. No invented midnight, departure clearance or historical write.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "returned_at"
+    ]
+  },
+  "C306": {
+    "read": "Available camera equipment with no outstanding packed or issued kit membership.",
+    "predicate": "Current installed owners and explicit field scope, pinned code and selected record version, open period and verified item/site/unit. Check destination history for manual duplicates.",
+    "paths": {
+      "gear_ref": "gear.id",
+      "model_code": "excluded because gear has no model code",
+      "serial_no": "gear.serial_number"
+    },
+    "transforms": {
+      "gear_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "model_code": "Excluded from grant and payload",
+      "serial_no": "Owner-only serial text, retain leading zeroes"
+    },
+    "destination": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "CustodyTest::testC306CameraSerialPreservesZeros"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "Require unique destination code, serial and approved location. Never use gear name as model code.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "model_code"
+    ]
+  },
+  "C311": {
+    "read": "Available instrument with no open rental or repair including loaners.",
+    "predicate": "Current installed owners and explicit field scope, pinned code and selected record version, open period and verified item/site/unit. Check destination history for manual duplicates.",
+    "paths": {
+      "instrument_ref": "instruments.id",
+      "serial_no": "excluded because private policy prohibits raw serials"
+    },
+    "transforms": {
+      "instrument_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "serial_no": "Excluded from grant and payload"
+    },
+    "destination": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "ledger"
+    ],
+    "tests": [
+      "CustodyTest::testC311PrivateInstrumentOmitsSerial"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "Only the revocable instrument alias may leave. Reconcile serials locally before registration.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "serial_no"
+    ]
+  },
+  "C336": {
+    "read": "Active piece and category with known warehouse bay and no active placement.",
+    "predicate": "Current installed owners and explicit field scope, pinned code and selected record version, open period and verified item/site/unit. Check destination history for manual duplicates.",
+    "paths": {
+      "piece_ref": "pieces.id",
+      "location_ref": "pieces.warehouse_bay"
+    },
+    "transforms": {
+      "piece_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "location_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry"
+    },
+    "destination": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "CustodyTest::testC336NoWarehouseAddress"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "The bay alias must match a reviewed active destination location. No address or customer property.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C372": {
+    "read": "Stored non-void tray from an active or completed hole on an active rack within capacity.",
+    "predicate": "Current installed owners and explicit field scope, pinned code and selected record version, open period and verified item/site/unit. Check destination history for manual duplicates.",
+    "paths": {
+      "tray_ref": "trays.id",
+      "rack_ref": "trays.rack_id"
+    },
+    "transforms": {
+      "tray_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "rack_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry"
+    },
+    "destination": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "ledger"
+    ],
+    "tests": [
+      "CustodyTest::testC372NoVoidTrayOrRackLabel"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "The rack alias must match the destination location. No sample history, depth or exploration data.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C434": {
+    "read": "No guest records selected. Private workforce scope permits only necessary availability or eligibility.",
+    "predicate": "Deny with workforce_scope_required before accessing guest tables.",
+    "paths": {
+      "worker_ref": "accessories.worker_id",
+      "accessory_ref": "accessories.id",
+      "quantity": "accessories.quantity less returned_quantity",
+      "unit": "accessories.unit_label"
+    },
+    "transforms": {
+      "worker_ref": "Blocked by workforce_scope_required. No data released.",
+      "accessory_ref": "Blocked by workforce_scope_required. No data released.",
+      "quantity": "Blocked by workforce_scope_required. No data released.",
+      "unit": "Blocked by workforce_scope_required. No data released."
+    },
+    "destination": "Blocked. No FL-236 record read or mutation.",
+    "command": "Blocked. No FL-236 record read or mutation.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "CustodyTest::testC434AccessoriesCannotUseSchedulePermission"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "Issued accessory history is outside schedule permissions. Resolve remaining quantities in FL-215. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
+    "stage": "schema-verified",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "worker_ref",
+      "accessory_ref",
+      "quantity",
+      "unit"
+    ]
+  },
+  "C437": {
+    "read": "Installed non-loaner AV hardware in an operational room with no active fault or outstanding loan.",
+    "predicate": "Current installed owners and explicit field scope, pinned code and selected record version, open period and verified item/site/unit. Check destination history for manual duplicates.",
+    "paths": {
+      "device_ref": "devices.id",
+      "room_ref": "devices.room_id",
+      "serial_no": "devices.serial_number"
+    },
+    "transforms": {
+      "device_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "room_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "serial_no": "Owner-only serial text, retain leading zeroes"
+    },
+    "destination": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-243 assets review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "CustodyTest::testC437InstalledOperationalRoomOnly"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "Owner-only registration proposal with reviewed room mapping and unique serial and code, including prior disposed assets.",
+    "stage": "pack-tested",
+    "version": "1.1.0",
+    "installed_pair": {
+      "source": "1.1.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C444": {
+    "read": "No guest records selected. Private workforce scope permits only necessary availability or eligibility.",
+    "predicate": "Deny with workforce_scope_required before accessing guest tables.",
+    "paths": {
+      "worker_ref": "confirmations.starter_id",
+      "asset_ref": "confirmations.desk_or_asset_ref",
+      "confirmed_at": "confirmations.confirmed_at"
+    },
+    "transforms": {
+      "worker_ref": "Blocked by workforce_scope_required. No data released.",
+      "asset_ref": "Blocked by workforce_scope_required. No data released.",
+      "confirmed_at": "Blocked by workforce_scope_required. No data released."
+    },
+    "destination": "Blocked. No FL-236 record read or mutation.",
+    "command": "Blocked. No FL-236 record read or mutation.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "CustodyTest::testC444OnboardingCannotUseSchedulePermission"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/CustodyTest.php",
+      "formlogic/backend/src/Services/Workspace/CustodyReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/custody-evidence.json"
+    ],
+    "limitations": "A desk or asset confirmation lacks an unambiguous physical obligation and row version. Keep manual reconciliation in FL-235. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
+    "stage": "schema-verified",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "worker_ref",
+      "asset_ref",
+      "confirmed_at"
+    ]
+  }
+}

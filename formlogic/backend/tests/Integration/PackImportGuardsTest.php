@@ -130,6 +130,50 @@ final class PackImportGuardsTest extends TestCase
         self::$forms->deleteForm($result['forms'][0]['id']);
     }
 
+    public function testInitializingAFreshRoleDoesNotBlockANeighbouringImportsFirstGrant(): void
+    {
+        $other = new PDO(
+            sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', self::$config['host'], self::$config['port'], self::$config['database']),
+            self::$config['username'], self::$config['password'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+        );
+        $other->exec('SET SESSION innodb_lock_wait_timeout = 2');
+        $apps = new AppService(self::$mysql, self::$forms);
+        $roles = new AppUserService(self::$mysql);
+        $left = $apps->createApp(['name' => 'First install'], $this->userId)['id'];
+        $right = $apps->createApp(['name' => 'Second install'], $this->userId)['id'];
+        $prefix = 'zz-' . bin2hex(random_bytes(10));
+        $first = $prefix . 'a';
+        $second = $prefix . 'b';
+        $insert = 'INSERT INTO app_roles(id, app_id, name) VALUES(?, ?, ?)';
+        // Both fresh IDs are in the same gap on unique_role_perm. A range
+        // DELETE on either empty role prevents the other session inserting.
+        self::$pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+        self::$pdo->beginTransaction();
+        $other->beginTransaction();
+        try {
+            self::$pdo->prepare($insert)->execute([$first, $left, 'Reporting Viewer']);
+            $other->prepare($insert)->execute([$second, $right, 'Reporting Viewer']);
+            $roles->initializePackRole($left, $first, $this->userId, [
+                ['permission'=>'view_all_responses'], ['permission'=>'connector.example.lookup'],
+                ['permission'=>'edit_responses','formId'=>'foreign-form'],
+            ]);
+            $concurrent = $other->prepare('INSERT INTO app_role_permissions(id, role_id, permission) VALUES(?, ?, ?)');
+            $concurrent->execute([$prefix, $second, 'view_all_responses']);
+            self::assertSame(1, $concurrent->rowCount());
+            $other->rollBack();
+            self::assertEqualsCanonicalizing(['view_all_responses','connector.example.lookup'],
+                array_column($roles->getRolePermissions($first),'permission'));
+            // A second override must replace both grant categories as before.
+            $roles->initializePackRole($left, $first, $this->userId, [['permission'=>'view_own_responses']]);
+            self::assertSame(['view_own_responses'], array_column($roles->getRolePermissions($first),'permission'));
+        } finally {
+            if ($other->inTransaction()) $other->rollBack();
+            if (self::$pdo->inTransaction()) self::$pdo->rollBack();
+            $apps->deleteApp($left);
+            $apps->deleteApp($right);
+        }
+    }
+
     public function testTheRefusalReachesAClientAsAConflict(): void
     {
         $controller = (new \ReflectionClass(PackController::class))->newInstanceWithoutConstructor();
@@ -155,6 +199,175 @@ final class PackImportGuardsTest extends TestCase
         self::$forms->deleteForm($result['forms'][0]['id']);
     }
 
+    public function testRollbackAtEachCrossStoreBoundaryAndRetry(): void
+    {
+        $directory = sys_get_temp_dir() . '/fl-boundary-' . bin2hex(random_bytes(8));
+        $forms = new FormService(self::$mysql, new SQLiteConnection("$directory/forms"));
+        $apps = new AppService(self::$mysql, $forms);
+        $native = new NativeAppService("$directory/native");
+        $service = new class(self::$mysql, $forms, $apps, new AppUserService(self::$mysql), native: $native) extends PackService {
+            public string $fail = '';
+            protected function installCheckpoint(string $step): void {
+                if ($step === $this->fail) throw new \RuntimeException('fault:' . $step);
+            }
+        };
+        $pack = (new SoftnPackCatalog())->buildInstallablePack('property-maintenance-softn');
+        // Exercise the native shared-file branch too. A normal reports app is forms only.
+        $pack['apps'][1]['nativeProject'] = $pack['apps'][0]['nativeProject'];
+        foreach (['form', 'app', 'binding', 'shared-file', 'settings', 'installation'] as $step) {
+            $service->fail = $step;
+            try {
+                $service->importPack($pack, $this->userId);
+                self::fail("Expected failure at $step");
+            } catch (\RuntimeException $failure) {
+                self::assertSame("fault:$step", $failure->getMessage());
+            }
+            self::assertSame(0, $this->installations());
+            self::assertSame([], $apps->getAllApps($this->userId));
+            self::assertSame([], glob("$directory/forms/*.sqlite*"), $step);
+            self::assertSame([], glob("$directory/native/*"), $step);
+            self::assertSame([], glob("$directory/forms/.pack-*"), $step);
+        }
+        $service->fail = '';
+        $result = $service->importPack($pack, $this->userId);
+        self::assertSame(1, $this->installations());
+        self::assertSame($result['apps'][0]['id'], $native->databaseAppId($result['apps'][1]['id']));
+        $service->uninstallPack($result['installationId'], $this->userId);
+    }
+
+    public function testProcessLossBeforeAndAfterCommitRecoversWithoutRemovingOwnerRecords(): void
+    {
+        $directory = sys_get_temp_dir() . '/fl-restart-' . bin2hex(random_bytes(8));
+        $sqlite = new SQLiteConnection("$directory/forms");
+        $forms = new FormService(self::$mysql, $sqlite);
+        $apps = new AppService(self::$mysql, $forms);
+        $native = new NativeAppService("$directory/native");
+        $service = new PackService(self::$mysql, $forms, $apps, new AppUserService(self::$mysql), native: $native);
+        $pack = (new SoftnPackCatalog())->buildInstallablePack('property-maintenance-softn');
+        // Exit in a fresh PHP process, with no catch/finally and a different PDO connection.
+        $worker = <<<'PHP'
+require "vendor/autoload.php";
+[$config, $user, $dir, $step] = json_decode(stream_get_contents(STDIN), true, 16, JSON_THROW_ON_ERROR);
+$db = new FormLogic\Database\MySQLConnection($config);
+$forms = new FormLogic\Services\FormService($db, new FormLogic\Database\SQLiteConnection("$dir/forms"));
+$service = new class($db, $forms, new FormLogic\Services\AppService($db,$forms), new FormLogic\Services\AppUserService($db), native: new FormLogic\Services\NativeAppService("$dir/native")) extends FormLogic\Services\PackService {
+    protected function installCheckpoint(string $phase): void {
+        if ($phase === $GLOBALS['step']) exit(75);
+    }
+};
+$service->importPack((new FormLogic\Services\SoftnPackCatalog())->buildInstallablePack('property-maintenance-softn'), $user);
+PHP;
+        foreach (['installation', 'committed'] as $step) {
+            $child = proc_open([PHP_BINARY, '-r', $worker], [['pipe','r'], ['pipe','w'], ['redirect',1]], $pipes, dirname(__DIR__, 2));
+            self::assertIsResource($child);
+            fwrite($pipes[0], json_encode([self::$config, $this->userId, $directory, $step], JSON_THROW_ON_ERROR));
+            fclose($pipes[0]);
+            $log = stream_get_contents($pipes[1]);
+            fclose($pipes[1]);
+            self::assertSame(75, proc_close($child), $log);
+            self::assertCount(1, glob("$directory/forms/.pack-*.json"));
+            if ($step === 'installation') {
+                self::assertSame(0, $this->installations());
+                $service->importPack($pack, $this->userId);
+            } else {
+                $kept = $service->getInstalledPacks($this->userId)[0];
+                $owner = $sqlite->getFormDatabase($kept['formIds'][0], true);
+                $owner->exec("CREATE TABLE user_created(id TEXT PRIMARY KEY); INSERT INTO user_created VALUES('0004')");
+                try {
+                    $service->importPack($pack, $this->userId);
+                    self::fail('A lost acknowledgement must not create another copy.');
+                } catch (\RuntimeException $refusal) {
+                    self::assertStringContainsString('already installed', $refusal->getMessage());
+                }
+                self::assertSame('0004', $owner->query('SELECT id FROM user_created')->fetchColumn());
+                $owner = null;
+            }
+            self::assertSame(1, $this->installations());
+            self::assertSame([], glob("$directory/forms/.pack-*"));
+            self::assertCount(count($pack['forms']), glob("$directory/forms/*.sqlite"));
+            self::assertCount(1, glob("$directory/native/*"));
+            $after = $service->getInstalledPacks($this->userId)[0];
+            $service->uninstallPack($after['id'], $this->userId);
+        }
+    }
+
+    public function testRealMineAndQuarryReportCompatibilityWhenProjectsAvailable(): void
+    {
+        $source = getenv('FORMLOGIC_TEST_PILOT_PACKS');
+        if (!$source) self::markTestSkipped('Set FORMLOGIC_TEST_PILOT_PACKS to trusted local FL-111 and FL-112 sources.');
+        $directory = sys_get_temp_dir() . '/fl-mine-' . bin2hex(random_bytes(8));
+        $forms = new FormService(self::$mysql, new SQLiteConnection("$directory/forms"));
+        $apps = new AppService(self::$mysql, $forms);
+        $native = new NativeAppService("$directory/native");
+        $service = new PackService(self::$mysql, $forms, $apps, new AppUserService(self::$mysql), native: $native);
+        foreach (['FL-111', 'FL-112'] as $code) {
+            $pack = "$source/$code/pack";
+            $meta = json_decode(file_get_contents("$pack/pack.json"), true, 128, JSON_THROW_ON_ERROR);
+            $slug = $meta['slug'];
+            self::assertMatchesRegularExpression('/^fl-11[12]-[a-z0-9-]+$/D', $slug);
+            self::assertTrue(mkdir("$directory/catalog/$slug", 0700, true));
+            foreach (['pack.json', 'install.json', "$slug.softn"] as $name) {
+                self::assertTrue(copy("$pack/$name", "$directory/catalog/$slug/$name"));
+            }
+        }
+        $catalog = new SoftnPackCatalog("$directory/catalog");
+        $slugs = array_keys($catalog->loadMeta());
+        self::assertCount(2, $slugs);
+        $owner = $this->userId;
+        $installed = [];
+        try {
+            foreach ($slugs as $slug) {
+                $result = $installed[] = $service->importPack($catalog->buildInstallablePack($slug, 'softn_only'), $owner, approvedConnectorGrants: []);
+                $id = $result['apps'][0]['id'];
+                $identity = ['appId'=>$id,'roleId'=>'owner','userId'=>$owner];
+                $res = $native->containerRequest($id, ['method'=>'GET','path'=>'/api/bootstrap','query'=>'','headers'=>[],'bodyBase64'=>''],
+                    $identity + ['authenticated'=>true,'userRole'=>'owner','formlogic'=>$identity], 1);
+                self::assertSame(200, $res['status']);
+            }
+            $quarry = $slugs[1];
+            $valid = $installed[1]['apps'][0]['id'];
+            $wrong = $installed[0]['apps'][0]['id'];
+            $api = new \FormLogic\Controllers\MarketplaceController(
+                new \FormLogic\Services\PackCatalogService(self::$mysql), $apps, $native,
+                $this->createMock(\FormLogic\Services\MarketplaceSandboxService::class),
+                $this->createMock(\FormLogic\Services\MarketplaceCommerceService::class),
+                $this->createMock(\FormLogic\Services\MemberPluginService::class),
+                packs: $service, softnCatalog: $catalog
+            );
+            $request = (new \Slim\Psr7\Factory\ServerRequestFactory())->createServerRequest('GET','/')->withAttribute('userId', $owner);
+            $list = $api->installOptions($request, new SlimResponse(), ['slug'=>$quarry]);
+            $choices = array_column(json_decode((string)$list->getBody(), true)['targets'], 'reason', 'id');
+            self::assertCount(2, $choices);
+            self::assertNull($choices[$valid]);
+            self::assertStringContainsString('different', $choices[$wrong]);
+            $version = $native->withDatabase($valid, fn(PDO $db) => (int)$db->query('PRAGMA user_version')->fetchColumn());
+            foreach (['wrong', 'stale', 'archived', 'unowned'] as $case) {
+                $id = $case === 'wrong' ? $wrong : $valid;
+                if ($case === 'stale') $native->withDatabase($valid, fn(PDO $db) => $db->exec('PRAGMA user_version=0'));
+                if ($case === 'archived') self::$pdo->prepare("UPDATE apps SET status='archived' WHERE id=?")->execute([$valid]);
+                try {
+                    $service->importPack($catalog->buildInstallablePack($quarry, 'link_forms', $id),
+                        $case === 'unowned' ? 'other' : $owner, approvedConnectorGrants: [], linkFormsTargetId:$id);
+                    self::fail("Rejected case unexpectedly installed: $case");
+                } catch (\InvalidArgumentException $e) {
+                    self::assertNotEmpty($e->getMessage());
+                    self::assertSame(2, $this->installations());
+                    self::assertSame([], glob("$directory/forms/*.sqlite*"));
+                    self::assertCount(2, $apps->getAllApps($owner));
+                }
+                if ($case === 'stale') $native->withDatabase($valid, fn(PDO $db) => $db->exec('PRAGMA user_version=' . $version));
+                if ($case === 'archived') self::$pdo->prepare("UPDATE apps SET status='draft' WHERE id=?")->execute([$valid]);
+            }
+            $native->withDatabase($valid, fn(PDO $db) => $db->exec('ALTER TABLE products ADD COLUMN owner_extra TEXT'));
+            $linked = $installed[] = $service->importPack($catalog->buildInstallablePack($quarry, 'link_forms', $valid),
+                $owner, approvedConnectorGrants: [], linkFormsTargetId:$valid);
+            self::assertSame($valid, $apps->getApp($linked['apps'][0]['id'])['settings']['linkedSoftnAppId']);
+            self::assertNotEmpty($linked['forms']);
+        } finally {
+            foreach (array_reverse($installed) as $item) $service->uninstallPack($item['installationId'], $owner);
+        }
+    }
+
     public function testOnlyTheOwnersSelectedDatabaseSurvivesALinkFormsInstall(): void
     {
         $apps = new AppService(self::$mysql, self::$forms);
@@ -164,6 +377,22 @@ final class PackImportGuardsTest extends TestCase
         try {
             $native->initFormAppDatabase($target);
             $catalog = new SoftnPackCatalog();
+            $reports = $catalog->buildInstallablePack('property-maintenance-softn', 'link_forms', $target);
+            try {
+                $packs->importPack($reports, $this->userId, linkFormsTargetId: $target);
+                self::fail('A Form App database is not the matching SoftN family');
+            } catch (\InvalidArgumentException $e) {
+                self::assertStringContainsString('different SoftN app', $e->getMessage());
+            }
+            $native->remove($target);
+            $project = $catalog->buildInstallablePack('property-maintenance-softn', 'softn_only')['apps'][0]['nativeProject'];
+            $native->install($target, $project, 0);
+            $manifest = $native->installedManifest($target);
+            $seed = $project['files'][$manifest['databases'][0]['seedSql']];
+            $store = new PDO('sqlite:' . $native->initFormAppDatabase($target));
+            $store->exec($seed);
+            $store->exec("CREATE TABLE owner_notes(id TEXT PRIMARY KEY); INSERT INTO owner_notes VALUES('keep')");
+            $store = null;
             foreach ([null, $target] as $selected) {
                 $pack = $catalog->buildInstallablePack('property-maintenance-softn', 'link_forms', $target);
                 $result = $packs->importPack($pack, $this->userId, approvedConnectorGrants: [], linkFormsTargetId: $selected);
@@ -189,6 +418,7 @@ final class PackImportGuardsTest extends TestCase
                 self::assertStringContainsString('database you own', $e->getMessage());
             }
             self::assertFalse(self::$pdo->inTransaction());
+            self::assertSame('keep', $native->withDatabase($target, fn(PDO $db) => $db->query('SELECT id FROM owner_notes')->fetchColumn()));
         } finally {
             $native->remove($target);
             $apps->deleteApp($target);

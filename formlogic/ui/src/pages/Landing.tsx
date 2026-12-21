@@ -16,13 +16,13 @@ import { LandingNav } from '../components/landing-v2/LandingNav';
 import { PortableAppsSpotlight } from '../components/landing-v2/PortableAppsSpotlight';
 import { PricingSection } from '../components/landing-v2/PricingSection';
 import { useLandingFonts, useLandingFragment, useReveal } from '../components/landing-v2/hooks';
-import { useBetaMode } from '../hooks/useBetaMode';
+import { usePublicConfig } from '../hooks/usePublicConfig';
 
 export function Landing() {
   useLandingFonts();
   useLandingFragment();
   useReveal();
-  const beta = useBetaMode();
+  const { betaMode: beta, demoEnabled } = usePublicConfig();
   const [catalogue, setCatalogue] = useState<PackCatalogBrowseResult | null>();
 
   // One small request supplies both the live count and genuine, public app links.
@@ -40,7 +40,7 @@ export function Landing() {
       <a href="#main-content" className="fl-skip">Skip to content</a>
       <LandingNav />
       <main id="main-content">
-        <LandingHero beta={beta} appCount={catalogue?.total} appOnly={catalogue === undefined || catalogue?.softnOnly} />
+        <LandingHero beta={beta} appCount={catalogue?.total} demoEnabled={demoEnabled} />
         <div id="platform" data-bot-showcase="platform"><ProductTour /></div>
         <SampleWorkspace />
         <div id="live-demo" data-bot-showcase="live-demo" className="lv2-band--alt lv2-demo-band">

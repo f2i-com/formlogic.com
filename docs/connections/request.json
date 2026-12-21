@@ -1,0 +1,1804 @@
+{
+  "C007": {
+    "stage": "schema-verified",
+    "read": "Review sessions",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "shoot_ref": "sessions.id (locator only, no release)"
+    },
+    "transforms": {
+      "shoot_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Shoot date without start or end. Require a timed kit list and explicit party-independent mapping.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C007"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C009": {
+    "stage": "schema-verified",
+    "read": "Review costumes",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "costume_ref": "costumes.id (locator only, no release)"
+    },
+    "transforms": {
+      "costume_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A catalogue costume does not document sized demand. Require released order lines with dated fulfilment windows.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C009"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C033": {
+    "stage": "schema-verified",
+    "read": "Review releases",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "release_ref": "releases.release_ref (locator only, no release)"
+    },
+    "transforms": {
+      "release_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A sealed release can contain multiple keys. Require an immutable released key line and exact count per line.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C033"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C065": {
+    "stage": "pack-tested",
+    "read": "SELECT container_id container_ref, from_location_id collection_ref, to_location_id delivery_ref, scheduled_date move_date FROM moves WHERE id=? AND version=? AND status='scheduled' AND from_location_id<>to_location_id AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='scheduled' AND from_location_id<>to_location_id AND is_demo=0",
+    "paths": {
+      "container_ref": "container_id container_ref",
+      "collection_ref": "from_location_id collection_ref",
+      "delivery_ref": "to_location_id delivery_ref",
+      "move_date": "scheduled_date move_date"
+    },
+    "transforms": {
+      "container_ref": "Pair- and purpose-bound alias",
+      "collection_ref": "Pair- and purpose-bound alias",
+      "delivery_ref": "Pair- and purpose-bound alias",
+      "move_date": "Validated against bounded field contract"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C065"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C072": {
+    "stage": "schema-verified",
+    "read": "Review vehicles",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "vehicle_ref": "vehicles.id (locator only, no release)"
+    },
+    "transforms": {
+      "vehicle_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Free-text model and variant cannot supply an approved auction model code. Require an explicit model vocabulary.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C072"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C079": {
+    "stage": "schema-verified",
+    "read": "Review reservations",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "vessel_ref": "reservations.vessel_id (locator only, no release)"
+    },
+    "transforms": {
+      "vessel_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Reservation nights cannot establish a lift time. Require an approved lift slot.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C079"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C080": {
+    "stage": "schema-verified",
+    "read": "Review work_windows",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "vessel_ref": "work_windows.vessel_id (locator only, no release)"
+    },
+    "transforms": {
+      "vessel_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A work date and slot label cannot prove return availability. Require explicit berth clearance with timestamp.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C080"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C082": {
+    "stage": "pack-tested",
+    "read": "SELECT w.ride_id ride_ref, w.id wave_ref, r.ride_date day, w.departure_time starts, w.capacity capacity_count FROM waves w JOIN rides r ON r.id=w.ride_id WHERE w.id=? AND w.version=? AND w.status='open' AND r.status='published' AND w.is_demo=0 AND r.is_demo=0",
+    "predicate": "w.id=? AND w.version=? AND w.status='open' AND r.status='published' AND w.is_demo=0 AND r.is_demo=0",
+    "paths": {
+      "ride_ref": "w.ride_id ride_ref",
+      "wave_ref": "w.id wave_ref",
+      "start_at": "r.ride_date day and w.departure_time starts",
+      "capacity_count": "w.capacity capacity_count"
+    },
+    "transforms": {
+      "ride_ref": "Pair- and purpose-bound alias",
+      "wave_ref": "Pair- and purpose-bound alias",
+      "start_at": "Validated instant with source zone",
+      "capacity_count": "Validated against bounded field contract"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution. Declared wave capacity is a limit, never a count of current vacancies.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C082"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C086": {
+    "stage": "schema-verified",
+    "read": "Review decisions",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "decision_ref": "decisions.id (locator only, no release)"
+    },
+    "transforms": {
+      "decision_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A strata vote alone cannot establish a tender scope and closing deadline. Require the separately issued scope.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C086"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C087": {
+    "stage": "schema-verified",
+    "read": "Review fixtures",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "fixture_ref": "fixtures.id (locator only, no release)"
+    },
+    "transforms": {
+      "fixture_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A fixture describes inventory without an inspection. Use an issued observation with condition and inspection time.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C087"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C093": {
+    "stage": "schema-verified",
+    "read": "Review stays",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "property_ref": "stays.property_id (locator only, no release)"
+    },
+    "transforms": {
+      "property_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Stay dates and nights cannot prove a precise checkout or linen count. Require a signed linen request.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C093"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C095": {
+    "stage": "schema-verified",
+    "read": "Review placements",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "piece_ref": "placements.piece_id (locator only, no release)"
+    },
+    "transforms": {
+      "piece_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Placement does not establish a delivery window. Require a current released delivery order.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C095"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C096": {
+    "stage": "schema-verified",
+    "read": "Review bookings",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "booking_ref": "bookings.id (locator only, no release)"
+    },
+    "transforms": {
+      "booking_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Occupancy counts do not establish activity consent, selected operator or visit date. Require an explicit opt-in.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C096"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C103": {
+    "stage": "schema-verified",
+    "read": "Review assignments",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "retreat_ref": "assignments.retreat_id (locator only, no release)"
+    },
+    "transforms": {
+      "retreat_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A named guest allocation cannot establish an approved bed block by room type. Require de-identified group totals.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C103"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C105": {
+    "stage": "pack-tested",
+    "read": "SELECT id voucher_ref, party_adults+party_children party_count, preferred_start_date first_day, preferred_end_date last_day FROM vouchers WHERE id=? AND version=? AND status='pending_operator_confirmation' AND party_adults>=0 AND party_children>=0 AND preferred_start_date<=preferred_end_date AND preferred_end_date<=expiry_date AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='pending_operator_confirmation' AND party_adults>=0 AND party_children>=0 AND preferred_start_date<=preferred_end_date AND preferred_end_date<=expiry_date AND is_demo=0 and local check SELECT id FROM departures WHERE id=? AND version=? AND status='scheduled' AND departure_date BETWEEN ? AND ? AND is_demo=0",
+    "paths": {
+      "voucher_ref": "id voucher_ref",
+      "departure_ref": "Local authority at approved revision",
+      "party_count": "party_adults+party_children party_count"
+    },
+    "transforms": {
+      "voucher_ref": "Pair- and purpose-bound alias",
+      "departure_ref": "Resolve at the receiver and omit from payload",
+      "party_count": "Validated against bounded field contract"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C105"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C106": {
+    "stage": "schema-verified",
+    "read": "Review tickets",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "ticket_ref": "tickets.id (locator only, no release)"
+    },
+    "transforms": {
+      "ticket_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A baggage ticket lacks a dedicated lost-property location authority and declaration. Require explicit unclaimed release.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C106"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C118": {
+    "stage": "schema-verified",
+    "read": "Review pitches",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "pitch_ref": "pitches.id (locator only, no release)"
+    },
+    "transforms": {
+      "pitch_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Power availability is a flag. Require an exact unit load and timed site allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C118"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C143": {
+    "stage": "schema-verified",
+    "read": "Review batches",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "batch_ref": "batches.id (locator only, no release)"
+    },
+    "transforms": {
+      "batch_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Variety identity does not establish a species crosswalk or an approved planting quantity. Require a released planting allocation.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C143"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C145": {
+    "stage": "schema-verified",
+    "read": "Review movements",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "move_date": "movements.movement_date (locator only, no release)"
+    },
+    "transforms": {
+      "move_date": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Grazing herd movement is aggregated. Require an individual horse transfer and verified origin and destination.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C145"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C165": {
+    "stage": "schema-verified",
+    "read": "Review dispatches",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "dispatch_ref": "dispatches.id (locator only, no release)"
+    },
+    "transforms": {
+      "dispatch_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A dispatch date cannot prove an individual sample seal. Require container-level seal event and sample manifest.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C165"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C169": {
+    "stage": "pack-tested",
+    "read": "SELECT a.employee_id worker_ref, s.id swing_ref, s.shift_date day, s.start_time starts, s.end_time ends FROM assignments a JOIN shifts s ON s.id=a.shift_id AND a.employee_id=s.assigned_employee_id WHERE a.id=? AND a.version=? AND a.status='active' AND s.status='published' AND s.is_internal=0 AND a.is_demo=0 AND s.is_demo=0",
+    "predicate": "a.id=? AND a.version=? AND a.status='active' AND s.status='published' AND s.is_internal=0 AND a.is_demo=0 AND s.is_demo=0",
+    "paths": {
+      "worker_ref": "a.employee_id worker_ref",
+      "swing_ref": "s.id swing_ref",
+      "start_at": "s.shift_date day and s.start_time starts",
+      "end_at": "s.shift_date day and s.end_time ends"
+    },
+    "transforms": {
+      "worker_ref": "Pair- and purpose-bound alias",
+      "swing_ref": "Pair- and purpose-bound alias",
+      "start_at": "Validated instant with source zone",
+      "end_at": "Validated instant with source zone"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution. Published accommodation request only. Do not use for attendance, pay or access.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C169"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C176": {
+    "stage": "schema-verified",
+    "read": "Review receipts",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "receipt_ref": "receipts.id (locator only, no release)"
+    },
+    "transforms": {
+      "receipt_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Receipt code lists and dates cannot prove a plot-level receipt instant. Require a scoped sample receipt without lab results.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C176"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C177": {
+    "stage": "pack-tested",
+    "read": "SELECT site_id site_ref, tree_id tree_ref, id request_ref, priority priority_code FROM requests WHERE id=? AND version=? AND status='approved' AND approved_date<>'' AND approved_by<>'' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='approved' AND approved_date<>'' AND approved_by<>'' AND is_demo=0",
+    "paths": {
+      "site_ref": "site_id site_ref",
+      "tree_ref": "tree_id tree_ref",
+      "request_ref": "id request_ref",
+      "priority_code": "priority priority_code"
+    },
+    "transforms": {
+      "site_ref": "Pair- and purpose-bound alias",
+      "tree_ref": "Pair- and purpose-bound alias",
+      "request_ref": "Pair- and purpose-bound alias",
+      "priority_code": "Validated against bounded field contract"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C177"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C178": {
+    "stage": "schema-verified",
+    "read": "Review approvals",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "proposal_ref": "approvals.proposal_id (locator only, no release)"
+    },
+    "transforms": {
+      "proposal_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "An approval date and option revision cannot establish an exact approved array and site instant. Require signed array release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C178"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C179": {
+    "stage": "schema-verified",
+    "read": "Review readings",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "meter_ref": "readings.meter_id (locator only, no release)"
+    },
+    "transforms": {
+      "meter_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A period reading date lacks a reading instant. Require an actual timestamp and an explicit choice of register or consumption.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C179"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C182": {
+    "stage": "schema-verified",
+    "read": "Review stays",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "stay_ref": "stays.id (locator only, no release)"
+    },
+    "transforms": {
+      "stay_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Boarding dates and check-in events cannot authorise a grooming slot. Require a separate service selection and time.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C182"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C185": {
+    "stage": "schema-verified",
+    "read": "Review placements",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "transfer_ref": "placements.id (locator only, no release)"
+    },
+    "transforms": {
+      "transfer_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A placement does not certify pickup time or transport authority. Use a scoped consignment with a pickup window.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C185"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C188": {
+    "stage": "pack-tested",
+    "read": "SELECT pet_id pet_ref, journey_id journey_ref, acknowledged_at handover_at FROM handovers WHERE id=? AND version=? AND status='acknowledged' AND acknowledged_at<>'' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='acknowledged' AND acknowledged_at<>'' AND is_demo=0",
+    "paths": {
+      "pet_ref": "pet_id pet_ref",
+      "journey_ref": "journey_id journey_ref",
+      "handover_at": "acknowledged_at handover_at"
+    },
+    "transforms": {
+      "pet_ref": "Pair- and purpose-bound alias",
+      "journey_ref": "Pair- and purpose-bound alias",
+      "handover_at": "Validated instant with source zone"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C188"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C191": {
+    "stage": "schema-verified",
+    "read": "Review entries",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "animal_ref": "entries.animal_id (locator only, no release)"
+    },
+    "transforms": {
+      "animal_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A show entry is not a consignment. Require an authorised transport window and keep exhibitor identity local.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C191"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C193": {
+    "stage": "schema-verified",
+    "read": "Review loans",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "loan_ref": "loans.id (locator only, no release)"
+    },
+    "transforms": {
+      "loan_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Loan due date lacks an exact instant. Accessory counts cannot cross this handoff policy. Resolve items locally.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C193"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C196": {
+    "stage": "schema-verified",
+    "read": "Review visits",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "visit_ref": "visits.id (locator only, no release)"
+    },
+    "transforms": {
+      "visit_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Visit service information must stay private. Require a separate opaque trip, coded area and approved pickup window.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "handoff"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C196"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C197": {
+    "stage": "pack-tested",
+    "read": "SELECT id booking_ref, session_date day, start_time starts, end_time ends, end_min-start_min duration_min FROM bookings WHERE id=? AND version=? AND mode='on_site' AND status='accepted' AND accepted_at<>'' AND is_demo=0",
+    "predicate": "id=? AND version=? AND mode='on_site' AND status='accepted' AND accepted_at<>'' AND is_demo=0 and local check SELECT id FROM rooms WHERE id=? AND version=? AND status='available' AND is_demo=0",
+    "paths": {
+      "booking_ref": "id booking_ref",
+      "room_ref": "Local authority at approved revision",
+      "start_at": "session_date day and start_time starts",
+      "duration_min": "end_min-start_min duration_min"
+    },
+    "transforms": {
+      "booking_ref": "Pair- and purpose-bound alias",
+      "room_ref": "Resolve at the receiver and omit from payload",
+      "start_at": "Validated instant with source zone",
+      "duration_min": "Validated against bounded field contract"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C197"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C199": {
+    "stage": "schema-verified",
+    "read": "Review signoffs",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "visit_ref": "signoffs.visit_id (locator only, no release)"
+    },
+    "transforms": {
+      "visit_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A signoff date does not establish a signed instant or a unique loan binding. Require an authorised dated receipt.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C199"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C203": {
+    "stage": "pack-tested",
+    "read": "SELECT appointment_date day, start_time starts, end_time ends, duration_min FROM appointments WHERE id=? AND version=? AND status='booked' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='booked' AND is_demo=0 and local check SELECT id FROM spaces WHERE id=? AND version=? AND space_type='nail_station' AND status='active' AND is_demo=0",
+    "paths": {
+      "station_ref": "Local authority at approved revision",
+      "start_at": "appointment_date day and start_time starts",
+      "duration_min": "duration_min"
+    },
+    "transforms": {
+      "station_ref": "Resolve at the receiver and omit from payload",
+      "start_at": "Validated instant with source zone",
+      "duration_min": "Validated against bounded field contract"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C203"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C207": {
+    "stage": "schema-verified",
+    "read": "Review requests",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "look_ref": "requests.look_id (locator only, no release)"
+    },
+    "transforms": {
+      "look_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A procurement request lacks a selected sample and loan deadline. Require the exact sample and loan window.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C207"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C211": {
+    "stage": "schema-verified",
+    "read": "Review fittings",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "commission_ref": "fittings.commission_id (locator only, no release)"
+    },
+    "transforms": {
+      "commission_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A fitting cannot establish a garment-level alteration or deadline. Require an approved alteration line.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C211"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C218": {
+    "stage": "schema-verified",
+    "read": "Review decisions",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "decision_ref": "decisions.id (locator only, no release)"
+    },
+    "transforms": {
+      "decision_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Decision references alone cannot satisfy workforce scope. Obtain explicitly published eligibility with a limited period.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C218"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C220": {
+    "stage": "schema-verified",
+    "read": "Review certificates",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "certificate_ref": "certificates.id (locator only, no release)"
+    },
+    "transforms": {
+      "certificate_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A certificate date lacks a precise issue instant. Require an explicit eligibility release. Never grant competence from a certificate alone.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C220"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C222": {
+    "stage": "schema-verified",
+    "read": "Review fixtures",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "fixture_ref": "fixtures.id (locator only, no release)"
+    },
+    "transforms": {
+      "fixture_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "The fixture sets playing slots. Require an approved equipment manifest with quantities and units.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C222"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C233": {
+    "stage": "pack-tested",
+    "read": "SELECT a.volunteer_id volunteer_ref, a.shift_id shift_ref, a.shift_date day, s.start_time starts, s.end_time ends FROM assignments a JOIN shifts s ON s.id=a.shift_id AND s.site_id=a.site_id AND s.shift_date=a.shift_date WHERE a.id=? AND a.version=? AND a.status='confirmed' AND s.status='published' AND s.published_at<>'' AND s.start_min=a.start_min AND s.end_min=a.end_min AND a.is_demo=0 AND s.is_demo=0",
+    "predicate": "a.id=? AND a.version=? AND a.status='confirmed' AND s.status='published' AND s.published_at<>'' AND s.start_min=a.start_min AND s.end_min=a.end_min AND a.is_demo=0 AND s.is_demo=0",
+    "paths": {
+      "volunteer_ref": "a.volunteer_id volunteer_ref",
+      "shift_ref": "a.shift_id shift_ref",
+      "start_at": "a.shift_date day and s.start_time starts",
+      "end_at": "a.shift_date day and s.end_time ends"
+    },
+    "transforms": {
+      "volunteer_ref": "Pair- and purpose-bound alias",
+      "shift_ref": "Pair- and purpose-bound alias",
+      "start_at": "Validated instant with source zone",
+      "end_at": "Validated instant with source zone"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C233"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C278": {
+    "stage": "pack-tested",
+    "read": "SELECT id session_token, scheduled_date day, scheduled_time starts, duration_minutes minutes FROM sessions WHERE id=? AND version=? AND status='scheduled' AND channel='in_person' AND is_internal=0 AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='scheduled' AND channel='in_person' AND is_internal=0 AND is_demo=0 and local check SELECT id FROM rooms WHERE id=? AND version=? AND status='available' AND is_demo=0",
+    "paths": {
+      "session_token": "id session_token",
+      "room_ref": "Local authority at approved revision",
+      "start_at": "scheduled_date day and scheduled_time starts",
+      "end_at": "scheduled_date day and duration_minutes minutes after start"
+    },
+    "transforms": {
+      "session_token": "Pair- and purpose-bound alias",
+      "room_ref": "Resolve at the receiver and omit from payload",
+      "start_at": "Validated instant with source zone",
+      "end_at": "Validated instant with source zone"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C278"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C280": {
+    "stage": "pack-tested",
+    "read": "SELECT id order_ref, room_id room_ref, product_id item_ref, expected_delivery_date delivery_date FROM orders WHERE id=? AND version=? AND status='ordered' AND expected_delivery_date<>'' AND is_internal=0 AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='ordered' AND expected_delivery_date<>'' AND is_internal=0 AND is_demo=0",
+    "paths": {
+      "order_ref": "id order_ref",
+      "room_ref": "room_id room_ref",
+      "item_ref": "product_id item_ref",
+      "delivery_date": "expected_delivery_date delivery_date"
+    },
+    "transforms": {
+      "order_ref": "Pair- and purpose-bound alias",
+      "room_ref": "Pair- and purpose-bound alias",
+      "item_ref": "Pair- and purpose-bound alias",
+      "delivery_date": "Validated against bounded field contract"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C280"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C289": {
+    "stage": "pack-tested",
+    "read": "SELECT id visit_ref, signed_in_at start_at, expected_checkout_at end_at FROM visits WHERE id=? AND version=? AND status='signed_in' AND expected_checkout_at<>'' AND is_internal=0 AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='signed_in' AND expected_checkout_at<>'' AND is_internal=0 AND is_demo=0 and local check SELECT id FROM bays WHERE id=? AND version=? AND bay_type='visitor' AND status='active' AND is_demo=0",
+    "paths": {
+      "visit_ref": "id visit_ref",
+      "bay_ref": "Local authority at approved revision",
+      "start_at": "signed_in_at start_at",
+      "end_at": "expected_checkout_at end_at"
+    },
+    "transforms": {
+      "visit_ref": "Pair- and purpose-bound alias",
+      "bay_ref": "Resolve at the receiver and omit from payload",
+      "start_at": "Validated instant with source zone",
+      "end_at": "Validated instant with source zone"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C289"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C297": {
+    "stage": "pack-tested",
+    "read": "SELECT b.opening_id slot_ref, b.id booking_ref, b.slot_date day, b.start_time starts FROM bookings b JOIN openings o ON o.id=b.opening_id AND o.booked_booking_id=b.id AND o.booked_offer_id=b.offer_id JOIN offers f ON f.id=b.offer_id AND f.opening_id=o.id AND f.customer_id=b.customer_id WHERE b.id=? AND b.version=? AND b.status='booked' AND b.confirmed_at<>'' AND f.status='accepted' AND o.status='booked' AND o.slot_date=b.slot_date AND o.start_time=b.start_time AND o.end_time=b.end_time AND b.is_demo=0 AND o.is_demo=0 AND f.is_demo=0 AND b.is_internal=0 AND f.is_internal=0 AND o.is_internal=0",
+    "predicate": "b.id=? AND b.version=? AND b.status='booked' AND b.confirmed_at<>'' AND f.status='accepted' AND o.status='booked' AND o.slot_date=b.slot_date AND o.start_time=b.start_time AND o.end_time=b.end_time AND b.is_demo=0 AND o.is_demo=0 AND f.is_demo=0 AND b.is_internal=0 AND f.is_internal=0 AND o.is_internal=0",
+    "paths": {
+      "slot_ref": "b.opening_id slot_ref",
+      "booking_ref": "b.id booking_ref",
+      "start_at": "b.slot_date day and b.start_time starts"
+    },
+    "transforms": {
+      "slot_ref": "Pair- and purpose-bound alias",
+      "booking_ref": "Pair- and purpose-bound alias",
+      "start_at": "Validated instant with source zone"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution. Revalidate the exact existing booking at the service calendar. No new reservation.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C297"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C313": {
+    "stage": "pack-tested",
+    "read": "SELECT s.room_id room_ref, f.finish_code, s.id revision_ref FROM selections s JOIN finishes f ON f.id=s.finish_id JOIN estimates e ON e.id=s.estimate_id WHERE s.id=? AND s.version=? AND s.approval_status='approved' AND s.approved_at<>'' AND s.revision_no>0 AND e.status IN ('approved','in_progress') AND e.approved_version_no>0 AND e.is_demo=0 AND json_valid(s.last_approved_snapshot_json) AND json_extract(s.last_approved_snapshot_json,'$.finish_id')=s.finish_id AND json_extract(s.last_approved_snapshot_json,'$.version_no')=e.approved_version_no AND f.active=1 AND s.is_demo=0 AND f.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND s.approval_status='approved' AND s.approved_at<>'' AND s.revision_no>0 AND e.status IN ('approved','in_progress') AND e.approved_version_no>0 AND e.is_demo=0 AND json_valid(s.last_approved_snapshot_json) AND json_extract(s.last_approved_snapshot_json,'$.finish_id')=s.finish_id AND json_extract(s.last_approved_snapshot_json,'$.version_no')=e.approved_version_no AND f.active=1 AND s.is_demo=0 AND f.is_demo=0",
+    "paths": {
+      "room_ref": "s.room_id room_ref",
+      "finish_code": "f.finish_code",
+      "revision_ref": "s.id revision_ref"
+    },
+    "transforms": {
+      "room_ref": "Pair- and purpose-bound alias",
+      "finish_code": "Validated against bounded field contract",
+      "revision_ref": "Pair- and purpose-bound alias"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C313"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C320": {
+    "stage": "schema-verified",
+    "read": "Review handovers",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "move_ref": "handovers.move_id (locator only, no release)"
+    },
+    "transforms": {
+      "move_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Damage counts and narrative cannot determine one authorised exception code. Require an issued structured exception.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C320"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C322": {
+    "stage": "schema-verified",
+    "read": "Review appointments",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "order_ref": "appointments.order_id (locator only, no release)"
+    },
+    "transforms": {
+      "order_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A time window label cannot supply two precise instants. Require an opaque consignment with a dated window.",
+    "grants": [
+      "propose",
+      "review",
+      "handoff"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C322"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C330": {
+    "stage": "schema-verified",
+    "read": "Review lots",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "lot_ref": "lots.id (locator only, no release)"
+    },
+    "transforms": {
+      "lot_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A vehicle description lacks an authoritative vehicle crosswalk and detailing due time. Require a timed work request.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C330"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C331": {
+    "stage": "schema-verified",
+    "read": "Review agreements",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "unit_ref": "agreements.unit_id (locator only, no release)"
+    },
+    "transforms": {
+      "unit_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Move-in date cannot authorise key collection or specify the deadline. Require an approved key issue request.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C331"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C332": {
+    "stage": "schema-verified",
+    "read": "Review inspections",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "property_ref": "inspections.property_id (locator only, no release)"
+    },
+    "transforms": {
+      "property_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "An inspection date and tenant signoff cannot identify the defect or precise observation time. Require a common-property observation.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C332"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C334": {
+    "stage": "pack-tested",
+    "read": "SELECT l.premises_id premises_ref, t.id task_ref, t.due_date FROM tasks t JOIN leases l ON l.id=t.lease_id WHERE t.id=? AND t.version=? AND t.status='open' AND t.due_date<>'' AND l.status='active' AND t.is_demo=0 AND l.is_demo=0",
+    "predicate": "t.id=? AND t.version=? AND t.status='open' AND t.due_date<>'' AND l.status='active' AND t.is_demo=0 AND l.is_demo=0",
+    "paths": {
+      "premises_ref": "l.premises_id premises_ref",
+      "task_ref": "t.id task_ref",
+      "due_date": "t.due_date"
+    },
+    "transforms": {
+      "premises_ref": "Pair- and purpose-bound alias",
+      "task_ref": "Pair- and purpose-bound alias",
+      "due_date": "Validated against bounded field contract"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C334"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C338": {
+    "stage": "schema-verified",
+    "read": "Review stays",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "stay_ref": "stays.id (locator only, no release)"
+    },
+    "transforms": {
+      "stay_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Bed occupancy cannot determine bag count or pickup time. Require a separate storage request.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C338"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C340": {
+    "stage": "pack-tested",
+    "read": "SELECT vessel_id vessel_ref, sailing_date day, departure_time starts, return_time ends FROM sailings WHERE id=? AND version=? AND status='open' AND weather_status='clear' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='open' AND weather_status='clear' AND is_demo=0",
+    "paths": {
+      "vessel_ref": "vessel_id vessel_ref",
+      "start_at": "sailing_date day and departure_time starts",
+      "end_at": "sailing_date day and return_time ends"
+    },
+    "transforms": {
+      "vessel_ref": "Pair- and purpose-bound alias",
+      "start_at": "Validated instant with source zone",
+      "end_at": "Validated instant with source zone"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C340"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C341": {
+    "stage": "schema-verified",
+    "read": "Review enrolments",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "session_ref": "enrolments.session_id (locator only, no release)"
+    },
+    "transforms": {
+      "session_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Enrolments do not establish catering quantities. Require a released aggregate of confirmed meal selections with suppression.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C341"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C368": {
+    "stage": "schema-verified",
+    "read": "Review events",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "field_ref": "events.zone_id (locator only, no release)"
+    },
+    "transforms": {
+      "field_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A zone reading with elapsed minutes lacks an authorised field and exact interval. Require a dated irrigation plan.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C368"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C397": {
+    "stage": "schema-verified",
+    "read": "Review returns",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "sample_ref": "returns.loan_id (locator only, no release)"
+    },
+    "transforms": {
+      "sample_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A multi-piece return lacks a selected piece, service and due date. Require a per-piece cleaning instruction.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C397"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C400": {
+    "stage": "schema-verified",
+    "read": "Review performances",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "start_at": "performances.slot_order (locator only, no release)"
+    },
+    "transforms": {
+      "start_at": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Programme order and duration lack an exact interval and equipment list. Require approved instrument demand by slot.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C400"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C445": {
+    "stage": "pack-tested",
+    "read": "SELECT m.trial_id trial_token, m.measure_code FROM results r JOIN measures m ON m.id=r.measure_id AND m.trial_id=r.trial_id JOIN trials t ON t.id=m.trial_id WHERE r.id=? AND r.version=? AND r.status='active' AND m.status='active' AND t.status='in_review' AND r.sample_size>=10 AND r.is_demo=0 AND m.is_demo=0 AND t.is_demo=0 AND r.is_internal=0 AND m.is_internal=0 AND t.is_internal=0",
+    "predicate": "r.id=? AND r.version=? AND r.status='active' AND m.status='active' AND t.status='in_review' AND r.sample_size>=10 AND r.is_demo=0 AND m.is_demo=0 AND t.is_demo=0 AND r.is_internal=0 AND m.is_internal=0 AND t.is_internal=0",
+    "paths": {
+      "trial_token": "m.trial_id trial_token",
+      "measure_code": "m.measure_code"
+    },
+    "transforms": {
+      "trial_token": "Pair- and purpose-bound alias",
+      "measure_code": "Validated against bounded field contract"
+    },
+    "command": "Host review only",
+    "limitations": "Manual review only. Destination revalidation and a supported domain action are still required for execution.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C445"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C447": {
+    "stage": "schema-verified",
+    "read": "Review minimums",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "role_ref": "minimums.team_id (locator only, no release)"
+    },
+    "transforms": {
+      "role_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Team minimums cannot prove role, site or uncovered count. Require a published gap after reconciling roster capacity.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "RequestEvidenceTest::testRequest#C447"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/RequestEvidence.php",
+      "scripts/connections/request-report.py",
+      "formlogic/backend/tests/Integration/RequestEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  }
+}

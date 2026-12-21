@@ -33,6 +33,7 @@ export function LandingFooter() {
             <a href="/#aokie">Aokie</a>
             <a href="/#desktop">Desktop</a>
             <Link to="/packs">Marketplace</Link>
+            <Link to="/industries">Industries</Link>
           </div>
           <div className="lv2-footer__col">
             <strong>Resources</strong>

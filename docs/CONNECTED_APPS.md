@@ -3,6 +3,13 @@
 [Documentation home](../README.md) · [Host a custom app](HOSTED_APPS.md) ·
 [Connect your AI](FREE_PLANS_AND_AI_SETUP.md) · [MCP reference](MCP.md)
 
+For numbered SoftN apps, see the [connection wizard, qualification ledger and adapter guide](connections/README.md).
+
+For independent mining apps, see the [opt-in pilot](workspace/mining.md) and
+[five-minute walkthrough](workspace/walkthrough.md). These connections start
+disabled and require an owner to approve each mapping. Existing shared forms
+and standalone apps need no changes.
+
 Use a connected workspace when you want an editable app interface over forms
 and records that already live in FormLogic. The client is an editable app project; FormLogic
 supplies the authenticated host, navigation and data permissions. OAIY adds local

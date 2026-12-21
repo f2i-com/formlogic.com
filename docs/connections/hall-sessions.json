@@ -1,0 +1,361 @@
+{
+  "C102": {
+    "stage": "pack-tested",
+    "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "read": "FL-067 sessions to FL-188 sessions",
+    "predicate": "Active retreat with scheduled session. Current source version, owner approval, expiry, destination availability, live local mapping.",
+    "paths": {
+      "identity": "sessions.retreat_id",
+      "day": "sessions.session_date",
+      "start_at": "sessions.start_time",
+      "end_at": "sessions.end_time",
+      "receiver": "spaces.id + active groups.group_code and groups.id"
+    },
+    "transforms": "Project only scoped references and zoned start/end. Confirm local details separately. Same-day future window.",
+    "command": "Opt-in POST /api/sessions with stable event key. Native atomic 201 receipt, staff audit and live row checked under receiver-only grant.",
+    "destination": "FL-188 HallRepository.createSession, one scheduled session",
+    "grants": [
+      "read",
+      "propose",
+      "review",
+      "reject",
+      "accept",
+      "hall_book"
+    ],
+    "tests": [
+      "Installed pair via host wizard operations and native app POST",
+      "Lost acknowledgement, duplicate command, altered record, sender isolation, wrong fields",
+      "Review-only opt-out, closure, stale group, stale session, disabled events, rejection, pause, revoke and grant loss",
+      "Receiver controls and explicit confirmation"
+    ],
+    "evidence": [
+      "docs/connections/hall-sessions.md",
+      "formlogic/backend/resources/workspace/request-pickers.v1.json",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/RequestInbox.php",
+      "formlogic/backend/src/Services/Workspace/RequestCatalogue.php",
+      "formlogic/backend/src/Services/Workspace/RequestBindings.php",
+      "formlogic/backend/src/Services/Workspace/HallSession.php",
+      "formlogic/backend/src/Services/Workspace/HallSessionReview.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/BusinessDirectory.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "formlogic/backend/tests/Integration/HallSessionTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "formlogic/backend/tests/Integration/RequestWizardChecks.php",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/ui/src/components/apps/HallSessionReview.tsx",
+      "formlogic/ui/src/components/apps/HallSessionReview.test.tsx",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Disabled by default. Same owner, printable ASCII local input due to hosted SQLite encoding mismatch. No charges, recurrent bookings, automatic cancellation or replay after pause. One future same-day session with explicit receiver title and active regular group."
+  },
+  "C223": {
+    "stage": "pack-tested",
+    "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "read": "FL-172 bookings to FL-188 sessions",
+    "predicate": "Confirmed court booking with matching minute offsets. Current source version, owner approval, expiry, destination availability, live local mapping.",
+    "paths": {
+      "identity": "bookings.court_id + bookings.id",
+      "day": "bookings.booking_date",
+      "start_at": "bookings.start_time",
+      "end_at": "bookings.end_time",
+      "receiver": "spaces.id + active groups.group_code and groups.id"
+    },
+    "transforms": "Project only scoped references and zoned start/end. Confirm local details separately. Same-day future window.",
+    "command": "Opt-in POST /api/sessions with stable event key. Native atomic 201 receipt, staff audit and live row checked under receiver-only grant.",
+    "destination": "FL-188 HallRepository.createSession, one scheduled session",
+    "grants": [
+      "read",
+      "propose",
+      "review",
+      "reject",
+      "accept",
+      "hall_book"
+    ],
+    "tests": [
+      "Installed pair via host wizard operations and native app POST",
+      "Lost acknowledgement, duplicate command, altered record, sender isolation, wrong fields",
+      "Review-only opt-out, closure, stale group, stale session, disabled events, rejection, pause, revoke and grant loss",
+      "Receiver controls and explicit confirmation"
+    ],
+    "evidence": [
+      "docs/connections/hall-sessions.md",
+      "formlogic/backend/resources/workspace/request-pickers.v1.json",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/RequestInbox.php",
+      "formlogic/backend/src/Services/Workspace/RequestCatalogue.php",
+      "formlogic/backend/src/Services/Workspace/RequestBindings.php",
+      "formlogic/backend/src/Services/Workspace/HallSession.php",
+      "formlogic/backend/src/Services/Workspace/HallSessionReview.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/BusinessDirectory.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "formlogic/backend/tests/Integration/HallSessionTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "formlogic/backend/tests/Integration/RequestWizardChecks.php",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/ui/src/components/apps/HallSessionReview.tsx",
+      "formlogic/ui/src/components/apps/HallSessionReview.test.tsx",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Disabled by default. Same owner, printable ASCII local input due to hosted SQLite encoding mismatch. No charges, recurrent bookings, automatic cancellation or replay after pause. One future same-day session with explicit receiver title and active regular group."
+  },
+  "C239": {
+    "stage": "pack-tested",
+    "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
+    "installed_pair": {
+      "source": "1.1.0",
+      "destination": "1.1.0"
+    },
+    "read": "FL-188 sessions to FL-219 events",
+    "predicate": "Scheduled non-demo session in active AV space with active group and no closure. Current source version, owner approval, expiry, destination availability, live local mapping.",
+    "paths": {
+      "identity": "sessions.id + sessions.space_id",
+      "day": "sessions.session_date",
+      "start_at": "sessions.start_time",
+      "end_at": "sessions.end_time",
+      "receiver": "rooms.id + lead_check_minutes + default_checklist_csv"
+    },
+    "transforms": "Project only scoped references and zoned start/end. Confirm local details separately. Same-day future window.",
+    "command": "Opt-in POST /api/events with stable event key. Native atomic 201 receipt, staff audit and live row checked under receiver-only grant.",
+    "destination": "FL-219 AvRepository.createEvent, pending room checklist",
+    "grants": [
+      "read",
+      "propose",
+      "review",
+      "reject",
+      "accept",
+      "av_book"
+    ],
+    "tests": [
+      "Installed pair via host wizard operations and native app POST",
+      "Lost acknowledgement, duplicate command, altered record, sender isolation, wrong fields",
+      "Explicit organiser, attendance, platform, capacity, prep time change and pending checklist",
+      "Receiver controls and explicit confirmation"
+    ],
+    "evidence": [
+      "docs/connections/hall-sessions.md",
+      "formlogic/backend/resources/workspace/request-pickers.v1.json",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/RequestInbox.php",
+      "formlogic/backend/src/Services/Workspace/RequestCatalogue.php",
+      "formlogic/backend/src/Services/Workspace/RequestBindings.php",
+      "formlogic/backend/src/Services/Workspace/HallSession.php",
+      "formlogic/backend/src/Services/Workspace/HallSessionReview.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/BusinessDirectory.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php",
+      "formlogic/backend/src/Services/Workspace/AvSession.php",
+      "formlogic/backend/tests/Integration/AvSessionTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "formlogic/backend/tests/Integration/RequestWizardChecks.php",
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/ui/src/components/apps/AvSessionReview.tsx",
+      "formlogic/ui/src/components/apps/AvSessionReview.test.tsx",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Disabled by default. Same owner, printable ASCII local input due to hosted SQLite encoding mismatch. No charges, recurrent bookings, automatic cancellation or replay after pause. Explicit receiver title, organiser, attendee count, platform and room checklist only. No check completion."
+  },
+  "C246": {
+    "stage": "pack-tested",
+    "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "read": "FL-195 sessions joined to tracks and rooms to FL-219 events",
+    "predicate": "Published non-break session with active room and track. No other scheduled or published session in that room overlaps. Current source version, owner approval, expiry, destination availability and live local mapping.",
+    "paths": {
+      "identity": "sessions.session_code + sessions.room_id",
+      "day": "sessions.session_date",
+      "start_at": "sessions.start_time",
+      "end_at": "sessions.end_time",
+      "receiver": "rooms.id + lead_check_minutes + default_checklist_csv"
+    },
+    "transforms": "Project only scoped references and zoned start/end. Confirm local details separately. Same-day future window.",
+    "command": "Opt-in POST /api/events with stable event key. Native atomic 201 receipt, staff audit and live row checked under receiver-only grant.",
+    "destination": "FL-219 AvRepository.createEvent, pending room checklist",
+    "grants": [
+      "read",
+      "propose",
+      "review",
+      "reject",
+      "accept",
+      "av_book"
+    ],
+    "tests": [
+      "Installed pair via host wizard operations and native app POST",
+      "Lost acknowledgement, duplicate command, altered record, sender isolation, wrong fields",
+      "Explicit organiser, attendance, platform, capacity, prep time change and pending checklist",
+      "Receiver controls and explicit confirmation"
+    ],
+    "evidence": [
+      "docs/connections/hall-sessions.md",
+      "formlogic/backend/resources/workspace/request-pickers.v1.json",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/RequestInbox.php",
+      "formlogic/backend/src/Services/Workspace/RequestCatalogue.php",
+      "formlogic/backend/src/Services/Workspace/RequestBindings.php",
+      "formlogic/backend/src/Services/Workspace/HallSession.php",
+      "formlogic/backend/src/Services/Workspace/HallSessionReview.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/BusinessDirectory.php",
+      "formlogic/backend/src/Services/Workspace/ServiceProposalReader.php",
+      "formlogic/backend/src/Services/Workspace/AvSession.php",
+      "formlogic/backend/tests/Integration/AvSessionTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "formlogic/backend/tests/Integration/RequestWizardChecks.php",
+      "formlogic/backend/tests/Integration/ServiceProposalTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/ui/src/components/apps/AvSessionReview.tsx",
+      "formlogic/ui/src/components/apps/AvSessionReview.test.tsx",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Disabled by default. Same owner, printable ASCII local input due to hosted SQLite encoding mismatch. No charges, recurrent bookings, automatic cancellation or replay after pause. Explicit receiver title, organiser, attendee count, platform and room checklist only. No check completion."
+  },
+  "C250": {
+    "stage": "pack-tested",
+    "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "read": "FL-199 screenings to FL-219 events",
+    "predicate": "Scheduled or on-sale screening, active film and screen, runtime verified, cleaning excluded. Current source version, owner approval, expiry, destination availability, live local mapping.",
+    "paths": {
+      "identity": "screenings.id + screenings.screen_id",
+      "day": "screenings.screening_date",
+      "start_at": "screenings.start_time",
+      "end_at": "screenings.end_minute",
+      "receiver": "rooms.id + lead_check_minutes + default_checklist_csv"
+    },
+    "transforms": "Project only scoped references and zoned start/end. Confirm local details separately. Same-day future window.",
+    "command": "Opt-in POST /api/events with stable event key. Native atomic 201 receipt, staff audit and live row checked under receiver-only grant.",
+    "destination": "FL-219 AvRepository.createEvent, pending room checklist",
+    "grants": [
+      "read",
+      "propose",
+      "review",
+      "reject",
+      "accept",
+      "av_book"
+    ],
+    "tests": [
+      "Installed pair via host wizard operations and native app POST",
+      "Lost acknowledgement, duplicate command, altered record, sender isolation, wrong fields",
+      "Explicit organiser, attendance, platform, capacity, prep time change and pending checklist",
+      "Receiver controls and explicit confirmation"
+    ],
+    "evidence": [
+      "docs/connections/hall-sessions.md",
+      "formlogic/backend/resources/workspace/request-pickers.v1.json",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/RequestInbox.php",
+      "formlogic/backend/src/Services/Workspace/RequestCatalogue.php",
+      "formlogic/backend/src/Services/Workspace/RequestBindings.php",
+      "formlogic/backend/src/Services/Workspace/HallSession.php",
+      "formlogic/backend/src/Services/Workspace/HallSessionReview.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/BusinessDirectory.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php",
+      "formlogic/backend/src/Services/Workspace/AvSession.php",
+      "formlogic/backend/tests/Integration/AvSessionTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "formlogic/backend/tests/Integration/RequestWizardChecks.php",
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/ui/src/components/apps/AvSessionReview.tsx",
+      "formlogic/ui/src/components/apps/AvSessionReview.test.tsx",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Disabled by default. Same owner, printable ASCII local input due to hosted SQLite encoding mismatch. No charges, recurrent bookings, automatic cancellation or replay after pause. Explicit receiver title, organiser, attendee count, platform and room checklist only. No check completion."
+  },
+  "C333": {
+    "stage": "pack-tested",
+    "owner": "Same owner of both independently enrolled primary apps at the confirmed site",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "read": "FL-055 bookings to FL-188 sessions",
+    "predicate": "Confirmed booking with checked duration in minutes. Current source version, owner approval, expiry, destination availability, live local mapping.",
+    "paths": {
+      "identity": "Mapped local spaces.id",
+      "day": "bookings.booking_date",
+      "start_at": "bookings.start_time",
+      "end_at": "bookings.end_time",
+      "receiver": "spaces.id + active groups.group_code and groups.id"
+    },
+    "transforms": "Project only scoped references and zoned start/end. Confirm local details separately. Same-day future window.",
+    "command": "Opt-in POST /api/sessions with stable event key. Native atomic 201 receipt, staff audit and live row checked under receiver-only grant.",
+    "destination": "FL-188 HallRepository.createSession, one scheduled session",
+    "grants": [
+      "read",
+      "propose",
+      "review",
+      "reject",
+      "accept",
+      "hall_book"
+    ],
+    "tests": [
+      "Installed pair via host wizard operations and native app POST",
+      "Lost acknowledgement, duplicate command, altered record, sender isolation, wrong fields",
+      "Review-only opt-out, closure, stale group, stale session, disabled events, rejection, pause, revoke and grant loss",
+      "Receiver controls and explicit confirmation"
+    ],
+    "evidence": [
+      "docs/connections/hall-sessions.md",
+      "formlogic/backend/resources/workspace/request-pickers.v1.json",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/RequestInbox.php",
+      "formlogic/backend/src/Services/Workspace/RequestCatalogue.php",
+      "formlogic/backend/src/Services/Workspace/RequestBindings.php",
+      "formlogic/backend/src/Services/Workspace/HallSession.php",
+      "formlogic/backend/src/Services/Workspace/HallSessionReview.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/BusinessDirectory.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "formlogic/backend/tests/Integration/HallSessionTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "formlogic/backend/tests/Integration/RequestWizardChecks.php",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/ui/src/components/apps/HallSessionReview.tsx",
+      "formlogic/ui/src/components/apps/HallSessionReview.test.tsx",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Disabled by default. Same owner, printable ASCII local input due to hosted SQLite encoding mismatch. No charges, recurrent bookings, automatic cancellation or replay after pause. One future same-day session with explicit receiver title and active regular group."
+  }
+}

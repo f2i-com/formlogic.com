@@ -1,0 +1,45 @@
+{
+  "exit": 0,
+  "results": {
+    "FL-239": {
+      "sha256": "1c5902f6aff0be3726444def7adb901457d9c00d40e2fa446b455b121f776b61",
+      "installSha256": "6691c9ccf88206cccedb6bf61d8ea1bc14bf54530355ca0c004d741a91c8c92f",
+      "forms": 7,
+      "bundle": true,
+      "softn_only": true,
+      "link_forms": true,
+      "uninstalled": 3,
+      "ok": true
+    },
+    "FL-244": {
+      "sha256": "97ffdee53c7314dfda48804dc6a8512d77d9d2836c6a585d2ad69ecaf14d8267",
+      "installSha256": "e396e2717b9e7876bf9ece7836ba10f6a88c3b7bd16f99f2380ccb4e7db0d4d1",
+      "forms": 7,
+      "bundle": true,
+      "softn_only": true,
+      "link_forms": true,
+      "uninstalled": 3,
+      "ok": true
+    },
+    "FL-250": {
+      "sha256": "05a8e51598a28bba13c6ae458b197a1066a4c906c9e4f50ea282142f9ec2a81b",
+      "installSha256": "9d47d313c61432ba447fe2bfdddd42b0dc191e317681138e79079b7d41d961e7",
+      "forms": 6,
+      "bundle": true,
+      "softn_only": true,
+      "link_forms": true,
+      "uninstalled": 3,
+      "ok": true
+    },
+    "FoodOrders": {
+      "sha256": "7be3089c72d2d0071fab7869f8ddbff4fb8530bd9edbca5217ebae13eccf65ae",
+      "installSha256": "052c8eaff73bd37aa70f698d61bfb4fd95597d48221b84ef9f7b59bbce4585e4",
+      "forms": 3,
+      "bundle": true,
+      "softn_only": true,
+      "link_forms": true,
+      "uninstalled": 3,
+      "ok": true
+    }
+  }
+}

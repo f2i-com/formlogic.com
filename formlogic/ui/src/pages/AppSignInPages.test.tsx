@@ -46,6 +46,7 @@ const page = () => container.firstElementChild as HTMLElement;
 
 beforeEach(() => {
   useAuthStore.setState({ user: null });
+  vi.spyOn(api, 'healthCheck').mockResolvedValue({ data: { status: 'ok', timestamp: '', demoEnabled: true } });
   welcome = vi.spyOn(api, 'getAppWelcome').mockResolvedValue({ data: lateNight } as never);
   launch.mockReset().mockResolvedValue({ config: { app: { name: 'Late Night', slug: 'late-night' } }, answered: true });
 });
@@ -55,6 +56,27 @@ afterEach(async () => {
   root = null;
   container.remove();
   vi.restoreAllMocks();
+});
+
+describe('workspace demo sign-in', () => {
+  it('shows an explicit demo link, without starting a session on page load', async () => {
+    const start = vi.spyOn(api, 'startDemo');
+    await open('/login');
+    expect(container.querySelector('a[href="/demo"]')?.textContent).toContain('Try live demo');
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it('keeps personal sign-in available without advertising a disabled or unknown demo', async () => {
+    for (const demoEnabled of [false, undefined]) {
+      vi.mocked(api.healthCheck).mockResolvedValue({ data: { status: 'ok', timestamp: '', demoEnabled } });
+      await open('/login');
+      expect(container.querySelector('a[href="/demo"]')).toBeNull();
+      expect(container.querySelector('input[type="password"]')).not.toBeNull();
+      await act(async () => root?.unmount());
+      root = null;
+      container.remove();
+    }
+  });
 });
 
 describe('account form feedback', () => {
@@ -72,6 +94,7 @@ describe('account form feedback', () => {
     });
     await act(async () => container.querySelector('form')!.requestSubmit());
     expect(heading()).toBe('Two-factor code');
+    expect(container.querySelector('a[href="/demo"]')).toBeNull();
     expect(document.activeElement).toBe(container.querySelector('input[autocomplete="one-time-code"]'));
   });
 
@@ -106,6 +129,7 @@ describe('signing in to use an app', () => {
     await open(`/login?redirect=${encodeURIComponent('/app/late-night/forms/f1')}`);
     expect(welcome).toHaveBeenCalledWith('late-night');
     expect(heading()).toBe('Sign in to Late Night');
+    expect(container.querySelector('a[href="/demo"]')).toBeNull();
     expect(container.textContent).toContain('With your FormLogic account.');
     expect(container.textContent).toContain('The night is young');
     expect(container.textContent).toContain("Tonight's line-up is inside.");

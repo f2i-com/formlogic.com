@@ -8,6 +8,7 @@ use FormLogic\Controllers\Concerns\JsonResponseTrait;
 use FormLogic\Services\AppService;
 use FormLogic\Services\AuditService;
 use FormLogic\Services\MarketplaceCommerceService;
+use FormLogic\Services\MarketplaceDemoFailure;
 use FormLogic\Services\MarketplaceSandboxService;
 use FormLogic\Services\McpOAuthService;
 use FormLogic\Services\MemberPluginService;
@@ -15,6 +16,7 @@ use FormLogic\Services\NativeAppService;
 use FormLogic\Services\PackCatalogService;
 use FormLogic\Services\PackService;
 use FormLogic\Services\SoftnPackCatalog;
+use FormLogic\Services\SoftnInstallContract;
 use InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -95,7 +97,7 @@ class MarketplaceController
         if ($bundled === null) {
             return null;
         }
-        if ($ensureInstalled) {
+        if ($ensureInstalled && !empty($bundled['demo_enabled'])) {
             $bundled['demo_app_id'] = $this->sandbox->ensureBundledDemoInstalled(
                 $slug,
                 (string) $bundled['_archivePath'],
@@ -360,12 +362,32 @@ class MarketplaceController
             if (!$catalog) {
                 return $this->jsonError($response, 'Marketplace listing not found', 404);
             }
+            if (empty($catalog['demo_enabled'])) {
+                return $this->jsonError($response, 'The publisher disabled this demo.', 404, 'demo_disabled');
+            }
             $session = $this->sandbox->createSession($catalog);
             return $this->jsonResponse($response->withHeader('Cache-Control', 'no-store'), $session, 201);
-        } catch (RuntimeException $e) {
-            $status = in_array($e->getCode(), [400, 403, 404, 410, 422, 429], true) ? $e->getCode() : 500;
-            return $this->jsonError($response, $e->getMessage(), $status);
+        } catch (\Throwable $e) {
+            return $this->demoFailure($response, $e);
         }
+    }
+
+    private function demoFailure(Response $response, \Throwable $failure): Response
+    {
+        $response = $response->withHeader('Cache-Control', 'no-store');
+        if ($failure instanceof MarketplaceDemoFailure && $failure->reason !== 'busy') {
+            $code = match ($failure->reason) {
+                'partial', 'sample' => 'demo_partial',
+                'configuration', 'unsupported' => 'demo_configuration',
+                default => 'demo_setup_failed',
+            };
+            return $this->jsonError($response, 'The preview data could not be prepared.', 503, $code);
+        }
+        if ($failure instanceof MarketplaceDemoFailure || $failure->getCode() === 429) {
+            return $this->jsonError($response->withHeader('Retry-After', '15'), 'The sandbox is busy.', 429, 'demo_capacity');
+        }
+        $status = in_array($failure->getCode(), [400,403,404,410,422], true) ? $failure->getCode() : 500;
+        return $this->jsonError($response, 'This preview is unavailable.', $status, $status === 410 ? 'demo_expired' : 'demo_unavailable');
     }
 
     /**
@@ -378,20 +400,18 @@ class MarketplaceController
         $viewerId = $request->getAttribute('userId');
         $body = $this->readJsonBody($request);
         $token = is_string($body['token'] ?? null) ? trim($body['token']) : '';
-        $catalog = $this->resolveCatalogForDemo($slug, is_string($viewerId) ? $viewerId : null, false, $token);
-        if (!$catalog) {
-            return $this->jsonError($response, 'Marketplace listing not found', 404);
-        }
-        if ($token === '') {
-            return $this->jsonError($response, 'Sandbox token is required.', 400);
-        }
-
         try {
+            $catalog = $this->resolveCatalogForDemo($slug, is_string($viewerId) ? $viewerId : null, false, $token);
+            if (!$catalog || empty($catalog['demo_enabled'])) {
+                return $this->jsonError($response, 'This preview is unavailable.', 404, 'demo_unavailable');
+            }
+            if ($token === '') {
+                return $this->jsonError($response, 'Sandbox token is required.', 400);
+            }
             $result = $this->sandbox->resetSession($catalog, $token);
             return $this->jsonResponse($response->withHeader('Cache-Control', 'no-store'), $result);
-        } catch (RuntimeException $e) {
-            $status = in_array($e->getCode(), [400, 403, 404, 410], true) ? $e->getCode() : 500;
-            return $this->jsonError($response, $e->getMessage(), $status);
+        } catch (\Throwable $e) {
+            return $this->demoFailure($response, $e);
         }
     }
 
@@ -699,6 +719,54 @@ class MarketplaceController
         }
     }
 
+    /** Owner-only, no data rows or private manifest contents in the response. */
+    public function installOptions(Request $request, Response $response, array $args): Response
+    {
+        $owner = $request->getAttribute('userId');
+        if (!is_string($owner) || $owner === '') return $this->jsonError($response, 'Sign in first.', 401);
+        $slug = (string)($args['slug'] ?? '');
+        $meta = $this->softnCatalog->getMeta($slug);
+        if (!$meta || !$this->packs || ($meta['sourceVisibility'] ?? 'open') !== 'open') {
+            return $this->jsonError($response, 'Listing unavailable.', 404);
+        }
+        try {
+            $plan = SoftnInstallContract::inspect($meta);
+        } catch (\Throwable) {
+            return $this->jsonError($response, 'Project metadata is unavailable.', 422);
+        }
+        $owned = $targets = $instances = [];
+        foreach ($this->apps->getAllApps($owner) as $app) {
+            if ($app['ownerId'] !== $owner) continue;
+            $owned[$app['id']] = $app;
+            if (empty($app['settings']['softnApp']) || !in_array('link_forms', $plan->modes, true)) continue;
+            $reason = null;
+            try {
+                $plan->checkTarget($this->native, $app['id'], $app['status']);
+            } catch (InvalidArgumentException $e) {
+                $reason = $e->getMessage();
+            }
+            $targets[] = ['id' => $app['id'], 'name' => $app['name'], 'reason' => $reason];
+        }
+        $hasInstallation = false;
+        foreach ($this->packs->getInstalledPacks($owner) as $install) {
+            $id = (string)$install['packId'];
+            if ($id !== $slug && !preg_match('~^' . preg_quote($slug, '~') . '-(?:app-only|linked|copy)-[0-9a-f]{6,14}$~D', $id)) continue;
+            $hasInstallation = true;
+            foreach ($install['appIds'] as $appId) {
+                $app = $owned[$appId] ?? null;
+                if (!$app || $app['status'] === 'archived') continue;
+                $instances[] = [
+                    'id' => $appId, 'name' => $app['name'], 'version' => $install['packVersion'],
+                    'kind' => !empty($app['settings']['softnApp']) ? 'softn' : 'reports',
+                ];
+            }
+        }
+        return $this->jsonResponse($response->withHeader('Cache-Control', 'private, no-store'), [
+            'targets' => $targets, 'instances' => $instances, 'hasInstallation' => $hasInstallation,
+            'revision' => $plan->revision,
+        ]);
+    }
+
     /**
      * POST /api/packs/catalog/{slug}/install
      * Server-side protected installation of a Marketplace SoftN app or modular plugin.
@@ -713,14 +781,27 @@ class MarketplaceController
         $body = $request->getParsedBody();
         $opts = is_array($body) ? $body : [];
 
+        $raw = ltrim((string)$request->getBody());
+        if (($body !== null && !is_array($body)) || ($raw !== '' && ($raw[0] !== '{' || $body === null))) {
+            return $this->jsonError($response, 'Expected a JSON object containing installation options.', 400);
+        }
+        try {
+            $mode = SoftnInstallContract::mode($opts);
+        } catch (InvalidArgumentException $e) {
+            return $this->jsonError($response, $e->getMessage(), 400);
+        }
+
         // Bundled Free SoftN + Linked Forms Business Packs (`resources/softn-packs/`)
-        if ($this->softnCatalog->getMeta($slug) !== null) {
+        if (($meta = $this->softnCatalog->getMeta($slug)) !== null) {
+            if (($meta['sourceVisibility'] ?? 'open') !== 'open') {
+                return $this->jsonError($response, 'This listing requires a protected installation.', 403);
+            }
             if ($this->packs === null) {
                 return $this->jsonError($response, 'Pack installer service is unavailable.', 503);
             }
-            $mode = is_string($opts['mode'] ?? null) && in_array($opts['mode'], ['bundle', 'softn_only', 'link_forms'], true)
-                ? $opts['mode']
-                : 'bundle';
+            if (isset($opts['revision']) && !is_string($opts['revision'])) {
+                return $this->jsonError($response, 'Invalid project revision.', 400);
+            }
             $targetAppId = is_string($opts['targetAppId'] ?? null) ? trim($opts['targetAppId']) : null;
             if ($mode === 'link_forms') {
                 if ($targetAppId === null || $targetAppId === '') {
@@ -735,11 +816,18 @@ class MarketplaceController
                 }
             }
             try {
-                $packData = $this->softnCatalog->buildInstallablePack($slug, $mode, $targetAppId);
+                $packData = $this->softnCatalog->buildInstallablePack($slug, $mode, $targetAppId, $opts['revision'] ?? null);
                 if ($packData === null) {
                     return $this->jsonError($response, 'Bundled SoftN pack could not be loaded.', 404);
                 }
-                // Allow re-installing a copy under a distinct name if requested, or standard dedupe
+                // An explicit additional copy keeps a stable key across retries. Ordinary
+                // installs and link-to-target installations deduplicate by default.
+                if (array_key_exists('copyId', $opts)) {
+                    if ($mode === 'link_forms' || !is_string($opts['copyId']) || !preg_match('/^[a-f0-9-]{32,36}$/D', $opts['copyId'])) {
+                        return $this->jsonError($response, 'Invalid copy request.', 400);
+                    }
+                    $packData['packMeta']['id'] = $slug . '-copy-' . substr(hash('sha256', $opts['copyId']), 0, 14);
+                }
                 if (!empty($opts['name']) && is_string($opts['name'])) {
                     $customName = trim($opts['name']);
                     if ($customName !== '' && isset($packData['apps'][0])) {
@@ -775,7 +863,7 @@ class MarketplaceController
             } catch (InvalidArgumentException $e) {
                 return $this->jsonError($response, $e->getMessage(), 400);
             } catch (RuntimeException $e) {
-                $status = str_contains(strtolower($e->getMessage()), 'already installed') ? 409 : 400;
+                $status = $e->getCode() === 409 || str_contains(strtolower($e->getMessage()), 'already installed') ? 409 : 400;
                 return $this->jsonError($response, $e->getMessage(), $status);
             }
         }

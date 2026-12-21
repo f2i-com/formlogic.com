@@ -1,0 +1,775 @@
+{
+  "C006": {
+    "stage": "schema-verified",
+    "read": "Inspect handovers.kit_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "gear_ref": "handovers.kit_id (locator only, no release)"
+    },
+    "transforms": {
+      "gear_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A kit handover does not establish item custody or a precise return time. Require an approved item schedule.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C006"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C008": {
+    "stage": "schema-verified",
+    "read": "Inspect cleaning_runs.garment_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "garment_ref": "cleaning_runs.garment_id (locator only, no release)"
+    },
+    "transforms": {
+      "garment_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "due_ready_date lacks a due instant. Obtain a dated cleaning slot and approved service code.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C008"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C010": {
+    "stage": "schema-verified",
+    "read": "Inspect transfers.trailer_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "trailer_ref": "transfers.trailer_id (locator only, no release)"
+    },
+    "transforms": {
+      "trailer_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "scheduled_date lacks capacity start and end. Request the actual depot slot.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C010"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C011": {
+    "stage": "schema-verified",
+    "read": "Inspect moves.id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "move_ref": "moves.id (locator only, no release)"
+    },
+    "transforms": {
+      "move_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A move date cannot establish the depot, trailer class or hire window. Use an explicit fleet request.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C011"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C012": {
+    "stage": "schema-verified",
+    "read": "Inspect visits.site_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "site_ref": "visits.site_id (locator only, no release)"
+    },
+    "transforms": {
+      "site_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "No contracted waste service code on a visit. Require an authorised service selection.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C012"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C013": {
+    "stage": "schema-verified",
+    "read": "Inspect dispatches.site_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "site_ref": "dispatches.site_id (locator only, no release)"
+    },
+    "transforms": {
+      "site_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A docket total cannot identify each component. Restrict the handoff to an opaque consignment and resolve the manifest locally.",
+    "grants": [
+      "propose",
+      "review",
+      "handoff"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C013"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C017": {
+    "stage": "schema-verified",
+    "read": "Inspect relocations.cabin_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "cabin_ref": "relocations.cabin_id (locator only, no release)"
+    },
+    "transforms": {
+      "cabin_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Origin and destination labels cannot serve as location grants. Require separate local location bindings.",
+    "grants": [
+      "propose",
+      "review",
+      "handoff"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C017"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C025": {
+    "stage": "schema-verified",
+    "read": "Inspect revisions.board_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "board_ref": "revisions.board_id (locator only, no release)"
+    },
+    "transforms": {
+      "board_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "created_at does not establish issuance. Require an issued board revision with an issue timestamp.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C025"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C027": {
+    "stage": "schema-verified",
+    "read": "Inspect actions.site_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "site_ref": "actions.site_id (locator only, no release)"
+    },
+    "transforms": {
+      "site_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "An applied treatment cannot establish a follow-up deadline. Require a separate escalation schedule.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C027"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C031": {
+    "stage": "pack-tested",
+    "read": "SELECT u.id unit_ref, u.model_number model_code, u.serial_number serial_no, u.site_id site_ref FROM units u JOIN sites p ON p.id=u.site_id WHERE u.id=? AND u.version=? AND u.status='active' AND u.installed_on<>'' AND u.serial_number<>'' AND u.model_number<>'' AND u.is_demo=0 AND p.is_demo=0 AND NOT EXISTS (SELECT 1 FROM units x WHERE x.serial_number=u.serial_number AND x.id<>u.id AND x.is_demo=0)",
+    "predicate": "u.id=? AND u.version=? AND u.status='active' AND u.installed_on<>'' AND u.serial_number<>'' AND u.model_number<>'' AND u.is_demo=0 AND p.is_demo=0 AND NOT EXISTS (SELECT 1 FROM units x WHERE x.serial_number=u.serial_number AND x.id<>u.id AND x.is_demo=0)",
+    "paths": {
+      "unit_ref": "u.id unit_ref",
+      "model_code": "u.model_number model_code",
+      "serial_no": "u.serial_number serial_no",
+      "site_ref": "u.site_id site_ref"
+    },
+    "transforms": {
+      "unit_ref": "Time-limited, purpose-bound reference",
+      "model_code": "Validated against the field contract",
+      "serial_no": "Validated against the field contract",
+      "site_ref": "Time-limited, purpose-bound reference"
+    },
+    "command": "Review only at FL-243",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C031"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C032": {
+    "stage": "pack-tested",
+    "read": "SELECT f.unit_id unit_ref, w.id warranty_ref, f.fault_code FROM faults f JOIN units u ON u.id=f.unit_id AND u.site_id=f.site_id JOIN warranties w ON w.unit_id=u.id WHERE f.id=? AND f.version=? AND f.status='open' AND u.status='active' AND w.status='active' AND f.reported_on BETWEEN w.starts_on AND w.expires_on AND COALESCE(f.warranty_claim_ref,'')='' AND f.is_demo=0 AND u.is_demo=0 AND w.is_demo=0",
+    "predicate": "f.id=? AND f.version=? AND f.status='open' AND u.status='active' AND w.status='active' AND f.reported_on BETWEEN w.starts_on AND w.expires_on AND COALESCE(f.warranty_claim_ref,'')='' AND f.is_demo=0 AND u.is_demo=0 AND w.is_demo=0",
+    "paths": {
+      "unit_ref": "f.unit_id unit_ref",
+      "warranty_ref": "w.id warranty_ref",
+      "fault_code": "f.fault_code"
+    },
+    "transforms": {
+      "unit_ref": "Time-limited, purpose-bound reference",
+      "warranty_ref": "Time-limited, purpose-bound reference",
+      "fault_code": "Validated against the field contract"
+    },
+    "command": "Review only at FL-247",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C032"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C039": {
+    "stage": "pack-tested",
+    "read": "SELECT c.project_id project_ref, a.room_id room_ref, c.id choice_ref, p.id revision_ref FROM approvals p JOIN choices c ON p.choice_id=c.id AND p.project_id=c.project_id JOIN allowances a ON a.id=c.allowance_id AND p.allowance_id=a.id AND c.project_id=a.project_id WHERE p.id=? AND c.version=? AND p.decision='approved' AND c.status IN ('approved','frozen') AND a.category='Joinery & Benchtops' AND p.selected_total_cents_snapshot=c.selected_total_cents AND p.is_demo=0 AND c.is_demo=0 AND a.is_demo=0",
+    "predicate": "p.id=? AND c.version=? AND p.decision='approved' AND c.status IN ('approved','frozen') AND a.category='Joinery & Benchtops' AND p.selected_total_cents_snapshot=c.selected_total_cents AND p.is_demo=0 AND c.is_demo=0 AND a.is_demo=0",
+    "paths": {
+      "project_ref": "c.project_id project_ref",
+      "room_ref": "a.room_id room_ref",
+      "choice_ref": "c.id choice_ref",
+      "revision_ref": "p.id revision_ref"
+    },
+    "transforms": {
+      "project_ref": "Time-limited, purpose-bound reference",
+      "room_ref": "Time-limited, purpose-bound reference",
+      "choice_ref": "Time-limited, purpose-bound reference",
+      "revision_ref": "Time-limited, purpose-bound reference"
+    },
+    "command": "Review only at FL-025",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C039"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C040": {
+    "stage": "pack-tested",
+    "read": "SELECT a.room_id room_ref, c.product_id material_ref, p.approved_at FROM choices c JOIN approvals p ON p.choice_id=c.id AND p.project_id=c.project_id JOIN allowances a ON a.id=c.allowance_id AND p.allowance_id=a.id AND c.project_id=a.project_id WHERE c.id=? AND c.version=? AND p.decision='approved' AND c.status IN ('approved','frozen') AND a.category='Tiles & Flooring' AND p.selected_total_cents_snapshot=c.selected_total_cents AND c.product_id<>'' AND p.is_demo=0 AND c.is_demo=0 AND a.is_demo=0",
+    "predicate": "c.id=? AND c.version=? AND p.decision='approved' AND c.status IN ('approved','frozen') AND a.category='Tiles & Flooring' AND p.selected_total_cents_snapshot=c.selected_total_cents AND c.product_id<>'' AND p.is_demo=0 AND c.is_demo=0 AND a.is_demo=0",
+    "paths": {
+      "room_ref": "a.room_id room_ref",
+      "material_ref": "c.product_id material_ref",
+      "approved_at": "p.approved_at"
+    },
+    "transforms": {
+      "room_ref": "Time-limited, purpose-bound reference",
+      "material_ref": "Time-limited, purpose-bound reference",
+      "approved_at": "Validated UTC instant"
+    },
+    "command": "Review only at FL-026",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C040"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C042": {
+    "stage": "pack-tested",
+    "read": "SELECT t.drawing_id drawing_ref, t.revision_id revision_ref, i.id issue_ref FROM issues i JOIN issue_items t ON t.issue_id=i.id WHERE t.id=? AND i.version=? AND i.status='issued' AND i.issued_at<>'' AND t.is_demo=0 AND i.is_demo=0",
+    "predicate": "t.id=? AND i.version=? AND i.status='issued' AND i.issued_at<>'' AND t.is_demo=0 AND i.is_demo=0",
+    "paths": {
+      "drawing_ref": "t.drawing_id drawing_ref",
+      "revision_ref": "t.revision_id revision_ref",
+      "issue_ref": "i.id issue_ref"
+    },
+    "transforms": {
+      "drawing_ref": "Time-limited, purpose-bound reference",
+      "revision_ref": "Time-limited, purpose-bound reference",
+      "issue_ref": "Time-limited, purpose-bound reference"
+    },
+    "command": "Review only at FL-028",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C042"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C043": {
+    "stage": "schema-verified",
+    "read": "Inspect packages.id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "package_ref": "packages.id (locator only, no release)"
+    },
+    "transforms": {
+      "package_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A due date and document URL cannot establish a scoped invitation or precise closing instant. Request explicit tender issuance.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C043"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C046": {
+    "stage": "schema-verified",
+    "read": "Inspect pours.pour_date",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "start_at": "pours.pour_date (locator only, no release)"
+    },
+    "transforms": {
+      "start_at": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A pour date cannot authorise a truck window. Resolve the load and capacity within the destination using a consignment reference.",
+    "grants": [
+      "propose",
+      "review",
+      "handoff"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C046"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C047": {
+    "stage": "pack-tested",
+    "read": "SELECT job_id job_ref, id pack_ref, packed_panels_count piece_count, packed_at ready_at FROM packs WHERE id=? AND version=? AND status='ready' AND packed_panels_count=total_panels_expected AND packed_panels_count>0 AND packed_at<>'' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='ready' AND packed_panels_count=total_panels_expected AND packed_panels_count>0 AND packed_at<>'' AND is_demo=0",
+    "paths": {
+      "job_ref": "job_id job_ref",
+      "pack_ref": "id pack_ref",
+      "piece_count": "packed_panels_count piece_count",
+      "ready_at": "packed_at ready_at"
+    },
+    "transforms": {
+      "job_ref": "Time-limited, purpose-bound reference",
+      "pack_ref": "Time-limited, purpose-bound reference",
+      "piece_count": "Validated against the field contract",
+      "ready_at": "Validated UTC instant"
+    },
+    "command": "Review only at FL-034",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C047"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C051": {
+    "stage": "schema-verified",
+    "read": "Inspect defects.property_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "property_ref": "defects.property_id (locator only, no release)"
+    },
+    "transforms": {
+      "property_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Require a confirmed common-area classification, approved defect taxonomy and priority before referral.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C051"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C052": {
+    "stage": "schema-verified",
+    "read": "Inspect issues.parcel_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "parcel_ref": "issues.parcel_id (locator only, no release)"
+    },
+    "transforms": {
+      "parcel_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "An issue ticket with file_id is insufficient to prove an issued survey revision. Require the sealed survey release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C052"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C053": {
+    "stage": "pack-tested",
+    "read": "SELECT id instrument_ref, next_calibration_due check_due_date FROM instruments WHERE id=? AND version=? AND active=1 AND is_demo=0 AND next_calibration_due<>''",
+    "predicate": "id=? AND version=? AND active=1 AND is_demo=0 AND next_calibration_due<>''",
+    "paths": {
+      "instrument_ref": "id instrument_ref",
+      "check_due_date": "next_calibration_due check_due_date"
+    },
+    "transforms": {
+      "instrument_ref": "Time-limited, purpose-bound reference",
+      "check_due_date": "Validated against the field contract"
+    },
+    "command": "Review only at FL-100",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C053"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C056": {
+    "stage": "schema-verified",
+    "read": "Inspect stops.scheduled_date",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "window_at": "stops.scheduled_date (locator only, no release)"
+    },
+    "transforms": {
+      "window_at": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A date and a time window label do not certify a precise instant. Require a confirmed time with source zone.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C056"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C059": {
+    "stage": "pack-tested",
+    "read": "SELECT order_id order_ref, item_id item_ref, exception_type exception_code FROM exceptions WHERE id=? AND version=? AND status='open' AND item_id<>'' AND exception_type IN ('missing','damaged_in_transit','short_shipped') AND COALESCE(supplier_claim_ref,'')='' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='open' AND item_id<>'' AND exception_type IN ('missing','damaged_in_transit','short_shipped') AND COALESCE(supplier_claim_ref,'')='' AND is_demo=0",
+    "paths": {
+      "order_ref": "order_id order_ref",
+      "item_ref": "item_id item_ref",
+      "exception_code": "exception_type exception_code"
+    },
+    "transforms": {
+      "order_ref": "Time-limited, purpose-bound reference",
+      "item_ref": "Time-limited, purpose-bound reference",
+      "exception_code": "Validated against the field contract"
+    },
+    "command": "Review only at FL-040",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C059"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C063": {
+    "stage": "pack-tested",
+    "read": "SELECT d.docket_id docket_ref, c.id container_ref, d.claimed_qty_delta difference_qty, c.unit_label unit FROM disputes d JOIN containers c ON c.id=d.container_id WHERE d.id=? AND d.version=? AND d.status='open' AND d.dispute_type='count_mismatch' AND d.claimed_qty_delta<>0 AND c.status='active' AND d.is_demo=0 AND c.is_demo=0",
+    "predicate": "d.id=? AND d.version=? AND d.status='open' AND d.dispute_type='count_mismatch' AND d.claimed_qty_delta<>0 AND c.status='active' AND d.is_demo=0 AND c.is_demo=0",
+    "paths": {
+      "docket_ref": "d.docket_id docket_ref",
+      "container_ref": "c.id container_ref",
+      "difference_qty": "d.claimed_qty_delta difference_qty",
+      "unit": "c.unit_label unit"
+    },
+    "transforms": {
+      "docket_ref": "Time-limited, purpose-bound reference",
+      "container_ref": "Time-limited, purpose-bound reference",
+      "difference_qty": "Signed integer with exact approved unit",
+      "unit": "Validated against the field contract"
+    },
+    "command": "Review only at FL-040",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C063"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C068": {
+    "stage": "schema-verified",
+    "read": "Inspect sales.vehicle_id",
+    "predicate": "Denied on installed pair before release.",
+    "paths": {
+      "vehicle_ref": "sales.vehicle_id (locator only, no release)"
+    },
+    "transforms": {
+      "vehicle_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A delivery date cannot identify the service package or due instant. Require a dated detailing order.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C068"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C070": {
+    "stage": "pack-tested",
+    "read": "SELECT m.set_id set_ref, m.vehicle_id vehicle_ref, m.to_rack_id rack_ref, m.created_at moved_at FROM movements m JOIN sets t ON t.id=m.set_id AND t.vehicle_id=m.vehicle_id AND t.rack_id=m.to_rack_id WHERE m.id=? AND t.version=? AND t.status='stored' AND m.movement_type='relocate' AND m.is_demo=0 AND t.is_demo=0 AND NOT EXISTS (SELECT 1 FROM movements n WHERE n.set_id=t.id AND n.id<>m.id AND n.created_at>=m.created_at AND n.is_demo=0)",
+    "predicate": "m.id=? AND t.version=? AND t.status='stored' AND m.movement_type='relocate' AND m.is_demo=0 AND t.is_demo=0 AND NOT EXISTS (SELECT 1 FROM movements n WHERE n.set_id=t.id AND n.id<>m.id AND n.created_at>=m.created_at AND n.is_demo=0)",
+    "paths": {
+      "set_ref": "m.set_id set_ref",
+      "vehicle_ref": "m.vehicle_id vehicle_ref",
+      "rack_ref": "m.to_rack_id rack_ref",
+      "moved_at": "m.created_at moved_at"
+    },
+    "transforms": {
+      "set_ref": "Time-limited, purpose-bound reference",
+      "vehicle_ref": "Time-limited, purpose-bound reference",
+      "rack_ref": "Time-limited, purpose-bound reference",
+      "moved_at": "Validated UTC instant"
+    },
+    "command": "Review only at FL-243",
+    "limitations": "Evidence preview only. Confirm the authorised destination operation, mapping and reviewer before release.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "FieldServiceEvidenceTest::testEvidence#C070"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php",
+      "scripts/connections/reports.py",
+      "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  }
+}

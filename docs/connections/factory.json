@@ -1,0 +1,556 @@
+{
+  "C003": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.1.0",
+      "destination": "1.0.0"
+    },
+    "read": "Hire charge with a separately approved internal costing decision",
+    "predicate": "Paid hire only, fully returned booking, no active adjustment, identical approved amount and currency and active target job",
+    "paths": {
+      "job_ref": "local.jobs.id",
+      "charge_minor": "charges.amount_cents",
+      "currency": "settings.currency"
+    },
+    "transforms": "The finance reviewer must provide a current internal cost decision tied to the two installations, charge, version, currency, amount and job. The job remains local.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "Active FL-250 job",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "testHireChargeRequiresSeparateApprovalForInternalUse",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "The charge is customer-facing. Never infer internal cost from a charge alone. Requires the finance approval record and a future receipt-bound cost action."
+  },
+  "C133": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Finished stock from the final route step only",
+    "predicate": "orders.completed and batches.completed, no open rework, rejected total consistent, checked final accepted quantity",
+    "paths": {
+      "batch_ref": "batches.id",
+      "product_ref": "orders.product_id",
+      "quantity": "orders.finished_stock_qty",
+      "unit": "orders.unit_label_snapshot"
+    },
+    "transforms": "Cap good units at planned less all rejects, require matching booked quantity and exact unit",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "Planned FL-094 run",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "testAcceptedBatchExcludesRejectsAndIntermediateOperations",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "A trace run still needs an owner-selected output lot and a domain receipt. No repeated stock increment."
+  },
+  "C134": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "BOM release for a planned order",
+    "predicate": "Single most recent released revision for active product and matched exact output unit",
+    "paths": {
+      "product_ref": "revisions.product_id",
+      "revision_ref": "revisions.id",
+      "effective_date": "revisions.released_at"
+    },
+    "transforms": "Only with explicit effective-on-release authorisation, convert revisions.released_at UTC into the site date. Reject later or tied releases.",
+    "command": "Read-only lookup",
+    "destination": "Planned FL-091 order",
+    "grants": [
+      "lookup",
+      "ledger"
+    ],
+    "tests": [
+      "testReleasedBillRequiresUnambiguousDateRuleAndCurrentRelease",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "FL-092 has no separate effectivity date. Require the business release rule or leave this lookup unavailable."
+  },
+  "C135": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Approved part quantity for fabrication",
+    "predicate": "Converted approved quote, selected price break, matching queued job and active part",
+    "paths": {
+      "job_ref": "jobs.id",
+      "part_ref": "parts.id",
+      "quantity": "jobs.ordered_qty*parts.qty_per_assembly",
+      "due_date": "jobs.due_date",
+      "unit": "products.unit_label"
+    },
+    "transforms": "Multiply jobs.ordered_qty by parts.qty_per_assembly only with a confirmed identical piece unit. No repeated setup cost.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "Mapped active FL-091 product",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "testFabricationStartsWithConvertedQuoteAndSelectedQuantityBreak",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "Order creation needs explicit routing, customer and cost approval. No prices or names transmitted."
+  },
+  "C136": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "One direct shipment line and one input lot",
+    "predicate": "Dispatched or delivered shipment, active line, completed run, one direct lot and matching quantity unit",
+    "paths": {
+      "shipment_ref": "shipments.id",
+      "lot_ref": "inputs.lot_id",
+      "quantity": "shipment_lines.qty_shipped_mu",
+      "unit": "shipment_lines.unit"
+    },
+    "transforms": "Format milli-units as exact three-place strings. Reject mixed runs and intermediate output inputs.",
+    "command": "Read-only lookup",
+    "destination": "Open or claimed FL-040 delivery",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "testShippedQuantityIsNotRepeatedAcrossMixedLots",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "For mixed or reprocessed runs retain the full FL-094 genealogy. A single lot reference cannot express all contributing lots."
+  },
+  "C137": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Matching production approval and current specification",
+    "predicate": "Active specification, current and latest approved production revision, exact approved sample, supplier and approval",
+    "paths": {
+      "component_ref": "local.components.id",
+      "spec_ref": "approvals.specification_id",
+      "revision_ref": "approvals.revision_id",
+      "approved_at": "revisions.approved_at"
+    },
+    "transforms": "Component is an explicit destination choice and revision. Preserve UTC and display zone on the approval instant.",
+    "command": "Read-only lookup",
+    "destination": "Active FL-092 component",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "testProductionApprovalCannotPassToAnUnreviewedRevision",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "No inherited approval. Component to specification mapping requires an independent owner choice."
+  },
+  "C138": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Current packaging release for a planned trace run",
+    "predicate": "Active product, label and variant, exact approved effective revision, matching size and language",
+    "paths": {
+      "product_ref": "releases.product_id",
+      "label_ref": "releases.label_id",
+      "revision_ref": "releases.revision_id",
+      "effective_date": "revisions.effective_date"
+    },
+    "transforms": "Validate release snapshots and inclusive expiry. No artwork leaves FL-096.",
+    "command": "Read-only lookup",
+    "destination": "Planned FL-094 run",
+    "grants": [
+      "lookup",
+      "ledger"
+    ],
+    "tests": [
+      "testReleaseRequiresCurrentApprovedLabelAndMatchingVariant",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "Does not dispatch a print run or authorise printing."
+  },
+  "C139": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Part request checked against outstanding maintenance work",
+    "predicate": "Active part, awaiting-parts work order, current approved demand and no issued part for that order",
+    "paths": {
+      "order_ref": "orders.id",
+      "part_ref": "parts.id",
+      "quantity": "approved_demand.quantity",
+      "unit": "parts.unit_of_measure"
+    },
+    "transforms": "Only a reviewed demand can supply quantity. Do not use an existing stock issue as a request.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "Mapped active FL-098 SKU",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "testApprovedMaintenanceDemandCannotRepickExistingIssues",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "FL-097 issues already consume stock. A durable approved requisition and receipt are required before creating a warehouse order."
+  },
+  "C140": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Threshold and target levels across active bins with pending supply",
+    "predicate": "Single site, active SKU and purchasing item, matching units, below minimum, positive uncovered quantity",
+    "paths": {
+      "product_ref": "balances.sku_id",
+      "shortage_qty": "SUM(balances.target_qty)-SUM(balances.on_hand_qty)-SUM(lines.effective_units)",
+      "unit": "skus.uom"
+    },
+    "transforms": "Sum balance targets less on-hand less effective units of issued or acknowledged locked orders. Reject draft or unresolved supply.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "Active FL-249 item",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "testShortageCountsIncomingSupplyOnceAndRejectsAmbiguity",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "No supplier or price auto-selection. Operator must validate physical receipts and any out-of-band purchases before ordering."
+  },
+  "C141": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "One accepted wholesale line",
+    "predicate": "Confirmed order with frozen prices, complete carton split and active mapped SKU",
+    "paths": {
+      "order_ref": "orders.id",
+      "product_ref": "lines.product_id",
+      "quantity": "lines.allocated_cartons",
+      "unit": "lines.pack_unit_snapshot"
+    },
+    "transforms": "Only allocated cartons, excluding backorders. Verify the units per carton without converting.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "Active FL-098 SKU",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "testWholesaleSharesAllocatedCartonsOnly",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "Wholesale confirmation already allocates stock. Never post a second deduction or transfer account pricing."
+  },
+  "C142": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Active gauge hold for a work operation",
+    "predicate": "Held gauge points to this active hold and receiving operation is active",
+    "paths": {
+      "gauge_ref": "holds.gauge_id",
+      "hold_status": "holds.status",
+      "effective_at": "holds.placed_at"
+    },
+    "transforms": "Transmit only the active hold and original instant. Unknown or released state cannot prove a tool is safe.",
+    "command": "Read-only lookup",
+    "destination": "Active FL-091 operation",
+    "grants": [
+      "lookup",
+      "ledger"
+    ],
+    "tests": [
+      "testGaugeHoldDoesNotConveyReasonsOrReleaseAuthority",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "No issue or release authority. Any cleared hold must be rechecked in FL-100."
+  },
+  "C291": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Latest recorded fleet odometer for a service meter",
+    "predicate": "Visible vehicle and reading, current odometer, exact delta, target kilometre meter and strictly higher reading",
+    "paths": {
+      "vehicle_ref": "readings.vehicle_id",
+      "reading_qty": "readings.odometer_km",
+      "unit": "readings.odometer_km[km]",
+      "recorded_at": "readings.recorded_at"
+    },
+    "transforms": "Compare integer kilometres multiplied by ten against machines.current_meter_x10. Preserve the actual instant and origin zone.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "FL-097 machine reading review",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "testFleetReadingCannotResetAnExistingMachineMeter",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "No recording or implicit reset. A lower or older reading must go through the machine correction process."
+  },
+  "C301": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Supplier offer price per explicitly linked pack",
+    "predicate": "Active visible offer, supplier, item and pack. Unexpired, matching denominator, units and currencies",
+    "paths": {
+      "component_ref": "local.components.id",
+      "offer_ref": "offers.id",
+      "pack_qty": "offers.pack_size",
+      "price_minor": "offers.pack_price_cents",
+      "currency": "settings.currency",
+      "unit": "items.base_unit"
+    },
+    "transforms": "Exact integer cents and unrounded pack quantity. The selected component remains local. No conversion or implicit tax.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "Active FL-092 component",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "testOfferRemainsExactAndCannotRewriteHistoricalCost",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "FL-092 rates are for labour. Compare against a mapped component only. Any future update needs separate finance approval, preserving historical snapshots."
+  },
+  "C302": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Approved aggregate of completed jobs with finalised reviews",
+    "predicate": "Exact permitted service tag and closed reporting dates, one review per completed job, minimum group, approved count and total, exact mean, active draft option denominated per job",
+    "paths": {
+      "service_code": "jobs.profit_benchmark_tag",
+      "period_ref": "approved_aggregate.period",
+      "unit_cost_minor": "SUM(reviews.snapshot_actual_cost_cents)/COUNT(DISTINCT(jobs.id))",
+      "currency": "settings.currency"
+    },
+    "transforms": "Use whole cents only. Ignore proposed revenue, people and job identities. Hash period references within the installation pair.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "Draft FL-242 option only",
+    "grants": [
+      "propose",
+      "review",
+      "finance"
+    ],
+    "tests": [
+      "testOnlyFinalAggregateGoesToDraftFutureQuote",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "Needs an audited finance approval for the service mapping, minimum group, dates and aggregate before sharing. Fractional-cent averages require a reviewed rounding rule. Accepted quotes stay unchanged."
+  },
+  "C356": {
+    "stage": "schema-verified",
+    "owner": "Factory and timesheet owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "FL-091 work log schema review only. No log-to-timesheet release.",
+    "predicate": "Blocked because a production log records elapsed work, not a published schedule or approved eligibility decision.",
+    "paths": {
+      "job_ref": "work_logs.order_id",
+      "operation_ref": "work_logs.batch_id -> batches.operation_id",
+      "duration_min": "work_logs.minutes_spent"
+    },
+    "transforms": "Do not infer a staff identity from work_logs.operator_name or silently round minutes into hundredths of an hour.",
+    "command": "Unsupported. No draft created.",
+    "destination": "FL-234 entries need authorised staff, timesheet, job, code, local date and unit.",
+    "grants": [
+      "private",
+      "workforce",
+      "propose"
+    ],
+    "tests": [
+      "UnmappedConnectionTest::testC356ElapsedLogsCannotIssuePayrollTime",
+      "Installed denial only. No grant."
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "docs/connections/schemas/FL-091.json",
+      "docs/connections/schemas/FL-234.json",
+      "docs/connections/policy-evidence.json",
+      "formlogic/backend/tests/Integration/UnmappedConnectionTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php"
+    ],
+    "limitations": "Use a separately approved published schedule from C283 and ask an authorised person to enter actual time. Only C286 may convey approved labour cost."
+  },
+  "C359": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Current maintenance job and exact mapped shutdown job",
+    "predicate": "Open or awaiting parts, same equipment code and work order in a planned or kitting shutdown, due date within shutdown window",
+    "paths": {
+      "order_ref": "orders.id",
+      "machine_ref": "orders.machine_id",
+      "due_date": "orders.due_date"
+    },
+    "transforms": "Require approved crosswalk plus exact binary identity checks, preserve the local date, hide contractor rates and work notes.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "FL-120 planned or kitting job",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "testShutdownRequiresSameMachineWorkOrderAndCalendar",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "Cannot create or release a shutdown kit. It remains subject to the native mandatory-component rules."
+  },
+  "C360": {
+    "stage": "pack-tested",
+    "owner": "Factory and supply owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Last complete pick for a mapped undelivered consignment",
+    "predicate": "Order picked, final non-short pick, every order line reconciled against recorded picks, and explicit ready-on-completion decision",
+    "paths": {
+      "order_ref": "picks.order_id",
+      "ready_at": "picks.created_at"
+    },
+    "transforms": "Use the final timestamp only after owner verification of that business rule. Narrow to an opaque consignment reference and window, excluding parcel counts, names, instructions and addresses.",
+    "command": "Review card only. Destination mutation unavailable.",
+    "destination": "FL-033 booked or assigned consignment",
+    "grants": [
+      "propose",
+      "review",
+      "handoff"
+    ],
+    "tests": [
+      "testOnlyFinalCompletedPickCanTriggerAConsignmentWindow",
+      "Scope, version, project identity, digest replay and unchanged destination"
+    ],
+    "evidence": [
+      "docs/connections/factory.md",
+      "formlogic/backend/tests/Integration/FactoryRoutesTest.php"
+    ],
+    "limitations": "The source lacks a distinct parcel count. A readiness review cannot authorise collection or mark a delivery complete."
+  }
+}

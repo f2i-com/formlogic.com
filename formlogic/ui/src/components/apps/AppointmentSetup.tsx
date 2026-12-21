@@ -3,7 +3,7 @@ import { CalendarClock, ChevronDown } from 'lucide-react';
 import { api } from '../../lib/api';
 import type { App } from '../../types/app';
 import { Button } from '../ui/Button';
-import { suggestedBrief, type ReceptionistProfile } from './receptionistProfile';
+import { reviewMarker, suggestedBrief, type ReceptionistProfile } from './receptionistProfile';
 import { readSettings, type Saved } from './receptionistSettings';
 import { appointmentBrief, appointmentDefaults, barberSettings, hoursValid, savedHours, type BarberSettings } from './appointmentSettings';
 import { binding, blankSelection, resourceList, savedSelection, selectionName, type Selection, type ResourceList, type ResourceDesk } from './appointmentResources';
@@ -11,9 +11,9 @@ import { binding, blankSelection, resourceList, savedSelection, selectionName, t
 const field = 'mt-1 block min-h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-base text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-white sm:text-sm';
 type Props = {
   desk: App; app: App; profile: ReceptionistProfile; settings: string; appointments: string; barber: boolean;
-  busy: boolean; setBusy: (v: boolean) => void; resource?: ResourceDesk;
+  recheck: () => Promise<boolean>; busy: boolean; setBusy: (v: boolean) => void; resource?: ResourceDesk;
 };
-export function AppointmentSetup({ desk, app, profile, settings, appointments, barber, busy, setBusy, resource }: Props) {
+export function AppointmentSetup({ recheck, desk, app, profile, settings, appointments, barber, busy, setBusy, resource }: Props) {
   const [saved, setSaved] = useState<Saved | null>();
   const [draftHours, setHours] = useState(() => appointmentDefaults(profile));
   const [list, setList] = useState<ResourceList>();
@@ -49,6 +49,7 @@ export function AppointmentSetup({ desk, app, profile, settings, appointments, b
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not check bookable resources.'); }
     finally { setBusy(false); }
   }
+  const reviewOnly = profile.mode === 'support' || profile.mode === 'enquiry';
   async function run(action: 'load' | 'save' | 'disable') {
     if (busy) return;
     setBusy(true);
@@ -59,7 +60,7 @@ export function AppointmentSetup({ desk, app, profile, settings, appointments, b
       if (before && before.route !== 'oaiy' && action !== 'disable') throw new Error('Choose OAIY in Receptionist Settings first.');
       if (before && !before.active && action !== 'disable') throw new Error('Activate this receptionist in Receptionist Settings first.');
       const existing = savedHours(before?.instructions ?? '', desk.id, app.id);
-      if (before?.instructions.includes('[FormLogic ') && !existing) throw new Error('Check the automatic booking lines in Receptionist Settings. Use a dedicated receptionist for this business.');
+      if (before?.instructions.includes('[FormLogic ') && !before.instructions.startsWith(reviewMarker) && !existing) throw new Error('Check the automatic booking lines in Receptionist Settings. Use a dedicated receptionist for this business.');
       if (action === 'load') {
         const form = (await api.getAppForm(desk.slug, appointments)).data?.form as { fields?: { id: string }[] };
         if (!form?.fields?.some(f => f.id === 'duration_minutes')) throw new Error('Upgrade the Aokie Receptionist starter to 1.4 or later.');
@@ -88,6 +89,7 @@ export function AppointmentSetup({ desk, app, profile, settings, appointments, b
         throw new Error('The saved brief changed. Load it again before saving.');
       }
       const enable = action === 'save';
+      if (enable && reviewOnly) throw new Error('This brief only captures messages for review.');
       if (enable && (!valid || !ready)) throw new Error('Review the service and hours before saving.');
       if (enable && direct && choice) {
         const latest = await resourceList(app.slug);
@@ -97,6 +99,7 @@ export function AppointmentSetup({ desk, app, profile, settings, appointments, b
           throw new Error('The resource list changed. Check your choices before saving.');
         }
       }
+      if (!await recheck()) return;
       if (barber && shop) {
         const selected = shop.stations.find(s => s.chair_id === station);
         const config = await barberSettings(app.slug, { ...hours, enabled: enable, version: shop.version,
@@ -119,6 +122,16 @@ export function AppointmentSetup({ desk, app, profile, settings, appointments, b
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not load appointment settings.'); }
     finally { setBusy(false); }
   }
+  // Keep previously configured diaries visible and reversible when an
+  // owner switches to the current message-only profile.
+  if (reviewOnly) return <details>
+    <summary className="cursor-pointer py-2 font-medium">Existing staff appointment settings</summary>
+    {error && <p role="alert">{error}</p>}
+    {notice && <p role="status">{notice}</p>}
+    {saved === undefined ? <Button size="sm" disabled={busy} onClick={() => void run('load')}>Check existing diary</Button>
+      : current ? <Button size="sm" disabled={busy} onClick={() => void run('disable')}>Turn off automatic bookings</Button>
+      : <p>Staff appointments are off.</p>}
+  </details>;
   return <details className="group/slots rounded-xl border border-slate-200 dark:border-slate-700">
     <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3 py-3 font-semibold text-slate-900 dark:text-white [&::-webkit-details-marker]:hidden">
       <CalendarClock className="size-4 text-primary-600" aria-hidden />

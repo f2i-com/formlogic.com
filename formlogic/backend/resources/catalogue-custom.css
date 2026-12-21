@@ -1,0 +1,227 @@
+/* Keep the specialist colour schemes, data grids, and status cues of these apps. */
+html[data-fl-guest="custom"] body {
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+:is(.fl-header,.ph-header,.top-header,.ma-topbar,.bm-topbar,.wh-header,.tc-header,
+    .ap-header,.vh-topbar,.st-topbar,.cp-header,.tr-topbar,.sol-header,.eq-topbar,
+    .fl-topbar,.aq-topbar,.lab-header,.opt-header,.rec-header,.wb-header,
+    .wig-header,.topbar,.wl-header) {
+  box-shadow: 0 2px 3px #0d203509, 0 4px 16px #0d20350b;
+  row-gap: 12px;
+}
+:is(h1, [class$="-brand-title"], .brand-title) {
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+:is(h2,h3,.card-title,[class$="-card-title"]) { letter-spacing: -.016em; line-height: 1.32 }
+:is(.fl-card,.ph-card,.card,.ma-card,.bm-card,.wh-card,.tc-card,.ap-card,.vh-card,
+    .st-card,.cp-card,.tr-card,.sol-card,.eq-panel,.pt-card,.aq-card,.lab-card,
+    .hs-card,.opt-panel,.rec-card,.wb-card,.wig-panel,.toolbar-card,.panel-card) {
+  min-width: 0;
+  border-radius: 15px;
+  box-shadow: 0 2px 3px #1c314008, 0 6px 20px #1c314009;
+}
+:is(.kpi-card,[class$="-kpi-card"],.fl-kpi,.ph-kpi,.ma-kpi,.bm-kpi,.wh-kpi,
+  .tc-kpi,.ap-kpi,.vh-kpi,.aq-kpi,.opt-kpi,.wb-kpi,.wig-kpi) {
+  min-width: 0;
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 10px #0f2c4509;
+}
+:is(.kpi-value,[class$="-kpi-value"],[class$="-kpi-val"]) { letter-spacing: -.03em }
+:is(.table-wrap,[class$="-table-wrap"]) {
+  overscroll-behavior-x: contain;
+  overflow-x: auto;
+  max-width: 100%;
+  border-radius: 9px;
+  scrollbar-width: thin;
+}
+table th { line-height: 1.4 }
+tbody tr:hover td { background-image: linear-gradient(#4363880a,#4363880a) }
+:is(.btn,[class$="-btn"],[class$="-tab"],.tab) { border-radius: 9px }
+:is(input,select,textarea):not([type=radio],[type=checkbox],[type=range]) {
+  max-width: 100%;
+  border-radius: 9px;
+}
+body :is(button, a, select, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--catalogue-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white, 0 0 0 6px #ffffffb3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background-color .15s, border-color .15s, box-shadow .15s }
+}
+@media (max-width: 700px) {
+  :is(.fl-header,.ph-header,.top-header,.ma-topbar,.bm-topbar,.wh-header,.tc-header,
+      .ap-header,.vh-topbar,.st-topbar,.cp-header,.tr-topbar,.sol-header,.eq-topbar,
+      .fl-topbar,.aq-topbar,.lab-header,.opt-header,.rec-header,.wb-header,
+      .wig-header,.topbar,.wl-header) {
+    position: relative;
+    padding-inline: 14px;
+    flex-wrap: wrap;
+  }
+  :is(.brand,[class$="-brand"],[class$="-toolbar"],.toolbar,[class$="-card-head"]) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  :is(input,select,textarea):not([type=radio],[type=checkbox]) { min-width: 0; font-size: 16px }
+  :is(.tab,.nav-tab,[class$="-tab"],.btn,[class$="-btn"]) { min-height: 40px; max-width: 100% }
+  :is(.tabs,[class$="-tabs"],.nav-bar,[class$="-nav"]) { max-width: 100%; scrollbar-width: thin }
+  :is([class$="-kpi-grid"],.kpi-grid) { gap: 9px }
+  :is(.card,[class$="-card"],.panel,[class$="-panel"]) { overflow-wrap: anywhere }
+  table { overflow-wrap: normal }
+}
+
+/* The remaining guest shells use their own prefixes and retain their individual
+   brand, background colours, control states and illustration styles. */
+html[data-fl-guest="custom"] :is(.topbar,.top-bar,.app-header,[class$="-topbar"],[class$="-header-inner"]) {
+  row-gap: 12px;
+  min-width: 0;
+}
+:is(.brand-title,[class$="-brand-title"],[class$="-header-title"],[class$="-title"] h1) {
+  font-weight: 720;
+  line-height: 1.27;
+  letter-spacing: -.025em;
+}
+:is(.brand-sub,[class$="-brand-sub"],[class$="-subtitle"]) { line-height: 1.5 }
+:is(.brand-mark,[class$="-brand-mark"],.brand-badge,[class$="-brand-badge"]) {
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+html[data-fl-mark] :is(.brand-mark,.brand-badge,[class$="-brand-mark"],.dt-brand-badge,
+    .au-brand-badge,.swm-mark,.gov-mark,.st-mark,.cn-mark,.er-mark,.desk-mark,.vk-logo) {
+  background: var(--catalogue-icon) center / 23px no-repeat, var(--catalogue-accent);
+  font-size: 0;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid #ffffff47;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 2px #ffffff20, 0 2px 5px #132b4310;
+}
+:is([class$="-card"], [class$="-panel"], [class$="-kpi"], [class$="-metric"]):not(button,a) {
+  min-width: 0;
+  border-radius: 14px;
+  box-shadow: 0 2px 3px #172a4206, 0 5px 16px #172a4208;
+}
+:is(.card-head, .card-header,[class$="-card-head"],[class$="-card-header"]) {
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+:is([class$="-kpi-label"],[class$="-metric-label"],.kpi-label) { letter-spacing: .04em; line-height: 1.45 }
+:is([class$="-kpi-val"],[class$="-kpi-value"],[class$="-metric-value"],.kpi-value) {
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+:is(.tabs,.nav-tabs,[class$="-tabs"],[class$="-nav"]) {
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+:is(.btn,[class$="-btn"],[class*="-btn "],[class$="-tab"]) {
+  line-height: 1.35;
+  border-radius: 9px;
+}
+:is(.table-wrap,[class$="-table-wrap"]) th { letter-spacing: .035em }
+@media (max-width: 700px) {
+  :is(.topbar,.top-bar,.app-header,[class$="-topbar"],[class$="-header-inner"]) {
+    flex-wrap: wrap;
+    gap: 11px;
+  }
+  :is([class$="-actions"],[class$="-toolbar"],.toolbar) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  :is(.nav-tab,.tab,[class$="-tab"],.btn,[class*="-btn "]) {
+    min-height: 38px;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .rm-split > *, .wd-main-split > *, .st-workspace-grid > *, .wp-grid > *,
+  .fl-alert-row > .fl-actions > *, .gl-exh-picker, .gl-exh-picker .gl-field {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .rm-split, .wd-main-split, .st-workspace-grid, .wp-grid { grid-template-columns: minmax(0, 1fr) }
+  .pk-level-head .pk-mono, .sol-row-actions .sol-btn { white-space: normal; overflow-wrap: anywhere; max-width: 100% }
+  .fl-alert-row .fl-actions, .gl-exh-bar, .gl-exh-meta, .st-stack .st-row { flex-wrap: wrap }
+  .gl-exh-meta > *, .st-stack .st-row > *, .wp-grid .wp-stack { min-width: 0; max-width: 100%; overflow-wrap: anywhere }
+}
+@media (forced-colors: active) {
+  html[data-fl-mark] :is(.brand-mark,.brand-badge,[class$="-brand-mark"],.dt-brand-badge,
+      .au-brand-badge,.swm-mark,.gov-mark,.st-mark,.cn-mark,.er-mark,.desk-mark,.vk-logo) {
+    font-size: .8rem;
+  }
+}
+
+/*
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+/* Preserve the date scale. Scroll inside the calendar and give booking labels room. */
+.cpk-grid-table { min-width: 1075px }
+.cpk-grid-table .cpk-grid-bar {
+  min-height: 34px;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.stg-cal-table { min-width: 920px }
+.stg-cal-track { height: 43px }
+.stg-cal-track .stg-cal-buffer, .stg-cal-track .stg-cal-bar { top: 2px; height: 39px }
+.stg-cal-track .stg-cal-bar {
+  white-space: normal;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+@media (max-width: 700px) {
+  html[data-fl-mark] :is(.brand,[class$="-brand"]) { flex-wrap: nowrap; align-items: center }
+  html[data-fl-mark] :is(.brand,[class$="-brand"]) > :last-child { min-width: 0; overflow-wrap: anywhere }
+}

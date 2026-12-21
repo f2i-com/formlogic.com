@@ -93,6 +93,7 @@ const AppRecords = lazyWithRetry(() => import('./pages/apps/AppRecords').then(m 
 const AppRuntimeRoot = lazyWithRetry(() => import('./components/app-runtime/AppEntryRouter').then(m => ({ default: m.AppEntryRouter })));
 
 // Lazy load pack marketplace pages
+const Industries = lazyWithRetry(() => import('./pages/Industries'));
 const PackGalleryPage = lazyWithRetry(() => import('./pages/PackGalleryPage'));
 const PackDetailPage = lazyWithRetry(() => import('./pages/PackDetailPage'));
 const DatabaseImportPage = lazyWithRetry(() => import('./pages/DatabaseImportPage'));
@@ -263,9 +264,13 @@ function DemoEntry() {
   const destination = demoDestination(useLocation().search);
   const navigate = useNavigate();
   const [failed, setFailed] = useState<string | null>(null);
+  const startDemo = useAuthStore((state) => state.startDemo);
+  const attempt = useRef<ReturnType<typeof startDemo> | null>(null);
   useEffect(() => {
     let cancelled = false;
-    void useAuthStore.getState().startDemo().then((res) => {
+    // Effect replays and changes to the destination share one sign-in for this visit.
+    attempt.current ??= startDemo();
+    void attempt.current.then((res) => {
       if (cancelled) return;
       if (res.success) {
         navigate(destination, { replace: true });
@@ -274,7 +279,7 @@ function DemoEntry() {
       }
     });
     return () => { cancelled = true; };
-  }, [navigate, destination]);
+  }, [navigate, destination, startDemo]);
   if (failed) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 p-6 text-center dark:bg-slate-950">
@@ -395,7 +400,9 @@ function AppRoutes() {
         {/* Public form response route - accessible without auth */}
         <Route path="/form/:formId" element={<FormResponse />} />
         {/* Pack marketplace (public) */}
-        <Route path="/packs" element={<PackGalleryPage />} />
+        <Route path="/industries" element={<Industries />} />
+          <Route path="/industries/:industry" element={<Industries />} />
+          <Route path="/packs" element={<PackGalleryPage />} />
         <Route path="/packs/:slug" element={<PackDetailPage />} />
         {/* Docs (public) */}
         <Route path="/docs" element={<Docs />} />
@@ -444,6 +451,8 @@ function AppRoutes() {
 
         {/* The FormLogic platform — Dashboard at /dashboard because "/" is the landing */}
         <Route element={<AppShell />}>
+          <Route path="/industries" element={<Industries />} />
+          <Route path="/industries/:industry" element={<Industries />} />
           <Route path="/packs" element={<PackGalleryPage />} />
           <Route path="/packs/:slug" element={<PackDetailPage />} />
           <Route path="/dashboard" element={<Dashboard />} />
@@ -487,6 +496,8 @@ function AppRoutes() {
     <Routes>
       {/* Main app routes with sidebar */}
       <Route element={<AppShell />}>
+          <Route path="/industries" element={<Industries />} />
+          <Route path="/industries/:industry" element={<Industries />} />
           <Route path="/packs" element={<PackGalleryPage />} />
           <Route path="/packs/:slug" element={<PackDetailPage />} />
         <Route path="/" element={<Dashboard />} />

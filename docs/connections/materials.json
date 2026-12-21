@@ -1,0 +1,794 @@
+{
+  "C019": {
+    "stage": "schema-verified",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "Schema review of repairs.instrument_id",
+    "predicate": "Denied on the installed pair before reading guest records.",
+    "paths": {
+      "instrument_ref": "repairs.instrument_id"
+    },
+    "transforms": {
+      "instrument_ref": "Verified locator only. No release."
+    },
+    "source_operation": "MusicRentalRepository::createRepair",
+    "command": "Unavailable",
+    "limitations": "The repair has a free-text fault summary and a calendar estimate. A controlled fault code and precise deadline are both missing. Do not infer either from bench notes.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "ledger"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C019"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-010.json",
+      "docs/connections/schemas/FL-097.json"
+    ]
+  },
+  "C076": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT e.job_id job_ref, e.wrong_part_id part_ref, e.exception_type exception_code FROM exceptions e JOIN jobs j ON j.id=e.job_id JOIN parts p ON p.id=e.wrong_part_id JOIN van_loads l ON l.id=e.van_load_id AND l.part_id=p.id AND l.job_id=j.id WHERE e.id=:record AND e.version=:version AND e.status='open' AND e.exception_type='wrong_variant_sensor' AND j.status='mismatch_hold' AND l.status='mismatch_returned' AND l.released_at<>'' AND e.is_demo=0 AND j.is_demo=0 AND p.is_demo=0 AND l.is_demo=0",
+    "predicate": "e.id=:record AND e.version=:version AND e.status='open' AND e.exception_type='wrong_variant_sensor' AND j.status='mismatch_hold' AND l.status='mismatch_returned' AND l.released_at<>'' AND e.is_demo=0 AND j.is_demo=0 AND p.is_demo=0 AND l.is_demo=0",
+    "paths": {
+      "job_ref": "exceptions.job_id",
+      "part_ref": "exceptions.wrong_part_id",
+      "exception_code": "exceptions.exception_type"
+    },
+    "transforms": {
+      "job_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "part_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "exception_code": "Verify the controlled source value against the approved code set."
+    },
+    "source_operation": "GlassRepository::createException",
+    "command": "Evidence preview only at FL-247",
+    "limitations": "An unresolved wrong sensor variant with a returned load and job on hold. Only the original incorrect part is identified. Supplier eligibility and replacement reservation require review. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C076"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-045.json",
+      "docs/connections/schemas/FL-247.json"
+    ]
+  },
+  "C108": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT o.id cake_ref, d.id design_ref, o.servings_target portions_count, o.pickup_date, o.pickup_time FROM approvals a JOIN orders o ON o.id=a.order_id AND o.approved_revision_id=a.revision_id AND o.active_design_id=a.design_id AND o.approved_revision_number=a.revision_number JOIN designs d ON d.id=a.design_id AND d.order_id=o.id AND d.latest_revision_id=a.revision_id AND d.latest_revision_number=a.revision_number JOIN revisions r ON r.id=a.revision_id AND r.design_id=d.id AND r.order_id=o.id AND r.revision_number=a.revision_number WHERE a.id=:record AND o.version=:version AND a.decision='approved' AND a.is_active=1 AND COALESCE(a.invalidated_at,'')='' AND o.status='design_approved' AND r.status='approved' AND COALESCE(r.superseded_by_revision_id,'')='' AND a.is_demo=0 AND o.is_demo=0 AND d.is_demo=0 AND r.is_demo=0 AND o.servings_target=(SELECT SUM(t.servings) FROM tiers t WHERE t.order_id=o.id AND t.is_demo=0) AND (SELECT COUNT(*) FROM approvals x WHERE x.order_id=o.id AND x.decision='approved' AND x.is_active=1)=1",
+    "predicate": "a.id=:record AND o.version=:version AND a.decision='approved' AND a.is_active=1 AND COALESCE(a.invalidated_at,'')='' AND o.status='design_approved' AND r.status='approved' AND COALESCE(r.superseded_by_revision_id,'')='' AND a.is_demo=0 AND o.is_demo=0 AND d.is_demo=0 AND r.is_demo=0 AND o.servings_target=(SELECT SUM(t.servings) FROM tiers t WHERE t.order_id=o.id AND t.is_demo=0) AND (SELECT COUNT(*) FROM approvals x WHERE x.order_id=o.id AND x.decision='approved' AND x.is_active=1)=1",
+    "paths": {
+      "cake_ref": "orders.id",
+      "design_ref": "designs.id",
+      "portions_count": "orders.servings_target",
+      "due_at": "orders.pickup_date + orders.pickup_time"
+    },
+    "transforms": {
+      "cake_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "design_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "portions_count": "Positive integer count",
+      "due_at": "Validate local time, UTC offset and daylight transitions before converting to UTC."
+    },
+    "source_operation": "CakeRepository::assertLatestDesignApproved",
+    "command": "Evidence preview only at FL-071",
+    "limitations": "Only the latest active approved design with matching tier totals. Convert the recorded collection time in the authorised timezone. This is a customer deadline. Production timing, recipes, allergy handling and quantities still require a baker. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C108"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-072.json",
+      "docs/connections/schemas/FL-071.json"
+    ]
+  },
+  "C130": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT q.id job_ref, p.id profile_ref, l.cut_width_mm*l.quantity length_qty, 'mm' unit FROM cut_lines l JOIN quotes q ON q.id=l.quote_id AND q.selected_design_id=l.design_id JOIN designs d ON d.id=l.design_id AND d.quote_id=q.id JOIN profiles p ON p.id=d.profile_id WHERE l.id=:record AND l.version=:version AND l.component_type='moulding_rail' AND l.cut_status='pending' AND q.status IN ('approved','in_workshop') AND q.approved_at<>'' AND d.is_selected=1 AND p.status='active' AND l.quantity=2 AND l.material_code=p.profile_code AND l.cut_width_mm IN (d.frame_outer_width_mm,d.frame_outer_height_mm) AND l.cut_height_mm=p.face_width_mm AND l.is_demo=0 AND q.is_demo=0 AND d.is_demo=0 AND p.is_demo=0",
+    "predicate": "l.id=:record AND l.version=:version AND l.component_type='moulding_rail' AND l.cut_status='pending' AND q.status IN ('approved','in_workshop') AND q.approved_at<>'' AND d.is_selected=1 AND p.status='active' AND l.quantity=2 AND l.material_code=p.profile_code AND l.cut_width_mm IN (d.frame_outer_width_mm,d.frame_outer_height_mm) AND l.cut_height_mm=p.face_width_mm AND l.is_demo=0 AND q.is_demo=0 AND d.is_demo=0 AND p.is_demo=0",
+    "paths": {
+      "job_ref": "quotes.id",
+      "profile_ref": "designs.profile_id",
+      "length_qty": "cut_lines.cut_width_mm multiplied by cut_lines.quantity",
+      "unit": "mm from cut_lines.cut_width_mm"
+    },
+    "transforms": {
+      "job_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "profile_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "length_qty": "Positive integer quantity as a decimal string at scale zero",
+      "unit": "Exact source unit approved by the host"
+    },
+    "source_operation": "FramingRepository::approveQuote",
+    "command": "Evidence preview only at FL-091",
+    "limitations": "Total nominal length of one approved two-rail line. Preserve the original cut line identity. A saw operator still needs the dimensions, mitre allowance and stock selection. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C130"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-088.json",
+      "docs/connections/schemas/FL-091.json"
+    ]
+  },
+  "C146": {
+    "stage": "schema-verified",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "Schema review of bookings.machine_id",
+    "predicate": "Denied on the installed pair before reading guest records.",
+    "paths": {
+      "machine_ref": "bookings.machine_id"
+    },
+    "transforms": {
+      "machine_ref": "Verified locator only. No release."
+    },
+    "source_operation": "ContractorRepository::createLog",
+    "command": "Unavailable",
+    "limitations": "Logs have work, travel and weather minutes and hectares. These measures cannot establish the absolute machine meter or its reading time required by FL-097.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C146"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-104.json",
+      "docs/connections/schemas/FL-097.json"
+    ]
+  },
+  "C148": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT a.order_id order_ref, a.variety_id variety_ref, a.allocated_stems stems_count FROM allocations a JOIN orders o ON o.id=a.order_id AND o.variety_id=a.variety_id AND o.harvest_week=a.harvest_week JOIN varieties v ON v.id=a.variety_id WHERE a.id=:record AND o.version=:version AND a.status='active' AND o.status='issued' AND o.issued_at<>'' AND a.is_demo=0 AND o.is_demo=0 AND v.is_demo=0 AND a.allocated_stems=o.allocated_stems AND a.stems_per_bunch_snapshot=o.stems_per_bunch_snapshot AND a.stems_per_bunch_snapshot>0 AND a.shortage_stems=o.shortage_stems AND a.reserved_stems=o.reserved_stems AND a.reserved_stems=a.allocated_stems+a.shortage_stems AND a.shortage_stems>=0 AND a.allocated_loose_stems=a.allocated_stems%a.stems_per_bunch_snapshot AND a.allocated_whole_bunches*a.stems_per_bunch_snapshot+a.allocated_loose_stems=a.allocated_stems AND (SELECT COUNT(*) FROM allocations x WHERE x.order_id=o.id AND x.status='active')=1",
+    "predicate": "a.id=:record AND o.version=:version AND a.status='active' AND o.status='issued' AND o.issued_at<>'' AND a.is_demo=0 AND o.is_demo=0 AND v.is_demo=0 AND a.allocated_stems=o.allocated_stems AND a.stems_per_bunch_snapshot=o.stems_per_bunch_snapshot AND a.stems_per_bunch_snapshot>0 AND a.shortage_stems=o.shortage_stems AND a.reserved_stems=o.reserved_stems AND a.reserved_stems=a.allocated_stems+a.shortage_stems AND a.shortage_stems>=0 AND a.allocated_loose_stems=a.allocated_stems%a.stems_per_bunch_snapshot AND a.allocated_whole_bunches*a.stems_per_bunch_snapshot+a.allocated_loose_stems=a.allocated_stems AND (SELECT COUNT(*) FROM allocations x WHERE x.order_id=o.id AND x.status='active')=1",
+    "paths": {
+      "order_ref": "allocations.order_id",
+      "variety_ref": "allocations.variety_id",
+      "stems_count": "allocations.allocated_stems"
+    },
+    "transforms": {
+      "order_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "variety_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "stems_count": "Positive integer count"
+    },
+    "source_operation": "FlowerRepository::allocateOrder",
+    "command": "Evidence preview only at FL-083",
+    "limitations": "Only the exact issued allocation, including loose stems and any outstanding shortage. Omit ready_at. An order sheet issue time cannot establish physical readiness. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C148"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-106.json",
+      "docs/connections/schemas/FL-083.json"
+    ]
+  },
+  "C152": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT d.id dispatch_ref FROM dispatches d JOIN bales b ON b.id=d.bale_id AND b.closed_run_id=d.closing_run_id WHERE d.id=:record AND d.version=:version AND d.status='dispatched' AND b.status='closed' AND d.net_weight_grams>0 AND d.net_weight_grams=b.net_weight_grams AND d.is_demo=0 AND b.is_demo=0 AND (SELECT COUNT(*) FROM dispatches x WHERE x.bale_id=b.id AND x.status='dispatched')=1",
+    "predicate": "d.id=:record AND d.version=:version AND d.status='dispatched' AND b.status='closed' AND d.net_weight_grams>0 AND d.net_weight_grams=b.net_weight_grams AND d.is_demo=0 AND b.is_demo=0 AND (SELECT COUNT(*) FROM dispatches x WHERE x.bale_id=b.id AND x.status='dispatched')=1",
+    "paths": {
+      "dispatch_ref": "dispatches.id"
+    },
+    "transforms": {
+      "dispatch_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry."
+    },
+    "source_operation": "ShedRepository::closeBale",
+    "command": "Evidence preview only at FL-035",
+    "limitations": "Handoff permits only the scoped dispatch reference here. The host must confirm the local route, contact and handling requirements. Exclude bale count, weight and unit from this grant. Only the receiver can assess load capacity. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "handoff"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C152"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-110.json",
+      "docs/connections/schemas/FL-035.json"
+    ]
+  },
+  "C175": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT d.batch_id batch_ref, d.weight_grams quantity, 'g' unit, d.member_id, d.distribution_date FROM distributions d JOIN batches b ON b.id=d.batch_id AND b.site_id=d.site_id JOIN members m ON m.id=d.member_id WHERE d.id=:record AND d.version=:version AND d.is_voided=0 AND b.stage IN ('ready','depleted') AND m.status='active' AND d.is_demo=0 AND b.is_demo=0 AND m.is_demo=0 AND b.ready_date<>'' AND d.distribution_date>=b.ready_date AND b.finished_output_grams>=(SELECT SUM(x.weight_grams) FROM distributions x WHERE x.batch_id=b.id AND x.is_voided=0)",
+    "predicate": "d.id=:record AND d.version=:version AND d.is_voided=0 AND b.stage IN ('ready','depleted') AND m.status='active' AND d.is_demo=0 AND b.is_demo=0 AND m.is_demo=0 AND b.ready_date<>'' AND d.distribution_date>=b.ready_date AND b.finished_output_grams>=(SELECT SUM(x.weight_grams) FROM distributions x WHERE x.batch_id=b.id AND x.is_voided=0)",
+    "paths": {
+      "plot_ref": "Local FL-186 plots.id",
+      "batch_ref": "distributions.batch_id",
+      "quantity": "distributions.weight_grams",
+      "unit": "grams from distributions.weight_grams"
+    },
+    "transforms": {
+      "plot_ref": "Verify receiver authority, scope and revision. Omit this field from the source release.",
+      "batch_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "quantity": "Positive integer quantity as a decimal string at scale zero",
+      "unit": "Exact source unit approved by the host"
+    },
+    "source_operation": "CompostRepository::createDistribution",
+    "command": "Evidence preview only at FL-186",
+    "limitations": "One non-void collection linked through a verified member to an active plot allocation covering the distribution date. The receiver must resolve split plots explicitly. Member identifiers stay local and no contribution is created. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C175"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-124.json",
+      "docs/connections/schemas/FL-186.json"
+    ]
+  },
+  "C181": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT p.item_id item_ref, p.id placement_ref, v.created_at cleared_at FROM placements p JOIN items i ON i.id=p.item_id JOIN reviews v ON v.item_id=i.id JOIN release_reviewers u ON u.id=v.reviewer_id JOIN partners h ON h.id=p.partner_id WHERE p.id=:record AND p.version=:version AND p.status='allocated' AND i.status='allocated' AND i.disposition_pathway='donation' AND i.test_tag_status='passed' AND v.decision='approved_for_donation' AND v.status='recorded' AND v.electrical_verified=1 AND v.accessories_verified=1 AND u.can_approve_electrical=1 AND v.review_date<=p.allocated_date AND v.created_at<=p.created_at AND h.status='active' AND p.is_demo=0 AND i.is_demo=0 AND v.is_demo=0 AND u.is_demo=0 AND h.is_demo=0 AND NOT EXISTS (SELECT 1 FROM reviews x WHERE x.item_id=i.id AND x.status='recorded' AND x.id<>v.id AND x.created_at>=v.created_at) AND NOT EXISTS (SELECT 1 FROM salvaged_parts x WHERE x.item_id=i.id AND x.status IN ('recorded','issued_to_repair')) AND (SELECT COUNT(*) FROM placements x WHERE x.item_id=i.id AND x.status<>'cancelled')=1",
+    "predicate": "p.id=:record AND p.version=:version AND p.status='allocated' AND i.status='allocated' AND i.disposition_pathway='donation' AND i.test_tag_status='passed' AND v.decision='approved_for_donation' AND v.status='recorded' AND v.electrical_verified=1 AND v.accessories_verified=1 AND u.can_approve_electrical=1 AND v.review_date<=p.allocated_date AND v.created_at<=p.created_at AND h.status='active' AND p.is_demo=0 AND i.is_demo=0 AND v.is_demo=0 AND u.is_demo=0 AND h.is_demo=0 AND NOT EXISTS (SELECT 1 FROM reviews x WHERE x.item_id=i.id AND x.status='recorded' AND x.id<>v.id AND x.created_at>=v.created_at) AND NOT EXISTS (SELECT 1 FROM salvaged_parts x WHERE x.item_id=i.id AND x.status IN ('recorded','issued_to_repair')) AND (SELECT COUNT(*) FROM placements x WHERE x.item_id=i.id AND x.status<>'cancelled')=1",
+    "paths": {
+      "item_ref": "placements.item_id",
+      "placement_ref": "placements.id",
+      "cleared_at": "reviews.created_at"
+    },
+    "transforms": {
+      "item_ref": "Opaque private alias bound to subject, purpose, site, business, both installations and expiry.",
+      "placement_ref": "Opaque private alias bound to subject, purpose, site, business, both installations and expiry.",
+      "cleared_at": "Validate the recorded UTC instant."
+    },
+    "source_operation": "WorkshopRepository::createReview",
+    "command": "Evidence preview only at FL-187",
+    "limitations": "Latest recorded donation approval transaction time for an allocated, electrically verified item without salvaged parts. No recipient details, reservation or permission to release the item. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C181"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-130.json",
+      "docs/connections/schemas/FL-187.json"
+    ]
+  },
+  "C234": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT s.id product_ref, r.requested_qty quantity, s.unit, a.pickup_date need_date FROM supplies s JOIN unfilled_requests r ON r.id=:request AND r.version=:request_version AND r.category=s.category AND r.unit=s.unit JOIN appointments a ON a.id=r.appointment_id WHERE s.id=:record AND s.version=:version AND s.status='active' AND r.status='open' AND a.status='scheduled' AND s.is_demo=0 AND r.is_demo=0 AND a.is_demo=0 AND r.requested_qty>s.on_hand_qty-s.reserved_qty",
+    "predicate": "s.id=:record AND s.version=:version AND s.status='active' AND r.status='open' AND a.status='scheduled' AND s.is_demo=0 AND r.is_demo=0 AND a.is_demo=0 AND r.requested_qty>s.on_hand_qty-s.reserved_qty",
+    "paths": {
+      "product_ref": "supplies.id",
+      "quantity": "unfilled_requests.requested_qty",
+      "unit": "supplies.unit",
+      "need_date": "appointments.pickup_date"
+    },
+    "transforms": {
+      "product_ref": "Opaque private alias bound to subject, purpose, site, business, both installations and expiry.",
+      "quantity": "Positive integer quantity as a decimal string at scale zero",
+      "unit": "Exact source unit approved by the host",
+      "need_date": "Validate the calendar date without inventing a time."
+    },
+    "source_operation": "PantryRepository::createUnfilledRequest",
+    "command": "Evidence preview only at FL-187",
+    "limitations": "Require a current reviewer-approved supply to request binding and exact category and unit agreement. No free-text product matching. Share the requested quantity only. Keep household details local. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C234"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-183.json",
+      "docs/connections/schemas/FL-187.json"
+    ]
+  },
+  "C296": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT h.order_id order_ref, h.id handover_ref, h.collected_at FROM handovers h JOIN bags b ON b.id=h.bag_id AND b.collected_handover_id=h.id AND b.order_id=h.order_id JOIN orders o ON o.id=h.order_id WHERE h.id=:record AND h.version=:version AND h.status='recorded' AND b.status='collected' AND b.collected_at=h.collected_at AND o.status='collected' AND h.is_demo=0 AND b.is_demo=0 AND o.is_demo=0 AND h.is_internal=0 AND b.is_internal=0 AND o.is_internal=0 AND (SELECT COUNT(*) FROM handovers x WHERE x.bag_id=b.id AND x.status='recorded')=1",
+    "predicate": "h.id=:record AND h.version=:version AND h.status='recorded' AND b.status='collected' AND b.collected_at=h.collected_at AND o.status='collected' AND h.is_demo=0 AND b.is_demo=0 AND o.is_demo=0 AND h.is_internal=0 AND b.is_internal=0 AND o.is_internal=0 AND (SELECT COUNT(*) FROM handovers x WHERE x.bag_id=b.id AND x.status='recorded')=1",
+    "paths": {
+      "order_ref": "handovers.order_id",
+      "handover_ref": "handovers.id",
+      "collected_at": "handovers.collected_at"
+    },
+    "transforms": {
+      "order_ref": "Opaque private alias bound to subject, purpose, site, business, both installations and expiry.",
+      "handover_ref": "Opaque private alias bound to subject, purpose, site, business, both installations and expiry.",
+      "collected_at": "Validate the recorded UTC instant."
+    },
+    "source_operation": "PickupRepository::collectBag",
+    "command": "Evidence preview only at FL-247",
+    "limitations": "One recorded handover matching a collected bag and parent order. Exclude internal records, collector identity, verification details and collection credentials. No second release. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C296"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-244.json",
+      "docs/connections/schemas/FL-247.json"
+    ]
+  },
+  "C304": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT CAST(i.asset_id AS TEXT) asset_ref, CAST(i.id AS TEXT) inspection_ref, i.return_condition fault_code FROM inspections i JOIN returns r ON r.id=i.return_id AND r.booking_id=i.booking_id JOIN booking_lines l ON l.id=i.booking_line_id AND l.booking_id=i.booking_id AND l.asset_id=i.asset_id JOIN asset_units u ON u.id=i.asset_unit_id AND u.asset_id=l.asset_id AND l.asset_unit_id=u.id WHERE i.id=:record AND l.version=:version AND i.return_condition='damaged' AND i.placed_in_maintenance=1 AND u.status='maintenance' AND u.condition_grade='needs_repair' AND l.status='returned' AND l.qty_returned=l.qty_hired AND i.qty_returned=1 AND l.qty_hired=1 AND i.is_demo=0 AND r.is_demo=0 AND l.is_demo=0 AND u.is_demo=0",
+    "predicate": "i.id=:record AND l.version=:version AND i.return_condition='damaged' AND i.placed_in_maintenance=1 AND u.status='maintenance' AND u.condition_grade='needs_repair' AND l.status='returned' AND l.qty_returned=l.qty_hired AND i.qty_returned=1 AND l.qty_hired=1 AND i.is_demo=0 AND r.is_demo=0 AND l.is_demo=0 AND u.is_demo=0",
+    "paths": {
+      "asset_ref": "inspections.asset_id",
+      "inspection_ref": "inspections.id",
+      "fault_code": "inspections.return_condition"
+    },
+    "transforms": {
+      "asset_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "inspection_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "fault_code": "Verify the controlled source value against the approved code set."
+    },
+    "source_operation": "HireRepository::processReturn",
+    "command": "Evidence preview only at FL-247",
+    "limitations": "A serialised item returned damaged and placed in maintenance. Its individual line supplies the revision. No warranty eligibility, photos, maintenance adjustment or change to rental availability. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C304"
+    ],
+    "installed_pair": {
+      "source": "1.1.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-001.json",
+      "docs/connections/schemas/FL-247.json"
+    ]
+  },
+  "C317": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT p.id panel_ref, p.board_finish_id material_ref, p.qty quantity, 'panel' unit FROM panels p JOIN board_finishes f ON f.id=p.board_finish_id JOIN cabinets c ON c.id=p.cabinet_id AND c.job_id=p.job_id JOIN jobs j ON j.id=p.job_id WHERE p.id=:record AND p.version=:version AND p.workshop_status='pending' AND j.stage='cutting' AND f.status='active' AND c.status='active' AND p.thickness_mm=f.thickness_mm AND p.length_mm>0 AND p.width_mm>0 AND COALESCE(p.cut_batch_id,'')='' AND COALESCE(p.pack_id,'')='' AND p.is_demo=0 AND f.is_demo=0 AND c.is_demo=0 AND j.is_demo=0",
+    "predicate": "p.id=:record AND p.version=:version AND p.workshop_status='pending' AND j.stage='cutting' AND f.status='active' AND c.status='active' AND p.thickness_mm=f.thickness_mm AND p.length_mm>0 AND p.width_mm>0 AND COALESCE(p.cut_batch_id,'')='' AND COALESCE(p.pack_id,'')='' AND p.is_demo=0 AND f.is_demo=0 AND c.is_demo=0 AND j.is_demo=0",
+    "paths": {
+      "panel_ref": "panels.id",
+      "material_ref": "panels.board_finish_id",
+      "quantity": "panels.qty",
+      "unit": "panel count"
+    },
+    "transforms": {
+      "panel_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "material_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "quantity": "Positive integer quantity as a decimal string at scale zero",
+      "unit": "Exact source unit approved by the host"
+    },
+    "source_operation": "CabinetRepository::createPanel",
+    "command": "Evidence preview only at FL-092",
+    "limitations": "One unassigned panel line on a job in cutting. Keep distinct panel identities across different grain directions. Count is for panels only. It cannot establish sheet requirements or component costs. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C317"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-025.json",
+      "docs/connections/schemas/FL-092.json"
+    ]
+  },
+  "C327": {
+    "stage": "schema-verified",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "Schema review of approvals.vehicle_id",
+    "predicate": "Denied on the installed pair before reading guest records.",
+    "paths": {
+      "job_ref": "approvals.vehicle_id"
+    },
+    "transforms": {
+      "job_ref": "Verified locator only. No release."
+    },
+    "source_operation": "WorkshopRepository::createPart",
+    "command": "Unavailable",
+    "limitations": "Part types describe OEM, aftermarket, recycled or consumable parts. A base or supplementary estimate approval cannot establish an in-house fabrication instruction. A build decision and manufacturing specification are missing.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C327"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-044.json",
+      "docs/connections/schemas/FL-091.json"
+    ]
+  },
+  "C346": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT b.id order_ref, c.meal_id product_ref, c.portions portions_count, b.delivery_date due_date FROM choices c JOIN boxes b ON b.id=c.box_id AND b.menu_id=c.menu_id AND b.subscription_id=c.subscription_id JOIN subscriptions s ON s.id=b.subscription_id JOIN menus u ON u.id=b.menu_id AND u.delivery_date=b.delivery_date JOIN meals m ON m.id=c.meal_id AND m.meal_code=c.meal_code_snapshot WHERE c.id=:record AND b.version=:version AND c.status='active' AND b.status='scheduled' AND s.status='active' AND m.status='active' AND u.status='open' AND c.is_demo=0 AND m.is_demo=0 AND s.is_demo=0 AND u.is_demo=0 AND b.is_demo=0 AND NOT EXISTS (SELECT 1 FROM pauses p WHERE p.subscription_id=s.id AND p.menu_id=u.id AND p.status='active') AND (SELECT COUNT(*) FROM choices x WHERE x.box_id=b.id AND x.meal_id=c.meal_id AND x.status='active')=1",
+    "predicate": "c.id=:record AND b.version=:version AND c.status='active' AND b.status='scheduled' AND s.status='active' AND m.status='active' AND u.status='open' AND c.is_demo=0 AND m.is_demo=0 AND s.is_demo=0 AND u.is_demo=0 AND b.is_demo=0 AND NOT EXISTS (SELECT 1 FROM pauses p WHERE p.subscription_id=s.id AND p.menu_id=u.id AND p.status='active') AND (SELECT COUNT(*) FROM choices x WHERE x.box_id=b.id AND x.meal_id=c.meal_id AND x.status='active')=1",
+    "paths": {
+      "order_ref": "choices.box_id",
+      "product_ref": "choices.meal_id",
+      "portions_count": "choices.portions",
+      "due_date": "boxes.delivery_date"
+    },
+    "transforms": {
+      "order_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "product_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "portions_count": "Positive integer count",
+      "due_date": "Validate the calendar date without inventing a time."
+    },
+    "source_operation": "MealPrepRepository::pauseBox",
+    "command": "Evidence preview only at FL-071",
+    "limitations": "Require a host-approved one-roll-per-portion mapping to a current standing order for that weekday. Exclude paused subscriptions, paused boxes and existing exceptions. No automatic change to bake totals. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C346"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-074.json",
+      "docs/connections/schemas/FL-071.json"
+    ]
+  },
+  "C351": {
+    "stage": "schema-verified",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "Schema review of arrangements.id",
+    "predicate": "Denied on the installed pair before reading guest records.",
+    "paths": {
+      "variety_ref": "arrangements.id"
+    },
+    "transforms": {
+      "variety_ref": "Verified locator only. No release."
+    },
+    "source_operation": "FloristRepository::createArrangement",
+    "command": "Unavailable",
+    "limitations": "The arrangement stores a free-text stem summary. There is no per-variety stem recipe or dated requirement in this record. Do not parse notes or treat the arrangement quantity as a stem count.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C351"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-083.json",
+      "docs/connections/schemas/FL-106.json"
+    ]
+  },
+  "C367": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT c.id product_ref, o.cartons_qty carton_count, o.delivery_date FROM orders o JOIN cartons c ON c.id=o.carton_id AND c.grade_id=o.grade_id AND c.flock_id=o.flock_id WHERE o.id=:record AND o.version=:version AND o.status='confirmed' AND c.status='packed' AND o.is_demo=0 AND c.is_demo=0 AND o.pack_size_snapshot=c.pack_size AND o.eggs_total=o.pack_size_snapshot*o.cartons_qty AND c.cartons_assigned>=o.cartons_qty AND c.cartons_assigned<=c.cartons_packed AND c.best_before_date>=o.delivery_date",
+    "predicate": "o.id=:record AND o.version=:version AND o.status='confirmed' AND c.status='packed' AND o.is_demo=0 AND c.is_demo=0 AND o.pack_size_snapshot=c.pack_size AND o.eggs_total=o.pack_size_snapshot*o.cartons_qty AND c.cartons_assigned>=o.cartons_qty AND c.cartons_assigned<=c.cartons_packed AND c.best_before_date>=o.delivery_date",
+    "paths": {
+      "product_ref": "orders.carton_id",
+      "carton_count": "orders.cartons_qty",
+      "delivery_date": "orders.delivery_date"
+    },
+    "transforms": {
+      "product_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "carton_count": "Positive integer count",
+      "delivery_date": "Validate the calendar date without inventing a time."
+    },
+    "source_operation": "EggRepository::createOrder",
+    "command": "Evidence preview only at FL-077",
+    "limitations": "Confirmed order against the exact assigned pack lot and carton size. Loose eggs stay outside the carton count. Receiver harvest allocation and availability require review. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C367"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-107.json",
+      "docs/connections/schemas/FL-077.json"
+    ]
+  },
+  "C373": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT w.id work_order_ref, s.id section_ref, w.planned_date due_date FROM work_orders w JOIN sections s ON s.id=w.primary_section_id AND s.road_id=w.road_id JOIN roads r ON r.id=w.road_id WHERE w.id=:record AND w.version=:version AND w.status='scheduled' AND s.status='active' AND r.status='active' AND w.is_demo=0 AND s.is_demo=0 AND r.is_demo=0 AND COALESCE(w.completed_date,'')=''",
+    "predicate": "w.id=:record AND w.version=:version AND w.status='scheduled' AND s.status='active' AND r.status='active' AND w.is_demo=0 AND s.is_demo=0 AND r.is_demo=0 AND COALESCE(w.completed_date,'')=''",
+    "paths": {
+      "work_order_ref": "work_orders.id",
+      "section_ref": "work_orders.primary_section_id",
+      "due_date": "work_orders.planned_date"
+    },
+    "transforms": {
+      "work_order_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "section_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "due_date": "Validate the calendar date without inventing a time."
+    },
+    "source_operation": "HaulRoadRepository::createWorkOrder",
+    "command": "Evidence preview only at FL-120",
+    "limitations": "One scheduled work order and its active primary section. The planned day is the date the kit is needed. No kit contents, stock movement or road closure decision. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C373"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-116.json",
+      "docs/connections/schemas/FL-120.json"
+    ]
+  },
+  "C381": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT r.item_id item_ref, r.post_repair_test_result fault_code FROM repairs r JOIN items i ON i.id=r.item_id WHERE r.id=:record AND i.version=:version AND r.status='recorded' AND r.outcome='further_work' AND r.post_repair_test_result='failed' AND i.status='in_repair' AND i.disposition_pathway='unassigned' AND i.test_tag_status='failed' AND i.is_demo=0 AND r.is_demo=0 AND NOT EXISTS (SELECT 1 FROM repairs x WHERE x.item_id=i.id AND x.status='recorded' AND x.id<>r.id AND x.created_at>=r.created_at) AND NOT EXISTS (SELECT 1 FROM placements x WHERE x.item_id=i.id AND x.status<>'cancelled')",
+    "predicate": "r.id=:record AND i.version=:version AND r.status='recorded' AND r.outcome='further_work' AND r.post_repair_test_result='failed' AND i.status='in_repair' AND i.disposition_pathway='unassigned' AND i.test_tag_status='failed' AND i.is_demo=0 AND r.is_demo=0 AND NOT EXISTS (SELECT 1 FROM repairs x WHERE x.item_id=i.id AND x.status='recorded' AND x.id<>r.id AND x.created_at>=r.created_at) AND NOT EXISTS (SELECT 1 FROM placements x WHERE x.item_id=i.id AND x.status<>'cancelled')",
+    "paths": {
+      "item_ref": "repairs.item_id",
+      "fault_code": "repairs.post_repair_test_result"
+    },
+    "transforms": {
+      "item_ref": "Opaque scoped reference bound to subject, purpose, site, business, both installations and expiry.",
+      "fault_code": "Verify the controlled source value against the approved code set."
+    },
+    "source_operation": "WorkshopRepository::createRepair",
+    "command": "Evidence preview only at FL-097",
+    "limitations": "Latest recorded failed post-repair test requiring further work. The code describes the failed test only. No fault diagnosis, salvage decision or clearance to donate. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "ledger"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C381"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-130.json",
+      "docs/connections/schemas/FL-097.json"
+    ]
+  },
+  "C404": {
+    "stage": "pack-tested",
+    "owner": "Source owner and authorised receiving reviewer",
+    "read": "SELECT k.id kit_ref, c.id component_ref, e.issue_type fault_code FROM exceptions e JOIN kits k ON e.kit_id=k.id JOIN kit_components c ON c.id=e.kit_component_id AND c.kit_id=k.id JOIN return_checks r ON r.id=e.return_check_id AND r.kit_id=k.id AND r.loan_id=e.loan_id WHERE e.id=:record AND e.version=:version AND e.status='open' AND e.issue_type='damaged_required' AND r.status='recorded' AND r.outcome='damaged_required' AND k.status IN ('incomplete','quarantined') AND c.is_required=1 AND c.status='damaged' AND e.resolved_qty=0 AND c.is_demo=0 AND k.is_demo=0 AND r.is_demo=0 AND e.is_demo=0",
+    "predicate": "e.id=:record AND e.version=:version AND e.status='open' AND e.issue_type='damaged_required' AND r.status='recorded' AND r.outcome='damaged_required' AND k.status IN ('incomplete','quarantined') AND c.is_required=1 AND c.status='damaged' AND e.resolved_qty=0 AND c.is_demo=0 AND k.is_demo=0 AND r.is_demo=0 AND e.is_demo=0",
+    "paths": {
+      "kit_ref": "exceptions.kit_id",
+      "component_ref": "exceptions.kit_component_id",
+      "fault_code": "exceptions.issue_type"
+    },
+    "transforms": {
+      "kit_ref": "Opaque private alias bound to subject, purpose, site, business, both installations and expiry.",
+      "component_ref": "Opaque private alias bound to subject, purpose, site, business, both installations and expiry.",
+      "fault_code": "Verify the controlled source value against the approved code set."
+    },
+    "source_operation": "KitRepository::returnLoan",
+    "command": "Evidence preview only at FL-097",
+    "limitations": "Open required-component damage with matching return check and incomplete or quarantined kit. Exclude teacher and borrower details. The kit remains unavailable until its own checks pass. Host activation and an authorised native action remain outstanding.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "ledger"
+    ],
+    "tests": [
+      "MaterialsEvidenceTest::testMaterials#C404"
+    ],
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php",
+      "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php",
+      "docs/connections/schemas/FL-170.json",
+      "docs/connections/schemas/FL-097.json"
+    ]
+  }
+}

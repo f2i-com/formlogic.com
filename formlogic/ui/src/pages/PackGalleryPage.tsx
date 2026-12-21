@@ -38,6 +38,7 @@ import { PackIcon } from '../components/ui/PackIcon';
 import { Skeleton } from '../components/ui/Skeleton';
 import { Switch } from '../components/ui/Switch';
 import { PublishSoftnModal } from '../components/marketplace/PublishSoftnModal';
+import { MarketplaceTags } from '../components/marketplace/MarketplaceTags';
 import { useAuthStore } from '../stores/authStore';
 import { useAppStore } from '../stores/appStore';
 import { toast } from '../stores/toastStore';
@@ -50,13 +51,14 @@ import {
   type MarketplaceSellerStats,
   type MemberPlugin,
   type PackFacet,
+  type PackFacets,
 } from '../lib/api';
 import { browseStarters, starterCatalog } from '../lib/starterCatalog';
 import { deferEffect } from '../lib/deferredEffect';
 import { cn } from '../lib/utils';
 
 const PAGE_SIZE = 12;
-const sortOptions = { popular: 'Popular', top_rated: 'Top rated', newest: 'Newest', name: 'Name' };
+const sortOptions = { curated: 'Featured first', popular: 'Popular', top_rated: 'Top rated', newest: 'Newest', name: 'Name' };
 const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
 const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-5';
 const bundledFeatured = starterCatalog.filter(pack => pack.featured).slice(0, 3);
@@ -90,7 +92,8 @@ function PackCard({ pack, search, compact }: { pack: CatalogPack; search: string
   const isPrivateSource = pack.sourceVisibility === 'private';
   const priceLabel = formatPrice(pack.priceCents, pack.billingModel, pack.currency);
   const extension = pack.formatVersion === 2 || (pack.nodeCount ?? 0) > 0;
-  const kind = isSoftn ? (pack.bundledSoftnPack ? 'SoftN + Forms' : 'SoftN App') : isPlugin ? 'Plugin' : extension ? 'Flow extension' : 'Form pack';
+  const kind = isSoftn ? (pack.bundledSoftnPack && pack.formCount > 0 ? 'SoftN + Forms' : 'SoftN app') : isPlugin ? 'Plugin' : extension ? 'Flow extension' : 'Form pack';
+  const field = pack.industry?.name ?? pack.category;
   const title = pack.bundledSoftnPack ? pack.name.replace(/ — SoftN App & Linked Forms$/, '') : pack.name;
   // Companion apps and form packs share the same icon and preview colour.
   const accent = [...(pack.icon || pack.slug)].reduce((sum, char) => (sum * 33 + char.charCodeAt(0)) % 5, 0);
@@ -128,12 +131,16 @@ function PackCard({ pack, search, compact }: { pack: CatalogPack; search: string
               <Link to={{ pathname: `/packs/${pack.slug}`, search }} aria-label={pack.name} className="after:absolute after:inset-0 after:z-10">{title}</Link>
             </h3>
             <p className="mt-0.5 wrap-anywhere text-xs text-slate-600 dark:text-slate-400">
-              {kind}{pack.category && !(extension && pack.category === 'Extensions') && <span className="market-category"> · {pack.category}</span>}
+              {kind}{field && !(extension && field === 'Extensions') && <span className="market-category"> · {field}</span>}
             </p>
           </div>
           <span className={cn('ml-auto shrink-0 pt-0.5 text-sm font-semibold tabular-nums', priceLabel === 'Free' && 'text-emerald-700 dark:text-emerald-300')}>{priceLabel}</span>
         </div>
-        {pack.description && <p className="market-description mt-3 line-clamp-2 wrap-anywhere text-sm leading-[1.55] text-slate-600 dark:text-slate-300">{pack.description}</p>}
+        {(pack.task || pack.description) && <p className="market-description mt-3 line-clamp-2 wrap-anywhere text-sm leading-[1.55] text-slate-600 dark:text-slate-300">{pack.task?.summary ?? pack.description}</p>}
+        {pack.task && <span className="sr-only">{pack.task.outputs.join('. ')}</span>}
+        {isSoftn && !compact && <MarketplaceTags tags={pack.tags} search={search} preview />}
+        {pack.receptionistMode && <p className="market-reception mt-2 text-xs text-slate-600 dark:text-slate-300">Optional Aokie · {({ booking: 'Booking requests', enquiry: 'Enquiries', order: 'Order requests', support: 'Support calls' })[pack.receptionistMode]}</p>}
+        {!compact && !preview && <span className="mt-2 text-xs text-slate-600 dark:text-slate-300">Screenshot unavailable</span>}
         <div className="market-footer mt-auto pt-4">
           <div className="market-meta flex min-h-7 flex-wrap items-center gap-x-3 gap-y-2 border-t border-slate-200/80 pt-3 text-xs font-medium text-slate-600 dark:border-white/10 dark:text-slate-300">
             {parts.length > 0 && <span>{parts.join(' · ')}</span>}
@@ -158,13 +165,16 @@ function PackCard({ pack, search, compact }: { pack: CatalogPack; search: string
   );
 }
 
-function FacetPicker({ label, value, facets, onChange }: { label: string; value: string; facets: PackFacet[]; onChange: (value: string) => void }) {
+function FacetPicker({ label, value, facets, onChange }: {
+  label: 'Category' | 'Tag' | 'Industry'; value: string; facets: (PackFacet & { slug?: string })[]; onChange: (value: string) => void;
+}) {
   if (!facets.length && !value) return null;
-  return <label className="market-select">
-    <select aria-label={label} value={value} onChange={event => onChange(event.target.value)}>
-      <option value="">{label === 'Tag' ? 'All tags' : 'Category'}</option>
-      {value && !facets.some(facet => facet.name === value) && <option value={value}>{value}</option>}
-      {facets.map(facet => <option key={facet.name} value={facet.name}>
+  const selected = facets.find(facet => (facet.slug ?? facet.name) === value);
+  return <label className="market-select" data-selected={Boolean(value)}>
+    <select aria-label={label} title={selected?.name ?? label} value={value} onChange={event => onChange(event.target.value)}>
+      <option value="">{{ Tag: 'All tags', Industry: 'All industries', Category: 'All categories' }[label]}</option>
+      {value && !selected && <option value={value}>{value}</option>}
+      {facets.map(facet => <option key={facet.slug ?? facet.name} value={facet.slug ?? facet.name}>
         {label === 'Tag' && facet.name === 'turnkey' ? 'Turnkey apps' : facet.name} ({facet.count})
       </option>)}
     </select>
@@ -193,6 +203,7 @@ export default function PackGalleryPage() {
 
   const searchQuery = params.get('q') ?? '';
   const category = params.get('category') ?? '';
+  const industry = params.get('industry') ?? '';
   const tag = params.get('tag') ?? '';
   const itemType = params.get('type') ?? '';
   const pricing = params.get('pricing') ?? '';
@@ -200,11 +211,11 @@ export default function PackGalleryPage() {
   const sort = Object.hasOwn(sortOptions, requestedSort) ? requestedSort : 'popular';
   const requestedPage = Number(params.get('page'));
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
-  const filtering = Boolean(searchQuery || category || tag || itemType || pricing);
+  const filtering = Boolean(searchQuery || category || industry || tag || itemType || pricing);
   const compact = params.get('view') === 'list';
 
   const [featured, setFeatured] = useState<CatalogPack[]>(bundledFeatured);
-  const [facets, setFacets] = useState<{ categories: PackFacet[]; tags: PackFacet[] }>({ categories: [], tags: [] });
+  const [facets, setFacets] = useState<PackFacets>({ categories: [], tags: [] });
   const [publishOpen, setPublishOpen] = useState(false);
 
   // Member Plugins & Licenses tab state
@@ -221,6 +232,7 @@ export default function PackGalleryPage() {
   const browse = usePackBrowse({
     search: searchQuery,
     category,
+    industry,
     tag,
     itemType,
     pricing,
@@ -229,19 +241,19 @@ export default function PackGalleryPage() {
     limit: PAGE_SIZE,
     enabled: activeTab === 'browse',
   });
+  const offlineUnavailable = Boolean(browse.error && (browse.softnOnly || industry || pricing === 'paid' || tag === 'turnkey' || (itemType && itemType !== 'application_package')));
   const bundled = useMemo(() => {
     if (!browse.error) return null;
     // The offline catalogue contains only free form packs.
-    if (pricing === 'paid' || (itemType && itemType !== 'application_package')) {
-      return { packs: [], total: 0, totalPages: 1 };
-    }
+    if (offlineUnavailable) return { packs: [], total: null, totalPages: 1 };
     return browseStarters(searchQuery, category, tag, sort, page, PAGE_SIZE);
-  }, [browse.error, searchQuery, category, tag, sort, page, pricing, itemType]);
+  }, [browse.error, searchQuery, category, tag, sort, page, offlineUnavailable]);
   const bundledFacets = useMemo(() => !browse.error ? null : {
     categories: getStarterFacets(starterCatalog.flatMap(pack => pack.category ? [pack.category] : [])),
     tags: getStarterFacets(starterCatalog.flatMap(pack => pack.tags)),
   }, [browse.error]);
-  const { categories, tags } = bundledFacets ?? facets;
+  const { categories, tags } = offlineUnavailable ? { categories: [], tags: [] } : bundledFacets ?? facets;
+  const industries = browse.error ? [] : facets.industries ?? [];
   const turnkey = tags.find(t => t.name === 'turnkey');
   const { packs, totalPages, total } = bundled ?? browse;
 
@@ -263,11 +275,20 @@ export default function PackGalleryPage() {
     if (!signedIn) void api.browsePacks({ sort: 'popular', limit: 6 }).then(result => {
       if (current && result.data) setFeatured(result.data.packs.filter(pack => pack.featured).slice(0, 3));
     }).catch(() => {});
-    void api.getPackFacets().then(result => {
-      if (current && result.data) setFacets({ categories: result.data.categories ?? [], tags: result.data.tags ?? [] });
-    }).catch(() => {});
     return () => { current = false; };
   }, [signedIn]);
+
+  useEffect(() => {
+    let current = true;
+    void api.getPackFacets(itemType || undefined).then(({ data }) => {
+      if (current) setFacets({
+        industries: data?.industries ?? [],
+        categories: data?.categories ?? [],
+        tags: [...(data?.tags ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
+      });
+    }).catch(() => { if (current) setFacets({ categories: [], tags: [] }); });
+    return () => { current = false; };
+  }, [itemType]);
 
   const loadMemberPluginsAndLicenses = useCallback(async () => {
     if (!signedIn || isDemo) return;
@@ -319,11 +340,11 @@ export default function PackGalleryPage() {
   }
 
   function clearFilters() {
-    filter({ q: '', category: '', tag: '', type: '', pricing: '' });
+    filter({ q: '', category: '', industry: '', tag: '', type: '', pricing: '' });
     searchField.current?.focus();
   }
 
-  if (activeTab === 'browse' && !browse.loading && page > Math.max(1, totalPages)) {
+  if (activeTab === 'browse' && !browse.error && !browse.loading && page > Math.max(1, totalPages)) {
     const lastPage = Math.max(1, totalPages);
     return <Navigate replace to={{ pathname: '/packs', search: queryWith(params, { page: lastPage === 1 ? '' : String(lastPage) }).toString() }} />;
   }
@@ -437,31 +458,36 @@ export default function PackGalleryPage() {
 
     {activeTab === 'browse' && <div data-bot-showcase="marketplace-catalog">
       {browse.error && <p role="status" className="mb-4 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">
-        Browsing the bundled starter catalogue. Live marketplace details and installation need a connection.{' '}
+        {offlineUnavailable ? 'The live catalogue is unavailable. Your filters are saved.' : 'Browsing the bundled starter catalogue. Live marketplace details and installation need a connection.'}{' '}
         <button type="button" onClick={browse.retry} className="min-h-9 text-primary-700 underline dark:text-primary-300">Retry live catalogue</button>
       </p>}
 
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <Link to={{ pathname: '/industries', search: context }} className="inline-flex min-h-10 items-center gap-2 font-medium text-primary-700 hover:underline dark:text-primary-300">Explore industries <ArrowRight className="size-4" aria-hidden="true" /></Link>
+        {!offlineUnavailable && (categories.length > 0 || tags.length > 0) && <span className="text-xs text-slate-600 dark:text-slate-300">Filter counts cover the {browse.error ? 'bundled starters' : itemType ? 'selected product type' : 'whole catalogue'}.</span>}
+      </div>
       {turnkey && <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         <button type="button" aria-pressed={tag === 'turnkey'}
-          onClick={() => filter({ tag: tag === 'turnkey' ? '' : 'turnkey', category: '', type: '', pricing: '' })}
+          onClick={() => filter({ tag: tag === 'turnkey' ? '' : 'turnkey', category: '', industry: '', type: '', pricing: '' })}
           className="inline-flex min-h-10 items-center gap-2 rounded-full border border-primary-300 px-4 font-medium text-primary-800 aria-pressed:bg-primary-100 dark:text-primary-200 dark:aria-pressed:bg-primary-950">
           <Box className="size-4" aria-hidden="true" />Turnkey apps ({turnkey.count})
           {tag === 'turnkey' && <X className="size-4" aria-hidden="true" />}
         </button>
-        {tag === 'turnkey' && <span className="text-slate-600 dark:text-slate-300">Each app offers optional Aokie phone reception.</span>}
+        {tag === 'turnkey' && <span className="text-slate-600 dark:text-slate-300">Listings with optional Aokie support show the request type.</span>}
       </div>}
 
       <search aria-label="Marketplace catalogue" className="market-controls">
         <label className="market-search">
           <Search className="size-[18px] shrink-0" aria-hidden="true" />
           <input ref={searchField} type="search" aria-label="Search marketplace"
-            placeholder="Search the marketplace" defaultValue={searchQuery}
+            placeholder="Search by trade, task or tag" defaultValue={searchQuery}
             onChange={event => {
               pendingSearch.current = event.target.value;
               filter({ q: event.target.value }, true);
             }} />
         </label>
-        <FacetPicker label="Category" value={category} facets={categories} onChange={value => filter({ category: value, tag: tag === 'turnkey' ? tag : '' })} />
+        <FacetPicker label="Industry" value={industry} facets={industries} onChange={value => filter({ industry: value, category: '' })} />
+        <FacetPicker label="Category" value={category} facets={categories} onChange={value => filter({ category: value, industry: '', tag: tag === 'turnkey' ? tag : '' })} />
         <FacetPicker label="Tag" value={tag} facets={tags} onChange={value => filter({ tag: value, category: '' })} />
         <label className="market-select market-sort">
           <ArrowUpDown aria-hidden="true" />
@@ -480,7 +506,7 @@ export default function PackGalleryPage() {
             ['plugin', 'Plugins', Puzzle],
             ['application_package', 'Form packs', Package],
           ] as const).map(([val, label, Icon]) => (
-            <button key={val || 'all'} type="button" aria-pressed={itemType === val} onClick={() => filter({ type: val })}>
+            <button key={val || 'all'} type="button" aria-pressed={itemType === val} onClick={() => filter({ type: val, industry: val && val !== 'softn_app' ? '' : industry })}>
               <Icon className="size-4" aria-hidden="true" />{label}
             </button>
           ))}
@@ -494,7 +520,10 @@ export default function PackGalleryPage() {
         </div>
       </div>
 
-      {!signedIn && !filtering && !browse.loading && page === 1 && selection.length > 0 &&
+      {requestedSort && browse.order === 'curated' && sort !== 'curated' && Boolean(total) && <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
+        No {sort === 'newest' ? 'publication dates' : sort === 'top_rated' ? 'ratings' : 'download counts'} yet. Featured apps appear first, then listings by name.
+      </p>}
+      {!offlineUnavailable && !signedIn && !filtering && !browse.loading && page === 1 && selection.length > 0 &&
         <section className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
           <h2 className="flex items-center gap-2 text-sm font-semibold"><Sparkles className="size-4" aria-hidden="true" />Featured</h2>
           {selection.map(pack => <Link key={pack.id} to={{ pathname: `/packs/${pack.slug}`, search: context }} className="inline-flex min-h-9 min-w-0 max-w-full items-center gap-1.5 rounded text-sm font-medium text-primary-700 hover:underline dark:text-primary-300"><span className="min-w-0 wrap-anywhere">{pack.name}</span><ArrowRight className="size-3.5 shrink-0" aria-hidden="true" /></Link>)}
@@ -520,7 +549,7 @@ export default function PackGalleryPage() {
         </div>
         {browse.loading ? <div className={compact ? 'grid gap-3' : grid} role="status" aria-busy="true" aria-label="Loading marketplace">
           {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className={compact ? 'h-28 rounded-xl' : 'aspect-[1.04] rounded-2xl'} />)}
-        </div> : packs.length === 0 ? <div role="status" className="rounded-xl border border-dashed border-slate-300 px-4 py-12 text-center dark:border-slate-700">
+        </div> : offlineUnavailable ? null : packs.length === 0 ? <div role="status" className="rounded-xl border border-dashed border-slate-300 px-4 py-12 text-center dark:border-slate-700">
           <Package className="mx-auto mb-3 size-8 text-slate-400" aria-hidden="true" />
           <p className="font-semibold text-slate-900 dark:text-white">{filtering ? 'No matching listings' : 'No listings available yet'}</p>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">

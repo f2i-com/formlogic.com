@@ -8,6 +8,9 @@ export default defineConfig({
   testDir: './e2e',
   testMatch: [
     'landing-responsive.spec.ts',
+    'demo-catalogue.spec.ts',
+    'industries.spec.ts',
+    'marketplace-sandbox.spec.ts',
     'guide-voice.spec.ts',
     'auth-responsive.spec.ts',
     'form-creation-project.spec.ts',

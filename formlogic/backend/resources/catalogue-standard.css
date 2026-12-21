@@ -1,0 +1,185 @@
+/* The template includes a local Lucide mark specific to each workflow. */
+html[data-fl-guest="standard"] {
+  --fl-primary: var(--catalogue-accent);
+  --fl-primary-hover: color-mix(in srgb, var(--fl-primary), #071632 22%);
+  --fl-primary-soft: color-mix(in srgb, var(--fl-primary) 8%, white);
+  --fl-primary-border: color-mix(in srgb, var(--fl-primary) 27%, white);
+  --fl-bg: #f3f6f9;
+  --fl-surface-subtle: #f4f7fa;
+  --fl-border: #dce3eb;
+  --fl-border-strong: #9aaabd;
+  --fl-text: #142237;
+  --fl-text-muted: #4b5d71;
+  --fl-font-sans: system-ui, "Segoe UI", sans-serif;
+  --fl-radius-sm: 9px;
+  --fl-radius-md: 15px;
+  --fl-radius-lg: 19px;
+  --fl-shadow-sm: 0 2px 3px #162e4605, 0 5px 16px #162e4606;
+  --fl-shadow-md: 0 5px 22px #162e4615;
+  --fl-focus-ring: 0 0 0 2px white, 0 0 0 4px var(--fl-primary);
+  --page-gutter: clamp(12px, 2.25vw, 32px);
+}
+.fl-shell {
+  background: linear-gradient(var(--fl-primary-soft), transparent 410px);
+  font-variant-numeric: tabular-nums;
+}
+.fl-topbar, .fl-demo-banner {
+  padding-inline: max(var(--page-gutter), calc((100% - 1360px) / 2 + var(--page-gutter)));
+}
+.fl-topbar {
+  gap: 12px 20px;
+  padding-block: 17px 7px;
+  box-shadow: var(--fl-shadow-sm);
+}
+.fl-brand { gap: 13px; flex: 1 1 auto; overflow-wrap: anywhere }
+.fl-brand::before {
+  content: "";
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--catalogue-icon) center / 25px no-repeat,
+    linear-gradient(145deg, var(--fl-primary), var(--fl-primary-hover));
+  box-shadow: inset 0 1px 2px #ffffff33, 0 3px 8px var(--fl-primary-border);
+}
+.fl-brand-title { font-size: clamp(1.08rem, 1.6vw, 1.32rem); letter-spacing: -.026em }
+.fl-brand-sub { margin-top: 3px; font-size: .8rem }
+.fl-topbar-actions { min-width: 0; max-width: 100% }
+.fl-nav {
+  order: 3;
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 5px;
+  margin: -5px;
+  gap: 4px;
+}
+.fl-nav-btn {
+  padding: 8px 13px;
+  min-height: 40px;
+  line-height: 1.35;
+  max-width: 100%;
+}
+.fl-nav-btn:is([aria-current=page], .is-active) {
+  color: var(--fl-primary-hover);
+  background: var(--fl-primary-soft);
+  border-color: transparent;
+  font-weight: 700;
+}
+.fl-nav-btn:is([aria-current=page], .is-active) .fl-badge {
+  color: white;
+  background: var(--fl-primary);
+  border-color: var(--fl-primary);
+}
+.fl-nav-btn .fl-badge { padding: 1px 6px; min-width: 22px; justify-content: center }
+.fl-demo-banner {
+  background: #fff9ec;
+  color: #73400b;
+  border-color: #eee1c9;
+  font-size: .82rem;
+}
+.fl-main { padding-inline: var(--page-gutter); padding-top: 21px; min-width: 0 }
+.fl-card { min-width: 0; padding: clamp(13px, 1.65vw, 22px) }
+.fl-card-title { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.018em }
+.fl-card-header { margin-bottom: 16px }
+.fl-card :is(h1,h2,h3,h4), .mod-kpi { overflow-wrap: anywhere }
+.fl-btn { max-width: 100%; line-height: 1.35; white-space: normal }
+.fl-btn-primary { box-shadow: inset 0 1px #ffffff26, 0 2px 4px #14223714 }
+.fl-btn:not(.fl-btn-primary,.fl-btn-danger):enabled:hover { border-color: var(--fl-border-strong) }
+:is(.fl-input, .fl-select, .fl-textarea) { min-width: 0; max-width: 100%; padding-inline: 12px }
+:is(.fl-input, .fl-select, .fl-textarea):focus { border-color: var(--fl-primary) }
+.fl-table-wrap {
+  border-radius: 10px;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+.fl-table th { padding-block: 12px; color: #46596f; font-size: .74rem; letter-spacing: .045em }
+.fl-table td { padding-block: 13px }
+.fl-table tbody tr:hover { background-color: var(--fl-primary-soft) }
+.mod-kpi { padding: 15px 17px; box-shadow: var(--fl-shadow-sm) }
+.mod-kpi-label { font-size: .75rem; letter-spacing: .045em }
+.mod-kpi-val { font-size: clamp(1.3rem, 2.2vw, 1.7rem); letter-spacing: -.035em; line-height: 1.25; margin-top: 6px }
+.mod-kpi:not([class*=" is-"]) .mod-kpi-val { color: var(--fl-primary-hover) }
+.fl-drawer { box-shadow: -8px 0 38px #1329451f }
+@media (prefers-reduced-motion: no-preference) {
+  .fl-nav-btn, .fl-btn { transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease }
+}
+@media (max-width: 900px), (max-height: 700px) {
+  .fl-topbar { position: relative; gap: 10px; padding-block: 12px 7px }
+  .fl-brand { gap: 10px }
+  .fl-brand::before { width: 39px; height: 39px; border-radius: 12px; background-size: 22px, auto }
+  .fl-nav { flex-wrap: nowrap; justify-content: start }
+  .fl-nav-btn { flex: none; min-height: 42px; white-space: normal; padding-inline: 11px }
+  .fl-main { padding-top: 14px }
+  .mod-kpi-row { gap: 9px }
+  .mod-kpi { padding: 12px }
+  .fl-btn { min-height: 40px }
+}
+@media (max-width: 600px) {
+  .fl-brand { flex-basis: 100% }
+  .fl-topbar-actions { flex: auto }
+  .fl-demo-banner { gap: 7px }
+  .fl-demo-banner > div { min-width: 0; max-width: 100%; flex-wrap: wrap !important }
+  .fl-card { overflow-wrap: anywhere }
+  .fl-card :is(.fl-table, .fl-btn) { overflow-wrap: normal }
+  .fl-table :is(th,td) { padding-inline: 9px }
+  .fl-table td { min-width: 5.5em }
+  :is(.fl-select, .fl-input, .fl-textarea) { font-size: 1rem }
+}
+@media (forced-colors: active) {
+  .fl-brand::before { display: none }
+  .fl-nav-btn[aria-current=page] { border-color: Highlight }
+}
+
+/*
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+@media (max-width: 600px) {
+  .um-toolbar, .um-toolbar .um-toolbar-group,
+  .um-toolbar .fl-field, .um-toolbar .fl-safeselect { width: 100%; min-width: 0; max-width: 100% }
+  .rc-ride-pill { white-space: normal; line-height: 1.35; border-radius: 10px }
+}

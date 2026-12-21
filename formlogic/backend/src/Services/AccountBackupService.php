@@ -1489,6 +1489,13 @@ final class AccountBackupService
                 } elseif ($this->native->describe($appId) !== null) {
                     $result['kept'][] = $appId;
                 } else {
+                    // Restoring only one guest can roll back receipts independently of the host.
+                    // Older installations without workspace tables have no links to suspend.
+                    if ($this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql' &&
+                        $this->pdo->query("SELECT 1 FROM information_schema.tables
+                          WHERE table_schema=DATABASE() AND table_name='workspace_links'")->fetchColumn()) {
+                        Workspace\WorkspaceLifecycle::suspend($this->pdo, (string)$appId);
+                    }
                     $this->native->restore($appId, self::stagedProject($payload), $payload['database'], $payload['hostConfig']);
                     $result['restored'][] = $appId;
                 }

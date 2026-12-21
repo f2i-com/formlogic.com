@@ -1,4 +1,5 @@
 import { downloadPackProjects } from '../lib/packProjectDownload';
+import { measurePilot } from '../lib/pilotMetrics';
 import { API_BASE_URL } from '../lib/apiBase';
 import { starterCatalog } from '../lib/starterCatalog';
 import '../styles/landing-v2.css';
@@ -38,6 +39,7 @@ import { Badge } from '../components/ui/Badge';
 import { PackIcon } from '../components/ui/PackIcon';
 import { Panel, PANEL_ANCHOR } from '../components/ui/Panel';
 import { MarketplaceDemoFrame } from '../components/marketplace/MarketplaceDemoFrame';
+import { MarketplaceTags } from '../components/marketplace/MarketplaceTags';
 import { api, type CatalogPack, type MarketplaceLicense, type PackVersionInfo, type PackRatingEntry, type PackData, type PackDescribeResult } from '../lib/api';
 import { PackScreenshots } from '../components/builder/PackScreenshots';
 import { TrustBadge, CapabilityReview } from '../components/builder/TrustBadge';
@@ -65,11 +67,14 @@ function formatPriceLabel(cents?: number, billing?: string, currency = 'USD'): s
   return billing === 'subscription' ? `${sym}${amt}/mo` : `${sym}${amt}`;
 }
 
+const newCopyId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 export default function PackDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  return <PackDetailContent key={slug} />;
+  const account = useAuthStore((s) => s.user?.id);
+  return <PackDetailContent key={JSON.stringify([slug, account])} />;
 }
 
 function PackDetailContent() {
@@ -77,7 +82,12 @@ function PackDetailContent() {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
   const { search } = useLocation();
-  const galleryUrl = '/packs' + search;
+  const context = new URLSearchParams(search);
+  const fromIndustry = context.get('fromIndustry') ?? '';
+  const backToIndustry = /^[a-z][a-z0-9-]{0,39}$/.test(fromIndustry);
+  context.delete('fromIndustry');
+  const filters = context.size ? '?' + context.toString() : '';
+  const galleryUrl = (backToIndustry ? '/industries/' + fromIndustry : '/packs') + filters;
   // Send anonymous visitors to sign in (preserving where they were) instead of
   // letting install/rate dead-end on an auth error.
   const goSignIn = useCallback(
@@ -131,6 +141,14 @@ function PackDetailContent() {
   const [bundleMode, setBundleMode] = useState<'bundle' | 'softn_only' | 'link_forms'>('bundle');
   const [linkTargetSoftnAppId, setLinkTargetSoftnAppId] = useState<string>('');
   const myApps = useAppStore((s) => s.apps);
+  type Options = NonNullable<Awaited<ReturnType<typeof api.getSoftnInstallOptions>>['data']>;
+  const [options, setOptions] = useState<Options | null>(null);
+  const [optionsError, setOptionsError] = useState(false);
+  const [instanceId, setInstanceId] = useState('');
+  const [copyId, setCopyId] = useState('');
+  const [installRefresh, setInstallRefresh] = useState(0);
+  const requestEpoch = useRef(0);
+  useEffect(() => () => { requestEpoch.current++; }, []);
 
   // Ratings
   const [ratings, setRatings] = useState<PackRatingEntry[]>([]);
@@ -147,6 +165,7 @@ function PackDetailContent() {
   const fetchApps = useAppStore((s) => s.fetchApps);
 
   useEffect(() => {
+    if (pack?.slug && pack.visibility === 'public') measurePilot('listing', pack.slug);
     document.title = pack ? `${pack.name} — FormLogic marketplace` : 'Marketplace — FormLogic';
   }, [pack]);
 
@@ -164,12 +183,18 @@ function PackDetailContent() {
 
   const loadPackDetail = useCallback(async (shouldApply: () => boolean = () => true) => {
     if (!slug) return;
+    const epoch = ++requestEpoch.current;
     setLoading(true); setPack(null); setBundledPreview(false);
+    setInstalled(false); setInstalledAppId(null); setInstalledMgmtAppId(null); setInstalledPluginSuccess(false);
+    setActiveLicense(null); setConsent(null); setApprovedGrants(new Set());
+    setOptions(null); setOptionsError(false); setInstanceId(''); setCopyId('');
+    setLinkTargetSoftnAppId(''); setAttachAppId(''); setBundleMode('bundle');
     try {
       const result = await api.getPackDetail(slug);
-      if (shouldApply()) {
+      if (shouldApply() && epoch === requestEpoch.current) {
         if (result.data?.pack) {
           setPack(result.data.pack);
+          setBundleMode(result.data.pack.installation?.modes[0] ?? 'bundle');
           setLoadError(null);
         } else if (starterCatalog.some(pack => pack.slug === slug)) {
           setPack(starterCatalog.find(pack => pack.slug === slug)!); setBundledPreview(true); setLoadError(null);
@@ -183,9 +208,9 @@ function PackDetailContent() {
     } catch (e) {
       // Silently failing rendered "Pack not found" — asserting the template does not
       // exist when in fact we could not reach the server.
-      if (shouldApply()) setLoadError(e instanceof Error ? e.message : 'Please try again.');
+      if (shouldApply() && epoch === requestEpoch.current) setLoadError(e instanceof Error ? e.message : 'Please try again.');
     } finally {
-      if (shouldApply()) setLoading(false);
+      if (shouldApply() && epoch === requestEpoch.current) setLoading(false);
     }
   }, [slug]);
 
@@ -214,17 +239,6 @@ function PackDetailContent() {
     return () => { cancelled = true; };
   }), [ratingsSlug, loadRatings]);
 
-  const checkInstalled = useCallback(async () => {
-    try {
-      const result = await api.getInstalledPacks();
-      const installs = result.data?.installations ?? [];
-      if (pack) {
-        setInstalled(installs.some((i) => i.catalogId === pack.id || (pack.folderSource === true && i.packId === pack.slug)));
-      }
-    } catch {
-      // silently fail
-    }
-  }, [pack]);
 
   useEffect(() => deferEffect(() => {
     if (!slug) return;
@@ -241,8 +255,44 @@ function PackDetailContent() {
   }), [slug, loadPackDetail, loadRatings]);
 
   useEffect(() => {
-    if (pack && user) return deferEffect(() => { void checkInstalled(); });
-  }, [pack, user, checkInstalled]);
+    if (!pack || !user || isDemo) return;
+    return deferEffect(() => {
+      let stale = false;
+      const epoch = requestEpoch.current;
+      const current = () => !stale && epoch === requestEpoch.current;
+      if (pack.bundledSoftnPack) {
+        if (!pack.installation || pack.sourceVisibility === 'private') return;
+        void api.getSoftnInstallOptions(pack.slug).then(({ data }) => {
+          if (!current()) return;
+          if (!data || data.revision !== pack.installation?.revision) {
+            setOptions(null); setOptionsError(true);
+            return;
+          }
+          setOptions(data); setOptionsError(false);
+          if (data.hasInstallation && !data.instances.length) {
+            const archivedReplacement = newCopyId();
+            setCopyId(id => id || archivedReplacement);
+          }
+          setLinkTargetSoftnAppId((id) => data.targets.some(t => t.id === id && !t.reason) ? id : '');
+        }).catch(() => { if (current()) { setOptions(null); setOptionsError(true); } });
+      } else {
+        void api.getInstalledPacks().then(({ data }) => {
+          if (!current()) return;
+          const installs = data?.installations ?? [];
+          setInstalled(installs.some((i) => i.catalogId === pack.id || (pack.folderSource === true && i.packId === pack.slug)));
+        }).catch(() => {});
+        if (pack.itemType === 'softn_app') {
+          void api.getApps().then(({ data }) => {
+            if (!current()) return;
+            const instances = (data?.apps ?? []).filter(a => a.ownerId === user.id && a.status !== 'archived' && a.settings?.marketplaceCatalogId === pack.id)
+              .map(a => ({ id: a.id, name: a.name, version: '', kind: 'softn' as const }));
+            setOptions({ instances, targets: [], revision: '', hasInstallation: !!instances.length });
+          }).catch(() => {});
+        }
+      }
+      return () => { stale = true; };
+    });
+  }, [pack, user, isDemo, installRefresh]);
 
   // Check if signed-in member already owns an active license for this Marketplace SoftN app / plugin
   useEffect(() => {
@@ -256,7 +306,7 @@ function PackDetailContent() {
         const found = res.data.licenses.find((l) => l.catalogId === pack.id) ?? null;
         setActiveLicense(found);
       }).catch(() => {});
-      if ((pack.itemType === 'plugin' || pack.bundledSoftnPack) && myApps.length === 0) {
+      if (pack.itemType === 'plugin' && myApps.length === 0) {
         void fetchApps();
       }
       return () => { cancelled = true; };
@@ -290,19 +340,30 @@ function PackDetailContent() {
       toast.info('Choose a SoftN app first', 'Pick one of your installed SoftN apps to link these schema-matched forms to.');
       return;
     }
+    if (pack.bundledSoftnPack && (!options || options.revision !== pack.installation?.revision ||
+        !effectiveMode || !pack.installation.modes.includes(effectiveMode))) return;
+    const epoch = requestEpoch.current;
     setInstalling(true);
+    measurePilot('install_started', slug);
     try {
       const res = await api.installMarketplaceItem(slug, {
         mode: effectiveMode,
+        revision: pack.installation?.revision,
+        copyId: effectiveMode !== 'link_forms' ? copyId || undefined : undefined,
         targetAppId: effectiveMode === 'link_forms' ? linkTargetSoftnAppId : undefined,
         attachToAppId: pack.itemType === 'plugin' && attachAppId ? attachAppId : undefined,
         shareDatabase: false,
       });
+      if (epoch !== requestEpoch.current) return;
       if (res.error || !res.data?.success) {
+        if (pack.bundledSoftnPack) setInstallRefresh(n => n + 1);
         toast.error('Install failed', res.error || 'Could not install package.');
         return;
       }
       setInstalled(true);
+      measurePilot('install_completed', slug);
+      setInstanceId(res.data.softnApp?.id ?? res.data.managementApp?.id ?? res.data.app?.id ?? '');
+      setCopyId(''); setLinkTargetSoftnAppId(''); setInstallRefresh(n => n + 1);
       if (res.data.license) setActiveLicense(res.data.license);
       if (pack.bundledSoftnPack) {
         if (res.data.softnApp?.id) setInstalledAppId(res.data.softnApp.id);
@@ -344,7 +405,7 @@ function PackDetailContent() {
     } finally {
       setInstalling(false);
     }
-  }, [user, goSignIn, slug, pack, installing, bundleMode, linkTargetSoftnAppId, attachAppId, fetchApps, refreshForms]);
+  }, [user, goSignIn, slug, pack, installing, bundleMode, linkTargetSoftnAppId, attachAppId, fetchApps, refreshForms, options, copyId]);
 
   // Import an already-downloaded pack (shared by the direct + consent-confirmed paths).
   // SAFE-001: `approvedConnectorGrants` is ALWAYS explicit — the reviewed set from the consent
@@ -356,10 +417,14 @@ function PackDetailContent() {
       // exactly as it does in the Packs modal. This page used to call importPack for
       // everything, which a v2 aggregate refuses outright — the two surfaces had drifted, and
       // whichever one you happened to use decided whether a package could be installed.
+      const epoch = requestEpoch.current;
+      if (slug) measurePilot('install_started', slug);
       const importResult = planId && planDigest
         ? await api.confirmPackageInstallPlan(planId, { planDigest, approvedConnectorGrants })
         : await api.importPack(dl, { catalogId, versionId, approvedConnectorGrants });
+      if (epoch !== requestEpoch.current) return;
       if (importResult.data) {
+        if (slug) measurePilot('install_completed', slug);
         setInstalled(true);
         setConsent(null);
         const withheld = importResult.data.withheldGrants ?? [];
@@ -384,7 +449,7 @@ function PackDetailContent() {
     } finally {
       setInstalling(false);
     }
-  }, [refreshForms, fetchApps]);
+  }, [refreshForms, fetchApps, slug]);
 
   const handleInstall = useCallback(async (versionId?: string) => {
     if (!user) { goSignIn(); return; }
@@ -516,7 +581,7 @@ function PackDetailContent() {
   // page. The two differ in layout alone: every control below is the same one in both.
   const workspace = !!user;
   // The workspace Header's way back to the catalogue (the public page has its own breadcrumb).
-  const backToTemplates = { onClick: () => navigate(galleryUrl), label: 'Back to templates' };
+  const backToTemplates = { onClick: () => navigate(galleryUrl), label: backToIndustry ? 'Back to industry' : 'Back to templates' };
 
   if (loading) {
     return (
@@ -580,11 +645,12 @@ function PackDetailContent() {
   const needsPurchase = isSoftnMarketplaceItem && isPaid && !isPublisher && !activeLicense;
   const priceText = formatPriceLabel(pack.priceCents, pack.billingModel, pack.currency);
   const compatiblePlugins = pack.compatiblePlugins ?? [];
-  const reception = pack.bundledSoftnPack && pack.tags.includes('turnkey')
-    ? profileForPack(pack.name, pack.slug) : null;
-  const receptionPanel = reception && <aside className="mt-3 rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+  const reception = pack.bundledSoftnPack ? profileForPack(pack.name, pack.slug) : null;
+  const receptionPanel = reception?.mapped && pack.receptionistMode === reception.profile.mode && <aside className="mt-3 rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
     <h3 className="font-semibold">Optional Aokie receptionist · {requestTypes[reception.profile.mode]}</h3>
     <p className="my-1">{reception.profile.intake}</p>
+    {reception.reviewOnly && <p>Phone messages create a follow-up task in Aokie. A staff member checks the original records and decides what to do.</p>}
+    {reception.profile.mode === 'booking' && !reception.walkSchedule && <p>Collect preferred times for staff review. Automatic reservations require separate setup and a supported schedule.</p>}
     {reception.walkSchedule && <p>Review requests and confirm a walk against your schedule in FormLogic.</p>}
     {reception.foodOrders && <p>Give Aokie your menu, check pickup requests against current prices and send approved orders to the kitchen.</p>}
     <p>After installation, open the main app’s Overview and choose <strong>Set up Aokie</strong>. Phone answering requires OAIY and a paired phone.</p>
@@ -601,8 +667,12 @@ function PackDetailContent() {
       {demoApps.length > 1 ? `View ${d.name} demo` : 'View demo'}
     </Button>
   ));
+  const verified = pack.installation;
+  const sourceCopy = pack.bundledSoftnPack
+    ? 'The .softn file contains this app’s editable project. It opens independently in SoftN. Companion reports are installed separately in FormLogic.'
+    : 'Download the complete installation ZIP with its editable projects. Existing customer records are excluded.';
   const sourcesButton = pack.folderSource && !isPrivateSource && (
-    pack.bundledSoftnPack ? (
+    pack.bundledSoftnPack ? verified && (
       <a
         href={`${API_BASE_URL}/packs/catalog/${encodeURIComponent(pack.slug)}/download?format=softn`}
         className={cn(
@@ -624,8 +694,37 @@ function PackDetailContent() {
     )
   );
   // The demo account has everything pre-installed — offer only the live view, not install.
-  const installButton = !isDemo && (isSoftnMarketplaceItem ? (
-    (installedAppId || installedMgmtAppId) ? (
+  const instances = options?.instances ?? [];
+  const selected = instances.find(item => item.id === instanceId) ?? instances[0];
+  const hasOpenApp = !!(installedAppId || installedMgmtAppId || selected);
+  const canAttach = options?.targets.some(t => t.id === linkTargetSoftnAppId && !t.reason);
+  const rawInstallButton = !isDemo && (isSoftnMarketplaceItem ? (
+    pack.bundledSoftnPack && (!verified || isPrivateSource) ? (
+      <p role="status">Installation unavailable. This project has no verified public installation options.</p>
+    ) : pack.bundledSoftnPack && optionsError ? (
+      <Button variant="outline" onClick={() => void loadPackDetail()}>Retry checking installations</Button>
+    ) : selected && !copyId ? (
+      <div className="grid w-full min-w-0 gap-2">
+        <label className="grid min-w-0 gap-1 text-sm font-medium">Installed app
+          <select value={selected.id} onChange={e => setInstanceId(e.target.value)}
+            className="h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-900">
+            {instances.map(item => <option key={item.id} value={item.id}>
+              {item.name}{item.version && ` · v${item.version}`} · {item.id.slice(0, 8)}
+            </option>)}
+          </select>
+        </label>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="primary" className={touch}
+            onClick={() => navigate(`/apps/${selected.id}/${selected.kind === 'softn' ? 'web' : 'studio'}`)}>
+            {selected.kind === 'softn' ? 'Open SoftN App' : 'Open Forms & Charts'}
+          </Button>
+          {pack.bundledSoftnPack && <Button variant="outline" className={touch} onClick={() => {
+            setCopyId(newCopyId());
+            setInstalledAppId(null); setInstalledMgmtAppId(null);
+          }}>Another copy or reports</Button>}
+        </div>
+      </div>
+    ) : (installedAppId || installedMgmtAppId) && !copyId ? (
       <div className="flex flex-wrap items-center gap-2">
         {installedAppId && (
           <Button variant="primary" className={touch} onClick={() => navigate(`/apps/${installedAppId}/web`)} rightIcon={<ArrowRight className="h-4 w-4" />}>
@@ -648,7 +747,7 @@ function PackDetailContent() {
         {user ? `Buy License — ${priceText}` : `Sign in to buy (${priceText})`}
       </Button>
     ) : (
-      <Button variant="primary" className={touch} disabled={!!pack.bundledSoftnPack && bundleMode === 'link_forms' && !linkTargetSoftnAppId}
+      <Button variant="primary" className={touch} disabled={!!user && !!pack.bundledSoftnPack && (!options || !verified?.modes.includes(bundleMode) || (bundleMode === 'link_forms' && !canAttach))}
         onClick={() => void handleInstallSoftnOrPlugin()} isLoading={installing}>
         {!installing && (pack.itemType === 'plugin' ? <Puzzle className="mr-1.5 h-4 w-4" /> : <Box className="mr-1.5 h-4 w-4" />)}
         {installing
@@ -685,18 +784,23 @@ function PackDetailContent() {
     </Button>
   ));
 
-  const ownedSoftnApps = myApps.filter((a) => a.status !== 'archived' && !!a.settings?.softnApp);
-  const bundledInstallOptions = !isDemo && !!user && pack.bundledSoftnPack && !installedAppId && !installedMgmtAppId && (
+  const installButton = rawInstallButton && <div id="install-app" tabIndex={-1} className="min-w-0 max-w-full">{rawInstallButton}</div>;
+  const ownedSoftnApps = options?.targets ?? [];
+  const runtime = verified?.runtime.toUpperCase();
+  const bundledInstallOptions = !isDemo && !!user && pack.bundledSoftnPack && verified && !isPrivateSource && (!hasOpenApp || !!copyId) && (
     <div className="@container/bundle my-3 space-y-2.5 rounded-xl border border-primary-200/80 bg-primary-50/50 p-3.5 dark:border-primary-500/30 dark:bg-primary-500/10">
       <p className="text-xs font-semibold text-primary-950 dark:text-primary-100">
-        Choose how to install this pack
+        {copyId ? 'Create another independent copy or link reports' : 'Choose how to install this pack'}
+        {copyId && selected && <button type="button" className="ml-2 underline" disabled={installing} onClick={() => {
+          setCopyId(''); setLinkTargetSoftnAppId(''); setBundleMode(verified.modes[0]);
+        }}>Cancel</button>}
       </p>
       <div className="grid gap-2 @xl/bundle:grid-cols-3" role="group" aria-label="Installation options">
         {([
-          ['bundle', 'SoftN App + Forms', 'Installs both sharing one live SQLite DB'],
-          ['softn_only', 'SoftN App Only', 'Standalone full-stack PHP + SQLite app'],
-          ['link_forms', 'Link Forms Only', 'Attach forms to an existing SoftN app'],
-        ] as const).map(([modeKey, label, hint]) => (
+          ['bundle', 'SoftN App + Forms', `One ${runtime} app and a reports app with ${plural(pack.formCount, 'form')} sharing its new SQLite database.`],
+          ['softn_only', 'SoftN App Only', `One independent ${runtime} app. No linked reports or forms.`],
+          ['link_forms', 'Link Forms Only', `Add a reports app with ${plural(pack.formCount, 'form')} using the selected app’s existing records.`],
+        ] as const).filter(([mode]) => verified.modes.includes(mode)).map(([modeKey, label, hint]) => (
           <button
             key={modeKey}
             type="button"
@@ -734,10 +838,17 @@ function PackDetailContent() {
                   : 'Choose one of your installed SoftN apps…'}
               </option>
               {ownedSoftnApps.map((a) => (
-                <option key={a.id} value={a.id}>{a.name}</option>
+                <option key={a.id} value={a.id} disabled={!!a.reason}>{a.name} · {a.id.slice(0, 8)}{a.reason && ' — unavailable'}</option>
               ))}
             </select>
           </label>
+          {ownedSoftnApps.some(a => a.reason) && (
+            <details className="mt-2 text-xs leading-5">
+              <summary>Why some apps are unavailable</summary>
+              <ul>{ownedSoftnApps.filter(a => a.reason).map(a =>
+                <li key={a.id}>{a.name} · {a.id.slice(0, 8)} — {a.reason}</li>)}</ul>
+            </details>
+          )}
           {ownedSoftnApps.length === 0 && (
             <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
               Install a SoftN app first, or choose “SoftN App + Forms” to install both together.
@@ -824,6 +935,18 @@ function PackDetailContent() {
       )}
     </div>
   );
+
+  const taskDetails = <>
+    {pack.industry && <Link to={'/industries/' + pack.industry.slug + filters} className="inline-flex min-h-10 items-center gap-1 font-medium text-sm text-primary-700 hover:underline dark:text-primary-300">{pack.industry.name} apps <ArrowRight className="size-4" aria-hidden="true" /></Link>}
+    {pack.task ? <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      <p className="text-base font-medium">{pack.task.summary}</p>
+      <ul className="ml-5 list-disc">{pack.task.outputs.map(item => <li key={item}>{item}</li>)}</ul>
+      <p>{pack.task.setup} {pack.task.roles}</p>
+      <p>Apps start independently. {pack.receptionistMode && 'Aokie can take optional phone requests for review. It cannot approve a void or release equipment.'}</p>
+      {pack.description && <details><summary className="cursor-pointer font-medium">Full application details</summary><p className="mt-2 whitespace-pre-line wrap-anywhere">{pack.description}</p></details>}
+      {!pack.screenshot && !pack.screenshots?.length && <p>Screenshot unavailable. Try the private sandbox.</p>}
+    </div> : pack.description && <p className="mt-3 max-w-[75ch] whitespace-pre-line wrap-anywhere leading-relaxed text-slate-700 dark:text-slate-300">{pack.description}</p>}
+  </>;
 
   const liveSandboxPanel = pack.demoEnabled && (
     <MarketplaceDemoFrame
@@ -1181,18 +1304,9 @@ function PackDetailContent() {
                     Hosted privately on FormLogic. You can try the live sandbox{pack.pluginMeta?.hasBackend ? ' (including its isolated backend)' : ''} right on this page and install it directly into your workspace without exposing the creator&rsquo;s source code.
                   </p>
                 )}
-                {pack.description && (
-                  <p className="mt-3 whitespace-pre-line wrap-anywhere text-sm leading-6 text-gray-700 dark:text-slate-300">{pack.description}</p>
-                )}
+                {taskDetails}
                 {receptionPanel}
-                {pack.tags.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {pack.tags.map((tag) => (
-                      <Link key={tag} to={{ pathname: '/packs', search: new URLSearchParams({ tag }).toString() }}
-                        className="inline-flex min-h-9 max-w-full items-center rounded-md bg-gray-100 px-2 text-xs text-gray-700 hover:underline dark:bg-slate-800 dark:text-slate-300"><span className="wrap-anywhere">{tag}</span></Link>
-                    ))}
-                  </div>
-                )}
+                <MarketplaceTags tags={pack.tags} search={search} />
                 <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-gray-100 pt-3 dark:border-slate-800">
                   {facts.map(([label, value]) => (
                     <div key={label} className="min-w-0">
@@ -1201,9 +1315,9 @@ function PackDetailContent() {
                     </div>
                   ))}
                 </dl>
-                {pack.folderSource && (
+                {sourcesButton && (
                   <p className="mt-3 text-xs leading-5 text-gray-500 dark:text-slate-400">
-                    Includes an editable app workspace, linked forms and record storage. Install to create your own copy, then customise its screens, backend actions, forms and automations in App Studio. The source download includes each editable app as a project ZIP and the complete installation package.
+                    {sourceCopy}
                   </p>
                 )}
               </Panel>
@@ -1248,7 +1362,7 @@ function PackDetailContent() {
       {bundledPreview && <p role="status" className="mx-auto max-w-4xl px-6 pt-5 text-sm text-slate-600 dark:text-slate-300">Bundled starter preview. Connect to the live marketplace to install this app.</p>}
       <nav aria-label="Breadcrumb" className="mx-auto flex max-w-4xl items-center gap-2 px-4 pt-5 text-sm text-slate-600 dark:text-slate-400 sm:px-6">
         <Link to={galleryUrl} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded font-medium text-primary-700 hover:underline dark:text-primary-300">
-          <ArrowLeft className="size-4" aria-hidden="true" /> Marketplace
+          <ArrowLeft className="size-4" aria-hidden="true" /> {backToIndustry ? 'Back to industry' : 'Marketplace'}
         </Link>
         <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
         <span className="truncate" aria-current="page">{pack.name}</span>
@@ -1261,9 +1375,10 @@ function PackDetailContent() {
             </span>
             <div className="min-w-0 flex-1">
               {pack.category && (
-                <p className="font-mono mb-1.5 text-[11px] uppercase tracking-[0.2em] text-primary-600 dark:text-primary-400">
+                <Link className="mb-1 inline-flex min-h-7 max-w-full items-center wrap-anywhere text-sm font-medium text-primary-700 hover:underline dark:text-primary-300"
+                  to={{ pathname: '/packs', search: new URLSearchParams({ category: pack.category }).toString() }}>
                   {pack.category}
-                </p>
+                </Link>
               )}
               <h1 className="wrap-anywhere text-3xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 dark:text-white sm:text-4xl">{pack.name}</h1>
               <div className="font-mono mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-500 dark:text-slate-400">
@@ -1289,7 +1404,7 @@ function PackDetailContent() {
 
       <div className="mx-auto max-w-4xl space-y-5 px-4 pb-12 sm:px-6">
         {marketplaceStatusBadges}
-        {pack.description && <p className="max-w-[75ch] whitespace-pre-line wrap-anywhere text-base leading-relaxed text-slate-700 dark:text-slate-300">{pack.description}</p>}
+        {taskDetails}
         {/* Stats + install. Zero-value social proof stays hidden: no star row or
             download count until the pack has actually been rated/installed. */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-gray-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 sm:p-5">
@@ -1340,17 +1455,12 @@ function PackDetailContent() {
         {bundledInstallOptions}
         {receptionPanel}
         {liveSandboxPanel}
-        {pack.folderSource && <p className="rounded-xl border border-primary-200 bg-primary-50 p-4 text-sm leading-6 text-primary-950 dark:border-primary-800 dark:bg-primary-950/40 dark:text-primary-100">Includes an editable app workspace, linked forms and record storage. Install to create your own copy, then customise its screens, backend actions, forms and automations in App Studio. The source download includes each editable app as a project ZIP and the complete installation package.</p>}
+        {sourcesButton && <p className="rounded-xl border border-primary-200 bg-primary-50 p-4 text-sm leading-6 text-primary-950 dark:border-primary-800 dark:bg-primary-950/40 dark:text-primary-100">{sourceCopy}</p>}
         {consentPanel}
 
         <PackScreenshots shots={shots} maxHeight="max-h-[420px]" />
         {compatiblePluginsPanel}
-        {pack.tags.length > 0 && <div className="flex flex-wrap gap-2" aria-label="Related templates">
-          {pack.tags.map(tag => <Link key={tag} to={{ pathname: '/packs', search: new URLSearchParams({ tag }).toString() }}
-            className="inline-flex min-h-9 max-w-full items-center rounded-md border border-slate-200 px-2.5 text-sm text-slate-700 hover:border-primary-400 hover:text-primary-700 dark:border-slate-700 dark:text-slate-300 dark:hover:text-primary-300">
-            <span className="wrap-anywhere">{tag}</span>
-          </Link>)}
-        </div>}
+        <MarketplaceTags tags={pack.tags} search={search} />
 
         {(appNames.length > 0 || formTitles.length > 0) && (
           <div className="rounded-2xl border border-gray-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 sm:p-5">

@@ -1,0 +1,265 @@
+{
+  "scope": "Local disposable MySQL + imported FormLogic guest installations only. Synthetic records. No new routes enabled. Coverage pertains to the named operations only.",
+  "runs": {
+    "CustodyTest": {
+      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/CustodyTest.php",
+      "passed": 12,
+      "assertions": 355,
+      "scope": "Owner-scoped asset registration, count and transfer previews on eight installed pairs. Four further installed workforce pairs verify refusal before personnel records are accessed. Includes history fingerprints and revoked roles."
+    }
+  },
+  "routes": {
+    "C088": {
+      "stage": "schema-verified",
+      "tests": [
+        "CustodyTest::testC088KeysCannotUseSchedulePermission"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-054",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-054.json",
+        "archive_sha256": "2486eb487205887da954f123c3218b9ac57d9ceb5c53f4572a8fd992bdb9ed6c",
+        "backend_sha256": "9e28a0cd513dcf4c436d8dd89b08d97ffcdc5c7267c8618e32a111c10339c19c"
+      },
+      "destination": {
+        "pack": "FL-236",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-236.json",
+        "archive_sha256": "ca8248967e87e4e753d2a1712c2858792530224d13e3211e06527ce84e8818f1",
+        "backend_sha256": "c04d447ae4977ca0241559f9d508c83828929b96b6c27e9eb621321c4cb62779"
+      }
+    },
+    "C231": {
+      "stage": "pack-tested",
+      "tests": [
+        "CustodyTest::testC231StocktakeHasNoDuplicateScans"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-180",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-180.json",
+        "archive_sha256": "eb1bfb459b86b0a8736c247d6ec77635dd3b0e022643891f5e0999239c51e889",
+        "backend_sha256": "02beec096c8e7f1354aff9f950d5f4ddab940143a3b7a6139e450a98fdd577e7"
+      },
+      "destination": {
+        "pack": "FL-243",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-243.json",
+        "archive_sha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+        "backend_sha256": "435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e"
+      }
+    },
+    "C267": {
+      "stage": "pack-tested",
+      "tests": [
+        "CustodyTest::testC267OnlyAcknowledgedAssignedDevice"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-215",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-215.json",
+        "archive_sha256": "7468da98a87d66661bc9ec4a612c9afefa72c04f0bc40ac542e93208052d0bfe",
+        "backend_sha256": "1e0da0f2e20c4f33a91cee02f76af6332591735b81d48da60017032ebb4836cb"
+      },
+      "destination": {
+        "pack": "FL-243",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-243.json",
+        "archive_sha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+        "backend_sha256": "435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e"
+      }
+    },
+    "C285": {
+      "stage": "schema-verified",
+      "tests": [
+        "CustodyTest::testC285UniformsCannotUseSchedulePermission"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-233",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-233.json",
+        "archive_sha256": "8cc6af4d2cc0a4327ba60037d820696623ebade0c61725ddf213a1e1d019ece9",
+        "backend_sha256": "0fb74ab3440e2b1042fd979b04b2fb3ad7fcc6883c5cd461de1339b71626b06f"
+      },
+      "destination": {
+        "pack": "FL-236",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-236.json",
+        "archive_sha256": "ca8248967e87e4e753d2a1712c2858792530224d13e3211e06527ce84e8818f1",
+        "backend_sha256": "c04d447ae4977ca0241559f9d508c83828929b96b6c27e9eb621321c4cb62779"
+      }
+    },
+    "C288": {
+      "stage": "pack-tested",
+      "tests": [
+        "CustodyTest::testC288ReturnDateNeverBecomesAnInstant"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-236",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-236.json",
+        "archive_sha256": "ca8248967e87e4e753d2a1712c2858792530224d13e3211e06527ce84e8818f1",
+        "backend_sha256": "c04d447ae4977ca0241559f9d508c83828929b96b6c27e9eb621321c4cb62779"
+      },
+      "destination": {
+        "pack": "FL-243",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-243.json",
+        "archive_sha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+        "backend_sha256": "435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e"
+      }
+    },
+    "C306": {
+      "stage": "pack-tested",
+      "tests": [
+        "CustodyTest::testC306CameraSerialPreservesZeros"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-003",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-003.json",
+        "archive_sha256": "88fe3de5ddf31d88537083a64581e32a0a5d6a04e023eac989e9be1c55764980",
+        "backend_sha256": "698c37b76062e7d11a80022717fb44b20c6f96c90150ce271e871900a9b8c473"
+      },
+      "destination": {
+        "pack": "FL-243",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-243.json",
+        "archive_sha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+        "backend_sha256": "435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e"
+      }
+    },
+    "C311": {
+      "stage": "pack-tested",
+      "tests": [
+        "CustodyTest::testC311PrivateInstrumentOmitsSerial"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-010",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-010.json",
+        "archive_sha256": "293715b17b6953aeb529d72012900e24c940623b2a275b9dc6f056e4de3d9e24",
+        "backend_sha256": "b5d681c099fce77583c7cf46cd67ae8c944e6fc088927d4efe82d8ca214f9889"
+      },
+      "destination": {
+        "pack": "FL-243",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-243.json",
+        "archive_sha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+        "backend_sha256": "435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e"
+      }
+    },
+    "C336": {
+      "stage": "pack-tested",
+      "tests": [
+        "CustodyTest::testC336NoWarehouseAddress"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-060",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-060.json",
+        "archive_sha256": "53b0bdf9d5704624647f08dc9e3feab8a0347d62b9444f414d72320cd5f49c28",
+        "backend_sha256": "7daee7d7739674103060e6676e57ca7dcb78f2502c53cf0c476d8f9a30994247"
+      },
+      "destination": {
+        "pack": "FL-243",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-243.json",
+        "archive_sha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+        "backend_sha256": "435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e"
+      }
+    },
+    "C372": {
+      "stage": "pack-tested",
+      "tests": [
+        "CustodyTest::testC372NoVoidTrayOrRackLabel"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-114",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-114.json",
+        "archive_sha256": "47ebeff98ac2b178ba7bcaeeb8584e22ffec0e0ced452b824d1d59866de665b1",
+        "backend_sha256": "b5cf519a5e144f963c7a41f2da79014326ac553f778949d0c32adac906bb4a33"
+      },
+      "destination": {
+        "pack": "FL-243",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-243.json",
+        "archive_sha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+        "backend_sha256": "435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e"
+      }
+    },
+    "C434": {
+      "stage": "schema-verified",
+      "tests": [
+        "CustodyTest::testC434AccessoriesCannotUseSchedulePermission"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-215",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-215.json",
+        "archive_sha256": "7468da98a87d66661bc9ec4a612c9afefa72c04f0bc40ac542e93208052d0bfe",
+        "backend_sha256": "1e0da0f2e20c4f33a91cee02f76af6332591735b81d48da60017032ebb4836cb"
+      },
+      "destination": {
+        "pack": "FL-236",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-236.json",
+        "archive_sha256": "ca8248967e87e4e753d2a1712c2858792530224d13e3211e06527ce84e8818f1",
+        "backend_sha256": "c04d447ae4977ca0241559f9d508c83828929b96b6c27e9eb621321c4cb62779"
+      }
+    },
+    "C437": {
+      "stage": "pack-tested",
+      "tests": [
+        "CustodyTest::testC437InstalledOperationalRoomOnly"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-219",
+        "version": "1.1.0",
+        "schema": "docs/connections/schemas/FL-219.json",
+        "archive_sha256": "b5131ec06bec85543ee1af86ceccc6a81483af2c0a7d394c7d17d180c4ff6500",
+        "backend_sha256": "05e174a927d84d87453d1b13236c00ffe77f2af251b45fda0c43ac5f54a84708"
+      },
+      "destination": {
+        "pack": "FL-243",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-243.json",
+        "archive_sha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+        "backend_sha256": "435278cb3f0da4b92fd3c0017317abc67e77ab5d4817c79d34e7cd9e4675fd8e"
+      }
+    },
+    "C444": {
+      "stage": "schema-verified",
+      "tests": [
+        "CustodyTest::testC444OnboardingCannotUseSchedulePermission"
+      ],
+      "fixture": "CustodyTest",
+      "source": {
+        "pack": "FL-235",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-235.json",
+        "archive_sha256": "af7021d23c96d28d798e3660a6d6b3e28afbfb7551cb6aef3687798571ee9a98",
+        "backend_sha256": "17512f63f5a5aa8625e21d8bfc3ff63078e0292af2d7547496019b6235ebbee2"
+      },
+      "destination": {
+        "pack": "FL-236",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-236.json",
+        "archive_sha256": "ca8248967e87e4e753d2a1712c2858792530224d13e3211e06527ce84e8818f1",
+        "backend_sha256": "c04d447ae4977ca0241559f9d508c83828929b96b6c27e9eb621321c4cb62779"
+      }
+    }
+  }
+}

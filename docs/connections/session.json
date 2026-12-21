@@ -1,0 +1,736 @@
+{
+  "C026": {
+    "stage": "schema-verified",
+    "read": "Inspect visits.visit_date (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "work_date": "visits.visit_date (locator only, no release)"
+    },
+    "transforms": {
+      "work_date": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A locked board snapshot supplies neither approved minutes nor an approved job. Require signed work time.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C026"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C083": {
+    "stage": "schema-verified",
+    "read": "Inspect checkpoints.id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "checkpoint_ref": "checkpoints.id (locator only, no release)"
+    },
+    "transforms": {
+      "checkpoint_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "An estimated arrival lacks a duty end and a role assignment. Require a dated, approved duty window.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C083"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C102": {
+    "stage": "pack-tested",
+    "read": "SELECT s.retreat_id retreat_ref,s.session_date day,s.start_time,s.end_time FROM sessions s JOIN retreats r ON r.id=s.retreat_id WHERE s.id=? AND s.version=? AND s.status='scheduled' AND r.status='active' AND r.is_demo=0 AND s.is_demo=0",
+    "predicate": "s.id=? AND s.version=? AND s.status='scheduled' AND r.status='active' AND r.is_demo=0 AND s.is_demo=0 plus active mapped space with no conflicting closure or session.",
+    "paths": {
+      "retreat_ref": "s.retreat_id retreat_ref",
+      "space_ref": "Local spaces.id, active with no session or closure overlap",
+      "start_at": "s.session_date day and s.start_time",
+      "end_at": "s.session_date day and s.end_time"
+    },
+    "transforms": {
+      "retreat_ref": "Pair-specific alias",
+      "space_ref": "Destination only",
+      "start_at": "UTC instant with validated source zone",
+      "end_at": "UTC instant with validated source zone"
+    },
+    "command": "Review only",
+    "limitations": "Review only. Revalidate through the destination calendar or assignment authority. No reservation, access, staffing or vehicle grant.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C102"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C189": {
+    "stage": "schema-verified",
+    "read": "Inspect sessions.cohort_id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "cohort_ref": "sessions.cohort_id (locator only, no release)"
+    },
+    "transforms": {
+      "cohort_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "No session times. Require an explicit start and end before a hall request.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C189"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C195": {
+    "stage": "schema-verified",
+    "read": "Inspect trips.id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "trip_ref": "trips.id (locator only, no release)"
+    },
+    "transforms": {
+      "trip_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A shift label cannot establish exact pickup times or accessible vehicle requirements. Ask for a coded request with a dated interval.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C195"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C212": {
+    "stage": "pack-tested",
+    "read": "SELECT class_id class_ref,rehearsal_date day,start_time,end_time FROM rehearsals WHERE id=? AND version=? AND status='scheduled' AND class_id<>'' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='scheduled' AND class_id<>'' AND is_demo=0 plus active mapped space with no conflicting closure or session.",
+    "paths": {
+      "class_ref": "class_id class_ref",
+      "space_ref": "Local spaces.id, active with no session or closure overlap",
+      "start_at": "rehearsal_date day and start_time",
+      "end_at": "rehearsal_date day and end_time"
+    },
+    "transforms": {
+      "class_ref": "Pair-specific alias",
+      "space_ref": "Destination only",
+      "start_at": "UTC instant with validated source zone",
+      "end_at": "UTC instant with validated source zone"
+    },
+    "command": "Review only",
+    "limitations": "Review only. Revalidate through the destination calendar or assignment authority. No reservation, access, staffing or vehicle grant.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C212"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C213": {
+    "stage": "schema-verified",
+    "read": "Inspect lessons.id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "lesson_ref": "lessons.id (locator only, no release)"
+    },
+    "transforms": {
+      "lesson_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "An existing training vehicle and its transmission do not establish a fleet class. Require a reviewed class crosswalk.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C213"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C216": {
+    "stage": "pack-tested",
+    "read": "SELECT b.trip_id trip_ref,b.capacity seat_count,t.trip_date day,t.depart_time start_time,t.return_time end_time FROM buses b JOIN trips t ON t.id=b.trip_id WHERE b.id=? AND b.version=? AND b.status='active' AND t.status='locked' AND t.version=? AND b.is_demo=0 AND t.is_demo=0",
+    "predicate": "b.id=? AND b.version=? AND b.status='active' AND t.status='locked' AND t.version=? AND b.is_demo=0 AND t.is_demo=0",
+    "paths": {
+      "trip_ref": "b.trip_id trip_ref",
+      "seat_count": "b.capacity seat_count",
+      "start_at": "t.trip_date day and t.depart_time start_time",
+      "end_at": "t.trip_date day and t.return_time end_time"
+    },
+    "transforms": {
+      "trip_ref": "Pair-specific alias",
+      "seat_count": "Approved demand aggregate, no availability inference",
+      "start_at": "UTC instant with validated source zone",
+      "end_at": "UTC instant with validated source zone"
+    },
+    "command": "Review only",
+    "limitations": "Review only. Revalidate through the destination calendar or assignment authority. No reservation, access, staffing or vehicle grant.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C216"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C223": {
+    "stage": "pack-tested",
+    "read": "SELECT court_id court_ref,id booking_ref,booking_date day,start_time,end_time,start_min,end_min FROM bookings WHERE id=? AND version=? AND status='confirmed' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='confirmed' AND is_demo=0 plus active mapped space with no conflicting closure or session.",
+    "paths": {
+      "court_ref": "court_id court_ref",
+      "booking_ref": "id booking_ref",
+      "start_at": "booking_date day and start_time",
+      "end_at": "booking_date day and end_time"
+    },
+    "transforms": {
+      "court_ref": "Pair-specific alias",
+      "booking_ref": "Pair-specific alias",
+      "start_at": "UTC instant with validated source zone",
+      "end_at": "UTC instant with validated source zone"
+    },
+    "command": "Review only",
+    "limitations": "Review only. Revalidate through the destination calendar or assignment authority. No reservation, access, staffing or vehicle grant.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C223"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C224": {
+    "stage": "schema-verified",
+    "read": "Inspect starts.competition_id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "event_ref": "starts.competition_id (locator only, no release)"
+    },
+    "transforms": {
+      "event_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Individual golf entries do not establish checkpoint duties. Require a checkpoint and staffing interval on the competition.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C224"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C227": {
+    "stage": "schema-verified",
+    "read": "Inspect waves.id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "wave_ref": "waves.id (locator only, no release)"
+    },
+    "transforms": {
+      "wave_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Gun start alone cannot establish the staffing period. Capture a duty start and end separately.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C227"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C230": {
+    "stage": "schema-verified",
+    "read": "Inspect events.id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "event_ref": "events.id (locator only, no release)"
+    },
+    "transforms": {
+      "event_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Event dates do not specify a duty or shift times. Require a dated assignment request.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C230"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C236": {
+    "stage": "schema-verified",
+    "read": "Inspect actions.id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "action_ref": "actions.id (locator only, no release)"
+    },
+    "transforms": {
+      "action_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Committee due date cannot specify a volunteer shift or duration. Request an explicit schedule.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C236"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C237": {
+    "stage": "schema-verified",
+    "read": "Inspect duties.id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "duty_ref": "duties.id (locator only, no release)"
+    },
+    "transforms": {
+      "duty_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A scheduled date and duration lack a start time. Confirm a time before proposing a shift.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C237"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C333": {
+    "stage": "pack-tested",
+    "read": "SELECT booking_date day,start_time,end_time,duration_minutes FROM bookings WHERE id=? AND version=? AND status='confirmed' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='confirmed' AND is_demo=0 plus active mapped space with no conflicting closure or session.",
+    "paths": {
+      "space_ref": "Local spaces.id, active with no session or closure overlap",
+      "start_at": "booking_date day and start_time",
+      "end_at": "booking_date day and end_time"
+    },
+    "transforms": {
+      "space_ref": "Destination only",
+      "start_at": "UTC instant with validated source zone",
+      "end_at": "UTC instant with validated source zone"
+    },
+    "command": "Review only",
+    "limitations": "Review only. Revalidate through the destination calendar or assignment authority. No reservation, access, staffing or vehicle grant.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C333"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C339": {
+    "stage": "pack-tested",
+    "read": "SELECT id departure_ref,departure_date day,start_time,end_time FROM departures WHERE id=? AND version=? AND status='scheduled' AND is_demo=0",
+    "predicate": "id=? AND version=? AND status='scheduled' AND is_demo=0",
+    "paths": {
+      "departure_ref": "id departure_ref",
+      "role_ref": "Local skills.id, active role",
+      "start_at": "departure_date day and start_time",
+      "end_at": "departure_date day and end_time"
+    },
+    "transforms": {
+      "departure_ref": "Pair-specific alias",
+      "role_ref": "Destination only",
+      "start_at": "UTC instant with validated source zone",
+      "end_at": "UTC instant with validated source zone"
+    },
+    "command": "Review only",
+    "limitations": "Review only. Revalidate through the destination calendar or assignment authority. No reservation, access, staffing or vehicle grant.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C339"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C383": {
+    "stage": "schema-verified",
+    "read": "Inspect stops.van_id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "route_ref": "stops.van_id (locator only, no release)"
+    },
+    "transforms": {
+      "route_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "An individual stop identifies a van and arrival, not the route or vehicle occupancy window. Require a confirmed run.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C383"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C388": {
+    "stage": "schema-verified",
+    "read": "Inspect time_entries.minutes (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "duration_min": "time_entries.minutes (locator only, no release)"
+    },
+    "transforms": {
+      "duration_min": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "The workforce field list has no approved day or window. Require a dated time release and explicit job mapping.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C388"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C389": {
+    "stage": "schema-verified",
+    "read": "Inspect times.actual_minutes (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "duration_min": "times.actual_minutes (locator only, no release)"
+    },
+    "transforms": {
+      "duration_min": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A workforce release needs an authorised day or window. Keep actual, billable and paid time separate.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C389"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C402": {
+    "stage": "schema-verified",
+    "read": "Inspect entries.duration_minutes (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "duration_min": "entries.duration_minutes (locator only, no release)"
+    },
+    "transforms": {
+      "duration_min": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "The workforce contract omits the approved work date. Require the latest signed revision and a mapped job.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C402"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C405": {
+    "stage": "schema-verified",
+    "read": "Inspect rounds.id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "round_ref": "rounds.id (locator only, no release)"
+    },
+    "transforms": {
+      "round_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A round duration cannot establish its start within the session. Capture the actual duty interval.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C405"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C406": {
+    "stage": "schema-verified",
+    "read": "Inspect competitions.comp_date (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "start_at": "competitions.comp_date (locator only, no release)"
+    },
+    "transforms": {
+      "start_at": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "A golf competition date cannot reserve a clubhouse. Require an approved clubhouse slot.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C406"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C409": {
+    "stage": "schema-verified",
+    "read": "Inspect routes.section_id (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "section_ref": "routes.section_id (locator only, no release)"
+    },
+    "transforms": {
+      "section_ref": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "Set and strip dates are not reset duty times. Require a separately scheduled reset interval.",
+    "grants": [
+      "propose",
+      "review",
+      "standard"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C409"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  },
+  "C416": {
+    "stage": "schema-verified",
+    "read": "Inspect responses.new_rsvp (locator only, no release)",
+    "predicate": "Refused before source release on an installed pair.",
+    "paths": {
+      "guest_count": "responses.new_rsvp (locator only, no release)"
+    },
+    "transforms": {
+      "guest_count": "No release"
+    },
+    "command": "Unavailable",
+    "limitations": "An individual response cannot certify the final total. Require a released versioned event aggregate with small-group suppression.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SessionEvidenceTest::testSession#C416"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/SessionEvidence.php",
+      "scripts/connections/session-report.py",
+      "formlogic/backend/tests/Integration/SessionEvidenceTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/tests/Integration/SyntheticGuestRows.php"
+    ]
+  }
+}

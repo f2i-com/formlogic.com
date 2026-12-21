@@ -1,0 +1,374 @@
+{
+  "C035": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Latest completed clean per active array",
+    "predicate": "Exact active site and customer, single-site assessed lead, matching site and customer on completed visit, active array and cleaned section",
+    "paths": {
+      "site_ref": "sites.id",
+      "array_ref": "arrays.id",
+      "service_date": "MAX(visits.completed_date)"
+    },
+    "transforms": "Use the latest cleaned date per array only if it equals arrays.last_cleaned_date. Keep calendar dates local.",
+    "command": "Read-only lookup",
+    "destination": "Assessed FL-127 site",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "Skipped and access-delayed sections do not advance a clean",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Only evidence from completed site visits. No proof of safety, cleaning instruction or equipment approval."
+  },
+  "C041": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Current issued drawings for a mapped project",
+    "predicate": "Exact project_code, active non-demo projects, active drawing, current revision, matching live issued transmittal item and revision snapshot",
+    "paths": {
+      "drawing_ref": "drawings.id",
+      "revision_ref": "revisions.id",
+      "project_ref": "projects.id",
+      "issued_at": "MAX(issues.issued_at)"
+    },
+    "transforms": "Apply current revision and transmittal checks, return scoped references and UTC issue instant for each current drawing.",
+    "command": "Read-only lookup",
+    "destination": "Active FL-021 project",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "Drawing with a different current revision and a cancelled issue are both excluded",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Project-level only. No room key exists in FL-022. No drawing files, client information or alteration of an issued sheet list."
+  },
+  "C071": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Pool vehicle identity",
+    "predicate": "Active visible vehicle at settings.default_depot, active target vehicle with unique external_ref_id identical to vehicle_code including zero padding",
+    "paths": {
+      "vehicle_ref": "vehicles.id"
+    },
+    "transforms": "Use a pair-scoped opaque reference for the vehicle. Restrict codes to VEH- followed by digits.",
+    "command": "Read-only lookup",
+    "destination": "Active FL-042 tyre vehicle",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "Reject a leading-zero mismatch and duplicate destination references. Ignore free text.",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "No availability claim. Make and model codes absent in FL-239. Never parse the vehicle name, transmit plates or grant access to a key."
+  },
+  "C151": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Water meter identity with zone",
+    "predicate": "Active source meter and zone, exact meter code on an active water utility meter, kL destination unit",
+    "paths": {
+      "meter_ref": "meters.id",
+      "zone_ref": "meters.zone_id",
+      "unit": "meters.current_reading_l[L]"
+    },
+    "transforms": "Report the source storage unit L. No measurement is shared or converted.",
+    "command": "Read-only lookup",
+    "destination": "Active FL-128 water meter",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "Reject a target reclassified as electricity",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "No billing, usage or automatic baseline reset. Explicitly map the same physical water meter."
+  },
+  "C174": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Single reclaimed furniture item",
+    "predicate": "Active salvage site, one unique piece, furniture category, current held or available status, exact tag and product code, open non-internal option and active room",
+    "paths": {
+      "item_ref": "items.id",
+      "condition_code": "items.condition_grade",
+      "available_flag": "items.status+holds+collections"
+    },
+    "transforms": "Read only the declared condition vocabulary and availability flag. Refuse availability when the item has an active hold or collection.",
+    "command": "Read-only lookup",
+    "destination": "Open FL-228 furniture product",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "Active hold blocks availability even if cached status still says available",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Dimensions are separate raw measurements without a shared dimensions vocabulary. No reservation, transfer, pricing or delivery command."
+  },
+  "C187": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Stable assignment confirmed by a current recorded move",
+    "predicate": "Active horse and owner, one active agreement, one latest non-voided move to the current stall, exact horse code",
+    "paths": {
+      "horse_ref": "horses.id",
+      "stable_ref": "agreements.current_stall_id"
+    },
+    "transforms": "Return pair-scoped horse and stall references. Exclude ambiguous same-day moves.",
+    "command": "Read-only lookup",
+    "destination": "Active FL-133 horse",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "A voided move can no longer support the reference",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "Move dates lack time and zone. Omit effective_at. Do not offer a horse for lessons or change rider eligibility."
+  },
+  "C210": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Sample loan due date",
+    "predicate": "Active or partially returned sample loan and collection, exact sample and garment code, active garment and client",
+    "paths": {
+      "sample_ref": "loans.sample_id",
+      "loan_ref": "loans.id",
+      "due_date": "loans.agreed_return_date"
+    },
+    "transforms": "Keep due date as a calendar date and scope both opaque references to this link.",
+    "command": "Read-only lookup",
+    "destination": "Active FL-156 garment",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "Keep partially returned samples visible. Exclude returned loans.",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "No extension, accessory release, client or stylist details. A due date cannot establish that every accessory was returned."
+  },
+  "C259": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "read": "Selected or approved take on the current line revision",
+    "predicate": "Exact code, visible logged studio take on an active project and tracking track. Current source line and take numbers must agree on revision, with explicit selection or matching approval.",
+    "paths": {
+      "script_ref": "takes.script_id",
+      "line_ref": "takes.line_id",
+      "take_ref": "takes.id",
+      "revision_ref": "takes.line_id+line_revision_no"
+    },
+    "transforms": "Bind the revision reference to both the line and its revision. Scope all tokens to the connection revision.",
+    "command": "Read-only lookup",
+    "destination": "Visible FL-210 studio take",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "A new line revision invalidates the old take",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "No script text, file URL, owner data or audio. A selection never approves a studio mix."
+  },
+  "C269": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "2.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Open visible import errors for a current test outcome",
+    "predicate": "Exact import and local scenario codes, non-internal import, recorded latest outcome on same active build, matching run result and test sequence",
+    "paths": {
+      "import_ref": "imports.id",
+      "error_count": "COUNT(issues.id)"
+    },
+    "transforms": "Count open errors. Exclude warnings, internal issues and non-visible rows. The local scenario code remains a choosing key.",
+    "command": "Read-only lookup",
+    "destination": "Current FL-216 outcome on this build",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "Verify visible positive and zero counts and reject another build sequence",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "The import has no scenario reference. Omit scenario_ref. A visible count cannot certify a passing test, approve a build or authorise export."
+  },
+  "C342": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Active verified listings for a mapped supplier",
+    "predicate": "Exact active operator and supplier code, verified active listings with no outstanding information update flag",
+    "paths": {
+      "operator_ref": "operators.id",
+      "listing_ref": "listings.id"
+    },
+    "transforms": "Opaque operator and listing references only.",
+    "command": "Read-only lookup",
+    "destination": "Active FL-064 travel supplier",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "A listing needing an information update is hidden",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "No reservation, confirmation, contacts, agency costs, commission or margin."
+  },
+  "C432": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "Recorded hosting service renewal date",
+    "predicate": "Active clients mapped by exact code, active service and provider with provider_renewal_date",
+    "paths": {
+      "client_ref": "clients.id",
+      "service_ref": "services.id",
+      "renewal_date": "services.provider_renewal_date"
+    },
+    "transforms": "Keep renewal as a local calendar date. Re-read the provider date on each lookup.",
+    "command": "Read-only lookup",
+    "destination": "Active FL-211 client",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "Hide the renewal if the provider becomes inactive",
+      "testLookupLifecycle scope, version, digest, read-only inspection and revocation"
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "formlogic/backend/tests/Integration/AuthorityLookupTest.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.test.tsx"
+    ],
+    "limitations": "No contact details, prices, approval, renewal or payment operation."
+  },
+  "C435": {
+    "stage": "schema-verified",
+    "owner": "Release and import owners",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "2.0.0"
+    },
+    "read": "Schema review. No approved validation schema available.",
+    "predicate": "An issued UAT approval covers a build. Its decision manifest contains result totals and exceptions, but neither an approved schema nor its revision.",
+    "paths": {
+      "scenario_ref": "scenarios.id",
+      "schema_ref": "Missing. scenarios.acceptance_criteria_ref is editable optional text.",
+      "revision_ref": "Missing. scenarios.version cannot prove an approved schema revision."
+    },
+    "transforms": "Never treat a mutable criteria link or successful build as approval of an import schema.",
+    "command": "Unsupported. No live mapping.",
+    "destination": "FL-217 mappings need a verified validation schema identifier and revision.",
+    "grants": [
+      "lookup"
+    ],
+    "tests": [
+      "UnmappedConnectionTest::testC435UatApprovalDoesNotAuthoriseAnImportSchema",
+      "Installed denial only. No grant."
+    ],
+    "evidence": [
+      "docs/connections/authority.md",
+      "docs/connections/schemas/FL-216.json",
+      "docs/connections/schemas/FL-217.json",
+      "formlogic/backend/tests/Integration/UnmappedConnectionTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php"
+    ],
+    "limitations": "Add a versioned schema approval record linked to the exact scenario, schema and revision before enabling this lookup."
+  }
+}

@@ -129,6 +129,15 @@ class HostedAppService
         return $db;
     }
 
+    public function packStorageExists(string $appId): bool
+    {
+        $file = self::databasePath($appId, $this->storagePath);
+        foreach ([$file, $file . '-wal', $file . '-shm'] as $path) {
+            if (file_exists($path) || is_link($path)) return true;
+        }
+        return false;
+    }
+
     /** Remove a newly created deployment during a failed pack installation. */
     public function remove(string $appId): void
     {

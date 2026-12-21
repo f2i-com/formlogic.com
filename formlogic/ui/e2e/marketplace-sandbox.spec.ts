@@ -1,0 +1,82 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+test.use({ serviceWorkers: 'block', reducedMotion: 'reduce' });
+
+const slug = 'fl-112-quarry-weighbridge-dockets';
+const pack = {
+  ...JSON.parse(readFileSync(new URL('../src/data/starter-catalog.json', import.meta.url), 'utf8'))[0],
+  slug, id: 'softn-pack-' + slug, itemType: 'softn_app', bundledSoftnPack: true, demoEnabled: true,
+  name: 'Quarry weighbridge and customer dockets for the NSW sample quarry',
+  description: 'Verify active and voided dockets.', tags: ['quarry'], appCount: 2, formCount: 1,
+  sourceVisibility: 'open', installation: { runtime: 'php', modes: ['bundle', 'softn_only', 'link_forms'], revision: 'v1' },
+};
+
+for (const width of [360, 390, 768, 1440]) {
+  test(`Sample task and slow sandbox reset at ${width}px`, async ({ page }, testInfo) => {
+    const theme = width === 390 || width === 1440 ? 'dark' : 'light';
+    await page.setViewportSize({ width, height: 870 });
+    await page.addInitScript(value => localStorage.setItem('formlogic-ui-storage', JSON.stringify({ state: { theme: value }, version: 0 })), theme);
+    let starts = 0;
+    let resets = 0;
+    let proceed!: () => void;
+    const paused = new Promise<void>(resolve => { proceed = resolve; });
+    const demo = '/packs/catalog/' + slug + '/demo';
+    await page.route('**/api/**', async route => {
+      const path = new URL(route.request().url()).pathname.replace(/^.*\/api/, '');
+      if (path === '/auth/me') return route.fulfill({ status: 401, json: { message: 'Sign in' } });
+      if (path === '/packs/catalog/' + slug) return route.fulfill({ json: { pack } });
+      if (path === demo + '/session') {
+        const token = 'fixture-' + ++starts;
+        await paused;
+        return route.fulfill({ json: {
+          slug, token, expiresAt: new Date(Date.now() + 1_800_000).toISOString(), seedStatus: 'ready',
+          renderMode: 'sandbox_web', hasBackend: true, backendRuntime: 'php',
+          framePath: '/api' + demo + '/frame/' + token + '/',
+        } });
+      }
+      if (path === demo + '/reset') {
+        resets++;
+        return route.fulfill({ status: 410, json: { message: 'Expired' } });
+      }
+      if (path.startsWith(demo + '/frame/')) {
+        return route.fulfill({ contentType: 'text/html', body: '<main style="height:1200px">Sample only · 100 t<button style="display:block;margin-top:900px">Review</button></main>' });
+      }
+      return route.fulfill({ json: { apps: [], forms: [], ratings: [], notices: [], installations: [], packs: [] } });
+    });
+    await page.goto('/packs/' + slug);
+    const sandbox = page.getByRole('region', { name: 'Interactive live sandbox' });
+    const launch = sandbox.getByRole('button', { name: 'Launch Live Sandbox' });
+    await expect(launch).toBeVisible();
+    expect(starts).toBe(0);
+    await expect(sandbox.locator('iframe')).toHaveCount(0);
+    await launch.focus();
+    await page.keyboard.press('Enter');
+    await expect(sandbox.getByRole('button', { name: 'Starting Sandbox…' })).toBeDisabled();
+    proceed();
+    const reset = sandbox.getByRole('button', { name: 'Reset sandbox' });
+    await expect(reset).toBeFocused();
+    const task = sandbox.getByRole('button', { name: /Try a task/ });
+    await task.focus();
+    await page.keyboard.press('Space');
+    await expect(sandbox.getByRole('status')).toContainText('100 t active');
+    await expect(sandbox.getByRole('link', { name: 'Install your own copy' })).toHaveAttribute('href', '#install-app');
+    await expect(page.locator('#install-app')).toHaveCount(1);
+    await expect(sandbox.frameLocator('iframe').getByText('Sample only', { exact: false })).toBeVisible();
+    await expect.poll(() => sandbox.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    await sandbox.scrollIntoViewIfNeeded();
+    await sandbox.screenshot({ path: testInfo.outputPath(`sandbox-${width}.png`) });
+    await sandbox.getByRole('button', { name: 'Dismiss task' }).press('Enter');
+    await expect(reset).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(sandbox.locator('iframe')).toHaveAttribute('src', /fixture-2/);
+    await expect(reset).toBeEnabled();
+    expect([starts, resets]).toEqual([2, 1]);
+    const inner = sandbox.frameLocator('iframe').getByRole('button', { name: 'Review' });
+    await inner.focus();
+    await expect(inner).toBeFocused();
+    await expect.poll(() => inner.evaluate(el => el.ownerDocument.defaultView!.scrollY)).toBeGreaterThan(0);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await expect.poll(() => sandbox.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+  });
+}

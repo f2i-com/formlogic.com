@@ -1,116 +1,133 @@
 import { api, type MarketplaceDemoSession } from './api';
+import { currentSessionGeneration, currentSessionOwner, subscribeSessionGeneration } from './sessionGeneration';
 
-const SESSION_STORAGE_PREFIX = 'fl-demo-sbx:v1:';
-const SESSION_VERIFY_TTL_MS = 5 * 60_000;
-const inFlightLaunches = new Map<string, Promise<MarketplaceDemoSession | null>>();
+const PREFIX = 'fl-demo-sbx:v2:';
+const VERIFY_AFTER = 5 * 60_000;
 
-type StoredSandboxSession = MarketplaceDemoSession & { verifiedAt?: number };
+type StoredSession = MarketplaceDemoSession & { verifiedAt?: number };
+type Operation = 'start' | 'reset' | 'replace';
+type ErrorResponse = { status?: number; code?: string; retryAfter?: number; transportFailure?: boolean };
+export type SandboxIssue = {
+  kind: 'disabled' | 'unavailable' | 'capacity' | 'rate' | 'offline' | 'setup' | 'partial' | 'configuration';
+  message: string;
+  retryAfter?: number;
+};
+type Result = { session: StoredSession; issue?: never } | { issue: SandboxIssue; session?: never };
+const launches = new Map<string, Promise<Result>>();
+const memory = new Map<string, StoredSession>();
+const storageKey = (slug: string) => PREFIX + encodeURIComponent(currentSessionOwner() ?? '') + ':' + slug;
 
-export function readStoredSandboxSession(packSlug: string): StoredSandboxSession | null {
+// A token belongs to one tab and auth context. Never reuse it across logout or an account switch.
+subscribeSessionGeneration(() => {
+  launches.clear();
+  memory.clear();
   try {
-    const raw = window.sessionStorage.getItem(SESSION_STORAGE_PREFIX + packSlug);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as StoredSandboxSession;
-    if (!parsed || typeof parsed.token !== 'string' || typeof parsed.framePath !== 'string' || parsed.slug !== packSlug) {
-      return null;
+    for (let i = window.sessionStorage.length - 1; i >= 0; --i) {
+      const key = window.sessionStorage.key(i);
+      if (key?.startsWith(PREFIX)) window.sessionStorage.removeItem(key);
     }
-    const exp = Date.parse(parsed.expiresAt);
-    if (!Number.isFinite(exp) || exp < Date.now() + 60_000) {
-      window.sessionStorage.removeItem(SESSION_STORAGE_PREFIX + packSlug);
-      return null;
-    }
-    return parsed;
-  } catch {
-    return null;
-  }
+  } catch { /* Private browsing may block storage entirely. */ }
+});
+
+function validSession(slug: string, session: StoredSession | null): session is StoredSession {
+  return !!session && session.slug === slug && typeof session.token === 'string'
+    && /^[a-zA-Z0-9_-]+$/.test(session.token)
+    && session.framePath === `/api/packs/catalog/${encodeURIComponent(slug)}/demo/frame/${session.token}/`
+    && Date.parse(session.expiresAt) > Date.now();
 }
 
-export function writeStoredSandboxSession(packSlug: string, session: MarketplaceDemoSession | null): void {
+export function readStoredSandboxSession(slug: string): StoredSession | null {
+  let session = memory.get(slug) ?? null;
+  if (!session) {
+    try {
+      const value = window.sessionStorage.getItem(storageKey(slug));
+      if (value) session = JSON.parse(value) as StoredSession;
+    } catch { /* The in-memory session still works without storage. */ }
+  }
+  if (validSession(slug, session)) return session;
+  if (session) writeStoredSandboxSession(slug, null);
+  return null;
+}
+
+export function writeStoredSandboxSession(slug: string, session: StoredSession | null): void {
+  const stored = validSession(slug, session) ? { ...session, verifiedAt: session.verifiedAt ?? Date.now() } : null;
+  if (stored) memory.set(slug, stored);
+  else memory.delete(slug);
   try {
-    if (!session) {
-      window.sessionStorage.removeItem(SESSION_STORAGE_PREFIX + packSlug);
-    } else {
-      const stored: StoredSandboxSession = { ...session, verifiedAt: Date.now() };
-      window.sessionStorage.setItem(SESSION_STORAGE_PREFIX + packSlug, JSON.stringify(stored));
-    }
-  } catch {
-    // Ignore storage quota or private-mode errors
-  }
+    if (stored) window.sessionStorage.setItem(storageKey(slug), JSON.stringify(stored));
+    else window.sessionStorage.removeItem(storageKey(slug));
+  } catch { /* Fall back to tab memory. */ }
 }
 
-/**
- * Reuse an active visitor sandbox session for `packSlug` (reusing freshly verified tokens
- * immediately in 0ms, or probing older tokens against the server) or start a fresh isolated
- * ephemeral SQLite sandbox. Shared by BOTH the SoftN App iframe and the real FormLogic Form App
- * so edits made in either app appear live in the other.
- */
-export async function ensureSandboxSession(packSlug: string, forceNew = false): Promise<MarketplaceDemoSession | null> {
-  if (!packSlug) return null;
-  if (!forceNew) {
-    const cached = readStoredSandboxSession(packSlug);
-    if (
-      cached &&
-      cached.hasBackend &&
-      typeof cached.verifiedAt === 'number' &&
-      Date.now() - cached.verifiedAt < SESSION_VERIFY_TTL_MS
-    ) {
-      return cached;
-    }
-    const existingFlight = inFlightLaunches.get(packSlug);
-    if (existingFlight) return existingFlight;
+export function sandboxIssue(error: ErrorResponse = {}): SandboxIssue {
+  // Only display local copy for known classes. Never echo a worker message, response or token.
+  if (error.transportFailure || !error.status) return { kind: 'offline', message: 'Could not reach the demo server. Check your connection and try again.' };
+  if (error.code === 'demo_disabled') return { kind: 'disabled', message: 'The publisher has turned off this demo.' };
+  if (error.code === 'demo_configuration') return { kind: 'configuration', message: 'The publisher needs to check the sample setup before this demo can run.' };
+  if (error.code === 'demo_partial') return { kind: 'partial', message: 'The sample data was incomplete. Try preparing a fresh copy.' };
+  if (error.code === 'demo_setup_failed') return { kind: 'setup', message: 'The sample workspace could not be prepared. Try again.' };
+  if (error.status === 429) {
+    const capacity = error.code === 'demo_capacity';
+    return {
+      kind: capacity ? 'capacity' : 'rate',
+      message: capacity ? 'All demo slots are busy. Try again shortly.' : 'Too many demo requests. Wait a moment before trying again.',
+      retryAfter: Number.isFinite(error.retryAfter) ? Math.min(3600, Math.max(1, error.retryAfter!)) : 15,
+    };
   }
-
-  let promise: Promise<MarketplaceDemoSession | null> | null = null;
-  promise = (async (): Promise<MarketplaceDemoSession | null> => {
-    try {
-      if (!forceNew) {
-        const cached = readStoredSandboxSession(packSlug);
-        if (cached && cached.hasBackend) {
-          const probe = await api.getMarketplaceDemoTables(packSlug, cached.token);
-          if (!probe.error && probe.data) {
-            writeStoredSandboxSession(packSlug, cached);
-            return cached;
-          }
-          writeStoredSandboxSession(packSlug, null);
-        }
-      }
-      const res = await api.startMarketplaceDemo(packSlug);
-      if (res.error || !res.data) {
-        return null;
-      }
-      writeStoredSandboxSession(packSlug, res.data);
-      return res.data;
-    } catch {
-      return null;
-    } finally {
-      if (inFlightLaunches.get(packSlug) === promise) {
-        inFlightLaunches.delete(packSlug);
-      }
-    }
-  })();
-
-  inFlightLaunches.set(packSlug, promise);
-  return promise;
+  return { kind: 'unavailable', message: 'This preview is unavailable. Check the listing or try again later.' };
 }
 
-/** Reset the shared visitor sandbox SQLite database cleanly for both the SoftN App and Form App. */
-export async function resetSandboxSession(packSlug: string): Promise<MarketplaceDemoSession | null> {
-  if (!packSlug) return null;
-  const cached = readStoredSandboxSession(packSlug);
-  if (cached) {
-    try {
-      const res = await api.resetMarketplaceDemo(packSlug, cached.token);
-      if (!res.error && res.data?.reset) {
-        const updated: MarketplaceDemoSession = {
-          ...cached,
-          expiresAt: res.data.expiresAt || cached.expiresAt,
-        };
-        writeStoredSandboxSession(packSlug, updated);
-        return updated;
-      }
-    } catch {
-      // Fall through to starting a fresh session
+async function requestSession(slug: string, operation: Operation): Promise<Result> {
+  const cached = operation === 'replace' ? null : readStoredSandboxSession(slug);
+  if (cached && operation === 'reset') {
+    const response = await api.resetMarketplaceDemo(slug, cached.token);
+    if (!response.error && response.data?.reset) {
+      const next = { ...cached, expiresAt: response.data.expiresAt, verifiedAt: Date.now() };
+      if (validSession(slug, next)) return { session: next };
     }
+    if (response.transportFailure || [401, 403, 404, 429].includes(response.status ?? 0)) {
+      return { issue: sandboxIssue(response) };
+    }
+    // This is the sole owner of reset recovery. An expired or failed reset gets at most one replacement.
+  } else if (cached) {
+    if (!cached.hasBackend || (cached.verifiedAt && Date.now() - cached.verifiedAt < VERIFY_AFTER)) return { session: cached };
+    const probe = await api.getMarketplaceDemoTables(slug, cached.token);
+    if (!probe.error && probe.data && validSession(slug, cached)) return { session: { ...cached, verifiedAt: Date.now() } };
+    if (probe.error && ![403, 404, 410].includes(probe.status ?? 0)) return { issue: sandboxIssue(probe) };
   }
-  return ensureSandboxSession(packSlug, true);
+  const response = await api.startMarketplaceDemo(slug);
+  if (response.error) return { issue: sandboxIssue(response) };
+  if (!response.data || !validSession(slug, response.data)) return { issue: sandboxIssue({ status: 500 }) };
+  return { session: response.data };
+}
+
+/** The iframe and its companion form share one in-flight operation and isolated database. */
+export function sandboxSession(slug: string, operation: Operation = 'start'): Promise<Result> {
+  if (!slug) return Promise.resolve({ issue: sandboxIssue({ status: 404 }) });
+  const pending = launches.get(slug);
+  if (pending) return pending;
+  const generation = currentSessionGeneration();
+  const launch = requestSession(slug, operation)
+    .catch((): Result => ({ issue: sandboxIssue() }))
+    .then((result): Result => {
+      if (currentSessionGeneration() !== generation || launches.get(slug) !== launch) {
+        return { issue: sandboxIssue({ status: 403 }) };
+      }
+      if (result.session) writeStoredSandboxSession(slug, result.session);
+      else if (operation !== 'start') writeStoredSandboxSession(slug, null);
+      return result;
+    })
+    .finally(() => {
+      if (launches.get(slug) === launch) launches.delete(slug);
+    });
+  launches.set(slug, launch);
+  return launch;
+}
+
+// Form-runtime compatibility. Frame callers use the discriminated result above.
+export async function ensureSandboxSession(slug: string, forceNew = false): Promise<MarketplaceDemoSession | null> {
+  return (await sandboxSession(slug, forceNew ? 'replace' : 'start')).session ?? null;
+}
+export async function resetSandboxSession(slug: string): Promise<MarketplaceDemoSession | null> {
+  return (await sandboxSession(slug, 'reset')).session ?? null;
 }

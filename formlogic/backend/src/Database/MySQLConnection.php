@@ -12,7 +12,7 @@ class MySQLConnection
     /** Where the stamp is kept. See ensureSchemaCurrent(). */
     public const SCHEMA_STAMP_KEY = 'schema_stamp';
     /** md5 of this file with this value blanked. SchemaStampTest says what it should be. */
-    public const SCHEMA_STAMP = '74e77ae8add32f38f590c54297f8877d';
+    public const SCHEMA_STAMP = '610235de49918b7982bc1cb1a72d5e71';
 
     private static ?PDO $instance = null;
     private array $config;
@@ -147,6 +147,8 @@ class MySQLConnection
     public function initializeSchema(): void
     {
         $pdo = $this->getConnection();
+
+        WorkspaceSchema::ensure($pdo);
 
         // Users table
         $pdo->exec("
@@ -1851,6 +1853,8 @@ class MySQLConnection
     {
         $pdo = $this->getConnection();
 
+
+        WorkspaceSchema::ensure($pdo);
 
         // MKT: the marketplace catalog carries Application Package v2 aggregates alongside Pack
         // v1. A version row DECLARES what its pack_data is rather than the reader guessing from

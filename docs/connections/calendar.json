@@ -1,0 +1,341 @@
+{
+  "C028": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "FL-014 active site and next scheduled routine visit against FL-246 account and agreement",
+    "predicate": "Unique site external reference equals the agreement code. No earlier or same-day scheduled visit. Today and the next appointment fall inside the agreement.",
+    "paths": {
+      "site_ref": "sites.id via scoped alias",
+      "service_code": "visits.visit_type",
+      "next_date": "visits.scheduled_date"
+    },
+    "transforms": "Use the site date. Never infer a visit from default follow-up intervals. Only routine service code allowed.",
+    "command": "Receiver opens the scoped lookup. No guest writes or stored business payload.",
+    "destination": "FL-246 agreements context",
+    "grants": [
+      "read",
+      "lookup"
+    ],
+    "tests": [
+      "RouteCardsTest::testRenewalReadsTheNextScheduledServiceOnly",
+      "Both guests installed, owner-only preview and activation, stale preview denied, destination-only lookup with writes disabled, mapping digest without a response cache"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/RouteCards.php",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/ConnectionScope.php",
+      "formlogic/backend/tests/Integration/RouteCardsTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/backend/src/Services/Workspace/CalendarLookup.php",
+      "formlogic/backend/src/Services/Workspace/AuthorityLookup.php",
+      "formlogic/backend/src/Services/Workspace/OperationalLookup.php",
+      "docs/connections/calendar.md"
+    ],
+    "limitations": "Requires local release review. Owner opt-in per exact mapping only."
+  },
+  "C078": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "FL-046 installation, completed request and accessory catalogue against FL-247 delivered line",
+    "predicate": "Non-substituted completed handover, exact unique fitted serial, SKU and current warranty expiry, one delivered unit without returns or replacements",
+    "paths": {
+      "component_ref": "installations.id via scoped alias",
+      "installed_date": "UTC calendar date of installations.fitted_at"
+    },
+    "transforms": "Use native UTC fitting date. Never expose serial numbers or infer warranty_ref from a compliance certificate.",
+    "command": "Receiver opens the scoped lookup. No guest writes or stored business payload.",
+    "destination": "FL-247 items context",
+    "grants": [
+      "read",
+      "lookup"
+    ],
+    "tests": [
+      "RouteCardsTest::testFittedSerialNeverLeaksOrMatchesByName",
+      "Both guests installed, owner-only preview and activation, stale preview denied, destination-only lookup with writes disabled, mapping digest without a response cache"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/RouteCards.php",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/ConnectionScope.php",
+      "formlogic/backend/tests/Integration/RouteCardsTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/backend/src/Services/Workspace/CalendarLookup.php",
+      "formlogic/backend/src/Services/Workspace/AuthorityLookup.php",
+      "formlogic/backend/src/Services/Workspace/OperationalLookup.php",
+      "docs/connections/calendar.md"
+    ],
+    "limitations": "Requires local release review. Owner opt-in per exact mapping only."
+  },
+  "C098": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "FL-063 confirmed booking and scheduled departure against FL-064 selected itinerary",
+    "predicate": "Unsplit confirmation on an active tour. Departure and guest count valid. Exact supplier reference, date and time on the confirmed activity.",
+    "paths": {
+      "booking_ref": "bookings.id via scoped alias",
+      "departure_ref": "departures.id via scoped alias",
+      "start_at": "departures.departure_date + departures.start_time",
+      "status": "bookings.status"
+    },
+    "transforms": "Check both booking boundaries with the selected IANA zone. Expose start only. Exclude travellers, prices, operator and end time.",
+    "command": "Receiver opens the scoped lookup. No guest writes or stored business payload.",
+    "destination": "FL-064 services context",
+    "grants": [
+      "read",
+      "lookup"
+    ],
+    "tests": [
+      "RouteCardsTest::testConfirmedTourRequiresTheSelectedItinerary",
+      "Both guests installed, owner-only preview and activation, stale preview denied, destination-only lookup with writes disabled, mapping digest without a response cache"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/RouteCards.php",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/ConnectionScope.php",
+      "formlogic/backend/tests/Integration/RouteCardsTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/backend/src/Services/Workspace/CalendarLookup.php",
+      "formlogic/backend/src/Services/Workspace/AuthorityLookup.php",
+      "formlogic/backend/src/Services/Workspace/OperationalLookup.php",
+      "docs/connections/calendar.md"
+    ],
+    "limitations": "Requires local release review. Owner opt-in per exact mapping only."
+  },
+  "C101": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "FL-066 open departure from an active vessel against FL-064 selected cruise service",
+    "predicate": "Exact supplier reference, day, departure time and current selected trip. Active vessel, open sailing, clear weather status and valid capacity.",
+    "paths": {
+      "sailing_ref": "sailings.id via scoped alias",
+      "departure_at": "sailings.sailing_date + sailings.departure_time",
+      "arrival_at": "sailings.sailing_date + sailings.return_time",
+      "status": "sailings.status"
+    },
+    "transforms": "Verified same-day return to the marina only. Validate both local boundaries. Never assert safety, capacity or boarding authority.",
+    "command": "Receiver opens the scoped lookup. No guest writes or stored business payload.",
+    "destination": "FL-064 services context",
+    "grants": [
+      "read",
+      "lookup"
+    ],
+    "tests": [
+      "RouteCardsTest::testHeldSailingBecomesUnavailable",
+      "Both guests installed, owner-only preview and activation, stale preview denied, destination-only lookup with writes disabled, mapping digest without a response cache"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/RouteCards.php",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/ConnectionScope.php",
+      "formlogic/backend/tests/Integration/RouteCardsTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/backend/src/Services/Workspace/CalendarLookup.php",
+      "formlogic/backend/src/Services/Workspace/AuthorityLookup.php",
+      "formlogic/backend/src/Services/Workspace/OperationalLookup.php",
+      "docs/connections/calendar.md"
+    ],
+    "limitations": "Requires local release review. Owner opt-in per exact mapping only."
+  },
+  "C184": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "read": "FL-133 assigned lesson with active rider, horse and arena against FL-136 boarded horse",
+    "predicate": "Active owner and horse. Exact horse codes, no overlapping assignments or reallocation. Scheduled future lesson and verified clocks.",
+    "paths": {
+      "horse_ref": "horses.id via scoped alias",
+      "lesson_ref": "lessons.id via scoped alias",
+      "start_at": "lessons.lesson_date + lessons.start_time",
+      "end_at": "lessons.lesson_date + lessons.end_time"
+    },
+    "transforms": "Compare minute columns to local clocks and validate the zone. Exclude rider, instructor and owner identities.",
+    "command": "Receiver opens the scoped lookup. No guest writes or stored business payload.",
+    "destination": "FL-136 horses context",
+    "grants": [
+      "read",
+      "lookup"
+    ],
+    "tests": [
+      "RouteCardsTest::testOnlyAssignedHorseCommitment",
+      "Both guests installed, owner-only preview and activation, stale preview denied, destination-only lookup with writes disabled, mapping digest without a response cache"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/RouteCards.php",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/ConnectionScope.php",
+      "formlogic/backend/tests/Integration/RouteCardsTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/backend/src/Services/Workspace/CalendarLookup.php",
+      "formlogic/backend/src/Services/Workspace/AuthorityLookup.php",
+      "formlogic/backend/src/Services/Workspace/OperationalLookup.php",
+      "docs/connections/calendar.md"
+    ],
+    "limitations": "Requires local release review. Owner opt-in per exact mapping only."
+  },
+  "C202": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.1.1",
+      "destination": "1.0.0"
+    },
+    "read": "FL-151 completed session against FL-158 booked or completed styling chair rental block",
+    "predicate": "Exact chair code and date. Session wholly contained by the rental block. Active agreement and renter. Check zone against enabled phone settings.",
+    "paths": {
+      "chair_ref": "chairs.id via scoped alias",
+      "start_at": "sessions.service_date + sessions.started_time",
+      "end_at": "sessions.service_date + sessions.ended_time"
+    },
+    "transforms": "Completed use only. Validate actual duration and room clock. No customer, service name, worker or payment.",
+    "command": "Receiver opens the scoped lookup. No guest writes or stored business payload.",
+    "destination": "FL-158 blocks context",
+    "grants": [
+      "read",
+      "lookup"
+    ],
+    "tests": [
+      "RouteCardsTest::testChairUseMustFitTheRental",
+      "Both guests installed, owner-only preview and activation, stale preview denied, destination-only lookup with writes disabled, mapping digest without a response cache"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/RouteCards.php",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/ConnectionScope.php",
+      "formlogic/backend/tests/Integration/RouteCardsTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/backend/src/Services/Workspace/CalendarLookup.php",
+      "formlogic/backend/src/Services/Workspace/AuthorityLookup.php",
+      "formlogic/backend/src/Services/Workspace/OperationalLookup.php",
+      "docs/connections/calendar.md"
+    ],
+    "limitations": "Requires local release review. Owner opt-in per exact mapping only."
+  },
+  "C209": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.1"
+    },
+    "read": "FL-158 released chair block and FL-151 chair, appointment and open session conflicts",
+    "predicate": "Active styling chair and agreement. One released interval without competing blocks or active sessions. Exclude assigned and unassigned appointment conflicts. Explicit expiry at or before start.",
+    "paths": {
+      "chair_ref": "spaces.id via scoped alias",
+      "start_at": "blocks.block_date + blocks.start_time",
+      "end_at": "blocks.block_date + blocks.end_time",
+      "availability_code": "blocks.status"
+    },
+    "transforms": "Require released status, exact chair code and validated local times. This grants no booking or reservation.",
+    "command": "Receiver opens the scoped lookup. No guest writes or stored business payload.",
+    "destination": "FL-151 chairs context",
+    "grants": [
+      "read",
+      "lookup"
+    ],
+    "tests": [
+      "RouteCardsTest::testRebookingBlocksPreviousChairWindow",
+      "Both guests installed, owner-only preview and activation, stale preview denied, destination-only lookup with writes disabled, mapping digest without a response cache"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/RouteCards.php",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/ConnectionScope.php",
+      "formlogic/backend/tests/Integration/RouteCardsTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/backend/src/Services/Workspace/CalendarLookup.php",
+      "formlogic/backend/src/Services/Workspace/AuthorityLookup.php",
+      "formlogic/backend/src/Services/Workspace/OperationalLookup.php",
+      "docs/connections/calendar.md"
+    ],
+    "limitations": "Requires local release review. Owner opt-in per exact mapping only."
+  },
+  "C415": {
+    "stage": "pack-tested",
+    "owner": "Owner of both single-site installations",
+    "installed_pair": {
+      "source": "1.1.0",
+      "destination": "1.0.0"
+    },
+    "read": "FL-188 active room-specific closure against FL-195 conference dates and active room",
+    "predicate": "Exact room code and site. Future closure during conference dates. Lifted, archived and venue-wide closures excluded.",
+    "paths": {
+      "room_ref": "spaces.id via scoped alias",
+      "start_at": "closures.closure_date + closures.start_time",
+      "end_at": "closures.closure_date + closures.end_time"
+    },
+    "transforms": "Cross-check minute columns and calendar boundaries. Never expose cancellation reasons, guest names or door codes.",
+    "command": "Receiver opens the scoped lookup. No guest writes or stored business payload.",
+    "destination": "FL-195 rooms context",
+    "grants": [
+      "read",
+      "lookup"
+    ],
+    "tests": [
+      "RouteCardsTest::testOnlyMatchingRoomClosuresOnConferenceDates",
+      "Both guests installed, owner-only preview and activation, stale preview denied, destination-only lookup with writes disabled, mapping digest without a response cache"
+    ],
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/RouteCards.php",
+      "formlogic/backend/src/Services/Workspace/WorkspaceService.php",
+      "formlogic/backend/src/Services/Workspace/MiningContract.php",
+      "formlogic/backend/src/Services/Workspace/MiningAdapter.php",
+      "formlogic/backend/src/Services/Workspace/ConnectionScope.php",
+      "formlogic/backend/tests/Integration/RouteCardsTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php",
+      "formlogic/ui/src/components/apps/WorkspaceConnections.tsx",
+      "formlogic/ui/src/components/apps/workspaceModel.ts",
+      "formlogic/backend/src/Services/Workspace/CalendarLookup.php",
+      "formlogic/backend/src/Services/Workspace/AuthorityLookup.php",
+      "formlogic/backend/src/Services/Workspace/OperationalLookup.php",
+      "docs/connections/calendar.md"
+    ],
+    "limitations": "Requires local release review. Owner opt-in per exact mapping only."
+  }
+}

@@ -1,0 +1,806 @@
+{
+  "C066": {
+    "read": "Pending missed drop on a dispatched route with matching household, subscription, title, active round and delivery day.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "route_ref": "runs.round_id",
+      "miss_ref": "misses.id",
+      "delivery_date": "runs.run_date = misses.miss_date"
+    },
+    "transforms": {
+      "route_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "miss_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "delivery_date": "Validate calendar date without inventing a timestamp"
+    },
+    "destination": "FL-220 threads review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-220 threads review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC066UnresolvedDeliveryMiss"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Require a locally resolved contact. No message, charge, credit, address or identity leaves the guest.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C090": {
+    "read": "Pending first callback on checked-in attendance with active listing and visitor. Recheck current opt-in, chosen channel, global refusal and any later re-consent.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "callback_ref": "callbacks.id",
+      "listing_ref": "callbacks.listing_id",
+      "due_at": "excluded because callbacks.due_at is calendar-only in OpenHomeRepository"
+    },
+    "transforms": {
+      "callback_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "listing_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "due_at": "Excluded from grant and payload"
+    },
+    "destination": "FL-220 threads review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-220 threads review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC090CallbackRevocation"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Require a locally resolved contact. No message, charge, credit, address or identity leaves the guest. Do not turn a date into a deadline instant or contact the visitor.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "due_at"
+    ]
+  },
+  "C172": {
+    "read": "Recorded unresolved service exception, missed stop and active customer with no outstanding or completed retry.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "stop_ref": "exceptions.stop_id",
+      "exception_code": "exceptions.exception_reason enum",
+      "due_at": "excluded because retry dates and exception recorded_timestamp cannot prove a due instant"
+    },
+    "transforms": {
+      "stop_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "exception_code": "Verified closed vocabulary",
+      "due_at": "Excluded from grant and payload"
+    },
+    "destination": "FL-220 threads review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-220 threads review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC172OpenMissedStop"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Require a locally resolved contact. No message, charge, credit, address or identity leaves the guest. Use the closed reason vocabulary. Never expose the generated incident number.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "due_at"
+    ]
+  },
+  "C200": {
+    "read": "Confirmed booking with available room, active practitioner and exactly one available compatible resource within calibration.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "room_ref": "bookings.room_id",
+      "start_at": "bookings.booking_date + start_min",
+      "end_at": "bookings.booking_date + end_min",
+      "equipment_ref": "booking_resources.resource_id"
+    },
+    "transforms": {
+      "room_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "start_at": "Validate instant, offset and zone. Preserve UTC and originating zone.",
+      "end_at": "Validate instant, offset and zone. Preserve UTC and originating zone.",
+      "equipment_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry"
+    },
+    "destination": "FL-219 events review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-219 events review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC200ConfirmedRoomAndOneResource"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Same site and IANA zone, future same-day interval and current operational FL-219 room. No overlaps including existing prep_check_time and configured settings.lead_check_minutes. Reject DST gaps, folds or mismatched minutes. No calendar reservation. Equipment must map to an installed device with no active fault. Practitioner and session title are omitted.",
+    "stage": "pack-tested",
+    "version": "1.1.0",
+    "installed_pair": {
+      "source": "1.1.0",
+      "destination": "1.1.0"
+    },
+    "excluded_fields": []
+  },
+  "C239": {
+    "read": "Scheduled group session in an AV-enabled active space with no overlapping closure.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "session_ref": "sessions.id",
+      "room_ref": "sessions.space_id",
+      "start_at": "sessions.session_date + start_min = start_time",
+      "end_at": "sessions.session_date + end_min = end_time"
+    },
+    "transforms": {
+      "session_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "room_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "start_at": "Validate instant, offset and zone. Preserve UTC and originating zone.",
+      "end_at": "Validate instant, offset and zone. Preserve UTC and originating zone."
+    },
+    "destination": "FL-219 events review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-219 events review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "SupportTest::testC239AVHallExcludesClosures"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Same site and IANA zone, future same-day interval and current operational FL-219 room. No overlaps including existing prep_check_time and configured settings.lead_check_minutes. Reject DST gaps, folds or mismatched minutes. No calendar reservation.",
+    "stage": "pack-tested",
+    "version": "1.1.0",
+    "installed_pair": {
+      "source": "1.1.0",
+      "destination": "1.1.0"
+    },
+    "excluded_fields": []
+  },
+  "C250": {
+    "read": "Scheduled or on-sale screening with active film and screen. Runtime must match end minute.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "screen_ref": "screenings.screen_id",
+      "screening_ref": "screenings.id",
+      "start_at": "screenings.screening_date + start_minute = start_time",
+      "end_at": "screenings.screening_date + end_minute"
+    },
+    "transforms": {
+      "screen_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "screening_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "start_at": "Validate instant, offset and zone. Preserve UTC and originating zone.",
+      "end_at": "Validate instant, offset and zone. Preserve UTC and originating zone."
+    },
+    "destination": "FL-219 events review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-219 events review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "SupportTest::testC250ProjectionExcludesCleaning"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Same site and IANA zone, future same-day interval and current operational FL-219 room. No overlaps including existing prep_check_time and configured settings.lead_check_minutes. Reject DST gaps, folds or mismatched minutes. No calendar reservation. Excludes post-screening cleaning and ticket data.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.1.0"
+    },
+    "excluded_fields": []
+  },
+  "C265": {
+    "read": "Immutable acceptance review on the latest accepted asset and matching completed section and page of an export-ready site.",
+    "predicate": "Check both owners against installed apps, active source version, reviewed mapping and duplicate history before preview. Reject later decisions or revisions and inactive sites.",
+    "paths": {
+      "site_ref": "reviews.site_id",
+      "revision_ref": "assets.id = requests.accepted_asset_id",
+      "decision_ref": "reviews.id",
+      "reviewed_at": "reviews.created_at"
+    },
+    "transforms": {
+      "site_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "revision_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "decision_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "reviewed_at": "Validate instant, offset and zone. Preserve UTC and originating zone."
+    },
+    "destination": "FL-218 releases review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-218 releases review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "SupportTest::testC265AcceptedContentRevisionOnly"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Review against a mapped local draft release on an active FL-218 site. Never launch or update a release. Reviews lack a row version. Pin the current accepted asset version to the selected immutable review.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C266": {
+    "read": "Active device licence seat, contract, pool, product and publisher. Require effective dates, consistent pool capacity and no reclaim.",
+    "predicate": "Check both owners against installed apps, active source version, reviewed mapping and duplicate history before preview. Mapped preparing device in active batch.",
+    "paths": {
+      "seat_ref": "assignments.id",
+      "device_ref": "local FL-215 devices.id and version",
+      "product_ref": "assignments.product_id",
+      "status": "assignments.status = active"
+    },
+    "transforms": {
+      "seat_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "device_ref": "Destination-only reviewed binding",
+      "product_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "status": "Verified closed vocabulary"
+    },
+    "destination": "FL-215 checks review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-215 checks review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC266DeviceSeatNoAssignee"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "The assignment lacks a device ID. Require an explicit destination device selection and no live software check. No assignee information or automatic check pass.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C268": {
+    "read": "Current approved UAT decision with only passing runs on the exact build and matching recorded outcomes.",
+    "predicate": "Check both owners against installed apps, active source version, reviewed mapping and duplicate history before preview. One current decision. Approval is evidence only.",
+    "paths": {
+      "build_ref": "decisions.build_id",
+      "decision_ref": "decisions.id",
+      "decision_code": "decisions.decision = approved",
+      "decided_at": "decisions.decided_at"
+    },
+    "transforms": {
+      "build_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "decision_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "decision_code": "Verified closed vocabulary",
+      "decided_at": "Validate instant, offset and zone. Preserve UTC and originating zone."
+    },
+    "destination": "FL-218 releases review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-218 releases review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "SupportTest::testC268OnlyVerifiedDecisionManifest"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Review against a mapped local draft release on an active FL-218 site. Never launch or update a release. Recompute the native decision manifest checksum. Reject exceptions, waivers and superseded decisions.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C270": {
+    "read": "Submitted maintenance request on an active website, before withdrawal or release.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "request_ref": "requests.id",
+      "site_ref": "requests.site_id",
+      "priority_code": "requests.priority"
+    },
+    "transforms": {
+      "request_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "site_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "priority_code": "Verified closed vocabulary"
+    },
+    "destination": "FL-211 tickets review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-211 tickets review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "SupportTest::testC270NewMaintenanceRequest"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Requires a mapped active FL-211 client. No ticket creation or support time billing. The request, URLs and before/after media stay local.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C271": {
+    "read": "Open non-internal AV fault with a faulty device in the matching room.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "device_ref": "faults.device_id",
+      "room_ref": "faults.room_id",
+      "fault_code": "excluded because faults.fault_code is an incident number, not a controlled classification"
+    },
+    "transforms": {
+      "device_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "room_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "fault_code": "Excluded from grant and payload"
+    },
+    "destination": "FL-211 tickets review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-211 tickets review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "SupportTest::testC271AVFaultSerialExcluded"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Requires a mapped active FL-211 client. No ticket creation or support time billing. No fault narrative or serial number.",
+    "stage": "pack-tested",
+    "version": "1.1.0",
+    "installed_pair": {
+      "source": "1.1.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "fault_code"
+    ]
+  },
+  "C272": {
+    "read": "Unassigned or assigned inbox thread with a visible inbound message and no delivery.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "thread_ref": "threads.id",
+      "category_code": "local FL-211 tickets.category vocabulary",
+      "priority_code": "threads.priority"
+    },
+    "transforms": {
+      "thread_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "category_code": "Destination-only reviewed binding",
+      "priority_code": "Verified closed vocabulary"
+    },
+    "destination": "FL-211 tickets review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-211 tickets review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC272ThreadBodyNeverTransmitted"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Requires a mapped active FL-211 client. No ticket creation or support time billing. Queue names are free text. Select an explicit ticket category locally. No email or message content.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C273": {
+    "read": "Requested period requirement matched to an active template, active client and open period. No existing upload.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "client_ref": "requests.client_id",
+      "period_ref": "requests.period_id",
+      "requirement_ref": "requests.requirement_id",
+      "due_date": "requests.due_date"
+    },
+    "transforms": {
+      "client_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "period_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "requirement_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "due_date": "Validate calendar date without inventing a timestamp"
+    },
+    "destination": "FL-241 requests review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-241 requests review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC273MissingPeriodRequirementOnly"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Active non-internal project with active client. No files, evidence, free text, fees or contact details are released.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C275": {
+    "read": "Assigned or translating work on the current source revision of an active document with agreed glossary, accepted quote and active language pair.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "project_token": "assignments.project_id",
+      "language_code": "languages.target_lang_code",
+      "due_at": "excluded because assignments.due_date has no time"
+    },
+    "transforms": {
+      "project_token": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "language_code": "Verified closed vocabulary",
+      "due_at": "Excluded from grant and payload"
+    },
+    "destination": "FL-241 requests review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-241 requests review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC275CurrentSourceTranslation"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Active non-internal project with active client. No files, evidence, free text, fees or contact details are released. The target language must equal a reviewed code and must match the active project language pair.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "due_at"
+    ]
+  },
+  "C277": {
+    "read": "Open evidence request for an active item on a claim being assembled, due within the claim period.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "claim_token": "requests.case_id",
+      "request_ref": "requests.id",
+      "due_date": "requests.due_date"
+    },
+    "transforms": {
+      "claim_token": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "request_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "due_date": "Validate calendar date without inventing a timestamp"
+    },
+    "destination": "FL-241 requests review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-241 requests review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC277ActiveItemEvidenceOnly"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Active non-internal project with active client. No files, evidence, free text, fees or contact details are released. The policy, claimant and item descriptions remain private.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C281": {
+    "read": "Check approved requirement and submitted, non-demo tender. No award state or award decision is present.",
+    "predicate": "An approved requirement on a submitted tender is insufficient. Return award_required before loading the destination.",
+    "paths": {
+      "tender_ref": "requirements.tender_id",
+      "requirement_ref": "requirements.id",
+      "due_date": "requirements.internal_due_date covers bid preparation only"
+    },
+    "transforms": {
+      "tender_ref": "Blocked by award_required. No data released.",
+      "requirement_ref": "Blocked by award_required. No data released.",
+      "due_date": "Blocked by award_required. No data released."
+    },
+    "destination": "Blocked. No FL-224 record read or mutation.",
+    "command": "Blocked. No FL-224 record read or mutation.",
+    "grants": [
+      "propose",
+      "review"
+    ],
+    "tests": [
+      "SupportTest::testC281SubmissionDoesNotEstablishAward"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "A submission is not an award. Require verified award evidence and a contractual delivery date. Paired denial only.",
+    "stage": "schema-verified",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "tender_ref",
+      "requirement_ref",
+      "due_date"
+    ]
+  },
+  "C282": {
+    "read": "No personnel records read. Workforce scope allows availability or eligibility only.",
+    "predicate": "Deny with workforce_scope_required before accessing guest tables.",
+    "paths": {
+      "starter_ref": "missing verified starter crosswalk",
+      "action_ref": "actions.id",
+      "due_date": "actions.due_date"
+    },
+    "transforms": {
+      "starter_ref": "Blocked by workforce_scope_required. No data released.",
+      "action_ref": "Blocked by workforce_scope_required. No data released.",
+      "due_date": "Blocked by workforce_scope_required. No data released."
+    },
+    "destination": "Blocked. No FL-235 record read or mutation.",
+    "command": "Blocked. No FL-235 record read or mutation.",
+    "grants": [
+      "propose",
+      "review",
+      "private",
+      "workforce"
+    ],
+    "tests": [
+      "SupportTest::testC282MentoringOutsideScheduleScope"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "A mentoring action is outside workforce scheduling scope. Keep induction tasks local pending separately reviewed permission. Paired denial only.",
+    "stage": "schema-verified",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": [
+      "starter_ref",
+      "action_ref",
+      "due_date"
+    ]
+  },
+  "C287": {
+    "read": "Unblocked hardware task in IT queue for a planned or preparing starter. Verify completed dependencies and due date within onboarding.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "starter_ref": "tasks.starter_id",
+      "device_type": "local FL-215 settings.device_types_json and version",
+      "due_date": "tasks.due_date"
+    },
+    "transforms": {
+      "starter_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "device_type": "Destination-only reviewed binding",
+      "due_date": "Validate calendar date without inventing a timestamp"
+    },
+    "destination": "FL-215 batches review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-215 batches review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC287StarterHardwareNoPersonnelData"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Device type is explicitly selected locally from enabled Laptop or Tablet choices. No free-text inference, worker account or batch creation.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C293": {
+    "read": "Approved portal signoff on an unchanged active shared deliverable in a live client workspace.",
+    "predicate": "Check both owners against installed apps, active source version, reviewed mapping and duplicate history before preview. Revised documents and pending or disputed approvals are ineligible.",
+    "paths": {
+      "project_ref": "approvals.project_id",
+      "approval_ref": "approvals.id",
+      "revision_ref": "documents.id and version",
+      "approved_at": "approvals.decided_at"
+    },
+    "transforms": {
+      "project_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "approval_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "revision_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "approved_at": "Validate instant, offset and zone. Preserve UTC and originating zone."
+    },
+    "destination": "FL-224 submissions review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-224 submissions review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC293OnlyUnchangedSharedRevision"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Match the exact approved revision to a current active submission on a submitted milestone without an existing decision. Never infer acceptance, copy a file or issue a decision.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  },
+  "C448": {
+    "read": "Unsent upcoming-expiry notice on an active agreement and account within the term before renewal or non-renewal.",
+    "predicate": "Both owners verified against active installed apps. Current source version, reviewed record mapping, duplicate check and no destination-local code collision. ",
+    "paths": {
+      "agreement_ref": "notices.agreement_id",
+      "due_date": "notices.scheduled_date"
+    },
+    "transforms": {
+      "agreement_ref": "Opaque alias scoped to purpose, subject, installation pair, business, site and expiry",
+      "due_date": "Validate calendar date without inventing a timestamp"
+    },
+    "destination": "FL-220 threads review preview only. No posting, update, scan or change to historical records.",
+    "command": "FL-220 threads review preview only. No posting, update, scan or change to historical records.",
+    "grants": [
+      "propose",
+      "review",
+      "private"
+    ],
+    "tests": [
+      "SupportTest::testC448NoSentRenewalReminder"
+    ],
+    "evidence": [
+      "formlogic/backend/tests/Integration/SupportTest.php",
+      "formlogic/backend/src/Services/Workspace/SupportReader.php",
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "docs/connections/support-evidence.json",
+      "formlogic/backend/src/Services/Workspace/SupportSources.php"
+    ],
+    "limitations": "Require a locally resolved contact. No message, charge, credit, address or identity leaves the guest. No notice sent and no renewal action.",
+    "stage": "pack-tested",
+    "version": "1.0.0",
+    "installed_pair": {
+      "source": "1.0.0",
+      "destination": "1.0.0"
+    },
+    "excluded_fields": []
+  }
+}

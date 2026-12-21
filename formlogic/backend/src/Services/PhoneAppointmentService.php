@@ -177,6 +177,7 @@ final class PhoneAppointmentService
             if (count($rows) !== 1 || ($settings['active'] ?? '') !== 'yes' || ($settings['call_route'] ?? '') !== 'oaiy' ||
                 !empty($settings['order_app_id'])) return $disabled;
             $brief = (string)($settings['instructions'] ?? '');
+            if (str_contains($brief, '[FormLogic Review only v1]')) return $disabled;
             $cfg = self::parse($brief, $desk['id']);
             if (!$cfg || ($q['deskId'] ?? '') !== $desk['id']) return $disabled;
             $target = $cfg['app'];

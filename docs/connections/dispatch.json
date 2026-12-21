@@ -1,0 +1,183 @@
+{
+  "C002": {
+    "read": "Latest damage inspection joined to a serialised asset unit",
+    "predicate": "Single item, damage confirmed and still in maintenance at the same unit revision.",
+    "paths": {
+      "asset_ref": "asset_units.id",
+      "fault_code": "inspections.return_condition",
+      "inspected_at": "inspections.inspected_at"
+    },
+    "transforms": {
+      "asset_ref": "Opaque scoped reference",
+      "fault_code": "Closed vocabulary",
+      "inspected_at": "Strict offset and IANA zone"
+    },
+    "command": "No mutation. Repair assessment only. Require a separate machine mapping, technician and order approval.",
+    "limitations": "Repair assessment only. Require a separate machine mapping, technician and order approval.",
+    "grants": [
+      "propose",
+      "ledger"
+    ],
+    "tests": [
+      "DispatchRoutesTest::testC002"
+    ],
+    "stage": "pack-tested",
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/DispatchReader.php",
+      "formlogic/backend/tests/Integration/DispatchRoutesTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php"
+    ]
+  },
+  "C058": {
+    "read": "Most recent failed courier attempt and its current consignment",
+    "predicate": "Only exact Damaged in Transit failure on an open failed or partially delivered consignment.",
+    "paths": {
+      "consignment_ref": "attempts.consignment_id",
+      "attempt_ref": "attempts.id",
+      "exception_code": "attempts.outcome_reason",
+      "occurred_at": "attempts.attempted_at"
+    },
+    "transforms": {
+      "consignment_ref": "Opaque scoped reference",
+      "attempt_ref": "Opaque scoped reference",
+      "exception_code": "Closed vocabulary",
+      "occurred_at": "Strict offset and IANA zone"
+    },
+    "command": "No mutation. Investigate only. A failed attempt supplies no SKU, verified shortfall or payment decision.",
+    "limitations": "Investigate only. A failed attempt supplies no SKU, verified shortfall or payment decision.",
+    "grants": [
+      "propose",
+      "standard"
+    ],
+    "tests": [
+      "DispatchRoutesTest::testC058"
+    ],
+    "stage": "pack-tested",
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/DispatchReader.php",
+      "formlogic/backend/tests/Integration/DispatchRoutesTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php"
+    ]
+  },
+  "C060": {
+    "read": "Manifest and receiving dock booking schema comparison",
+    "predicate": "Block. There is no carrier reference or ETA on an issued manifest.",
+    "paths": {
+      "departure_ref": "manifests.departure_id"
+    },
+    "transforms": {
+      "departure_ref": "Opaque scoped reference"
+    },
+    "command": "No mutation. Require a separately approved dock plan. Never substitute the driver, vehicle registration, occupied positions or dispatch time. Keep pallet count local.",
+    "limitations": "Require a separately approved dock plan. Never substitute the driver, vehicle registration, occupied positions or dispatch time. Keep pallet count local.",
+    "grants": [
+      "propose",
+      "handoff"
+    ],
+    "tests": [
+      "DispatchRoutesTest::testC060"
+    ],
+    "stage": "schema-verified",
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/DispatchReader.php",
+      "formlogic/backend/tests/Integration/DispatchRoutesTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php"
+    ]
+  },
+  "C061": {
+    "read": "One manifested pallet with a unique dispatched allocation",
+    "predicate": "Live in-transit consignment and departure. Standard pallet only, exact pallet revision.",
+    "paths": {
+      "pallet_ref": "pallets.id",
+      "consignment_ref": "pallets.consignment_id",
+      "quantity": "cardinality(pallets.id)",
+      "unit": "pallets.pallet_type"
+    },
+    "transforms": {
+      "pallet_ref": "Opaque scoped reference",
+      "consignment_ref": "Opaque scoped reference",
+      "quantity": "Exact cardinality",
+      "unit": "Closed vocabulary"
+    },
+    "command": "No mutation. Custody reconciliation card only. Receiving account, container crosswalk and movement approval remain local.",
+    "limitations": "Custody reconciliation card only. Receiving account, container crosswalk and movement approval remain local.",
+    "grants": [
+      "propose",
+      "standard"
+    ],
+    "tests": [
+      "DispatchRoutesTest::testC061"
+    ],
+    "stage": "pack-tested",
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/DispatchReader.php",
+      "formlogic/backend/tests/Integration/DispatchRoutesTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php"
+    ]
+  },
+  "C062": {
+    "read": "Current arrival event joined to dock booking",
+    "predicate": "Confirmed arrival time agrees with booking. Exclude ambiguous local clocks and later stages.",
+    "paths": {
+      "booking_ref": "gate_events.booking_id",
+      "gate_status": "gate_events.event_type",
+      "occurred_at": "gate_events.event_time+bookings.booking_date"
+    },
+    "transforms": {
+      "booking_ref": "Opaque scoped reference",
+      "gate_status": "Closed vocabulary",
+      "occurred_at": "Strict offset and IANA zone"
+    },
+    "command": "No mutation. Read only. Host needs a scoped booking selector before exposure. No dock write or appointment displacement.",
+    "limitations": "Read only. Host needs a scoped booking selector before exposure. No dock write or appointment displacement.",
+    "grants": [
+      "lookup",
+      "handoff",
+      "read-only"
+    ],
+    "tests": [
+      "DispatchRoutesTest::testC062"
+    ],
+    "stage": "pack-tested",
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/DispatchReader.php",
+      "formlogic/backend/tests/Integration/DispatchRoutesTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php"
+    ]
+  },
+  "C303": {
+    "read": "One issued line of an active hire",
+    "predicate": "Exact booking and line versions, no returns. Independent receiver-approved appointment revision.",
+    "paths": {
+      "booking_ref": "bookings.id",
+      "asset_ref": "booking_lines.id",
+      "delivery_at": "local.delivery_at"
+    },
+    "transforms": {
+      "booking_ref": "Opaque scoped reference",
+      "asset_ref": "Opaque scoped reference",
+      "delivery_at": "Receiving installation and approved mapping revision"
+    },
+    "command": "No mutation. Review only. Destination must independently confirm its delivery time, address and recipient. Never substitute hire dates.",
+    "limitations": "Review only. Destination must independently confirm its delivery time, address and recipient. Never substitute hire dates.",
+    "grants": [
+      "propose",
+      "handoff"
+    ],
+    "tests": [
+      "DispatchRoutesTest::testC303"
+    ],
+    "stage": "pack-tested",
+    "evidence": [
+      "formlogic/backend/src/Services/Workspace/ReviewedReader.php",
+      "formlogic/backend/src/Services/Workspace/DispatchReader.php",
+      "formlogic/backend/tests/Integration/DispatchRoutesTest.php",
+      "formlogic/backend/tests/Integration/SpecialistFixture.php"
+    ]
+  }
+}

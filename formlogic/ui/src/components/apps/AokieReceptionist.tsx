@@ -23,7 +23,11 @@ const muted = 'text-slate-600 dark:text-slate-400';
 type Props = { app: App; formCount?: number; manifest?: string };
 
 export function AokieReceptionist({ app, formCount, manifest }: Props) {
-  const { profile, walkSchedule, foodOrders, acceptsAppointments } = receptionistProfile(app.name, manifest);
+  return <Receptionist key={app.id + ':' + manifest} app={app} formCount={formCount} manifest={manifest} />;
+}
+
+function Receptionist({ app, formCount, manifest }: Props) {
+  const { profile, walkSchedule, foodOrders, acceptsAppointments, mapped, reviewOnly } = receptionistProfile(app.name, manifest);
   let barber = false;
   try { barber = JSON.parse(manifest ?? '{}').id === 'fl-151-barber-walk-in-queue'; } catch { /* Incomplete app draft. */ }
   const [open, setOpen] = useState(false);
@@ -61,6 +65,10 @@ export function AokieReceptionist({ app, formCount, manifest }: Props) {
         <Check className="size-3.5" aria-hidden="true" /> Forms shared
       </span>}
     </div>
+    {(!mapped || reviewOnly) && <p className={'mt-1 ' + muted}>
+      {!mapped && 'No matching receptionist profile. '}
+      The suggested brief takes a message for staff review. It cannot approve, post or void records.
+    </p>}
     <p className={'mt-1 ' + muted}>{connected
       ? walkSchedule ? 'Set phone booking hours in Dog Walking, then choose automatic bookings in the Aokie brief.' : 'Manage your brief and check phone routing in Aokie.'
       : appointments && profile.mode === 'order'
@@ -152,21 +160,38 @@ function Setup({ resource, barber, acceptsAppointments, walkSchedule, app, profi
   const base = `/app/${encodeURIComponent(source?.slug ?? '')}/form/`;
   const canShare = ready && !connected && !conflict && !error;
 
+  // Access may change while the owner reviews the desk in a different tab.
+  async function recheck(requireShared = true) {
+    const [latest, currentSource, apps] = await Promise.all([
+      api.getAppForms(app.id), api.getAppForms(sourceId), api.getApps(),
+    ]);
+    const authorised = apps.data?.apps.some(item => item.id === sourceId && item.slug === source?.slug &&
+      item.canManage && item.status !== 'archived' && item.settings?.aokieWorkspace === true);
+    const attached = latest.data?.forms;
+    const available = currentSource.data?.forms;
+    if (!authorised || apps.error || !available || currentSource.error || !attached || latest.error ||
+        [...deskKeys, 'receptionist-settings', 'hardware-events'].some(key =>
+          formId(available, key) !== formId(forms, key)) ||
+        (requireShared && !deskKeys.every(key => formId(attached, key) === formId(forms, key)))) {
+      setReviewed(false);
+      setTarget([]); onStatus([]);
+      setError('Aokie access or forms changed. Refresh the list and review access again.');
+      return false;
+    }
+    if (conflicts(attached)) {
+      setTarget(attached);
+      onStatus(attached);
+      setReviewed(false);
+      return false;
+    }
+    return true;
+  }
+
   async function connect() {
     if (busy || !reviewed || !ready || connected || conflict) return;
     setBusy(true);
     try {
-      // A different desk may have been linked in another tab since the owner reviewed access.
-      const latest = await api.getAppForms(app.id);
-      if (!latest.data || latest.error) {
-        setError('Could not recheck attached forms. Refresh the list and try again.');
-        return;
-      }
-      if (conflicts(latest.data.forms)) {
-        setTarget(latest.data.forms);
-        onStatus(latest.data.forms);
-        return;
-      }
+      if (!await recheck(false)) return;
       if (orders || formId(forms, 'orders')) {
         // Avoid sharing calls from another business's order desk, including into a booking app.
         try { await readSettings(ready.source.slug, ready.settings, app.id, orders); }
@@ -251,12 +276,16 @@ function Setup({ resource, barber, acceptsAppointments, walkSchedule, app, profi
         <span>Shared {sharing}. Check the brief and phone setup before taking calls.</span>
       </p>}
 
+      {connected && ready && (profile.mode === 'support' || profile.mode === 'enquiry') && !conflict && !error &&
+        <p>Use the current Aokie starter and apply the review brief. Follow-up tasks stay in Aokie.
+          Pairing with OAIY is optional. Without a connected desktop, use this app directly.</p>}
+
       {connected && ready && appointments && acceptsAppointments && !conflict && !error &&
-        <AppointmentSetup resource={resource} key={'appointments-' + sourceId} app={app} profile={profile} desk={ready.source} barber={barber}
+        <AppointmentSetup recheck={recheck} resource={resource} key={'appointments-' + sourceId} app={app} profile={profile} desk={ready.source} barber={barber}
           settings={ready.settings} appointments={appointments} busy={busy} setBusy={setBusy} />}
 
       {!loading && !error && (!source || (ready && !conflict)) &&
-        <AokieBrief walkDeskId={walkSchedule && connected ? ready?.source.id : undefined} key={sourceId} profile={profile} slug={ready?.source.slug ?? ''} settings={ready?.settings ?? ''}
+        <AokieBrief recheck={recheck} walkDeskId={walkSchedule && connected ? ready?.source.id : undefined} key={sourceId} profile={profile} slug={ready?.source.slug ?? ''} settings={ready?.settings ?? ''}
           app={app} orders={orders} foodOrders={foodOrders} connected={!!connected} busy={busy} setBusy={setBusy} />}
 
       {ready && !conflict && !error && <div className="space-y-2 border-t border-slate-200 pt-4 dark:border-slate-700">

@@ -59,7 +59,7 @@ if (preg_match('#^/(app/[^/]+(/native)?/?)?$#', $uri) && preg_match('~(facebooke
 // SEO endpoints (robots.txt, sitemap.xml, /app/<slug>/sitemap.xml) and non-static SoftN HTML
 // subpages (/about.html, /app/<slug>/about.html) served through the backend (mirrors .htaccess).
 if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
-    if (preg_match('#^/(robots\.txt|sitemap\.xml|app/[^/]+/sitemap\.xml)$#', $uri)) {
+    if (preg_match('#^/(robots\.txt|sitemap\.xml|app/[^/]+/sitemap\.xml|industries(?:/.*)?)$#', $uri)) {
         require __DIR__ . '/../backend/public/index.php';
         return true;
     }

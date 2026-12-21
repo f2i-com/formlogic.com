@@ -44,7 +44,7 @@ class PackCatalogController
         $filters = [];
         // itemType and trustLevel are marketplace facets (spec §30). The service validates them
         // against its fixed enums, so an unknown value is simply ignored.
-        foreach (['search', 'category', 'tag', 'itemType', 'trustLevel', 'pricing', 'compatibleWith'] as $filter) {
+        foreach (['search', 'category', 'industry', 'tag', 'itemType', 'trustLevel', 'pricing', 'compatibleWith'] as $filter) {
             if (is_string($params[$filter] ?? null) && $params[$filter] !== '') {
                 $filters[$filter] = $params[$filter];
             }
@@ -69,7 +69,8 @@ class PackCatalogController
     public function facets(Request $request, Response $response): Response
     {
         try {
-            $facets = $this->catalogService->getFacets();
+            $itemType = $request->getQueryParams()['itemType'] ?? null;
+            $facets = $this->catalogService->getFacets(is_string($itemType) ? $itemType : null);
             return $this->jsonResponse($response->withHeader('Cache-Control', 'no-store'), $facets);
         } catch (\Exception $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Failed to load facets'], 500);
@@ -351,7 +352,10 @@ class PackCatalogController
         }
         if (in_array($slug, $folders['hidden'], true)) return $this->jsonResponse($response, ['message' => 'Pack not found'], 404);
         $softnCatalog = new \FormLogic\Services\SoftnPackCatalog();
-        if ($softnCatalog->getMeta($slug) !== null) {
+        if (($source = $softnCatalog->getMeta($slug)) !== null) {
+            if (($source['sourceVisibility'] ?? 'open') !== 'open') {
+                return $this->jsonResponse($response, ['error' => true, 'message' => 'Project sources are private.'], 403);
+            }
             $format = (string) ($request->getQueryParams()['format'] ?? '');
             if ($format === 'softn') {
                 $archivePath = $softnCatalog->archivePath($slug);
@@ -365,8 +369,16 @@ class PackCatalogController
                     ->withHeader('Content-Disposition', 'attachment; filename="' . basename($archivePath) . '"')
                     ->withHeader('Cache-Control', 'no-store');
             }
-            $mode = (string) ($request->getQueryParams()['mode'] ?? 'bundle');
-            $pack = $softnCatalog->buildInstallablePack($slug, in_array($mode, ['bundle', 'softn_only'], true) ? $mode : 'bundle');
+            $query = $request->getQueryParams();
+            $mode = array_key_exists('mode', $query) ? $query['mode'] : 'bundle';
+            if (!in_array($mode, ['bundle', 'softn_only'], true)) {
+                return $this->jsonResponse($response, ['error' => true, 'message' => 'Invalid download mode.'], 400);
+            }
+            try {
+                $pack = $softnCatalog->buildInstallablePack($slug, $mode);
+            } catch (\Throwable) {
+                return $this->jsonResponse($response, ['error' => true, 'message' => 'That package is unavailable.'], 422);
+            }
             $meta = $softnCatalog->getMeta($slug);
             return $this->jsonResponse($response->withHeader('Cache-Control', 'no-store'), [
                 'pack' => PackService::forJson($pack ?? []),

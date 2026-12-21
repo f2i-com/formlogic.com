@@ -1,0 +1,223 @@
+{
+  "scope": "Local disposable MySQL + imported FormLogic guest installations only. Synthetic records. No new routes enabled. Coverage pertains to the named operations only.",
+  "runs": {
+    "RenewalTest": {
+      "command": "FORMLOGIC_SPECIALIST_PROJECTS=1 python scripts/test-workspace.py --projects .git/workspace/staged tests/Integration/RenewalTest.php",
+      "passed": 10,
+      "assertions": 221,
+      "scope": "Read-only agreement, end-date and reminder preparation on ten isolated FL-246 pairs."
+    }
+  },
+  "routes": {
+    "C018": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC018CabinClashExclusion"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-009",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-009.json",
+        "archive_sha256": "6809c195c2064252b9bf8d22deedfc9ac8760ca2faa7dbfe89b632a3b452ad28",
+        "backend_sha256": "c4b568f75eba0e36de88110564d91075577a21bf8c91746c7979a08e072767dc"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    },
+    "C020": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC020OriginalInstrumentOnly"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-010",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-010.json",
+        "archive_sha256": "293715b17b6953aeb529d72012900e24c940623b2a275b9dc6f056e4de3d9e24",
+        "backend_sha256": "b5d681c099fce77583c7cf46cd67ae8c944e6fc088927d4efe82d8ca214f9889"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    },
+    "C084": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC084NoticeDateIsNotExpiry"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-051",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-051.json",
+        "archive_sha256": "5cc755e43b8c06dc283a4b14dacf799b3b253829c9b63079e658326ca3c4bfa4",
+        "backend_sha256": "4ee65d18840e1bd26a140c4888f42ef174d521a7ec14edd160e1830814b7b813"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    },
+    "C092": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC092VerifiedOptionOnActiveLease"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-057",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-057.json",
+        "archive_sha256": "787e363646893fed95ff1a07a2bf27a4a9f8bb08161d509041072f90d24def0d",
+        "backend_sha256": "a7f9923d96a233f8aeaeec1c34841593d2c79f51e8a36c3216c34833e848b1f7"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    },
+    "C264": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC264ApprovalAloneDoesNotAdvanceProviderDate"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-212",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-212.json",
+        "archive_sha256": "66fe6c3e6b571bdc2800b3ef97b8eb8ab71f821b57dae18603ccb0a7a3734995",
+        "backend_sha256": "0fe1c093a36b44e7c67bec1d3c45f03ca7237ed327e170ef6c1e3001c7cee526"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    },
+    "C312": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC312SameUnreplacedUnitOnly"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-016",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-016.json",
+        "archive_sha256": "30b556efd4c65ffd1fe93803e371488b51fd7934ac6727dcccaf1f5ea66de46f",
+        "backend_sha256": "c0e84ebf3f40efed84c818e0a58c9b2c2514b6a1e680196eec03ccc918da9568"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    },
+    "C319": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC319ReleaseReminderOnlyForOutstandingRetention"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-030",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-030.json",
+        "archive_sha256": "a22388447229623ee465f0ec7fcdc73826b072a5b4811f2f645cf9f4ff15138a",
+        "backend_sha256": "f0e9b9984e76eff762ca12f1c8cf081e030da28417ef74a422ba61d7441c439a"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    },
+    "C385": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC385DistinctTankIntervals"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-139",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-139.json",
+        "archive_sha256": "00c649ad83bc26f45a938ce66b5e43953ae8f60aaeed38d9a68538cc0c8dab47",
+        "backend_sha256": "7a907161a4a994358cd7afca04bd9ad828ec74aee009a9958c1172a8672babbf"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    },
+    "C431": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC431PlanMustHaveMatchingRetainerPeriod"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-211",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-211.json",
+        "archive_sha256": "8cb698052096ce914bb113e01dcd2c1168b7705f4893982b16803cfcb4a514c2",
+        "backend_sha256": "28d76414c13998cbb978133b254b72b0b93a69441da77b5ed245f253ce6ad61f"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    },
+    "C433": {
+      "stage": "pack-tested",
+      "tests": [
+        "RenewalTest::testC433NoSeatOrSubscriberDisclosure"
+      ],
+      "fixture": "RenewalTest",
+      "source": {
+        "pack": "FL-214",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-214.json",
+        "archive_sha256": "a582d762e7e097c925e56ddb89342990f2d0522679e354c416c9987e1a118ed8",
+        "backend_sha256": "cd9f8e804f76973126ce6040db8365b9c33079291e4ab67784e2134ff1511a02"
+      },
+      "destination": {
+        "pack": "FL-246",
+        "version": "1.0.0",
+        "schema": "docs/connections/schemas/FL-246.json",
+        "archive_sha256": "a4a598781575e5fe03a52fe6d2f693c284bade60fc8d2e76f6ccb6d7b4390dae",
+        "backend_sha256": "8d8c04275840a22889171270c83f28fb76dfc701654cd984fbeb963a953daa55"
+      }
+    }
+  }
+}

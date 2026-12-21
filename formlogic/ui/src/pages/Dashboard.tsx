@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 
 import { logger } from '../lib/logger';
@@ -39,6 +39,7 @@ import {
 import { Popover } from '../components/ui/Popover';
 import { Header } from '../components/layout/Header';
 import { PageBody } from '../components/layout/PageBody';
+import { DemoCatalogue, DemoNavigation } from '../components/demo/DemoCatalogue';
 import { useStarredApps, starredFirst } from '../hooks/useStarredApps';
 import { AppsTable } from '../components/apps/AppsTable';
 import { Card, CardContent } from '../components/ui/Card';
@@ -876,8 +877,35 @@ function QuickFind({
 }
 
 export function Dashboard() {
-  const now = useCurrentTime();
   useDocumentTitle('Home');
+  const demo = useAuthStore((state) => !!state.user?.isDemo);
+  return demo ? <DemoHome /> : <WorkspaceHome />;
+}
+
+type HomePanel = 'apps' | 'forms' | 'activity';
+
+function DemoHome() {
+  const [params] = useSearchParams();
+  const tab = params.get('tab');
+  if (tab && tab !== 'catalogue') {
+    const panel = tab === 'apps' || tab === 'forms' || tab === 'activity' ? tab : null;
+    return <WorkspaceHome key={tab} initialPanel={panel} />;
+  }
+
+  // Don't fetch reports or response histories just to browse public app previews.
+  return (
+    <div className="min-h-screen">
+      <Header title="Home" />
+      <PageBody>
+        <DemoNavigation installed={false} />
+        <DemoCatalogue />
+      </PageBody>
+    </div>
+  );
+}
+
+function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | null }) {
+  const now = useCurrentTime();
   const navigate = useNavigate();
   const { forms, createForm, setActiveForm, deleteForm, storageMode } = useFormStore();
   const formsLoading = useFormStore((s) => s.isLoading || !s.isInitialized);
@@ -911,7 +939,7 @@ export function Dashboard() {
     setFormsSort(v);
     try { localStorage.setItem(DASH_FORMS_SORT_KEY, v); } catch { /* persistence is optional */ }
   };
-  const [panel, setPanel] = useState<'apps' | 'forms' | 'activity' | null>(null);
+  const [panel, setPanel] = useState<HomePanel | null>(initialPanel);
   const [formsShown, setFormsShown] = useState(DASH_FORMS_INITIAL);
   // Per-form 14-day activity, for the pulse strip (api mode; local mode derives its own below).
   const [apiPulses, setApiPulses] = useState<Record<string, PulseDay[]>>({});
@@ -1414,6 +1442,7 @@ export function Dashboard() {
           layout exactly when the content box was 704px — 219px tracks, with app names and
           "12 forms · published" both truncated to nothing. Size against the real box. */}
       <PageBody className="@container/dash flex-1">
+        {user?.isDemo && <DemoNavigation installed />}
 
         {(formsFailed || statsFailed) && (
           <div

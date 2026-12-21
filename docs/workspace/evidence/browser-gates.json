@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-21",
+  "baseline": "27888658",
+  "browser": "system Chrome, desktop",
+  "command": "npm run test:e2e -- --workers=2",
+  "environment": "Isolated PHP router and MySQL 8.4 with synthetic users",
+  "runs": [
+    {
+      "label": "e2e-full",
+      "outcomes": {
+        "passed": 192,
+        "failed": 2,
+        "skipped": 14
+      },
+      "failures": [
+        "folder-packs.spec.ts:109",
+        "softn-app-page-links.spec.ts:32"
+      ],
+      "skips": [
+        "app-ai-lane.spec.ts:94",
+        "app-ai-payments.spec.ts:99",
+        "app-ai-setup.spec.ts:51",
+        "app-ai-setup.spec.ts:157",
+        "app-editors.spec.ts:20",
+        "app-editors.spec.ts:112",
+        "app-editors.spec.ts:145",
+        "backup-plugin.spec.ts:154",
+        "folder-packs.spec.ts:8",
+        "form-project-runtime.spec.ts:6",
+        "form-template-catalog.spec.ts:6",
+        "native-coffee-hosting.spec.ts:7",
+        "native-notes-hosting.spec.ts:4",
+        "native-source-record-editor.spec.ts:5"
+      ]
+    },
+    {
+      "label": "e2e-verified",
+      "outcomes": {
+        "passed": 193,
+        "failed": 1,
+        "skipped": 14
+      },
+      "failures": [
+        "native-photos-and-data.spec.ts:43"
+      ],
+      "skips": [
+        "app-ai-lane.spec.ts:94",
+        "app-ai-payments.spec.ts:99",
+        "app-ai-setup.spec.ts:51",
+        "app-ai-setup.spec.ts:157",
+        "app-editors.spec.ts:20",
+        "app-editors.spec.ts:112",
+        "app-editors.spec.ts:145",
+        "backup-plugin.spec.ts:154",
+        "folder-packs.spec.ts:8",
+        "form-project-runtime.spec.ts:6",
+        "form-template-catalog.spec.ts:6",
+        "native-coffee-hosting.spec.ts:7",
+        "native-notes-hosting.spec.ts:4",
+        "native-source-record-editor.spec.ts:5"
+      ]
+    },
+    {
+      "label": "e2e-verified-rerun",
+      "outcomes": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "failures": [],
+      "skips": []
+    },
+    {
+      "label": "e2e-clean",
+      "outcomes": {
+        "passed": 194,
+        "failed": 0,
+        "skipped": 14
+      },
+      "failures": [],
+      "skips": [
+        "app-ai-lane.spec.ts:94",
+        "app-ai-payments.spec.ts:99",
+        "app-ai-setup.spec.ts:51",
+        "app-ai-setup.spec.ts:157",
+        "app-editors.spec.ts:20",
+        "app-editors.spec.ts:112",
+        "app-editors.spec.ts:145",
+        "backup-plugin.spec.ts:154",
+        "folder-packs.spec.ts:8",
+        "form-project-runtime.spec.ts:6",
+        "form-template-catalog.spec.ts:6",
+        "native-coffee-hosting.spec.ts:7",
+        "native-notes-hosting.spec.ts:4",
+        "native-source-record-editor.spec.ts:5"
+      ]
+    }
+  ],
+  "notes": "The source PNG fixture was missing in the isolated copy. Retested the failed spec on the same stack with the fixture restored. The final fresh run supplied all fixtures before startup. Optional skips are not passes."
+}

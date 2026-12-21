@@ -961,6 +961,7 @@ ${AFTER_CALL_ROWS_JS}
   var hit = custNode.first || rowsOf(custNode)[0];
   var hasCaller = false;
   var callerMentionedDietary = false;
+  var callerWords = [];
   var checkCallback = false;
   var turnRows = rowsOf(nodes.turns);
   var turns = [];
@@ -970,12 +971,20 @@ ${AFTER_CALL_ROWS_JS}
       var spoken = String(t.text || '').trim();
       if (spoken && t.speaker === 'caller') {
         hasCaller = true;
+        callerWords.push(spoken);
         if (/\\b(allerg\\w*|anaphyla\\w*|intoleran\\w*|dietary)\\b/i.test(spoken)) callerMentionedDietary = true;
         if (/\\b(?:call (?:me|us)(?: back)?|call[ -]?back number|reach (?:me|us) (?:at|on))\\b/i.test(spoken)) checkCallback = true;
       }
       turns.push({ i: Number(t.turn_index == null ? j : t.turn_index), line: String(t.speaker || 'caller') + ': ' + spoken });
     }
   }
+  // A docket change always goes to a human, even if extraction guesses
+  // "order" from the original order number. Never let the model lift this gate.
+  var callerText = callerWords.join(' ');
+  var voidDocket = /\\bdockets?\\b/i.test(callerText) && /\\b(?:void\\w*|cancel\\w*|revers\\w*|delet\\w*)\\b/i.test(callerText);
+  var reviewOnly = (active.length ? active : sRows).some(function (row) {
+    return row && row.answers && String(row.answers.instructions || '').indexOf('[FormLogic Review only v1]') >= 0;
+  });
   turns.sort(function (x, y) { return x.i - y.i; });
   var lines = [];
   var incompleteTranscript = turns.length >= 200;
@@ -995,6 +1004,9 @@ ${EVENT_AGE_JS}
     hasTranscript: lines.length > 0,
     hasCaller: hasCaller,
     callerMentionedDietary: callerMentionedDietary,
+    reviewOnly: reviewOnly,
+    reviewDisabled: reviewOnly && !active.length,
+    voidDocket: voidDocket,
     checkCallback: checkCallback,
     incompleteTranscript: incompleteTranscript,
     orderConflict: orderConflict,
@@ -1027,11 +1039,32 @@ ${AFTER_CALL_ROWS_JS}
   });
   // A late, differently keyed settlement can run after the operator changed
   // desks. Never reinterpret the saved order as a booking or clear its task.
-  if (orderExists || ctx.hasCaller === false) {
+  if (orderExists || ctx.hasCaller === false || ctx.reviewDisabled === true) {
     return {
-      summaryLine: orderExists ? 'Order already recorded for this call.' : 'No caller speech to process.',
+      summaryLine: ctx.reviewDisabled ? 'Review desk is inactive.' : orderExists ? 'Order already recorded for this call.' : 'No caller speech to process.',
       hasCall: false, hasCustomerCreate: false, hasAppointment: false, hasAppointment2: false,
       hasAppointment3: false, hasOrder: false, hasTask: false, hasPriorTaskClose: false, hasKickoffSms: false
+    };
+  }
+  if (ctx.reviewOnly === true || ctx.voidDocket === true) {
+    var callRows = rowsOf(nodes.calls).filter(function (row) {
+      return row && row.answers && row.answers.call_id === callId;
+    });
+    var reviewId = 'review_' + callId;
+    var seen = rowsOf(nodes.direct_tasks).some(function (row) {
+      return row && row.answers && row.answers.call_id === callId && row.answers.request_id === reviewId;
+    });
+    var allowed = /^[a-zA-Z0-9_.:-]{1,128}$/.test(callId) && !seen && callRows.length === 1 && !!callRows[0].id;
+    // Store only a pointer to the original call. No transcript or model
+    // fields are copied, no SMS loop, callback, posting or native action.
+    return {
+      summaryLine: allowed ? 'Human review required.' : 'Review already recorded or original call unavailable.',
+      hasCall: false, hasCustomerCreate: false, hasAppointment: false, hasAppointment2: false,
+      hasAppointment3: false, hasOrder: false, hasTask: allowed, hasPriorTaskClose: false, hasKickoffSms: false,
+      task: allowed ? { status: 'open', priority: ctx.voidDocket ? 'high' : 'medium', call_id: callId,
+        request_id: reviewId, call_link: callRows[0].id, summary: ctx.voidDocket
+          ? 'Review the requested docket void against the original order. No change has been made.'
+          : 'Review the caller’s message and decide whether to follow up. No change has been made.' } : {}
     };
   }
   var raw = String((typeof nodes.extract === 'string' ? nodes.extract : (nodes.extract || {}).content) || '').trim();
@@ -2333,6 +2366,11 @@ const FLOW_APPOINTMENT_REQUEST_APPLY = `(function () {
     return r && r.answers && r.answers.active !== 'no' && String(r.answers.order_app_id || '').trim();
   });
   if (orderDesk) reason = 'order desk accepts messages and order requests only';
+  var settingsRows = rowsOf(nodes.settings);
+  var activeRows = settingsRows.filter(function (r) { return r && r.answers && r.answers.active !== 'no'; });
+  if ((activeRows.length ? activeRows : settingsRows).some(function (r) {
+    return r && r.answers && String(r.answers.instructions || '').indexOf('[FormLogic Review only v1]') >= 0;
+  })) reason = 'review desk accepts messages only';
   var ok = reason === '';
   var whenLabel = date + ' at ' + time;
   var appointment = {

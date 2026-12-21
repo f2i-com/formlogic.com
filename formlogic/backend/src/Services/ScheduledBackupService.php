@@ -572,6 +572,10 @@ FormLogic scheduled backup — how to restore
    of the apps/forms/records — nothing existing is overwritten.
 
 2) WHOLE SITE (disaster recovery, server access required)
+   Stop workers and web writes before restoring. Set WORKSPACE_READ, WORKSPACE_WRITE
+   and WORKSPACE_EVENTS to 0 and use a new WORKSPACE_CONNECTION_EPOCH. Keep links
+   paused until the owner has reconciled guest receipts and reviewed each mapping.
+
    a. Restore database.sql.gz into MySQL (it is one statement per line):
       gunzip -c database.sql.gz | mysql -u <user> -p <database>
    b. Each accounts/<userId>.zip carries that user's record databases VERBATIM

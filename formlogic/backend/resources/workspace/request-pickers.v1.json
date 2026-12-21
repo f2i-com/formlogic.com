@@ -1,0 +1,1284 @@
+{
+  "apps": {
+    "FL-001": {
+      "family": "hire",
+      "slug": "fl-001-equipment-hire",
+      "manifest": "fl-001-equipment-hire",
+      "version": "1.1.0",
+      "schema": 3,
+      "hash": "c268d51878738c055c5424ce2dbf63178350022313fad25644ba95839123943d",
+      "settings": "settings",
+      "site": "depot_name"
+    },
+    "FL-002": {
+      "family": "party",
+      "slug": "fl-002-party-hire-packages",
+      "manifest": "fl-002-party-hire-packages",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "186cb9169585480ae1f7d9c7ec5f21bb9d216d05ccd8928e6f7ccb3f08242f82",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-006": {
+      "family": "FL-006",
+      "slug": "fl-006-portable-toilet-hire",
+      "manifest": "fl-006-portable-toilet-hire",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "5e87f1868e070269921471a858bbe134551c22608661a8436fb6bbf55d1902f1",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-012": {
+      "family": "FL-012",
+      "slug": "fl-012-lawn-mowing",
+      "manifest": "fl-012-lawn-mowing",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "da5b2dfc6c839130c4ee77e93a25222c9cd4a0bf2425a21857b26c9143c1124e",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-016": {
+      "family": "FL-016",
+      "slug": "fl-016-air-conditioning-service",
+      "manifest": "fl-016-air-conditioning-service",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "c0e84ebf3f40efed84c818e0a58c9b2c2514b6a1e680196eec03ccc918da9568",
+      "settings": "settings",
+      "site": "company_name"
+    },
+    "FL-018": {
+      "family": "FL-018",
+      "slug": "fl-018-house-painting-estimates",
+      "manifest": "fl-018-house-painting-estimates",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "40d3a2351c1b73e1dc09ab3033b076fe4bba590bb3428aa48494ac5aa859a4a4",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-021": {
+      "family": "builder",
+      "slug": "fl-021-builder-selections",
+      "manifest": "fl-021-builder-selections",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "4569bc086553cedb76e43fa5802b41f222bfb15009fcc6d4a9d275cbad050238",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-022": {
+      "family": "drawing",
+      "slug": "fl-022-architectural-drawing-register",
+      "manifest": "fl-022-architectural-drawing-register",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "5276c7ed6a8d762433e50a57798429c1b579d7ff4f5827edffd12e04ee5154b9",
+      "settings": "settings",
+      "site": "practice_name"
+    },
+    "FL-025": {
+      "family": "FL-025",
+      "slug": "fl-025-cabinetmaking-cut-lists",
+      "manifest": "fl-025-cabinetmaking-cut-lists",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "6b8387c912de70ff39962954915b57b978b508491ebaf5ad9da178ccb9898fc0",
+      "settings": "app_settings",
+      "site": "business_name"
+    },
+    "FL-026": {
+      "family": "FL-026",
+      "slug": "fl-026-flooring-roll-allocation",
+      "manifest": "fl-026-flooring-roll-allocation",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "fcee33d3a121c3a392001593d2df23029455a4e9bb52e8d7e15c0c7b4b085113",
+      "settings": "settings",
+      "site": "shop_name"
+    },
+    "FL-028": {
+      "family": "FL-028",
+      "slug": "fl-028-construction-handover",
+      "manifest": "fl-028-construction-handover",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "cfb4f0b46f3ce4b828f15bc4cc1cb8f7c435d5680ecf849486c2954e12d721ba",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-029": {
+      "family": "FL-029",
+      "slug": "fl-029-survey-field-records",
+      "manifest": "fl-029-survey-field-records",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "976f090d43b215afb9d11a63d830667fd477eabe0acd0a0221c7453fe0a95f14",
+      "settings": "settings",
+      "site": "practice_name"
+    },
+    "FL-033": {
+      "family": "courier",
+      "slug": "fl-033-courier-dispatch-pod",
+      "manifest": "fl-033-courier-dispatch-pod",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "6b6925e64cd80bb3ad2459002a0d4e5a7f862aa411e9d2aea48639653acf6b1a",
+      "settings": "settings",
+      "site": "depot_name"
+    },
+    "FL-034": {
+      "family": "FL-034",
+      "slug": "fl-034-furniture-delivery-assembly",
+      "manifest": "fl-034-furniture-delivery-assembly",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "fa71fb1821f4f86f564558cfe7b3098596ac9ab366035a67a2d114e825f1731c",
+      "settings": "app_settings",
+      "site": "business_name"
+    },
+    "FL-035": {
+      "family": "freight",
+      "slug": "fl-035-freight-consolidation",
+      "manifest": "fl-035-freight-consolidation",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "cb0acc00a64fffb03d029dd111b8837433b140a0961833e315883d352a6e0186",
+      "settings": "settings",
+      "site": "origin_depot_name"
+    },
+    "FL-037": {
+      "family": "FL-037",
+      "slug": "fl-037-pallet-crate-exchange",
+      "manifest": "fl-037-pallet-crate-exchange",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "e9307ceb3fc35181f979493a357df83df8fff7e71dd77f6352d656847c757d44",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-040": {
+      "family": "FL-040",
+      "slug": "fl-040-freight-damage-claims",
+      "manifest": "fl-040-freight-damage-claims",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "99a088c86e71e49b9703e03601c24f7e80f4efaafe930f118e02a508c2a3eb19",
+      "settings": "settings",
+      "site": "company_name"
+    },
+    "FL-045": {
+      "family": "FL-045",
+      "slug": "fl-045-windscreen-replacement",
+      "manifest": "fl-045-windscreen-replacement",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "77dd5c1199f9198863570c9a5fd2807b4e0353b67675f7a3ab6062126832de90",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-047": {
+      "family": "FL-047",
+      "slug": "fl-047-marina-berth-allocation",
+      "manifest": "fl-047-marina-berth-allocation",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "778eb606f7abbb4565c995dc12fd38d3b0f320cc7899dc422bd22a80cf937f96",
+      "settings": "settings",
+      "site": "marina_name"
+    },
+    "FL-051": {
+      "family": "FL-051",
+      "slug": "fl-051-self-storage-unit-management",
+      "manifest": "fl-051-self-storage-unit-management",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "4ee65d18840e1bd26a140c4888f42ef174d521a7ec14edd160e1830814b7b813",
+      "settings": "settings",
+      "site": "facility_name"
+    },
+    "FL-052": {
+      "family": "FL-052",
+      "slug": "fl-052-strata-requests-committee",
+      "manifest": "fl-052-strata-requests-committee",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "2845ece90effad6687298e1352d45d6d34a86a709e280f7847092a387187be1a",
+      "settings": "settings",
+      "site": "scheme_name"
+    },
+    "FL-055": {
+      "family": "cowork",
+      "slug": "fl-055-coworking-desks-credits",
+      "manifest": "fl-055-coworking-desks-credits",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "fa26ec98d54427fc7c8fcda955497f95058d56c45c0d2236c715ab35bf5f9971",
+      "settings": "settings",
+      "site": "site_address"
+    },
+    "FL-057": {
+      "family": "FL-057",
+      "slug": "fl-057-commercial-lease-milestones",
+      "manifest": "fl-057-commercial-lease-milestones",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "a7f9923d96a233f8aeaeec1c34841593d2c79f51e8a36c3216c34833e848b1f7",
+      "settings": "settings",
+      "site": "portfolio_name"
+    },
+    "FL-061": {
+      "family": "FL-061",
+      "slug": "fl-061-caravan-park-reservations",
+      "manifest": "fl-061-caravan-park-reservations",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "bade40cb6ff715f6b9f75d6121db478902d0d16cc1583ad0d4708cc908522334",
+      "settings": "settings",
+      "site": "park_name"
+    },
+    "FL-063": {
+      "family": "tour",
+      "slug": "fl-063-guided-tour-departures",
+      "manifest": "fl-063-guided-tour-departures",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "fafa420e5e023dbb2d25417ead61f6ae948880121804d2264c2925b007def3fc",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-064": {
+      "family": "travel",
+      "slug": "fl-064-travel-agent-itinerary",
+      "manifest": "fl-064-travel-agent-itinerary",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "a39ddcf614d9de3778a5a922ce9f59cd5e8505c2cfd29fc64ee616c803056acd",
+      "settings": "settings",
+      "site": "agency_name"
+    },
+    "FL-066": {
+      "family": "sailings",
+      "slug": "fl-066-charter-boat-seat-sales",
+      "manifest": "fl-066-charter-boat-seat-sales",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "fbcd497e355c13e3caf08f250f51b467cb669d84ce0c127b9f2109533e490bcb",
+      "settings": "settings",
+      "site": "operator_name"
+    },
+    "FL-067": {
+      "family": "FL-067",
+      "slug": "fl-067-group-retreat-planner",
+      "manifest": "fl-067-group-retreat-planner",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "8810f95a1b66621db3e4432ce631dc8024bdcfee505b55a59467dd223b261c02",
+      "settings": "app_settings",
+      "site": "default_venue_name"
+    },
+    "FL-069": {
+      "family": "referrals",
+      "slug": "fl-069-visitor-centre-referrals",
+      "manifest": "fl-069-visitor-centre-referrals",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "badce58e70fb52c3d6bcaf2d352657fa9f6deeb06332e3b4a9a2cbdf60026f4a",
+      "settings": "settings",
+      "site": "centre_name"
+    },
+    "FL-071": {
+      "family": "FL-071",
+      "slug": "fl-071-bakery-wholesale-orders",
+      "manifest": "fl-071-bakery-wholesale-orders",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "389579dd31a66887cf833ef290744637f8cb5922fddb8ae1c149aa3977ba226c",
+      "settings": "settings",
+      "site": "bakery_name"
+    },
+    "FL-072": {
+      "family": "FL-072",
+      "slug": "fl-072-custom-cake-orders",
+      "manifest": "fl-072-custom-cake-orders",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "d53ee4cd2cec730c5dc40cf891a075a2510531e9fd9f89d54ed563c290d5482d",
+      "settings": "settings",
+      "site": "bakery_name"
+    },
+    "FL-074": {
+      "family": "FL-074",
+      "slug": "fl-074-meal-prep-subscriptions",
+      "manifest": "fl-074-meal-prep-subscriptions",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "b7b5755d184dbe01495af636f04a73529787a1935364bf8c900a3394f9951ce2",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-076": {
+      "family": "FL-076",
+      "slug": "fl-076-market-stall-sales",
+      "manifest": "fl-076-market-stall-sales",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "715209fe4024bdf030e3c4ee2e10224345f4ac991eec4dc50d54bb93dc645727",
+      "settings": "settings",
+      "site": "stall_name"
+    },
+    "FL-077": {
+      "family": "FL-077",
+      "slug": "fl-077-csa-box-orders",
+      "manifest": "fl-077-csa-box-orders",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "6d645e5b9699ff14b301400b3f4876ef9b7c99511810dee1a3f3445fe5c49142",
+      "settings": "settings",
+      "site": "farm_name"
+    },
+    "FL-078": {
+      "family": "FL-078",
+      "slug": "fl-078-restaurant-set-menu-preorders",
+      "manifest": "fl-078-restaurant-set-menu-preorders",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "ab02b07a5a50f1c6f81a27a4490757c025040538aec286e044026ce58f07a066",
+      "settings": "settings",
+      "site": "venue_name"
+    },
+    "FL-080": {
+      "family": "FL-080",
+      "slug": "fl-080-reusable-cup-deposit",
+      "manifest": "fl-080-reusable-cup-deposit",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "9e06d60259d682153a81855c31ef43b1958063547c40e33c5de584b32c32dd55",
+      "settings": "settings",
+      "site": "event_name"
+    },
+    "FL-083": {
+      "family": "FL-083",
+      "slug": "fl-083-florist-orders-deliveries",
+      "manifest": "fl-083-florist-orders-deliveries",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "ff1547cf89fe01decc7cd4ee64eff1e2a25826c6a32b7d94429aabdec1d1f557",
+      "settings": "settings",
+      "site": "shop_name"
+    },
+    "FL-088": {
+      "family": "FL-088",
+      "slug": "fl-088-picture-framing-workshop",
+      "manifest": "fl-088-picture-framing-workshop",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "2f18b26ae438261e0fdabef5b0d893e9dfe6065cf143560f72d60c6e8403ef2b",
+      "settings": "settings",
+      "site": "workshop_name"
+    },
+    "FL-092": {
+      "family": "FL-092",
+      "slug": "fl-092-bill-of-materials-costing",
+      "manifest": "fl-092-bill-of-materials-costing",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "b60b61688cde2c18349b6d403b1a19f73bb19e21440c98f8f0efa6c538d16012",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-094": {
+      "family": "FL-094",
+      "slug": "fl-094-product-batch-traceability",
+      "manifest": "fl-094-product-batch-traceability",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "47ac7d23a5191b5973e3df1e19ea604211c71706a12d566886f6c047981289dc",
+      "settings": "app_settings",
+      "site": "producer_name"
+    },
+    "FL-095": {
+      "family": "FL-095",
+      "slug": "fl-095-supplier-sample-spec-approval",
+      "manifest": "fl-095-supplier-sample-spec-approval",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "83ddc87c0ef8bb7e1769e463c79f73b7e491c06874a9f25ee8269b8cf47678c3",
+      "settings": "settings",
+      "site": "company_name"
+    },
+    "FL-100": {
+      "family": "calibration",
+      "slug": "fl-100-factory-tooling-calibration",
+      "manifest": "fl-100-factory-tooling-calibration",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "3b2c475b0adc51c1380b41646b2a266ac78bb8992df297764633204948e442cc",
+      "settings": "settings",
+      "site": "facility_name"
+    },
+    "FL-106": {
+      "family": "FL-106",
+      "slug": "fl-106-cut-flower-farm-orders",
+      "manifest": "fl-106-cut-flower-farm-orders",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "7ab53def839a13db1eec16c76fce11acbf31bc27074eecaf5ba83b54ae293e4e",
+      "settings": "app_settings",
+      "site": "packhouse_name"
+    },
+    "FL-107": {
+      "family": "FL-107",
+      "slug": "fl-107-farm-gate-egg-sales",
+      "manifest": "fl-107-farm-gate-egg-sales",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "51b681fbb50c15100abc51edb41d5e34fc680efa1686ac7c6080ccf85e3047d3",
+      "settings": "settings",
+      "site": "farm_name"
+    },
+    "FL-124": {
+      "family": "FL-124",
+      "slug": "fl-124-community-compost-tracking",
+      "manifest": "fl-124-community-compost-tracking",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "c6730967ba89959f61c3cc87fa1ed4a14285bb016242e9c3d51f3a297c3c0bf9",
+      "settings": "settings",
+      "site": "hub_name"
+    },
+    "FL-126": {
+      "family": "FL-126",
+      "slug": "fl-126-tree-inventory-arborist",
+      "manifest": "fl-126-tree-inventory-arborist",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "a92dfc8ca8fcfcedd5ddaf446b959480c09619891dab9b527edb9c86254d6348",
+      "settings": "settings",
+      "site": "org_name"
+    },
+    "FL-152": {
+      "family": "FL-152",
+      "slug": "fl-152-nail-art-design-quotes",
+      "manifest": "fl-152-nail-art-design-quotes",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "c823805c7dd604eea0993a65349ad1c63c1ae3b022a3a5396dbc62e72f8e1f46",
+      "settings": "app_settings",
+      "site": "studio_name"
+    },
+    "FL-158": {
+      "family": "beauty",
+      "slug": "fl-158-beauty-chair-rentals",
+      "manifest": "fl-158-beauty-chair-rentals",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "93bb7b13275af6075b53e2d5282b1b2c694915cba287bb6abe1b96299f19aec0",
+      "settings": "settings",
+      "site": "studio_name"
+    },
+    "FL-172": {
+      "family": "FL-172",
+      "slug": "fl-172-tennis-social-rotation",
+      "manifest": "fl-172-tennis-social-rotation",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "ff6aabe30852fce92039b2b8b6e8a3a349429aa1628d20c95dde14e4c0c0e00e",
+      "settings": "settings",
+      "site": "club_name"
+    },
+    "FL-177": {
+      "family": "FL-177",
+      "slug": "fl-177-indoor-climbing-routes",
+      "manifest": "fl-177-indoor-climbing-routes",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "c2aaee29ab566d0d067d20829300dd31e9cae4b34dab7c753363fa79f3161504",
+      "settings": "app_settings",
+      "site": "gym_name"
+    },
+    "FL-182": {
+      "family": "FL-182",
+      "slug": "fl-182-volunteer-shift-coordination",
+      "manifest": "fl-182-volunteer-shift-coordination",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "6c3ae033edb9608d0b60ca3f5cf8e689456b92e4907d65e16a8d7571c94b4947",
+      "settings": "settings",
+      "site": "primary_hub_name"
+    },
+    "FL-186": {
+      "family": "FL-186",
+      "slug": "fl-186-community-garden-plots",
+      "manifest": "fl-186-community-garden-plots",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "5e5c9a2fc75501baad7536df77ac0b8a4ef5f33c3255e7dd969a69349d90978b",
+      "settings": "settings",
+      "site": "garden_name"
+    },
+    "FL-188": {
+      "family": "hall",
+      "slug": "fl-188-community-hall-bookings",
+      "manifest": "fl-188-community-hall-bookings",
+      "version": "1.1.0",
+      "schema": 3,
+      "hash": "0c32be84c512d7d6e354b44bd438ed6cb22ebe46b0e844b5628816627d794c8c",
+      "settings": "settings",
+      "site": "hall_name"
+    },
+    "FL-192": {
+      "family": "FL-192",
+      "slug": "fl-192-festival-stallholders",
+      "manifest": "fl-192-festival-stallholders",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "54accbd2f785409f9f8dfdcc168bb83042c56d875191fbcb2bc606406b3efe5e",
+      "settings": "app_settings",
+      "site": "organisation_name"
+    },
+    "FL-193": {
+      "family": "FL-193",
+      "slug": "fl-193-live-music-bookings",
+      "manifest": "fl-193-live-music-bookings",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "ea625007c0a9c866c8ad05a9846a03f03f3fe530629da828e9b5b421347308e1",
+      "settings": "settings",
+      "site": "agency_name"
+    },
+    "FL-194": {
+      "family": "FL-194",
+      "slug": "fl-194-stage-crew-cues",
+      "manifest": "fl-194-stage-crew-cues",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "cee332e4c8fdea87f13a4093e21db9d0b4a2c0587f6d1b4b572a89a2d2b4682f",
+      "settings": "settings",
+      "site": "company_name"
+    },
+    "FL-195": {
+      "family": "conference",
+      "slug": "fl-195-conference-programme",
+      "manifest": "fl-195-conference-programme",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "f622380b8327d4325c38f76a0d6f1731df60d15edc057b9c94c3e045de4ca2e8",
+      "settings": "settings",
+      "site": "venue_name"
+    },
+    "FL-196": {
+      "family": "FL-196",
+      "slug": "fl-196-party-entertainment",
+      "manifest": "fl-196-party-entertainment",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "077c4ae98a18cfbe2895de78af2a2241b1a2bf1f110ff1d32fbe932de02b9a57",
+      "settings": "app_settings",
+      "site": "agency_name"
+    },
+    "FL-197": {
+      "family": "FL-197",
+      "slug": "fl-197-photo-booth-hire",
+      "manifest": null,
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "b7813fbc3be71b4795ed8325e011dfce4b0f624a0ebb1f05637add507733225a",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-198": {
+      "family": "FL-198",
+      "slug": "fl-198-exhibition-stand-orders",
+      "manifest": "fl-198-exhibition-stand-orders",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "e05454fa6ee97dbab27bc3b3249bdec8d14f21dcf6345115ed3409fa69c501b5",
+      "settings": "settings",
+      "site": "event_name"
+    },
+    "FL-199": {
+      "family": "FL-199",
+      "slug": "fl-199-independent-cinema-seats",
+      "manifest": "fl-199-independent-cinema-seats",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "f7cffd11dde6a9b020ffe6aa0346fdb478d0f1714aa1704d12ce5c011acb709d",
+      "settings": "settings",
+      "site": "cinema_name"
+    },
+    "FL-200": {
+      "family": "FL-200",
+      "slug": "fl-200-escape-room-sessions",
+      "manifest": "fl-200-escape-room-sessions",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "8da8fab71c7a6f3e76c16fc7fc2b0bffb265f6b5b3eeed06339234e533d1054f",
+      "settings": "settings",
+      "site": "venue_name"
+    },
+    "FL-201": {
+      "family": "FL-201",
+      "slug": "fl-201-printing-signage-proofs",
+      "manifest": "fl-201-printing-signage-proofs",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "47f99fa9aac7ac6ab5ac4b38c679154d5eef033d6e1093c43a80b51ff32b5bc1",
+      "settings": "app_settings",
+      "site": "shop_name"
+    },
+    "FL-203": {
+      "family": "FL-203",
+      "slug": "fl-203-video-editing-review",
+      "manifest": "fl-203-video-editing-review",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "d3d0ab2fb12af4e215b199d26aa972199555424914c49bf0829e0ba776703b71",
+      "settings": "settings",
+      "site": "studio_name"
+    },
+    "FL-205": {
+      "family": "FL-205",
+      "slug": "fl-205-design-agency-briefs",
+      "manifest": "fl-205-design-agency-briefs",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "53747cbd97c5c76d62e373d29c34c47a40896e66123b5dd134d4b94adf4d9625",
+      "settings": "settings",
+      "site": "agency_name"
+    },
+    "FL-206": {
+      "family": "FL-206",
+      "slug": "fl-206-art-gallery-consignments",
+      "manifest": "fl-206-art-gallery-consignments",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "3fef8c12f7f2a22f73458cf9b168a1d687b532b8c91b0d58dbf202c9b1fa0148",
+      "settings": "settings",
+      "site": "gallery_name"
+    },
+    "FL-207": {
+      "family": "voice",
+      "slug": "fl-207-voiceover-script-pickups",
+      "manifest": null,
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "095cba703379b8fe4be1db4c9af528ae79751da30ebff8c9796fe63881fec036",
+      "settings": "settings",
+      "site": "studio_name"
+    },
+    "FL-209": {
+      "family": "FL-209",
+      "slug": "fl-209-advertising-insertion-orders",
+      "manifest": "fl-209-advertising-insertion-orders",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "ec8ad8e9d0f98744c3f805343e703339f6c270715704beca5e72efb2cc9c9919",
+      "settings": "settings",
+      "site": "publisher_name"
+    },
+    "FL-210": {
+      "family": "recording",
+      "slug": "fl-210-recording-studio-mixes",
+      "manifest": "fl-210-recording-studio-mixes",
+      "version": "1.1.0",
+      "schema": 3,
+      "hash": "8ddae0dd016796ca63254bd852fdeb07ffcd85d42ef8485f23ceb9cba76fdffa",
+      "settings": "app_settings",
+      "site": "studio_name"
+    },
+    "FL-213": {
+      "family": "FL-213",
+      "slug": "fl-213-website-content-portal",
+      "manifest": "fl-213-website-content-portal",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "40623c150557987ca3f4925754179cddfe453dc1c8714ea44d9efea6148b6e18",
+      "settings": "settings",
+      "site": "studio_name"
+    },
+    "FL-216": {
+      "family": "testing",
+      "slug": "fl-216-uat-release-decisions",
+      "manifest": "fl-216-uat-release-decisions",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "40608f656c6dbe24ac3cd96640ae049e79dea7f21d024bde96c6a98c0a2d935e",
+      "settings": "settings",
+      "site": "workspace_name"
+    },
+    "FL-218": {
+      "family": "agency",
+      "slug": "fl-218-agency-maintenance-portal",
+      "manifest": "fl-218-agency-maintenance-portal",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "2a1b18eb276e0f5be4dd29e4e482d838d93b7c14d1a0883980ca530ea297dfd9",
+      "settings": "app_settings",
+      "site": "agency_name"
+    },
+    "FL-219": {
+      "family": "av",
+      "slug": "fl-219-meeting-room-av-checks",
+      "manifest": null,
+      "version": "1.1.0",
+      "schema": 3,
+      "hash": "05e174a927d84d87453d1b13236c00ffe77f2af251b45fda0c43ac5f54a84708",
+      "settings": "settings",
+      "site": "building_site"
+    },
+    "FL-228": {
+      "family": "furniture",
+      "slug": "fl-228-interior-furniture-procurement",
+      "manifest": "fl-228-interior-furniture-procurement",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "94d775943c072164e272eee20fa5aecf4291aaa3b41514cc6dd1f78731d1ddd5",
+      "settings": "settings",
+      "site": "studio_name"
+    },
+    "FL-242": {
+      "family": "FL-242",
+      "slug": "fl-242-online-quotes-options",
+      "manifest": "fl-242-online-quotes-options",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "0789ff925e72aa674b314475edc78bb99d1f0e16a9eb1a50b8360e7e36695446",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-247": {
+      "family": "returns",
+      "slug": "fl-247-customer-warranty-returns",
+      "manifest": "fl-247-customer-warranty-returns",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "de4ca616f27f7d326b487f35828578cf5944c7ef0b0cac9b5a11039f4b0e4d1c",
+      "settings": "settings",
+      "site": "business_name"
+    },
+    "FL-248": {
+      "family": "branchOps",
+      "slug": "fl-248-branch-opening-checklists",
+      "manifest": "fl-248-branch-opening-checklists",
+      "version": "1.0.0",
+      "schema": 2,
+      "hash": "149cc8b07e0de9beec9cee6108f20d368fdf0c2d32c5445e9ae3c0d29d502774",
+      "settings": "settings",
+      "site": "organisation_name"
+    }
+  },
+  "routes": {
+    "C023": {
+      "reader": "OperationsReview",
+      "source": "FL-012",
+      "destination": "FL-242",
+      "local": null
+    },
+    "C032": {
+      "reader": "FieldServiceEvidence",
+      "source": "FL-016",
+      "destination": "FL-247",
+      "record": "f.id",
+      "version": "f.version",
+      "code": "f.fault_code",
+      "local": null,
+      "eligible": "FROM faults f JOIN units u ON u.id=f.unit_id AND u.site_id=f.site_id JOIN warranties w ON w.unit_id=u.id WHERE f.status='open' AND u.status='active' AND w.status='active' AND f.reported_on BETWEEN w.starts_on AND w.expires_on AND COALESCE(f.warranty_claim_ref,'')='' AND f.is_demo=0 AND u.is_demo=0 AND w.is_demo=0"
+    },
+    "C039": {
+      "reader": "FieldServiceEvidence",
+      "source": "FL-021",
+      "destination": "FL-025",
+      "record": "p.id",
+      "version": "c.version",
+      "code": "p.approval_ref",
+      "local": null,
+      "eligible": "FROM approvals p JOIN choices c ON p.choice_id=c.id AND p.project_id=c.project_id JOIN allowances a ON a.id=c.allowance_id AND p.allowance_id=a.id AND c.project_id=a.project_id WHERE p.decision='approved' AND c.status IN ('approved','frozen') AND a.category='Joinery & Benchtops' AND p.selected_total_cents_snapshot=c.selected_total_cents AND p.is_demo=0 AND c.is_demo=0 AND a.is_demo=0"
+    },
+    "C040": {
+      "reader": "FieldServiceEvidence",
+      "source": "FL-021",
+      "destination": "FL-026",
+      "record": "c.id",
+      "version": "c.version",
+      "code": "c.choice_ref",
+      "local": null,
+      "eligible": "FROM choices c JOIN approvals p ON p.choice_id=c.id AND p.project_id=c.project_id JOIN allowances a ON a.id=c.allowance_id AND p.allowance_id=a.id AND c.project_id=a.project_id WHERE p.decision='approved' AND c.status IN ('approved','frozen') AND a.category='Tiles & Flooring' AND p.selected_total_cents_snapshot=c.selected_total_cents AND c.product_id<>'' AND p.is_demo=0 AND c.is_demo=0 AND a.is_demo=0"
+    },
+    "C042": {
+      "reader": "FieldServiceEvidence",
+      "source": "FL-022",
+      "destination": "FL-028",
+      "record": "t.id",
+      "version": "i.version",
+      "code": "i.transmittal_ref",
+      "local": null,
+      "eligible": "FROM issues i JOIN issue_items t ON t.issue_id=i.id WHERE i.status='issued' AND i.issued_at<>'' AND t.is_demo=0 AND i.is_demo=0"
+    },
+    "C047": {
+      "reader": "FieldServiceEvidence",
+      "source": "FL-025",
+      "destination": "FL-034",
+      "record": "id",
+      "version": "version",
+      "code": "pack_code",
+      "local": null,
+      "eligible": "FROM packs WHERE status='ready' AND packed_panels_count=total_panels_expected AND packed_panels_count>0 AND packed_at<>'' AND is_demo=0"
+    },
+    "C053": {
+      "reader": "FieldServiceEvidence",
+      "source": "FL-029",
+      "destination": "FL-100",
+      "record": "id",
+      "version": "version",
+      "code": "asset_code",
+      "local": null,
+      "eligible": "FROM instruments WHERE active=1 AND is_demo=0 AND next_calibration_due<>''"
+    },
+    "C058": {
+      "reader": "DispatchReader",
+      "source": "FL-033",
+      "destination": "FL-040",
+      "record": "a.id",
+      "version": "b.version",
+      "code": "b.consignment_code",
+      "local": null,
+      "eligible": "FROM attempts a JOIN consignments b ON b.id=a.consignment_id WHERE a.outcome='failed' AND a.outcome_reason='Damaged in Transit' AND b.status IN ('failed_attempt','partially_delivered') AND a.is_demo=0 AND b.is_demo=0 AND NOT EXISTS (SELECT 1 FROM attempts later WHERE later.consignment_id=b.id AND later.id>a.id)"
+    },
+    "C059": {
+      "reader": "FieldServiceEvidence",
+      "source": "FL-034",
+      "destination": "FL-040",
+      "record": "id",
+      "version": "version",
+      "code": "id",
+      "local": null,
+      "eligible": "FROM exceptions WHERE status='open' AND item_id<>'' AND exception_type IN ('missing','damaged_in_transit','short_shipped') AND COALESCE(supplier_claim_ref,'')='' AND is_demo=0"
+    },
+    "C061": {
+      "reader": "DispatchReader",
+      "source": "FL-035",
+      "destination": "FL-037",
+      "record": "p.id",
+      "version": "p.version",
+      "code": "p.pallet_barcode",
+      "local": null,
+      "eligible": "FROM pallets p JOIN allocations a ON a.pallet_id=p.id AND a.consignment_id=p.consignment_id JOIN manifests m ON a.departure_id=m.departure_id JOIN departures d ON d.id=m.departure_id AND d.is_demo=0 AND d.status='dispatched' JOIN consignments b ON b.id=p.consignment_id AND b.is_demo=0 AND b.status IN ('in_transit','split_in_transit') WHERE p.status='dispatched' AND a.status='dispatched' AND p.pallet_type IN ('CHEP','LOSCAM','Plain') AND a.is_demo=0 AND p.is_demo=0 AND m.is_demo=0 AND m.dispatched_at<>''"
+    },
+    "C063": {
+      "reader": "FieldServiceEvidence",
+      "source": "FL-037",
+      "destination": "FL-040",
+      "record": "d.id",
+      "version": "d.version",
+      "code": "d.dispute_code",
+      "local": null,
+      "eligible": "FROM disputes d JOIN containers c ON c.id=d.container_id WHERE d.status='open' AND d.dispute_type='count_mismatch' AND d.claimed_qty_delta<>0 AND c.status='active' AND d.is_demo=0 AND c.is_demo=0"
+    },
+    "C076": {
+      "reader": "MaterialsEvidence",
+      "source": "FL-045",
+      "destination": "FL-247",
+      "record": "e.id",
+      "version": "e.version",
+      "code": "e.exception_code",
+      "local": null,
+      "eligible": "FROM exceptions e JOIN jobs j ON j.id=e.job_id JOIN parts p ON p.id=e.wrong_part_id JOIN van_loads l ON l.id=e.van_load_id AND l.part_id=p.id AND l.job_id=j.id WHERE e.status='open' AND e.exception_type='wrong_variant_sensor' AND j.status='mismatch_hold' AND l.status='mismatch_returned' AND l.released_at<>'' AND e.is_demo=0 AND j.is_demo=0 AND p.is_demo=0 AND l.is_demo=0"
+    },
+    "C085": {
+      "reader": "ChecklistReader",
+      "source": "FL-051",
+      "destination": "FL-248",
+      "record": "i.id",
+      "version": "i.version",
+      "code": "i.id",
+      "local": "checklist_ref",
+      "subject": "i.unit_id",
+      "eligible": "FROM inspections i JOIN units u ON u.id=i.unit_id JOIN agreements a ON a.id=i.agreement_id AND a.unit_id=u.id WHERE i.inspection_type='vacate_cleaning' AND i.status='pending' AND a.status='vacated' AND a.move_out_date<>'' AND u.status='awaiting_cleaning' AND i.is_demo=0 AND a.is_demo=0 AND u.is_demo=0"
+    },
+    "C099": {
+      "reader": "ServiceProposalReader",
+      "source": "FL-064",
+      "destination": "FL-066",
+      "record": "s.id",
+      "version": "s.version",
+      "code": "s.service_code",
+      "local": "sailing_ref",
+      "subject": "s.version_id",
+      "eligible": "FROM services s JOIN trips t ON t.id=s.trip_id AND t.selected_version_id=s.version_id JOIN versions v ON v.id=s.version_id AND v.trip_id=t.id JOIN days d ON d.id=s.day_id AND d.version_id=v.id AND d.trip_id=t.id WHERE s.status='planned' AND s.service_type='cruise' AND t.status='confirmed' AND v.status='selected' AND v.is_frozen=1 AND s.quantity=t.party_size AND d.day_date BETWEEN t.start_date AND t.end_date AND s.is_demo=0 AND d.is_demo=0 AND t.is_demo=0 AND v.is_demo=0"
+    },
+    "C102": {
+      "reader": "SessionEvidence",
+      "source": "FL-067",
+      "destination": "FL-188",
+      "record": "s.id",
+      "version": "s.version",
+      "code": "s.session_code",
+      "local": "space_ref",
+      "eligible": "FROM sessions s JOIN retreats r ON r.id=s.retreat_id WHERE s.status='scheduled' AND r.status='active' AND r.is_demo=0 AND s.is_demo=0"
+    },
+    "C105": {
+      "reader": "RequestEvidence",
+      "source": "FL-069",
+      "destination": "FL-063",
+      "record": "id",
+      "version": "version",
+      "code": "voucher_number",
+      "local": "departure_ref",
+      "eligible": "FROM vouchers WHERE status='pending_operator_confirmation' AND party_adults>=0 AND party_children>=0 AND preferred_start_date<=preferred_end_date AND preferred_end_date<=expiry_date AND is_demo=0"
+    },
+    "C108": {
+      "reader": "MaterialsEvidence",
+      "source": "FL-072",
+      "destination": "FL-071",
+      "record": "a.id",
+      "version": "o.version",
+      "code": "a.id",
+      "local": null,
+      "eligible": "FROM approvals a JOIN orders o ON o.id=a.order_id AND o.approved_revision_id=a.revision_id AND o.active_design_id=a.design_id AND o.approved_revision_number=a.revision_number JOIN designs d ON d.id=a.design_id AND d.order_id=o.id AND d.latest_revision_id=a.revision_id AND d.latest_revision_number=a.revision_number JOIN revisions r ON r.id=a.revision_id AND r.design_id=d.id AND r.order_id=o.id AND r.revision_number=a.revision_number WHERE a.decision='approved' AND a.is_active=1 AND COALESCE(a.invalidated_at,'')='' AND o.status='design_approved' AND r.status='approved' AND COALESCE(r.superseded_by_revision_id,'')='' AND a.is_demo=0 AND o.is_demo=0 AND d.is_demo=0 AND r.is_demo=0 AND o.servings_target=(SELECT SUM(t.servings) FROM tiers t WHERE t.order_id=o.id AND t.is_demo=0) AND (SELECT COUNT(*) FROM approvals x WHERE x.order_id=o.id AND x.decision='approved' AND x.is_active=1)=1"
+    },
+    "C117": {
+      "reader": "OperationsReview",
+      "source": "FL-078",
+      "destination": "FL-071",
+      "local": "standing_order"
+    },
+    "C120": {
+      "reader": "OperationsReview",
+      "source": "FL-080",
+      "destination": "FL-076",
+      "local": "product_ref"
+    },
+    "C148": {
+      "reader": "MaterialsEvidence",
+      "source": "FL-106",
+      "destination": "FL-083",
+      "record": "a.id",
+      "version": "o.version",
+      "code": "a.allocation_code",
+      "local": null,
+      "eligible": "FROM allocations a JOIN orders o ON o.id=a.order_id AND o.variety_id=a.variety_id AND o.harvest_week=a.harvest_week JOIN varieties v ON v.id=a.variety_id WHERE a.status='active' AND o.status='issued' AND o.issued_at<>'' AND a.is_demo=0 AND o.is_demo=0 AND v.is_demo=0 AND a.allocated_stems=o.allocated_stems AND a.stems_per_bunch_snapshot=o.stems_per_bunch_snapshot AND a.stems_per_bunch_snapshot>0 AND a.shortage_stems=o.shortage_stems AND a.reserved_stems=o.reserved_stems AND a.reserved_stems=a.allocated_stems+a.shortage_stems AND a.shortage_stems>=0 AND a.allocated_loose_stems=a.allocated_stems%a.stems_per_bunch_snapshot AND a.allocated_whole_bunches*a.stems_per_bunch_snapshot+a.allocated_loose_stems=a.allocated_stems AND (SELECT COUNT(*) FROM allocations x WHERE x.order_id=o.id AND x.status='active')=1"
+    },
+    "C175": {
+      "reader": "MaterialsEvidence",
+      "source": "FL-124",
+      "destination": "FL-186",
+      "record": "d.id",
+      "version": "d.version",
+      "code": "d.distribution_code",
+      "local": "plot_ref",
+      "eligible": "FROM distributions d JOIN batches b ON b.id=d.batch_id AND b.site_id=d.site_id JOIN members m ON m.id=d.member_id WHERE d.is_voided=0 AND b.stage IN ('ready','depleted') AND m.status='active' AND d.is_demo=0 AND b.is_demo=0 AND m.is_demo=0 AND b.ready_date<>'' AND d.distribution_date>=b.ready_date AND b.finished_output_grams>=(SELECT SUM(x.weight_grams) FROM distributions x WHERE x.batch_id=b.id AND x.is_voided=0)"
+    },
+    "C177": {
+      "reader": "RequestEvidence",
+      "source": "FL-126",
+      "destination": "FL-052",
+      "record": "id",
+      "version": "version",
+      "code": "request_number",
+      "local": null,
+      "eligible": "FROM requests WHERE status='approved' AND approved_date<>'' AND approved_by<>'' AND is_demo=0"
+    },
+    "C203": {
+      "reader": "RequestEvidence",
+      "source": "FL-152",
+      "destination": "FL-158",
+      "record": "id",
+      "version": "version",
+      "code": "appointment_code",
+      "local": "station_ref",
+      "eligible": "FROM appointments WHERE status='booked' AND is_demo=0"
+    },
+    "C223": {
+      "reader": "SessionEvidence",
+      "source": "FL-172",
+      "destination": "FL-188",
+      "record": "id",
+      "version": "version",
+      "code": "booking_code",
+      "local": "space_ref",
+      "eligible": "FROM bookings WHERE status='confirmed' AND is_demo=0"
+    },
+    "C228": {
+      "reader": "ChecklistReader",
+      "source": "FL-177",
+      "destination": "FL-248",
+      "record": "r.id",
+      "version": "r.version",
+      "code": "r.reset_code",
+      "local": "checklist_ref",
+      "subject": "r.section_id",
+      "eligible": "FROM resets r JOIN sections s ON s.id=r.section_id AND s.wall_id=r.wall_id JOIN walls w ON w.id=s.wall_id WHERE r.status='scheduled' AND s.status='active' AND w.status='active' AND r.is_demo=0 AND s.is_demo=0 AND w.is_demo=0"
+    },
+    "C239": {
+      "reader": "SupportReader",
+      "source": "FL-188",
+      "destination": "FL-219",
+      "record": "s.id",
+      "version": "s.version",
+      "code": "s.session_code",
+      "local": "room",
+      "eligible": "FROM sessions s JOIN spaces r ON r.id=s.space_id JOIN groups g ON g.id=s.group_id WHERE s.status='scheduled' AND r.has_av=1 AND r.status='active' AND g.status='active' AND s.is_demo=0 AND r.is_demo=0 AND g.is_demo=0 AND NOT EXISTS (SELECT 1 FROM closures x WHERE x.status='active' AND x.closure_date=s.session_date AND (x.space_id=r.id OR x.space_id IS NULL) AND x.start_min<s.end_min AND x.end_min>s.start_min)"
+    },
+    "C243": {
+      "reader": "MediaReader",
+      "source": "FL-192",
+      "destination": "FL-198",
+      "local": "service_code"
+    },
+    "C244": {
+      "reader": "MediaReader",
+      "source": "FL-193",
+      "destination": "FL-194",
+      "local": "production"
+    },
+    "C246": {
+      "reader": "ServiceProposalReader",
+      "source": "FL-195",
+      "destination": "FL-219",
+      "record": "s.id",
+      "version": "s.version",
+      "code": "s.session_code",
+      "local": "room_ref",
+      "subject": "s.room_id",
+      "eligible": "FROM sessions s JOIN rooms r ON r.id=s.room_id JOIN tracks t ON t.id=s.track_id WHERE s.status='published' AND s.published_at<>'' AND r.status='active' AND t.status='active' AND s.is_demo=0 AND t.is_demo=0 AND r.is_demo=0 AND s.session_format<>'break' AND NOT EXISTS (SELECT 1 FROM sessions o WHERE o.room_id=r.id AND o.id<>s.id AND o.session_date=s.session_date AND o.status IN ('scheduled','published') AND o.start_min<s.end_min AND s.start_min<o.end_min)"
+    },
+    "C247": {
+      "reader": "MediaReader",
+      "source": "FL-196",
+      "destination": "FL-002",
+      "local": "kit_ref"
+    },
+    "C248": {
+      "reader": "MediaReader",
+      "source": "FL-197",
+      "destination": "FL-001",
+      "local": "equipment"
+    },
+    "C250": {
+      "reader": "SupportReader",
+      "source": "FL-199",
+      "destination": "FL-219",
+      "record": "s.id",
+      "version": "s.version",
+      "code": "s.screening_code",
+      "local": "room",
+      "eligible": "FROM screenings s JOIN screens r ON r.id=s.screen_id JOIN films f ON f.id=s.film_id WHERE s.status IN ('scheduled','on_sale') AND r.status='active' AND f.status='active' AND s.runtime_min>0 AND s.end_minute=s.start_minute+s.runtime_min AND s.buffer_end_minute>=s.end_minute AND s.is_demo=0 AND r.is_demo=0 AND f.is_demo=0"
+    },
+    "C251": {
+      "reader": "ChecklistReader",
+      "source": "FL-200",
+      "destination": "FL-248",
+      "record": "r.id",
+      "version": "r.version",
+      "code": "r.reset_code",
+      "local": "checklist_ref",
+      "subject": "r.room_id",
+      "eligible": "FROM resets r JOIN rooms u ON u.id=r.room_id JOIN sessions s ON s.id=r.session_id AND s.room_id=r.room_id WHERE r.status='in_progress' AND s.status='completed' AND u.status='needs_reset' AND r.is_demo=0 AND s.is_demo=0 AND u.is_demo=0"
+    },
+    "C254": {
+      "reader": "MediaReader",
+      "source": "FL-203",
+      "destination": "FL-207",
+      "local": "line_ref"
+    },
+    "C256": {
+      "reader": "MediaReader",
+      "source": "FL-205",
+      "destination": "FL-213",
+      "local": "site_ref"
+    },
+    "C257": {
+      "reader": "MediaReader",
+      "source": "FL-205",
+      "destination": "FL-203",
+      "local": "project_ref"
+    },
+    "C258": {
+      "reader": "MediaReader",
+      "source": "FL-206",
+      "destination": "FL-088",
+      "local": "frame_type"
+    },
+    "C261": {
+      "reader": "MediaReader",
+      "source": "FL-209",
+      "destination": "FL-201",
+      "local": "print_job"
+    },
+    "C265": {
+      "reader": "SupportReader",
+      "source": "FL-213",
+      "destination": "FL-218",
+      "record": "v.id",
+      "version": "a.version",
+      "code": "v.review_code",
+      "local": "release",
+      "eligible": "FROM reviews v JOIN assets a ON a.id=v.asset_id AND a.site_id=v.site_id AND a.page_id=v.page_id AND a.section_id=v.section_id AND a.request_id=v.request_id JOIN requests r ON r.id=a.request_id AND r.accepted_asset_id=a.id AND r.site_id=a.site_id AND r.page_id=a.page_id JOIN pages p ON p.id=a.page_id AND p.site_id=a.site_id JOIN sections t ON t.id=a.section_id AND t.page_id=p.id JOIN sites s ON s.id=a.site_id WHERE v.decision='accepted' AND a.status='accepted' AND r.status='accepted' AND p.status='complete' AND t.status='complete' AND s.status='ready_to_export' AND v.is_demo=0 AND a.is_demo=0 AND r.is_demo=0 AND p.is_demo=0 AND s.is_demo=0 AND t.is_demo=0 AND NOT EXISTS (SELECT 1 FROM reviews x WHERE x.request_id=r.id AND x.id<>v.id AND x.created_at>=v.created_at) AND NOT EXISTS (SELECT 1 FROM assets y WHERE y.request_id=r.id AND y.revision_no>a.revision_no)"
+    },
+    "C268": {
+      "reader": "SupportReader",
+      "source": "FL-216",
+      "destination": "FL-218",
+      "record": "d.id",
+      "version": "d.version",
+      "code": "d.decision_code",
+      "local": "release",
+      "eligible": "FROM decisions d JOIN builds b ON b.id=d.build_id WHERE d.status='issued' AND d.decision='approved' AND b.status='approved' AND d.is_demo=0 AND b.is_demo=0 AND d.passed_runs_count>0 AND d.failed_runs_count=0 AND d.waived_runs_count=0 AND d.pending_retests_count=0 AND d.unresolved_exceptions_count=0 AND d.unresolved_exceptions_json='[]' AND NOT EXISTS (SELECT 1 FROM decisions x WHERE x.build_id=b.id AND x.id<>d.id AND x.status='issued') AND d.passed_runs_count=(SELECT COUNT(*) FROM runs r WHERE r.build_id=b.id AND r.status<>'archived') AND d.passed_runs_count=(SELECT COUNT(*) FROM runs r JOIN outcomes o ON o.id=r.latest_outcome_id AND o.run_id=r.id WHERE r.build_id=b.id AND r.status='passed' AND r.passed_on_build_id=b.id AND r.latest_outcome_build_id=b.id AND o.build_id=b.id AND o.executed_build_id=b.id AND o.result='passed' AND o.status='recorded' AND o.scenario_id=r.scenario_id AND r.is_internal=0 AND o.is_internal=0 AND r.is_demo=0 AND o.is_demo=0)"
+    },
+    "C280": {
+      "reader": "RequestEvidence",
+      "source": "FL-228",
+      "destination": "FL-034",
+      "record": "id",
+      "version": "version",
+      "code": "order_code",
+      "local": null,
+      "eligible": "FROM orders WHERE status='ordered' AND expected_delivery_date<>'' AND is_internal=0 AND is_demo=0"
+    },
+    "C304": {
+      "reader": "MaterialsEvidence",
+      "source": "FL-001",
+      "destination": "FL-247",
+      "record": "i.id",
+      "version": "l.version",
+      "code": "i.id",
+      "local": null,
+      "eligible": "FROM inspections i JOIN returns r ON r.id=i.return_id AND r.booking_id=i.booking_id JOIN booking_lines l ON l.id=i.booking_line_id AND l.booking_id=i.booking_id AND l.asset_id=i.asset_id JOIN asset_units u ON u.id=i.asset_unit_id AND u.asset_id=l.asset_id AND l.asset_unit_id=u.id WHERE i.return_condition='damaged' AND i.placed_in_maintenance=1 AND u.status='maintenance' AND u.condition_grade='needs_repair' AND l.status='returned' AND l.qty_returned=l.qty_hired AND i.qty_returned=1 AND l.qty_hired=1 AND i.is_demo=0 AND r.is_demo=0 AND l.is_demo=0 AND u.is_demo=0"
+    },
+    "C308": {
+      "reader": "ChecklistReader",
+      "source": "FL-006",
+      "destination": "FL-248",
+      "record": "p.id",
+      "version": "p.version",
+      "code": "p.placement_code",
+      "local": "checklist_ref",
+      "subject": "p.unit_id",
+      "eligible": "FROM placements p JOIN sites s ON s.id=p.site_id JOIN units u ON u.id=p.unit_id JOIN visits v ON v.placement_id=p.id AND v.unit_id=u.id AND v.site_id=s.id AND v.scheduled_date=p.next_service_due WHERE p.status='active' AND s.status='active' AND u.status='on_site' AND v.status='scheduled' AND v.is_demo=0 AND p.is_demo=0 AND u.is_demo=0 AND s.is_demo=0 AND (v.is_revisit=0 OR EXISTS (SELECT 1 FROM visits x JOIN exceptions e ON e.visit_id=x.id WHERE x.id=v.parent_visit_id AND x.status='blocked' AND x.placement_id=p.id AND e.revisit_visit_id=v.id AND e.revisit_completed=0 AND x.is_demo=0 AND e.is_demo=0))"
+    },
+    "C313": {
+      "reader": "RequestEvidence",
+      "source": "FL-018",
+      "destination": "FL-021",
+      "record": "s.id",
+      "version": "s.version",
+      "code": "s.id",
+      "local": null,
+      "eligible": "FROM selections s JOIN finishes f ON f.id=s.finish_id JOIN estimates e ON e.id=s.estimate_id WHERE s.approval_status='approved' AND s.approved_at<>'' AND s.revision_no>0 AND e.status IN ('approved','in_progress') AND e.approved_version_no>0 AND e.is_demo=0 AND json_valid(s.last_approved_snapshot_json) AND json_extract(s.last_approved_snapshot_json,'$.finish_id')=s.finish_id AND json_extract(s.last_approved_snapshot_json,'$.version_no')=e.approved_version_no AND f.active=1 AND s.is_demo=0 AND f.is_demo=0"
+    },
+    "C314": {
+      "reader": "ServiceProposalReader",
+      "source": "FL-021",
+      "destination": "FL-228",
+      "record": "ch.id",
+      "version": "ch.version",
+      "code": "ch.choice_ref",
+      "local": "furnishing",
+      "subject": "a.room_id",
+      "eligible": "FROM choices ch JOIN projects p ON p.id=ch.project_id JOIN allowances a ON a.id=ch.allowance_id AND a.project_id=p.id JOIN rooms r ON r.id=a.room_id AND r.project_id=p.id JOIN products g ON g.id=ch.product_id AND ch.sku=g.sku JOIN approvals u ON u.choice_id=ch.id AND u.allowance_id=a.id AND u.project_id=p.id WHERE ch.status='approved' AND u.decision='approved' AND u.approved_at<>'' AND u.approved_by_id<>'' AND a.status='approved' AND p.status='active' AND g.active=1 AND ch.unit_label='each' AND g.unit_label='each' AND a.unit_label='each' AND ch.order_batch_ref='' AND ch.is_demo=0 AND p.is_demo=0 AND g.is_demo=0 AND a.is_demo=0 AND r.is_demo=0 AND u.is_demo=0 AND NOT EXISTS (SELECT 1 FROM choices o WHERE o.supersedes_choice_id=ch.id)"
+    },
+    "C317": {
+      "reader": "MaterialsEvidence",
+      "source": "FL-025",
+      "destination": "FL-092",
+      "record": "p.id",
+      "version": "p.version",
+      "code": "p.id",
+      "local": null,
+      "eligible": "FROM panels p JOIN board_finishes f ON f.id=p.board_finish_id JOIN cabinets c ON c.id=p.cabinet_id AND c.job_id=p.job_id JOIN jobs j ON j.id=p.job_id WHERE p.workshop_status='pending' AND j.stage='cutting' AND f.status='active' AND c.status='active' AND p.thickness_mm=f.thickness_mm AND p.length_mm>0 AND p.width_mm>0 AND COALESCE(p.cut_batch_id,'')='' AND COALESCE(p.pack_id,'')='' AND p.is_demo=0 AND f.is_demo=0 AND c.is_demo=0 AND j.is_demo=0"
+    },
+    "C333": {
+      "reader": "SessionEvidence",
+      "source": "FL-055",
+      "destination": "FL-188",
+      "record": "id",
+      "version": "version",
+      "code": "booking_ref",
+      "local": "space_ref",
+      "eligible": "FROM bookings WHERE status='confirmed' AND is_demo=0"
+    },
+    "C334": {
+      "reader": "RequestEvidence",
+      "source": "FL-057",
+      "destination": "FL-052",
+      "record": "t.id",
+      "version": "t.version",
+      "code": "t.id",
+      "local": null,
+      "eligible": "FROM tasks t JOIN leases l ON l.id=t.lease_id WHERE t.status='open' AND t.due_date<>'' AND l.status='active' AND t.is_demo=0 AND l.is_demo=0"
+    },
+    "C337": {
+      "reader": "ChecklistReader",
+      "source": "FL-061",
+      "destination": "FL-248",
+      "record": "r.id",
+      "version": "r.version",
+      "code": "r.id",
+      "local": "checklist_ref",
+      "subject": "r.requested_site_id",
+      "eligible": "FROM requests r JOIN bookings b ON b.id=r.booking_id AND b.guest_id=r.guest_id JOIN sites s ON s.id=r.requested_site_id WHERE r.request_type='specific_site' AND r.status='pending' AND b.status='confirmed' AND s.status='active' AND b.site_id<>s.id AND b.rig_length_cm>s.max_length_cm AND s.max_length_cm>0 AND r.is_demo=0 AND s.is_demo=0 AND b.is_demo=0"
+    },
+    "C339": {
+      "reader": "SessionEvidence",
+      "source": "FL-063",
+      "destination": "FL-182",
+      "record": "id",
+      "version": "version",
+      "code": "departure_code",
+      "local": "role_ref",
+      "eligible": "FROM departures WHERE status='scheduled' AND is_demo=0"
+    },
+    "C340": {
+      "reader": "RequestEvidence",
+      "source": "FL-066",
+      "destination": "FL-047",
+      "record": "id",
+      "version": "version",
+      "code": "sailing_code",
+      "local": null,
+      "eligible": "FROM sailings WHERE status='open' AND weather_status='clear' AND is_demo=0"
+    },
+    "C344": {
+      "reader": "MediaReader",
+      "source": "FL-072",
+      "destination": "FL-201",
+      "local": "print_job"
+    },
+    "C346": {
+      "reader": "MaterialsEvidence",
+      "source": "FL-074",
+      "destination": "FL-071",
+      "record": "c.id",
+      "version": "b.version",
+      "code": "b.box_code||' / '||m.meal_code",
+      "local": "standing_order",
+      "eligible": "FROM choices c JOIN boxes b ON b.id=c.box_id AND b.menu_id=c.menu_id AND b.subscription_id=c.subscription_id JOIN subscriptions s ON s.id=b.subscription_id JOIN menus u ON u.id=b.menu_id AND u.delivery_date=b.delivery_date JOIN meals m ON m.id=c.meal_id AND m.meal_code=c.meal_code_snapshot WHERE c.status='active' AND b.status='scheduled' AND s.status='active' AND m.status='active' AND u.status='open' AND c.is_demo=0 AND m.is_demo=0 AND s.is_demo=0 AND u.is_demo=0 AND b.is_demo=0 AND NOT EXISTS (SELECT 1 FROM pauses p WHERE p.subscription_id=s.id AND p.menu_id=u.id AND p.status='active') AND (SELECT COUNT(*) FROM choices x WHERE x.box_id=b.id AND x.meal_id=c.meal_id AND x.status='active')=1"
+    },
+    "C367": {
+      "reader": "MaterialsEvidence",
+      "source": "FL-107",
+      "destination": "FL-077",
+      "record": "o.id",
+      "version": "o.version",
+      "code": "o.order_ref",
+      "local": null,
+      "eligible": "FROM orders o JOIN cartons c ON c.id=o.carton_id AND c.grade_id=o.grade_id AND c.flock_id=o.flock_id WHERE o.status='confirmed' AND c.status='packed' AND o.is_demo=0 AND c.is_demo=0 AND o.pack_size_snapshot=c.pack_size AND o.eggs_total=o.pack_size_snapshot*o.cartons_qty AND c.cartons_assigned>=o.cartons_qty AND c.cartons_assigned<=c.cartons_packed AND c.best_before_date>=o.delivery_date"
+    },
+    "C421": {
+      "reader": "MediaReader",
+      "source": "FL-197",
+      "destination": "FL-201",
+      "local": "print_job"
+    },
+    "C428": {
+      "reader": "MediaReader",
+      "source": "FL-207",
+      "destination": "FL-210",
+      "local": "studio_room"
+    }
+  }
+}

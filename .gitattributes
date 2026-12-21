@@ -19,3 +19,10 @@ formlogic/backend/resources/formlogic-script-profile.json  text eol=lf
 formlogic/ui/src/lib/oaiy/vendored/script-profile.schema.json  text eol=lf
 # The bot.computer SDK is checked byte-for-byte against its release digest.
 formlogic/ui/public/bot/bot-embed.js  text eol=lf
+
+# Preserve the supplied inventory and deterministic route checkpoints across OSes.
+docs/connections/**/*.json text eol=lf
+docs/connections/**/*.md text eol=lf
+docs/connections/explorer.html text eol=lf
+docs/connections/design/connections.csv -text
+formlogic/backend/resources/workspace/*.json text eol=lf

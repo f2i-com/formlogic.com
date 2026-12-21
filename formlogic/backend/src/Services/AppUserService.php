@@ -365,7 +365,30 @@ class AppUserService
         return ($role !== $member['role_id'] || $activated) && $this->roleShowsRecords($role);
     }
 
+    /**
+     * The pack transaction has just created this app and these roles. No
+     * concurrent editor can see them until commit. A DELETE on an empty
+     * role takes a next-key lock on unique_role_perm, so unrelated imports
+     * can block each other's first INSERT even with different role IDs.
+     * Preserve full replacement for a preset or a repeated override.
+     */
+    public function initializePackRole(string $appId, string $roleId, string $ownerId, array $permissions): void
+    {
+        if (!$this->mysql->inTransaction() || !$this->isAppOwner($appId, $ownerId) ||
+            ($this->getRole($roleId)['appId'] ?? null) !== $appId) {
+            throw new \LogicException('An imported role must belong to the app being installed.');
+        }
+        $replace = $this->getRolePermissions($roleId) !== [];
+        $this->writeRolePermissions($roleId, $permissions, true, $replace);
+        $this->writeConnectorGrants($roleId, $permissions, true, $replace);
+    }
+
     public function setRolePermissions(string $roleId, array $permissions, bool $actorIsOwner = false): void
+    {
+        $this->writeRolePermissions($roleId, $permissions, $actorIsOwner, true);
+    }
+
+    private function writeRolePermissions(string $roleId, array $permissions, bool $actorIsOwner, bool $replace): void
     {
         // Only the Owner role is immutable (it implicitly has every permission).
         // The other system roles (Admin/Member) are configurable — the role editor
@@ -439,8 +462,10 @@ class AppUserService
             // Delete existing BUILT-IN permissions only. connector.* grants are owner-managed via
             // setConnectorGrants() and must survive a role-editor save (the editor doesn't carry
             // them, so a blanket delete-all here would silently wipe them).
-            $stmt = $this->mysql->prepare("DELETE FROM app_role_permissions WHERE role_id = :role_id AND permission NOT LIKE 'connector.%'");
-            $stmt->execute(['role_id' => $roleId]);
+            if ($replace) {
+                $stmt = $this->mysql->prepare("DELETE FROM app_role_permissions WHERE role_id = :role_id AND permission NOT LIKE 'connector.%'");
+                $stmt->execute(['role_id' => $roleId]);
+            }
 
             // Insert new permissions
             $stmt = $this->mysql->prepare("
@@ -488,6 +513,11 @@ class AppUserService
      */
     public function setConnectorGrants(string $roleId, array $grants, bool $actorIsOwner = false): void
     {
+        $this->writeConnectorGrants($roleId, $grants, $actorIsOwner, true);
+    }
+
+    private function writeConnectorGrants(string $roleId, array $grants, bool $actorIsOwner, bool $replace): void
+    {
         if (!$actorIsOwner) {
             throw new \RuntimeException('Only the app owner can grant connector capabilities');
         }
@@ -513,8 +543,10 @@ class AppUserService
             $this->mysql->beginTransaction();
         }
         try {
-            $this->mysql->prepare("DELETE FROM app_role_permissions WHERE role_id = :role_id AND permission LIKE 'connector.%'")
-                ->execute(['role_id' => $roleId]);
+            if ($replace) {
+                $this->mysql->prepare("DELETE FROM app_role_permissions WHERE role_id = :role_id AND permission LIKE 'connector.%'")
+                    ->execute(['role_id' => $roleId]);
+            }
             $ins = $this->mysql->prepare("
                 INSERT INTO app_role_permissions (id, role_id, form_id, permission)
                 VALUES (:id, :role_id, NULL, :permission)

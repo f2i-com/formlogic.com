@@ -36,128 +36,70 @@ class PackCatalogService
         $softnOnly = SoftnPackCatalog::softnOnly();
         $entries = $softnOnly ? [] : $catalog['entries'];
         $softnCatalog = new SoftnPackCatalog();
-        $softnEntries = $softnCatalog->loadMeta();
-        $filters['_folderSlugs'] = array_values(array_unique([...$catalog['reserved'], ...array_keys($softnEntries)]));
+        $softnEntries = $softnCatalog->loadMeta($catalog['reserved']);
+        if (!in_array($filters['itemType'] ?? '', self::ITEM_TYPES, true)) unset($filters['itemType']);
+        if (!in_array($filters['trustLevel'] ?? '', self::TRUST_LEVELS, true)) unset($filters['trustLevel']);
+        $reserved = array_fill_keys([...$catalog['reserved'], ...array_keys($softnEntries)], true);
 
-        $matchesFilter = static function (array $p) use ($filters): bool {
-            if (!empty($filters['search']) && !str_contains(strtolower($p['name'] . ' ' . $p['description'] . ' ' . implode(' ', $p['tags'])), strtolower((string) $filters['search']))) return false;
-            foreach (['category', 'itemType', 'trustLevel'] as $key) if (!empty($filters[$key]) && $p[$key] !== $filters[$key]) return false;
-            if (!empty($filters['pricing']) && $filters['pricing'] === 'paid') return false;
-            if (!empty($filters['compatibleWith'])) return false;
-            return empty($filters['tag']) || in_array($filters['tag'], $p['tags'], true);
+        // Sort a lightweight projection ONCE, then hydrate only the current page. A prefix
+        // sorted by MySQL's accent-insensitive collation cannot safely be merged in PHP.
+        $items = [];
+        $collect = static function (array $row, string $source) use (&$items, $filters): void {
+            if ($source !== 'database' && !empty($filters['compatibleWith'])) return;
+            if (!CatalogueDiscovery::matches($row, $filters)) return;
+            $items[] = [
+                '_source' => $source, 'id' => $row['id'], 'slug' => $row['slug'], 'name' => $row['name'],
+                'featured' => (bool) $row['featured'], 'createdAt' => (string) $row['createdAt'],
+                'downloadCount' => (int) $row['downloadCount'], 'ratingCount' => (int) $row['ratingCount'],
+                'avgRating' => (float) $row['avgRating'],
+            ];
         };
+        foreach ($entries as $entry) $collect(FolderPackCatalog::summary($entry), 'folder');
+        foreach ($softnEntries as $meta) $collect(SoftnPackCatalog::listing($meta), 'softn');
 
-        $folder = array_values(array_filter(array_map(static function (array $e) use ($softnCatalog): array {
-            $s = FolderPackCatalog::summary($e);
-            $comp = $softnCatalog->companionSoftnSlugFor((string) ($e['id'] ?? ''));
-            if ($comp !== null) {
-                $s['companionSoftnSlug'] = $comp;
+        $where = "pc.status='published' AND pc.visibility='public'";
+        if ($softnOnly) $where .= " AND pc.item_type='softn_app'";
+        $fields = isset($filters['search']) ? ', pc.description' : '';
+        $stmt = $this->mysql->query("SELECT pc.id, pc.slug, pc.name, pc.tags, pc.category, pc.item_type AS itemType,
+                pc.trust_level AS trustLevel, pc.price_cents AS priceCents, pc.billing_model AS billingModel,
+                pc.compatible_with AS compatibleWith, pc.download_count AS downloadCount, pc.featured,
+                pc.avg_rating AS avgRating, pc.rating_count AS ratingCount, pc.created_at AS createdAt $fields
+            FROM pack_catalog pc JOIN users u ON u.id = pc.publisher_id
+            WHERE $where");
+        while (($row = $stmt->fetch(PDO::FETCH_ASSOC)) !== false) {
+            if (isset($reserved[strtolower($row['slug'])])) continue;
+            $row['tags'] = json_decode($row['tags'] ?? '[]', true) ?: [];
+            $collect($row, 'database');
+        }
+
+        $total = count($items);
+        $ranked = CatalogueDiscovery::page($items, $sort, ($page - 1) * $limit, $limit);
+        $ids = array_column(array_filter($ranked['items'], static fn($row) => $row['_source'] === 'database'), 'id');
+        $database = $this->loadDatabasePage($ids, $where);
+        $packs = [];
+        foreach ($ranked['items'] as $row) {
+            $slug = $row['slug'];
+            if ($row['_source'] === 'softn') {
+                $packs[] = SoftnPackCatalog::summary($softnEntries[$slug]);
+            } elseif ($row['_source'] === 'folder') {
+                $summary = FolderPackCatalog::summary($entries[$slug]);
+                $companion = $softnCatalog->companionSoftnSlugFor($slug);
+                if ($companion !== null) $summary['companionSoftnSlug'] = $companion;
+                $packs[] = $summary;
+            } elseif (isset($database[$row['id']])) {
+                $packs[] = $database[$row['id']];
             }
-            return $s;
-        }, $entries), $matchesFilter));
-
-        $softnPacks = array_values(array_filter(array_map(
-            static fn(array $m): array => SoftnPackCatalog::summary($m, false),
-            $softnEntries
-        ), $matchesFilter));
-
-        // Only the prefix needed for this page is fetched from SQL. Folder entries use the same ordering.
-        $db = $this->listDatabasePacks($filters, $sort, 1, $page * $limit);
-        $all = [...$db['packs'], ...$softnPacks, ...$folder];
-        usort($all, static function ($a, $b) use ($sort) {
-            $order = match ($sort) {
-                'name' => strcasecmp($a['name'], $b['name']),
-                'newest' => strcmp($b['createdAt'], $a['createdAt']),
-                'top_rated' => ($b['avgRating'] <=> $a['avgRating']) ?: ($b['ratingCount'] <=> $a['ratingCount']),
-                default => ($b['downloadCount'] <=> $a['downloadCount']) ?: ($b['featured'] <=> $a['featured']),
-            };
-            return $order ?: strcmp($a['id'], $b['id']);
-        });
-        $total = $db['total'] + count($folder) + count($softnPacks);
-        return ($softnOnly ? ['softnOnly' => true] : []) + ['packs' => array_slice($all, ($page - 1) * $limit, $limit), 'total' => $total, 'page' => $page, 'limit' => $limit, 'totalPages' => (int)ceil($total / $limit)];
+        }
+        return ($softnOnly ? ['softnOnly' => true] : []) + [
+            'packs' => $packs, 'order' => $ranked['order'], 'total' => $total,
+            'page' => $page, 'limit' => $limit, 'totalPages' => (int) ceil($total / $limit),
+        ];
     }
 
-    private function listDatabasePacks(array $filters, string $sort, int $page, int $limit): array
+    private function loadDatabasePage(array $ids, string $where): array
     {
-        $where = ["pc.status = 'published'"];
-        if (SoftnPackCatalog::softnOnly()) $where[] = "pc.item_type = 'softn_app'";
-        $params = [];
-        if (!empty($filters['_folderSlugs'])) {
-            $slots = [];
-            foreach ($filters['_folderSlugs'] as $i => $slug) { $key = 'folder' . $i; $slots[] = ':' . $key; $params[$key] = $slug; }
-            $where[] = 'pc.slug NOT IN (' . implode(',', $slots) . ')';
-        }
-
-        // Only show public packs for browse (unlisted accessible by direct slug)
-        $where[] = "pc.visibility = 'public'";
-
-        if (!empty($filters['search'])) {
-            // Use '!' as the LIKE escape char (not backslash): a backslash escape in a double-quoted
-            // PHP string collapses to ESCAPE '\' in SQL, whose \' escapes the quote and breaks the query.
-            // Bind two distinct placeholders (not one reused :search) — PDO with emulation off rejects a
-            // named placeholder used more than once.
-            // Tags are searched too, not just filtered on. A package declares how it wants to be
-            // found (v2 packages via package.keywords), and a keyword nobody can type into the
-            // search box is decoration — the user would have to already know the tag exists and
-            // then find the chip for it.
-            $where[] = "(pc.name LIKE :searchName ESCAPE '!' OR pc.description LIKE :searchDesc ESCAPE '!' OR JSON_SEARCH(pc.tags, 'one', :searchTag, '!') IS NOT NULL)";
-            $escaped = strtr($filters['search'], ['!' => '!!', '%' => '!%', '_' => '!_']);
-            $params['searchName'] = '%' . $escaped . '%';
-            $params['searchDesc'] = '%' . $escaped . '%';
-            $params['searchTag'] = '%' . $escaped . '%';
-        }
-
-        if (!empty($filters['category'])) {
-            $where[] = "pc.category = :category";
-            $params['category'] = $filters['category'];
-        }
-
-        // Marketplace facets (spec §30): filter by artifact type + trust level. Values are validated
-        // against the fixed enums so a bad query param is ignored rather than passed to SQL.
-        if (!empty($filters['itemType']) && in_array($filters['itemType'], self::ITEM_TYPES, true)) {
-            $where[] = "pc.item_type = :itemType";
-            $params['itemType'] = $filters['itemType'];
-        }
-        if (!empty($filters['trustLevel']) && in_array($filters['trustLevel'], self::TRUST_LEVELS, true)) {
-            $where[] = "pc.trust_level = :trustLevel";
-            $params['trustLevel'] = $filters['trustLevel'];
-        }
-
-        if (!empty($filters['tag'])) {
-            $where[] = "JSON_CONTAINS(pc.tags, :tag)";
-            $params['tag'] = json_encode($filters['tag']);
-        }
-
-        if (!empty($filters['pricing'])) {
-            if ($filters['pricing'] === 'free') {
-                $where[] = "(pc.billing_model = 'free' OR pc.price_cents = 0)";
-            } elseif ($filters['pricing'] === 'paid') {
-                $where[] = "(pc.billing_model != 'free' AND pc.price_cents > 0)";
-            }
-        }
-
-        if (!empty($filters['compatibleWith']) && is_string($filters['compatibleWith'])) {
-            $where[] = "(pc.compatible_with = :compatExact OR pc.compatible_with = 'any' OR pc.compatible_with IS NULL)";
-            $params['compatExact'] = $filters['compatibleWith'];
-        }
-
-        $whereClause = implode(' AND ', $where);
-
-        $orderBy = match ($sort) {
-            'newest' => 'pc.created_at DESC, pc.id ASC',
-            'top_rated' => 'pc.avg_rating DESC, pc.rating_count DESC, pc.id ASC',
-            'name' => 'pc.name ASC, pc.id ASC',
-            default => 'pc.download_count DESC, pc.featured DESC, pc.id ASC', // popular
-        };
-
-        $offset = ($page - 1) * $limit;
-
-        // Count total
-        $countStmt = $this->mysql->prepare("SELECT COUNT(*) FROM pack_catalog pc WHERE {$whereClause}");
-        $countStmt->execute($params);
-        $total = (int) $countStmt->fetchColumn();
-
-        // Fetch packs with publisher info and latest version
+        if (!$ids) return [];
+        $slots = implode(',', array_fill(0, count($ids), '?'));
         $sql = "
             SELECT pc.*,
                    u.name AS publisher_name,
@@ -173,29 +115,13 @@ class PackCatalogService
                     SELECT pv2.id FROM pack_versions pv2 WHERE pv2.catalog_id = pc.id
                     ORDER BY pv2.created_at DESC, pv2.id DESC LIMIT 1
                 )
-            WHERE {$whereClause}
-            ORDER BY {$orderBy}
-            LIMIT :limit OFFSET :offset
+            WHERE $where AND pc.id IN ($slots)
         ";
-
         $stmt = $this->mysql->prepare($sql);
-        foreach ($params as $key => $val) {
-            $stmt->bindValue($key, $val);
-        }
-        $stmt->bindValue('limit', $limit, PDO::PARAM_INT);
-        $stmt->bindValue('offset', $offset, PDO::PARAM_INT);
-        $stmt->execute();
-        $rows = $stmt->fetchAll();
-
-        $packs = array_map(fn($row) => $this->formatPack($row), $rows);
-
-        return [
-            'packs' => $packs,
-            'total' => $total,
-            'page' => $page,
-            'limit' => $limit,
-            'totalPages' => (int) ceil($total / $limit),
-        ];
+        $stmt->execute($ids);
+        $rows = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) $rows[$row['id']] = $this->formatPack($row);
+        return $rows;
     }
 
     /**
@@ -204,33 +130,45 @@ class PackCatalogService
      * as filter chips, so browsing adapts automatically as packs are published/archived — there is
      * no hardcoded taxonomy to maintain.
      *
-     * @return array{categories: list<array{name:string,count:int}>, tags: list<array{name:string,count:int}>}
+     * @return array{categories: list<array{name:string,count:int}>, tags: list<array{name:string,count:int}>, industries: list<array{slug:string,name:string,count:int}>}
      */
-    public function getFacets(): array
+    public function getFacets(?string $itemType = null): array
     {
         $folders = (new FolderPackCatalog())->load();
-        $softnEntries = (new SoftnPackCatalog())->loadMeta();
-        $reservedSlugs = array_values(array_unique([...$folders['reserved'], ...array_keys($softnEntries)]));
+        $softnEntries = (new SoftnPackCatalog())->loadMeta($folders['reserved']);
+        $reservedSlugs = array_fill_keys([...$folders['reserved'], ...array_keys($softnEntries)], true);
         $softnOnly = SoftnPackCatalog::softnOnly();
-        $sql = "SELECT slug, category, tags FROM pack_catalog WHERE status='published' AND visibility='public'";
+        if (!in_array($itemType, self::ITEM_TYPES, true)) $itemType = null;
+        $sql = "SELECT slug, category, tags, item_type AS itemType FROM pack_catalog WHERE status='published' AND visibility='public'";
         if ($softnOnly) $sql .= " AND item_type='softn_app'";
         $rows = $this->mysql->query($sql)->fetchAll();
         $visible = [];
         foreach ($rows as $row) {
-            if (!in_array($row['slug'], $reservedSlugs, true)) $visible[] = ['category' => $row['category'], 'tags' => json_decode($row['tags'] ?? '[]', true) ?: []];
+            if ($itemType !== null && $itemType !== $row['itemType']) continue;
+            if (!isset($reservedSlugs[strtolower($row['slug'])])) $visible[] = ['category' => $row['category'], 'tags' => json_decode($row['tags'] ?? '[]', true) ?: []];
         }
-        if (!$softnOnly) foreach ($folders['entries'] as $entry) $visible[] = $entry;
-        foreach ($softnEntries as $entry) $visible[] = $entry;
-        $categories = []; $tags = [];
+        if (!$softnOnly && ($itemType === null || $itemType === 'application_package')) {
+            foreach ($folders['entries'] as $entry) $visible[] = $entry;
+        }
+        if ($itemType === null || $itemType === 'softn_app') {
+            foreach ($softnEntries as $entry) $visible[] = SoftnPackCatalog::listing($entry);
+        }
+        $categories = []; $tags = []; $industries = [];
         foreach ($visible as $entry) {
             if (!empty($entry['category'])) $categories[$entry['category']] = ($categories[$entry['category']] ?? 0) + 1;
             foreach (array_unique($entry['tags'] ?? []) as $tag) if (is_string($tag) && $tag !== '') $tags[$tag] = ($tags[$tag] ?? 0) + 1;
+            if (isset($entry['industry']['slug'])) {
+                $key = $entry['industry']['slug'];
+                $industries[$key] ??= $entry['industry'] + ['count' => 0];
+                ++$industries[$key]['count'];
+            }
         }
         $format = static function ($counts) {
             uksort($counts, static fn($a, $b) => ($counts[$b] <=> $counts[$a]) ?: strcasecmp($a, $b));
             $result = []; foreach ($counts as $name => $count) $result[] = ['name' => $name, 'count' => $count]; return $result;
         };
-        return ['categories' => $format($categories), 'tags' => $format($tags)];
+        usort($industries, static fn($a, $b) => strcasecmp($a['name'], $b['name']));
+        return ['categories' => $format($categories), 'tags' => $format($tags), 'industries' => $industries];
     }
 
     /**
@@ -271,6 +209,12 @@ class PackCatalogService
         $softnMeta = $softnCatalog->getMeta($slug);
         if ($softnMeta !== null) {
             $detail = SoftnPackCatalog::summary($softnMeta, true);
+            try {
+                $detail['installation'] = SoftnInstallContract::inspect($softnMeta)->describe();
+            } catch (\Throwable) {
+                // Keep the listing readable, with no actions for unverifiable projects.
+                $detail['installation'] = null;
+            }
             $detail['compatiblePlugins'] = $this->listCompatiblePluginsForSlug($slug);
             return $detail;
         }

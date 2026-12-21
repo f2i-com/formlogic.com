@@ -1,0 +1,94 @@
+{
+  "results": {
+    "FL-024": {
+      "sha256": "a3a29c9e4e7d122b62d8d0a5496c845c63f82d4b1fa66901ef6d4ef6b496d682",
+      "installSha256": "6b581371c47e5a0765940ef8d69d579b9aec5db45fb352244ef8eaf711743e84",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FL-025": {
+      "sha256": "88ae4ee7d711a250664e45b21d19d68de6bb719710a018634c784b6576d57dfa",
+      "installSha256": "3799bcd5a69d65dd74dd3d89f15013011e082f2c86bc7b147c7eb1abe6d1e0b9",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FL-026": {
+      "sha256": "e8e34ebd82fd48de8f17a2facf5a7841af683cbdc981659e883b759132fd9891",
+      "installSha256": "ae86395c855711146b32f63597fa5992aab87a39cb88c4adaeec15f94d5b3a3d",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FL-027": {
+      "sha256": "151ab50fafaaa141bd2c077dc3806df4ba9677e68ad9760d3f2edfb06e152521",
+      "installSha256": "1bda0c0c5d510f560c6f6ef8a7bb60d4d53da958e92cb39b82d3d6d5810483a8",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FL-028": {
+      "sha256": "91c36545e8d2ed04c045f52d7d730535d9774a24875a00d7f529fc0e2b937a75",
+      "installSha256": "54cb0ef079dc6f071c1b64212f01a871a1f88a4087fbca63e7e30c16c377b520",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FL-029": {
+      "sha256": "d3d1483ad2c75d34315dfcb0e3ad72e0a04db74891a89f007a7d45af3227e41d",
+      "installSha256": "ca2c0e1ced4d8fb144929d98c4a3333b85decf01f4f24e29e8617a4940008401",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FL-030": {
+      "sha256": "4a1f97b74f845a01fe5ccde7f698224ee9c72264471e27290317c3c666f2d974",
+      "installSha256": "f5f3d20a6e3a9a0a0daeba6a4442b88098395472cbc0ff65a838c4fad11000b8",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FL-031": {
+      "sha256": "dca03a80846eb9fccaccff05b96460ddfb82e4f58c494953da5693081c8c96da",
+      "installSha256": "31a53a488e10ab240e93f8b34c74599b5426eb3bc61ea8d4b89c5eacaaff3b04",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FL-032": {
+      "sha256": "f0a25450dea31d00f59dfd6b4716a1c82961735c15d9d876f63422d962ce0b58",
+      "installSha256": "f5f4e0428a72a69f54462e8a13bc5bf072e4f1625c2c85caccc981b425779a64",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    },
+    "FL-023": {
+      "sha256": "0edb5a81ba470366b6c751331ae7ce8df69a4ac3afdd4129440490a7318d179b",
+      "installSha256": "f98f5dab9ca70937ca05710b4a01db2bd332656272e49dd5daaa516fd6e3abee",
+      "uninstalled": 3,
+      "ok": true,
+      "softn_only": true,
+      "bundle": true,
+      "link_forms": true
+    }
+  }
+}

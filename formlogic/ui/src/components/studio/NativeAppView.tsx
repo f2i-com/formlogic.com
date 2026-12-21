@@ -17,6 +17,7 @@ import { SiteAppFrame, type SiteProblem, type SoftnConsoleEntry } from './SiteAp
 import { buildAppAddress, isDomainReservedPath, placeWithoutQuery, readAppPlace, resolveAppBasePrefix } from '../../lib/nativeRouteAddress';
 import { AppSplash } from './AppSplash';
 import { WalletSheet } from '../apps/WalletSheet';
+import { workspaceCandidate } from '../apps/workspaceCandidate';
 import { AddAppSheet } from '../apps/AddAppSheet';
 import { ListenQuestion, ListeningBar } from './NativeListening';
 import { useNativeDictation } from './useNativeDictation';
@@ -31,6 +32,7 @@ import { passAction, unmetRequirement } from '../../lib/passes';
 const PASS_REFUSALS = ['pass_required', 'plugin_unavailable'];
 
 const PhoneRequests = lazyWithRetry(() => import('../apps/PhoneRequests').then(m => ({ default: m.PhoneRequests })));
+const WorkspaceConnections = lazyWithRetry(() => import('../apps/WorkspaceConnections'));
 const AppointmentCalendar = lazyWithRetry(() => import('../apps/AppointmentCalendar').then(m => ({ default: m.AppointmentCalendar })));
 
 function phoneInbox(manifest?: string): 'food-orders' | 'dog-walking' | undefined {
@@ -495,19 +497,27 @@ export function NativeAppView({ slug, fullScreen = false, onDomain = false, onLo
   // comes from the runtime response, never from the manifest or the sandbox.
   const inbox = project && !project.site && !plugin && fullScreen && isOwner && !onDomain && project.storageScope?.appId &&
     (phoneInbox(project.client['manifest.json']) ?? 'appointments');
+  // Keep connection review in the host. A guest frame never sees
+  // the session, another app's records or the ability to choose its host identity.
+  const connected = project && !project.site && !plugin && fullScreen && !onDomain && userId &&
+    (isOwner || project.access === 'members') && workspaceCandidate(project.client['manifest.json'],project.storageScope?.appId) &&
+    project.storageScope?.appId;
   // (`relative`: the sign that the page is listening sits over the top of the app.)
   return project ? <div className="relative h-full">{project.site
     // A JavaScript app: the server's own pages in a frame, admitted by everything above as any app
     // is. Who is using it is said only to an app its members open; anyone's app is told nobody, and
     // what it keeps in the browser is kept for the app alone, as `storageScope` has it.
     ? <SiteAppFrame slug={slug} appId={project.storageScope?.appId ?? slug} name={name ?? ''} version={project.version} site={project.site} backendOrigins={project.origins} userId={project.access === 'members' ? userId ?? null : null} allowCredentialedUploads={Boolean(userId && (project.access === 'members' || current?.isOwner))} look={look} onProblem={onSiteProblem} onConsole={onConsole} onLost={siteLost} initialRoute={startAt} navigateTo={fullScreen ? navigateTo : undefined} onRoute={fullScreen ? followRoute : undefined} className={fullScreen ? undefined : 'min-h-[420px] rounded-2xl border border-slate-200 dark:border-slate-700'} />
-    : inbox ? <div className="flex h-full flex-col">
-      <Suspense fallback={null}>
+    : (inbox || connected) ? <div className="flex h-full flex-col">
+      {connected && <div className="max-h-[65dvh] overflow-y-auto overscroll-contain">
+        <Suspense fallback={null}><WorkspaceConnections key={userId+':'+connected} app={connected} linkedOnly /></Suspense>
+      </div>}
+      {inbox && <Suspense fallback={null}>
         {inbox === 'appointments'
           ? <AppointmentCalendar id={project.storageScope.appId} slug={slug} name={name || slug} manifest={project.client['manifest.json']} />
           : <PhoneRequests kind={inbox} key={project.storageScope.appId} id={project.storageScope.appId} slug={slug}
               name={name || (inbox === 'food-orders' ? 'Food Orders' : 'Dog Walking')} manifest={project.client['manifest.json']} />}
-      </Suspense>
+      </Suspense>}
       <div className="relative min-h-0 flex-1">{frame}</div>
     </div> : frame}
     {walletOpen && <WalletSheet slug={slug} appName={name || 'this app'} visitor={!!native?.visitor} onClose={closeWallet} />}

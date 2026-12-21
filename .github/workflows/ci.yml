@@ -121,6 +121,12 @@ jobs:
           mode: build
           frozen-release-json: ${{ needs.resolve.outputs.frozen }}
 
+      - name: Verify connection inventory and pinned evidence
+        run: |
+          python3 -B ../../scripts/connections/ledger.py --check
+          python3 -B ../../scripts/connections/ledger.test.py
+          python3 -B ../../scripts/connections/probe-schemas.test.py
+
       - name: Tests (unit + DB integration)
         run: composer test
 
@@ -223,6 +229,9 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:zipp-sharing
 
+      - name: Check offline connection review at two widths
+        run: node scripts/workspace-ui/explorer.mjs
+
       - name: Desktop and mobile UI across the workspace, admin and public pages
         run: npm run test:ui
 
@@ -230,6 +239,11 @@ jobs:
       # egregious regression. Heavy Monaco/ZIPP engine chunks are lazy and excluded.
       - name: Bundle budget (initial payload)
         run: node scripts/check-bundle-budget.mjs
+
+      - name: Offline catalogue counts and receptionist modes
+        run: node ../../scripts/catalogue-inventory.mjs
+      - name: Verify bundled SoftN archives and reviewed inventory
+        run: python3 ../../scripts/qualify-softn.py --out "${{ runner.temp }}/softn-inventory"
 
       # Hard gate: every marketplace pack app ships a home dashboard and EVERY pack/sample form
       # ships a section screen (enabled + allowNewResponses + New-record affordance + design rules:

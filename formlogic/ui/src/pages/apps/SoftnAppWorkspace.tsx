@@ -112,7 +112,7 @@ export function SoftnAppWorkspace() {
   if (!viewerOwnsApp(app, userId)) return <Navigate to={`/app/${encodeURIComponent(app.slug)}`} replace />;
   // Keep form-only bookmarks away from source installation.
   if (!isSoftnApp(app)) return <Navigate to={`/apps/${app.id}/studio`} replace />;
-  return <Workspace key={app.id} app={app} />;
+  return <Workspace key={userId+':'+app.id} app={app} />;
 }
 
 function Workspace({ app }: { app: App }) {

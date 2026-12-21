@@ -50,7 +50,7 @@ export function receptionistProfile(appName: string, manifest?: string) {
     const meta = JSON.parse(manifest ?? '{}');
     if (typeof meta.id === 'string') id = meta.id;
     if (typeof meta.name === 'string') name = meta.name;
-    if (/^formlogic\.app\.[a-f0-9-]{36}$/.test(id) && legacyNames.has(name) && records.has(meta.slug) &&
+    if ((!id || /^formlogic\.app\.[a-f0-9-]{36}$/.test(id)) && legacyNames.has(name) && records.has(meta.slug) &&
         meta.slug.slice(0, 6) === legacyNames.get(name)) id = meta.slug;
   } catch { /* An incomplete editor draft can still use the generic setup. */ }
   return profileForPack(appName, id, name);
@@ -58,23 +58,32 @@ export function receptionistProfile(appName: string, manifest?: string) {
 
 export function profileForPack(appName: string, id: string, name = '') {
 
-  const code = legacyNames.get(name) ?? /^fl-\d{3}\b/i.exec(name)?.[0] ?? /^fl-\d{3}\b/i.exec(appName)?.[0];
-  const record = records.get(id) ?? byCode.get(code?.toLowerCase() ?? '');
+  // A mutable workspace name or a partial FL code is never an identity.
+  const record = id ? records.get(id) : byCode.get(legacyNames.get(name) ?? '');
   const walkSchedule = id === 'dog-walking';
   const foodOrders = id === 'food-orders';
   const profile: ReceptionistProfile = walkSchedule ? walking : foodOrders ? takeaway
     : record && Object.hasOwn(guidance, record.mode) ? { ...record, mode: record.mode as ReceptionistProfile['mode'] }
-    : /dog[ -]?walk/i.test(appName) ? walking
-    : { service: appName, mode: 'enquiry', intake: 'Ask what the caller needs and take a short message.' };
+    : { service: appName, mode: 'enquiry',
+      // Keep the legacy question suggestion without assigning a booking profile or connecting a schedule.
+      intake: /^dog[ -]walking$/i.test(appName.trim())
+        ? 'For a dog walking enquiry, ask for the suburb and number of dogs. Leave the details for staff.'
+        : 'Ask what the caller needs and take a short message.' };
+  const mapped = walkSchedule || foodOrders || (!!record && Object.hasOwn(guidance, record.mode));
   // Use the same catalogue gate for onboarding and the owner's calendar.
   // A workspace name alone cannot opt an unrelated native project in.
   const acceptsAppointments = !!record && !walkSchedule && !foodOrders && profile.mode !== 'order' &&
     (records.has(id) || (!id && legacyNames.has(name)));
-  return { profile, walkSchedule, foodOrders, acceptsAppointments };
+  const reviewOnly = profile.mode === 'enquiry' || profile.mode === 'support';
+  return { profile, walkSchedule, foodOrders, acceptsAppointments, mapped, reviewOnly };
 }
 
+export const reviewMarker = '[FormLogic Review only v1]';
+
 export function suggestedBrief(profile: ReceptionistProfile) {
+  const review = profile.mode === 'support' || profile.mode === 'enquiry';
   return [
+    ...(review ? [reviewMarker, 'Only take a message for human review. Never book, post, change or void records.'] : []),
     'Handle calls about ' + profile.service + '. Ask for the caller’s name and callback number.',
     profile.intake, guidance[profile.mode],
     'Never promise availability, quote unverified prices, or ask for payment details or access codes. Leave checks against business records to staff.',

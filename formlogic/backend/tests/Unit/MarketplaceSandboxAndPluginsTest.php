@@ -96,6 +96,8 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         // Render initial DOM for visitor A — ZERO source code may leak
         $frame = $this->sandbox->renderFrame($catalog, $sessionA['token'], '', 'http://localhost:5173');
         self::assertSame(200, $frame['status']);
+        self::assertSame(1, $sessionA['frameSignal']);
+        self::assertStringContainsString('fl-demo:ready', $frame['body']);
         self::assertStringContainsString('Private Notes Pro', $frame['body']);
         self::assertStringContainsString('Save example item', $frame['body']);
         self::assertStringContainsString('Ready to save your first item', $frame['body']);
@@ -162,6 +164,8 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         $session = $this->sandbox->createSession($catalog);
         $html = $this->sandbox->renderFrame($catalog, $session['token'], '', 'http://localhost:5173');
         self::assertSame(200, $html['status']);
+        self::assertSame(1, $session['frameSignal']);
+        self::assertStringContainsString('fl-demo:failed', $html['body']);
         self::assertStringContainsString('"softn:api"', $html['body']);
         self::assertStringContainsString('__fl_softn_api.mjs', $html['body']);
 

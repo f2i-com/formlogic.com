@@ -1,10 +1,12 @@
 // The first section of a SoftN app's page (/apps/:appId/softn): what the app is doing, at a glance,
 // with a way into each thing it shows. It runs nothing: the app itself is under Edit, so opening
 // an app's page costs a few small requests and never starts its runtime.
-import { useEffect, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useState, type ReactNode } from 'react';
+import { lazyWithRetry } from '../../lib/lazyWithRetry';
 import { Link } from 'react-router-dom';
 import { BarChart3, Braces, Check, ChevronRight, ClipboardList, Copy, Database, ExternalLink, Globe, History, KeyRound, Layers, Link2, PencilRuler, PhoneCall, Puzzle, Rocket, Settings, ShieldCheck, Store, Table2, Users, Workflow, type LucideIcon } from 'lucide-react';
 import { AokieReceptionist } from './AokieReceptionist';
+import { workspaceCandidate } from './workspaceCandidate';
 import { Button } from '../ui/Button';
 import { PublishSoftnModal } from '../marketplace/PublishSoftnModal';
 import { followAppLink } from '../layout/useAppSectionSidebar';
@@ -20,6 +22,8 @@ const count = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString(
 
 /** The domain statuses a visitor can already reach, as CustomDomainsPanel names them. */
 const domainState = (status: string) => status === 'active' ? 'Connected' : status === 'verified' ? 'HTTPS pending' : status === 'failed' ? 'Not verified' : 'Waiting for DNS';
+
+const WorkspaceConnections = lazyWithRetry(() => import('./WorkspaceConnections'));
 
 interface Props {
   app: App;
@@ -208,6 +212,9 @@ export function SoftnOverview({ app, project, version, published, dirty, draftSt
         </Link>
       </section>
     )}
+
+    {backend && !readOnly && workspaceCandidate(project.files['manifest.json'],app.id) &&
+      <Suspense fallback={null}><WorkspaceConnections key={app.id} app={app.id} /></Suspense>}
 
     <div className="grid items-start gap-4 @3xl/overview:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] @min-[68rem]/overview:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]">
       <div className="min-w-0 space-y-4">

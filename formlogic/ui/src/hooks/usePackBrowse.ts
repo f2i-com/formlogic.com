@@ -31,6 +31,7 @@ export interface PackBrowseOptions {
   search?: string;
   sort?: string;
   category?: string;
+  industry?: string;
   tag?: string;
   itemType?: string;
   pricing?: string;
@@ -43,6 +44,7 @@ export interface PackBrowseOptions {
 
 export interface PackBrowseResult {
   softnOnly?: boolean;
+  order?: string;
   packs: CatalogPack[];
   total: number | null;
   totalPages: number;
@@ -57,6 +59,7 @@ export interface PackBrowseResult {
 /** A completed result, tagged with the query it answered. */
 interface SettledResult {
   softnOnly?: boolean;
+  order?: string;
   key: string;
   packs: CatalogPack[];
   total: number | null;
@@ -70,6 +73,7 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
     search = '',
     sort = 'popular',
     category = '',
+    industry = '',
     tag = '',
     itemType = '',
     pricing = '',
@@ -84,7 +88,7 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
 
   // The question currently being asked. A settled result carries the key it answered, so
   // "loading" is just "what is on screen is not an answer to this".
-  const key = JSON.stringify({ enabled, search, sort, category, tag, itemType, pricing, compatibleWith, page, limit, retryToken });
+  const key = JSON.stringify({ enabled, search, sort, category, industry, tag, itemType, pricing, compatibleWith, page, limit, retryToken });
 
   // Monotonic request id: only the newest response may apply. A slow earlier query must never
   // overwrite a newer one — the user would see results for a search they have moved on from.
@@ -101,6 +105,7 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
           search: search || undefined,
           sort,
           category: category || undefined,
+          industry: industry || undefined,
           tag: tag || undefined,
           itemType: itemType || undefined,
           pricing: pricing || undefined,
@@ -110,11 +115,12 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
         })
         .then((result) => {
           if (seq !== seqRef.current) return; // a newer request has taken over
-          setSettled(
-            result.error
+          setSettled(previous =>
+            result.error || !result.data
               ? {
                   key,
                   packs: [],
+                  softnOnly: previous?.softnOnly,
                   total: null,
                   totalPages: 1,
                   error: typeof result.error === 'string' ? result.error : 'Could not load the marketplace catalog.',
@@ -122,7 +128,8 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
               : {
                   key,
                   packs: result.data?.packs ?? [],
-                  softnOnly: result.data?.softnOnly,
+                  softnOnly: result.data.softnOnly,
+                  order: result.data.order,
                   total: result.data?.total ?? null,
                   totalPages: result.data?.totalPages ?? 1,
                   error: null,
@@ -133,13 +140,14 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
           if (seq !== seqRef.current) return;
           // Honest failure, not an empty grid: a user can retry a failure, but they cannot
           // retry a catalog that simply appears to have nothing in it.
-          setSettled({
+          setSettled(previous => ({
             key,
+            softnOnly: previous?.softnOnly,
             packs: [],
             total: null,
             totalPages: 1,
             error: 'Could not load the marketplace catalog. Check your connection and try again.',
-          });
+          }));
         });
     };
 
@@ -152,7 +160,7 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
     }
     run();
     return undefined;
-  }, [enabled, search, sort, category, tag, itemType, pricing, compatibleWith, page, limit, debounceMs, key]);
+  }, [enabled, search, sort, category, industry, tag, itemType, pricing, compatibleWith, page, limit, debounceMs, key]);
 
   const retry = useCallback(() => setRetryToken((token) => token + 1), []);
 
@@ -160,6 +168,7 @@ export function usePackBrowse(options: PackBrowseOptions): PackBrowseResult {
   return {
     packs: answered ? settled.packs : [],
     softnOnly: settled?.softnOnly,
+    order: answered ? settled.order : undefined,
     total: answered ? settled.total : null,
     totalPages: answered ? settled.totalPages : 1,
     // Disabled means nothing is pending: not loading, simply without an answer.
