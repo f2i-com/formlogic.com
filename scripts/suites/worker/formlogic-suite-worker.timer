@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the FormLogic suite worker after each completed pass
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+Unit=formlogic-suite-worker.service
+
+[Install]
+WantedBy=timers.target
