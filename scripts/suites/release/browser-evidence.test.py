@@ -34,6 +34,16 @@ class BrowserProofTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             evidence.validate({'route': 'C162', 'operation': 'stock transfer', 'netKg': 10000, 'viewports': [390, 1440]})
 
+    def test_missing_or_changed_guest_runtime_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with self.assertRaises(RuntimeError):
+                evidence.engine_batch([folder], {'php': 'before'})
+            (folder / 'engine.json').write_text('{"php":"before"}', encoding='utf8')
+            evidence.engine_batch([folder], {'php': 'before'})
+            with self.assertRaises(RuntimeError):
+                evidence.engine_batch([folder], {'php': 'after'})
+
     def test_wrong_viewport_is_rejected(self):
         with self.assertRaises(RuntimeError):
             evidence.validate({'route': 'C158', 'operation': 'scoped lookup', 'fields': ['asset_ref'], 'viewports': [1440]})

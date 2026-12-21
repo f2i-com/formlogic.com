@@ -6,6 +6,7 @@ from pathlib import Path
 
 from browser import guarded, check, WORKSPACE, LEGACY, ROUTES
 from browser_runtime import stamp, sha
+from browser_native import native
 
 EVIDENCE = {'C075', 'C176', 'C253', 'C260', 'C281'}
 PROJECTIONS = {
@@ -72,9 +73,18 @@ def capture(folder, code, sides):
     return hashes
 
 
-def report(host, dist, folders):
+def engine_batch(folders, expected):
+    for folder in folders:
+        receipt = folder / 'engine.json'
+        check(receipt.is_file() and read(receipt) == expected, 'Missing or changed native guest runtime')
+
+
+def report(host, dist, folders, require_engine=False):
     api = guarded(host)
     checks = {name: stamp(host, dist, name == 'legacy') for name in ['owner', 'legacy']}
+    if require_engine or any((folder / 'engine.json').exists() for folder in folders):
+        checks['guest'] = native(host)
+        engine_batch(folders, checks['guest'])
     catalogue = read(api / 'resources/suites/catalogue.v1.json')
     pins = read(api / 'resources/suites/pack-pins.json')
     suites = {s['id']: s for s in catalogue['suites'].values()}
@@ -118,10 +128,11 @@ def main():
     parser.add_argument('--host', required=True, type=Path)
     parser.add_argument('--dist', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--require-engine', action='store_true', help='Require matching browser_native.py runtime receipts')
     parser.add_argument('batches', type=Path, nargs='+')
     args = parser.parse_args()
     result = report(args.host.resolve(strict=True), args.dist.resolve(strict=True),
-                    [p.resolve(strict=True) for p in args.batches])
+                    [p.resolve(strict=True) for p in args.batches], args.require_engine)
     with args.out.open('x', encoding='utf8') as out:
         json.dump(result, out, indent=2)
         out.write('\n')
