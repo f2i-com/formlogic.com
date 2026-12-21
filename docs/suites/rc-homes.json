@@ -1,0 +1,742 @@
+{
+  "scope": "Guarded remapped release candidate, disposable MySQL and Chromium. Core selection and app launch with sharing disabled.",
+  "limit": "No cross-app business transaction, permission grant, independent review, upgrade or restore tested in this run.",
+  "checks": [
+    "Single standard installation confirmation after target selection",
+    "Refresh queued job and use the CLI worker",
+    "Compare installed apps, KPI values and ungranted core connection inventory",
+    "Open each app in the sandbox at both widths and check interactive guest content",
+    "Repair and compare retained installation and app identifiers"
+  ],
+  "command": "python -B scripts/suite-browser.py --business-homes --combined --staged <rc>/catalogue --dist <dist-ops> --mysql <mysql> --two-workers --industries <selection> --screenshots <output>",
+  "selections": [
+    "S16,S12,S01,S02,S08,S14,S20,S25",
+    "S05,S10,S09,S03,S11,S15,S18,S04,S19",
+    "S22,S24,S07,S17,S06,S21,S13,S23"
+  ],
+  "widths": [
+    390,
+    1440
+  ],
+  "files": {
+    "formlogic/backend/resources/suites/pack-pins.json": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+    "formlogic/backend/resources/suites/catalogue.v1.json": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8",
+    "formlogic/backend/resources/softn-native/provenance.json": "c85204b55eb4cd4184c3f71fc28b5dc15d21c24635c3dce226183b7b5f67472f",
+    "formlogic/backend/resources/softn-native/wasm/container/zipp-php.wasm": "736dc83d641226fbeb329ba29e634a02e777d108fd491fd16a744f8fda4cc787",
+    "formlogic/backend/resources/softn-native/wasm/container/zipp-php.glue.js": "7fef00fbea2e95e4359832ec7fd2c940080e2084c2305e1f056aef72ca8d42b3"
+  },
+  "uiIndex": "79af517e84bfcf213eb46b3ca19aa5db1e820627a6af435aa24f3c50e179bba3",
+  "uiDist": {
+    "files": 749,
+    "sha256": "0068657495c0e2ce10fe9e4c239460c5482496da161e8250bc3930c1b30022ce"
+  },
+  "catalogue": {
+    "files": 1256,
+    "sha256": "c370601ba85075cf252201a08faece950c3fa6ba67c81593ffd986c4dd7efde2"
+  },
+  "directoryDigest": "SHA-256 over sorted files. Each line contains the lowercase SHA-256, two spaces, the relative POSIX path, and LF.",
+  "verifier": "formlogic/ui/scripts/suite-homes-report.py load_runs(..., lifecycle=False)",
+  "verifierSha256": "5e4a1522ce1731f1237a3f86458b423327434cfed9bd3f6073540b2a2bb4de00",
+  "counts": {
+    "cores": 25,
+    "distinctApps": 89,
+    "installedAppLaunches": 126,
+    "ungrantedConnectionUses": 126
+  },
+  "receipts": [
+    {
+      "sha256": "dc06e79d19b731e5446cce07fe3572a27fc2ff9a2bf26b59fba50c30be43d6a4",
+      "cores": [
+        "S16",
+        "S01",
+        "S08",
+        "S20"
+      ]
+    },
+    {
+      "sha256": "126c0be55faf5ba067222d72b07e97f3cd48d929ab3a72e8e2a1bb1ac5a58d12",
+      "cores": [
+        "S12",
+        "S02",
+        "S14",
+        "S25"
+      ]
+    },
+    {
+      "sha256": "f41c65953d14e4beb9227d94198ae72bca53d8a94136ccc0ffaeddf4d68c15a1",
+      "cores": [
+        "S05",
+        "S09",
+        "S11",
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "sha256": "94fea6c695a7fb320f4cfe619c2f9e708d6f261ac7d3a95bd314ed4ff6597e6d",
+      "cores": [
+        "S10",
+        "S03",
+        "S15",
+        "S04"
+      ]
+    },
+    {
+      "sha256": "3bbcd2daf99ad139837cf438da077ecf446a06f99e8ef0739df89933b20ceca4",
+      "cores": [
+        "S22",
+        "S07",
+        "S06",
+        "S13"
+      ]
+    },
+    {
+      "sha256": "b9b9df7bfb27db1ce6db1a532ed1e6e81b92ec1377d5c84066dfaa9b3d4a8950",
+      "cores": [
+        "S24",
+        "S17",
+        "S21",
+        "S23"
+      ]
+    }
+  ],
+  "timingColumnsMs": [
+    "navigationToPlan",
+    "confirmationToHome",
+    "totalIncludingLaunchesAndRepair"
+  ],
+  "browserTimingsMs": {
+    "navigationToPlan": {
+      "minimum": 980,
+      "median": 1168,
+      "p95": 4750,
+      "maximum": 4753
+    },
+    "confirmationToHome": {
+      "minimum": 3685,
+      "median": 7426,
+      "p95": 14628,
+      "maximum": 20243
+    }
+  },
+  "packages": {
+    "FL-001": "1.1.1",
+    "FL-015": "1.0.0",
+    "FL-021": "1.0.0",
+    "FL-022": "1.0.0",
+    "FL-023": "1.0.0",
+    "FL-025": "1.0.0",
+    "FL-026": "1.0.0",
+    "FL-028": "1.0.0",
+    "FL-033": "1.0.0",
+    "FL-034": "1.0.0",
+    "FL-035": "1.0.0",
+    "FL-036": "1.0.0",
+    "FL-037": "1.0.0",
+    "FL-040": "1.0.0",
+    "FL-041": "1.0.0",
+    "FL-043": "1.0.0",
+    "FL-049": "1.0.0",
+    "FL-052": "1.0.1",
+    "FL-053": "1.0.0",
+    "FL-057": "1.0.0",
+    "FL-061": "1.0.0",
+    "FL-063": "1.0.0",
+    "FL-064": "1.0.0",
+    "FL-066": "1.0.0",
+    "FL-069": "1.0.0",
+    "FL-071": "1.0.0",
+    "FL-072": "1.0.0",
+    "FL-087": "1.0.0",
+    "FL-091": "1.0.2",
+    "FL-092": "1.0.0",
+    "FL-093": "1.0.0",
+    "FL-094": "1.0.0",
+    "FL-095": "1.0.0",
+    "FL-096": "1.0.1",
+    "FL-097": "1.0.0",
+    "FL-098": "1.0.0",
+    "FL-100": "1.0.0",
+    "FL-102": "1.0.0",
+    "FL-111": "1.0.1",
+    "FL-113": "1.0.2",
+    "FL-116": "1.0.1",
+    "FL-117": "1.0.3",
+    "FL-130": "1.0.0",
+    "FL-131": "1.0.0",
+    "FL-132": "1.0.0",
+    "FL-137": "1.0.0",
+    "FL-142": "1.0.0",
+    "FL-148": "1.0.0",
+    "FL-151": "1.1.1",
+    "FL-152": "1.0.0",
+    "FL-158": "1.0.0",
+    "FL-164": "1.0.2",
+    "FL-167": "1.0.2",
+    "FL-169": "1.0.2",
+    "FL-171": "1.0.0",
+    "FL-180": "1.0.0",
+    "FL-181": "1.0.0",
+    "FL-182": "1.0.0",
+    "FL-185": "1.0.0",
+    "FL-186": "1.0.0",
+    "FL-187": "1.0.0",
+    "FL-193": "1.0.0",
+    "FL-194": "1.0.0",
+    "FL-195": "1.0.1",
+    "FL-201": "1.0.0",
+    "FL-203": "1.0.0",
+    "FL-205": "1.0.0",
+    "FL-207": "1.0.0",
+    "FL-210": "1.1.0",
+    "FL-211": "1.0.0",
+    "FL-212": "1.0.0",
+    "FL-218": "1.0.0",
+    "FL-219": "1.1.0",
+    "FL-220": "1.0.0",
+    "FL-224": "1.0.0",
+    "FL-229": "1.0.1",
+    "FL-231": "1.0.0",
+    "FL-232": "1.0.2",
+    "FL-234": "1.0.2",
+    "FL-240": "1.0.2",
+    "FL-241": "1.0.0",
+    "FL-242": "1.0.2",
+    "FL-243": "1.0.0",
+    "FL-244": "1.0.0",
+    "FL-245": "1.0.0",
+    "FL-246": "1.0.0",
+    "FL-247": "1.0.0",
+    "FL-249": "1.0.0",
+    "FL-250": "1.0.2"
+  },
+  "verified": {
+    "S01": {
+      "opened": [
+        "FL-001",
+        "FL-033",
+        "FL-097",
+        "FL-243",
+        "FL-250"
+      ],
+      "connections": [
+        "C001",
+        "C002",
+        "C003",
+        "C303"
+      ],
+      "timingMs": [
+        1185,
+        6563,
+        30460
+      ]
+    },
+    "S02": {
+      "opened": [
+        "FL-015",
+        "FL-231",
+        "FL-234",
+        "FL-242",
+        "FL-250"
+      ],
+      "connections": [
+        "C029",
+        "C030",
+        "C283",
+        "C286",
+        "C294"
+      ],
+      "timingMs": [
+        1168,
+        7139,
+        29269
+      ]
+    },
+    "S03": {
+      "opened": [
+        "FL-021",
+        "FL-022",
+        "FL-025",
+        "FL-026",
+        "FL-028",
+        "FL-034"
+      ],
+      "connections": [
+        "C039",
+        "C040",
+        "C041",
+        "C042",
+        "C047"
+      ],
+      "timingMs": [
+        1163,
+        20243,
+        49959
+      ]
+    },
+    "S04": {
+      "opened": [
+        "FL-033",
+        "FL-035",
+        "FL-036",
+        "FL-037",
+        "FL-040"
+      ],
+      "connections": [
+        "C058",
+        "C060",
+        "C061",
+        "C062",
+        "C063",
+        "C321"
+      ],
+      "timingMs": [
+        1092,
+        5910,
+        27309
+      ]
+    },
+    "S05": {
+      "opened": [
+        "FL-041",
+        "FL-043",
+        "FL-049",
+        "FL-242"
+      ],
+      "connections": [
+        "C068",
+        "C069",
+        "C072",
+        "C326",
+        "C330"
+      ],
+      "timingMs": [
+        2165,
+        7256,
+        26951
+      ]
+    },
+    "S06": {
+      "opened": [
+        "FL-023",
+        "FL-028",
+        "FL-052",
+        "FL-053",
+        "FL-057"
+      ],
+      "connections": [
+        "C051",
+        "C086",
+        "C087",
+        "C332",
+        "C334"
+      ],
+      "timingMs": [
+        1572,
+        14127,
+        38497
+      ]
+    },
+    "S07": {
+      "opened": [
+        "FL-061",
+        "FL-063",
+        "FL-064",
+        "FL-066",
+        "FL-069"
+      ],
+      "connections": [
+        "C096",
+        "C098",
+        "C099",
+        "C101",
+        "C105",
+        "C342"
+      ],
+      "timingMs": [
+        1100,
+        13147,
+        35655
+      ]
+    },
+    "S08": {
+      "opened": [
+        "FL-033",
+        "FL-071",
+        "FL-072",
+        "FL-094",
+        "FL-244"
+      ],
+      "connections": [
+        "C107",
+        "C108",
+        "C109",
+        "C343"
+      ],
+      "timingMs": [
+        1214,
+        6096,
+        28850
+      ]
+    },
+    "S09": {
+      "opened": [
+        "FL-087",
+        "FL-244",
+        "FL-247",
+        "FL-249"
+      ],
+      "connections": [
+        "C129",
+        "C296",
+        "C299",
+        "C353"
+      ],
+      "timingMs": [
+        1060,
+        4328,
+        26344
+      ]
+    },
+    "S10": {
+      "opened": [
+        "FL-091",
+        "FL-092",
+        "FL-093",
+        "FL-094",
+        "FL-095",
+        "FL-096",
+        "FL-098",
+        "FL-100"
+      ],
+      "connections": [
+        "C133",
+        "C134",
+        "C135",
+        "C137",
+        "C138",
+        "C142",
+        "C358"
+      ],
+      "timingMs": [
+        3092,
+        10494,
+        43013
+      ]
+    },
+    "S11": {
+      "opened": [
+        "FL-033",
+        "FL-094",
+        "FL-098",
+        "FL-102"
+      ],
+      "connections": [
+        "C144",
+        "C358",
+        "C360",
+        "C364"
+      ],
+      "timingMs": [
+        1041,
+        13761,
+        33352
+      ]
+    },
+    "S12": {
+      "opened": [
+        "FL-111",
+        "FL-113",
+        "FL-116",
+        "FL-117",
+        "FL-243"
+      ],
+      "connections": [
+        "C153",
+        "C154",
+        "C155",
+        "C156",
+        "C157",
+        "C158",
+        "C159",
+        "C160",
+        "C371"
+      ],
+      "timingMs": [
+        4753,
+        7521,
+        33585
+      ]
+    },
+    "S13": {
+      "opened": [
+        "FL-033",
+        "FL-097",
+        "FL-098",
+        "FL-130",
+        "FL-187"
+      ],
+      "connections": [
+        "C139",
+        "C181",
+        "C238",
+        "C381"
+      ],
+      "timingMs": [
+        1074,
+        6851,
+        27983
+      ]
+    },
+    "S14": {
+      "opened": [
+        "FL-131",
+        "FL-132",
+        "FL-137",
+        "FL-231",
+        "FL-245"
+      ],
+      "connections": [
+        "C182",
+        "C183",
+        "C188",
+        "C297",
+        "C382"
+      ],
+      "timingMs": [
+        1197,
+        6220,
+        27921
+      ]
+    },
+    "S15": {
+      "opened": [
+        "FL-142",
+        "FL-148",
+        "FL-243"
+      ],
+      "connections": [
+        "C193",
+        "C199",
+        "C386"
+      ],
+      "timingMs": [
+        980,
+        11222,
+        28212
+      ]
+    },
+    "S16": {
+      "opened": [
+        "FL-151",
+        "FL-152",
+        "FL-158",
+        "FL-242",
+        "FL-245"
+      ],
+      "connections": [
+        "C202",
+        "C203",
+        "C209",
+        "C392",
+        "C393"
+      ],
+      "timingMs": [
+        4750,
+        7635,
+        33608
+      ]
+    },
+    "S17": {
+      "opened": [
+        "FL-164",
+        "FL-167",
+        "FL-169",
+        "FL-231",
+        "FL-234"
+      ],
+      "connections": [
+        "C215",
+        "C218",
+        "C220",
+        "C401",
+        "C402"
+      ],
+      "timingMs": [
+        1176,
+        3685,
+        32494
+      ]
+    },
+    "S18": {
+      "opened": [
+        "FL-171",
+        "FL-180",
+        "FL-181",
+        "FL-243"
+      ],
+      "connections": [
+        "C222",
+        "C231",
+        "C232"
+      ],
+      "timingMs": [
+        1081,
+        12856,
+        34670
+      ]
+    },
+    "S19": {
+      "opened": [
+        "FL-181",
+        "FL-182",
+        "FL-185",
+        "FL-186"
+      ],
+      "connections": [
+        "C236",
+        "C237",
+        "C414"
+      ],
+      "timingMs": [
+        1011,
+        4612,
+        21392
+      ]
+    },
+    "S20": {
+      "opened": [
+        "FL-193",
+        "FL-194",
+        "FL-195",
+        "FL-201",
+        "FL-219",
+        "FL-231"
+      ],
+      "connections": [
+        "C244",
+        "C245",
+        "C246",
+        "C418",
+        "C419"
+      ],
+      "timingMs": [
+        1218,
+        7162,
+        32512
+      ]
+    },
+    "S21": {
+      "opened": [
+        "FL-203",
+        "FL-205",
+        "FL-207",
+        "FL-210",
+        "FL-242"
+      ],
+      "connections": [
+        "C254",
+        "C257",
+        "C259",
+        "C426",
+        "C428"
+      ],
+      "timingMs": [
+        1071,
+        14628,
+        42712
+      ]
+    },
+    "S22": {
+      "opened": [
+        "FL-211",
+        "FL-212",
+        "FL-218",
+        "FL-219",
+        "FL-220",
+        "FL-246",
+        "FL-250"
+      ],
+      "connections": [
+        "C263",
+        "C264",
+        "C270",
+        "C271",
+        "C272",
+        "C431",
+        "C432"
+      ],
+      "timingMs": [
+        2431,
+        9865,
+        37766
+      ]
+    },
+    "S23": {
+      "opened": [
+        "FL-224",
+        "FL-229",
+        "FL-241",
+        "FL-242",
+        "FL-250"
+      ],
+      "connections": [
+        "C276",
+        "C281",
+        "C293",
+        "C294",
+        "C439"
+      ],
+      "timingMs": [
+        1071,
+        7426,
+        28588
+      ]
+    },
+    "S24": {
+      "opened": [
+        "FL-164",
+        "FL-231",
+        "FL-232",
+        "FL-234",
+        "FL-240",
+        "FL-250"
+      ],
+      "connections": [
+        "C283",
+        "C284",
+        "C286",
+        "C292",
+        "C442",
+        "C447"
+      ],
+      "timingMs": [
+        3089,
+        8190,
+        34003
+      ]
+    },
+    "S25": {
+      "opened": [
+        "FL-224",
+        "FL-241",
+        "FL-242",
+        "FL-246",
+        "FL-250"
+      ],
+      "connections": [
+        "C276",
+        "C293",
+        "C294",
+        "C298",
+        "C302",
+        "C439"
+      ],
+      "timingMs": [
+        1161,
+        5112,
+        27334
+      ]
+    }
+  }
+}
