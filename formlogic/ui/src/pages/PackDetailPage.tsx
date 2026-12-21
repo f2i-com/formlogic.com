@@ -1370,7 +1370,7 @@ function PackDetailContent() {
         <span className="truncate" aria-current="page">{pack.name}</span>
       </nav>
       <header>
-        <div className="mx-auto max-w-4xl px-4 pb-5 pt-3 sm:px-6 sm:pt-5">
+        <div data-bot-showcase="pack-overview" className="mx-auto max-w-4xl px-4 pb-5 pt-3 sm:px-6 sm:pt-5">
           <div className="flex items-start gap-3 sm:gap-4">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300 sm:size-14" aria-hidden="true">
               <PackIcon icon={pack.icon} className="size-5 sm:size-7" emojiClassName="text-2xl" />

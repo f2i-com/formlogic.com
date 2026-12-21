@@ -387,7 +387,7 @@ function FormResponseView() {
             <h2 className="text-xl font-semibold tracking-tight text-slate-950 [overflow-wrap:anywhere] dark:text-white">{loading ? 'Record' : title}</h2>
           </div>
           {position >= 0 && siblings.length > 1 && (
-            <div className="flex w-full items-center justify-between gap-2 @md/record:w-auto" role="group" aria-label="Other records of this list">
+            <div data-bot-showcase="related-responses" className="flex w-full items-center justify-between gap-2 @md/record:w-auto" role="group" aria-label="Other records of this list">
               <Button variant="outline" size="sm" onClick={() => step(position - 1)} disabled={position === 0 || editing} aria-label="Previous record">
                 <ChevronLeft className="size-4" /> Previous
               </Button>

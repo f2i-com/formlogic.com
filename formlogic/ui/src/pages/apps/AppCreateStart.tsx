@@ -155,7 +155,7 @@ export function AppCreateStart() {
         onPointerDownCapture={() => { if (!requested && !ai) setManualStarted(true); }}
         onKeyDownCapture={() => { if (!requested && !ai) setManualStarted(true); }}>
         <div className="grid items-start gap-3 @xl/create:gap-4">
-        <nav aria-label="App creation methods" className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-900/70 @xl/create:gap-3 @xl/create:border-0 @xl/create:bg-transparent @xl/create:p-0 @xl/create:dark:bg-transparent"
+        <nav data-bot-showcase="app-methods" aria-label="App creation methods" className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-900/70 @xl/create:gap-3 @xl/create:border-0 @xl/create:bg-transparent @xl/create:p-0 @xl/create:dark:bg-transparent"
           onKeyDown={event => {
             if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
             const links = Array.from(event.currentTarget.querySelectorAll('a'));

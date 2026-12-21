@@ -107,6 +107,9 @@ function useDemoPlayer() {
     onLoadedMetadata() {
       if (media.current && offset.current) media.current.currentTime = offset.current;
     },
+    onPause() {
+      if (!silent && media.current?.paused && !media.current.ended) setPlaying(false);
+    },
     onEnded() { setPlaying(false); setTime(duration); },
     onError() { setSilent(true); },
     toggleMute() {
@@ -118,7 +121,7 @@ function useDemoPlayer() {
 
 export function AokieDemo() {
   const { media, playing, time, muted, silent, ended, pause, play, seek,
-    onLoadedMetadata, onEnded, onError, toggleMute } = useDemoPlayer();
+    onLoadedMetadata, onEnded, onError, onPause, toggleMute } = useDemoPlayer();
   const started = playing || time > 0;
   const transcript = useRef<HTMLDialogElement>(null);
   const cue = cues.reduce((current, item) => time >= item.at ? item : current);
@@ -130,7 +133,7 @@ export function AokieDemo() {
   return (
     <section id="aokie-demo" className="fl-voice" aria-label="Aokie audio demo">
       <audio ref={media} preload="none" onLoadedMetadata={onLoadedMetadata}
-        onEnded={onEnded} onError={onError} />
+        onPause={onPause} onEnded={onEnded} onError={onError} />
       <div className="fl-voice__illustration" data-started={started} data-playing={playing} data-received={received}>
         <div className="fl-voice__orbit" aria-hidden="true" />
         <img src={phone} width="1260" height="1260" alt="" fetchPriority="high" />

@@ -3,11 +3,17 @@
  *
  * Uses bot.computer's native `<tour><stop target="...">`, `<showcase target="...">`,
  * `<chips>`, `<reply>`, `<srai>`, and gesture tags (`[wave]`, `[nod]`, `[smile]`,
- * `[thumbsup]`, `[cheerful]`, `[wink]`) to walk visitors and builders through every
- * part of FormLogic and answer deep questions across all platform capabilities.
+ * `[thumbsup]` and `[cheerful]`) for contextual help and spoken walkthroughs.
  */
 
+import { tourStopsForSection } from './formlogicTour';
+
 export type GuideRouteSection =
+  | 'industries'
+  | 'suites'
+  | 'suite-setup'
+  | 'aokie'
+  | 'ai-setup'
   | 'landing'
   | 'marketplace'
   | 'dashboard'
@@ -34,7 +40,12 @@ export interface FormLogicGuideContext {
 export function classifyGuideRoute(pathname: string, signedIn: boolean): GuideRouteSection {
   if (pathname === '/' && !signedIn) return 'landing';
   if (pathname.startsWith('/packs')) return 'marketplace';
-  if (pathname.startsWith('/docs') || pathname.startsWith('/aokie') || pathname.startsWith('/ai-setup')) return 'docs';
+  if (/^\/industries(?:\/|$)/.test(pathname)) return 'industries';
+  if (/^\/suites(?:\/|$)/.test(pathname)) return 'suites';
+  if (/^\/suite-(?:jobs|installations|handoffs)(?:\/|$)/.test(pathname) || /^\/apps\/[^/]+\/review\//.test(pathname)) return 'suite-setup';
+  if (pathname.startsWith('/aokie')) return 'aokie';
+  if (pathname.startsWith('/ai-setup') || pathname.startsWith('/connect-ai')) return 'ai-setup';
+  if (pathname.startsWith('/docs')) return 'docs';
   if (pathname === '/dashboard' || (pathname === '/' && signedIn)) return 'dashboard';
   if (/^\/apps\/[^/]+\/settings/.test(pathname)) return 'app-settings';
   if (/^\/apps\/[^/]+\/studio/.test(pathname)) return 'app-studio';
@@ -49,215 +60,51 @@ export function classifyGuideRoute(pathname: string, signedIn: boolean): GuideRo
   return 'workspace';
 }
 
-/** Customer-facing public forms & live hosted apps stay distraction-free without the platform guide. */
-export function isGuideHiddenPath(pathname: string): boolean {
-  return (
-    pathname.startsWith('/form/') ||
-    pathname.startsWith('/app/') ||
-    pathname.startsWith('/open/app/') ||
-    pathname.startsWith('/preview/') ||
-    pathname.startsWith('/oauth/') ||
-    pathname.startsWith('/sign-in/')
-  );
-}
+export { isGuideHiddenPath } from './guideVisibility';
 
-function chipsForSection(section: GuideRouteSection): string[] {
-  switch (section) {
-    case 'landing':
-      return [
-        'Take me on a tour',
-        'How do SoftN apps and forms work together?',
-        'Show me the live demos',
-        'What can you teach me?',
-      ];
-    case 'marketplace':
-      return [
-        'Take me on a tour',
-        'How do live sandboxes work?',
-        'How do modular plugins work?',
-        'Can I sell my own apps?',
-      ];
-    case 'form-builder':
-      return [
-        'Take me on a tour',
-        'What field types exist?',
-        'How do scripts and conditional logic work?',
-        'How do SQLite bindings work?',
-      ];
-    case 'responses':
-      return [
-        'How do I export CSV, JSON, or SQLite?',
-        'How do private encrypted forms work?',
-        'How do dashboards and charts work?',
-        'How do linked records work?',
-      ];
-    case 'app-settings':
-      return [
-        'Take me on a tour',
-        'How do I customize my app icon and theme?',
-        'How do roles and custom domains work?',
-        'How do I connect a shared SQLite database?',
-      ];
-    case 'app-studio':
-      return [
-        'Take me on a tour',
-        'How do I build an app in Studio?',
-        'How do custom screens work?',
-        'How do I publish my app?',
-      ];
-    case 'softn-workspace':
-      return [
-        'How do SoftN apps and forms work together?',
-        'Which backend languages are supported?',
-        'How do external API keys work?',
-        'How do I share SQLite with forms?',
-      ];
-    case 'forms':
-      return [
-        'How do forms and apps connect?',
-        'How do linked records work?',
-        'How do private encrypted forms work?',
-        'How do I import or export data?',
-      ];
-    case 'flows':
-      return [
-        'Take me on a tour',
-        'What can Flows automate?',
-        'How do Blueprints and Diagrams work?',
-        'What are OAIY Desktop and Aokie?',
-      ];
-    case 'settings':
-      return [
-        'Take me on a tour',
-        'How do API keys and MCP work?',
-        'How do backups and encryption work?',
-        'How do I customize or move you?',
-      ];
-    case 'docs':
-      return [
-        'Take me on a tour',
-        'How do I import an existing database?',
-        'How do API keys and MCP work?',
-        'How do I self-host FormLogic?',
-      ];
-    case 'db-import':
-      return [
-        'Take me on a tour',
-        'How do I import an existing database?',
-        'How do foreign keys and batch imports work?',
-        'How does the local 127.0.0.1 bridge stay private?',
-      ];
-    default:
-      return [
-        'Take me on a tour',
-        'What can you teach me?',
-        'How do SoftN apps and forms work together?',
-        'How do Flows and AI work?',
-      ];
-  }
-}
-
-function greetingForSection(section: GuideRouteSection, botName: string): string {
-  switch (section) {
-    case 'landing':
-      return `[wave] Hi, I'm ${botName}! Ask me anything about FormLogic — forms, SoftN apps, shared SQLite, flows, MCP, or self-hosting — or click Take me on a tour.`;
-    case 'marketplace':
-      return `[wave] Welcome to the Marketplace! I'm ${botName}. Every demo runs in its own live SQLite sandbox — ask how sandboxes, plugins, or publishing work.`;
-    case 'form-builder':
-      return `[cheerful] Welcome to the Form Builder! I'm ${botName}. Ask for a tour of the palette, canvas, field settings, ZIPP scripts, SQLite bindings, or publishing.`;
-    case 'responses':
-      return `[smile] Viewing responses and analytics! Ask me about CSV, JSON, or SQLite exports, chart drill-downs, or decrypting private E2EE forms.`;
-    case 'app-settings':
-      return `[smile] You're in App Settings! Ask me about icons, WCAG-checked themes, menu links, roles, custom domains, modular plugins, or shared SQLite.`;
-    case 'app-studio':
-      return `[thumbsup] Welcome to App Studio! Ask for a tour or ask about data forms, custom screens, member roles, and publishing.`;
-    case 'softn-workspace':
-      return `[nod] You're in the SoftN App Workspace! Ask me about PHP, Rust, JS, or Python backends, shared SQLite tables, AI Studio editing, or external API keys.`;
-    case 'flows':
-      return `[nod] Welcome to Automations and Flows! Ask for a tour or ask about triggers, ZIPP code nodes, webhooks, AI nodes, OAIY Desktop, or Aokie.`;
-    case 'settings':
-      return `[smile] Welcome to Settings! You can customize my avatar, framing, voice, and AIML right here — or ask about API keys, MCP, vaults, and backups.`;
-    case 'docs':
-      return `[wave] Welcome to the FormLogic Docs! I'm ${botName}. Search sections on the left or ask me directly about forms, database import, SoftN apps, API keys, MCP, Flows, or self-hosting.`;
-    case 'db-import':
-      return `[cheerful] Welcome to Database Import! I'm ${botName}. Drop or paste MySQL, PostgreSQL, MSSQL, SQLite, Oracle, or Prisma schemas — or connect strictly locally on 127.0.0.1 — to generate linked CRUD forms and batch-import your data.`;
-    default:
-      return `[wave] Hi, I'm ${botName}, your FormLogic guide. Drag me anywhere if I'm in your way, or ask for a guided tour and I'll walk you through this page!`;
-  }
-}
-
-function tourStopsForSection(section: GuideRouteSection): string {
-  switch (section) {
-    case 'landing':
-      return `
-      <stop target="hero">[wave] Welcome to FormLogic! Build a form, connect it to an app, and use the same data in charts and automations.</stop>
-      <stop target="platform">[nod] Choose a workspace preview to see how to build a form, review answers, explore trends or run an automation. Open a picture to zoom in.</stop>
-      <stop target="preview">[nod] Add a job note in Field Ops, then switch to Shared SQLite or Charts to see what changed.</stop>
-      <stop target="live-demo">[thumbsup] Pick an example to explore with sample data. Where both options are available, open the SoftN app or see the forms and charts behind it.</stop>
-      <stop target="portable-apps">[smile] Build portable apps in SoftN, PHP, Rust, JavaScript, or Python — all wired straight into your forms, auth roles, and APIs.</stop>
-      <stop target="aokie">[wave] Meet Aokie — your local AI phone receptionist that answers calls, writes structured notes into forms, and triggers follow-up flows.</stop>
-      <stop target="pricing">[thumbsup] Start free in the cloud or self-host the entire platform on your own PHP, MySQL, and Node server with zero per-seat lock-in.</stop>
-      `;
-    case 'form-builder':
-      return `
-      <stop target="builder-header">[wave] Up here is your form header: rename the form, pick a custom Lucide icon, check your save state, and see if this form is live-bound to a shared SQLite table.</stop>
-      <stop target="builder-palette">[nod] This left panel is your Field Palette! Choose one of the 24 field types — from text, phone, and choices to linked records, calculated and hidden fields, file uploads, signatures, and GPS location.</stop>
-      <stop target="builder-canvas">[thumbsup] Here is your drag-and-drop canvas! Reorder questions smoothly, duplicate or delete fields, and use Undo or Redo anytime.</stop>
-      <stop target="builder-properties">[smile] Selecting any field opens Field Settings on the right: configure labels, placeholders, validation rules, and conditional show-or-hide logic.</stop>
-      <stop target="builder-toolbar">[cheerful] Finish up on the top toolbar: customize your Theme, design Custom Screens or Dashboards, write ZIPP Scripts, wire Flows, Preview, Share, and hit Publish!</stop>
-      `;
-    case 'app-studio':
-      return `
-      <stop target="studio-nav">[wave] This is your App Studio navigation bar! Move step-by-step from Overview to Data and Forms, Screens, Members, and Review and Publish.</stop>
-      <stop target="sidebar-nav">[nod] Your left workspace sidebar lets you jump straight into Records, Reports, App Settings, Automations, or any other app in your account.</stop>
-      <stop target="create-app">[thumbsup] Need another app? Create a new Forms app or hosted SoftN app from here anytime.</stop>
-      `;
-    case 'app-settings':
-      return `
-      <stop target="app-settings-tabs">[wave] Use these sections to organize General details, Appearance, Navigation menus, Access control, and Manage tools like SQLite databases and modular plugins.</stop>
-      <stop target="app-icon-picker">[smile] Right here you can pick an app icon, set a logo, check WCAG accent color contrast in light and dark mode, and brand your sign-in page.</stop>
-      <stop target="sidebar-nav">[thumbsup] Use the sidebar anytime to jump back to App Studio, Manage Forms, Roles, Relations, or Deploy.</stop>
-      `;
-    case 'flows':
-      return `
-      <stop target="flows-nav">[wave] Switch here between creating a new automation from scratch or templates, and managing all your existing cloud and desktop flows.</stop>
-      <stop target="flows-canvas">[thumbsup] Pick a flow template or open any flow to build visual node graphs with form triggers, webhooks, schedules, ZIPP JS or Python code, AI prompts, and desktop actions.</stop>
-      <stop target="sidebar-nav">[nod] You can also explore Diagrams to sketch a whole system blueprint and materialize forms, apps, and flows together.</stop>
-      `;
-    case 'marketplace':
-      return `
-      <stop target="marketplace-catalog">[wave] Welcome to the Marketplace! Filter by SoftN Apps, Modular Plugins, or Form Packs — and launch any live sandbox to test both the frontend and backend safely before installing.</stop>
-      <stop target="sidebar-nav">[thumbsup] Installed apps appear right in your workspace sidebar, ready to customize or link with your forms and flows.</stop>
-      `;
-    case 'settings':
-      return `
-      <stop target="settings-sections">[wave] Settings are organized into five clean sections: Account, Workspace, AI and devices, Security, and Your data.</stop>
-      <stop target="settings-search">[nod] Looking for something specific like API keys, 2FA, backups, or OAIY pairing? Type in Find a setting to jump straight to that panel.</stop>
-      <stop target="settings-guide">[cheerful] And right here is my own panel! Switch my character, pick 3D or 2D, choose Full body or Upper body, toggle spoken voice, or add your own custom AIML rules.</stop>
-      `;
-    case 'apps':
-      return `
-      <stop target="apps-toolbar">[wave] Search across all your Forms and SoftN apps, filter by type or publish status, and switch between Table and Card views here.</stop>
-      <stop target="create-app">[thumbsup] Click Create app to start a fresh Classic Forms app, install a SoftN starter in PHP, Rust, JS, or Python, or import from the Marketplace.</stop>
-      <stop target="sidebar-nav">[nod] Your pinned apps, Forms, Automations, Marketplace, and Settings are always one click away on the sidebar.</stop>
-      `;
-    case 'docs':
-      return `
-      <stop target="docs-toc">[wave] Use this table of contents and quick search filter to jump to any guide — from Quick Start and Backend Scripts to Database Import, External APIs, MCP, and Self-Hosting.</stop>
-      <stop target="docs-content">[thumbsup] Every guide includes real copy-paste code examples, visual walkthroughs, and links to deeper developer references in the repository.</stop>
-      `;
-    case 'db-import':
-      return `
-      <stop target="db-import-steps">[wave] Follow these four steps: connect locally or upload your schema, customize table and field mappings, generate linked CRUD forms or a full App, and then batch-import your existing rows.</stop>
-      <stop target="db-import-workspace">[thumbsup] Everything parses right inside your browser — MySQL, PostgreSQL, SQL Server, SQLite files, Oracle, Prisma, CSV, or a strictly local 127.0.0.1 bridge so credentials never touch the server!</stop>
-      `;
-    default:
-      return `
-      <stop target="sidebar-nav">[wave] Here is your workspace navigation! Jump effortlessly between Home, Apps, Forms, Automations, Marketplace, and Settings — or drag the dock to any edge of the screen.</stop>
-      <stop target="create-app">[thumbsup] Click Create app whenever you want to launch a new Classic Forms app or hosted SoftN app backed by SQLite.</stop>
-      <stop target="dashboard-quick-search">[smile] Press slash or use Quick Find to search all your forms and jump directly into records or analytics.</stop>
-      `;
-  }
+// The signed-in dashboard is at /. The shared demo keeps the marketing site
+// at / and opens its catalogue at /dashboard.
+function pagePrompts(section: GuideRouteSection, signedIn: boolean, botName: string) {
+  const tour = 'Take me on a tour';
+  const demos = 'Show me the live demos';
+  const sandbox = 'How does the sandbox work?';
+  const search = 'How do I find an app?';
+  const brand = 'Can I change the colours and logo?';
+  const suites = 'What is a business suite?';
+  const approval = 'Who approves connections?';
+  const aokie = 'How do I set up Aokie?';
+  const ai = 'How do I connect my AI?';
+  const studio = 'How do I build an app in Studio?';
+  const form = 'How do I build a form?';
+  const records = 'How do linked records work?';
+  const flows = 'What can Flows automate?';
+  const tables = 'How do forms and apps connect?';
+  const menus: Record<GuideRouteSection, [string, string, string, string]> = {
+    landing: ["I can show you around, help you find an app or explain the salon call.", search, 'Play the Aokie demo', demos],
+    industries: ['Choose a trade, then try a task with sample data.', search, suites, sandbox],
+    marketplace: ['Search by trade or task. You can try a preview before you install.', search, sandbox, 'How do I install an app?'],
+    suites: ['Explore a business suite to see which apps work together and what they can share.', suites, 'Can I install a suite?', approval],
+    'suite-setup': ['I can explain installation history, connection permissions and requests for review.', 'Where is installation history?', approval, 'Who reviews requests?'],
+    aokie: ['I can walk you through Aokie phone setup and explain which calls need review.', aokie, 'Can Aokie book a room?', 'Can Aokie take food orders?'],
+    'ai-setup': ['I can help you connect your AI and check what it can access.', ai, 'How do API keys and MCP work?', 'What is OAIY Desktop?'],
+    dashboard: signedIn
+      ? ['You’re on Home. Ask me how to find your apps, create a form or automate a task.', 'Where are my apps?', form, flows]
+      : ['Welcome to the demo. Try searching for hairdressing, then open Salon Studio.', search, sandbox, brand],
+    apps: ['Open an existing app, start a new one or browse the Marketplace.', studio, 'How do I install an app?', brand],
+    'app-settings': ['I can help with the look of your app, navigation and access.', 'How do I customise my app icon and theme?', 'How do roles and custom domains work?', 'How do menu links work?'],
+    'app-studio': ['Welcome to App Studio. I can guide you from the first screen to publication.', studio, 'How do custom screens work?', 'How do I publish my app?'],
+    'softn-workspace': ['This is your SoftN workspace. Ask about app design, connected forms or the optional receptionist.', brand, tables, aokie],
+    'form-builder': ['Welcome to the Form Builder. Ask about adding questions, showing fields or publishing.', 'What field types exist?', 'How does conditional logic work?', 'How do I publish a form?'],
+    forms: ['I can help you create a form or connect it to your records.', form, records, tables],
+    responses: ['I can explain how to find a submission, check a chart or export results.', 'How do I find responses?', 'How do charts work?', 'How do I export data?'],
+    flows: ['I can show you how a trigger starts a flow or help you sketch it in Diagrams.', flows, 'How do Diagrams work?', 'What is Aokie?'],
+    settings: ['Search Settings for Interactive guide to change my voice or appearance.', 'How do I change your voice?', 'How do backups work?', ai],
+    docs: ['Search the docs or ask me how to get started.', form, 'How do I import an existing database?', 'Can I self-host FormLogic?'],
+    'db-import': ['I can explain how to import tables and check links between them.', 'How do I import an existing database?', 'What is a local bridge?', records],
+    workspace: ['I can help you find an app or get started with FormLogic.', search, form, 'What can you teach me?'],
+  };
+  const [intro, ...topics] = menus[section];
+  return { greeting: `[wave] Hi, I'm ${botName}. ${intro}`, chips: [tour, ...topics] };
 }
 
 /**
@@ -287,8 +134,17 @@ export function buildFormLogicGuideContext(
   customAiml?: string,
 ): FormLogicGuideContext {
   const section = classifyGuideRoute(pathname, signedIn);
-  const chips = chipsForSection(section);
-  const tourStops = tourStopsForSection(section);
+  const { greeting, chips } = pagePrompts(section, signedIn, botName);
+  const tourStops = tourStopsForSection(section, pathname);
+  // A question can be asked on any page. Never direct the guide to a
+  // spotlight that belongs to a different page.
+  function focus(...targets: string[]) {
+    const target = targets.find(name => {
+      if (signedIn && name.startsWith('demo-')) return false;
+      return tourStops.includes(`target="${name}"`);
+    });
+    return target ? `<showcase target="${target}"/>` : '';
+  }
   const extraCategories = extractCustomCategories(customAiml);
 
   const chipXml = chips
@@ -300,7 +156,7 @@ export function buildFormLogicGuideContext(
 ${chipXml}
   </chips>
 
-  <!-- 1. Guided Tours & Topic Directory -->
+  <!-- 1. Guided tour and product overview -->
   <category>
     <pattern>TAKE ME ON A TOUR | GIVE ME A TOUR | SHOW ME AROUND | TOUR | TOUR THIS PAGE | WALKTHROUGH | GUIDE ME | START TOUR</pattern>
     <template>
@@ -311,69 +167,209 @@ ${tourStops}
   </category>
 
   <category>
-    <pattern># WHAT CAN YOU TEACH ME # | # WHAT CAN YOU DO # | # TOPICS # | # HELP # | # MENU # | # WHAT DO YOU KNOW #</pattern>
+    <pattern># WHAT CAN YOU TEACH ME # | # WHAT CAN I DO ON THIS PAGE # | # WHAT CAN YOU DO # | # TOPICS # | # HELP # | # WHAT DO YOU KNOW # | # HELLO # | # HI # | # GET STARTED #</pattern>
     <template>
-      [cheerful] I know FormLogic inside and out! Ask me about the Form Builder, field types, ZIPP scripts, SoftN apps, shared SQLite, linked records, charts and exports, Flows, Site AI chat, MCP, OAIY Desktop, Aokie, E2EE private forms, API keys, or self-hosting — or ask me to take you on a live tour of this page!
+      [wave] I can walk you through this page, show you a sample workspace or help you choose an app. Try asking how a phone order reaches your team.
       <reply>Take me on a tour</reply>
-      <reply>What field types exist?</reply>
-      <reply>How do SoftN apps and forms work together?</reply>
+      <reply>How do I find an app?</reply>
+      <reply>Show me Field Ops</reply>
+      <reply>Can Aokie take food orders?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># WHAT IS FORMLOGIC # | # FORM LOGIC # | # HOW DOES THIS WORK # | # HOW DOES THIS ALL WORK # | # HOW DOES FORMLOGIC WORK # | # EXPLAIN FORMLOGIC # | # ABOUT FORMLOGIC # | # OVERVIEW #</pattern>
+    <template>
+      ${focus('hero')}[smile] FormLogic helps you manage bookings, orders and everyday work. Start with a ready-made app or build your own forms. You can track responses, spot trends and automate follow-up.
+      <reply>How do I find an app?</reply>
+      <reply>Show me the live demos</reply>
       <reply>What can Flows automate?</reply>
     </template>
   </category>
 
-  <!-- 2. Core Platform & Unified SoftN + Forms Architecture -->
   <category>
-    <pattern># WHAT IS FORMLOGIC # | # HOW DOES FORMLOGIC WORK # | # EXPLAIN FORMLOGIC # | # ABOUT FORMLOGIC # | # OVERVIEW #</pattern>
+    <pattern># PRODUCT # | # INSIDE FORMLOGIC # | # HOW IT WORKS # | # PRODUCT TOUR #</pattern>
     <template>
-      <showcase target="hero"/>[smile] FormLogic turns structured forms into complete connected apps, live dashboards, and visual automations. Every app can pair classic FormLogic forms with custom hosted SoftN web apps in PHP, Rust, JavaScript, or Python — all reading and writing one shared SQLite database!
-      <reply>Take me on a tour</reply>
-      <reply>How do SoftN apps and forms work together?</reply>
-      <reply>Can I self-host FormLogic?</reply>
+      ${focus('platform')}[nod] In the Product section, switch between Form builder, Responses, Analytics and Automations. Open a picture for a closer look or follow the guide for that task.
+      <reply>Show me Field Ops</reply>
+      <reply>How do I build a form?</reply>
+      <reply>What can Flows automate?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># FIELD OPS # | # JOB NOTE # | # SAMPLE WORKSPACE # | # SHARED TABLE #</pattern>
+    <template>
+      ${focus('preview')}[smile] On the homepage, open Field Ops. Add an urgent job note in App, find it in Shared SQLite, then check the urgent count in Charts and API. This sample resets when you reload.
+      <reply>How do forms and apps connect?</reply>
+      <reply>Show me the live demos</reply>
     </template>
   </category>
 
   <category>
     <pattern># SOFTN # | # SHARED SQLITE # | # SQLITE # | # WORK TOGETHER # | # SQLITE BINDING # | # SQLITE BINDINGS # | # TABLE BINDING #</pattern>
     <template>
-      <showcase target="live-demo"/>[nod] FormLogic lets a custom SoftN app and a Classic Form App share the exact same SQLite database live! Any form can bind directly to a SQLite table — you'll see the SQLite badge in the Form Builder — so submitting a form updates your SoftN app immediately, and edits in your SoftN app show up right away in FormLogic tables, charts, and saved reports.
+      ${focus('portable-apps')}[nod] SoftN apps can have their own screens and database. Connect a form to a compatible table to use the same records in both views. For example, a job note can feed a chart without being entered twice.
+      <reply>Show me Field Ops</reply>
       <reply>Which backend languages are supported?</reply>
-      <reply>How do live sandboxes work?</reply>
+      <reply>How do linked records work?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># BACKEND LANGUAGE # | # BACKEND LANGUAGES # | # PHP # | # RUST # | # PYTHON # | # NODE # | # JAVASCRIPT # | # PORTABLE APP # | # PORTABLE APPS # | # BUILD APPS # | # AI STUDIO #</pattern>
+    <template>
+      ${focus('portable-apps', 'create-app')}[nod] Start with a template in the visual builder or upload a SoftN project. FormLogic supports PHP, Rust, JavaScript and Python backends where the host provides the runtime.
+      <reply>How do I build an app in Studio?</reply>
+      <reply>How do forms and apps connect?</reply>
       <reply>How do external API keys work?</reply>
     </template>
   </category>
 
+  <!-- 2. Finding, trying and installing an app -->
   <category>
-    <pattern># BACKEND LANGUAGE # | # BACKEND LANGUAGES # | # PHP # | # RUST # | # PYTHON # | # NODE # | # JAVASCRIPT # | # PORTABLE APP # | # PORTABLE APPS #</pattern>
+    <pattern># HOW MANY APPS # | # APP COUNT # | # NUMBER OF APPS #</pattern>
     <template>
-      <showcase target="portable-apps"/>[thumbsup] FormLogic hosts portable SoftN apps across multiple runtimes: native SoftN apps, PHP Slim 4 backends, Rust, JavaScript or Node.js, and Python! Each hosted app runs in an isolated sandbox with its own SQLite database, clean API endpoints, and optional linked FormLogic CRUD forms.
-      <reply>How do SoftN apps and forms work together?</reply>
-      <reply>How do modular plugins work?</reply>
+      ${focus('hero', 'marketplace-catalog', 'demo-search')}[nod] Open the Marketplace and clear your search and filters to see the current catalogue count. The apps available depend on the site you use.
+      <reply>How do I find an app?</reply>
+      <reply>Show me the live demos</reply>
     </template>
   </category>
 
-  <!-- 3. Live Demos, Sandboxes & Marketplace -->
   <category>
-    <pattern># LIVE DEMO # | # LIVE DEMOS # | # SANDBOX # | # SANDBOXES # | # TRY DEMO # | # MARKETPLACE DEMO # | # RESET SANDBOX #</pattern>
+    <pattern># FIND AN APP # | # PICK THE RIGHT APP # | # RIGHT APP # | # PICK AN APP # | # BUSINESS SECTOR # | # CHOOSE AN APP # | # CHOOSE YOUR APP # | # BROWSE APPS # | # SEE THE APPS # | # BUSINESS APPS # | # SEARCH APPS # | # SEARCH FOR AN APP # | # HAIRDRESSING # | # SALON STUDIO # | # INDUSTRY # | # INDUSTRIES # | # TAGS # | # TRADE # | # CATALOGUE # | # CATALOG # | # MARKETPLACE # | # APPS FOR MY BUSINESS #</pattern>
     <template>
-      <showcase target="live-demo"/>[thumbsup] Every live demo spins up a private, ephemeral SQLite sandbox tied to your browser session — no signup required! You can add, edit, and delete records in the SoftN app, switch straight into the connected FormLogic Forms view to see the exact same records live, and click Reset sandbox anytime to start fresh.
-      <reply>How do modular plugins work?</reply>
-      <reply>Can I sell my own apps?</reply>
+      ${focus('demo-search', 'marketplace-catalog', 'industry-list', 'industry-apps', 'hero', 'home-apps')}[smile] ${section === 'dashboard' && !signedIn
+        ? 'In App catalogue, type hairdressing into Search apps. Choose Try app on Salon Studio, or select a tag to find similar apps. Installed examples opens the shared workspace.'
+        : 'Search the Marketplace by trade or task. Try hairdressing to find Salon Studio. You can also choose Browse by industry on the homepage to see examples for your business.'}
+      <reply>How does the sandbox work?</reply>
+      <reply>How do I install an app?</reply>
+      <reply>What is a business suite?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># DEMO # | # DEMOS # | # LIVE DEMO # | # LIVE DEMOS # | # TRY DEMO # | # TRY LIVE DEMO # | # DEMO APPS # | # TRY THE BUSINESS APPS # | # WITHOUT AN ACCOUNT # | # WITHOUT SIGNING IN # | # WITHOUT SIGNUP # | # DEMO DASHBOARD # | # WHERE IS THE DEMO # | # APP CATALOGUE # | # INSTALLED EXAMPLES #</pattern>
+    <template>
+      ${focus('demo-apps', 'live-demo', 'marketplace-catalog')}[thumbsup] ${signedIn
+        ? 'Open a Marketplace listing with a live preview. Try a task with sample data in a temporary copy, separate from the apps in your workspace.'
+        : 'Choose Try live demo on the homepage if available. In App catalogue, search by task and choose Try app. Switch to Installed examples to explore the demo workspace. Use sample data only.'}
+      <reply>How do I find an app?</reply>
+      <reply>How does the sandbox work?</reply>
+      <reply>Can I change the colours and logo?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># SANDBOX # | # SANDBOXES # | # LIVE PREVIEW # | # TRY APP # | # RESET SANDBOX # | # DEMO DATA # | # DEMO RECORDS # | # FULL SCREEN # | # FULLSCREEN # | # MOBILE PREVIEW # | # PREVIEW APP # | # LIVE SANDBOXES #</pattern>
+    <template>
+      ${focus('pack-overview', 'demo-apps', 'marketplace-catalog', 'live-demo')}[nod] A sandbox is a temporary copy. Try a sample record there without changing your business data. Use Full screen if the preview is small. Reset sandbox starts over and discards your test records.
+      <reply>Can I change the colours and logo?</reply>
+      <reply>How do I install an app?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># MOBILE VERSION # | # ON MY PHONE # | # ON A PHONE # | # MOBILE PHONE # | # PREVIEW WIDTH # | # ON A TABLET #</pattern>
+    <template>
+      [nod] Open a demo app in your phone’s browser to try the layout at its actual size. On a larger screen, use the preview width controls where available to compare desktop and mobile.
+      <reply>How does the sandbox work?</reply>
+      <reply>Can I change the colours and logo?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># COLOURS # | # COLORS # | # COLOUR SCHEME # | # COLOR SCHEME # | # BRAND # | # BRANDING # | # LOGO # | # APP DESIGN # | # COLOUR PICKER # | # COLOR PICKER # | # CUSTOMISE AN APP # | # CUSTOMIZE AN APP # | # MAKE IT YOURS #</pattern>
+    <template>
+      [smile] In a supported preview, open Try colours and logo. Pick a scheme, choose an icon or upload a logo, then choose Apply preview. Closing or reloading clears the design. To keep it, use App colours and logo in your own app settings and choose Save app design.
+      <reply>How does the sandbox work?</reply>
+      <reply>How do I install an app?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># INSTALL # | # INSTALL APP # | # INSTALL AN APP # | # INSTALL A SOFTN APP # | # INSTALL PACK # | # GET AN APP # | # ADD AN APP # | # SIGN UP # | # CREATE AN ACCOUNT # | # SIGN IN #</pattern>
+    <template>
+      ${focus('install-app', 'pack-install-review', 'marketplace-catalog', 'apps-toolbar')}[nod] Open the app in the Marketplace and sign in or create your own account. Check its details, choose the install option and review the requested access before confirming. Your installed app will appear under Apps.
+      <reply>Where are my apps?</reply>
+      <reply>Can I change the colours and logo?</reply>
+      <reply>What is a business suite?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># MY APPS # | # HOME # | # HOME PAGE # | # WORKSPACE HOME # | # MY DASHBOARD # | # WHERE IS THE DASHBOARD # | # INSTALLED APPS # | # RECENT APPS #</pattern>
+    <template>
+      ${focus('apps-toolbar', 'demo-nav', 'home-apps', 'sidebar-nav')}[nod] ${signedIn
+        ? 'Home shows recent work. Open Apps for your full list. Choose an app to work in it, or use its management controls to change settings.'
+        : 'The demo has an App catalogue and Installed examples. Sign in to your own account to open Home and manage your apps.'}
+      <reply>How do I find an app?</reply>
+      <reply>How do I build an app in Studio?</reply>
+      <reply>Can I change the colours and logo?</reply>
+    </template>
+  </category>
+
+  <!-- 3. Suite discovery, installation and data access are separate decisions -->
+  <category>
+    <pattern># SUITE # | # SUITES # | # INDUSTRY SUITES # | # BROWSE SUITES # | # BUSINESS SUITE # | # BUSINESS SUITES # | # BUNDLE # | # SUITE WORKFLOWS # | # WORKFLOW OPTIONS # | # SUITE EXTENSIONS #</pattern>
+    <template>
+      ${focus('suite-workflow', 'suite-options', 'suite-search', 'industry-list')}[nod] A business suite groups apps for one industry. On the homepage, choose Browse by industry, then Explore business suites. Open a suite to compare its workflow, apps and proposed connections, and check if installation is available.
+      <reply>Can I install a suite?</reply>
+      <reply>Who approves connections?</reply>
+      <reply>How do I find an app?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># INSTALL A SUITE # | # INSTALL SUITE # | # INSTALL SUITES # | # INSTALL A BUSINESS SUITE # | # CREATE A BUSINESS # | # SELECT A SITE # | # CREATE A SITE # | # SUITE INSTALLATION # | # SUITE PAUSED # | # SUITES READY # | # ARE SUITES AVAILABLE # | # ARE THE SUITES AVAILABLE # | # SUITE INSTALLS # | # INSTALLATION PAUSED # | # INSTALLATION DISABLED # | # SUITE INSTALLATION PAUSED # | # INSTALLATION IS PAUSED # | # ONE CLICK # | # INSTALL THIS SUITE # | # INSTALL THE SUITE #</pattern>
+    <template>
+      ${focus('suite-target', 'suite-options', 'suite-search')}[nod] Check the installation panel on the suite. If it says suite installation is paused, you can still browse the workflow and try individual apps in the Marketplace. When installation is available, sign in, check the business and site, then review the plan before confirming.
+      <reply>How do I install an app?</reply>
+      <reply>Who approves connections?</reply>
+      <reply>Where is installation history?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># CONNECTION # | # CONNECTIONS # | # APP CONNECTIONS # | # SHARING DATA # | # SHARE DATA # | # DATA SHARING # | # SHARING PERMISSIONS # | # APPROVE CONNECTIONS # | # CONNECT APPS # | # SUITE PERMISSIONS #</pattern>
+    <template>
+      ${focus('suite-permissions', 'suite-connections', 'suite-workflow')}[nod] Installing a suite grants no access to records. When setup is available, the owner checks the source, destination, matched records and permissions for each direction. Only approve sharing your team needs. Some actions also need a separate reviewer.
+      <reply>Who reviews requests?</reply>
+      <reply>Can I install a suite?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># REVIEW REQUEST # | # REVIEW REQUESTS # | # WHO REVIEWS # | # REVIEWER # | # INDEPENDENT REVIEW # | # APPROVALS # | # HANDOFF #</pattern>
+    <template>
+      ${focus('suite-independent', 'suite-handoff', 'suite-setup-step', 'suite-connections')}[nod] A review request is pending work. Check what the destination app would receive before deciding. If independent review is required, a different authorised person must review it. Check the destination for the final result.
+      <reply>Who approves connections?</reply>
+      <reply>Where is installation history?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># INSTALLATION HISTORY # | # INSTALLATION PROGRESS # | # INSTALLATION STATUS # | # SUITE HISTORY # | # REOPEN A SUITE # | # REPAIR A SUITE #</pattern>
+    <template>
+      ${focus('suite-nav', 'suite-list')}[nod] For an existing suite, sign in to the same server workspace and open Installation history from Business suites. Reopen the installation to check progress and any setup or recovery steps before starting a second copy.
+      <reply>Who approves connections?</reply>
+      <reply>Can I install a suite?</reply>
     </template>
   </category>
 
   <category>
     <pattern># PLUGIN # | # PLUGINS # | # MODULAR PLUGIN # | # MODULAR PLUGINS # | # EXTENSIONS #</pattern>
     <template>
-      <showcase target="marketplace-catalog"/>[smile] Modular SoftN plugins extend your workspace and hosted apps with extra screens, services, and APIs. Browse plugins in the Marketplace, test them in a source-hidden sandbox, install them to your account, and attach them to any app from App Settings under Manage.
+      ${focus('marketplace-catalog')}[smile] A modular plugin adds features to a compatible app. If this Marketplace offers plugins, check the listing and permissions before you install. App owners can manage supported plugins in app settings.
       <reply>Can I sell my own apps?</reply>
       <reply>How do live sandboxes work?</reply>
     </template>
   </category>
 
   <category>
-    <pattern># SELL # | # PUBLISH TO MARKETPLACE # | # LISTING # | # LICENSE # | # LICENSES # | # MARKETPLACE # | # PACK # | # PACKS #</pattern>
+    <pattern># SELL # | # SELL ON THE MARKETPLACE # | # SELL AN APP # | # PUBLISH TO MARKETPLACE # | # LISTING # | # LICENSE # | # LICENSES # | # PACK # | # PACKS #</pattern>
     <template>
-      <showcase target="marketplace-catalog"/>[cheerful] The Marketplace hosts Form Packs, SoftN Apps, and Modular Plugins! You can publish free or paid listings, enable private source-hidden hosting with live sandboxes so buyers can test before installing, and track licenses and sales from the Seller tab.
+      ${focus('marketplace-catalog')}[cheerful] A Marketplace listing lets others discover your app. If publishing is available on this server, open the seller tools and check visibility, licence and preview options. Use sample records for a public demo.
       <reply>How do modular plugins work?</reply>
       <reply>How do I build an app in Studio?</reply>
     </template>
@@ -383,7 +379,7 @@ ${tourStops}
   <category>
     <pattern># FORM BUILDER # | # BUILD A FORM # | # CREATE A FORM # | # EDIT A FORM # | # BUILDER #</pattern>
     <template>
-      <showcase target="builder-canvas"/>[cheerful] The Form Builder has three main zones: the Field Palette on the left to add questions, the drag-and-drop Canvas in the middle with full Undo and Redo, and Field Settings on the right for validation and conditional logic — plus Theme, Custom Screens, ZIPP Scripts, Flows, and Publish along the top bar!
+      ${focus('builder-canvas')}[cheerful] Add a question from the palette, arrange it on the canvas and open Field Settings for validation. Preview the form and submit a test response before sharing it.
       <reply>Take me on a tour</reply>
       <reply>What field types exist?</reply>
       <reply>How do scripts and conditional logic work?</reply>
@@ -393,7 +389,7 @@ ${tourStops}
   <category>
     <pattern># FIELD TYPE # | # FIELD TYPES # | # PALETTE # | # QUESTIONS # | # SIGNATURE # | # HIDDEN FIELD # | # LOCATION # | # GPS # | # FILE UPLOAD # | # PHONE FIELD #</pattern>
     <template>
-      <showcase target="builder-palette"/>[nod] FormLogic includes 24 field types for every workflow: Short and Long Text, Email, international E.164 Phone with country picker, Number, URL, Dropdown, Multiple Choice, Checkboxes, Rating, Scale, Date, Time, Date and Time, Linked Records, Calculated fields, Hidden fields, File Uploads, Camera, Signatures, GPS Location, plus Welcome, Statement, and Thank-You screens!
+      ${focus('builder-palette')}[nod] Choose text for a name, a date for a booking or a dropdown for a service. The palette also includes linked records, calculations, file uploads, signatures and location fields.
       <reply>How do linked records work?</reply>
       <reply>How do calculated fields work?</reply>
       <reply>How do scripts and conditional logic work?</reply>
@@ -403,7 +399,7 @@ ${tourStops}
   <category>
     <pattern># CALCULATED # | # FORMULA # | # FORMULAS # | # EXPRESSION # | # EXPRESSIONS #</pattern>
     <template>
-      <showcase target="builder-properties"/>[smile] Calculated fields compute live totals, scores, dates, or formatted strings as respondents type — running safely inside FormLogic's deterministic ZIPP WebAssembly sandbox both in the browser and on the server!
+      ${focus('builder-properties')}[smile] A calculated field updates as answers change. Try multiplying quantity by unit price, then preview the form with empty values and a sample order.
       <reply>How do scripts and conditional logic work?</reply>
       <reply>What is ZIPP?</reply>
     </template>
@@ -412,7 +408,7 @@ ${tourStops}
   <category>
     <pattern># CONDITIONAL # | # LOGIC # | # BRANCHING # | # SKIP LOGIC # | # VALIDATION # | # SCRIPT # | # SCRIPTS # | # ONSUBMIT # | # ZIPP #</pattern>
     <template>
-      <showcase target="builder-properties"/>[thumbsup] You can add conditional show-or-hide rules and validation directly in Field Settings, or write custom form scripts in JavaScript or Python! Every expression and script runs inside ZIPP — a fast, sandboxed WebAssembly VM with strict instruction budgets so untrusted code can never escape or hang the browser.
+      ${focus('builder-properties')}[thumbsup] Use Field Settings to show a question only when it applies. For example, request a delivery address when someone chooses delivery. For custom rules, FormLogic runs supported scripts in a sandbox called ZIPP.
       <reply>How do calculated fields work?</reply>
       <reply>What can Flows automate?</reply>
     </template>
@@ -421,18 +417,27 @@ ${tourStops}
   <category>
     <pattern># FOCUSED MODE # | # CLASSIC MODE # | # PROGRESS BAR # | # SINGLETON # | # SINGLE RECORD # | # FORM SETTINGS # | # KEYBOARD SHORTCUT # | # SHORTCUTS # | # VERSION HISTORY #</pattern>
     <template>
-      <showcase target="builder-toolbar"/>[nod] Open Settings in the Form Builder toolbar to toggle between Focused one-question-at-a-time mode and Classic single-page mode, configure progress bars, notifications, or singleton single-record forms. You also get full Undo and Redo with Ctrl+Z, Version History snapshots, and keyboard shortcuts!
+      ${focus('builder-toolbar')}[nod] Use form settings to adjust how questions appear. Focused mode shows one at a time. Classic mode lets people scan the page. Check your changes in Preview.
       <reply>How do I publish or share a form?</reply>
       <reply>How do custom screens work?</reply>
     </template>
   </category>
 
   <category>
-    <pattern># PUBLISH # | # SHARE # | # EMBED # | # IFRAME # | # PUBLIC LINK # | # QR #</pattern>
+    <pattern># PUBLISH # | # SHARE A FORM # | # SHARE # | # EMBED # | # IFRAME # | # PUBLIC LINK # | # QR #</pattern>
     <template>
-      <showcase target="builder-toolbar"/>[cheerful] Click Publish in the top bar to make your form or app live! Then click Share to copy its public link, generate an embeddable iframe snippet for any website, or restrict access strictly to signed-in app members and roles.
+      ${focus('builder-toolbar')}[cheerful] Preview the form, check who can respond, then publish it. Use Share to copy the link or find the embed options. Test the link with the access a respondent would have.
       <reply>How do roles and custom domains work?</reply>
-      <reply>How do I export CSV, JSON, or SQLite?</reply>
+      <reply>How do I export data?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># PUBLISH MY APP # | # PUBLISH AN APP # | # PUBLISH APP #</pattern>
+    <template>
+      ${focus('studio-nav')}[nod] In App Studio, check your screens, members and roles. Open the review step to resolve any warnings before publishing. Then open the app with a member account to confirm the intended access.
+      <reply>How do roles and custom domains work?</reply>
+      <reply>How do custom screens work?</reply>
     </template>
   </category>
 
@@ -440,7 +445,7 @@ ${tourStops}
   <category>
     <pattern># CREATE AN APP # | # BUILD AN APP # | # BUILD MY OWN APP # | # APP STUDIO # | # BUILD AN APP IN STUDIO #</pattern>
     <template>
-      <showcase target="create-app"/>[smile] Click Create app to start a Forms app or a hosted SoftN app. App Studio walks you cleanly through five steps: Overview, Data and Forms, Screens and Home Dashboard, Access and Members, and Review and Publish!
+      ${focus('create-app')}[smile] Open Apps and choose Create app. For a forms app, App Studio guides you through data, screens and access. You can also start with a SoftN template or upload your own project.
       <reply>How do custom screens work?</reply>
       <reply>How do I customize my app icon and theme?</reply>
       <reply>How do roles and custom domains work?</reply>
@@ -450,16 +455,16 @@ ${tourStops}
   <category>
     <pattern># CUSTOM SCREEN # | # CUSTOM SCREENS # | # HOME STUDIO # | # APP HOME # | # SCREEN STUDIO #</pattern>
     <template>
-      <showcase target="studio-nav"/>[thumbsup] Custom Screens let you craft bespoke React interfaces, interactive calculators, or app home pages right inside FormLogic! They compile in-browser with esbuild-wasm and run inside zero-egress sandboxed iframes wired securely to your form records via the FormLogic SDK.
+      ${focus('studio-nav')}[thumbsup] Use a custom screen to give a team its own view of records. Start with a small task such as showing today’s jobs. Preview it with sample records, then check access before publishing.
       <reply>How do dashboards and charts work?</reply>
       <reply>How do SoftN apps and forms work together?</reply>
     </template>
   </category>
 
   <category>
-    <pattern># ICON # | # THEME # | # APPEARANCE # | # CUSTOMIZE MY APP # | # BRANDING # | # ACCENT COLOR # | # FONT # | # DARK MODE # | # LIGHT MODE #</pattern>
+    <pattern># ICON # | # THEME # | # APPEARANCE # | # CUSTOMIZE MY APP # | # CUSTOMISE MY APP # | # ACCENT COLOR # | # FONT # | # DARK MODE # | # LIGHT MODE #</pattern>
     <template>
-      <showcase target="app-icon-picker"/>[nod] In App Settings under Appearance, pick a custom Lucide icon, upload or link a logo, choose your accent color with a live WCAG light-and-dark contrast checker, select typography, and customize the sign-in screen. You can also switch FormLogic itself between Light and Dark mode anytime from the header or Workspace Settings!
+      ${focus('app-icon-picker')}[nod] In App Settings, open Appearance to choose an icon, logo and accent colour. Preview the result and save your changes. For a catalogue app, look for App colours and logo in its SoftN settings.
       <reply>How do menu links and navigation work?</reply>
       <reply>How do roles and custom domains work?</reply>
     </template>
@@ -468,7 +473,7 @@ ${tourStops}
   <category>
     <pattern># MENU # | # MENU LINK # | # MENU LINKS # | # NAVIGATION # | # HIDE NAV # | # STARTING SCREEN # | # SIDEBAR #</pattern>
     <template>
-      <showcase target="app-settings-tabs"/>[smile] Under App Settings then Navigation, choose your app's starting screen, hide the sidebar for full-screen custom apps, or add custom Menu Links pointing to internal routes like records, reports, or form IDs — or external HTTPS URLs. You can even drag the workspace sidebar dock to the left, right, top, bottom, or floating mode!
+      ${focus('app-settings-tabs')}[smile] In App Settings, open Navigation to choose where people start and which links they see. Check the result with a member account. Use roles to control who can access each resource.
       <reply>How do I customize my app icon and theme?</reply>
       <reply>How do roles and custom domains work?</reply>
     </template>
@@ -477,7 +482,7 @@ ${tourStops}
   <category>
     <pattern># ROLE # | # ROLES # | # PERMISSION # | # PERMISSIONS # | # MEMBERS # | # INVITE # | # CUSTOM DOMAIN # | # CUSTOM DOMAINS # | # PWA # | # OFFLINE #</pattern>
     <template>
-      [nod] Every app has fine-grained role permissions — control who can submit forms, view only their own submissions, edit all records, or export spreadsheets. Invite members by link or email, point a custom domain straight to your app with its own white-label sign-in and PWA manifest, and even queue form submissions offline with automatic Background Sync!
+      [nod] Use roles to separate people who submit records from those who can review, edit or export them. Check permissions before inviting members. A custom domain changes the address people use to reach the app.
       <reply>How do I connect a shared SQLite database?</reply>
       <reply>How do external API keys work?</reply>
     </template>
@@ -487,17 +492,26 @@ ${tourStops}
   <category>
     <pattern># LINKED RECORD # | # LINKED RECORDS # | # RELATIONS # | # RELATIONSHIPS # | # FOREIGN KEY # | # LOOKUP #</pattern>
     <template>
-      [nod] Linked Record fields create real relationships between forms — like connecting Invoices to Customers, Jobs to Technicians, or Bookings to Spaces. FormLogic automatically renders searchable pickers, resolves display names across tables, and lets you drill into related records!
+      [nod] A linked record connects one entry to an existing one. For example, add a customer picker to a booking so staff can choose a customer without retyping their details.
       <reply>How do dashboards and charts work?</reply>
-      <reply>How do I export CSV, JSON, or SQLite?</reply>
+      <reply>How do I export data?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># RESPONSES # | # SUBMISSIONS # | # SUBMISSION # | # FIND A RESPONSE #</pattern>
+    <template>
+      ${focus('platform')}[nod] Open the form’s Responses view. Search for a value, narrow the dates or filter by status. Open one result to check its answers.
+      <reply>How do charts work?</reply>
+      <reply>How do I export data?</reply>
     </template>
   </category>
 
   <category>
     <pattern># DASHBOARD # | # DASHBOARDS # | # CHART # | # CHARTS # | # REPORT # | # REPORTS # | # ANALYTICS # | # WIDGET # | # WIDGETS #</pattern>
     <template>
-      [thumbsup] Every Form App and Form comes with live interactive Recharts analytics, KPI counters, bar and breakdown charts, and Saved Reports! Clicking any bar or slice drills directly down into the filtered records table for that exact category or date bucket.
-      <reply>How do I export CSV, JSON, or SQLite?</reply>
+      [thumbsup] In Analytics, look for patterns such as a spike in bookings. Open a chart segment to inspect its records where available. Responses lets you check individual submissions and their status.
+      <reply>How do I export data?</reply>
       <reply>How do linked records work?</reply>
     </template>
   </category>
@@ -505,9 +519,9 @@ ${tourStops}
   <category>
     <pattern># EXPORT # | # IMPORT # | # CSV # | # JSON # | # DOWNLOAD SQLITE # | # SPREADSHEET #</pattern>
     <template>
-      [thumbsup] From any form's Responses or Analytics view, click Export to download a CSV spreadsheet (either all rows or just your currently filtered view!), developer JSON, or the complete portable SQLite database file. You can also bulk-import CSV rows straight into any form!
+      [thumbsup] Open Responses, check the filters and choose an available export format such as CSV. For a spreadsheet import, use Import CSV and review the columns. Private encrypted forms have different import and export options.
       <reply>How do private encrypted forms work?</reply>
-      <reply>How do backups and encryption work?</reply>
+      <reply>How do backups work?</reply>
     </template>
   </category>
 
@@ -515,7 +529,7 @@ ${tourStops}
   <category>
     <pattern># FLOW # | # FLOWS # | # AUTOMATION # | # AUTOMATIONS # | # TRIGGER # | # TRIGGERS # | # WEBHOOK # | # WEBHOOKS # | # SCHEDULE # | # CRON #</pattern>
     <template>
-      <showcase target="flows-canvas"/>[cheerful] Visual Flows connect form submissions, incoming webhooks, schedules, HTTP requests, ZIPP JavaScript or Python code nodes, AI prompts, cross-app calls, and sub-flows! Flows can run in the cloud or locally on OAIY Desktop, with full run history and automatic webhook retries.
+      ${focus('flows-canvas')}[cheerful] Start with a trigger, such as a new enquiry. Add a condition and an action for each outcome. Test the flow with sample data, then check the run history before turning it on for customers.
       <reply>How do Blueprints and Diagrams work?</reply>
       <reply>What are OAIY Desktop and Aokie?</reply>
       <reply>How do external API keys work?</reply>
@@ -525,7 +539,7 @@ ${tourStops}
   <category>
     <pattern># DIAGRAM # | # DIAGRAMS # | # BLUEPRINT # | # BLUEPRINTS # | # SKETCH #</pattern>
     <template>
-      [smile] Blueprints and Diagrams let you visually sketch your forms, apps, relationships, and automations on an interactive canvas — and then materialize that architecture directly into working FormLogic resources!
+      [smile] Open Diagrams to sketch how forms, apps and automations fit together. Use a blueprint to discuss the workflow before making changes in your workspace.
       <reply>What can Flows automate?</reply>
       <reply>How does Site AI chat work?</reply>
     </template>
@@ -535,7 +549,7 @@ ${tourStops}
   <category>
     <pattern># SITE AI # | # AI CHAT # | # CHAT WIDGET # | # FOLLOW AI # | # CO-CREATION # | # AI ASSISTANT #</pattern>
     <template>
-      [cheerful] Click the round AI Chat icon (you can drag it anywhere on screen too!) to chat with FormLogic's AI builder! It can create forms, add fields, design dashboards, build SoftN apps, and wire flows — with optional Follow AI navigation, a docked side-by-side co-creation rail, image attachments, and your choice of Site AI, OAIY local AI, or custom providers.
+      [cheerful] Use AI Chat if your workspace has an AI provider connected. Start with one task, such as drafting a booking form. Review the proposed fields, actions and access before applying changes.
       <reply>How do API keys and MCP work?</reply>
       <reply>What are OAIY Desktop and Aokie?</reply>
     </template>
@@ -544,27 +558,148 @@ ${tourStops}
   <category>
     <pattern># API # | # API KEY # | # API KEYS # | # MCP # | # CLAUDE # | # CHATGPT # | # EXTERNAL API # | # BEARER # | # OAUTH #</pattern>
     <template>
-      [thumbsup] Open Settings then Security to mint scoped Bearer API keys — like apps:invoke to call hosted SoftN backends, flows:run to trigger automations, and forms or responses scopes. For AI tools like Claude or ChatGPT, connect straight to FormLogic's OAuth 2.1 MCP endpoint at /api/mcp so your AI assistant can inspect and build safely with your approval!
+      [thumbsup] Create a scoped API key for a service that needs a specific action. For a compatible AI assistant, use the MCP connection instructions and review the requested access. Keep keys private and revoke access you no longer use.
       <reply>How does Site AI chat work?</reply>
       <reply>What can Flows automate?</reply>
     </template>
   </category>
 
   <category>
-    <pattern># AOKIE # | # PHONE RECEPTIONIST # | # RECEPTIONIST # | # CALLS # | # VOICE CALL #</pattern>
+    <pattern># WITHOUT AI # | # NEED AI # | # REQUIRE AI # | # OPTIONAL AI # | # WITHOUT AOKIE # | # WITHOUT OAIY # | # WITHOUT A PHONE # | # AI OPTIONAL # | # TURN OFF AI #</pattern>
     <template>
-      <showcase target="aokie"/>[wave] Aokie is FormLogic's local AI phone receptionist! It answers incoming calls using your local OAIY Desktop setup, logs structured call records straight into FormLogic forms, and triggers follow-up flows like SMS confirmations or appointment scheduling automatically.
-      <reply>What is OAIY Desktop?</reply>
-      <reply>What can Flows automate?</reply>
+      ${focus('pricing')}[nod] You can use the apps, build forms and run ordinary workflows without AI. Aokie needs a compatible phone and OAIY for calls. This website guide is separate and optional too.
+      <reply>How do I find an app?</reply>
+      <reply>What is Aokie?</reply>
     </template>
   </category>
 
   <category>
-    <pattern># OAIY # | # DESKTOP # | # LOCAL AI # | # OLLAMA # | # TUNNEL # | # PAIRED # | # LINKED DESKTOP #</pattern>
+    <pattern># AOKIE # | # PHONE RECEPTIONIST # | # RECEPTIONIST # | # CALLS # | # VOICE CALL # | # PHONE CALL # | # HANDLE NEW REQUESTS #</pattern>
     <template>
-      <showcase target="desktop"/>[nod] OAIY Desktop pairs your computer with your FormLogic account over an encrypted bridge! It lets your workspace run local LLMs privately, access local files or hardware connectors, power Aokie, and execute headless background flows right on your own machine.
-      <reply>What is Aokie?</reply>
+      ${focus('aokie', 'how-it-works')}[wave] Aokie is an optional phone receptionist that runs with OAIY. It can pass call details to FormLogic. Supported bookings need caller confirmation, and food orders go to staff for review. You can use FormLogic without a phone or AI.
+      <reply>Play the Aokie demo</reply>
+      <reply>Can Aokie book a room?</reply>
+      <reply>Can Aokie take food orders?</reply>
+      <reply>How do I set up Aokie?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># VOICE DEMO # | # AOKIE DEMO # | # REAL PHONE CALL # | # CALL DEMO # | # HEAR THE DEMO # | # SALON CALL # | # SALON DEMO # | # SALON BOOKING # | # AUDIO DEMO # | # HAIRCUT # | # TRANSCRIPT # | # PLAY THE DEMO # | # PLAY AOKIE # | # DEMO CALL # | # SAMPLE CALL # | # HEAR A CALL #</pattern>
+    <template>
+      ${focus('aokie-demo', 'how-it-works')}[smile] On the homepage, choose Play Aokie demo or Read transcript. Listen for the haircut request. It arrives in Salon Studio marked For review, so the team still needs to follow up. The example makes no real booking.
+      <reply>Can Aokie book a room?</reply>
+      <reply>Can Aokie take food orders?</reply>
+      <reply>How do I set up Aokie?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># DOG WALK # | # DOG WALKING # | # DOG WALKS # | # BOOK A WALK # | # WALK REQUEST # | # BOOK WALKS #</pattern>
+    <template>
+      [nod] In Dog Walking, set your hours and enable phone bookings. With a compatible Aokie desk and OAIY connected, select Use automatic bookings and save the brief. Aokie checks the schedule and books only after the caller confirms. Choose Use requests only if you prefer to review each walk.
+      <reply>How do I set up Aokie?</reply>
+      <reply>Can Aokie book a room?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># BOOK A ROOM # | # HOW DOES BOOKING WORK # | # RESERVE A ROOM # | # BOOKINGS # | # PHONE BOOKINGS # | # RESERVE EQUIPMENT # | # BOOK EQUIPMENT # | # AVAILABILITY # | # EQUIPMENT # | # ROOMS # | # MAKE A BOOKING # | # BOOK APPOINTMENTS # | # TRY MORE CALLS # | # BOOK AN APPOINTMENT # | # APPOINTMENTS #</pattern>
+    <template>
+      ${focus('aokie', 'how-it-works')}[nod] In the Aokie example, choose Rooms or Equipment. Pick an available time or day and confirm. It’s a simulation. On a configured phone line, Aokie checks availability in a supported app and waits for the caller to confirm before booking.
+      <reply>Can Aokie take food orders?</reply>
+      <reply>How do I set up Aokie?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># FOOD # | # FOOD ORDERS # | # FOOD ORDER # | # ORDER FOOD # | # TAKE ORDERS # | # PHONE ORDERS # | # PHONE ORDERING # | # AOKIE DO WITH AN ORDER # | # PHONE ORDER # | # ORDERING DEMO # | # PIZZA # | # PICKUP ORDER # | # TAKEAWAY # | # KITCHEN # | # STAFF REVIEW #</pattern>
+    <template>
+      ${focus('aokie', 'how-it-works')}[nod] Choose Food in the Aokie example, check the pizzas and select Send for staff review. That simulates the handoff to Food Orders. In a connected business, staff review the order before it reaches the kitchen.
+      <reply>Can Aokie book a room?</reply>
+      <reply>How do I set up Aokie?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># HARDWARE # | # BLUETOOTH # | # DONGLE # | # AOKIE REQUIREMENTS # | # WHAT DO I NEED FOR AOKIE # | # AOKIE HARDWARE #</pattern>
+    <template>
+      ${focus('requirements', 'aokie')}[nod] For live calls, check the hardware requirements in Explore Aokie. You’ll need OAIY Desktop on Windows, the Aokie release, a compatible phone and a supported USB Bluetooth adapter. You can try the homepage examples without that equipment.
+      <reply>How do I set up Aokie?</reply>
+      <reply>Play the Aokie demo</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># AOKIE PRIVACY # | # AOKIE SECURE # | # AOKIE PRIVATE # | # CALL RECORDINGS # | # CALL PRIVACY # | # CALL DATA #</pattern>
+    <template>
+      ${focus('privacy', 'aokie')}[nod] Local providers can process calls on your computer. Remote providers receive the inputs you send them. Check who can access the records in FormLogic, how long you retain them and how you inform callers before taking calls.
+      <reply>How do I set up Aokie?</reply>
+      <reply>What is OAIY Desktop?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># AOKIE NOT PICKING UP # | # AOKIE NOT ANSWERING # | # TROUBLESHOOT AOKIE # | # AOKIE NOT WORKING # | # MISSED CALL #</pattern>
+    <template>
+      ${focus('troubleshooting', 'aokie')}[nod] Check that your phone is paired and the Aokie desk is open. Check the voice and language services in OAIY, then use Troubleshooting in the Aokie setup guide. Make a test call before taking customer calls.
+      <reply>How do I set up Aokie?</reply>
+      <reply>What is OAIY Desktop?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># SET UP AOKIE # | # CONNECT AOKIE # | # AOKIE SETUP # | # AOKIE STARTER # | # ENABLE AOKIE # | # ENABLE THE RECEPTIONIST # | # TEST THE AI RECEPTIONIST # | # TEST AOKIE # | # PHONE SETUP # | # SET UP THE RECEPTIONIST # | # TEST CALL # | # PAIR MY PHONE # | # PAIR YOUR PHONE #</pattern>
+    <template>
+      ${focus('setup', 'requirements', 'aokie')}[nod] Open Explore Aokie to check the equipment and setup steps. As the app owner, open Aokie receptionist in a supported app. Choose the starter, review who can see the records and check the brief. Pair your phone with OAIY and make a test call with a willing caller. Sharing records alone won’t answer calls.
+      <reply>What do I need for Aokie?</reply>
+      <reply>What is OAIY Desktop?</reply>
+      <reply>Can Aokie book a room?</reply>
+      <reply>Can Aokie take food orders?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># OAIY # | # OAIY DESKTOP # | # LOCAL AI # | # OLLAMA # | # TUNNEL # | # PAIRED # | # LINKED DESKTOP #</pattern>
+    <template>
+      ${focus('desktop', 'requirements')}[nod] OAIY Desktop links a computer to your workspace for local AI and supported automations. It also runs the Aokie receptionist. Keep the linked computer running for tasks that depend on it. The website guide works separately.
+      <reply>How do I set up Aokie?</reply>
+      <reply>How do I connect my AI?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># CONNECT MY AI # | # CONNECT AN AI # | # BRING MY OWN AI # | # AI SETUP # | # BUILD WITH AI # | # CONNECT YOUR AI # | # AI PROVIDER #</pattern>
+    <template>
+      ${focus('ai-connect', 'ai-workspace', 'portable-apps')}[smile] Open guided AI setup in Settings or follow Build with your own AI. Choose the workspace and provider, check the requested access, then describe one task to try. Ask to review any proposed changes before publishing.
       <reply>How do API keys and MCP work?</reply>
+      <reply>What is OAIY Desktop?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># TERMS # | # PRIVACY POLICY # | # CONTACT SUPPORT # | # GET SUPPORT #</pattern>
+    <template>
+      [nod] The homepage footer has links to Privacy, Terms and Support. If you need help, describe the page and what happened. Leave passwords, API keys and customer details out of your message.
+      <reply>What can you teach me?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># PRICING # | # PRICE # | # PLANS # | # COST # | # FREE # | # FREE TRIAL # | # HOW MUCH # | # AI RECEPTIONIST COST # | # SUBSCRIPTION #</pattern>
+    <template>
+      ${focus('pricing')}[nod] You can start a free workspace without a credit card. Check Pricing on the homepage for current options. AI is optional and external providers may charge separately.
+      <reply>Can I self-host FormLogic?</reply>
+      <reply>How do I connect my AI?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># LOCAL BRIDGE # | # LOCAL DATABASE # | # LOCAL IMPORT # | # DATABASE BRIDGE #</pattern>
+    <template>
+      ${focus('db-import-steps')}[nod] The local bridge runs on your own computer. Connect it only to a database you are authorised to use. Check which tables and rows you selected before you send data to the workspace.
+      <reply>How do I import an existing database?</reply>
+      <reply>How do linked records work?</reply>
     </template>
   </category>
 
@@ -572,8 +707,8 @@ ${tourStops}
   <category>
     <pattern># ENCRYPT # | # ENCRYPTED # | # ENCRYPTION # | # PRIVATE FORM # | # PRIVATE FORMS # | # VAULT # | # E2EE # | # LIBSODIUM #</pattern>
     <template>
-      [nod] Private Forms use client-side libsodium end-to-end encryption! Answers are sealed in the respondent's browser before upload so the server only ever sees ciphertext, and only your unlocked Encryption Vault can decrypt records or decrypted CSV exports. On the server side, FormLogic also encrypts stored records, 2FA, and webhook secrets at rest!
-      <reply>How do backups and encryption work?</reply>
+      [nod] Private forms encrypt answers in the browser before upload. Unlock your vault to read them. Keep your recovery details safe and check which reporting and export features are available for encrypted records.
+      <reply>How do backups work?</reply>
       <reply>Can I self-host FormLogic?</reply>
     </template>
   </category>
@@ -581,55 +716,74 @@ ${tourStops}
   <category>
     <pattern># BACKUP # | # BACKUPS # | # RESTORE # | # RECYCLE BIN # | # TRASH # | # AUDIT # | # 2FA # | # TWO FACTOR # | # SECURITY #</pattern>
     <template>
-      [thumbsup] FormLogic includes full-workspace account Backup and Restore zips (with optional passphrase sealing), sealed nightly server backups, a 30-day Recycle Bin for deleted apps, forms, and flows, a cryptographic tamper-evident Audit Trail verifier, and Two-Factor Authentication — all managed right in Settings!
+      [thumbsup] In Settings, check your backup options before a major change. Store the archive and its passphrase safely. To recover an item you recently removed, check Trash first.
       <reply>How do private encrypted forms work?</reply>
       <reply>Can I self-host FormLogic?</reply>
     </template>
   </category>
 
   <category>
-    <pattern># SELF HOST # | # SELF-HOST # | # SELF HOSTING # | # PRICING # | # COST # | # FREE # | # INSTALL # | # DOCKER # | # UBUNTU # | # APACHE # | # NGINX # | # DOCTOR #</pattern>
+    <pattern># SELF HOST # | # MY OWN COMPUTER # | # MY OWN SERVER # | # SELF HOSTING # | # DOCKER # | # UBUNTU # | # APACHE # | # NGINX # | # DOCTOR #</pattern>
     <template>
-      <showcase target="pricing"/>[thumbsup] FormLogic is free to start in the cloud and completely self-hostable on standard Linux servers with PHP 8.2+, MySQL, and Node.js 24+ behind Apache or Nginx! Platform admins get a built-in Doctor health dashboard checking encryption, sealed backups, LibreOffice conversion, cron workers, and dual-store SQLite consistency.
-      <reply>How do backups and encryption work?</reply>
+      ${focus('pricing')}[thumbsup] Open Docs and follow Host FormLogic yourself for server requirements and setup. Before inviting a team, check the site with Doctor, configure the required workers and test restoring a backup.
+      <reply>How do backups work?</reply>
       <reply>Take me on a tour</reply>
     </template>
   </category>
 
   <!-- 9b. Database Schema & Batch Data Import -->
   <category>
-    <pattern># IMPORT DATABASE # | # IMPORT AN EXISTING DATABASE # | # MIGRATE DATABASE # | # MYSQL # | # POSTGRES # | # POSTGRESQL # | # MSSQL # | # SQL SERVER # | # PRISMA # | # LOCAL BRIDGE # | # BATCH IMPORT # | # BRING DATA #</pattern>
+    <pattern># IMPORT DATABASE # | # IMPORT AN EXISTING DATABASE # | # MIGRATE DATABASE # | # MYSQL # | # POSTGRES # | # POSTGRESQL # | # MSSQL # | # SQL SERVER # | # PRISMA # | # BATCH IMPORT # | # BRING DATA #</pattern>
     <template>
-      <showcase target="db-import-workspace"/>[thumbsup] Open Import database under More tools in the sidebar to bring existing MySQL, PostgreSQL, SQL Server (MSSQL), SQLite, Oracle, or Prisma schemas into FormLogic CRUD forms! Paste or drop SQL dumps, .sqlite/.db files, CSVs, or ZIPs parsed 100 percent in your browser — or run our tiny 127.0.0.1 local bridge to browse local databases right on your computer without sending credentials to FormLogic. Both explicit and auto-matched foreign keys become searchable linked_record select boxes, and rows upload in pauseable batches with automatic parent-first ID remapping!
+      ${focus('db-import-workspace')}[thumbsup] Open Import database, load your schema and review the suggested forms and links. Test with a small batch first. Check that child records point to the right parent before importing the rest.
       <reply>How do linked records work?</reply>
       <reply>Take me on a tour</reply>
     </template>
   </category>
 
-  <!-- 9c. Large Multi-Section Forms, Portable .json Save/Resume & Zero-Account AI MCP Filling -->
+  <!-- 9c. Long forms and saved progress -->
   <category>
-    <pattern># BIG FORM # | # LARGE FORM # | # MEDICAL FORM # | # HOSPITAL # | # PATIENT INTAKE # | # SECTIONS # | # SECTION # | # SAVE PROGRESS # | # RESUME # | # SAVE JSON # | # LOAD JSON # | # FILL WITH AI # | # PUBLIC MCP # | # DEVICE LOGIN # | # WITHOUT ACCOUNT #</pattern>
+    <pattern># BIG FORM # | # LARGE FORM # | # MEDICAL FORM # | # HOSPITAL # | # PATIENT INTAKE # | # SECTIONS # | # SECTION # | # SAVE PROGRESS # | # RESUME # | # SAVE JSON # | # LOAD JSON # | # FILL WITH AI # | # PUBLIC MCP # | # DEVICE LOGIN # | # SAVE A DRAFT #</pattern>
     <template>
-      [thumbsup] FormLogic supports large multi-section forms up to 500 fields — including a ready-made 6-section Hospital Patient Intake template! Add Section dividers in the Form Builder to get an automatic sticky section outline, Previous/Next section paging, browser auto-save, and portable Save .json / Load .json progress files you can pause and re-import anytime. Even better, respondents can click Fill with AI (MCP) on any published public form to let an AI inspect sections, save a reviewable draft link, or submit on their behalf with zero account required — and the AI can even sign in to a FormLogic account via start_mcp_login and /oauth/device approval!
+      [thumbsup] Break a long form into sections so people can review one topic at a time. Where Save and Load are offered, keep the progress file private. Check every answer before submitting, including any AI suggestions.
       <reply>How does MCP work?</reply>
       <reply>What field types exist?</reply>
     </template>
   </category>
 
-  <!-- 10. Interactive Guide (bot.computer) Controls, Moving, Hiding & Fun -->
   <category>
-    <pattern># MOVE YOU # | # DRAG YOU # | # HIDE YOU # | # TURN OFF # | # DISMISS # | # IN THE WAY # | # CLOSE YOU #</pattern>
+    <pattern># VOICE # | # NEURAL VOICE # | # VOICE PRIVACY # | # CHANGE THE MODEL # | # YOUR VOICE # | # CHANGE YOUR VOICE # | # NEURAL # | # SPEECH # | # CLASSIC VOICE # | # CAPTIONS # | # MUTE YOU # | # TTS # | # SPEAK # | # GUIDE SOUND #</pattern>
     <template>
-      [smile] You're always in charge! Drag me — or drag my chat box — anywhere on the screen with your mouse or finger to move us out of your way, and I'll remember where you put me. To hide me completely, click the X button right below me or the bot icon in the top header. You can drag the round AI Chat icon anywhere on screen too!
-      <reply>How do I customize you?</reply>
+      ${focus('settings-guide')}[smile] My speech runs in your browser. The neural voice downloads about five megabytes when needed. In Settings, open Workspace and find Interactive guide. Select Classic to skip the model download, or turn speech off for captions only.
+      <reply>How do I customise you?</reply>
+      <reply>How do I move or hide you?</reply>
+    </template>
+  </category>
+
+  <!-- 10. Interactive guide controls -->
+  <category>
+    <pattern># STOP THE TOUR # | # END THE TOUR # | # TOUR CONTROLS # | # EXIT TOUR # | # FINISH THE TOUR # | # BACK TO CHAT #</pattern>
+    <template>
+      [nod] Use Next and Back to move through the tour. Choose Finish to end it. If you’re looking at one highlighted feature, choose Back to chat to return to your questions.
+      <reply>How do I move or hide you?</reply>
+      <reply>What can you teach me?</reply>
+    </template>
+  </category>
+
+  <category>
+    <pattern># MOVE YOU # | # DRAG YOU # | # HIDE YOU # | # TURN OFF THE GUIDE # | # REMOVE THE GUIDE # | # HIDE THE GUIDE # | # DISMISS # | # IN THE WAY # | # CLOSE YOU #</pattern>
+    <template>
+      [smile] Drag me or my chat panel out of the way. Use the guide button to hide me or bring me back. My position and preferences are saved in this browser.
+      <reply>How do I customise you?</reply>
       <reply>Take me on a tour</reply>
     </template>
   </category>
 
   <category>
-    <pattern># BOT.COMPUTER # | # WHO ARE YOU # | # CUSTOMIZE YOU # | # CHANGE YOUR LOOK # | # CHANGE VOICE # | # AVATAR # | # 3D # | # 2D # | # FULL BODY #</pattern>
+    <pattern># INTERACTIVE GUIDE # | # BOT.COMPUTER # | # FORMLOGIC GUIDE # | # GUIDE BUTTON # | # ACTIVATE THE BOT # | # TRY THE BOT # | # ENABLE THE GUIDE # | # WHO ARE YOU # | # CUSTOMIZE YOU # | # CUSTOMISE YOU # | # AIML # | # CHANGE YOUR LOOK # | # AVATAR # | # 3D # | # 2D # | # FULL BODY #</pattern>
     <template>
-      <showcase target="settings-guide"/>[wave] I'm your FormLogic guide, powered by bot.computer. My voice runs in your browser. Open Settings, then Workspace, then Interactive guide to choose a character, switch between Neural and Classic speech, or use captions only. Click Customize to change my hair, outfit, or glasses.
+      ${focus('settings-guide')}[wave] I’m the optional FormLogic guide from bot.computer. Use the guide button to show or hide me. In Settings, choose Workspace and find Interactive guide to change my character, framing or voice. These preferences apply in this browser.
+      <reply>How do I change your voice?</reply>
       <reply>How do I move or hide you?</reply>
       <reply>Take me on a tour</reply>
     </template>
@@ -676,11 +830,8 @@ ${tourStops}
   <category>
     <pattern>*</pattern>
     <template>
-      [hmm] Great question! I might not have a specific rule for that phrasing yet, but I can walk you around this page or explain FormLogic's Form Builder, SoftN apps, shared SQLite, Flows, MCP, encryption, or self-hosting. Pick a topic below or ask another way!
-      <reply>Take me on a tour</reply>
-      <reply>What can you teach me?</reply>
-      <reply>How do SoftN apps and forms work together?</reply>
-      <reply>What can Flows automate?</reply>
+      [hmm] I’m not sure about that. Choose a suggestion below, or ask me to show you around this page.
+${chips.map(c => `      <reply>${escapeXmlText(c)}</reply>`).join('\n')}
     </template>
   </category>
 ${extraCategories ? `\n${extraCategories}\n` : ''}
@@ -688,11 +839,11 @@ ${extraCategories ? `\n${extraCategories}\n` : ''}
 
   return {
     section,
-    greeting: greetingForSection(section, botName),
+    greeting,
     aimlXml,
     facts: {
-      about: 'FormLogic turns structured forms into connected apps, hosted SoftN backends, shared SQLite databases, dashboards, and visual flows.',
-      pricing: 'Free to start in the cloud and open to self-host on your own PHP, MySQL, and Node.js server.',
+      about: 'FormLogic helps teams manage bookings, orders and daily tasks with apps, forms and automations. Aokie is an optional phone receptionist.',
+      pricing: 'You can start free, use your own AI provider or host FormLogic yourself. Check Pricing for the options on this site.',
       website: typeof window !== 'undefined' ? window.location.origin : 'https://formlogic.com',
     },
   };

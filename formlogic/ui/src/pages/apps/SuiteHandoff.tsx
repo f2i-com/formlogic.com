@@ -61,7 +61,7 @@ function Receipt({ id, session, retry }: { id: string; session: number; retry: (
   const pending = receipt.status === 'pending';
   const financial = pending && !!receipt.evidence;
   const entries = Object.entries(receipt.fields);
-  return <section className="su-panel su-stack [overflow-wrap:anywhere]" aria-busy={sending}>
+  return <section className="su-panel su-stack [overflow-wrap:anywhere]" data-bot-showcase="suite-handoff" aria-busy={sending}>
     <div className="su-row">
       <span className="su-tag" role="status">{sending ? 'Saving your decision…' : labels[receipt.status]}</span>
       <span className="su-sub">{receipt.route}</span>

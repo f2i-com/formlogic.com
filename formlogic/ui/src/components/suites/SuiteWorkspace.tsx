@@ -68,7 +68,7 @@ export function SuiteProgress({ id }: { id: string }) {
     <Title eyebrow="Suite installation" text="You can leave this page and return from Business suites. Completed work is kept.">
       {job?.name || 'Installation progress'}
     </Title>
-    <section className="su-panel su-stack">
+    <section data-bot-showcase="suite-progress" className="su-panel su-stack">
       <div role="status" aria-live="polite" className="su-row su-spread">
         {job && <><Tag value={job.state}/><strong>{job.completed} of {job.total} steps</strong></>}
         {!job && !error && 'Loading progress…'}

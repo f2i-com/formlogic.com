@@ -22,6 +22,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { BotGuideToggle } from '../components/guide/BotGuideToggle';
 import { Logo } from '../components/ui/Logo';
 
 const DESKTOP_RELEASES = 'https://github.com/f2i-com/oaiy.com/releases/latest';
@@ -141,17 +142,18 @@ export function AokieGuidePage() {
     <div className="min-h-[100dvh] w-full overflow-x-clip bg-white dark:bg-slate-950">
       {/* Slim header */}
       <header className="sticky top-0 z-20 border-b border-gray-200/70 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
-        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-5">
-          <Link to="/" aria-label="FormLogic home">
+        <div className="mx-auto flex min-h-14 max-w-4xl flex-wrap items-center justify-between gap-1 px-3 sm:px-5">
+          <Link to="/" aria-label="FormLogic home" className="inline-flex min-h-11 items-center">
             <Logo size="sm" />
           </Link>
-          <nav aria-label="Aokie guide" className="flex items-center gap-3 text-sm font-medium text-gray-600 dark:text-slate-300">
-            <Link to="/packs/aokie-receptionist" className="inline-flex min-h-11 items-center hover:text-gray-900 dark:hover:text-white">Marketplace</Link>
+          <nav aria-label="Aokie guide" className="flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-slate-300 sm:gap-3">
+            <Link to="/packs/aokie-receptionist" className="hidden min-h-11 items-center hover:text-gray-900 dark:hover:text-white sm:inline-flex">Marketplace</Link>
+            <BotGuideToggle variant="standalone" />
             <a
               href="https://oaiy.com/desktop.html"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary-600 px-3 text-primary-foreground hover:bg-primary-700"
             >
-              <Download className="h-3.5 w-3.5" /> Get Desktop
+              <Download className="hidden h-3.5 w-3.5 sm:block" aria-hidden="true" /> Get Desktop
             </a>
           </nav>
         </div>

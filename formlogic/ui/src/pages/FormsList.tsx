@@ -1335,7 +1335,7 @@ export function FormsList() {
           </div>
         )}
 
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2.5 @4xl/forms:flex @4xl/forms:items-center">
+        <div data-bot-showcase="forms-search" className="grid grid-cols-[minmax(0,1fr)_auto] gap-2.5 @4xl/forms:flex @4xl/forms:items-center">
           <div className="min-w-0 @4xl/forms:flex-1">
             <Input
               ref={searchInput}
@@ -1431,7 +1431,7 @@ export function FormsList() {
           </section>
         )}
 
-        <div className="mt-4 mb-1 flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <div className="mt-4 mb-1 flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1" data-bot-showcase="forms-filter">
           <h2 className="mr-auto flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white" aria-live="polite">
             {query ? 'Matching forms' : selectedAppId ? 'App forms' : appGroups.length ? includeApps ? 'All forms' : 'Standalone forms' : 'Your forms'}
             <TabCount n={filteredForms.length} />

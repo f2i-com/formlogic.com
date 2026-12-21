@@ -145,7 +145,7 @@ export default function DiagramPage() {
           type="button"
           onClick={() => setShowHistory((open) => !open)}
           title={diagram?.id ? 'Build timeline' : 'Available after the first saved change'}
-          aria-label="Toggle the build timeline"
+          aria-label="Toggle the build timeline" data-bot-showcase="diagram-timeline"
           aria-pressed={showHistory}
           disabled={!diagram?.id}
           className={cn(

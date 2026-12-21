@@ -14,7 +14,7 @@ import { useBetaMode } from '../hooks/useBetaMode';
 import '../styles/industries.css';
 
 function IndustryLinks({ groups, search }: { groups: IndustryOverview[]; search: string }) {
-  return <ul className="industry-links">{groups.map(group => <li key={group.slug}>
+  return <ul data-bot-showcase="industry-list" className="industry-links">{groups.map(group => <li key={group.slug}>
     <Link to={{ pathname: '/industries/' + group.slug, search }}>
       <span>{group.name} <ArrowRight size={17} aria-hidden="true" /></span>
       <p>{group.headline}</p>
@@ -94,7 +94,7 @@ function Directory({ directory, search }: { directory: IndustryDirectory; search
       {group ? <><Link to={{ pathname: '/industries', search }}>Industries</Link><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">{group.name}</span></> : <span aria-current="page">Industries</span>}
     </nav>
     {group && lead ? <>
-      <section className="industry-hero">
+      <section data-bot-showcase="industry-workflow" className="industry-hero">
         <div>
           <p className="industry-label"><Layers aria-hidden="true" size={17} />Workflow guide</p>
           <h1>{group.headline}</h1>
@@ -114,7 +114,7 @@ function Directory({ directory, search }: { directory: IndustryDirectory; search
       </div>
       <h2>Choose your first app</h2>
       <p>Start separately and keep your existing records. Opening a preview creates temporary data only.</p>
-      <div className="industry-listings">{group.apps.map(app => <article key={app.slug}>
+      <div data-bot-showcase="industry-apps" className="industry-listings">{group.apps.map(app => <article key={app.slug}>
         <Screenshot pack={app} />
         <div>
           <h3><Link to={appLink(app)}>{titleOf(app)} <ArrowRight size={17} aria-hidden="true" /></Link></h3>
@@ -125,7 +125,7 @@ function Directory({ directory, search }: { directory: IndustryDirectory; search
       </article>)}</div>
       {group.slug === 'mining' && <MiningExample />}
       <h2>Before you install</h2>
-      <div className="industry-faq">
+      <div data-bot-showcase="industry-faq" className="industry-faq">
         <details open><summary>What do I need?</summary>
           <p>Choose an app and sign in to a FormLogic workspace where you can install it. Check the available installation modes and review permissions. {beta ? 'This server is currently in public beta.' : 'Check the plan and installation terms on your server.'}</p>
         </details>
@@ -142,7 +142,7 @@ function Directory({ directory, search }: { directory: IndustryDirectory; search
       <SuiteLink label="Explore business suites" />
       <p>Pick a task and try it with sample data before you install anything.</p>
       {directory.groups.length ? <IndustryLinks groups={directory.groups} search={search} /> : <p>No industry guides are published on this server yet.</p>}
-      <Link className="industry-button" to="/packs?type=softn_app">Browse all apps <ArrowRight size={16} aria-hidden="true" /></Link>
+      <Link data-bot-showcase="industry-browse" className="industry-button" to="/packs?type=softn_app">Browse all apps <ArrowRight size={16} aria-hidden="true" /></Link>
     </>}
   </>;
 }

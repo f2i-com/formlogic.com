@@ -114,7 +114,7 @@ export default function DiagramsIndex() {
         actions={
           // The words give way to the icon on a phone, where the header keeps its room for
           // the page's name and the account menu.
-          <Button size="sm" onClick={() => navigate('/diagrams/new')} leftIcon={<Plus className="h-4 w-4" />} aria-label="New diagram">
+          <Button data-bot-showcase="diagram-start" size="sm" onClick={() => navigate('/diagrams/new')} leftIcon={<Plus className="h-4 w-4" />} aria-label="New diagram">
             <span className="hidden sm:inline">New diagram</span>
           </Button>
         }
@@ -140,7 +140,7 @@ export default function DiagramsIndex() {
                   setPage(1);
                 }}
                 placeholder="Search diagrams"
-                aria-label="Search diagrams"
+                aria-label="Search diagrams" data-bot-showcase="diagram-search"
                 className="block w-full rounded-lg border border-gray-300 bg-white py-2 pl-9 pr-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 max-sm:min-h-11 dark:border-slate-700 dark:bg-slate-900/60 dark:text-white dark:placeholder:text-slate-500"
               />
             </div>

@@ -141,7 +141,7 @@ export default function ConnectAiWizard() {
             use the visual builders. Your AI provider may charge separately.
           </p>
         </div>
-        <ol className="grid grid-cols-3 gap-2" aria-label="AI setup progress">
+        <ol className="grid grid-cols-3 gap-2" aria-label="AI setup progress" data-bot-showcase="ai-progress">
           {["Choose", "Connect", "Use in FormLogic"].map((label, i) => (
             <li
               key={label}
@@ -154,7 +154,7 @@ export default function ConnectAiWizard() {
           ))}
         </ol>
         <section
-          onChange={resetCheck}
+          onChange={resetCheck} data-bot-showcase="ai-step"
           className="min-w-0 space-y-5 rounded-2xl border border-gray-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900 sm:p-7"
         >
           <h3 ref={stepTitle} tabIndex={-1} className="scroll-mt-20 text-lg font-semibold focus:outline-none">{titles[step]}</h3>

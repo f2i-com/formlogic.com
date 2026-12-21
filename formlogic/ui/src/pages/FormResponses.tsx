@@ -1010,7 +1010,7 @@ function FormResponses() {
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <div className="relative min-w-0 flex-1">
                 <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                <input ref={searchInput} placeholder="Search answers" aria-label="Search responses" aria-keyshortcuts="/"
+                <input data-bot-showcase="responses-search" ref={searchInput} placeholder="Search answers" aria-label="Search responses" aria-keyshortcuts="/"
                   value={searchQuery}
                   disabled={isPrivateForm && vaultLocked}
                   title={isPrivateForm && vaultLocked ? 'Unlock your vault to search' : 'Search answers, tags and response IDs'}
@@ -1032,7 +1032,7 @@ function FormResponses() {
                 <ResponseFields fields={displayFields} visible={visibleFields} capacity={capacity} onChange={ids => change({ fieldIds: ids })} />
               )}
               <div className="flex w-full flex-wrap gap-2 @2xl:w-auto">
-                <select aria-label="Filter by submission date" value={period} title="Submission dates use your device’s time zone, as in Analytics."
+                <select data-bot-showcase="responses-dates" aria-label="Filter by submission date" value={period} title="Submission dates use your device’s time zone, as in Analytics."
                   onChange={event => change({ period: event.target.value as Period, page: 1 })}
                   className={cn('h-11 min-w-0 flex-1 basis-[8.5rem] cursor-pointer rounded-lg border px-2 text-sm font-medium focus:outline-2 focus:outline-primary-500 @2xl:flex-auto',
                     period === 'all' ? 'border-slate-300 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200' :

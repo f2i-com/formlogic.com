@@ -192,7 +192,7 @@ export function SuiteBuilder({ detail, signedIn, member, home, action, demo }: {
     <div className="su-columns su-builder">
       <div className="su-stack">
         {!fixed && <>
-          <section className="su-panel su-stack">
+          <section data-bot-showcase="suite-workflow" className="su-panel su-stack">
             <div className="su-row su-spread">
               <h2>Selected workflow</h2>
               <button type="button" className="su-btn" aria-expanded={custom}
@@ -247,7 +247,7 @@ export function SuiteBuilder({ detail, signedIn, member, home, action, demo }: {
           </Note>}
         </section>
         {!home && !member && <Sample key={ids.join() + exclude.join()} detail={detail} ids={ids} exclude={exclude}/>}
-        <section className="su-panel su-stack">
+        <section data-bot-showcase="suite-connections" className="su-panel su-stack">
           <h2><Link2 size={18} aria-hidden="true"/>Connections · {routes.length}</h2>
           <p>Review each direction separately. Installing apps grants no access to records.</p>
           <div className="su-list">{routes.map(route => <Scope key={route.id} route={route} apps={apps}/>)}</div>

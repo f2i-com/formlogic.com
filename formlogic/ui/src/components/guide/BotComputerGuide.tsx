@@ -512,6 +512,22 @@ function attachDragAndHideControls(
     attachDragTo(panel, { ignoreInteractive: true });
   }
 
+  // Do not talk over the Salon Studio recording when advancing the tour
+  // or asking a question. Listen inside the shadow root for keyboard submits.
+  const pauseSample = (event: Event) => {
+    if (!useBotGuideStore.getState().speechEnabled) return;
+    if (event.type === 'submit' || (event.target instanceof Element &&
+        event.target.closest('.bc-tour-next, .bc-tour-prev, .bc-speak-btn, .bc-chip'))) {
+      document.querySelector<HTMLAudioElement>('#aokie-demo audio')?.pause();
+    }
+  };
+  shadow.addEventListener('click', pauseSample, true);
+  shadow.addEventListener('submit', pauseSample, true);
+  cleanups.push(() => {
+    shadow.removeEventListener('click', pauseSample, true);
+    shadow.removeEventListener('submit', pauseSample, true);
+  });
+
   // Re-clamp dragged avatar + chat box inside viewport on window resize or when chat/customizer toggles open
   const clampCustomPos = () => {
     const pos = useBotGuideStore.getState().customPosition;
@@ -666,6 +682,7 @@ export function BotComputerGuide() {
     if (!cmd || !instance) return;
     clearPendingCommand();
     if (cmd.kind === 'ask') {
+      if (latestConfigRef.current.speechEnabled) document.querySelector<HTMLAudioElement>('#aokie-demo audio')?.pause();
       void instance.ask?.(cmd.question);
     } else if (cmd.kind === 'customize') {
       instance.openCustomizer?.();
@@ -810,6 +827,17 @@ export function BotComputerGuide() {
     if (!botRef.current || !shouldMount) return;
     syncShadowOverrides(botRef.current.hostEl, shadowStyleParams);
   }, [shouldMount, shadowStyleParams]);
+
+  // Starting the call sample interrupts even a still-downloading tour line.
+  useEffect(() => {
+    if (!shouldMount || !speechEnabled || guideContext.section !== 'landing') return;
+    const stopGuide = (event: Event) => {
+      const media = event.target;
+      if (media instanceof HTMLAudioElement && media.closest('#aokie-demo') && !media.muted) botRef.current?.stop?.();
+    };
+    document.addEventListener('play', stopGuide, true);
+    return () => document.removeEventListener('play', stopGuide, true);
+  }, [shouldMount, speechEnabled, guideContext.section]);
 
   // Execute queued commands (e.g. "Start page tour" or "Customize avatar" from Settings).
   useEffect(() => {

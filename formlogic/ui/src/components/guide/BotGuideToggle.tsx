@@ -1,11 +1,11 @@
 import { Bot, Loader2, Sparkles, X } from 'lucide-react';
 import { useBotGuideStore } from '../../stores/botGuideStore';
 import { cn } from '../../lib/utils';
-import { isGuideHiddenPath } from './formlogicAiml';
+import { isGuideHiddenPath } from './guideVisibility';
 
 interface BotGuideToggleProps {
-  /** 'landing' matches LandingNav's compact icon button style; 'header' matches workspace ThemeToggle. */
-  variant?: 'landing' | 'header';
+  /** Standalone setup pages use the header button without the workspace tour hint. */
+  variant?: 'landing' | 'header' | 'standalone';
   className?: string;
 }
 
@@ -71,6 +71,7 @@ export function BotGuideToggle({ variant = 'header', className }: BotGuideToggle
           enabled
             ? 'border-primary-300 bg-primary-50 text-primary-700 hover:bg-primary-100 dark:border-primary-500/40 dark:bg-primary-500/15 dark:text-primary-300 dark:hover:bg-primary-500/25'
             : 'border-transparent text-gray-500 hover:border-gray-200 hover:bg-gray-100 hover:text-gray-700 dark:text-slate-400 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200',
+          variant === 'standalone' && 'size-11 gap-2 text-sm font-medium sm:w-auto sm:px-3',
           className,
         )}
       >
@@ -79,6 +80,7 @@ export function BotGuideToggle({ variant = 'header', className }: BotGuideToggle
         ) : (
           <Bot className="h-4.5 w-4.5" aria-hidden="true" />
         )}
+        {variant === 'standalone' && <span className="hidden sm:inline">Guide</span>}
         {enabled && (
           <span
             aria-hidden="true"

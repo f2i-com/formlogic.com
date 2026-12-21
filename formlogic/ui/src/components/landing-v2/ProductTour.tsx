@@ -48,7 +48,7 @@ export function ProductTour() {
         <div className="fl-tour">
           <div>
             <h2 id="lv2-platform-title" className="lv2-guide-title">Inside FormLogic.</h2>
-            <div className="fl-tour-tabs" ref={tabs} role="tablist" aria-label="Product tour">
+            <div data-bot-showcase="platform" className="fl-tour-tabs" ref={tabs} role="tablist" aria-label="Product tour">
               {steps.map(({ name, id, icon: Icon, detail }, index) => (
                 <button type="button" role="tab" id={`tour-${id}`} key={id} aria-selected={index === active}
                   aria-controls="tour-preview" tabIndex={index === active ? 0 : -1}

@@ -404,7 +404,7 @@ export default function PackGalleryPage() {
 
     {signedIn && !isDemo && (
       <div className="market-toolbar flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-white/10">
-        <div className="market-sections flex items-center gap-1" role="tablist" aria-label="Marketplace sections"
+        <div data-bot-showcase="marketplace-sections" className="market-sections flex items-center gap-1" role="tablist" aria-label="Marketplace sections"
           onKeyDown={event => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
             event.preventDefault();
@@ -457,7 +457,7 @@ export default function PackGalleryPage() {
       </div>
     )}
 
-    {activeTab === 'browse' && <div data-bot-showcase="marketplace-catalog">
+    {activeTab === 'browse' && <div>
       {browse.error && <p role="status" className="mb-4 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">
         {offlineUnavailable ? 'The live catalogue is unavailable. Your filters are saved.' : 'Browsing the bundled starter catalogue. Live marketplace details and installation need a connection.'}{' '}
         <button type="button" onClick={browse.retry} className="min-h-9 text-primary-700 underline dark:text-primary-300">Retry live catalogue</button>
@@ -478,7 +478,7 @@ export default function PackGalleryPage() {
         {tag === 'turnkey' && <span className="text-slate-600 dark:text-slate-300">Listings with optional Aokie support show the request type.</span>}
       </div>}
 
-      <search aria-label="Marketplace catalogue" className="market-controls">
+      <search data-bot-showcase="marketplace-catalog" aria-label="Marketplace catalogue" className="market-controls">
         <label className="market-search">
           <Search className="size-[18px] shrink-0" aria-hidden="true" />
           <input ref={searchField} type="search" aria-label="Search marketplace"
@@ -540,7 +540,7 @@ export default function PackGalleryPage() {
             className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-md text-sm font-medium text-primary-700 hover:underline dark:text-primary-300">
             <X className="size-3.5" aria-hidden="true" />Clear filters
           </button>}
-          <div className="market-view" role="group" aria-label="Listing layout">
+          <div data-bot-showcase="marketplace-layout" className="market-view" role="group" aria-label="Listing layout">
             <button type="button" aria-label="Grid view" title="Grid view" aria-pressed={!compact} onClick={() => showCompact(false)}>
               <LayoutGrid className="size-4" aria-hidden="true" />
             </button>

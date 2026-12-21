@@ -623,7 +623,7 @@ export default function FormAnalytics() {
                 description={<span role="status" className="tabular-nums">{rangeTotal.toLocaleString()} {rangeTotal === 1 ? 'response' : 'responses'} in {rangeDays} days</span>}
                 actions={
                   /* Range switch — the server already ships up to 30 days of per-day counts */
-                  <div className="grid grid-cols-3 items-center gap-0.5 rounded-lg border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-900/60 p-0.5" role="group" aria-label="Chart range">
+                  <div data-bot-showcase="analytics-range" className="grid grid-cols-3 items-center gap-0.5 rounded-lg border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-900/60 p-0.5" role="group" aria-label="Chart range">
                     {chartRanges.map((d) => (
                       <button
                         key={d}

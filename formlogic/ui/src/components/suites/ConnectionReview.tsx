@@ -216,7 +216,7 @@ export function ConnectionReview({ home, refresh }: { home: SuiteHome; refresh: 
         remove={id => setBatch(old => old.filter(item => item.decision.routeId !== id))} refresh={refresh}/>;
     })}
     {[available, home.connections.filter(row => row.state === 'blocked')].map((rows, index) => !!rows.length &&
-      <section key={index} className="su-panel su-stack">
+      <section data-bot-showcase="suite-permissions" key={index} className="su-panel su-stack">
         <h2>{index ? 'Setup dependencies' : 'Permissions and mappings'} · {rows.length}</h2>
         <div className="su-list">{rows.map(route => <Scope key={route.id} route={route} apps={home.apps}>
           {homeSetup(home, route) && <SetupLink route={route.id} kind={homeSetup(home, route)!}/>}

@@ -573,7 +573,7 @@ export function AppSettings() {
             <div className="grid grid-cols-1 gap-4 @md/appsettings:grid-cols-2">
               <div>
                 <label className={LABEL}>Accent color</label>
-                <div className="flex gap-2 items-center">
+                <div data-bot-showcase="app-accent" className="flex gap-2 items-center">
                   <input type="color" aria-label="Accent color picker" value={app.theme?.primaryColor || '#6366f1'} onChange={(e) => setApp({ ...app, theme: { ...app.theme, primaryColor: e.target.value } })} className="h-11 w-11 shrink-0 rounded-lg border border-gray-200 dark:border-slate-600 cursor-pointer" />
                   <input type="text" aria-label="Accent color hex value" value={app.theme?.primaryColor || '#6366f1'} onChange={(e) => setApp({ ...app, theme: { ...app.theme, primaryColor: e.target.value } })}
                     onBlur={(e) => { if (!/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(e.target.value)) setApp({ ...app, theme: { ...app.theme, primaryColor: '#6366f1' } }); }}

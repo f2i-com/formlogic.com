@@ -50,7 +50,7 @@ export function BookingPreview() {
   };
 
   return (
-    <section className="fl-intro__art" aria-label="Interactive Aokie call examples">
+    <section data-bot-showcase="aokie" className="fl-intro__art" aria-label="Interactive Aokie call examples">
       <div className="fl-call">
         <header>
           <div className="fl-call__topline">

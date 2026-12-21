@@ -82,7 +82,7 @@ export function ScopedAppSidebar({ navigation: { app, items, leave }, section, c
           </div>
         )}
       </div>
-      <nav aria-label="App sections" className={cn('space-y-3 px-3 pb-4', collapsed && 'px-2')}>
+      <nav data-bot-showcase="app-sections" aria-label="App sections" className={cn('space-y-3 px-3 pb-4', collapsed && 'px-2')}>
         {items.filter(item => !item.group).map(link)}
         {(['Build', 'Manage'] as const).map(group => (
           <div key={group} role="group" aria-label={group} className={cn('space-y-0.5', collapsed && 'border-t border-slate-200 pt-2 dark:border-slate-700')}>

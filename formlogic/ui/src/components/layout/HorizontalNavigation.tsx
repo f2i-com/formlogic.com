@@ -127,7 +127,7 @@ export function HorizontalNavigation({ edge, controls }: { edge: DockEdge; contr
 
   return <div data-edge={edge} className="fl-horizontal bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">
     <NavigationDisclosure key={key + edge} edge={edge} scoped={scoped} />
-    <nav ref={shortcuts} aria-label={scoped ? 'App shortcuts' : 'Workspace shortcuts'} className="fl-horizontal-links">
+    <nav data-bot-showcase={scoped ? 'app-sections' : 'sidebar-nav'} ref={shortcuts} aria-label={scoped ? 'App shortcuts' : 'Workspace shortcuts'} className="fl-horizontal-links">
       {links.map(({ to, label, icon: Icon, current, manage }) => <Link key={to} to={to} aria-label={label} aria-current={current ? 'page' : undefined} title={label}
         onClick={event => followAppLink(event, to, pathname, scoped?.leave)}
         className={cn('fl-horizontal-link', manage && 'fl-horizontal-manage',

@@ -41,16 +41,16 @@ export function Landing() {
       <LandingNav />
       <main id="main-content">
         <LandingHero beta={beta} appCount={catalogue?.total} demoEnabled={demoEnabled} />
-        <div id="platform" data-bot-showcase="platform"><ProductTour /></div>
-        <div data-bot-showcase="aokie"><AokieSpotlight /></div>
+        <div id="platform"><ProductTour /></div>
+        <AokieSpotlight />
         <SampleWorkspace />
         <div id="live-demo" data-bot-showcase="live-demo" className="lv2-band--alt lv2-demo-band">
           {catalogue?.softnOnly ? <StarterExamples examples={catalogue.packs} /> :
             catalogue !== undefined && <LiveDemoSection examples={catalogue?.packs} />}
         </div>
-        <div data-bot-showcase="form-examples" className="lv2-band lv2-demo-band">
-          {catalogue !== undefined && !catalogue?.softnOnly && <FormExamplesSection />}
-        </div>
+        {catalogue !== undefined && !catalogue?.softnOnly && (
+          <div data-bot-showcase="form-examples" className="lv2-band lv2-demo-band"><FormExamplesSection /></div>
+        )}
         <div data-bot-showcase="portable-apps"><PortableAppsSpotlight /></div>
         <div data-bot-showcase="desktop"><DesktopSpotlight /></div>
         <div data-bot-showcase="pricing"><PricingSection beta={beta} /></div>

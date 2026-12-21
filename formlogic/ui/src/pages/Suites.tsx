@@ -20,7 +20,7 @@ function MySuites({ context, history = false }: { context: SuiteContext; history
   const lastPlan = pendingConfirmation();
   if (!context.jobs.length && !context.installations.length) return history
     ? <Note>No installations yet. <Link to="/suites" className="su-link">Choose a business suite</Link></Note> : null;
-  return <section className="su-panel su-stack">
+  return <section data-bot-showcase="suite-list" className="su-panel su-stack">
     <div className="su-row su-spread">
       <h2>In your workspace</h2>
       {!history && <Link className="su-link" to="/suite-installations">Installation history <ArrowRight size={16}/></Link>}
@@ -69,13 +69,13 @@ function Directory({ directory, member }: { directory: SuiteDirectory; member: b
     {directory.suites.length ? <>
       {!directory.installEnabled && <Note>Preview the suites below. Installation is paused on this server.</Note>}
       <div className="su-row su-spread">
-        <label className="su-search"><Search aria-hidden="true" size={18}/>
+        <label data-bot-showcase="suite-search" className="su-search"><Search aria-hidden="true" size={18}/>
           <input type="search" aria-label="Search suites" placeholder="Find an industry, task or app" value={query} onChange={e => setQuery(e.target.value)}/>
         </label>
         <span role="status" className="su-sub">{matches.length} {matches.length === 1 ? 'suite' : 'suites'}</span>
       </div>
       {!matches.length && <Note>No matching suites. <button className="su-link" onClick={() => setQuery('')}>Clear search</button></Note>}
-      <div className="su-cards">{matches.map(item =>
+      <div data-bot-showcase="suite-options" className="su-cards">{matches.map(item =>
         <Link className="su-card" key={item.id} to={'/suites/' + item.slug}>
           <span className="su-eyebrow"><IndustrySymbol slug={item.slug}/>{item.public.name}</span>
           <h2>{item.name}</h2>
@@ -101,7 +101,7 @@ export default function Suites() {
   const target = slug || jobId || installationId || history;
   return <MarketplaceLayout title="Business suites" back={{ onClick: () => navigate(target ? '/suites' : '/packs'), label: target ? 'All suites' : 'Marketplace' }}>
     <div className="su" key={[slug, jobId, installationId, history, generation, member].join(':')}>
-      {target && <nav className="su-row" aria-label="Suite navigation">
+      {target && <nav data-bot-showcase="suite-nav" className="su-row" aria-label="Suite navigation">
         <Link className="su-link" to="/packs">Marketplace</Link>
         <Link className="su-link" to="/suites">All suites</Link>
         {member && !history && <Link className="su-link" to="/suite-installations">Installation history</Link>}

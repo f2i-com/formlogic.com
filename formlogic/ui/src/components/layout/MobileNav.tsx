@@ -48,7 +48,7 @@ export function MobileNav({ showChat = false }: { showChat?: boolean }) {
 
   return (
     // (named as the sidebar it stands in for on a wider screen; the two are never on screen together)
-    <nav aria-label="Workspace" className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-100 bg-white/95 backdrop-blur-xl safe-area-bottom dark:border-white/10 dark:bg-slate-900/90 md:hidden">
+    <nav data-bot-showcase="sidebar-nav" aria-label="Workspace" className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-100 bg-white/95 backdrop-blur-xl safe-area-bottom dark:border-white/10 dark:bg-slate-900/90 md:hidden">
       <div className="flex h-16 items-center px-1">
         {navItems.map((item) => {
           if (item.isAction) {

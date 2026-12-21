@@ -30,7 +30,7 @@ export function DemoNavigation({ installed }: { installed: boolean }) {
       : 'border-transparent text-slate-600 hover:text-primary-700 dark:text-slate-300 dark:hover:text-primary-300',
   );
   return (
-    <nav aria-label="Demo workspace" className="@container mb-5 flex gap-3 border-b border-slate-200 dark:border-slate-800">
+    <nav data-bot-showcase="demo-nav" aria-label="Demo workspace" className="@container mb-5 flex gap-3 border-b border-slate-200 dark:border-slate-800">
       <Link to={to(false)} aria-current={!installed ? 'page' : undefined} className={tab(!installed)}>
         <Compass className="hidden size-4 @sm:block" aria-hidden="true" /> App catalogue
       </Link>
@@ -161,7 +161,7 @@ export function DemoCatalogue() {
           Try a private copy with temporary data.
         </p>
       </div>
-      <div role="search" aria-label="Find a demo app" className="grid min-w-0 grid-cols-2 gap-2 @min-[650px]/catalogue:grid-cols-4 @min-[1020px]/catalogue:grid-cols-[minmax(18rem,2fr)_repeat(4,minmax(0,1fr))]">
+      <div data-bot-showcase="demo-search" role="search" aria-label="Find a demo app" className="grid min-w-0 grid-cols-2 gap-2 @min-[650px]/catalogue:grid-cols-4 @min-[1020px]/catalogue:grid-cols-[minmax(18rem,2fr)_repeat(4,minmax(0,1fr))]">
         <label className="relative col-span-full min-w-0 @min-[1020px]/catalogue:col-span-1">
           <Search className="pointer-events-none absolute top-3 left-3.5 size-5 text-slate-500" aria-hidden="true" />
           <input type="search" aria-label="Search apps" value={search} maxLength={150} placeholder="Search apps, e.g. hairdressing"
@@ -187,7 +187,7 @@ export function DemoCatalogue() {
           <X className="size-4" aria-hidden="true" /> Clear filters
         </button>}
       </div>
-      <div className="grid grid-cols-1 gap-4 @min-[590px]/catalogue:grid-cols-2 @min-[900px]/catalogue:grid-cols-3 @min-[1260px]/catalogue:grid-cols-4">
+      <div data-bot-showcase="demo-apps" className="grid grid-cols-1 gap-4 @min-[590px]/catalogue:grid-cols-2 @min-[900px]/catalogue:grid-cols-3 @min-[1260px]/catalogue:grid-cols-4">
         {loading ? Array.from({ length: 4 }, (_, n) => <div key={n} aria-hidden="true" className="h-56 rounded-2xl bg-slate-200/60 motion-safe:animate-pulse dark:bg-slate-800" />)
           : packs.map(pack => <AppPreviewCard key={pack.slug} pack={pack} tag={tag} onTag={t => change('tag', t, true)} onOpen={() => setPreview(pack)} />)}
       </div>

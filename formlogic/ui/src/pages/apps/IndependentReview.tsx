@@ -30,7 +30,7 @@ export default function IndependentReview() {
                 !recipe?.desk || !(recipe.requiresReviewer || recipe.finance)) {
               return <Note>This review is unavailable. Check that you signed in with the assigned account and that access is current.</Note>;
             }
-            return <section className="su-panel su-stack min-w-0 [overflow-wrap:anywhere]">
+            return <section className="su-panel su-stack min-w-0 [overflow-wrap:anywhere]" data-bot-showcase="suite-independent">
               <h2>{recipe.title}</h2>
               <LinkView app={appId} link={link} overview={overview} refresh={refresh}/>
             </section>;

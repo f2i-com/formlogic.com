@@ -105,7 +105,7 @@ export function Wizard({ owner }: { owner: Owner }) {
       {steps.map((label, index) => <li key={label} aria-current={index === step ? 'step' : undefined}
         data-complete={index < step}>{label}</li>)}
     </ol>}
-    <section className="su-panel su-stack" aria-busy={pending}>
+    <section className="su-panel su-stack" aria-busy={pending} data-bot-showcase="suite-setup-step">
       <h2 ref={heading} tabIndex={-1}>
         {uncertain ? 'Check the latest status' : result ? (authority ? 'Evidence recorded' : 'Access approved')
           : reviewed ? 'Review before approval' : form ? 'Check the original evidence'

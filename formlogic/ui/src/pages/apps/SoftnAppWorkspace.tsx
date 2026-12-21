@@ -495,7 +495,7 @@ function Workspace({ app }: { app: App }) {
   </div> : undefined;
 
   // The app's state in a line: live or a draft, its version, and its link to copy.
-  const statusLine = <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+  const statusLine = <div data-bot-showcase="web-status" className="flex flex-wrap items-center gap-x-3 gap-y-1">
     <StatusPill live={published} />
     {project && <span className="text-xs text-slate-500 dark:text-slate-400">Version {version}{dirty ? ` · unpublished changes${draft.keeping ? ` (${DRAFT_KEEPING[draft.keeping][0]})` : ''}` : ''}</span>}
     {published && project && <button type="button" onClick={copyLink} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-primary-600 hover:bg-primary-50 max-sm:min-h-11 dark:text-primary-300 dark:hover:bg-primary-500/10">{copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}{copied ? 'Link copied' : 'Copy app link'}</button>}
@@ -607,7 +607,7 @@ function Workspace({ app }: { app: App }) {
 
         {/* Each column is as tall as what it holds: the preview's card does not stretch to the tools beside it. */}
         {section === 'edit' && <div className="mt-4 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <section aria-label="Preview" className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          <section data-bot-showcase="web-preview" aria-label="Preview" className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
             <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-3 py-2 dark:border-slate-700">
               <span className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">{published ? 'Live app' : 'Preview — only you can see it until you publish'}</span>
               <div className="flex items-center gap-1">
@@ -754,7 +754,7 @@ function Workspace({ app }: { app: App }) {
               activeTable={dataTable}
               onDatabaseChanged={() => setDataRefreshKey(k => k + 1)}
             />
-            <section aria-label="Data" className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 lg:min-h-0 lg:flex-1">
+            <section aria-label="Data" data-bot-showcase="web-data" className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 lg:min-h-0 lg:flex-1">
             {/* The table, its view and what is being looked at in it (search, filters, sort, page, the
                 open row) are the address: Back, a reload and a copied link return to the same thing. */}
             <DataManager key={`${app.id}:${dataRefreshKey}`} appId={app.id} appSlug={app.slug} version={version} readOnly={readOnly} table={dataTable} view={dataView}
@@ -774,7 +774,7 @@ function Workspace({ app }: { app: App }) {
                 : undefined} />
           </section>
           </>
-          : backend ? <section aria-label="Data" className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900 sm:p-6">
+          : backend ? <section aria-label="Data" data-bot-showcase="web-data" className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900 sm:p-6">
             <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">Your backend is in the draft.</h2>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{published
               ? 'Publishing applies all draft changes to the live app and makes its routes available.'
@@ -783,7 +783,7 @@ function Workspace({ app }: { app: App }) {
               <Button disabled={busy || !draft.available} isLoading={busy} onClick={() => void draft.save({ notice: 'Backend installed. Open API to try its routes.' })}>{published ? 'Publish draft changes' : 'Save backend'}</Button>
               <Button variant="secondary" disabled={busy} onClick={() => setAdvanced('backend')}>Continue editing the backend</Button>
             </div>}
-          </section> : <section aria-label="Data" className="mt-4 space-y-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/50 sm:p-6">
+          </section> : <section aria-label="Data" data-bot-showcase="web-data" className="mt-4 space-y-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/50 sm:p-6">
             <header>
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">{isOwner && !readOnly ? 'Add a backend' : 'Browser storage'}</h2>
               <p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">{isOwner && !readOnly

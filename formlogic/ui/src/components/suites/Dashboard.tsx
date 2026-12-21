@@ -77,7 +77,7 @@ export function Dashboard({ home, available, refresh }: {
     ? '/app/' + encodeURIComponent(app.launchSlug) + '/native' : softnWorkspacePath(app.appId!);
   const upcoming = home.upcoming?.filter(row => home.apps.some(app => app.appId === row.appId)) ?? [];
   return <>
-    <div className="su-panel su-business">
+    <div data-bot-showcase="suite-business" className="su-panel su-business">
       <Title eyebrow={<><IndustrySymbol slug={home.slug}/>{home.businessName} · {home.siteId}</>} text={status}>{home.name}</Title>
       <div className="su-row">
         <button className="su-btn" onClick={refresh}><RefreshCw size={16} aria-hidden="true"/>Refresh</button>
@@ -101,7 +101,7 @@ export function Dashboard({ home, available, refresh }: {
       </section>
       <div className="su-columns">
         <div className="su-stack">
-          <section className="su-panel su-stack">
+          <section data-bot-showcase="suite-installed-apps" className="su-panel su-stack">
             <div className="su-row su-spread">
               <h2><Boxes size={18}/>Your apps</h2>
               <span className="su-sub">{home.apps.length} available</span>
@@ -139,7 +139,7 @@ export function Dashboard({ home, available, refresh }: {
           {!installing && <Connections home={home}/>}
         </div>
         <aside className="su-stack">
-          <section className="su-panel su-stack">
+          <section data-bot-showcase="suite-manage" className="su-panel su-stack">
             <h2><Settings2 size={18}/>Manage suite</h2>
             {installing ? <p>Wait for the current job to finish before changing this suite.</p> : available.length
               ? <p className="su-sub">Preview changes to apps and permissions before confirming.</p>
@@ -159,7 +159,7 @@ export function Dashboard({ home, available, refresh }: {
             </li>)}</ul>
           </section>}
           {available.includes('update') && <Extensions home={home}/>}
-          <section className="su-panel su-stack">
+          <section data-bot-showcase="suite-aokie" className="su-panel su-stack">
             <h2>Aokie <Tag value="Optional"/></h2>
             <ReceptionistReadiness apps={home.apps}/>
             <p className="su-sub">Each receptionist needs a supported app and separate approval. Your suite works without phone hardware or AI.</p>
