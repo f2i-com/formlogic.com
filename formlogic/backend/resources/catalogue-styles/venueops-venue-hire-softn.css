@@ -1,0 +1,24 @@
+/* VenueOps · space calendar */
+:root {
+  --desk-ink: #31225d;
+  --desk-detail: #564191;
+  --desk-banner: linear-gradient(135deg, #f5f2ff 15%, #ebe5ff 62%, #e5eefc);
+  --desk-radius: 12px;
+  --desk-face: var(--guest-font);
+  --desk-stat: #ffffffd1;
+  --desk-outline: 0;
+  --desk-button: 9px;
+  --desk-nav-radius: 9px;
+  --desk-section: #f9f8ff;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23352766' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23fff' d='M10 17H86V84H10Z'/%3E%3Cpath fill='%23a99ff1' d='M10 17H86V35H10Z'/%3E%3Cpath d='M27 9V24M68 9V24M21 47H75M21 60H75M21 73H75M34 42V76M55 42V76'/%3E%3Cpath fill='%23fed388' d='M20 41H47V51H20ZM45 55H75V65H45ZM22 68H35V78H22Z'/%3E%3C/svg%3E");
+}
+
+.vo-tl-legend { background: #fbfaff; padding-block: 12px; }
+.vo-tl-axis { background: #f7f5ff; }
+.vo-tl-row .vo-tl-space__name { font-size: 14px; line-height: 1.3; }
+.vo-tl-space__meta { font-variant-numeric: tabular-nums; }
+.vo-tl-row .vo-tl-track { border-radius: 6px; }
+.vo-tl-track .vo-tl-block { border-radius: 5px; box-shadow: 0 2px 4px #34236a26; }
+.vo-tl-wrap { overscroll-behavior-x: contain; }
+.vo-tl-controls .k-btn { min-height: 36px; }
+@media (max-width: 640px) { .vo-tl-controls { gap: 7px; width: 100%; } }

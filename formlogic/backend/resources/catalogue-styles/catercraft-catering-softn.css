@@ -1,0 +1,26 @@
+/* CaterCraft · event folios */
+:root {
+  --desk-ink: #fff8e6;
+  --desk-detail: #f5df86;
+  --desk-banner: linear-gradient(108deg, #294226, #435e35);
+  --desk-radius: 6px;
+  --desk-face: var(--desk-serif);
+  --desk-space: 0px;
+  --desk-pad: 5px;
+  --desk-outline: 0;
+  --desk-divide: inset 1px 0 #ffffff50;
+  --desk-corner: 0px;
+  --desk-cta: #fbe5a9;
+  --desk-cta-text: #293a18;
+  --desk-button: 4px;
+  --desk-section: #f3f2e7;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23fbebbc' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23b38a38' d='M7 69H88L81 76H15Z'/%3E%3Cpath fill='%23637b49' d='M14 64C19 20 75 20 81 64Z'/%3E%3Cpath d='M9 63H87M23 55Q26 43 38 41M48 32V24M42 21Q48 15 54 21L52 25H44Z'/%3E%3Cpath fill='%23637b49' d='M63 31Q63 12 81 11Q83 27 63 31Z'/%3E%3Cpath d='M62 34L74 20M67 37Q80 25 87 32'/%3E%3C/svg%3E");
+}
+
+.cc-pipe-bar { border-radius: 6px; background: #fffefa; }
+.cc-folio-list .cc-folio { border-radius: 6px; box-shadow: 0 3px 6px #342e1210; }
+.cc-folio__date { border-inline-end: 1px dashed #8c876c; }
+.cc-folio__date .cc-folio__day { font: 700 31px/1 var(--desk-serif); }
+.cc-folio__price-box .cc-folio__total { font-family: var(--desk-serif); font-size: 20px; }
+.cc-radar-card { border-radius: 5px; border-inline-start: 3px solid #6e793c; }
+@media (max-width: 640px) { .cc-folio__date .cc-folio__day { font-size: 21px; } }

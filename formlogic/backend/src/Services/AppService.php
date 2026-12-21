@@ -178,6 +178,14 @@ class AppService
             $made = self::madeBy($settings['softnMadeBy']);
             if ($made === null) unset($settings['softnMadeBy']); else $settings['softnMadeBy'] = $made;
         }
+        if (array_key_exists('softnBrand', $settings)) {
+            $brand = CatalogueBrand::sanitize($settings['softnBrand']);
+            if ($brand === []) {
+                unset($settings['softnBrand']);
+            } else {
+                $settings['softnBrand'] = $brand;
+            }
+        }
         // settings.softnLook: how a hosted SoftN app looks before it opens and where it is shared
         // (AppLookService): its icon and share image, each one of its own media files, a description,
         // and the loading view's background and wheel colours. Only those, each held to its shape.

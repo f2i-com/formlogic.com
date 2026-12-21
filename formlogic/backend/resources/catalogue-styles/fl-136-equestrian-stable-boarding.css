@@ -1,0 +1,23 @@
+/* Stable ledger. Saddle leather and paddock rails. */
+html {
+  --ink: #342b21;
+  --ink-accent: #6c422c;
+  --paper: #fff;
+  --canvas: #f6f2e9;
+  --mast: #493024;
+  --heading: #fff;
+  --round: 4px;
+  --button: 4px;
+  --display: Georgia, serif;
+  --display-weight: 560;
+  --stamp: 4px;
+  --tab-gap: 5px 0 0;
+  --tab: 4px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23d4b682' d='M12 27h64v8H12zm108 0h60v8h-60zM12 46h64v8H12zm108 0h60v8h-60z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M29 17v45m125-45v45m-77-50v24a20 20 0 0 0 40 0V12M85 13v22a12 12 0 0 0 24 0V13M72 12h17m15 0h17'/%3E%3C/svg%3E");
+}
+.fl-nav { border-radius: 0; border-top: 1px solid currentColor; color: var(--heading) }
+.fl-table { font-variant-numeric: lining-nums tabular-nums }
+.fl-main .fl-kpi-card:where(:not([class*=" is-"])) { border-radius: 0; border: 0; border-block: 1px solid #342b2146; box-shadow: none }
+.fl-section-card { border-radius: 7px; border-top: 4px solid #8f5d39 }
+.fl-section-title { font-family: Georgia,serif }
+.fl-kpi-value { font-family: Georgia,serif }

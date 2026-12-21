@@ -1,0 +1,62 @@
+/* fl-211-it-support-retainers */
+@media screen {
+  html[data-fl-app="fl-211-it-support-retainers"] :is(body,#root,.it-app) { background-color:#eff5fa; color-scheme:light }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-app { --catalogue-accent:#135e87; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-topbar { background:repeating-linear-gradient(104deg,transparent 0 16px,#ffffff10 16px 18px,transparent 18px 31px,#ffffff10 31px 39px,transparent 39px 48px),#0f2343; border:0; border-bottom:4px solid #135e87; color:#fff; box-shadow:0 4px 12px #0f23430b; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-topbar .it-brand-title { font-family:Consolas,"Courier New",monospace; font-weight:700; font-style:normal; letter-spacing:-.04em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-topbar .it-brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-topbar .it-brand-mark { border-radius:5px; background-color:#135e87; color:#fff; box-shadow:0 0 0 3px #fff24; flex-shrink:0 }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-nav { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#eff5fa; border:1px solid #0f234320; border-radius:5px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-nav .it-nav-btn { background:transparent; border:0; border-radius:5px; color:#0f2343; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-nav .it-nav-btn:hover { background:#135e8712; color:#0f2343 }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-nav .it-nav-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#0f2343; color:#fff }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-nav .it-nav-btn .it-nav-count { background:#eff5fa; color:#0f2343; border:1px solid #0f234328; min-width:1.45em }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi { min-width:0; border-radius:5px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi-val { font-family:Consolas,"Courier New",monospace; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#0f2343; overflow-wrap:anywhere }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi-grid { border:1px solid #0f234326; gap:0; background:#fff; border-radius:5px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi { border-radius:0; border-width:0 0 0 3px; padding:12px 14px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-panel { border-radius:5px; border-color:#0f234324; box-shadow:0 2px 3px #0f234305,0 8px 22px #0f234306; min-width:0 }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-panel-title { font-family:Consolas,"Courier New",monospace; font-weight:700; font-style:normal; letter-spacing:-.04em; font-size:18px; line-height:1.35; color:#0f2343; overflow-wrap:anywhere }
+  html[data-fl-app="fl-211-it-support-retainers"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-211-it-support-retainers"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#135e87; border-color:#135e87; color:#fff; border-radius:5px; font-weight:650 }
+  html[data-fl-app="fl-211-it-support-retainers"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#0f2343; border-color:#0f2343 }
+  html[data-fl-app="fl-211-it-support-retainers"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:5px; max-width:100% }
+  html[data-fl-app="fl-211-it-support-retainers"] .retainer-stage { min-width:0; border:1px solid #0f234340; border-radius:12px; box-shadow:0 7px 14px #0f234325; padding:18px }
+  html[data-fl-app="fl-211-it-support-retainers"] .meter-box { min-width:0; border-radius:5px; box-shadow:inset 0 0 0 3px #ffffff80,0 3px 9px #0f234310; padding:14px }
+  html[data-fl-app="fl-211-it-support-retainers"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-211-it-support-retainers"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-211-it-support-retainers"] .retainer-bar { height:13px; border-radius:3px }
+  html[data-fl-app="fl-211-it-support-retainers"] .entry-desc { line-height:1.6; margin-block:12px }
+  html[data-fl-app="fl-211-it-support-retainers"] .adj-delta { font:700 15px/1.3 Consolas,monospace }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-211-it-support-retainers"] .it-topbar { padding-block:17px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-nav { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-nav .it-nav-btn { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-211-it-support-retainers"] .it-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-nav { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-nav .it-nav-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi { padding:12px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-211-it-support-retainers"] .it-topbar { padding:12px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-topbar > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-topbar .it-brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-211-it-support-retainers"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-211-it-support-retainers"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-panel { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-211-it-support-retainers"] .it-panel-title { font-size:16px }
+  html[data-fl-app="fl-211-it-support-retainers"] .retainer-stage { padding:11px }
+}

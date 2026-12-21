@@ -1,0 +1,59 @@
+/* Kitchen service. The same order number and dashed receipt layout follow a ticket
+   through prep, collection and history. */
+.food {
+  --forest: #12483d;
+  --paper: #fffef9;
+  --line: #dbd8c9;
+  --dim: #58645e;
+  background: linear-gradient(#f3e6cd, #f6f4eb 310px);
+}
+.food .shell { max-width: 1390px }
+.food header {
+  border-bottom: 1px solid #b9b59f;
+  padding-bottom: 14px;
+}
+.food header nav { background: #fefcf4; border-radius: 16px; padding: 5px }
+.food header nav .current { background: var(--forest); color: white }
+.food .banner.sampleHint {
+  background: #fff9ec;
+  border: 1px dashed #ceaa76;
+  color: #634424;
+}
+.food .summary { margin-block: 20px }
+.food .summary h2 { color: #563521 }
+.food .lane { padding: 13px; border-radius: 13px 13px 22px 22px }
+.food .lane.accepted { --shade: #f6e3ca; --edge: #e8cca8 }
+.food .lane.preparing { --shade: #eae7f3; --edge: #d7d0e9 }
+.food .lane.ready { --shade: #dceee1; --edge: #c3dec9 }
+.food .laneTitle { min-height: 35px; gap: 7px; font-size: 1rem }
+.food .laneTitle span { border-radius: 9px; padding-inline: 6px }
+.food .ticket {
+  border-radius: 10px;
+  position: relative;
+  border: 1px solid var(--edge);
+  border-top: 5px solid var(--dot);
+  box-shadow: 0 3px 0 #6a4d2a0c, 0 7px 14px #60422208;
+}
+.food .ticket .pickup { color: var(--dot); border-color: #b8b6a8 }
+.food .ticket .costs { border-top: 2px dotted #bebeb1; padding-top: 13px }
+.food .ticket .notes { background: #fff0ca; border-color: #d7933f; color: #62411a }
+.food .ticket .controls .primary { min-height: 46px }
+.food .ticket .name { letter-spacing: -.018em }
+.food .ticket .phone { color: #476157 }
+@media (min-width: 950px) {
+  .food header { position: relative; padding-top: 10px }
+  .food header::before {
+    content: "";
+    position: absolute;
+    inset: -24px 0 auto;
+    height: 7px;
+    background: repeating-linear-gradient(90deg, #a85436 0 21px, #fff6e3 21px 42px);
+  }
+}
+@media (max-width: 640px) {
+  .food .summary { margin-block: 14px }
+  .food .lane { padding: 11px }
+  .food .lane .ticket { margin-top: 9px }
+  .food .ticket .controls { flex-wrap: wrap }
+  .food .controls .primary { line-height: 1.25 }
+}

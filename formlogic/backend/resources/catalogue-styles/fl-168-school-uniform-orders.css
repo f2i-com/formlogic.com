@@ -1,0 +1,62 @@
+/* fl-168-school-uniform-orders */
+@media screen {
+  html[data-fl-app="fl-168-school-uniform-orders"] :is(body,#root,.us-shell) { background-color:#f5f4ed; color-scheme:light }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-shell { --catalogue-accent:#2e5180; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar { background:repeating-linear-gradient(45deg,transparent 0 13px,#1c32500b 13px 14px),repeating-linear-gradient(-45deg,transparent 0 13px,#1c32500b 13px 14px),#fff; border:0; border-bottom:1px solid #1c325027; color:#1c3250; box-shadow:0 4px 12px #1c32500b; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar .fl-brand-title { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#1c3250 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar .fl-brand-sub { font-size:12px; line-height:1.45; color:#1c3250; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar .us-brand-mark { border-radius:15px; background-color:#2e5180; color:#fff; box-shadow:0 0 0 3px #1c325024; flex-shrink:0 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #1c325020; border-radius:17px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav .fl-nav-btn { background:transparent; border:0; border-radius:4px; color:#1c3250; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav .fl-nav-btn:hover { background:#2e518012; color:#1c3250 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav .fl-nav-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#2e518016; color:#1c3250; box-shadow:inset 4px 0 0 #2e5180 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav .fl-nav-btn .fl-badge { background:#f5f4ed; color:#1c3250; border:1px solid #1c325028; min-width:1.45em }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-strip { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-card { min-width:0; border-radius:17px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-value { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#1c3250; overflow-wrap:anywhere }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-strip { gap:0; border-block:2px solid #1c3250; padding-block:6px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-card { border-radius:0; border-width:0 1px 0 0 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-card { border-radius:17px; border-color:#1c325024; box-shadow:0 2px 3px #1c325005,0 8px 22px #1c325006; min-width:0 }
+  html[data-fl-app="fl-168-school-uniform-orders"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-168-school-uniform-orders"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#2e5180; border-color:#2e5180; color:#fff; border-radius:4px; font-weight:650 }
+  html[data-fl-app="fl-168-school-uniform-orders"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#1c3250; border-color:#1c3250 }
+  html[data-fl-app="fl-168-school-uniform-orders"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-order-card { min-width:0; border-radius:3px 18px 3px 3px; border-width:1px 1px 1px 4px; box-shadow:0 3px 0 #1c325010; padding:14px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-rule-callout { min-width:0; border-width:1px 1px 1px 5px; border-radius:4px 17px 17px 4px; padding:12px 14px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-sselect-btn { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-sselect-btn .fl-sselect-val { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-order-body { padding:14px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-order-head { border-bottom:2px dashed #2e518040; padding:13px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-bag-bar { border-radius:3px; line-height:1.5 }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar { display:flex; flex-wrap:wrap; row-gap:14px; align-items:center; padding-block:18px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar .fl-nav { flex:1 1 100%; order:3; width:100%; justify-content:flex-start; flex-wrap:wrap }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav .fl-nav-btn { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav .fl-nav-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-strip { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-card { padding:12px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-nav { order:3; flex-basis:100% }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar { padding:12px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-topbar .fl-brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-strip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-168-school-uniform-orders"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-168-school-uniform-orders"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-168-school-uniform-orders"] .fl-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-168-school-uniform-orders"] .us-order-card { padding:11px }
+}

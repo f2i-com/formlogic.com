@@ -1,0 +1,24 @@
+/* Cut flower planner. A florist bouquet with paper order sheets. */
+html {
+  --ink: #402c34;
+  --ink-accent: #8d3454;
+  --paper: #fff;
+  --canvas: #f9f3f4;
+  --mast: #f1dce2;
+  --heading: #402c34;
+  --round: 14px;
+  --button: 10px;
+  --display: Georgia, serif;
+  --display-weight: 500;
+  --stamp: 24px 4px 24px 4px;
+  --tab-gap: 2px;
+  --tab: 4px 15px 4px 15px;
+  --tray-radius: 0;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%2355845c' d='M95 71Q68 68 48 38q35 2 47 33 20-27 58-34-25 33-58 34z'/%3E%3Cpath fill='none' stroke='%23402c34' stroke-width='2' d='M94 68 65 22m30 46V14m1 54 31-47'/%3E%3Cpath fill='%23b14e76' d='M64 36q-14 0-14-22l8 6 6-12 5 12 9-8q0 24-14 24M95 8a12 12 0 1 0 .1 0M126 13a12 12 0 1 0 .1 0'/%3E%3C/svg%3E");
+}
+.fl-topbar { margin: 15px var(--page-gutter) 0; border-radius: 19px 19px 19px 4px; position: relative }
+.fl-demo-banner { background: transparent; border: none }
+.fl-main .fl-kpi-card:where(:not([class*=" is-"])) { border-radius: 18px; box-shadow: 0 5px 18px #402c3410; border-color: transparent }
+.fl-card-head { border-bottom: 1px solid #e8c6d4; padding-bottom: 12px }
+.fl-kpi-value { font-family: Georgia,serif }
+.fl-toolbar-right { gap: 11px }

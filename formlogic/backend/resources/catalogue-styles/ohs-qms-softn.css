@@ -1,0 +1,26 @@
+/* OHS and QMS · risk register */
+:root {
+  --desk-ink: #1d2937;
+  --desk-detail: #804101;
+  --desk-banner: linear-gradient(112deg, #fff 0 68%, #fff6d7 68%);
+  --desk-radius: 7px;
+  --desk-face: var(--guest-font);
+  --desk-outline: 0;
+  --desk-stat: #f3f6f8;
+  --desk-shadow: inset 4px 0 #eda20b;
+  --desk-section: #f8f9fa;
+  --desk-nav-radius: 4px;
+  --desk-button: 4px;
+  --desk-cta: #f5a822;
+  --desk-cta-text: #20242e;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23282f34' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23ffbd31' d='M15 59Q14 19 48 19Q81 19 82 59L91 66Q46 83 6 66Z'/%3E%3Cpath fill='%23e8753d' d='M38 48L34 15Q48 11 62 15L58 48Z'/%3E%3Cpath d='M15 59Q49 68 82 59M27 41L30 51M69 41L66 51M48 22V41'/%3E%3C/svg%3E");
+}
+
+.ohs-masthead .ohs-masthead__eyebrow--alert { color: #881337; background: #ffe4e6; border-color: #f5a8b2; }
+.ohs-masthead .ohs-masthead__eyebrow--ok { color: #065f46; background: #dcfce7; border-color: #86efac; }
+.rm-wrap .rm-grid { gap: 6px; padding: 8px; background: #fcfcfd; border-radius: 6px; }
+.rm-grid .rm-cell { border-radius: 5px; box-shadow: none; }
+.rm-wrap .rm-legend { padding-top: 10px; border-top: 1px solid var(--guest-line); }
+.ohs-rail-item { padding-block: 14px; }
+.ohs-rail-item--red { background: #fff6f3; }
+@media (max-width: 640px) { .rm-wrap .rm-grid { gap: 3px; padding: 4px; } }

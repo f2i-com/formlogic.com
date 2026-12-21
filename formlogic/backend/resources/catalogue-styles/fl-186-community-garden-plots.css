@@ -1,0 +1,24 @@
+/* Community gardens. Planting beds and a plot register. */
+html {
+  --ink: #213829;
+  --ink-accent: #386335;
+  --paper: #fff;
+  --canvas: #f6f6e9;
+  --mast: #e6e8c6;
+  --heading: #213829;
+  --round: 14px;
+  --button: 10px;
+  --display: Georgia, serif;
+  --display-weight: 500;
+  --stamp: 24px 4px 24px 4px;
+  --tab-gap: 2px;
+  --tab: 4px 15px 4px 15px;
+  --tray-radius: 0;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23be7544' d='M30 44h132l-8 22H38z'/%3E%3Cpath fill='%2378934a' d='M62 44Q35 42 32 14q25 2 30 30 5-34 28-34-1 28-28 34M124 44Q99 39 97 18q21 0 27 26 3-30 31-33-7 28-31 33z'/%3E%3Cpath fill='none' stroke='%23213829' stroke-width='2' d='M28 45h135m-124 9h113'/%3E%3C/svg%3E");
+}
+.fl-topbar { margin: 15px var(--page-gutter) 0; border-radius: 19px 19px 19px 4px; position: relative }
+.fl-demo-banner { background: transparent; border: none }
+.fl-main .cg-kpi:where(:not([class*=" is-"])) { border-radius: 12px; border-color: #21382929; box-shadow: none }
+.cg-callout { border-radius: 18px; border-left: 6px solid #987144 }
+.cg-card { border-radius: 16px }
+.cg-card-title { font: 600 1.28rem Georgia,serif }

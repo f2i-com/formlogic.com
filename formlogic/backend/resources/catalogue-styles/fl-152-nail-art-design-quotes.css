@@ -1,0 +1,64 @@
+/* fl-152-nail-art-design-quotes */
+@media screen {
+  html[data-fl-app="fl-152-nail-art-design-quotes"] :is(body,#root,.na-page-shell) { background-color:#fff5f8; color-scheme:light }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-page-shell { --catalogue-accent:#a52666; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar { background:radial-gradient(ellipse 6px 8px at center,#68264f0b 80%,transparent 90%) 0 0/35px 31px,#fff; border:0; border-bottom:1px solid #68264f27; color:#68264f; box-shadow:0 4px 12px #68264f0b; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar .fl-brand-title { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#68264f }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar .fl-brand-sub { font-size:12px; line-height:1.45; color:#68264f; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar .na-brand-mark { border-radius:16px 5px 16px 5px; background-color:#a52666; color:#fff; box-shadow:0 0 0 3px #68264f24; flex-shrink:0 }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff5f8; border:1px solid #68264f20; border-radius:18px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav .fl-nav-btn { background:transparent; border:0; border-radius:24px; color:#68264f; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav .fl-nav-btn:hover { background:#a5266612; color:#68264f }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav .fl-nav-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#a52666; color:#fff; box-shadow:0 2px 3px #68264f1c }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav .fl-nav-btn .fl-badge { background:#fff5f8; color:#68264f; border:1px solid #68264f28; min-width:1.45em }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-strip { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-card { min-width:0; border-radius:18px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-value { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#68264f; overflow-wrap:anywhere }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-card { border-radius:30px 30px 6px 6px; text-align:center; padding-top:20px; box-shadow:0 5px 12px #68264f0a }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-card-title { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#68264f; overflow-wrap:anywhere }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#a52666; border-color:#a52666; color:#fff; border-radius:24px; font-weight:650 }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#68264f; border-color:#68264f }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-set-card { min-width:0; border-radius:18px; box-shadow:inset 0 0 0 3px #ffffff80,0 3px 9px #68264f10; padding:14px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-alerts-bar { min-width:0; padding:12px; background:#a526660c; border:1px solid #68264f22; border-radius:18px; gap:10px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-sselect-btn { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-sselect-btn .fl-sselect-val { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-hands-stage { grid-template-columns:repeat(auto-fit,minmax(min(100%,272px),1fr)) }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-hand-box { border-radius:22px 22px 12px 12px; min-width:0; padding:10px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-finger-btn { padding-inline:2px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-nail-tip { width:min(30px,96%); height:48px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-finger-short { white-space:normal; overflow-wrap:anywhere }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-quote-banner { border-radius:18px 18px 3px 3px; padding:16px }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar { display:flex; flex-wrap:wrap; row-gap:14px; align-items:center; padding-block:18px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar .fl-nav { flex:1 1 100%; order:3; width:100%; justify-content:flex-start; flex-wrap:wrap }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav .fl-nav-btn { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav .fl-nav-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-strip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-card { padding:12px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-nav { order:3; flex-basis:100% }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar { padding:12px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-topbar .fl-brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-strip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .fl-card-title { font-size:16px }
+  html[data-fl-app="fl-152-nail-art-design-quotes"] .na-set-card { padding:11px }
+}

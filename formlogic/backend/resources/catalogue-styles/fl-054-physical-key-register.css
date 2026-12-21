@@ -1,0 +1,27 @@
+/* Physical keys. A cabinet index and handover tags. */
+html {
+  --ink: #243448;
+  --ink-accent: #254a70;
+  --paper: #fff;
+  --canvas: #f3f3f1;
+  --mast: #204366;
+  --heading: #fff;
+  --round: 8px;
+  --button: 6px;
+  --display: "Trebuchet MS", sans-serif;
+  --display-weight: 720;
+  --stamp: 50%;
+  --tab: 6px 6px 0 0;
+  --tab-gap: 2px 0 0;
+  --mast-pad: 11px 0;
+  --active: var(--canvas);
+  --active-text: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23f3cc74' opacity='.26' d='M24 9h143v57H24z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M13 9h164M44 9v17m49-17v17m46-17v17M34 27l10-7 10 7v32H34zm95 0 10-7 10 7v32h-20z'/%3E%3Cpath fill='%23f3cc74' d='M82 30l11-10 11 10v30H82z'/%3E%3C/svg%3E");
+}
+.fl-topbar { border: none; box-shadow: none }
+.fl-nav-btn { border: 1px dashed currentColor; border-bottom: 0 }
+.fl-nav-btn.is-active { box-shadow: inset 0 3px #f3cc74 }
+.fl-main .kr-kpi:where(:not([class*=" is-"])) { box-shadow: none; border: 1px dashed #254a70; border-radius: 8px }
+.kr-overdue-strip { border-left: 5px solid #99482c; border-radius: 8px }
+.kr-overdue-row { border-bottom: 1px dashed #b9896c }
+.kr-overdue-title { font-size: 1.02rem }

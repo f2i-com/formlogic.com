@@ -1,0 +1,67 @@
+/* fl-216-uat-release-decisions */
+@media screen {
+  html[data-fl-app="fl-216-uat-release-decisions"] :is(body,#root,.uat-app-shell) { background-color:#eff5f6; color-scheme:light }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-app-shell { --catalogue-accent:#006261; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar { background:repeating-linear-gradient(104deg,transparent 0 16px,#ffffff10 16px 18px,transparent 18px 31px,#ffffff10 31px 39px,transparent 39px 48px),#123049; border:0; border-bottom:1px solid #12304927; color:#fff; box-shadow:0 4px 12px #1230490b; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar .uat-brand-title { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar .uat-brand-meta { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar .uat-brand-title::before { content:"✓" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:17px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-nav-inner { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #12304920; border-radius:17px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-nav-inner .uat-nav-tab { background:transparent; border:0; border-radius:5px; color:#123049; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-nav-inner .uat-nav-tab:hover { background:#00626112; color:#123049 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-nav-inner .uat-nav-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#123049; color:#fff }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-nav-inner .uat-nav-tab::before { content:counter(tab,decimal-leading-zero); font:600 11px Consolas,monospace; opacity:.8; margin-right:4px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-card { min-width:0; border-radius:17px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-val { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#123049; overflow-wrap:anywhere }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-card:first-child { background:#123049; color:white; border-color:#123049 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-card:first-child > * { color:white; opacity:1 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-panel { border-radius:17px; border-color:#12304924; box-shadow:0 2px 3px #12304905,0 8px 22px #12304906; min-width:0 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-panel-title { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:18px; line-height:1.35; color:#123049; overflow-wrap:anywhere }
+  html[data-fl-app="fl-216-uat-release-decisions"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-216-uat-release-decisions"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#006261; border-color:#006261; color:#fff; border-radius:5px; font-weight:650 }
+  html[data-fl-app="fl-216-uat-release-decisions"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#123049; border-color:#123049 }
+  html[data-fl-app="fl-216-uat-release-decisions"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-scn-head { min-width:0; border-bottom:1px solid #12304926; padding-bottom:12px; margin-bottom:12px; row-gap:8px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-panel { min-width:0; background-color:#00626108; border:1px solid #12304920; padding:12px; border-radius:17px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-card:first-child .uat-kpi-sub { color:white }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-cell-na { color:#556171 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-exc-item { padding:14px; border-left-width:4px; border-radius:4px 15px 15px 4px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-retest-warn { line-height:1.6 }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar { padding-block:17px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-nav-inner { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-nav-inner .uat-nav-tab { padding:9px 14px }
+}
+@media screen and (min-width: 1250px) {
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-view-stack:has(> .uat-kpi-grid) { display:grid; grid-template-columns:189px minmax(0,1fr); align-items:start; align-content:start; column-gap:18px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-view-stack:has(> .uat-kpi-grid) > * { grid-column:2; min-width:0 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-view-stack:has(> .uat-kpi-grid) > .uat-kpi-grid { grid-column:1; grid-row:1/span 6; grid-template-columns:minmax(0,1fr); align-self:start; gap:8px; margin-top:0 }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar { display:block }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar .uat-topbar-inner { padding:0; min-width:0; flex-wrap:wrap; gap:10px; max-width:100% }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-nav-inner { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-nav-inner .uat-nav-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-card { padding:12px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar { padding:12px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-topbar .uat-brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-216-uat-release-decisions"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-216-uat-release-decisions"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-panel { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-216-uat-release-decisions"] .uat-panel-title { font-size:16px }
+}

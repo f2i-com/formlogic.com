@@ -1,0 +1,25 @@
+/* Race timing. An athletics track and bib panels. */
+html {
+  --ink: #122f45;
+  --ink-accent: #185683;
+  --paper: #fff;
+  --canvas: #f0f5fa;
+  --mast: #143453;
+  --heading: #fff;
+  --round: 9px;
+  --button: 9px;
+  --display: "Arial Narrow",system-ui,sans-serif;
+  --display-weight: 780;
+  --stamp: 50%;
+  --tab: 24px;
+  --tab-gap: 1px;
+  --active: var(--paper);
+  --active-text: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M49 11h93a27 27 0 1 1 0 54H49a27 27 0 0 1 0-54M49 19h93a19 19 0 1 1 0 38H49a19 19 0 0 1 0-38M65 46v23'/%3E%3Cpath fill='%23ffad42' d='M45 30h102v17H45z'/%3E%3C/svg%3E");
+}
+.fl-brand-title { font-style: italic; font-weight: 820 }
+.fl-nav-btn:not(.is-active) { border: 1px solid #ffffff40 }
+.fl-main .rc-kpi-card:where(:not([class*=" is-"])) { border-radius: var(--round); border-top: 3px solid #185683; box-shadow: none }
+.rc-card { border-radius: 11px; border-left: 5px solid #266391 }
+.rc-card-title { font-style: italic }
+.rc-scope-pill { font-family: var(--fl-font-mono) }

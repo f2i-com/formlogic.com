@@ -1,0 +1,64 @@
+/* fl-161-dance-school-costumes */
+@media screen {
+  html[data-fl-app="fl-161-dance-school-costumes"] :is(body,#root,.ds-shell) { background-color:#fcf3f7; color-scheme:light }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-shell { --catalogue-accent:#872155; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar { background:radial-gradient(ellipse 250px 120px at 70% -45px,#5521440b 0 70%,transparent 71%),radial-gradient(ellipse 250px 130px at 90% -45px,#5521440b 0 75%,transparent 76%),#fff; border:0; border-bottom:1px solid #55214427; color:#552144; box-shadow:0 4px 12px #5521440b; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar .fl-brand-title { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#552144 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar .fl-brand-sub { font-size:12px; line-height:1.45; color:#552144; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar .ds-brand-mark { border-radius:50%; background-color:#872155; color:#fff; box-shadow:0 0 0 3px #55214424; flex-shrink:0 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fcf3f7; border:1px solid #55214420; border-radius:9px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav .fl-nav-btn { background:transparent; border:0; border-radius:24px; color:#552144; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav .fl-nav-btn:hover { background:#87215512; color:#552144 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav .fl-nav-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#872155; color:#fff; box-shadow:0 2px 3px #5521441c }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav .fl-nav-btn .fl-badge { background:#fcf3f7; color:#552144; border:1px solid #55214428; min-width:1.45em }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-strip { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-card { min-width:0; border-radius:9px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-value { font-family:Georgia,serif; font-weight:600; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#552144; overflow-wrap:anywhere }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-card { border-radius:24px; border-color:#55214413; box-shadow:0 5px 9px #55214409 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-value { font-weight:720 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-card { border-radius:9px; border-color:#55214424; box-shadow:0 2px 3px #55214405,0 8px 22px #55214406; min-width:0 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-card-title { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:18px; line-height:1.35; color:#552144; overflow-wrap:anywhere }
+  html[data-fl-app="fl-161-dance-school-costumes"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-161-dance-school-costumes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#872155; border-color:#872155; color:#fff; border-radius:24px; font-weight:650 }
+  html[data-fl-app="fl-161-dance-school-costumes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#552144; border-color:#552144 }
+  html[data-fl-app="fl-161-dance-school-costumes"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:9px; max-width:100% }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-rule-callout { min-width:0; border-width:1px 1px 1px 5px; border-radius:4px 9px 9px 4px; padding:12px 14px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-card-header { min-width:0; border-bottom:1px solid #55214426; padding-bottom:12px; margin-bottom:12px; row-gap:8px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-sselect-btn { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-sselect-btn .fl-sselect-val { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-class-card { border-radius:18px 18px 5px 5px; padding:16px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-class-card-top { margin-bottom:12px; border-bottom:1px dashed #8721554a; padding-bottom:10px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-meta { line-height:1.5 }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar { display:flex; flex-wrap:wrap; row-gap:14px; align-items:center; padding-block:18px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar .fl-nav { flex:1 1 100%; order:3; width:100%; justify-content:flex-start; flex-wrap:wrap }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav .fl-nav-btn { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav .fl-nav-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-strip { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-card { padding:12px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-nav { order:3; flex-basis:100% }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar { padding:12px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-topbar .fl-brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-strip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-161-dance-school-costumes"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-161-dance-school-costumes"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .fl-card-title { font-size:16px }
+  html[data-fl-app="fl-161-dance-school-costumes"] .ds-rule-callout { padding:11px }
+}

@@ -1,0 +1,63 @@
+/* Newspaper delivery rounds */
+html[data-fl-app="fl-039-newspaper-delivery-rounds"] { --catalogue-accent: #853723; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f9f5eb; --fl-primary: #853723; --fl-primary-hover: #172f46; --fl-primary-soft: #f5efee; --fl-primary-border: #dadee1; }
+:is(body, .nr-app) { background-color: #f9f5eb; font-family: system-ui,"Segoe UI",sans-serif; }
+.nr-header { background: repeating-linear-gradient(0deg,#ffffff0c 0 1px,transparent 1px 18px), #172f46; color: white; border-bottom: 2px solid #f4d2a7; box-shadow: none; }
+.nr-header-inner { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.nr-brand { min-width: 0; max-width: 100%; }
+.nr-header .nr-brand-title { font-family: Georgia,"Times New Roman",serif; font-size: clamp(18px,1.68vw,24px); letter-spacing: -.028em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.nr-header .nr-brand-sub { color: #faead6; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+html[data-fl-app] .nr-header .nr-brand-mark { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23172f46%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M15%2018h-5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M18%2014h-8%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M4%2022h16a2%202%200%200%200%202-2V4a2%202%200%200%200-2-2H8a2%202%200%200%200-2%202v16a2%202%200%200%201-4%200v-9a2%202%200%200%201%202-2h2%22%3E%3C%2Fpath%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%2210%22%20y%3D%226%22%20rx%3D%221%22%3E%3C%2Frect%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #f4d2a7; border: 0; border-radius: 50% 50% 8px 8px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
+.nr-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.nr-tabs { height: auto; max-width: 100%; min-width: 0; background: transparent; border: none; box-shadow: none; }
+.nr-tabs { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.nr-tabs { padding: 5px; background: white; border: 1px solid #dadee1; border-radius: 8px; }
+.nr-tabs .nr-tab { border: 0; border-radius: 8px 8px 0 0; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: transparent; color: #16293d; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.nr-tabs .nr-tab:hover { background: #f5efee; }
+.nr-tabs .nr-tab:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.nr-tab-active) { background: #853723; color: #fff; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.nr-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.nr-kpi-grid > .nr-kpi { min-width: 0; padding: 14px; border-radius: 8px; overflow-wrap: anywhere; box-shadow: none; }
+.nr-kpi .nr-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.nr-kpi .nr-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: Georgia,"Times New Roman",serif; font-weight: 700; letter-spacing: -.028em; font-variant-numeric: tabular-nums; white-space: normal; }
+.nr-kpi-grid { gap: 0; background: white; border-radius: 8px; border: 1px solid #dadee1; border-top: 4px solid #853723; }
+.nr-kpi-grid > .nr-kpi { border-radius: 0; border-width: 0 0 0 1px; border-left-color: #dadee1; box-shadow: inset 0 -1px #dadee1; }
+
+/* Work surface */
+.nr-card { border-radius: 8px; border-color: #dadee1; box-shadow: 0 2px 6px #172f460c; min-width: 0; }
+.nr-card-header { border-color: #dadee1; align-items: center; }
+.nr-card-title { font-family: Georgia,"Times New Roman",serif; font-size: 19px; letter-spacing: -.028em; font-style: normal; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
+body table thead th { background-color: #f5efee; color: #172f46; font-weight: 700; }
+.nr-control-strip { padding: 13px; background-color: #f5efee; border: 1px solid #dadee1; border-radius: 8px; }
+.nr-day-card { padding: 12px; border-radius: 6px 18px 6px 6px; box-shadow: inset 0 -3px #172f4613; border-bottom-width: 1px; }
+.nr-day-card:is(:focus-visible,:hover) { outline: 2px solid #853723; outline-offset: -2px; }
+.nr-day-name { font: normal 700 17px/1.34 Georgia,"Times New Roman",serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.nr-day-copies { font-family: Georgia,"Times New Roman",serif; font-size: clamp(16px,1.5vw,22px); line-height: 1.25; letter-spacing: -.02em; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.nr-tally-tile { padding-block: 10px; border-block-end: 1px dashed #b9c1c8; }
+
+@media (max-width: 600px) {
+  .nr-brand { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 10px; }
+  .nr-brand > :not(.nr-brand-mark) { min-width: 0; grid-column: 2; }
+}
+
+@media (max-width: 960px) {
+  .nr-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .nr-header-inner { height: auto; flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .nr-header { position: relative; top: auto; height: auto; }
+  .nr-header-inner { gap: 10px; padding-inline: 12px; }
+  .nr-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .nr-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .nr-tabs .nr-tab { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .nr-tabs .nr-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .nr-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .nr-kpi-grid > .nr-kpi { padding: 10px; }
+  .nr-kpi-grid > .nr-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .nr-kpi .nr-kpi-val { font-size: 17px; }
+}

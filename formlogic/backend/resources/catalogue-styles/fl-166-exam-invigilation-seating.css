@@ -1,0 +1,25 @@
+/* Exam office. Indexed stationery and a supervisor sheet. */
+html {
+  --ink: #192e47;
+  --ink-accent: #234f78;
+  --paper: #fff;
+  --canvas: #f3f4f5;
+  --mast: #e3e9f1;
+  --heading: #192e47;
+  --round: 5px;
+  --button: 4px;
+  --display: "Segoe UI", system-ui, sans-serif;
+  --display-weight: 740;
+  --stamp: 6px;
+  --active: var(--ink);
+  --tray-radius: 3px;
+  --tab-gap: 0;
+  --nav-gap: 8px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%235c779c' opacity='.26' d='M26 7h136v63H26z'/%3E%3Cpath fill='none' stroke='%23192e47' stroke-width='2' d='M39 15h105M39 28h38m-38 9h31M39 52h48M106 47l9 10 21-26'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-top: 4px solid #5c779c }
+.fl-brand-sub { font-family: var(--fl-font-mono) }
+.fl-main .ex-kpi-card:where(:not([class*=" is-"])) { border-radius: 0; border: 0; border-block: 1px solid #192e4746; box-shadow: none }
+.ex-card { border-radius: 4px; border-top: 3px solid #254c74 }
+.ex-card-title { font-family: Georgia,serif; font-size: 1.24rem }
+.ex-scope-pill { border-radius: 5px }

@@ -1,0 +1,25 @@
+/* PassMaster · reservations and dining rooms */
+:root {
+  --desk-ink: #fff4e6;
+  --desk-detail: #fbdab1;
+  --desk-banner: linear-gradient(107deg, #441522, #752036);
+  --desk-radius: 13px;
+  --desk-face: var(--desk-serif);
+  --desk-figures: var(--desk-serif);
+  --desk-section: #fcf7f1;
+  --desk-outline: 0;
+  --desk-divide: inset 1px 0 #cf959a85;
+  --desk-corner: 0px;
+  --desk-pad: 4px;
+  --desk-nav-radius: 6px;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23fce0b3' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23a43a47' d='M48 20A28 28 0 1 1 47.9 20ZM48 29A19 19 0 1 1 47.9 29Z'/%3E%3Cpath d='M7 20V35Q12 42 17 35V20M12 20V77M86 53H80V34L86 20V77'/%3E%3Cpath fill='%23cf814b' d='M37 45Q50 34 61 46Q49 58 37 45Z'/%3E%3Cpath d='M42 58L57 42'/%3E%3C/svg%3E");
+}
+
+.pm-floor-bar { border-color: #d8c4be; border-radius: 11px; }
+.pm-table-card { border-radius: 16px; }
+.pm-table-head .pm-table-glyph { border-radius: 50%; width: 40px; height: 40px; border-width: 2px; }
+.pm-table-head .pm-table-num { font: 700 19px/1.15 var(--desk-serif); }
+.pm-table-body { padding: 13px; }
+.pm-arrival-card { border-radius: 8px; box-shadow: none; }
+.pm-arrival-note { font-style: italic; font-size: 13px; }
+@media (min-width: 1340px) { .pm-floor-split { grid-template-columns: minmax(0, 1fr) 305px; } }

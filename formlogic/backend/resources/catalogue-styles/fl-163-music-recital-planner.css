@@ -1,0 +1,59 @@
+/* fl-163-music-recital-planner */
+@media screen {
+  html[data-fl-app="fl-163-music-recital-planner"] :is(body,#root,.mus-shell) { background-color:#f8f5ef; color-scheme:light }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-shell { --catalogue-accent:#79531d; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-header { background:repeating-linear-gradient(0deg,#ffffff10 0 1px,transparent 1px 8px) 0 61% / 100% 33px no-repeat,#202742; border:0; border-bottom:1px solid #20274227; color:#fff; box-shadow:0 4px 12px #2027420b; min-width:0; height:auto; border-radius:9px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-header h1 { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-header h1::before { content:"♫" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:9px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #20274220; border-radius:9px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-tabs .mus-tab { background:transparent; border:0; border-radius:0; color:#202742; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-tabs .mus-tab:hover { background:#79531d12; color:#202742 }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-tabs .mus-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { box-shadow:inset 0 -3px 0 #79531d; background:#f8f5ef; color:#79531d }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-tabs .mus-tab .mus-tab-count { background:#f8f5ef; color:#202742; border:1px solid #20274228; min-width:1.45em }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi-row { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi { min-width:0; border-radius:9px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi-val { font-family:Georgia,serif; font-weight:600; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#202742; overflow-wrap:anywhere }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi-row { gap:1px; background:#20274220; border:1px solid #20274220; border-radius:4px; padding:0 }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi { border-radius:0; border-width:0 0 3px; padding:13px 16px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-panel { border-radius:9px; border-color:#20274224; box-shadow:0 2px 3px #20274205,0 8px 22px #20274206; min-width:0 }
+  html[data-fl-app="fl-163-music-recital-planner"] h2 { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:18px; line-height:1.35; color:#202742; overflow-wrap:anywhere }
+  html[data-fl-app="fl-163-music-recital-planner"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-163-music-recital-planner"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#79531d; border-color:#79531d; color:#fff; border-radius:0; font-weight:650 }
+  html[data-fl-app="fl-163-music-recital-planner"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#202742; border-color:#202742 }
+  html[data-fl-app="fl-163-music-recital-planner"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:9px; max-width:100% }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-recital-card { min-width:0; border-radius:3px; border-width:1px 1px 1px 4px; box-shadow:0 2px 0 #2027420c; padding:12px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-panel-head { min-width:0; border-bottom:1px solid #20274226; padding-bottom:12px; margin-bottom:12px; row-gap:8px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-timing-val { font:700 20px/1.3 Consolas,monospace }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-slot-list { padding-left:13px; border-left:3px double #79531d66 }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-slot-card { border-radius:4px; padding:14px }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-header { padding-block:22px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-tabs .mus-tab { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-tabs .mus-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi-row { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi { padding:12px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-header { padding:12px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-header h1 { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-163-music-recital-planner"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-163-music-recital-planner"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-panel { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-163-music-recital-planner"] h2 { font-size:16px }
+  html[data-fl-app="fl-163-music-recital-planner"] .mus-recital-card { padding:11px }
+}

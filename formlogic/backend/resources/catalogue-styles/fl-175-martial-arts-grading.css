@@ -1,0 +1,24 @@
+/* Martial arts. Belt stripes and the grading ladder. */
+html {
+  --ink: #28272b;
+  --ink-accent: #942e2c;
+  --paper: #fff;
+  --canvas: #f7f5f2;
+  --mast: #242427;
+  --heading: #fff;
+  --round: 3px;
+  --button: 3px;
+  --display: system-ui, sans-serif;
+  --display-weight: 800;
+  --stamp: 3px;
+  --tab: 2px;
+  --tab-gap: 1px;
+  --active: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M9 30h174v16H9z'/%3E%3Cpath fill='%23eb523d' d='M79 42l12 6-24 23-13-7zm18 6 13-5 24 20-12 7zM80 24h29v25H80z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M84 6l12 16 12-16'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.045em; font-weight: 810 }
+.fl-topbar { border-bottom: 2px solid var(--ink) }
+.fl-main .dj-kpi-card:where(:not([class*=" is-"])) { box-shadow: none; border-radius: 3px; border: 1px solid #28272b4d }
+.dj-ladder-grid { gap: 13px }
+.dj-card { border-radius: 4px; border-top: 4px solid #9a2e26 }
+.dj-card-title { font-size: 1.15rem; font-weight: 780 }

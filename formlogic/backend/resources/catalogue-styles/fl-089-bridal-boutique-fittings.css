@@ -1,0 +1,67 @@
+/* Bridal boutique fittings */
+html[data-fl-app="fl-089-bridal-boutique-fittings"] { --catalogue-accent: #8b3b64; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #fbf4f7; --fl-primary: #8b3b64; --fl-primary-hover: #442436; --fl-primary-soft: #f6f0f3; --fl-primary-border: #e1dcdf; }
+:is(body, .br-shell) { background-color: #fbf4f7; font-family: system-ui,"Segoe UI",sans-serif; }
+.br-topbar { background: radial-gradient(circle at 66% 115%,#ffffff0b 0 60px,transparent 61px 67px,#ffffff0f 68px 124px,transparent 125px), #442436; color: white; border-bottom: 4px solid #f1ccdd; box-shadow: none; }
+.br-topbar { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.br-brand { min-width: 0; max-width: 100%; }
+.br-topbar .br-brand-title { font-family: Georgia,"Times New Roman",serif; font-size: clamp(18px,1.68vw,25px); letter-spacing: -.024em; font-weight: 700; font-style: italic; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.br-topbar .br-brand-sub { color: #f8e7ef; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+html[data-fl-app] .br-topbar .br-brand-mark { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23442436%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M10.5%203%208%209l4%2013%204-13-2.5-6%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M17%203a2%202%200%200%201%201.6.8l3%204a2%202%200%200%201%20.013%202.382l-7.99%2010.986a2%202%200%200%201-3.247%200l-7.99-10.986A2%202%200%200%201%202.4%207.8l2.998-3.997A2%202%200%200%201%207%203z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%209h20%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #f1ccdd; border: 0; border-radius: 50% 50% 50% 8px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
+.br-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.br-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.br-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; height: auto; }
+.br-nav { order: 3; flex: 1 0 100%; width: 100%; height: auto; justify-content: flex-start; padding-top: 10px; border-top: 1px solid #ffffff30; }
+.br-nav .br-nav-btn { border: 0; border-radius: 10px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.br-nav .br-nav-btn:hover { background: #ffffff22; }
+.br-nav .br-nav-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.br-nav-btn-active) { background: #f1ccdd; color: #442436; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.br-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.br-kpi-grid > .br-kpi { min-width: 0; padding: 14px; border-radius: 15px; overflow-wrap: anywhere; box-shadow: none; }
+.br-kpi .br-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.br-kpi .br-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: Georgia,"Times New Roman",serif; font-weight: 700; letter-spacing: -.024em; font-variant-numeric: tabular-nums; white-space: normal; }
+.br-kpi-grid { gap: 0; background: white; border-radius: 15px; border: 1px solid #e1dcdf; }
+.br-kpi-grid > .br-kpi { border-radius: 0; border-width: 0 0 0 1px; border-left-color: #e1dcdf; box-shadow: inset 0 -1px #e1dcdf; }
+.br-kpi .br-kpi-label { padding-bottom: 6px; margin-bottom: 5px; border-bottom: 2px solid #e1dcdf; }
+
+/* Work surface */
+.br-card { border-radius: 15px; border-color: #e1dcdf; box-shadow: 0 2px 6px #4424360c; min-width: 0; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 10px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 10px; }
+body table thead th { background-color: #f6f0f3; color: #442436; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .br-layout { grid-template-columns: minmax(0,3fr) minmax(0,7fr); gap: 20px; align-items: start; }
+}
+.br-order-card { padding: 16px; box-shadow: 0 4px 12px #44243610; border-radius: 15px; border-top-width: 3px; }
+.br-order-card:is(:focus-visible,:hover) { outline: 2px solid #8b3b64; outline-offset: -2px; }
+.br-compare-pane { padding: 12px; border-radius: 6px 25px 6px 6px; box-shadow: inset 0 -3px #44243613; border-bottom-width: 1px; }
+.br-milestone { border-inline-start: 3px solid #e1dcdf; padding: 12px 14px; border-radius: 0 10px 10px 0; margin-block-end: 8px; }
+.br-fitting-card { border-block-width: 1px; border-inline-start: 2px dashed #bc8da5; border-radius: 10px; padding: 13px 14px; box-shadow: 0 2px 5px #4424360c; }
+.br-fitting-card:is(:focus-visible,:hover) { outline: 2px solid #8b3b64; outline-offset: -2px; }
+
+@media (max-width: 600px) {
+  .br-brand { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 10px; }
+  .br-brand > :not(.br-brand-mark) { min-width: 0; grid-column: 2; }
+}
+
+@media (max-width: 960px) {
+  .br-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .br-topbar { height: auto; flex-wrap: wrap; }
+  .br-nav { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .br-topbar { position: relative; top: auto; height: auto; }
+  .br-topbar { gap: 10px; padding-inline: 12px; }
+  .br-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .br-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .br-nav .br-nav-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .br-nav .br-nav-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .br-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .br-kpi-grid > .br-kpi { padding: 10px; }
+  .br-kpi-grid > .br-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .br-kpi .br-kpi-val { font-size: 17px; }
+}

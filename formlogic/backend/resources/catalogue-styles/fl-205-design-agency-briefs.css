@@ -1,0 +1,70 @@
+/* fl-205-design-agency-briefs */
+@media screen {
+  html[data-fl-app="fl-205-design-agency-briefs"] :is(body,#root,.st-shell) { background-color:#f7f4ee; color-scheme:light }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-shell { --catalogue-accent:#70409f; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-header { background:linear-gradient(115deg,transparent 60%,#2d213b0b 60% 72%,transparent 72%),linear-gradient(38deg,transparent 54%,#2d213b0b 54% 66%,transparent 66%),#fff; border:0; border-bottom:1px solid #2d213b27; color:#2d213b; box-shadow:0 4px 12px #2d213b0b; min-width:0; height:auto; border-radius:18px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-header h1 { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#2d213b }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-header .st-brand-sub { font-size:12px; line-height:1.45; color:#2d213b; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-header .st-brand-mark { border-radius:16px 5px 16px 5px; background-color:#70409f; color:#fff; box-shadow:0 0 0 3px #2d213b24; flex-shrink:0 }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f7f4ee; border:1px solid #2d213b20; border-radius:18px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs .st-tab { background:transparent; border:0; border-radius:18px; color:#2d213b; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs .st-tab:hover { background:#70409f12; color:#2d213b }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs .st-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#2d213b; color:#fff }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-strip { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-card { min-width:0; border-radius:18px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-value { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#2d213b; overflow-wrap:anywhere }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-strip { gap:0; border-block:2px solid #2d213b; padding-block:6px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-card { border-radius:0; border-width:0 1px 0 0 }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-card { border-radius:18px; border-color:#2d213b24; box-shadow:0 2px 3px #2d213b05,0 8px 22px #2d213b06; min-width:0 }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-card-title { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#2d213b; overflow-wrap:anywhere }
+  html[data-fl-app="fl-205-design-agency-briefs"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-205-design-agency-briefs"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#70409f; border-color:#70409f; color:#fff; border-radius:18px; font-weight:650 }
+  html[data-fl-app="fl-205-design-agency-briefs"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#2d213b; border-color:#2d213b }
+  html[data-fl-app="fl-205-design-agency-briefs"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-brief-item { min-width:0; border-radius:0 12px 12px 0; border-inline-start-width:4px; box-shadow:0 2px 4px #2d213b09; padding:12px 14px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-meter-box { min-width:0; background-color:#70409f08; border:1px solid #2d213b20; padding:12px; border-radius:18px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-deliv-card { border-radius:18px 18px 18px 4px; padding:16px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-policy-callout { line-height:1.6; border-left-width:5px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-comment-card { padding:13px; border-radius:14px }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-strip { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-header { padding-block:22px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs .st-tab { padding:9px 14px }
+}
+@media screen and (min-width: 1210px) {
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-shell { display:grid; grid-template-columns:191px minmax(0,1fr); align-items:start; align-content:start; column-gap:18px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-shell > * { grid-column:2; min-width:0 }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-shell > .st-header { grid-column:1/-1 }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-shell > .st-tabs { grid-column:1; grid-row:2/span 6; display:flex; flex-direction:column; align-self:start; align-items:stretch; gap:5px; max-height:none; position:relative; height:fit-content; flex-wrap:nowrap; overflow:visible; padding:12px; width:auto }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs::before { content:"Studio"; font:700 11px/1.3 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.09em; color:#70409f; padding:8px; border-bottom:1px solid #2d213b1c; margin-bottom:4px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs .st-tab { white-space:normal; text-align:left; max-width:100%; justify-content:flex-start; height:auto; padding:12px 9px; line-height:1.4; overflow-wrap:anywhere }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-tabs .st-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-strip { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-card { padding:12px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-header { padding:12px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-header h1 { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-strip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-205-design-agency-briefs"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-205-design-agency-briefs"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-card-title { font-size:16px }
+  html[data-fl-app="fl-205-design-agency-briefs"] .st-brief-item { padding:11px }
+}

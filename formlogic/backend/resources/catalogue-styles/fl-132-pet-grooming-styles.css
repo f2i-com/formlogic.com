@@ -1,0 +1,24 @@
+/* Grooming salon. Round mirrors and a datebook. */
+html {
+  --ink: #432b3c;
+  --ink-accent: #914166;
+  --paper: #fff;
+  --canvas: #faf4f6;
+  --mast: #f4d9df;
+  --heading: #432b3c;
+  --round: 13px;
+  --button: 9px;
+  --display: Georgia, serif;
+  --display-weight: 500;
+  --stamp: 50%;
+  --tab: 22px;
+  --tab-tray: #ffffffb8;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23c4778e' d='M74 34a15 15 0 1 0 .1 0H110a15 15 0 1 0 .1 0z'/%3E%3Cpath fill='%23886098' d='M54 17a8 11 0 1 0 .1 0M80 6a8 11 0 1 0 .1 0M105 6a8 11 0 1 0 .1 0M130 17a8 11 0 1 0 .1 0'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.037em }
+.fl-nav { box-shadow: 0 1px 3px #19273114 }
+.fl-main .fl-kpi-card:where(:not([class*=" is-"])) { border-radius: 18px; box-shadow: 0 5px 18px #432b3c10; border-color: transparent }
+.fl-date-bar { padding: 14px; background: #fff; border: 1px solid #e7c4d0; border-radius: 20px }
+.fl-date-controls button { border-radius: 20px }
+.fl-salon-grid .fl-card { border-radius: 18px }

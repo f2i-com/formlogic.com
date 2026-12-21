@@ -1,0 +1,23 @@
+/* Lens rental. A darkroom header and a high-contrast scan station. */
+html {
+  --ink: #172336;
+  --ink-accent: #2554a0;
+  --paper: #fff;
+  --canvas: #eff1f6;
+  --mast: #172336;
+  --heading: #fff;
+  --round: 6px;
+  --button: 4px;
+  --display: Consolas, ui-monospace, monospace;
+  --display-weight: 670;
+  --stamp: 5px;
+  --tab: 3px;
+  --tab-gap: 2px;
+  --tracking: -.04em;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fcb450' opacity='.26' d='M0 6h192v64H0z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M8 15h45v46H8zm131 0h45v46h-45zM24 15v46m132-46v46M12 7h4m8 0h4m8 0h4m8 0h4m90 61h4m8 0h4m8 0h4m8 0h4'/%3E%3Cpath fill='%23fcb450' d='M96 5a33 33 0 1 0 .1 0'/%3E%3Cpath fill='%232554a0' d='M96 15a23 23 0 1 0 .1 0'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M96 27a11 11 0 1 0 .1 0m-9 4 21-11m-2 14-1 21m-8-6-18-15'/%3E%3C/svg%3E");
+}
+.fl-nav-btn { font-family: var(--fl-font-mono) }
+.fl-topbar { border-bottom: 3px solid #fcb450 }
+.fl-main .cine-kpi:where(:not([class*=" is-"])) { box-shadow: none; border-radius: 3px; border: 1px solid #1723364d }
+.cine-scanner-card { background: #e0e9fa; border-color: #93aeda; box-shadow: inset 5px 0 #2554a0 }
+.cine-scanner-input { font-family: var(--fl-font-mono); letter-spacing: .05em }

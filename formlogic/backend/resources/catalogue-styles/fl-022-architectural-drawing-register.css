@@ -1,0 +1,24 @@
+/* Drawing control. Cyanotype sheets and drafting lines. */
+html {
+  --ink: #193650;
+  --ink-accent: #225582;
+  --paper: #fff;
+  --canvas: #f1f6fa;
+  --mast: #163b62;
+  --heading: #fff;
+  --round: 6px;
+  --button: 4px;
+  --display: Consolas, ui-monospace, monospace;
+  --display-weight: 670;
+  --stamp: 5px;
+  --tab: 3px;
+  --tab-gap: 2px;
+  --tracking: -.04em;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%237fc4dd' opacity='.26' d='M20 8h150v59H20z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M13 4v67M5 13h178M20 63h149V15m-133 0v48m44-48v21h39v27m0-46v9m-66 36V47h26m5-10a15 15 0 0 0 15 15M147 3v11m-92 55v4'/%3E%3C/svg%3E");
+}
+.fl-nav-btn { font-family: var(--fl-font-mono) }
+.fl-topbar { border-bottom: 3px solid #7fc4dd }
+.fl-main .dr-kpi:where(:not([class*=" is-"])) { box-shadow: none; border-radius: 3px; border: 1px solid #1936504d }
+.dr-blueprint-bar { border-left: 4px solid #326c9f; background-image: repeating-linear-gradient(90deg,transparent 0 20px,#7ba1c314 20px 21px) }
+.dr-matrix-wrap { border: 1px solid #9db5ce }
+.dr-card { border-radius: 4px }

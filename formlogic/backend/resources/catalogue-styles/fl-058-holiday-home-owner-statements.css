@@ -1,0 +1,23 @@
+/* Holiday homes. Owner statements and a coastal horizon. */
+html {
+  --ink: #1f393c;
+  --ink-accent: #08605d;
+  --paper: #fff;
+  --canvas: #f4f5ed;
+  --mast: #d3ebe5;
+  --heading: #1f393c;
+  --round: 13px;
+  --button: 9px;
+  --display: Georgia, serif;
+  --display-weight: 500;
+  --stamp: 50%;
+  --tab: 22px;
+  --tab-tray: #ffffffb8;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23d88e40' d='M60 12a17 17 0 1 0 .1 0'/%3E%3Cpath fill='%23207d77' d='M8 53q45-28 98-14t78 9v17H8z'/%3E%3Cpath fill='none' stroke='%231f393c' stroke-width='2' d='M91 32l26-20 29 20m-47-3v17m39-17v17m-23-9v9M12 70h159'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.037em }
+.fl-nav { box-shadow: 0 1px 3px #19273114 }
+.hh-desk-bar { background: #184d4f; border-radius: 16px }
+.hh-owner-pill { min-height: 45px }
+.hh-pill-bal { font: 600 .97rem Georgia,serif }

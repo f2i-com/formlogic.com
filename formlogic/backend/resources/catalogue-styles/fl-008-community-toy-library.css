@@ -1,0 +1,25 @@
+/* Toy library. Stacking blocks and tactile circular controls. */
+html {
+  --ink: #243746;
+  --ink-accent: #276660;
+  --paper: #fff;
+  --canvas: #fdf6e8;
+  --mast: #f8e2ad;
+  --heading: #243746;
+  --round: 20px;
+  --button: 18px;
+  --display: "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 700;
+  --stamp: 48% 52% 48% 42%;
+  --tab: 22px;
+  --tray-radius: 25px;
+  --tab-tray: #ffffffd9;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23c85736' d='M15 65l25-38 25 38zM69 29h36v36H69z'/%3E%3Cpath fill='%23388b86' d='M128 28a19 19 0 1 0 .1 0M128 50h45v15h-45z'/%3E%3Cpath fill='none' stroke='%23243746' stroke-width='2' d='M10 66h172M68 28l19-21 19 21M83 65V50h10v15m47-44 4 2m-24-2 4 1'/%3E%3C/svg%3E");
+}
+.fl-brand::before { transform: rotate(-5deg) }
+.fl-card { border-radius: 21px 21px 21px 6px }
+.fl-main .tl-kpi-card:where(:not([class*=" is-"])) { border-radius: 14px 14px 4px 14px; border-color: transparent; box-shadow: 0 3px 0 #24374613 }
+.tl-quarantine-card { border: 2px dashed #b25238; border-radius: 15px; background: #fff8ed }
+.tl-stack .fl-card-title { font-size: 1.2rem }
+.tl-workbench .fl-btn-primary { border-radius: 50px }

@@ -1,0 +1,24 @@
+/* Builder selections. Material samples and a room-by-room specification sheet. */
+html {
+  --ink: #3d3328;
+  --ink-accent: #765433;
+  --paper: #fff;
+  --canvas: #f6f3ef;
+  --mast: #eee2d1;
+  --heading: #3d3328;
+  --round: 13px;
+  --button: 9px;
+  --display: Georgia, serif;
+  --display-weight: 500;
+  --stamp: 50%;
+  --tab: 22px;
+  --tab-tray: #ffffffb8;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23b88057' d='M32 10h49v54H32z'/%3E%3Cpath fill='%2374887a' d='M88 10h30v54H88z'/%3E%3Cpath fill='%23b88057' opacity='.26' d='M125 10h32v54h-32z'/%3E%3Cpath fill='none' stroke='%233d3328' stroke-width='2' d='M38 21q24 20 36-5M38 30q22 19 36-5M38 38q22 19 36-5M38 47q22 18 36-5m59-11 16-16m-16 41 16-16'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.037em }
+.fl-nav { box-shadow: 0 1px 3px #19273114 }
+.fl-main .bs-kpi:where(:not([class*=" is-"])) { border-block: none; border-right: none; border-radius: 0; border-left: 2px solid #765433; box-shadow: none; background: transparent }
+.bs-project-bar { border-radius: 12px; border-left: 6px solid #8b6746 }
+.bs-room-grid { gap: 19px }
+.bs-meta { letter-spacing: .02em }

@@ -1,0 +1,24 @@
+/* Practice rooms. A piano keyboard and a seven-day diary. */
+html {
+  --ink: #262442;
+  --ink-accent: #51468a;
+  --paper: #fff;
+  --canvas: #f4f3fa;
+  --mast: #292748;
+  --heading: #fff;
+  --round: 18px;
+  --button: 20px;
+  --display: Georgia, serif;
+  --display-weight: 560;
+  --stamp: 13px 13px 4px 13px;
+  --tab: 24px;
+  --active: var(--paper);
+  --active-text: var(--ink-accent);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M17 12h157v53H17z'/%3E%3Cpath fill='%2351468a' d='M31 11h10v33H31zm18 0h10v33H49zm36 0h10v33H85zm18 0h10v33h-10zm18 0h10v33h-10zm36 0h10v33h-10z'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.036em }
+.fl-nav-btn:not(.is-active) { border: 1px solid #ffffff47 }
+.fl-main .pr-kpi-card:where(:not([class*=" is-"])) { border-radius: var(--round); border-top: 3px solid #51468a; box-shadow: none }
+.pr-week-bar { border-bottom: 2px solid #c4bfdd; padding-bottom: 12px }
+.pr-day-strip { padding: 6px; border-radius: 15px; background: #e6e3f4 }
+.pr-day-pill { min-height: 48px }

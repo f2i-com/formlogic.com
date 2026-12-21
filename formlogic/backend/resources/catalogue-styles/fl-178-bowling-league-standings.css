@@ -1,0 +1,25 @@
+/* Bowling. Retro pins and a scorecard. */
+html {
+  --ink: #35253e;
+  --ink-accent: #70376d;
+  --paper: #fff;
+  --canvas: #f5f1f6;
+  --mast: #432846;
+  --heading: #fff;
+  --round: 9px;
+  --button: 9px;
+  --display: "Arial Narrow",system-ui,sans-serif;
+  --display-weight: 780;
+  --stamp: 50%;
+  --tab: 24px;
+  --tab-gap: 1px;
+  --active: var(--paper);
+  --active-text: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M98 10q10 0 5 16t4 30q2 14-18 7-5-10 2-24 3-9 0-19-3-10 7-10M129 6q10 0 5 16t4 30q2 14-18 7-5-10 2-24 3-9 0-19-3-10 7-10'/%3E%3Cpath fill='%23eeb746' d='M58 27a20 20 0 1 0 .1 0'/%3E%3Cpath fill='%2370376d' d='M50 35a3 3 0 1 0 .1 0M60 34a3 3 0 1 0 .1 0M55 43a3 3 0 1 0 .1 0'/%3E%3C/svg%3E");
+}
+.fl-brand-title { font-style: italic; font-weight: 820 }
+.fl-nav-btn:not(.is-active) { border: 1px solid #ffffff40 }
+.fl-main .bl-kpi:where(:not([class*=" is-"])) { border-radius: 14px 14px 4px 14px; border-color: transparent; box-shadow: 0 3px 0 #35253e13 }
+.bl-section { border-radius: 13px; box-shadow: 0 4px #41204715 }
+.bl-section-title { font-weight: 760 }
+.bl-dispute-strip { border-left: 5px solid #a05035 }

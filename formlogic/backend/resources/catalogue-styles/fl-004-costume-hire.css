@@ -1,0 +1,24 @@
+/* Costume wardrobe. Velvet tabs and a fitting rail. */
+html {
+  --ink: #38242d;
+  --ink-accent: #8e3756;
+  --paper: #fff;
+  --canvas: #f9f3f2;
+  --mast: #52263b;
+  --heading: #fff;
+  --round: 18px;
+  --button: 20px;
+  --display: Georgia, serif;
+  --display-weight: 560;
+  --stamp: 13px 13px 4px 13px;
+  --tab: 24px;
+  --active: var(--paper);
+  --active-text: var(--ink-accent);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23eebc84' opacity='.26' d='M11 5h170v66H11z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M10 15h172M59 14c0-12 12-12 12-2 0 6-7 5-7 12L24 43q-4 5 2 5h76q6 0 2-5L64 24'/%3E%3Cpath fill='%23eebc84' d='M138 6l4 11 12 4-12 4-4 11-4-11-11-4 11-4zM167 36l3 7 9 3-9 4-3 8-4-8-8-4 8-3z'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.036em }
+.fl-nav-btn:not(.is-active) { border: 1px solid #ffffff47 }
+.fl-main .ch-kpi:where(:not([class*=" is-"])) { border-radius: var(--round); border-top: 3px solid #8e3756; box-shadow: none }
+.ch-toolbar { background: #f4e4e6; padding: 10px; border-radius: 12px }
+.ch-card-list { gap: 14px }
+.ch-main-split .fl-card-header { border-bottom: 1px dashed #b78b9c; padding-bottom: 11px }

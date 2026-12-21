@@ -1,0 +1,61 @@
+/* Mobile dog wash routes */
+html[data-fl-app="fl-135-mobile-dog-wash-routes"] { --catalogue-accent: #006899; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f0f9fd; --fl-primary: #006899; --fl-primary-hover: #103c53; --fl-primary-soft: #ebf3f7; --fl-primary-border: #d9e0e3; }
+:is(body, .dw-app) { background-color: #f0f9fd; font-family: system-ui,"Segoe UI",sans-serif; }
+.dw-topbar { background: repeating-radial-gradient(ellipse 28% 210% at 72% 280%,transparent 0 12px,#ffffff13 13px 14px,transparent 15px 26px), #103c53; color: white; border-bottom: 4px solid #91e5ff; box-shadow: none; }
+.dw-topbar { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.dw-brand { min-width: 0; max-width: 100%; }
+.dw-topbar h1 { font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif; font-size: clamp(18px,1.68vw,22px); letter-spacing: -.035em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.dw-topbar .dw-sub { color: #cbf3ff; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.dw-brand { position: relative; padding-left: 56px; min-height: 42px; }
+.dw-brand::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23103c53%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%224%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%228%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2216%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22M9%2010a5%205%200%200%201%205%205v3.5a3.5%203.5%200%200%201-6.84%201.045q-.64-2.065-2.7-2.705A3.5%203.5%200%200%201%205.5%2010Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #91e5ff; border: 0; border-radius: 50%; box-shadow: 0 0 0 3px #ffffff15; }
+.dw-topbar button:not(:disabled):not(.dw-tab) { color: white; background-color: #006899; border-color: #ffffff70; }
+
+/* Navigation */
+.dw-tabs { height: auto; max-width: 100%; min-width: 0; background: transparent; border: none; box-shadow: none; }
+.dw-tabs { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.dw-tabs { padding: 9px clamp(10px,2.2vw,32px); background-color: #fff; border-bottom: 1px solid #d9e0e3; }
+.dw-tabs .dw-tab { border: 0; border-radius: 999px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: transparent; color: #113346; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.dw-tabs .dw-tab:hover { background: #ebf3f7; }
+.dw-tabs .dw-tab:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.dw-tab-active) { background: #006899; color: #fff; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.dw-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.dw-kpi-grid > .dw-kpi-card { min-width: 0; padding: 14px; border-radius: 20px; overflow-wrap: anywhere; box-shadow: none; }
+.dw-kpi-card .dw-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.dw-kpi-card .dw-kpi-value { font-size: clamp(17px,1.57vw,24px); font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: normal; }
+.dw-kpi-grid > .dw-kpi-card { border-color: transparent; box-shadow: 0 4px 12px #103c5312; padding-block: 17px; }
+
+/* Work surface */
+.dw-card { border-radius: 20px; border-color: #d9e0e3; box-shadow: 0 2px 6px #103c530c; min-width: 0; }
+.dw-card-head { border-color: #d9e0e3; align-items: center; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 15px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 15px; }
+body table thead th { background-color: #ebf3f7; color: #103c53; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .dw-workspace { grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 20px; align-items: start; }
+}
+.dw-stop-card { padding: 16px; box-shadow: 0 4px 12px #103c5310; border-radius: 20px; border-top-width: 3px; }
+.dw-stop-card:is(:focus-visible,:hover) { outline: 2px solid #006899; outline-offset: -2px; }
+.dw-stop-time-col { font: 700 13px/1.4 ui-monospace,Consolas,monospace; letter-spacing: .025em; font-variant-numeric: tabular-nums; }
+.dw-stop-addr { font: normal 700 17px/1.34 ui-rounded,"Trebuchet MS",system-ui,sans-serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.dw-break-card { border-block-width: 1px; border-inline-start: 2px dashed #6ba7c4; border-radius: 15px; padding: 13px 14px; box-shadow: 0 2px 5px #103c530c; }
+.dw-break-card:is(:focus-visible,:hover) { outline: 2px solid #006899; outline-offset: -2px; }
+
+@media (max-width: 960px) {
+  .dw-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .dw-topbar { height: auto; flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .dw-topbar { position: relative; top: auto; height: auto; }
+  .dw-topbar { gap: 10px; padding-inline: 12px; }
+  .dw-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .dw-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .dw-tabs .dw-tab { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .dw-tabs .dw-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .dw-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .dw-kpi-grid > .dw-kpi-card { padding: 10px; }
+  .dw-kpi-grid > .dw-kpi-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .dw-kpi-card .dw-kpi-value { font-size: 17px; }
+}

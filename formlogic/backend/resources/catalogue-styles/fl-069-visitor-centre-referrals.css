@@ -1,0 +1,60 @@
+/* Visitor centre referrals */
+html[data-fl-app="fl-069-visitor-centre-referrals"] { --catalogue-accent: #126a65; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f1f9f7; --fl-primary: #126a65; --fl-primary-hover: #124342; --fl-primary-soft: #edf3f3; --fl-primary-border: #d9e1e1; }
+:is(body, .vic-app) { background-color: #f1f9f7; font-family: system-ui,"Segoe UI",sans-serif; }
+.vic-header { background: linear-gradient(25deg,#ffffff0f 26%,transparent 26%),linear-gradient(-32deg,#ffffff0d 32%,transparent 32%), #124342; color: white; border-bottom: 4px solid #7fe6c7; box-shadow: none; }
+.vic-header { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.vic-brand { min-width: 0; max-width: 100%; }
+.vic-header .vic-brand-title { font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif; font-size: clamp(18px,1.68vw,22px); letter-spacing: -.035em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.vic-header .vic-brand-sub { color: #c3f3e5; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.vic-brand { position: relative; padding-left: 56px; min-height: 42px; }
+.vic-brand::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23124342%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M20%2010c0%204.993-5.539%2010.193-7.399%2011.799a1%201%200%200%201-1.202%200C9.539%2020.193%204%2014.993%204%2010a8%208%200%200%201%2016%200%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #7fe6c7; border: 0; border-radius: 50%; box-shadow: 0 0 0 3px #ffffff15; }
+.vic-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.vic-tabs { height: auto; max-width: 100%; min-width: 0; background: transparent; border: none; box-shadow: none; }
+.vic-tabs { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.vic-tabs { padding: 9px clamp(10px,2.2vw,32px); background-color: #fff; border-bottom: 1px solid #d9e1e1; }
+.vic-tabs .vic-tab-btn { border: 0; border-radius: 999px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: transparent; color: #12383a; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.vic-tabs .vic-tab-btn:hover { background: #edf3f3; }
+.vic-tabs .vic-tab-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.vic-tab-btn-active) { background: #126a65; color: #fff; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.vic-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.vic-kpi-grid > .vic-kpi { min-width: 0; padding: 14px; border-radius: 20px; overflow-wrap: anywhere; box-shadow: none; }
+.vic-kpi .vic-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.vic-kpi .vic-kpi-value { font-size: clamp(17px,1.57vw,24px); font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: normal; }
+.vic-kpi-grid > .vic-kpi { border-color: transparent; box-shadow: 0 4px 12px #12434212; padding-block: 17px; }
+
+/* Work surface */
+.vic-card { border-radius: 20px; border-color: #d9e1e1; box-shadow: 0 2px 6px #1243420c; min-width: 0; }
+.vic-card-header { border-color: #d9e1e1; align-items: center; }
+.vic-card-title { font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif; font-size: 17px; letter-spacing: -.035em; font-style: normal; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 15px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 15px; }
+body table thead th { background-color: #edf3f3; color: #124342; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .vic-desk-grid { grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 20px; align-items: start; }
+}
+.vic-listing-card { padding: 16px; box-shadow: 0 4px 12px #12434210; border-radius: 20px; border-top-width: 3px; }
+.vic-listing-card:is(:focus-visible,:hover) { outline: 2px solid #126a65; outline-offset: -2px; }
+.vic-filter-grid { padding: 13px; background-color: #edf3f3; border: 1px solid #d9e1e1; border-radius: 20px; }
+.vic-voucher-mini { border-block-width: 1px; border-inline-start: 2px dashed #76a9a6; border-radius: 15px; padding: 13px 14px; box-shadow: 0 2px 5px #1243420c; }
+
+@media (max-width: 960px) {
+  .vic-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .vic-header { height: auto; flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .vic-header { position: relative; top: auto; height: auto; }
+  .vic-header { gap: 10px; padding-inline: 12px; }
+  .vic-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .vic-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .vic-tabs .vic-tab-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .vic-tabs .vic-tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .vic-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .vic-kpi-grid > .vic-kpi { padding: 10px; }
+  .vic-kpi-grid > .vic-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .vic-kpi .vic-kpi-value { font-size: 17px; }
+}

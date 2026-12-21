@@ -1,0 +1,232 @@
+/* Optional branding for custom catalogue templates. Logo and palette are independent.
+   Variables are supplied by the host. Keep operational status colours on their own tokens. */
+@media screen {
+  html[data-fl-guest="custom"][data-fl-brand],
+  html[data-fl-guest="custom"][data-fl-brand] :is(body, #root, #root > *) {
+    --catalogue-accent: var(--brand-ink);
+    background-color: var(--brand-paper);
+  }
+
+  /* The agistment app wraps its masthead in one extra div. Avoid nested section headers. */
+  html[data-fl-guest="custom"][data-fl-brand] :is(#root > * > header, #root header:where(.ag-header)) {
+    background: var(--brand-ink);
+    color: white;
+    border-bottom-color: var(--brand-secondary);
+    box-shadow: inset 0 -2px var(--brand-secondary);
+  }
+  html[data-fl-guest="custom"][data-fl-brand] :is(#root > * > header, #root header:where(.ag-header)) :is(
+    h1, #app-title, .brand-name, .brand-sub, .brand-title,
+    [class$="-title"], [class$="-brand-sub"], [class$="-subtitle"],
+    [class$="-header-sub"], [class$="-brand-meta"], [class$="-eyebrow"],
+    [class$="-kicker"], .gr-muted, .cg-muted, .pk-brand-text p
+  ) {
+    color: white;
+    opacity: 1;
+  }
+  /* These two apps use their own properties directly in the title's inline style. */
+  html[data-fl-guest="custom"][data-fl-brand] .cg-topbar h1 {
+    --cg-slate: white;
+  }
+  html[data-fl-guest="custom"][data-fl-brand] .gr-topbar h1 {
+    --fl-primary: white;
+  }
+  html[data-fl-guest="custom"][data-fl-brand] :is(#root > * > header, #root header:where(.ag-header)) button:not(:disabled, [aria-pressed], [class*="danger"], [class*="success"], [id*="scope"], [id*="demo"]) {
+    background: white;
+    color: var(--brand-ink);
+    border-color: white;
+  }
+
+  /* Keep compact grids, calendars and notices legible. Only recolour neutral surfaces. */
+  html[data-fl-guest="custom"][data-fl-brand] #root :is(
+    .panel, .card, [class$="-card"], [class$="-panel"]
+  ):has(> :is(h2, .card-head, .card-header, [class$="-card-head"],
+    [class$="-card-header"], [class$="-panel-head"], [class$="-panel-header"])) {
+    border-top-color: var(--brand-ink);
+    box-shadow: 0 2px 8px rgb(15 23 42 / 6%), inset 0 2px var(--brand-ink);
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root table thead th {
+    color: var(--brand-ink);
+    background-color: var(--brand-soft);
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root :is(input, textarea, select) {
+    accent-color: var(--brand-ink);
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root :is(input, textarea, select):focus-visible {
+    border-color: var(--brand-ink);
+  }
+
+  /* Primary commands include several deliberately named colours in older app templates. */
+  html[data-fl-guest="custom"][data-fl-brand] #root button:is(
+    [class*="btn-primary"], [class*="btn-accent"], .primary, .is-primary,
+    .ph-btn-gold, .sc-btn-amber, .tc-btn-amber, .cp-btn-amber, .rm-btn-orange,
+    .sk-btn-amber, .fc-btn-amber, .cl-btn-coral, .th-btn-amber, .dl-btn-crimson,
+    .by-btn-flare, .st-btn-navy, .lp-btn-brass, .btn-teal, .btn-leaf, .btn-terracotta, #btn-export-timetable,
+    .wp-btn:not(.wp-btn-emerald, .wp-btn-rose, #btn-reset-demo),
+    #btn-toggle-block-mode
+  ):not(:disabled, [aria-disabled="true"]) {
+    background: var(--brand-primary);
+    color: var(--brand-on);
+    border-color: var(--brand-ink);
+    text-shadow: none;
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root button:is(
+    [class*="btn-primary"], [class*="btn-accent"], .primary, .is-primary,
+    .ph-btn-gold, .sc-btn-amber, .tc-btn-amber, .cp-btn-amber, .rm-btn-orange,
+    .sk-btn-amber, .fc-btn-amber, .cl-btn-coral, .th-btn-amber, .dl-btn-crimson,
+    .by-btn-flare, .st-btn-navy, .lp-btn-brass, .btn-teal, .btn-leaf, .btn-terracotta, #btn-export-timetable,
+    .wp-btn:not(.wp-btn-emerald, .wp-btn-rose, #btn-reset-demo),
+    #btn-toggle-block-mode
+  ):not(:disabled, [aria-disabled="true"]):hover,
+  html[data-fl-guest="custom"][data-fl-brand] :is(#root > * > header, #root header:where(.ag-header)) button:not(:disabled, [aria-pressed], [class*="danger"], [class*="success"], [id*="scope"], [id*="demo"]):hover {
+    background: var(--brand-ink);
+    color: white;
+    border-color: currentColor;
+    box-shadow: inset 0 -2px currentColor;
+    filter: none;
+  }
+
+  /* Tab surfaces work in both the desktop sidebars and the handheld strips. */
+  html[data-fl-guest="custom"][data-fl-brand] #root :is(
+    [class$="-nav"], [class*="-nav "], [class$="-nav-inner"], [class$="-nav-bar"],
+    [class*="-nav-bar "], [class$="-tabs"], [class*="-tabs "], [class$="-tabs-bar"],
+    [class$="-tabs-inner"], .nav-bar, .nav-pills, .tabs-row, .tabbar, .tabs, .tabs-bar, .tab-bar
+  ) {
+    color: var(--brand-ink);
+    background: var(--brand-soft);
+    border-color: var(--brand-paper);
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root :is(
+    [class$="-nav"], [class$="-tabs"], [class$="-nav-inner"],
+    [class$="-tabs-inner"], .tabs, .tabbar, .tabs-row, .tab-bar
+  )::before {
+    color: var(--brand-ink);
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root button:is(
+    [class$="-tab"], [class*="-tab "], [class*="-tab-btn"], [class*="-nav-btn"], .nav-btn, .tab-btn, .nav-pill
+  ):not(:disabled) {
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+    border-color: transparent;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root button:is(
+    [class$="-tab"], [class*="-tab "], [class*="-tab-btn"], [class*="-nav-btn"], .nav-btn, .tab-btn, .nav-pill
+  ):not(:disabled):hover {
+    background: var(--brand-ink);
+    color: white;
+    filter: none;
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root button:is(
+    [class$="-tab"], [class*="-tab "], [class*="-tab-btn"], [class*="-nav-btn"], .nav-btn, .tab-btn, .nav-pill
+  ):is(.active, .is-active, [class*="-tab-active"], [aria-selected="true"], [aria-current="page"]) {
+    background: var(--brand-secondary);
+    color: var(--brand-on-secondary);
+    border-color: transparent;
+    box-shadow: inset 0 -3px currentColor;
+    font-weight: 700;
+  }
+
+  html[data-fl-guest="custom"][data-fl-brand] #root button:is(
+    [class$="-tab"], [class*="-tab "], [class*="-tab-btn"], [class*="-nav-btn"], .nav-btn, .tab-btn, .nav-pill
+  ):is(.active, .is-active, [class*="-tab-active"], [aria-selected="true"], [aria-current="page"]):hover {
+    box-shadow: inset 0 -3px currentColor;
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root :is(button, a, input, textarea, select):focus-visible {
+    outline: 3px solid var(--brand-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px white, 0 0 0 6px white;
+  }
+  html[data-fl-guest="custom"][data-fl-brand] :is(#root > * > header, #root header:where(.ag-header)) :is(
+    .role-pill, .term-pill, .rv-role-pill, .it-role-pill, .br-badge.is-navy,
+    [class="op-pill"], [class="fp-scope-pill"], .fp-role-pill, .wr-role-pill
+  ) {
+    background: var(--brand-ink);
+    color: white;
+    border-color: currentColor;
+    opacity: 1;
+  }
+
+  /* Neutral counters are readable on any tab colour. Keep urgency separate. */
+  html[data-fl-guest="custom"][data-fl-brand] #root :is(
+    .env-role-pill, .nur-actor-pill, .fab-actor-pill, .wig-role-chip, .sol-code-pill,
+    .tab-count:not(.alert, .danger, .is-alert, .is-danger), [class$="-tab-count"], [class$="-tab-pill"], [class$="-nav-count"],
+    [class$="-nav-pill"], [class$="-tab-badge"]
+  ) {
+    background: white;
+    color: var(--brand-ink);
+    border-color: currentColor;
+    opacity: 1;
+  }
+  html[data-fl-guest="custom"][data-fl-brand] #root :is(.cm-demo-pill, .rm-nav-pill.is-alert) {
+    background: #fff1cb;
+    color: #744000;
+  }
+
+  /* Both templates already use --brand-soft for status backgrounds. Preserve the
+     original template values on those statuses even when the brand wash changes. */
+  html[data-fl-guest="custom"][data-fl-brand][data-fl-app="fl-014-pest-control-visits"] :is(.toast.success, .badge-emerald) {
+    --brand-soft: #f0fdf4;
+  }
+  html[data-fl-guest="custom"][data-fl-brand][data-fl-app="fl-217-data-import-reconciliation"] .badge-brand {
+    --brand-soft: #e0f2fe;
+  }
+
+  /* Real mark elements can contain text or inline decorative SVG. */
+  html[data-fl-guest="custom"][data-fl-logo] #root header :is(
+    .brand-mark, .brand-icon, .brand-badge, [class$="-brand-mark"], [class$="-brand-icon"],
+    [class$="-brand-badge"], .ck-logo, .cpk-logo, .rm-logo, .ar-logo, .op-logo, .vk-logo,
+    .hall-crest, .pg-crest, .cl-mark, .cn-mark, .desk-mark, .er-mark, .gov-mark, .st-mark, .swm-mark
+  ) {
+    background: white var(--brand-logo) center / contain no-repeat content-box;
+    background-clip: border-box;
+    padding: 3px;
+    box-sizing: border-box;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgb(15 23 42 / 12%);
+    font-size: 0;
+    color: transparent;
+    text-shadow: none;
+  }
+  html[data-fl-guest="custom"][data-fl-logo] #root header :is(
+    .brand-mark, .brand-icon, .brand-badge, [class$="-brand-mark"], [class$="-brand-icon"],
+    [class$="-brand-badge"], .ck-logo, .cpk-logo, .rm-logo, .ar-logo, .op-logo, .vk-logo,
+    .hall-crest, .pg-crest, .cl-mark, .cn-mark, .desk-mark, .er-mark, .gov-mark, .st-mark, .swm-mark
+  ) > * {
+    visibility: hidden;
+  }
+
+  /* Other templates draw their insignia in a pseudo-element. Leave content unspecified
+     so titles that already have a separate mark never generate an additional one. */
+  html[data-fl-guest="custom"][data-fl-logo] #root header :is(
+    h1, .brand-title, .brand-block, [class$="-brand"], [class$="-brand-title"],
+    .fl-title, .wd-title, .wr-header-title
+  )::before,
+  html[data-fl-guest="custom"][data-fl-logo] #root :is(
+    .mk-header, .florist-header, .fr-header, .layby-header, .pl-header, .wh-header,
+    .ag-header, .ap-header, .qr-header, .st-topbar-inner, .tr-topbar-inner
+  ) > div:first-child::before {
+    background: white var(--brand-logo) center / contain no-repeat content-box;
+    background-clip: border-box;
+    box-sizing: border-box;
+    padding: 3px;
+    inline-size: 42px;
+    block-size: 42px;
+    border-radius: 8px;
+    border: 0;
+    box-shadow: 0 0 0 1px rgb(15 23 42 / 12%);
+    color: transparent;
+    text-shadow: none;
+    font-size: 0;
+  }
+  html[data-fl-guest="custom"][data-fl-logo] #root header :is(
+    h1, .brand-title, [class$="-brand-title"], .fl-title, .wd-title, .wr-header-title
+  )::before {
+    margin-inline-end: 10px;
+    vertical-align: middle;
+  }
+}

@@ -1,0 +1,124 @@
+/* Screen design tokens shared by reviewed .fl-shell apps. Each template
+   supplies its own masthead, illustration, type, materials and work area. */
+html[data-fl-guest="standard"] {
+  --fl-primary: var(--ink-accent, var(--catalogue-accent));
+  --fl-surface-subtle: color-mix(in srgb, var(--canvas) 72%, white);
+  --fl-text: var(--ink);
+  --fl-text-muted: color-mix(in srgb, var(--ink) 76%, #6e747f);
+  --fl-border: color-mix(in srgb, var(--ink) 14%, var(--paper));
+  --fl-border-strong: color-mix(in srgb, var(--ink) 46%, var(--paper));
+  --fl-surface: var(--paper);
+  --fl-bg: var(--canvas);
+  --fl-radius-md: var(--round);
+  --fl-radius-sm: var(--button, 9px);
+  --fl-shadow-sm: 0 2px 3px #15213106, 0 6px 18px #15213108;
+}
+.fl-shell {
+  background: var(--desk, var(--canvas));
+  color: var(--ink);
+}
+.fl-topbar {
+  background: var(--mast, var(--paper));
+  border-bottom: 1px solid color-mix(in srgb, var(--heading, var(--ink)) 17%, transparent);
+  padding-block: var(--mast-pad, 12px 10px);
+  gap: 9px 16px;
+}
+.fl-brand { flex: 1 1 min(480px,100%); gap: 14px }
+.fl-brand > div { min-width: 0 }
+.fl-brand-title {
+  color: var(--heading, var(--ink));
+  font: var(--display-weight, 700) clamp(1.25rem, 2vw, 1.75rem)/1.14 var(--display, var(--fl-font-sans));
+  letter-spacing: var(--tracking, -.03em);
+}
+.fl-brand-sub {
+  color: var(--heading, var(--ink));
+  opacity: .86;
+  font-size: .82rem;
+  line-height: 1.42;
+  margin-top: 5px;
+}
+.fl-brand::before {
+  border-radius: var(--stamp, var(--round));
+  background: var(--catalogue-icon) center/25px no-repeat, var(--ink-accent);
+  box-shadow: 0 0 0 1px #ffffff30, inset 0 1px #ffffff21;
+}
+.fl-brand::after {
+  content: "";
+  flex: 0 1 var(--art-size, 205px);
+  height: var(--art-height, 70px);
+  background: var(--art) center / contain no-repeat;
+  margin-inline: auto 0;
+  pointer-events: none;
+}
+.fl-nav {
+  padding: var(--tab-gap, 5px);
+  margin: 0;
+  background: var(--tab-tray, transparent);
+  border-radius: var(--tray-radius, var(--round));
+  gap: var(--nav-gap, 4px);
+}
+.fl-nav-btn {
+  color: var(--nav-ink, var(--heading, var(--ink)));
+  border-radius: var(--tab, var(--button, 9px));
+  font-size: .875rem;
+  min-height: 39px;
+}
+.fl-nav-btn:hover { color: var(--ink); background-color: var(--canvas) }
+.fl-nav-btn:is([aria-current=page],.is-active) {
+  background: var(--active, var(--ink-accent));
+  color: var(--active-text, white);
+  border-color: transparent;
+}
+.fl-nav-btn:is([aria-current=page],.is-active) .fl-badge {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: transparent;
+}
+.fl-nav-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
+.fl-topbar-actions .fl-btn:not(.fl-btn-primary,.fl-btn-danger) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--fl-border);
+}
+.fl-shell :is(.fl-demo-banner, .id-demo-strip, .ob-demo-strip) {
+  background: var(--fl-surface-subtle);
+  border-color: var(--fl-border);
+  color: var(--fl-text-muted);
+  font-size: .805rem;
+  padding-block: 7px;
+}
+.fl-demo-banner strong { color: var(--ink-accent) }
+.fl-main { padding-top: var(--main-gap, 18px) }
+.fl-card-title { font-family: var(--display, var(--fl-font-sans)) }
+.fl-btn-primary { color: white; background-color: var(--ink-accent) }
+.fl-btn-primary:hover:not(:disabled) { background-color: var(--fl-primary-hover) }
+.fl-main :where([class$="-kpi-label"],.kpi-label) { line-height: 1.35 }
+.fl-main :where(.kpi-card,[class$="-kpi"],[class*="-kpi "],[class$="-kpi-card"],[class*="-kpi-card "]) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 960px) {
+  .fl-topbar { position: relative }
+  .fl-brand { flex-basis: min(390px, 100%) }
+  .fl-brand::after { display: none }
+  .fl-brand-title { font-size: clamp(1.12rem, 3vw, 1.4rem) }
+  .fl-brand::before { background-size: 21px, auto }
+  .fl-nav { flex-wrap: nowrap; align-items: stretch; padding: 4px }
+}
+@media (max-width: 600px) {
+  .fl-topbar { padding-block: 12px 7px }
+  .fl-brand { gap: 10px; flex-basis: 100% }
+  .fl-brand-sub { font-size: .775rem; margin-top: 3px }
+  .fl-topbar .fl-topbar-actions { gap: 6px; margin: 0 }
+  .fl-shell :is(.fl-demo-banner,.id-demo-strip,.ob-demo-strip) { font-size: .775rem; gap: 6px }
+  .fl-main { padding-top: 13px }
+  .fl-nav-btn { min-height: 41px; padding-inline: 11px }
+}
+@media (max-height: 700px) {
+  .fl-topbar { position: relative }
+  .fl-brand::after { height: 48px }
+}
+@media (forced-colors: active) {
+  .fl-brand::after { display: none }
+  .fl-nav-btn:is([aria-current=page],.is-active) { border-color: Highlight }
+}

@@ -52,6 +52,15 @@ describe('AppTile', () => {
     expect(tile().dataset.appIcon).toBe('logo');
   });
 
+  it('uses the resized catalogue logo and restores the previous one on reset', async () => {
+    const logo = 'data:image/png;base64,iVBORw0KGgoAAA==';
+    const original = 'https://example.invalid/old.png';
+    await show(app({ logoUrl: original, settings: { softnApp: true, softnBrand: { logo } } as App['settings'] }));
+    expect(img()?.getAttribute('src')).toBe(logo);
+    await show(app({ logoUrl: original, settings: { softnApp: true } as App['settings'] }));
+    expect(img()?.getAttribute('src')).toBe(original);
+  });
+
   it('shows the initial for an app with neither', async () => {
     await show(app());
     expect(img()).toBeNull();

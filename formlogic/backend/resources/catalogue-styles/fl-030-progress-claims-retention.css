@@ -1,0 +1,24 @@
+/* Progress claims. Ruled contract and currency ledger. */
+html {
+  --ink: #1c3540;
+  --ink-accent: #185772;
+  --paper: #fff;
+  --canvas: #f6f7f7;
+  --mast: #ffffff;
+  --heading: #1c3540;
+  --round: 4px;
+  --button: 4px;
+  --display: Georgia, serif;
+  --display-weight: 560;
+  --stamp: 4px;
+  --tab-gap: 5px 0 0;
+  --tab: 4px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%231a647e' opacity='.26' d='M18 12h156v51H18z'/%3E%3Cpath fill='none' stroke='%231c3540' stroke-width='2' d='M18 12h156v51H18zM19 25h153M67 12v50m49-49v49M29 36h23m-23 10h18m35-10h22m-22 10h22m21-10h32m-32 10h32m-32 8h32'/%3E%3C/svg%3E");
+}
+.fl-nav { border-radius: 0; border-top: 1px solid currentColor; color: var(--heading) }
+.fl-table { font-variant-numeric: lining-nums tabular-nums }
+.fl-main .fl-kpi-card:where(:not([class*=" is-"])) { border-radius: 0; border: 0; border-block: 1px solid #1c354046; box-shadow: none }
+.fl-meta-strip { border-block: 1px solid #c8d3d8; padding-block: 11px }
+.fl-panel { border-radius: 4px }
+.fl-num { font: 600 .92rem var(--fl-font-mono) }
+.fl-hint.fl-num { font: 500 .8rem var(--fl-font-sans); white-space: normal; overflow-wrap: anywhere }

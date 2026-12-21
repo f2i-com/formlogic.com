@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { DynamicIcon } from '../ui/DynamicIcon';
 import { cn } from '../../lib/utils';
 import { appIconUrl } from '../../lib/appLook';
+import { isLogoPng } from './brandLogo';
 import type { App } from '../../types/app';
 
 const isHexColor = (v: string | null | undefined): v is string => !!v && /^#[0-9a-fA-F]{3,8}$/.test(v);
@@ -15,13 +16,16 @@ const isHexColor = (v: string | null | undefined): v is string => !!v && /^#[0-9
  * transparency); a logo, which may be any picture, fills the tile.
  */
 export function AppTile({ app, size = 'md', className }: { app: App; size?: 'sm' | 'md' | 'lg'; className?: string }) {
-  const own = app.logoUrl ? null : appIconUrl(app);
-  const picture = app.logoUrl || own;
+  // A new catalogue logo can be removed without destroying a previous logo or icon.
+  const brand = app.settings?.softnApp ? app.settings.softnBrand : undefined;
+  const logo = isLogoPng(brand?.logo) ? brand.logo : app.logoUrl;
+  const own = logo ? null : appIconUrl(app);
+  const picture = logo || own;
   // A picture that failed is remembered by its address: a new icon gets its own try.
   const [failed, setFailed] = useState<string | null>(null);
   const showPicture = Boolean(picture) && failed !== picture;
   const icon = app.settings?.icon;
-  const accent = app.theme?.primaryColor;
+  const accent = brand?.primary ?? app.theme?.primaryColor;
   const accented = !showPicture && isHexColor(accent);
   const monogram = (app.name?.trim().charAt(0) || '?').toUpperCase();
   const box = size === 'sm' ? 'w-9 h-9 rounded-lg' : size === 'lg' ? 'w-14 h-14 rounded-2xl' : 'w-10 h-10 rounded-xl';

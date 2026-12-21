@@ -1,0 +1,60 @@
+/* fl-226-research-interview-management */
+@media screen {
+  html[data-fl-app="fl-226-research-interview-management"] :is(body,#root,.app-shell) { background-color:#f5f4ed; color-scheme:light }
+  html[data-fl-app="fl-226-research-interview-management"] .app-shell { --catalogue-accent:#156459; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-226-research-interview-management"] .topbar { background:radial-gradient(ellipse 6px 8px at center,#173b380b 80%,transparent 90%) 0 0/35px 31px,#fff; border:0; border-bottom:1px solid #173b3827; color:#173b38; box-shadow:0 4px 12px #173b380b; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-226-research-interview-management"] .topbar .brand-title { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#173b38 }
+  html[data-fl-app="fl-226-research-interview-management"] .topbar .brand-sub { font-size:12px; line-height:1.45; color:#173b38; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-226-research-interview-management"] .topbar .brand-mark { border-radius:50%; background-color:#156459; color:#fff; box-shadow:0 0 0 3px #173b3824; flex-shrink:0 }
+  html[data-fl-app="fl-226-research-interview-management"] .nav-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #173b3820; border-radius:9px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-226-research-interview-management"] .nav-tabs .nav-tab { background:transparent; border:0; border-radius:0; color:#173b38; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-226-research-interview-management"] .nav-tabs .nav-tab:hover { background:#15645912; color:#173b38 }
+  html[data-fl-app="fl-226-research-interview-management"] .nav-tabs .nav-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { box-shadow:inset 0 -3px 0 #156459; background:#f5f4ed; color:#156459 }
+  html[data-fl-app="fl-226-research-interview-management"] .nav-tabs .nav-tab .nav-count { background:#f5f4ed; color:#173b38; border:1px solid #173b3828; min-width:1.45em }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-card { min-width:0; border-radius:9px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-value { font-family:Georgia,serif; font-weight:600; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#173b38; overflow-wrap:anywhere }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-card { border-radius:24px; border-color:#173b3813; box-shadow:0 5px 9px #173b3809 }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-value { font-weight:720 }
+  html[data-fl-app="fl-226-research-interview-management"] .card { border-radius:9px; border-color:#173b3824; box-shadow:0 2px 3px #173b3805,0 8px 22px #173b3806; min-width:0 }
+  html[data-fl-app="fl-226-research-interview-management"] .card-title { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:18px; line-height:1.35; color:#173b38; overflow-wrap:anywhere }
+  html[data-fl-app="fl-226-research-interview-management"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-226-research-interview-management"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#156459; border-color:#156459; color:#fff; border-radius:0; font-weight:650 }
+  html[data-fl-app="fl-226-research-interview-management"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#173b38; border-color:#173b38 }
+  html[data-fl-app="fl-226-research-interview-management"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:9px; max-width:100% }
+  html[data-fl-app="fl-226-research-interview-management"] .session-card { min-width:0; border-radius:0 12px 12px 0; border-inline-start-width:4px; box-shadow:0 2px 4px #173b3809; padding:12px 14px }
+  html[data-fl-app="fl-226-research-interview-management"] .toolbar { min-width:0; padding:12px; background:#1564590c; border:1px solid #173b3822; border-radius:9px; gap:10px }
+  html[data-fl-app="fl-226-research-interview-management"] .data-table th { font-size:11px; text-transform:uppercase; letter-spacing:.06em; line-height:1.5 }
+  html[data-fl-app="fl-226-research-interview-management"] .schedule-cards-grid { gap:14px }
+  html[data-fl-app="fl-226-research-interview-management"] .session-card { line-height:1.55 }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-226-research-interview-management"] .topbar { padding-block:22px }
+  html[data-fl-app="fl-226-research-interview-management"] .nav-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-226-research-interview-management"] .nav-tabs .nav-tab { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-226-research-interview-management"] .topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-226-research-interview-management"] .nav-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-226-research-interview-management"] .nav-tabs .nav-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-card { padding:12px }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-226-research-interview-management"] .topbar { padding:12px }
+  html[data-fl-app="fl-226-research-interview-management"] .topbar > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-226-research-interview-management"] .topbar .brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-226-research-interview-management"] .kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-226-research-interview-management"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-226-research-interview-management"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-226-research-interview-management"] .card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-226-research-interview-management"] .card-title { font-size:16px }
+  html[data-fl-app="fl-226-research-interview-management"] .session-card { padding:11px }
+}

@@ -1,0 +1,31 @@
+/* Podcast production. Recording lamp and a rundown rail. */
+html {
+  --ink: #302538;
+  --ink-accent: #813a58;
+  --paper: #fff;
+  --canvas: #f7f3f7;
+  --mast: #382039;
+  --heading: #fff;
+  --round: 12px;
+  --button: 9px;
+  --display: system-ui, sans-serif;
+  --display-weight: 690;
+  --stamp: 12px;
+  --tab: 8px;
+  --tab-gap: 4px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fb986c' d='M85 16a11 11 0 1 1 22 0v18a11 11 0 1 1-22 0z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M76 29v6a20 20 0 0 0 40 0v-6m-20 27v11m-15 0h30M20 33v8m9-17v27m9-35v43m9-33v21m9-17v14m80-12v10m9-15v22m9-31v40m9-34v26m9-20v14'/%3E%3C/svg%3E");
+}
+@media (min-width: 1280px) and (min-height: 725px) {
+  .fl-shell { padding-left: 232px }
+  .fl-topbar { position: fixed; inset: 0 auto 0 0; width: 232px; display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; overflow-y: auto; padding: 23px 13px; gap: 16px }
+  .fl-brand { flex: none; flex-direction: column; align-items: start; padding: 0 8px }
+  .fl-brand-title { font-size: 1.32rem }
+  .fl-brand::after { width: 100%; flex: none }
+  .fl-nav { flex: none; order: 0; flex-direction: column; align-items: stretch }
+  .fl-nav-btn { text-align: left }
+  .fl-topbar-actions { margin-top: auto }
+}
+.fl-main .kpi-card:where(:not([class*=" is-"])) { border-radius: 5px; border-inline-start: 4px solid #813a58; box-shadow: none }
+.ep-card { border-radius: 12px; border-inline-start: 4px solid #9c5575 }
+.rundown-row { border-bottom: 1px dashed #bcb0c4; padding-block: 13px }
+.ep-title { font-size: 1rem }

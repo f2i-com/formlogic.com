@@ -1,0 +1,101 @@
+/* Per-app colour overrides. Do not repurpose warning, completion or error colours. */
+html[data-fl-brand][data-fl-guest="standard"] {
+  --ink-accent: var(--brand-ink);
+  --heading: var(--brand-on);
+  --nav-ink: var(--brand-on);
+  --canvas: var(--brand-paper);
+  --desk: var(--brand-paper);
+  --active: var(--brand-secondary);
+  --active-text: var(--brand-on-secondary);
+  --tab-tray: transparent;
+  --fl-primary: var(--brand-ink);
+  --fl-primary-hover: color-mix(in srgb, var(--brand-ink), black 20%);
+  --fl-primary-border: color-mix(in srgb, var(--brand-ink) 33%, white);
+  --fl-primary-soft: var(--brand-soft);
+  --fl-surface-subtle: var(--brand-paper);
+}
+html[data-fl-brand] .fl-shell .fl-topbar {
+  background: var(--brand-primary);
+  color: var(--brand-on);
+  border-color: var(--brand-secondary);
+  border-image: none;
+}
+html[data-fl-brand] .fl-brand :is(.fl-brand-title,.fl-brand-sub) { color: var(--brand-on); opacity: 1 }
+html[data-fl-brand] .fl-brand::after {
+  /* Preserve the contrast of the line work on the original illustration. */
+  background-color: var(--mast);
+  border-radius: var(--round);
+  background-origin: content-box;
+  padding: 2px 5px;
+}
+html[data-fl-brand] .fl-nav { border-color: currentColor; background: transparent; box-shadow: none }
+html[data-fl-brand] .fl-nav .fl-nav-btn { color: var(--brand-on); background: transparent }
+html[data-fl-brand] .fl-nav .fl-nav-btn:hover { background: var(--brand-soft); color: var(--brand-ink) }
+html[data-fl-brand] .fl-nav .fl-nav-btn:is([aria-current=page],.is-active) {
+  background: var(--brand-secondary);
+  color: var(--brand-on-secondary);
+  border-color: currentColor;
+  box-shadow: inset 0 -3px currentColor;
+}
+html[data-fl-brand] .fl-nav .fl-nav-btn .fl-badge { color: var(--brand-ink); background: white }
+html[data-fl-brand] .fl-shell .fl-btn-primary,
+html[data-fl-brand] .fl-main button[class*="-btn"].is-primary,
+html[data-fl-brand] .fl-main button[class*="-btn-primary"],
+html[data-fl-brand] .fl-main .btn-primary {
+  background: var(--brand-primary);
+  color: var(--brand-on);
+  border-color: var(--brand-ink);
+}
+html[data-fl-brand] .fl-shell .fl-btn-primary:hover:enabled { box-shadow: inset 0 0 0 2px currentColor }
+html[data-fl-brand] .fl-shell :is(.fl-card-title,.fl-panel-title,.id-room-title,.id-followup-title) { color: var(--brand-ink) }
+html[data-fl-brand] .fl-shell :is(.id-room-head,.id-followup-banner,.lawn-toolbar,.pr-day-strip,.fl-table th) {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  border-color: var(--brand-ink);
+}
+html[data-fl-brand] .fl-shell :is(.id-progress-fill, .fl-progress-fill) { background: var(--brand-ink) }
+html[data-fl-logo] .fl-topbar .fl-brand::before {
+  background: white var(--brand-logo) center / contain no-repeat;
+  border-radius: 10px;
+  transform: none;
+  border: 0;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px #151d2e19;
+}
+
+/* Preserve the local apps' hand-drawn headers unless a replacement is set. */
+html[data-fl-logo] :is(.walking header h1 .dog,.food header > .row:first-child > svg:first-child) { display: none }
+html[data-fl-logo] :is(.walking header h1,.food header > .row:first-child)::before {
+  content: "";
+  width: 48px;
+  height: 48px;
+  flex: none;
+  background: white var(--brand-logo) center / contain no-repeat;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #151d2e19;
+}
+html[data-fl-brand] :is(.walking,.food) {
+  --forest: var(--brand-ink);
+  --pine: var(--brand-ink);
+  --mint: var(--brand-soft);
+  --ink: var(--brand-ink);
+  --dim: #465365;
+  --muted: #465365;
+  background: linear-gradient(var(--brand-soft),var(--brand-paper) 350px);
+}
+html[data-fl-brand] :is(.food,.walking) :is(h1,h2,h3,.summary h2) { color: var(--brand-ink) }
+html[data-fl-brand] .food header::before {
+  background: repeating-linear-gradient(90deg,var(--brand-primary) 0 21px,var(--brand-secondary) 21px 42px);
+}
+html[data-fl-brand] :is(.food header nav .current,.food .filters .active,.walking .week button[aria-pressed="true"],
+.walking .week button[aria-current="date"],.food button.primary,.walking button.primary) {
+  background: var(--brand-primary);
+  color: var(--brand-on);
+  border-color: var(--brand-ink);
+}
+html[data-fl-brand] :is(.walking .walk.confirmed,.walking .panel,.food header) { border-color: var(--brand-ink) }
+html[data-fl-brand] .walking button.mint { background: var(--brand-secondary); color: var(--brand-on-secondary) }
+html[data-fl-brand] .food header nav button:not(.current) { color: var(--brand-ink) }
+html[data-fl-brand] :is(.walking,.food) button.primary:hover:enabled { box-shadow: inset 0 0 0 2px currentColor }

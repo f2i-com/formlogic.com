@@ -1,0 +1,65 @@
+/* fl-195-conference-programme */
+@media screen {
+  html[data-fl-app="fl-195-conference-programme"] :is(body,#root,.app-shell) { background-color:#f1f3fc; color-scheme:light }
+  html[data-fl-app="fl-195-conference-programme"] .app-shell { --catalogue-accent:#373ea5; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-195-conference-programme"] .pg-header { background:repeating-radial-gradient(ellipse 79px 110px at 61% 115%,transparent 0 12px,#ffffff10 12px 16px,transparent 16px 24px),#191c41; border:0; border-bottom:1px solid #191c4127; color:#fff; box-shadow:0 4px 12px #191c410b; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-195-conference-programme"] .pg-header h1 { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-195-conference-programme"] .pg-header .pg-brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-195-conference-programme"] .pg-header .pg-crest { border-radius:15px; background-color:#373ea5; color:#fff; box-shadow:0 0 0 3px #fff24; flex-shrink:0 }
+  html[data-fl-app="fl-195-conference-programme"] .pg-nav-inner { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #191c4120; border-radius:17px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-195-conference-programme"] .pg-nav-inner .pg-tab { background:transparent; border:0; border-radius:0; color:#191c41; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-195-conference-programme"] .pg-nav-inner .pg-tab:hover { background:#373ea512; color:#191c41 }
+  html[data-fl-app="fl-195-conference-programme"] .pg-nav-inner .pg-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { box-shadow:inset 0 -3px 0 #373ea5; background:#f1f3fc; color:#373ea5 }
+  html[data-fl-app="fl-195-conference-programme"] .pg-nav-inner .pg-tab .pg-tab-count { background:#f1f3fc; color:#191c41; border:1px solid #191c4128; min-width:1.45em }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-card { min-width:0; border-radius:17px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-value { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#191c41; overflow-wrap:anywhere }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-grid { padding:6px; gap:4px; background:#191c41; border-radius:17px }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-card { border-radius:4px; border:0 }
+  html[data-fl-app="fl-195-conference-programme"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-195-conference-programme"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#373ea5; border-color:#373ea5; color:#fff; border-radius:0; font-weight:650 }
+  html[data-fl-app="fl-195-conference-programme"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#191c41; border-color:#191c41 }
+  html[data-fl-app="fl-195-conference-programme"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-195-conference-programme"] .toolbar { min-width:0; padding:12px; background:#373ea50c; border:1px solid #191c4122; border-radius:17px; gap:10px }
+  html[data-fl-app="fl-195-conference-programme"] .empty-state { min-width:0; border-radius:17px; border:1px dashed #373ea588; padding:clamp(22px,5vw,75px) 16px; background:linear-gradient(120deg,#fff,#f1f3fc); text-align:center }
+  html[data-fl-app="fl-195-conference-programme"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-195-conference-programme"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-195-conference-programme"] .empty-state { font-size:16px; line-height:1.5 }
+  html[data-fl-app="fl-195-conference-programme"] .toolbar-filters { gap:14px }
+  html[data-fl-app="fl-195-conference-programme"] .toolbar-actions { gap:10px }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-195-conference-programme"] .pg-header { padding-block:17px }
+  html[data-fl-app="fl-195-conference-programme"] .pg-nav-inner { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-195-conference-programme"] .pg-nav-inner .pg-tab { padding:9px 14px }
+}
+@media screen and (min-width: 1250px) {
+  html[data-fl-app="fl-195-conference-programme"] .pg-main:has(> .kpi-grid) { display:grid; grid-template-columns:189px minmax(0,1fr); align-items:start; align-content:start; column-gap:18px }
+  html[data-fl-app="fl-195-conference-programme"] .pg-main:has(> .kpi-grid) > * { grid-column:2; min-width:0 }
+  html[data-fl-app="fl-195-conference-programme"] .pg-main:has(> .kpi-grid) > .kpi-grid { grid-column:1; grid-row:1/span 6; grid-template-columns:minmax(0,1fr); align-self:start; gap:8px; margin-top:0 }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-195-conference-programme"] .pg-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-195-conference-programme"] .pg-header { display:block }
+  html[data-fl-app="fl-195-conference-programme"] .pg-header .pg-header-inner { padding:0; min-width:0; flex-wrap:wrap; gap:10px; max-width:100% }
+  html[data-fl-app="fl-195-conference-programme"] .pg-nav-inner { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-195-conference-programme"] .pg-nav-inner .pg-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-card { padding:12px }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-195-conference-programme"] .pg-header { padding:12px }
+  html[data-fl-app="fl-195-conference-programme"] .pg-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-195-conference-programme"] .pg-header h1 { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-195-conference-programme"] .kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-195-conference-programme"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-195-conference-programme"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-195-conference-programme"] .toolbar { padding:11px }
+}

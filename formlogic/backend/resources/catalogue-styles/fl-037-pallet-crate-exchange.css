@@ -1,0 +1,66 @@
+/* Pallet crate exchange */
+html[data-fl-app="fl-037-pallet-crate-exchange"] { --catalogue-accent: #136459; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #eef6f4; --fl-primary: #136459; --fl-primary-hover: #0f423e; --fl-primary-soft: #edf3f2; --fl-primary-border: #d9e1e0; }
+:is(body, .px-shell) { background-color: #eef6f4; font-family: system-ui,"Segoe UI",sans-serif; }
+.px-topbar { background: linear-gradient(135deg,#ffffff09 25%,transparent 25%) 0 0/51px 51px,linear-gradient(315deg,#ffffff09 25%,transparent 25%) 0 0/51px 51px, #0f423e; color: white; border-bottom: 4px solid #a8e9d6; box-shadow: none; }
+.px-topbar { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.px-brand { min-width: 0; max-width: 100%; }
+.px-topbar .px-brand-title { font-family: ui-monospace,Consolas,"Liberation Mono",monospace; font-size: clamp(18px,1.68vw,19px); letter-spacing: -.045em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.px-topbar .px-brand-sub { color: #d6f5ec; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+html[data-fl-app] .px-topbar .px-brand-mark { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230f423e%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M12%2022v-9%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M15.17%202.21a1.67%201.67%200%200%201%201.63%200L21%204.57a1.93%201.93%200%200%201%200%203.36L8.82%2014.79a1.66%201.66%200%200%201-1.64%200L3%2012.43a1.93%201.93%200%200%201%200-3.36z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M20%2013v3.87a2.06%202.06%200%200%201-1.11%201.83l-6%203.08a1.93%201.93%200%200%201-1.78%200l-6-3.08A2.06%202.06%200%200%201%204%2016.87V13%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M21%2012.43a1.93%201.93%200%200%200%200-3.36L8.83%202.2a1.64%201.64%200%200%200-1.63%200L3%204.57a1.93%201.93%200%200%200%200%203.36l12.18%206.86a1.64%201.64%200%200%200%201.63%200z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #a8e9d6; border: 0; border-radius: 4px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
+.px-topbar .px-brand-mark > svg { visibility: hidden; }
+.px-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.px-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.px-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; height: auto; }
+.px-nav { order: 3; flex: 1 0 100%; width: 100%; height: auto; justify-content: flex-start; padding-top: 10px; border-top: 1px solid #ffffff30; }
+.px-nav .px-nav-btn { border: 0; border-radius: 5px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.px-nav .px-nav-btn:hover { background: #ffffff22; }
+.px-nav .px-nav-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.px-nav-btn-active) { background: #a8e9d6; color: #0f423e; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.px-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.px-kpi-grid > .px-kpi { min-width: 0; padding: 14px; border-radius: 5px; overflow-wrap: anywhere; box-shadow: none; }
+.px-kpi .px-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.px-kpi .px-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: ui-monospace,Consolas,"Liberation Mono",monospace; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: normal; }
+.px-kpi-grid { gap: 0; background: white; border-radius: 5px; border: 1px solid #d9e1e0; }
+.px-kpi-grid > .px-kpi { border-radius: 0; border-width: 0 0 0 1px; border-left-color: #d9e1e0; box-shadow: inset 0 -1px #d9e1e0; }
+.px-kpi-grid > .px-kpi { border-left-style: dashed; border-left-width: 2px; padding-block: 11px; }
+
+/* Work surface */
+.px-card { border-radius: 5px; border-color: #d9e1e0; box-shadow: 0 2px 6px #0f423e0c; min-width: 0; }
+.px-card-head { border-color: #d9e1e0; align-items: center; }
+.px-card-title { font-family: ui-monospace,Consolas,"Liberation Mono",monospace; font-size: 15px; letter-spacing: -.045em; font-style: normal; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
+body table thead th { background-color: #edf3f2; color: #0f423e; font-weight: 700; }
+.px-statement-bar { border-inline-start: 5px solid #136459; border-radius: 5px; padding-inline-start: 14px; }
+.px-bal-card { border-block-width: 1px; border-inline-start: 2px dashed #76a59f; border-radius: 5px; padding: 13px 14px; box-shadow: 0 2px 5px #0f423e0c; }
+.px-bal-card:is(:focus-visible,:hover) { outline: 2px solid #136459; outline-offset: -2px; }
+.px-bal-code { font: 700 13px/1.4 ui-monospace,Consolas,monospace; letter-spacing: .025em; font-variant-numeric: tabular-nums; }
+.px-bal-qty { font-family: ui-monospace,Consolas,"Liberation Mono",monospace; font-size: clamp(16px,1.5vw,22px); line-height: 1.25; letter-spacing: -.02em; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.px-exchange-line-grid { gap: 14px; }
+
+@media (max-width: 600px) {
+  .px-brand { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 10px; }
+  .px-brand > :not(.px-brand-mark) { min-width: 0; grid-column: 2; }
+}
+
+@media (max-width: 960px) {
+  .px-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .px-topbar { height: auto; flex-wrap: wrap; }
+  .px-nav { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .px-topbar { position: relative; top: auto; height: auto; }
+  .px-topbar { gap: 10px; padding-inline: 12px; }
+  .px-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .px-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .px-nav .px-nav-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .px-nav .px-nav-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .px-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .px-kpi-grid > .px-kpi { padding: 10px; }
+  .px-kpi-grid > .px-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .px-kpi .px-kpi-val { font-size: 17px; }
+}

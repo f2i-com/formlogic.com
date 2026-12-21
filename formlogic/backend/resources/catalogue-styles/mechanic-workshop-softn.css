@@ -1,0 +1,25 @@
+/* Mechanic Workshop · bay service board */
+:root {
+  --desk-ink: #fff8ed;
+  --desk-detail: #ffb673;
+  --desk-banner: linear-gradient(115deg, #1d2126 0 67%, #313539 67% 69%, #1d2126 69% 71%, #313539 71% 73%, #25272c 73%);
+  --desk-radius: 5px;
+  --desk-face: var(--guest-font);
+  --desk-stat: #ffffff08;
+  --desk-corner: 3px;
+  --desk-button: 4px;
+  --desk-nav-radius: 4px;
+  --desk-weight: 850;
+  --desk-cta: #ff9248;
+  --desk-cta-text: #22160e;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23ffca90' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23cd4e14' d='M7 44L17 34L27 16H69L79 34L89 44V71H7Z'/%3E%3Cpath fill='%233d4045' d='M21 35L30 20H66L74 35ZM14 68V79H27V68M68 68V79H81V68'/%3E%3Cpath fill='%23fff' d='M15 48H28L32 56H15ZM80 48H68L64 56H80Z'/%3E%3Cpath d='M38 52H58M38 59H58M13 31H7M82 31H88'/%3E%3C/svg%3E");
+}
+
+.mw-masthead__title { text-transform: uppercase; font-style: italic; }
+.mw-control-bar, .mw-deck-grid .bay-card { border-radius: 7px; }
+.bay-card .rego-plate { font-size: 15px; transform: none; border-radius: 4px; }
+.bay-card .bay-progress { border-radius: 5px; background: #25272c; padding: 13px; }
+.bay-progress .bay-progress__bars { gap: 5px; }
+.bay-progress .bay-progress__seg { height: 8px; border-radius: 2px; }
+.bay-card__complaint { line-height: 1.5; font-size: 13.5px; }
+.mw-rail-item .rego-plate { transform: none; }

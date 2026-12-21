@@ -1,0 +1,29 @@
+/* GrillStack · diner counter */
+:root {
+  --desk-ink: #fff8e4;
+  --desk-detail: #fff1a1;
+  --desk-banner: linear-gradient(20deg, #891c15, #b52216);
+  --desk-radius: 11px;
+  --desk-face: var(--guest-font);
+  --desk-weight: 900;
+  --desk-tracking: -.035em;
+  --desk-shadow: 0 4px #591f15;
+  --desk-stat: #771f16aa;
+  --desk-outline: 0;
+  --desk-pad: 6px;
+  --desk-nav-radius: 7px;
+  --desk-section: #fff9eb;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%2342130e' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23ffbf44' d='M11 38C12 4 83 4 85 38Z'/%3E%3Cpath fill='%237dd054' d='M9 42Q15 37 22 42T37 42T52 42T67 42T87 42V51H9Z'/%3E%3Cpath fill='%23ffbf44' d='M12 50H84V65H12Z'/%3E%3Cpath fill='%2342130e' d='M17 54H78V64H17Z'/%3E%3Cpath fill='%23ffbf44' d='M17 52H69L55 62 37 52ZM12 67H83Q82 82 70 82H25Q13 81 12 67Z'/%3E%3Cpath d='M34 22l3 2M47 17l2 3M59 23l4 1M49 28l2 1'/%3E%3C/svg%3E");
+}
+
+.gs-masthead__title { font-style: italic; }
+.gs-pos .gs-menu-bar { border-top: 6px solid transparent; border-image: repeating-linear-gradient(90deg, #a71b16 0 9px, #fff 9px 18px) 6 / 6px 0 0; }
+.gs-menu-grid .gs-tile { border-radius: 11px; border-bottom-width: 3px; padding: 13px; }
+.gs-tile .gs-tile__build { font-size: 12px; }
+.gs-docket__head { background: #222126; }
+.gs-docket__stub { color: #ffd558; font-family: var(--desk-mono); }
+.gs-receipt-totals { border-radius: 5px; border-top: 2px dashed #f2cd8a; }
+@media (min-width: 1230px) {
+  .gs-pos { grid-template-columns: minmax(0, 1fr) minmax(326px, 35%); }
+  .gs-menu-grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); }
+}

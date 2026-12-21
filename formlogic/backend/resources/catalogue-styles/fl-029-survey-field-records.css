@@ -1,0 +1,25 @@
+/* Survey records. Topographic contours and field coordinates. */
+html {
+  --ink: #2b362a;
+  --ink-accent: #36633d;
+  --paper: #fff;
+  --canvas: #f5f5e9;
+  --mast: #e3e7c9;
+  --heading: #2b362a;
+  --round: 5px;
+  --button: 4px;
+  --display: "Segoe UI", system-ui, sans-serif;
+  --display-weight: 740;
+  --stamp: 6px;
+  --active: var(--ink);
+  --tray-radius: 3px;
+  --tab-gap: 0;
+  --nav-gap: 8px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='none' stroke='%232b362a' stroke-width='2' d='M8 7c66 22 24 61 88 53s34-58 91-52M5 25c34 8 27 56 105 44s29-50 76-46M38 7c17 6 22 40 56 41s37-41 62-44M3 52l20 15m135-7 25-18'/%3E%3Cpath fill='%23a6522f' d='M89 16a10 10 0 1 1 15 9L96 39 87 24z'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-top: 4px solid #6e8236 }
+.fl-brand-sub { font-family: var(--fl-font-mono) }
+.fl-main .sv-kpi:where(:not([class*=" is-"])) { border-radius: 0; border: 0; border-block: 1px solid #2b362a46; box-shadow: none }
+.sv-panel { border-radius: 6px; border: 1px solid #b1baa5 }
+.sv-panel-head { background: #edf0e3; padding: 13px }
+.sv-panel-title { font-family: var(--fl-font-mono) }

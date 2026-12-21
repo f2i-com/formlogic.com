@@ -1,0 +1,61 @@
+/* fl-155-wig-hairpiece-orders */
+@media screen {
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] :is(body,#root,.wig-shell) { background-color:#f9f4f7; color-scheme:light }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-shell { --catalogue-accent:#884267; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-header { background:repeating-linear-gradient(145deg,transparent 0 36px,#ffffff10 36px 42px,#ffffff10 42px 63px,transparent 70px 120px),#4b253b; border:0; border-bottom:1px solid #4b253b27; color:#fff; box-shadow:0 4px 12px #4b253b0b; min-width:0; height:auto; border-radius:3px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-header h1 { font-family:Georgia,serif; font-weight:500; font-style:italic; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-header h1::before { content:"❧" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:3px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f9f4f7; border:1px solid #4b253b20; border-radius:3px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-tabs .wig-tab { background:transparent; border:0; border-radius:24px; color:#4b253b; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-tabs .wig-tab:hover { background:#88426712; color:#4b253b }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-tabs .wig-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#884267; color:#fff; box-shadow:0 2px 3px #4b253b1c }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-tabs .wig-tab .wig-tab-count { background:#f9f4f7; color:#4b253b; border:1px solid #4b253b28; min-width:1.45em }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi-row { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi { min-width:0; border-radius:3px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi-val { font-family:Georgia,serif; font-weight:500; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#4b253b; overflow-wrap:anywhere }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi-row { border:1px solid #4b253b26; gap:0; background:#fff; border-radius:3px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi { border-radius:0; border-width:0 0 0 3px; padding:12px 14px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-panel { border-radius:3px; border-color:#4b253b24; box-shadow:0 2px 3px #4b253b05,0 8px 22px #4b253b06; min-width:0 }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] h2 { font-family:Georgia,serif; font-weight:500; font-style:italic; letter-spacing:-.025em; font-size:18px; line-height:1.35; color:#4b253b; overflow-wrap:anywhere }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#884267; border-color:#884267; color:#fff; border-radius:24px; font-weight:650 }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#4b253b; border-color:#4b253b }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:3px; max-width:100% }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-order-card { min-width:0; border-radius:3px 13px 13px 3px; border-left-style:dashed; border-left-width:3px; padding:13px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-phase-strip { min-width:0; padding:12px; background:#8842670c; border:1px solid #4b253b22; border-radius:3px; gap:10px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-spec-card { border-style:double; border-width:3px; border-radius:2px; padding:16px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-phase-box { text-align:center; border-radius:18px 18px 0 0 }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-spec-cell { padding-block:10px; line-height:1.5 }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-header { padding-block:22px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-tabs .wig-tab { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-tabs .wig-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi-row { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi { padding:12px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-header { padding:12px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-header h1 { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-panel { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] h2 { font-size:16px }
+  html[data-fl-app="fl-155-wig-hairpiece-orders"] .wig-order-card { padding:11px }
+}

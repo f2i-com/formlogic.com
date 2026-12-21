@@ -1,0 +1,71 @@
+/* fl-213-website-content-portal */
+@media screen {
+  html[data-fl-app="fl-213-website-content-portal"] :is(body,#root,.wp-shell) { background-color:#f3f6f9; color-scheme:light }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-shell { --catalogue-accent:#285398; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-header { background:linear-gradient(90deg,#1b34510b 1px,transparent 1px) 0 0/23px 23px,linear-gradient(#1b34510b 1px,transparent 1px) 0 0/23px 23px,#fff; border:0; border-bottom:1px solid #1b345127; color:#1b3451; box-shadow:0 4px 12px #1b34510b; min-width:0; height:auto; border-radius:17px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-header h1 { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#1b3451 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-header .wp-brand-sub { font-size:12px; line-height:1.45; color:#1b3451; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-header .wp-brand-mark { border-radius:15px; background-color:#285398; color:#fff; box-shadow:0 0 0 3px #1b345124; flex-shrink:0 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #1b345120; border-radius:17px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs .wp-tab { background:transparent; border:0; border-radius:5px; color:#1b3451; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs .wp-tab:hover { background:#28539812; color:#1b3451 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs .wp-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#1b3451; color:#fff }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs .wp-tab::before { content:counter(tab,decimal-leading-zero); font:600 11px Consolas,monospace; opacity:.8; margin-right:4px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-strip { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-card { min-width:0; border-radius:17px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-val { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#1b3451; overflow-wrap:anywhere }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-strip { padding:6px; gap:4px; background:#1b3451; border-radius:17px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-card { border-radius:4px; border:0 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-card { border-radius:17px; border-color:#1b345124; box-shadow:0 2px 3px #1b345105,0 8px 22px #1b345106; min-width:0 }
+  html[data-fl-app="fl-213-website-content-portal"] h2 { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:18px; line-height:1.35; color:#1b3451; overflow-wrap:anywhere }
+  html[data-fl-app="fl-213-website-content-portal"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-213-website-content-portal"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#285398; border-color:#285398; color:#fff; border-radius:5px; font-weight:650 }
+  html[data-fl-app="fl-213-website-content-portal"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#1b3451; border-color:#1b3451 }
+  html[data-fl-app="fl-213-website-content-portal"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-page-item { min-width:0; border-radius:3px 18px 3px 3px; border-width:1px 1px 1px 4px; box-shadow:0 3px 0 #1b345110; padding:14px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-section-card { min-width:0; border-radius:0 12px 12px 0; border-inline-start-width:4px; box-shadow:0 2px 4px #1b345109; padding:12px 14px }
+  html[data-fl-app="fl-213-website-content-portal"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-213-website-content-portal"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-progress-track { height:10px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-req-card { border-radius:5px 14px 14px 14px; padding:12px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-between > * { min-width:0; max-width:100%; overflow-wrap:anywhere }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-strip { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-header { padding-block:17px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs .wp-tab { padding:9px 14px }
+}
+@media screen and (min-width: 1210px) {
+  html[data-fl-app="fl-213-website-content-portal"] .wp-shell { display:grid; grid-template-columns:191px minmax(0,1fr); align-items:start; align-content:start; column-gap:18px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-shell > * { grid-column:2; min-width:0 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-shell > .wp-header { grid-column:1/-1 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-shell > .wp-tabs { grid-column:1; grid-row:2/span 6; display:flex; flex-direction:column; align-self:start; align-items:stretch; gap:5px; max-height:none; position:relative; height:fit-content; flex-wrap:nowrap; overflow:visible; padding:12px; width:auto }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs::before { content:"Web projects"; font:700 11px/1.3 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.09em; color:#285398; padding:8px; border-bottom:1px solid #1b34511c; margin-bottom:4px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs .wp-tab { white-space:normal; text-align:left; max-width:100%; justify-content:flex-start; height:auto; padding:12px 9px; line-height:1.4; overflow-wrap:anywhere }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-213-website-content-portal"] .wp-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-tabs .wp-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-strip { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-card { padding:12px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-213-website-content-portal"] .wp-header { padding:12px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-header h1 { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-strip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-213-website-content-portal"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-213-website-content-portal"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-213-website-content-portal"] h2 { font-size:16px }
+  html[data-fl-app="fl-213-website-content-portal"] .wp-page-item { padding:11px }
+}

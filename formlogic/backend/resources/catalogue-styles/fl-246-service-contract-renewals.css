@@ -1,0 +1,61 @@
+/* fl-246-service-contract-renewals */
+@media screen {
+  html[data-fl-app="fl-246-service-contract-renewals"] :is(body,#root,.rn-shell) { background-color:#f1f5fa; color-scheme:light }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-shell { --catalogue-accent:#214d7f; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-header { background:linear-gradient(105deg,transparent 62%,#ffffff10 62% 77%,transparent 77%),repeating-linear-gradient(0deg,transparent 0 16px,#ffffff10 16px 17px),#152f4a; border:0; border-bottom:1px solid #152f4a27; color:#fff; box-shadow:0 4px 12px #152f4a0b; min-width:0; height:auto; border-radius:9px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-header h1 { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-header .rn-brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-header .rn-brand-icon { border-radius:50%; background-color:#214d7f; color:#fff; box-shadow:0 0 0 3px #fff24; flex-shrink:0 }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-nav { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #152f4a20; border-radius:9px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-nav .rn-tab-btn { background:transparent; border:0; border-radius:0; color:#152f4a; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-nav .rn-tab-btn:hover { background:#214d7f12; color:#152f4a }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-nav .rn-tab-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { box-shadow:inset 0 -3px 0 #214d7f; background:#f1f5fa; color:#214d7f }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi { min-width:0; border-radius:9px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi-val { font-family:Georgia,serif; font-weight:600; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#152f4a; overflow-wrap:anywhere }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi:first-child { background:#152f4a; color:white; border-color:#152f4a }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi:first-child > * { color:white; opacity:1 }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-queue-card { border-radius:9px; border-color:#152f4a24; box-shadow:0 2px 3px #152f4a05,0 8px 22px #152f4a06; min-width:0 }
+  html[data-fl-app="fl-246-service-contract-renewals"] h2 { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:18px; line-height:1.35; color:#152f4a; overflow-wrap:anywhere }
+  html[data-fl-app="fl-246-service-contract-renewals"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-246-service-contract-renewals"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#214d7f; border-color:#214d7f; color:#fff; border-radius:0; font-weight:650 }
+  html[data-fl-app="fl-246-service-contract-renewals"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#152f4a; border-color:#152f4a }
+  html[data-fl-app="fl-246-service-contract-renewals"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:9px; max-width:100% }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-queue-card { min-width:0; border-radius:0 12px 12px 0; border-inline-start-width:4px; box-shadow:0 2px 4px #152f4a09; padding:12px 14px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-compare-strip { min-width:0; border:1px solid #152f4a25; border-left:4px solid #214d7f; border-radius:5px; padding:14px; box-shadow:0 3px 7px #152f4a07 }
+  html[data-fl-app="fl-246-service-contract-renewals"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-lane { border-radius:4px 4px 12px 12px; padding:15px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-code { font:700 13px/1.4 Consolas,monospace }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-table th { font-size:11px; letter-spacing:.06em; text-transform:uppercase }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-header { padding-block:22px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-nav { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-nav .rn-tab-btn { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-nav { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-nav .rn-tab-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi { padding:12px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-header { padding:12px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-header h1 { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-246-service-contract-renewals"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-246-service-contract-renewals"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-queue-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-246-service-contract-renewals"] h2 { font-size:16px }
+  html[data-fl-app="fl-246-service-contract-renewals"] .rn-queue-card { padding:11px }
+}

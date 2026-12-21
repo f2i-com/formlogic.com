@@ -1,0 +1,63 @@
+/* Vineyard harvest winery */
+html[data-fl-app="fl-108-vineyard-harvest-winery"] { --catalogue-accent: #872f4e; --vh-bg: #fcf4f5; }
+:is(body, .vh-shell) { background-color: #fcf4f5; font-family: system-ui,"Segoe UI",sans-serif; }
+.vh-topbar { background: radial-gradient(ellipse 150px 70px at 62% 110%,#ffffff14,transparent 85%),radial-gradient(ellipse 100px 120px at 70% 0%,#ffffff13,transparent 76%), #3d1b30; color: white; border-bottom: 4px solid #f2c2cc; box-shadow: none; }
+.vh-topbar { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.vh-brand { min-width: 0; max-width: 100%; }
+.vh-topbar .vh-brand-title { font-family: Georgia,"Times New Roman",serif; font-size: clamp(18px,1.68vw,25px); letter-spacing: -.024em; font-weight: 700; font-style: italic; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.vh-topbar .vh-brand-sub { color: #f9e2e7; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+html[data-fl-app] .vh-topbar .vh-brand-mark { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%233d1b30%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M22%205V2l-5.89%205.89%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2216.6%22%20cy%3D%2215.89%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%228.11%22%20cy%3D%227.4%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2212.35%22%20cy%3D%2211.65%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2213.91%22%20cy%3D%225.85%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2218.15%22%20cy%3D%2210.09%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%226.56%22%20cy%3D%2213.2%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2210.8%22%20cy%3D%2217.44%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2219%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #f2c2cc; border: 0; border-radius: 50% 50% 50% 8px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
+.vh-topbar button:not(:disabled):not(.vh-nav-btn) { color: white; background-color: #872f4e; border-color: #ffffff70; }
+.vh-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.vh-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.vh-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; height: auto; }
+.vh-nav { order: 3; flex: 1 0 100%; width: 100%; height: auto; justify-content: flex-start; padding-top: 10px; border-top: 1px solid #ffffff30; }
+.vh-nav .vh-nav-btn { border: 0; border-radius: 10px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.vh-nav .vh-nav-btn:hover { background: #ffffff22; }
+.vh-nav .vh-nav-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.vh-nav-btn-active) { background: #f2c2cc; color: #3d1b30; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.vh-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.vh-kpi-grid > .vh-kpi { min-width: 0; padding: 14px; border-radius: 15px; overflow-wrap: anywhere; box-shadow: none; }
+.vh-kpi .vh-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.vh-kpi .vh-kpi-value { font-size: clamp(17px,1.57vw,24px); font-family: Georgia,"Times New Roman",serif; font-weight: 700; letter-spacing: -.024em; font-variant-numeric: tabular-nums; white-space: normal; }
+.vh-kpi-grid { gap: 0; background: white; border-radius: 15px; border: 1px solid #e0dbde; border-top: 4px solid #872f4e; }
+.vh-kpi-grid > .vh-kpi { border-radius: 0; border-width: 0 0 0 1px; border-left-color: #e0dbde; box-shadow: inset 0 -1px #e0dbde; }
+
+/* Work surface */
+.vh-card { border-radius: 15px; border-color: #e0dbde; box-shadow: 0 2px 6px #3d1b300c; min-width: 0; }
+.vh-card-head { border-color: #e0dbde; align-items: center; }
+.vh-card-title { font-family: Georgia,"Times New Roman",serif; font-size: 19px; letter-spacing: -.024em; font-style: italic; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 10px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 10px; }
+body table thead th { background-color: #f6eff1; color: #3d1b30; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .vh-split { grid-template-columns: minmax(0,7fr) minmax(0,6fr); gap: 20px; align-items: start; }
+}
+.vh-slot-card { padding: 16px; box-shadow: 0 4px 12px #3d1b3010; border-radius: 15px; border-top-width: 3px; }
+.vh-slot-card:is(:focus-visible,:hover) { outline: 2px solid #872f4e; outline-offset: -2px; }
+.vh-load-row { padding-block: 10px; border-block-end: 1px dashed #c5bbc1; }
+.vh-flag-banner { border-inline-start: 5px solid #872f4e; border-radius: 10px; padding-inline-start: 14px; }
+.vh-ticket-grid { gap: 14px; }
+
+@media (max-width: 960px) {
+  .vh-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .vh-topbar { height: auto; flex-wrap: wrap; }
+  .vh-nav { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .vh-topbar { position: relative; top: auto; height: auto; }
+  .vh-topbar { gap: 10px; padding-inline: 12px; }
+  .vh-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .vh-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .vh-nav .vh-nav-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .vh-nav .vh-nav-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .vh-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .vh-kpi-grid > .vh-kpi { padding: 10px; }
+  .vh-kpi-grid > .vh-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .vh-kpi .vh-kpi-value { font-size: 17px; }
+}

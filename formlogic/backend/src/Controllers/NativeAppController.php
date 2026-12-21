@@ -5,6 +5,7 @@ namespace FormLogic\Controllers;
 
 use FormLogic\Controllers\Concerns\JsonResponseTrait;
 use FormLogic\Services\{AccessGateService, AppAiService, AppFormlogicManifest, AppListening, AppService, AppUserService, AppVisitors, AppWalletService, FormService, ListenRefusal, NativeAppCalls, NativeAppCharges, NativeAppService, NativePhoneVerification, NativeRecordEventRouter, NativeTableFormBridge, PlanService, PluginService, FlowService, RuntimeEngineService, AppLookService, WalletRefusal};
+use FormLogic\Services\CatalogueBrand;
 use FormLogic\Support\AfterResponse;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -421,6 +422,7 @@ class NativeAppController
                 // Derived from the same client files a member's frame receives, so the owner is
                 // shown the engine (and the reason) their members actually get.
                 $languages = RuntimeEngineService::languagesOf(NativeAppService::clientFiles($project ?? []));
+                $catalogue = CatalogueBrand::options($project['files'] ?? []);
                 $sourceProtected = !empty($app['settings']['sourceProtected']);
                 if ($sourceProtected && is_array($project)) {
                     // Never expose private Marketplace source files or media bytes to buyers.
@@ -433,6 +435,9 @@ class NativeAppController
                         'assets' => (object) [],
                         'sourceProtected' => true,
                     ];
+                }
+                if ($catalogue !== null && is_array($project)) {
+                    $project['catalogueDesign'] = $catalogue;
                 }
                 $res = ['available' => $this->native->available(), 'ready' => $preflight !== null && $preflight['ok'], 'preflight' => $preflight, 'project' => $project, 'readOnly' => $readOnly,
                     'engine' => $this->engines->effective($app['id'], $languages), 'enginePolicy' => $this->engines->ownerPolicy()];
@@ -763,6 +768,9 @@ class NativeAppController
                 // Whether the app may open and save the person's files, as its owner chose (AppService's
                 // settings.softnFiles): 'ask' has the page ask each person first. A plugin's page never may.
                 $settings = is_array($app['settings'] ?? null) ? $app['settings'] : [];
+                if ($plugin === null && isset($settings['softnBrand'])) {
+                    $client = CatalogueBrand::render($client, $settings['softnBrand']);
+                }
                 $files = $plugin === null && in_array($settings['softnFiles'] ?? null, ['ask', 'allow'], true) ? ['files' => $settings['softnFiles']] : [];
                 // What else the app may ask of FormLogic's own page, each off unless its owner allowed
                 // it, and never for a plugin's page. `listen`: the page may listen to the person for

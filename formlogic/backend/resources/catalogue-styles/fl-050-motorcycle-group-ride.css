@@ -1,0 +1,24 @@
+/* Motorcycle rides. A fast track and a touring profile. */
+html {
+  --ink: #242338;
+  --ink-accent: #7b3d27;
+  --paper: #fff;
+  --canvas: #f6f3f1;
+  --mast: #262433;
+  --heading: #fff;
+  --round: 9px;
+  --button: 9px;
+  --display: "Arial Narrow",system-ui,sans-serif;
+  --display-weight: 780;
+  --stamp: 50%;
+  --tab: 24px;
+  --tab-gap: 1px;
+  --active: var(--paper);
+  --active-text: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23f5985a' d='M9 14h58l-9 5H9zm9 11h37l-7 5H18z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M63 35a15 15 0 1 0 .1 0M142 35a15 15 0 1 0 .1 0M63 50l25-23h37l-18 23H63m41 0L82 20H68m74 30-23-40h15'/%3E%3Cpath fill='%23f5985a' d='M83 20l26-4 14 11H88z'/%3E%3C/svg%3E");
+}
+.fl-brand-title { font-style: italic; font-weight: 820 }
+.fl-nav-btn:not(.is-active) { border: 1px solid #ffffff40 }
+.rc-ride-bar { border-bottom: 4px solid #dd8248; background: #312c37 }
+.rc-ride-title { font-style: italic }
+.rc-ride-pill { min-height: 38px }

@@ -1,0 +1,61 @@
+/* fl-147-optical-frame-orders */
+@media screen {
+  html[data-fl-app="fl-147-optical-frame-orders"] :is(body,#root,.opt-shell) { background-color:#f3f5fb; color-scheme:light }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-shell { --catalogue-accent:#346796; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-header { background:radial-gradient(circle at 72% 50%,transparent 35px,#ffffff10 36px 44px,transparent 45px),radial-gradient(circle at calc(72% + 100px) 50%,transparent 35px,#ffffff10 36px 44px,transparent 45px),#191e42; border:0; border-bottom:1px solid #191e4227; color:#fff; box-shadow:0 4px 12px #191e420b; min-width:0; height:auto; border-radius:18px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-header h1 { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-header h1::before { content:"∞" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:18px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f3f5fb; border:1px solid #191e4220; border-radius:18px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-tabs .opt-tab { background:transparent; border:0; border-radius:18px; color:#191e42; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-tabs .opt-tab:hover { background:#34679612; color:#191e42 }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-tabs .opt-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#191e42; color:#fff }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-tabs .opt-tab .opt-tab-count { background:#f3f5fb; color:#191e42; border:1px solid #191e4228; min-width:1.45em }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi-row { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi { min-width:0; border-radius:18px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi-val { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#191e42; overflow-wrap:anywhere }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi-row { padding:6px; gap:4px; background:#191e42; border-radius:18px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi { border-radius:4px; border:0 }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-panel { border-radius:18px; border-color:#191e4224; box-shadow:0 2px 3px #191e4205,0 8px 22px #191e4206; min-width:0 }
+  html[data-fl-app="fl-147-optical-frame-orders"] h2 { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#191e42; overflow-wrap:anywhere }
+  html[data-fl-app="fl-147-optical-frame-orders"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-147-optical-frame-orders"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#346796; border-color:#346796; color:#fff; border-radius:18px; font-weight:650 }
+  html[data-fl-app="fl-147-optical-frame-orders"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#191e42; border-color:#191e42 }
+  html[data-fl-app="fl-147-optical-frame-orders"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-order-card { min-width:0; border-radius:18px; box-shadow:inset 0 0 0 3px #ffffff80,0 3px 9px #191e4210; padding:14px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-summary-strip { min-width:0; border:1px solid #191e4225; border-left:4px solid #346796; border-radius:5px; padding:14px; box-shadow:0 3px 7px #191e4207 }
+  html[data-fl-app="fl-147-optical-frame-orders"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-pair-card { border-radius:18px 18px 32px 32px; padding:17px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-pair-code { font:700 13px Consolas,monospace }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-timeline-list { border-left:2px solid #34679644; padding-left:12px }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-header { padding-block:22px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-tabs .opt-tab { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-tabs .opt-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi-row { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi { padding:12px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-header { padding:12px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-header h1 { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-147-optical-frame-orders"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-147-optical-frame-orders"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-panel { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-147-optical-frame-orders"] h2 { font-size:16px }
+  html[data-fl-app="fl-147-optical-frame-orders"] .opt-order-card { padding:11px }
+}

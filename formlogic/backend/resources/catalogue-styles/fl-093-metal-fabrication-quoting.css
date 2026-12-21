@@ -1,0 +1,62 @@
+/* Metal fabrication quoting */
+html[data-fl-app="fl-093-metal-fabrication-quoting"] { --catalogue-accent: #94370e; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f5f6f7; --fl-primary: #94370e; --fl-primary-hover: #26354a; --fl-primary-soft: #f7efec; --fl-primary-border: #dcdfe2; }
+:is(body, .fab-shell) { background-color: #f5f6f7; font-family: system-ui,"Segoe UI",sans-serif; }
+.fab-topbar { background: linear-gradient(114deg,transparent 44%,#ffffff13 44% 67%,transparent 67%),linear-gradient(-74deg,transparent 25%,#ffffff0d 25% 47%,transparent 47%), #26354a; color: white; border-bottom: 4px solid #ffa967; box-shadow: none; }
+.fab-topbar { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.fab-brand { min-width: 0; max-width: 100%; }
+.fab-topbar h1 { font-family: "Arial Black","Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,20px); letter-spacing: -.045em; font-weight: 800; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.fab-topbar .fab-brand-sub { color: #ffd7b8; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+html[data-fl-app] .fab-topbar .fab-brand-mark { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2326354a%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M7%2010H6a4%204%200%200%201-4-4%201%201%200%200%201%201-1h4%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M7%205a1%201%200%200%201%201-1h13a1%201%200%200%201%201%201%207%207%200%200%201-7%207H8a1%201%200%200%201-1-1z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2012v5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M15%2012v5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M5%2020a3%203%200%200%201%203-3h8a3%203%200%200%201%203%203%201%201%200%200%201-1%201H6a1%201%200%200%201-1-1%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #ffa967; border: 0; border-radius: 6px 14px 6px 6px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
+
+/* Navigation */
+.fab-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.fab-nav .fab-tab { border: 0; border-radius: 5px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.fab-nav .fab-tab:hover { background: #ffffff22; }
+.fab-nav .fab-tab:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.fab-tab-active) { background: #ffa967; color: #26354a; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.fab-kpis { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.fab-kpis > .fab-kpi { min-width: 0; padding: 14px; border-radius: 6px; overflow-wrap: anywhere; box-shadow: none; }
+.fab-kpi .fab-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.fab-kpi .fab-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: "Arial Black","Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: normal; }
+.fab-kpis > .fab-kpi { box-shadow: 3px 3px 0 #dcdfe2; border-width: 1px; border-color: #babec5; }
+
+/* Work surface */
+.fab-card { border-radius: 6px; border-color: #dcdfe2; box-shadow: 0 2px 6px #26354a0c; min-width: 0; }
+.fab-card-head { border-color: #dcdfe2; align-items: center; }
+.fab-card-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: 17px; letter-spacing: -.045em; font-style: normal; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
+body table thead th { background-color: #f7efec; color: #26354a; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .fab-split { grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap: 20px; align-items: start; }
+}
+.fab-queue-item { border-radius: 3px 6px 3px 3px; box-shadow: inset 0 -3px #26354a18; }
+.fab-queue-item:is(:focus-visible,:hover) { outline: 2px solid #94370e; outline-offset: -2px; }
+.fab-setup-callout { border-inline-start: 5px solid #94370e; border-radius: 5px; padding-inline-start: 14px; }
+.fab-unit-highlight { font-size: 12px; font-weight: 750; letter-spacing: .025em; line-height: 1.45; }
+
+@media (max-width: 600px) {
+  .fab-brand { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 10px; }
+  .fab-brand > :not(.fab-brand-mark) { min-width: 0; grid-column: 2; }
+}
+
+@media (max-width: 960px) {
+  .fab-kpis { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .fab-topbar { height: auto; flex-wrap: wrap; }
+  .fab-nav { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .fab-topbar { position: relative; top: auto; height: auto; }
+  .fab-topbar { gap: 10px; padding-inline: 12px; }
+  .fab-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .fab-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .fab-nav .fab-tab { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .fab-nav .fab-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .fab-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .fab-kpis > .fab-kpi { padding: 10px; }
+  .fab-kpis > .fab-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .fab-kpi .fab-kpi-val { font-size: 17px; }
+}

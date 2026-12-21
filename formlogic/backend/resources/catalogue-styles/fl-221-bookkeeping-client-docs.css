@@ -1,0 +1,59 @@
+/* fl-221-bookkeeping-client-docs */
+@media screen {
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] :is(body,#root,.bk-shell) { background-color:#eff6f2; color-scheme:light }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-shell { --catalogue-accent:#16614f; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-header { background:linear-gradient(105deg,transparent 62%,#12413c0b 62% 77%,transparent 77%),repeating-linear-gradient(0deg,transparent 0 16px,#12413c0b 16px 17px),#fff; border:0; border-bottom:1px solid #12413c27; color:#12413c; box-shadow:0 4px 12px #12413c0b; min-width:0; height:auto; border-radius:9px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-header h1 { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#12413c }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-header .bk-brand-sub { font-size:12px; line-height:1.45; color:#12413c; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-header .bk-brand-mark { border-radius:50%; background-color:#16614f; color:#fff; box-shadow:0 0 0 3px #12413c24; flex-shrink:0 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #12413c20; border-radius:9px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-tabs .bk-tab { background:transparent; border:0; border-radius:0; color:#12413c; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-tabs .bk-tab:hover { background:#16614f12; color:#12413c }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-tabs .bk-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { box-shadow:inset 0 -3px 0 #16614f; background:#eff6f2; color:#16614f }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi { min-width:0; border-radius:9px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi-value { font-family:Georgia,serif; font-weight:600; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#12413c; overflow-wrap:anywhere }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi-grid { gap:1px; background:#12413c20; border:1px solid #12413c20; border-radius:4px; padding:0 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi { border-radius:0; border-width:0 0 3px; padding:13px 16px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-card { border-radius:9px; border-color:#12413c24; box-shadow:0 2px 3px #12413c05,0 8px 22px #12413c06; min-width:0 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-card-title { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:18px; line-height:1.35; color:#12413c; overflow-wrap:anywhere }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#16614f; border-color:#16614f; color:#fff; border-radius:0; font-weight:650 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#12413c; border-color:#12413c }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:9px; max-width:100% }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-req-item { min-width:0; border-radius:2px; border-left:3px double #16614f; box-shadow:2px 3px 0 #12413c0c; padding:14px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-card-head { min-width:0; border-bottom:1px solid #12413c26; padding-bottom:12px; margin-bottom:12px; row-gap:8px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-matrix-cell { padding:13px; line-height:1.45 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-progress { height:10px; border-radius:3px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-index-tag { font:600 12px/1.45 Consolas,monospace }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-header { padding-block:22px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-tabs .bk-tab { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-tabs .bk-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi { padding:12px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-header { padding:12px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-header h1 { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-card-title { font-size:16px }
+  html[data-fl-app="fl-221-bookkeeping-client-docs"] .bk-req-item { padding:11px }
+}

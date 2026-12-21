@@ -1,0 +1,23 @@
+/* Service Desk · case inbox */
+:root {
+  --desk-ink: #202959;
+  --desk-detail: #3645b2;
+  --desk-banner: #fdfdff;
+  --desk-radius: 12px;
+  --desk-face: var(--guest-font);
+  --desk-stat: #eff2ff;
+  --desk-outline: 0;
+  --desk-section: #f8f9ff;
+  --desk-pad: 7px;
+  --desk-nav-radius: 6px;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23263584' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23ffc174' d='M10 28L45 8Q48 7 52 9L86 28V78H10Z'/%3E%3Cpath fill='%23fff' d='M22 16H75V65H22ZM32 29H62M32 38H52'/%3E%3Cpath fill='%239084ef' d='M10 28L48 57L86 28V78H10ZM10 78L39 51M86 78L57 51'/%3E%3Cpath fill='%23ffc174' d='M67 8A11 11 0 1 1 66.9 8Z'/%3E%3C/svg%3E");
+}
+
+.cs-ticket-deck { gap: 9px; }
+.cs-tkt-card { border-radius: 10px; box-shadow: none; }
+.cs-tkt-card__summary { background: #fff; column-gap: 14px; }
+.cs-tkt-card__summary .cs-tkt-avatar { border-radius: 50%; }
+.cs-tkt-drawer { background: #f6f8ff; border-top: 1px dashed #ced7fa; }
+.cs-tkt-drawer .reply-composer { background: white; border-radius: 12px; }
+.cs-rail-item + .cs-rail-item { border-top: 1px solid #e3e6f2; }
+@media (min-width: 1290px) { .cs-split { grid-template-columns: minmax(0, 1fr) 287px; } }

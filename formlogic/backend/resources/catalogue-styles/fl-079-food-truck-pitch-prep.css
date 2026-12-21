@@ -1,0 +1,64 @@
+/* Food truck pitch prep */
+html[data-fl-app="fl-079-food-truck-pitch-prep"] { --catalogue-accent: #b0421b; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #fcf5ee; --fl-primary: #b0421b; --fl-primary-hover: #392320; --fl-primary-soft: #f9f0ed; --fl-primary-border: #dfdcdb; }
+:is(body, .ft-app) { background-color: #fcf5ee; font-family: system-ui,"Segoe UI",sans-serif; }
+.ft-header { background: repeating-linear-gradient(90deg,transparent 0 46px,#ffffff0d 46px 92px), #392320; color: white; border-bottom: 4px solid #ffcb89; box-shadow: none; }
+.ft-header { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.ft-brand { min-width: 0; max-width: 100%; }
+.ft-header .ft-brand-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,20px); letter-spacing: -.045em; font-weight: 800; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.ft-header .ft-brand-sub { color: #ffe7c8; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+html[data-fl-app] .ft-header .ft-brand-icon { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23392320%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m2.37%2011.223%208.372-6.777a2%202%200%200%201%202.516%200l8.371%206.777%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M21%2015a1%201%200%200%201%201%201v2a1%201%200%200%201-1%201h-5.25%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M3%2015a1%201%200%200%200-1%201v2a1%201%200%200%200%201%201h9%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m6.67%2015%206.13%204.6a2%202%200%200%200%202.8-.4l3.15-4.2%22%3E%3C%2Fpath%3E%3Crect%20width%3D%2220%22%20height%3D%224%22%20x%3D%222%22%20y%3D%2211%22%20rx%3D%221%22%3E%3C%2Frect%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #ffcb89; border: 0; border-radius: 6px 14px 6px 6px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
+.ft-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.ft-tabs { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.ft-tabs .ft-tab-btn { border: 0; border-radius: 5px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.ft-tabs .ft-tab-btn:hover { background: #ffffff22; }
+.ft-tabs .ft-tab-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.ft-tab-btn-active) { background: #ffcb89; color: #392320; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.ft-kpi-strip { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.ft-kpi-strip > .ft-kpi { min-width: 0; padding: 14px; border-radius: 6px; overflow-wrap: anywhere; box-shadow: none; }
+.ft-kpi .ft-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.ft-kpi .ft-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: "Arial Black","Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: normal; }
+.ft-kpi-strip > .ft-kpi { border-radius: 4px; border-bottom: 4px solid #b0421b; background-image: repeating-linear-gradient(90deg,#dfdcdb 0 1px,transparent 1px 8px); background-size: 100% 5px; background-repeat: no-repeat; background-position: bottom; }
+
+/* Work surface */
+.ft-card { border-radius: 6px; border-color: #dfdcdb; box-shadow: 0 2px 6px #3923200c; min-width: 0; }
+.ft-card-head { border-color: #dfdcdb; align-items: center; }
+.ft-card-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: 17px; letter-spacing: -.045em; font-style: normal; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
+body table thead th { background-color: #f9f0ed; color: #392320; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .ft-workbench { grid-template-columns: minmax(0,5fr) minmax(0,4fr); gap: 20px; align-items: start; }
+}
+.ft-pitch-card { border-block-width: 1px; border-inline-start: 2px dashed #d1917b; border-radius: 5px; padding: 13px 14px; box-shadow: 0 2px 5px #3923200c; }
+.ft-pitch-card:is(:focus-visible,:hover) { outline: 2px solid #b0421b; outline-offset: -2px; }
+.ft-pnl-box { padding: 13px; background-color: #f9f0ed; border: 1px solid #dfdcdb; border-radius: 6px; }
+.ft-pnl-row { padding-block: 10px; border-block-end: 1px dashed #c4bdbc; }
+.ft-pnl-total { font-size: 12px; font-weight: 750; letter-spacing: .025em; line-height: 1.45; }
+
+@media (max-width: 600px) {
+  .ft-brand { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 10px; }
+  .ft-brand > :not(.ft-brand-icon) { min-width: 0; grid-column: 2; }
+}
+
+@media (max-width: 960px) {
+  .ft-kpi-strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .ft-header { height: auto; flex-wrap: wrap; }
+  .ft-tabs { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .ft-header { position: relative; top: auto; height: auto; }
+  .ft-header { gap: 10px; padding-inline: 12px; }
+  .ft-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .ft-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .ft-tabs .ft-tab-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .ft-tabs .ft-tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ft-kpi-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .ft-kpi-strip > .ft-kpi { padding: 10px; }
+  .ft-kpi-strip > .ft-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ft-kpi .ft-kpi-val { font-size: 17px; }
+}

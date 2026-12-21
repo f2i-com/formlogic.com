@@ -1,0 +1,24 @@
+/* Fundraising. Pledge progress and supporter cards. */
+html {
+  --ink: #462d42;
+  --ink-accent: #893458;
+  --paper: #fff;
+  --canvas: #fbf5f7;
+  --mast: #f4dce5;
+  --heading: #462d42;
+  --round: 13px;
+  --button: 9px;
+  --display: Georgia, serif;
+  --display-weight: 500;
+  --stamp: 50%;
+  --tab: 22px;
+  --tab-tray: #ffffffb8;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23b24f72' d='M95 64Q38 25 66 12q17-8 29 11 14-21 31-12 27 16-31 53'/%3E%3Cpath fill='%23e69d48' d='M39 27l5 10 10 4-10 4-5 10-4-10-10-4 10-4zM150 8l4 10 10 4-10 4-4 10-4-10-10-4 10-4z'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.037em }
+.fl-nav { box-shadow: 0 1px 3px #19273114 }
+.fl-main .fl-kpi-card:where(:not([class*=" is-"])) { border-radius: 18px; box-shadow: 0 5px 18px #462d4210; border-color: transparent }
+.fl-progress-panel { border-radius: 18px; padding: 17px; background: #fff; box-shadow: 0 5px 18px #652b4f0d }
+.fl-progress-head { font-size: 1.08rem }
+.fl-alert-item { border-radius: 12px }

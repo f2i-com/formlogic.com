@@ -1,0 +1,68 @@
+/* fl-169-short-course-waitlists */
+@media screen {
+  html[data-fl-app="fl-169-short-course-waitlists"] :is(body,#root,.edu-shell) { background-color:#eff5f2; color-scheme:light }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-shell { --catalogue-accent:#16685d; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header { background:linear-gradient(105deg,transparent 62%,#2534490b 62% 77%,transparent 77%),repeating-linear-gradient(0deg,transparent 0 16px,#2534490b 16px 17px),#fff; border:0; border-bottom:1px solid #25344927; color:#253449; box-shadow:0 4px 12px #2534490b; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header .edu-brand-title { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#253449 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header .edu-brand-sub { font-size:12px; line-height:1.45; color:#253449; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header .edu-brand-mark { border-radius:15px; background-color:#16685d; color:#fff; box-shadow:0 0 0 3px #25344924; flex-shrink:0 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-tabs-inner { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#eff5f2; border:1px solid #25344920; border-radius:17px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-tabs-inner .edu-tab { background:transparent; border:0; border-radius:17px; color:#253449; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-tabs-inner .edu-tab:hover { background:#16685d12; color:#253449 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-tabs-inner .edu-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#253449; color:#fff }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-card { min-width:0; border-radius:17px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-value { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#253449; overflow-wrap:anywhere }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-card:first-child { background:#253449; color:white; border-color:#253449 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-card:first-child > * { color:white; opacity:1 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-card { border-radius:17px; border-color:#25344924; box-shadow:0 2px 3px #25344905,0 8px 22px #25344906; min-width:0 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-card-title { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:18px; line-height:1.35; color:#253449; overflow-wrap:anywhere }
+  html[data-fl-app="fl-169-short-course-waitlists"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-169-short-course-waitlists"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#16685d; border-color:#16685d; color:#fff; border-radius:17px; font-weight:650 }
+  html[data-fl-app="fl-169-short-course-waitlists"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#253449; border-color:#253449 }
+  html[data-fl-app="fl-169-short-course-waitlists"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-course-bar { min-width:0; padding:12px; background:#16685d0c; border:1px solid #25344922; border-radius:17px; gap:10px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-row-card { min-width:0; border-radius:3px; border-width:1px 1px 1px 4px; box-shadow:0 2px 0 #2534490c; padding:12px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-progress-track { height:12px; border-radius:20px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-row-name { font-size:16px; line-height:1.35 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-row-meta { line-height:1.6 }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header { padding-block:17px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-tabs-inner { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-tabs-inner .edu-tab { padding:9px 14px }
+}
+@media screen and (min-width: 1250px) {
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-main:has(> .edu-kpi-grid) { display:grid; grid-template-columns:189px minmax(0,1fr); align-items:start; align-content:start; column-gap:18px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-main:has(> .edu-kpi-grid) > * { grid-column:2; min-width:0 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-main:has(> .edu-kpi-grid) > .edu-kpi-grid { grid-column:1; grid-row:1/span 6; grid-template-columns:minmax(0,1fr); align-self:start; gap:8px; margin-top:0 }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header { display:block }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header .edu-header-inner { padding:0; min-width:0; flex-wrap:wrap; gap:10px; max-width:100% }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-tabs-inner { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-tabs-inner .edu-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-card { padding:12px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header { padding:12px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-header .edu-brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-169-short-course-waitlists"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-169-short-course-waitlists"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-card-title { font-size:16px }
+  html[data-fl-app="fl-169-short-course-waitlists"] .edu-course-bar { padding:11px }
+}

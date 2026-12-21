@@ -1,0 +1,25 @@
+/* Excursions. A travel pass and short checklist. */
+html {
+  --ink: #253441;
+  --ink-accent: #1d6275;
+  --paper: #fff;
+  --canvas: #f1f7f4;
+  --mast: #f6da92;
+  --heading: #253441;
+  --round: 20px;
+  --button: 18px;
+  --display: "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 700;
+  --stamp: 48% 52% 48% 42%;
+  --tab: 22px;
+  --tray-radius: 25px;
+  --tab-tray: #ffffffd9;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23297789' d='M9 57V24l55-12 61 13 57-8v36l-57 11-61-16z'/%3E%3Cpath fill='%23c76542' d='M82 21a13 13 0 1 1 26 0L95 44z'/%3E%3Cpath fill='none' stroke='%23253441' stroke-width='2' d='M64 12v36m61-23v39M31 37l4 6 14-15m92 11 22-4'/%3E%3C/svg%3E");
+}
+.fl-brand::before { transform: rotate(-5deg) }
+.fl-card { border-radius: 21px 21px 21px 6px }
+.fl-main .ex-kpi-card:where(:not([class*=" is-"])) { border-radius: 18px; box-shadow: 0 5px 18px #25344110; border-color: transparent }
+.ex-card { border-radius: 20px; box-shadow: 0 4px 12px #1938550e }
+.ex-label { letter-spacing: .02em }
+.ex-grid-2 { gap: 17px }

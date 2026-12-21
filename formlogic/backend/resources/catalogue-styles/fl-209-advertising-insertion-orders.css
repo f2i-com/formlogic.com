@@ -1,0 +1,23 @@
+/* Advertising. Editorial spreads, page numbers and insertion slots. */
+html {
+  --ink: #372d2b;
+  --ink-accent: #843d35;
+  --paper: #fff;
+  --canvas: #f7f3ed;
+  --mast: #fffdfa;
+  --heading: #372d2b;
+  --round: 4px;
+  --button: 4px;
+  --display: Georgia, serif;
+  --display-weight: 560;
+  --stamp: 4px;
+  --tab-gap: 5px 0 0;
+  --tab: 4px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23a64539' opacity='.26' d='M26 5h140v66H26z'/%3E%3Cpath fill='%23a64539' d='M33 12h54v16H33zm70 25h55v27h-55z'/%3E%3Cpath fill='none' stroke='%23372d2b' stroke-width='2' d='M96 6v65M34 37h49m-49 8h49m-49 9h39m-39 8h48m21-49h54m-54 8h46m-46 8h53'/%3E%3C/svg%3E");
+}
+.fl-nav { border-radius: 0; border-top: 1px solid currentColor; color: var(--heading) }
+.fl-table { font-variant-numeric: lining-nums tabular-nums }
+.fl-main .ad-kpi-card:where(:not([class*=" is-"])) { border-radius: 0; border: 0; border-block: 1px solid #372d2b46; box-shadow: none }
+.ad-page-card { border-radius: 2px; box-shadow: 3px 4px 0 #dacfc5 }
+.ad-page-head { border-bottom: 1px solid #4d413b; padding-bottom: 7px }
+.ad-card-title { font: 550 1.32rem Georgia,serif }

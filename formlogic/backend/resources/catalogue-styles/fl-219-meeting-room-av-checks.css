@@ -1,0 +1,62 @@
+/* fl-219-meeting-room-av-checks */
+@media screen {
+  html[data-fl-app="fl-219-meeting-room-av-checks"] :is(body,#root,.av-app) { background-color:#f1f3f8; color-scheme:light }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-app { --catalogue-accent:#1a596d; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-topbar { background:radial-gradient(circle at 72% 50%,transparent 35px,#ffffff10 36px 44px,transparent 45px),radial-gradient(circle at calc(72% + 100px) 50%,transparent 35px,#ffffff10 36px 44px,transparent 45px),#171e37; border:0; border-bottom:1px solid #171e3727; color:#fff; box-shadow:0 4px 12px #171e370b; min-width:0; height:auto; border-radius:18px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-topbar h1 { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-topbar .av-brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-topbar h1::before { content:"▶" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:18px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f1f3f8; border:1px solid #171e3720; border-radius:18px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs .av-tab { background:transparent; border:0; border-radius:18px; color:#171e37; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs .av-tab:hover { background:#1a596d12; color:#171e37 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs .av-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#171e37; color:#fff }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-card { min-width:0; border-radius:18px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-value { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#171e37; overflow-wrap:anywhere }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-card { border-radius:24px; border-color:#171e3713; box-shadow:0 5px 9px #171e3709 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-value { font-weight:720 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#1a596d; border-color:#1a596d; color:#fff; border-radius:18px; font-weight:650 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#171e37; border-color:#171e37 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-empty-box { min-width:0; border-radius:18px; border:1px dashed #1a596d88; padding:clamp(22px,5vw,75px) 16px; background:linear-gradient(120deg,#fff,#f1f3f8); text-align:center }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-actions-row { min-width:0; padding:12px; background:#1a596d0c; border:1px solid #171e3722; border-radius:18px; gap:10px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-empty-box { font-size:16px; line-height:1.6 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-empty-box .av-actions-row { width:fit-content; margin-inline:auto; background:transparent; border:none }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-empty-box button { padding:12px 19px }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-topbar { padding-block:22px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs .av-tab { padding:9px 14px }
+}
+@media screen and (min-width: 1210px) {
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-app { display:grid; grid-template-columns:191px minmax(0,1fr); align-items:start; align-content:start; column-gap:18px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-app > * { grid-column:2; min-width:0 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-app > .av-topbar { grid-column:1/-1 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-app > .av-tabs { grid-column:1; grid-row:2/span 6; display:flex; flex-direction:column; align-self:start; align-items:stretch; gap:5px; max-height:none; position:relative; height:fit-content; flex-wrap:nowrap; overflow:visible; padding:12px; width:auto }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs::before { content:"AV checks"; font:700 11px/1.3 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.09em; color:#1a596d; padding:8px; border-bottom:1px solid #171e371c; margin-bottom:4px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs .av-tab { white-space:normal; text-align:left; max-width:100%; justify-content:flex-start; height:auto; padding:12px 9px; line-height:1.4; overflow-wrap:anywhere }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-tabs .av-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-card { padding:12px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-topbar { padding:12px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-topbar > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-topbar h1 { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] .av-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-219-meeting-room-av-checks"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+}

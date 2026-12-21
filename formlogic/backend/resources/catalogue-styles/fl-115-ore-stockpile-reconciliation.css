@@ -1,0 +1,24 @@
+/* Stockpile survey. Benches and a calibrated quantity table. */
+html {
+  --ink: #272e3a;
+  --ink-accent: #75411e;
+  --paper: #fff;
+  --canvas: #f2f2ee;
+  --mast: #29323b;
+  --heading: #fff;
+  --round: 6px;
+  --button: 4px;
+  --display: Consolas, ui-monospace, monospace;
+  --display-weight: 670;
+  --stamp: 5px;
+  --tab: 3px;
+  --tab-gap: 2px;
+  --tracking: -.04em;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23ffbd54' opacity='.26' d='M6 64l35-33 21 14 42-36 74 55z'/%3E%3Cpath fill='%23ffbd54' d='M12 64l30-29 17 14 22-5 21 20z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M3 67h184M79 36l25-27 66 56M117 13h34m-13 15h27m-8 15h27'/%3E%3C/svg%3E");
+}
+.fl-nav-btn { font-family: var(--fl-font-mono) }
+.fl-topbar { border-bottom: 3px solid #ffbd54 }
+.fl-main .fl-kpi-card:where(:not([class*=" is-"])) { box-shadow: none; border-radius: 3px; border: 1px solid #272e3a4d }
+.fl-kpi-value { font-family: var(--fl-font-mono) }
+.fl-card-head { border-bottom: 3px solid #dca348; padding-bottom: 12px }
+.fl-card { border-radius: 5px }

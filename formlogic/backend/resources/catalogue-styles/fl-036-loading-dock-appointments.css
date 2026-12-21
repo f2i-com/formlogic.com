@@ -1,0 +1,24 @@
+/* Dock appointments. Numbered bays and time slots. */
+html {
+  --ink: #1a3944;
+  --ink-accent: #006771;
+  --paper: #fff;
+  --canvas: #eff4f4;
+  --mast: #12343d;
+  --heading: #fff;
+  --round: 6px;
+  --button: 4px;
+  --display: Consolas, ui-monospace, monospace;
+  --display-weight: 670;
+  --stamp: 5px;
+  --tab: 3px;
+  --tab-gap: 2px;
+  --tracking: -.04em;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%239ce0d4' opacity='.26' d='M16 12h160v53H16z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M7 64h178M23 63V24h38v40m15 0V24h37v40m15 0V24h38v40M16 15h157M25 32h35M25 42h35m16-10h37m15 0h37m-37 9h37m-37 9h37'/%3E%3Cpath fill='%239ce0d4' d='M82 40h24v18H82z'/%3E%3C/svg%3E");
+}
+.fl-nav-btn { font-family: var(--fl-font-mono) }
+.fl-topbar { border-bottom: 3px solid #9ce0d4 }
+.fl-main .dock-kpi-card:where(:not([class*=" is-"])) { border-radius: var(--round); border-top: 3px solid #006771; box-shadow: none }
+.dock-standby-panel { border-left: 6px solid #ba6c26; border-radius: 5px }
+.dock-toolbar { padding: 10px; background: #fff }
+.dock-toolbar-group { gap: 9px }

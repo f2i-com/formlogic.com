@@ -1,0 +1,24 @@
+/* Print studio. Registration marks and proof swatches. */
+html {
+  --ink: #282636;
+  --ink-accent: #284596;
+  --paper: #fff;
+  --canvas: #f4f5f8;
+  --mast: #ffffff;
+  --heading: #282636;
+  --round: 3px;
+  --button: 3px;
+  --display: system-ui, sans-serif;
+  --display-weight: 800;
+  --stamp: 3px;
+  --tab: 2px;
+  --tab-gap: 1px;
+  --active: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23047f9e' d='M39 13h36v50H39z'/%3E%3Cpath fill='%23c92b65' d='M78 13h36v50H78z'/%3E%3Cpath fill='%23eec451' d='M117 13h36v50h-36z'/%3E%3Cpath fill='none' stroke='%23282636' stroke-width='2' d='M35 7H23v10m0 41v11h12m122 0h12V58m0-41V7h-12'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.045em; font-weight: 810 }
+.fl-topbar { border-bottom: 2px solid var(--ink) }
+.fl-main .fl-kpi-card:where(:not([class*=" is-"])) { box-shadow: none; border-radius: 3px; border: 1px solid #2826364d }
+.fl-spec-strip { border-block: 1px dashed #747787; background: #fff; padding-block: 10px }
+.fl-ver-btn { border-radius: 3px; font-family: var(--fl-font-mono) }
+.fl-topbar { border-image: linear-gradient(90deg,#0695ab 25%,#c92b65 25% 50%,#f3c531 50% 75%,#242333 75%) 1 }

@@ -1,0 +1,24 @@
+/* Allied health. A clear intake desk with availability filters. */
+html {
+  --ink: #143a42;
+  --ink-accent: #006874;
+  --paper: #fff;
+  --canvas: #f1f8f8;
+  --mast: #ccecea;
+  --heading: #143a42;
+  --round: 16px;
+  --button: 11px;
+  --display: "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 710;
+  --stamp: 12px 12px 16px 16px;
+  --tab: 12px;
+  --tab-tray: #ffffffed;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%234a939a' d='M81 9h26v17h18v24h-18v17H81V50H63V26h18z'/%3E%3Cpath fill='none' stroke='%23143a42' stroke-width='2' d='M6 40h17l5-12 10 21 6-9h12m75 0h18l7-12 9 21 6-9h14'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px }
+.fl-main { padding-top: 16px }
+.fl-main .ah-kpi:where(:not([class*=" is-"])) { border-radius: 12px; border-color: #143a4229; box-shadow: none }
+.ah-toolbar-filters { padding: 11px; border-radius: 12px; background: #e0f0ef }
+.ah-select-trigger { min-height: 43px }
+.ah-kpi-value { color: #145568 }

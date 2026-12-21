@@ -1,0 +1,23 @@
+/* Supplier samples. A material library with a fine-line comparison matrix. */
+html {
+  --ink: #333042;
+  --ink-accent: #5c4982;
+  --paper: #fff;
+  --canvas: #f5f4f8;
+  --mast: #f6f4ee;
+  --heading: #333042;
+  --round: 3px;
+  --button: 3px;
+  --display: system-ui, sans-serif;
+  --display-weight: 800;
+  --stamp: 3px;
+  --tab: 2px;
+  --tab-gap: 1px;
+  --active: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%239a7398' d='M22 12h44v50H22z'/%3E%3Cpath fill='%23668a96' d='M73 12h44v50H73z'/%3E%3Cpath fill='%239a7398' opacity='.26' d='M124 12h44v50h-44z'/%3E%3Cpath fill='none' stroke='%23333042' stroke-width='2' d='M23 49h42m8 0h44m7 0h44M30 55h10m40 0h10m42 0h10'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.045em; font-weight: 810 }
+.fl-topbar { border-bottom: 2px solid var(--ink) }
+.eng-panel { border-radius: 5px; box-shadow: 0 3px 0 #d9d5e5 }
+.eng-panel-header { border-bottom: 2px solid #695486; padding: 14px }
+.spec-card { border-left: 4px solid #9284b0 }

@@ -1,0 +1,60 @@
+/* fl-192-festival-stallholders */
+@media screen {
+  html[data-fl-app="fl-192-festival-stallholders"] :is(body,#root,.app-shell) { background-color:#fdf6eb; color-scheme:light }
+  html[data-fl-app="fl-192-festival-stallholders"] .app-shell { --catalogue-accent:#983810; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-192-festival-stallholders"] .top-bar { background:linear-gradient(133deg,#5731220b 24%,transparent 24%) 0 0/44px 44px,linear-gradient(-133deg,#5731220b 24%,transparent 24%) 0 0/44px 44px,#fff; border:0; border-bottom:4px solid #983810; color:#573122; box-shadow:0 4px 12px #5731220b; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-192-festival-stallholders"] .top-bar .brand-title { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#573122 }
+  html[data-fl-app="fl-192-festival-stallholders"] .top-bar .brand-sub { font-size:12px; line-height:1.45; color:#573122; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-192-festival-stallholders"] .top-bar .brand-mark { border-radius:5px; background-color:#983810; color:#fff; box-shadow:0 0 0 3px #57312224; flex-shrink:0 }
+  html[data-fl-app="fl-192-festival-stallholders"] .tab-bar { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #57312220; border-radius:6px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-192-festival-stallholders"] .tab-bar .tab-btn { background:transparent; border:0; border-radius:4px; color:#573122; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-192-festival-stallholders"] .tab-bar .tab-btn:hover { background:#98381012; color:#573122 }
+  html[data-fl-app="fl-192-festival-stallholders"] .tab-bar .tab-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#98381016; color:#573122; box-shadow:inset 4px 0 0 #983810 }
+  html[data-fl-app="fl-192-festival-stallholders"] .tab-bar .tab-btn .tab-count { background:#fdf6eb; color:#573122; border:1px solid #57312228; min-width:1.45em }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-card { min-width:0; border-radius:6px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-val { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#573122; overflow-wrap:anywhere }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-card { border:1px dashed #57312255; border-left:5px solid #983810; border-radius:5px }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-label { font-family:Consolas,monospace }
+  html[data-fl-app="fl-192-festival-stallholders"] .card { border-radius:6px; border-color:#57312224; box-shadow:0 2px 3px #57312205,0 8px 22px #57312206; min-width:0 }
+  html[data-fl-app="fl-192-festival-stallholders"] .card-title { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#573122; overflow-wrap:anywhere }
+  html[data-fl-app="fl-192-festival-stallholders"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-192-festival-stallholders"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#983810; border-color:#983810; color:#fff; border-radius:4px; font-weight:650 }
+  html[data-fl-app="fl-192-festival-stallholders"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#573122; border-color:#573122 }
+  html[data-fl-app="fl-192-festival-stallholders"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:6px; max-width:100% }
+  html[data-fl-app="fl-192-festival-stallholders"] .pitch-bay { min-width:0; border-radius:3px 13px 13px 3px; border-left-style:dashed; border-left-width:3px; padding:13px }
+  html[data-fl-app="fl-192-festival-stallholders"] .zone-header { min-width:0; border-bottom:1px solid #57312226; padding-bottom:12px; margin-bottom:12px; row-gap:8px }
+  html[data-fl-app="fl-192-festival-stallholders"] .bay-code { font:700 17px/1.2 Consolas,monospace }
+  html[data-fl-app="fl-192-festival-stallholders"] .bay-stall { white-space:normal; overflow-wrap:anywhere; line-height:1.45 }
+  html[data-fl-app="fl-192-festival-stallholders"] .zone-block { padding:14px; background-color:#fdf6eb; border-radius:10px }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-192-festival-stallholders"] .top-bar { padding-block:17px }
+  html[data-fl-app="fl-192-festival-stallholders"] .tab-bar { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-192-festival-stallholders"] .tab-bar .tab-btn { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-192-festival-stallholders"] .top-bar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-192-festival-stallholders"] .tab-bar { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-192-festival-stallholders"] .tab-bar .tab-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-card { padding:12px }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-192-festival-stallholders"] .top-bar { padding:12px }
+  html[data-fl-app="fl-192-festival-stallholders"] .top-bar > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-192-festival-stallholders"] .top-bar .brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-192-festival-stallholders"] .kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-192-festival-stallholders"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-192-festival-stallholders"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-192-festival-stallholders"] .card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-192-festival-stallholders"] .card-title { font-size:16px }
+  html[data-fl-app="fl-192-festival-stallholders"] .pitch-bay { padding:11px }
+}

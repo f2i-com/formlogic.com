@@ -11,6 +11,26 @@ use PHPUnit\Framework\TestCase;
 
 final class CataloguePresentationTest extends TestCase
 {
+    public function testEachReviewedAppHasItsOwnSelfContainedStyle(): void
+    {
+        $dir = dirname(__DIR__, 2) . '/resources/';
+        $registry = json_decode((string) file_get_contents($dir . 'catalogue-appearance.json'), true, 8, JSON_THROW_ON_ERROR);
+        $files = glob($dir . 'catalogue-styles/*.css') ?: [];
+        self::assertCount(281, $files);
+        $designs = [];
+        foreach ($files as $file) {
+            $slug = basename($file, '.css');
+            self::assertArrayHasKey($slug, $registry);
+            $css = (string) file_get_contents($file);
+            self::assertDoesNotMatchRegularExpression('~</style|@import|url\\(\\s*+(?!["\\x27]?data:image/)~i', $css, $slug);
+            $rules = preg_replace('~/\\*.*?\\*/|\\s+~s', '', str_replace($slug, '', $css));
+            self::assertNotEmpty($rules);
+            $signature = hash('sha256', (string) $rules);
+            self::assertArrayNotHasKey($signature, $designs, $slug);
+            $designs[$signature] = $slug;
+        }
+    }
+
     public function testOnlyReviewedHtmlGetsPresentationAndNewInstallsKeepTheirProject(): void
     {
         $env = $_ENV;
@@ -27,6 +47,9 @@ final class CataloguePresentationTest extends TestCase
                 $files = $project['files'];
                 $styled = CataloguePresentation::decorate($slug, $files);
                 self::assertStringContainsString('data-fl-guest=', $styled['index.html'], $slug);
+                self::assertStringContainsString('data-fl-app="' . $slug . '"', $styled['index.html']);
+                $stylePath = dirname(__DIR__, 2) . '/resources/catalogue-styles/' . $slug . '.css';
+                self::assertStringContainsString((string) file_get_contents($stylePath), $styled['index.html'], $slug);
                 self::assertStringContainsString('<style media="screen">', $styled['index.html'], $slug);
                 if (str_contains($styled['index.html'], 'data-fl-guest="standard"')) {
                     self::assertStringContainsString('--catalogue-icon:url(', $styled['index.html'], $slug);

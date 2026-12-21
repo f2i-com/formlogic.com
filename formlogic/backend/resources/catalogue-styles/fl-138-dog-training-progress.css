@@ -1,0 +1,25 @@
+/* Dog school. Agility course and a training diary. */
+html {
+  --ink: #293747;
+  --ink-accent: #275087;
+  --paper: #fff;
+  --canvas: #eff5fb;
+  --mast: #c5e4f1;
+  --heading: #293747;
+  --round: 20px;
+  --button: 18px;
+  --display: "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 700;
+  --stamp: 48% 52% 48% 42%;
+  --tab: 22px;
+  --tray-radius: 25px;
+  --tab-tray: #ffffffd9;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23c46135' d='M16 55l12-35 13 35zm139 0 11-35 12 35z'/%3E%3Cpath fill='%234c7fab' d='M62 57V37a33 33 0 0 1 66 0v20h-12V37a21 21 0 1 0-42 0v20z'/%3E%3Cpath fill='none' stroke='%23293747' stroke-width='2' d='M5 61h180'/%3E%3C/svg%3E");
+}
+.fl-brand::before { transform: rotate(-5deg) }
+.fl-card { border-radius: 21px 21px 21px 6px }
+.fl-main .dt-kpi:where(:not([class*=" is-"])) { border-radius: 14px 14px 4px 14px; border-color: transparent; box-shadow: 0 3px 0 #29374713 }
+.dt-card { border-radius: 18px; border-bottom: 3px solid #bbdaeb }
+.dt-card-title { font-size: 1.16rem }
+.dt-actions { gap: 10px }

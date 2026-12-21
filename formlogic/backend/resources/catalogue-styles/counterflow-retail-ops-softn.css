@@ -1,0 +1,22 @@
+/* CounterFlow · shelf register */
+:root {
+  --desk-ink: #3f211c;
+  --desk-detail: #923918;
+  --desk-banner: #fff6e9;
+  --desk-radius: 6px;
+  --desk-face: var(--desk-serif);
+  --desk-stat: #fffcf8;
+  --desk-section: #fff9f2;
+  --desk-corner: 3px;
+  --desk-nav-radius: 3px;
+  --desk-button: 4px;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%2355231c' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23ed7046' d='M17 30H71L80 83H9Z'/%3E%3Cpath fill='%23f7bb4e' d='M72 30L88 77L80 83Z'/%3E%3Cpath d='M30 43V27A15 15 0 0 1 60 27V43M25 40H35M55 40H65'/%3E%3Cpath fill='%23fff' d='M39 48L61 50L62 61L49 75L34 60ZM48 54H51'/%3E%3C/svg%3E");
+}
+
+.cf-split .cf-sku { font: 700 12px var(--desk-mono); padding: 4px 7px; border-radius: 3px; }
+.cf-stock-meter__track { height: 7px; border-radius: 2px; }
+.cf-stock-meter__nums { font-size: 12.5px; }
+.cf-sku-card .cf-sku-card__head { border-bottom: 1px dashed #c8b6a2; padding-block: 18px; }
+.cf-sku-card__price { font-family: var(--desk-serif); }
+.cf-split .cf-rail-item__foot .k-btn { min-height: 34px; }
+@media (min-width: 1240px) { .cf-split { grid-template-columns: minmax(0, 1fr) minmax(270px, 29%); } }

@@ -1,0 +1,56 @@
+/* Consignment store payouts */
+html[data-fl-app="fl-084-consignment-store-payouts"] { --catalogue-accent: #734164; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f9f4f8; --fl-primary: #734164; --fl-primary-hover: #44313b; --fl-primary-soft: #f4f0f3; --fl-primary-border: #e1dee0; }
+:is(body, .cs-app) { background-color: #f9f4f8; font-family: system-ui,"Segoe UI",sans-serif; }
+.cs-topbar { background: linear-gradient(145deg,transparent 45%,#ffffff0c 45% 67%,transparent 67%),linear-gradient(55deg,transparent 62%,#ffffff0d 62%), #44313b; color: white; border-bottom: 2px solid #f8bede; box-shadow: none; }
+.cs-topbar { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.cs-brand { min-width: 0; max-width: 100%; }
+.cs-topbar h1 { font-family: system-ui,"Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,21px); letter-spacing: -.04em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.cs-topbar .cs-brand-sub { color: #fce0ef; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.cs-brand { position: relative; padding-left: 56px; min-height: 42px; }
+.cs-brand::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2344313b%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M13.172%202a2%202%200%200%201%201.414.586l6.71%206.71a2.4%202.4%200%200%201%200%203.408l-4.592%204.592a2.4%202.4%200%200%201-3.408%200l-6.71-6.71A2%202%200%200%201%206%209.172V3a1%201%200%200%201%201-1z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%207v6.172a2%202%200%200%200%20.586%201.414l6.71%206.71a2.4%202.4%200%200%200%203.191.193%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%226.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #f8bede; border: 0; border-radius: 12px; box-shadow: 0 0 0 3px #ffffff15; }
+.cs-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.cs-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.cs-nav .cs-nav-btn { border: 0; border-radius: 7px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.cs-nav .cs-nav-btn:hover { background: #ffffff22; }
+.cs-nav .cs-nav-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.cs-nav-btn-active) { background: #f8bede; color: #44313b; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.cs-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.cs-kpi-grid > .cs-kpi { min-width: 0; padding: 14px; border-radius: 12px; overflow-wrap: anywhere; box-shadow: none; }
+.cs-kpi .cs-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.cs-kpi .cs-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: system-ui,"Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: normal; }
+.cs-kpi-grid > .cs-kpi:last-child { border: 2px solid #734164; background-color: #f4f0f3; }
+
+/* Work surface */
+.cs-card { border-radius: 12px; border-color: #e1dee0; box-shadow: 0 2px 6px #44313b0c; min-width: 0; }
+.cs-card-head { border-color: #e1dee0; align-items: center; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 7px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 7px; }
+body table thead th { background-color: #f4f0f3; color: #44313b; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .cs-split { grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 20px; align-items: start; }
+}
+.cs-seller-strip { padding: 13px; background-color: #f4f0f3; border: 1px solid #e1dee0; border-radius: 12px; }
+.cs-collection-box { border-block-width: 1px; border-inline-start: 2px dashed #ae91a5; border-radius: 7px; padding: 13px 14px; box-shadow: 0 2px 5px #44313b0c; }
+
+@media (max-width: 960px) {
+  .cs-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .cs-topbar { height: auto; flex-wrap: wrap; }
+  .cs-nav { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .cs-topbar { position: relative; top: auto; height: auto; }
+  .cs-topbar { gap: 10px; padding-inline: 12px; }
+  .cs-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .cs-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .cs-nav .cs-nav-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .cs-nav .cs-nav-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .cs-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .cs-kpi-grid > .cs-kpi { padding: 10px; }
+  .cs-kpi-grid > .cs-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .cs-kpi .cs-kpi-val { font-size: 17px; }
+}

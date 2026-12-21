@@ -1,0 +1,68 @@
+/* Rental property inspections */
+html[data-fl-app="fl-053-rental-property-inspections"] { --catalogue-accent: #0c6861; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #eff7f6; --fl-primary: #0c6861; --fl-primary-hover: #133e39; --fl-primary-soft: #ecf3f3; --fl-primary-border: #d9e0df; }
+:is(body, .rc-shell) { background-color: #eff7f6; font-family: system-ui,"Segoe UI",sans-serif; }
+.rc-topbar { background: repeating-linear-gradient(0deg,#ffffff0c 0 1px,transparent 1px 18px), #133e39; color: white; border-bottom: 4px solid #8dedcc; box-shadow: none; }
+.rc-topbar { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.rc-brand { min-width: 0; max-width: 100%; }
+.rc-topbar .rc-brand-title { font-family: "Trebuchet MS","Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,22px); letter-spacing: -.035em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.rc-topbar .rc-brand-sub { color: #c9f7e7; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+html[data-fl-app] .rc-topbar .rc-brand-icon { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23133e39%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2011h4%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2016h4%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M8%2011h.01%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M8%2016h.01%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #8dedcc; border: 0; border-radius: 16px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
+.rc-topbar .rc-brand-icon > svg { visibility: hidden; }
+.rc-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.rc-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.rc-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; height: auto; }
+.rc-nav { order: 3; flex: 1 0 100%; width: 100%; height: auto; justify-content: flex-start; padding-top: 10px; border-top: 1px solid #ffffff30; }
+.rc-nav .rc-nav-btn { border: 0; border-radius: 9px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.rc-nav .rc-nav-btn:hover { background: #ffffff22; }
+.rc-nav .rc-nav-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.rc-nav-btn-active) { background: #8dedcc; color: #133e39; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.rc-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.rc-kpi-grid > .rc-kpi { min-width: 0; padding: 14px; border-radius: 14px; overflow-wrap: anywhere; box-shadow: none; }
+.rc-kpi .rc-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.rc-kpi .rc-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: "Trebuchet MS","Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: normal; }
+.rc-kpi-grid { gap: 0; background: white; border-radius: 14px; border: 1px solid #d9e0df; }
+.rc-kpi-grid > .rc-kpi { border-radius: 0; border-width: 0 0 0 1px; border-left-color: #d9e0df; box-shadow: inset 0 -1px #d9e0df; }
+.rc-kpi .rc-kpi-label { padding-bottom: 6px; margin-bottom: 5px; border-bottom: 2px solid #d9e0df; }
+
+/* Work surface */
+.rc-card { border-radius: 14px; border-color: #d9e0df; box-shadow: 0 2px 6px #133e390c; min-width: 0; }
+.rc-card-head { border-color: #d9e0df; align-items: center; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 9px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 9px; }
+body table thead th { background-color: #ecf3f3; color: #133e39; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .rc-layout { grid-template-columns: minmax(0,3fr) minmax(0,8fr); gap: 20px; align-items: start; }
+}
+.rc-report-card { padding: 16px; box-shadow: 0 4px 12px #133e3910; border-radius: 14px; border-top-width: 3px; }
+.rc-report-card:is(:focus-visible,:hover) { outline: 2px solid #0c6861; outline-offset: -2px; }
+.rc-fixture-card { padding-top: 13px; border-block-start: 2px solid #0c6861; }
+.rc-original-box { padding: 13px; background-color: #ecf3f3; border: 1px solid #d9e0df; border-radius: 14px; }
+.rc-comment-thread { border-inline-start: 3px solid #d9e0df; padding: 12px 14px; border-radius: 0 9px 9px 0; margin-block-end: 8px; }
+
+@media (max-width: 600px) {
+  .rc-brand { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 10px; }
+  .rc-brand > :not(.rc-brand-icon) { min-width: 0; grid-column: 2; }
+}
+
+@media (max-width: 960px) {
+  .rc-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .rc-topbar { height: auto; flex-wrap: wrap; }
+  .rc-nav { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .rc-topbar { position: relative; top: auto; height: auto; }
+  .rc-topbar { gap: 10px; padding-inline: 12px; }
+  .rc-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .rc-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .rc-nav .rc-nav-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .rc-nav .rc-nav-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .rc-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .rc-kpi-grid > .rc-kpi { padding: 10px; }
+  .rc-kpi-grid > .rc-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .rc-kpi .rc-kpi-val { font-size: 17px; }
+}

@@ -1,0 +1,24 @@
+/* Caravan service. Roadside colours and a workshop stage strip. */
+html {
+  --ink: #1d393b;
+  --ink-accent: #15615d;
+  --paper: #fff;
+  --canvas: #eff5ef;
+  --mast: #f3d5a0;
+  --heading: #1d393b;
+  --round: 16px;
+  --button: 11px;
+  --display: "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 710;
+  --stamp: 12px 12px 16px 16px;
+  --tab: 12px;
+  --tab-tray: #ffffffed;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%2343857e' d='M35 53V28Q35 11 60 11h58q20 0 20 18v26H35z'/%3E%3Cpath fill='%239c4a2d' d='M9 31l12-24 11 24zm131 4 15-29 15 29z'/%3E%3Cpath fill='%231d393b' d='M67 49a10 10 0 1 0 .1 0'/%3E%3Cpath fill='none' stroke='%231d393b' stroke-width='2' d='M9 66h177M87 54V24h20v30M49 22h26v14H49zM135 55h24m-4 0V25'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px }
+.fl-main { padding-top: 16px }
+.fl-main .rv-kpi:where(:not([class*=" is-"])) { border-radius: 18px; box-shadow: 0 5px 18px #1d393b10; border-color: transparent }
+.rv-stage-strip { padding: 8px; background: #e7f2ee; border-radius: 16px }
+.rv-stage-pill { min-height: 40px }
+.rv-muted { color: #4e6666 }

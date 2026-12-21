@@ -1,10 +1,13 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Lock, Monitor, Play, RefreshCw, ShieldCheck, Smartphone, Sparkles, Database } from 'lucide-react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { ChevronDown, Palette, Lock, Monitor, Play, RefreshCw, ShieldCheck, Smartphone, Sparkles, Database } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { resolveFileUrl, type MarketplaceDemoSession } from '../../lib/api';
 import { sandboxSession, type SandboxIssue } from '../../lib/demoSandboxSession';
 import { currentSessionGeneration, subscribeSessionGeneration } from '../../lib/sessionGeneration';
 import { measurePilot } from '../../lib/pilotMetrics';
+import { subscribeDemoDesign, type DemoDesignPreview } from '../../lib/demoDesign';
+import type { SoftnBrand } from '../../types/app';
+import { CatalogueBrandPanel } from '../apps/CatalogueBrandPanel';
 import { SandboxTask } from './SandboxTask';
 import { cn } from '../../lib/utils';
 
@@ -40,6 +43,19 @@ function SandboxViewer({ session, name, busy, reload, replace }: {
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [problem, setProblem] = useState<'slow' | 'failed'>();
+  const toggle = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+  const [preview, setPreview] = useState<DemoDesignPreview | null>(null);
+  const [editor, setEditor] = useState<DemoDesignPreview | null>(null);
+  const [applied, setApplied] = useState<{ target: DemoDesignPreview; brand: SoftnBrand }>();
+  const expanded = !!preview && preview === editor && !problem;
+  const current = applied?.target === preview ? applied.brand : undefined;
+  // Keep the temporary design scoped to this frame's preview connection.
+  useLayoutEffect(() => subscribeDemoDesign(frame, session, setPreview), [session]);
+  const collapse = () => {
+    setEditor(null);
+    toggle.current?.focus({ preventScroll: true });
+  };
   useLayoutEffect(() => {
     if (session.frameSignal !== 1) return;
     let settled = false;
@@ -63,7 +79,13 @@ function SandboxViewer({ session, name, busy, reload, replace }: {
     };
   }, [session]);
   return (
-    <div className="flex h-full flex-col">
+    <div className="@container flex h-full flex-col" onKeyDown={event => {
+      if (expanded && event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        collapse();
+      }
+    }}>
       {problem && (
         <div role="alert" className="space-y-2 border-b border-amber-200 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
           <p>{problem === 'failed' ? 'The app encountered a problem while loading.' : 'Still waiting for the app to load.'} Reload the viewer to keep your temporary records, or start over with a new copy.</p>
@@ -73,15 +95,44 @@ function SandboxViewer({ session, name, busy, reload, replace }: {
           </div>
         </div>
       )}
-      <iframe
-        ref={frame}
-        title={name + ' live sandbox'}
-        src={resolveFileUrl(session.framePath)}
-        onLoad={session.frameSignal === 1 ? undefined : () => measurePilot('sandbox_ready', session.slug)}
-        sandbox="allow-scripts allow-forms"
-        referrerPolicy="no-referrer"
-        className="min-h-0 w-full flex-1 border-0 bg-white"
-      />
+      {preview && !problem && (
+        <button ref={toggle} type="button" aria-expanded={expanded} aria-controls={expanded ? panelId : undefined}
+          disabled={busy} onClick={() => setEditor(expanded ? null : preview)}
+          className="flex min-h-11 w-full shrink-0 cursor-pointer items-center gap-2 border-b border-slate-200 bg-white px-3 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:-outline-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:text-primary-300 dark:hover:bg-slate-800">
+          <Palette className="size-4 shrink-0" aria-hidden="true" />
+          Try colours and logo
+          <span className="ml-auto hidden -space-x-1 @min-[17rem]:flex" aria-hidden="true">
+            <span className="size-4 rounded-full border border-black/10" style={{ backgroundColor: current?.primary ?? preview.design.primary }} />
+            <span className="size-4 rounded-full border border-black/10" style={{ backgroundColor: current?.secondary ?? preview.design.secondary }} />
+          </span>
+          <ChevronDown className={cn('size-4 shrink-0', expanded && 'rotate-180')} aria-hidden="true" />
+        </button>
+      )}
+      <div className="relative flex min-h-0 flex-1">
+        <iframe
+          ref={frame}
+          title={name + ' live sandbox'}
+          src={resolveFileUrl(session.framePath)}
+          onLoad={session.frameSignal === 1 ? undefined : () => measurePilot('sandbox_ready', session.slug)}
+          sandbox="allow-scripts allow-forms"
+          referrerPolicy="no-referrer"
+          inert={expanded}
+          className="min-h-0 w-full flex-1 border-0 bg-white"
+        />
+        {expanded && (
+          <div id={panelId} className="absolute inset-0 overflow-y-auto overscroll-contain scroll-pb-28 bg-white px-3 pt-4 dark:bg-slate-900">
+            <div className="mx-auto max-w-2xl">
+              <CatalogueBrandPanel preview name={name} design={preview.design} disabled={busy} saved={current}
+                onSave={async brand => {
+                  if (!await preview.apply(brand)) return false;
+                  setApplied({ target: preview, brand });
+                  collapse();
+                  return true;
+                }} />
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

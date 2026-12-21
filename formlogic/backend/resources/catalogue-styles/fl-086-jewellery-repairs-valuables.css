@@ -1,0 +1,23 @@
+/* Jewellery bench. Gem facets and a cream repair ticket. */
+html {
+  --ink: #382936;
+  --ink-accent: #713957;
+  --paper: #fff;
+  --canvas: #faf5ee;
+  --mast: #472d43;
+  --heading: #fff;
+  --round: 18px;
+  --button: 20px;
+  --display: Georgia, serif;
+  --display-weight: 560;
+  --stamp: 13px 13px 4px 13px;
+  --tab: 24px;
+  --active: var(--paper);
+  --active-text: var(--ink-accent);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23f0cd83' opacity='.26' d='M46 30l21-19h54l22 19-48 37z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M46 30l21-19h54l22 19-48 37zM46 30h97M67 11l28 56 26-56M75 30l20-19 16 19'/%3E%3Cpath fill='%23f0cd83' d='M168 5l4 11 11 4-11 4-4 10-4-10-10-4 10-4z'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.036em }
+.fl-nav-btn:not(.is-active) { border: 1px solid #ffffff47 }
+.atelier-panel { border-radius: 12px; border: 1px solid #cfb899 }
+.atelier-panel-header { background: #f2e7d9; padding: 15px }
+.atelier-panel-title { font: 500 1.3rem Georgia,serif }

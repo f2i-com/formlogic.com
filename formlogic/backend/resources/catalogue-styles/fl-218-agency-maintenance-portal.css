@@ -1,0 +1,25 @@
+/* Agency support. Browser mockups and review pinboards. */
+html {
+  --ink: #312b48;
+  --ink-accent: #5e3ea0;
+  --paper: #fff;
+  --canvas: #f6f3fc;
+  --mast: #e9e0f8;
+  --heading: #312b48;
+  --round: 5px;
+  --button: 4px;
+  --display: "Segoe UI", system-ui, sans-serif;
+  --display-weight: 740;
+  --stamp: 6px;
+  --active: var(--ink);
+  --tray-radius: 3px;
+  --tab-gap: 0;
+  --nav-gap: 8px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%238363b9' opacity='.26' d='M29 8h135v58H29z'/%3E%3Cpath fill='none' stroke='%23312b48' stroke-width='2' d='M29 8h135v58H29zM29 21h135M38 15h2m5 0h2m5 0h2'/%3E%3Cpath fill='%238363b9' d='M38 30h47v29H38zm56 0h59v7H94zm0 13h33v7H94z'/%3E%3Cpath fill='%23d8864e' d='M139 40v30l9-8 12 4z'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-top: 4px solid #8363b9 }
+.fl-brand-sub { font-family: var(--fl-font-mono) }
+.fl-main .kpi-card:where(:not([class*=" is-"])) { border-radius: 14px 14px 4px 14px; border-color: transparent; box-shadow: 0 3px 0 #312b4813 }
+.wire-card { border: 1px dashed #7f6c95; border-radius: 6px }
+.req-card { border-radius: 5px 13px 13px 5px; border-inline-start: 4px solid #8058b4 }
+.compare-grid { gap: 15px }

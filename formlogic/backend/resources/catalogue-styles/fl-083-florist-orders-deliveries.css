@@ -1,0 +1,60 @@
+/* Florist orders deliveries */
+html[data-fl-app="fl-083-florist-orders-deliveries"] { --catalogue-accent: #87516c; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #fbf6f6; --fl-primary: #87516c; --fl-primary-hover: #203e34; --fl-primary-soft: #f6f1f4; --fl-primary-border: #dbe0df; }
+:is(body, .florist-app) { background-color: #fbf6f6; font-family: system-ui,"Segoe UI",sans-serif; }
+.florist-header { background: radial-gradient(ellipse 150px 70px at 62% 110%,#ffffff14,transparent 85%),radial-gradient(ellipse 100px 120px at 70% 0%,#ffffff13,transparent 76%), #203e34; color: white; border-bottom: 4px solid #ffccd8; box-shadow: none; }
+.florist-header { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.florist-header > div:first-child { min-width: 0; max-width: 100%; }
+.florist-header .florist-brand-title { font-family: Georgia,"Times New Roman",serif; font-size: clamp(18px,1.68vw,25px); letter-spacing: -.024em; font-weight: 700; font-style: italic; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.florist-header .florist-brand-kicker { color: #ffe7ed; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.florist-header > div:first-child { position: relative; padding-left: 56px; min-height: 42px; }
+.florist-header > div:first-child::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23203e34%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M12%205a3%203%200%201%201%203%203m-3-3a3%203%200%201%200-3%203m3-3v1M9%208a3%203%200%201%200%203%203M9%208h1m5%200a3%203%200%201%201-3%203m3-3h-1m-2%203v-1%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22M12%2010v12%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2022c4.2%200%207-1.667%207-5-4.2%200-7%201.667-7%205%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2022c-4.2%200-7-1.667-7-5%204.2%200%207%201.667%207%205%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #ffccd8; border: 0; border-radius: 50% 50% 50% 8px; box-shadow: 0 0 0 3px #ffffff15; }
+.florist-container { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.florist-tabs { height: auto; max-width: 100%; min-width: 0; background: transparent; border: none; box-shadow: none; }
+.florist-tabs { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.florist-tabs { padding: 9px clamp(10px,2.2vw,32px); background-color: #fff; border-bottom: 1px solid #dbe0df; }
+.florist-tabs .florist-tab-btn { border: 0; border-radius: 999px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: transparent; color: #1c342f; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.florist-tabs .florist-tab-btn:hover { background: #f6f1f4; }
+.florist-tabs .florist-tab-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.florist-tab-btn-active) { background: #87516c; color: #fff; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.florist-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.florist-kpi-grid > .florist-kpi { min-width: 0; padding: 14px; border-radius: 15px; overflow-wrap: anywhere; box-shadow: none; }
+.florist-kpi .florist-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.florist-kpi .florist-kpi-value { font-size: clamp(17px,1.57vw,24px); font-family: Georgia,"Times New Roman",serif; font-weight: 700; letter-spacing: -.024em; font-variant-numeric: tabular-nums; white-space: normal; }
+.florist-kpi-grid > .florist-kpi { border-color: transparent; box-shadow: 0 4px 12px #203e3412; padding-block: 17px; }
+
+/* Work surface */
+.florist-card { border-radius: 15px; border-color: #dbe0df; box-shadow: 0 2px 6px #203e340c; min-width: 0; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 10px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 10px; }
+body table thead th { background-color: #f6f1f4; color: #203e34; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .florist-bench-grid { grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 20px; align-items: start; }
+}
+.florist-filter-bar { padding-block: 11px; border-block: 1px solid #dbe0df; gap: 10px; }
+.florist-order-item { padding: 16px; box-shadow: 0 4px 12px #203e3410; border-radius: 15px; border-top-width: 3px; }
+.florist-order-item:is(:focus-visible,:hover) { outline: 2px solid #87516c; outline-offset: -2px; }
+.gift-enclosure-card { border-block-width: 1px; border-inline-start: 2px dashed #b99aaa; border-radius: 10px; padding: 13px 14px; box-shadow: 0 2px 5px #203e340c; }
+.gift-enclosure-card:is(:focus-visible,:hover) { outline: 2px solid #87516c; outline-offset: -2px; }
+.gift-enclosure-quote { font: italic 700 17px/1.34 Georgia,"Times New Roman",serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
+
+@media (max-width: 960px) {
+  .florist-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .florist-header { height: auto; flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .florist-header { position: relative; top: auto; height: auto; }
+  .florist-header { gap: 10px; padding-inline: 12px; }
+  .florist-header > div:first-child { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .florist-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .florist-tabs .florist-tab-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .florist-tabs .florist-tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .florist-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .florist-kpi-grid > .florist-kpi { padding: 10px; }
+  .florist-kpi-grid > .florist-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .florist-kpi .florist-kpi-value { font-size: 17px; }
+}

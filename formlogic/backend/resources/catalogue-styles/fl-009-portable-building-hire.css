@@ -1,0 +1,23 @@
+/* Portable buildings. Yard map and loading lanes. */
+html {
+  --ink: #213841;
+  --ink-accent: #176477;
+  --paper: #fff;
+  --canvas: #eff4f4;
+  --mast: #193f49;
+  --heading: #fff;
+  --round: 10px;
+  --button: 7px;
+  --display: system-ui, sans-serif;
+  --display-weight: 730;
+  --stamp: 9px;
+  --tab-gap: 2px;
+  --tab-tray: #ffffff16;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23f1bc4e' opacity='.26' d='M26 22h138v38H26z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M17 63h162M26 59V21h138v38zM80 58V31H64v27m35-26h22v14H99zm32 0h21v14h-21zM14 14h165M35 56V30m7 26V30m8 26V30'/%3E%3Cpath fill='%23f1bc4e' d='M19 15h153v6H19z'/%3E%3C/svg%3E");
+}
+.fl-nav { border-top: 1px solid #ffffff38; border-radius: 0; padding-top: 8px }
+.fl-nav-btn.is-active { box-shadow: inset 0 -3px #f1bc4e }
+.fl-main .mod-kpi:where(:not([class*=" is-"])) { border-radius: 5px; border-inline-start: 4px solid #176477; box-shadow: none }
+.mod-col { border-radius: 8px; background: #e3eaeb; padding: 13px }
+.mod-col-header { text-transform: uppercase; letter-spacing: .04em; font-size: .84rem }
+.mod-card { box-shadow: 0 3px 4px #14384810 }

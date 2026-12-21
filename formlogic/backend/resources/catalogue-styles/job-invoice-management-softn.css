@@ -1,0 +1,23 @@
+/* Job and Invoice Desk · receivables ledger */
+:root {
+  --desk-ink: #112a4c;
+  --desk-detail: #1d53ac;
+  --desk-banner: #fff;
+  --desk-radius: 8px;
+  --desk-face: var(--guest-font);
+  --desk-outline: 0;
+  --desk-stat: #eff5ff;
+  --desk-corner: 6px;
+  --desk-button: 6px;
+  --desk-nav-radius: 6px;
+  --desk-section: #f8faff;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%2318385d' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%2381b8f5' d='M14 14H68V86H14Z'/%3E%3Cpath fill='%23fff' d='M21 8H76V78L68 73L61 78L54 73L47 78L40 73L33 78L28 73L21 78ZM31 19H50M31 30H64M31 39H64M31 48H42'/%3E%3Cpath fill='%2398e9bc' d='M67 48A18 18 0 1 1 66.9 48Z'/%3E%3Cpath d='M59 66L65 72L76 59'/%3E%3C/svg%3E");
+}
+
+.ji-split .ledger-amount { font-variant-numeric: tabular-nums; letter-spacing: -.025em; font-family: var(--guest-font); }
+.ji-split .ledger-amount--lg { font-size: 20px; }
+.ji-split .doc-num { border-radius: 4px; font: 700 12px var(--desk-mono); }
+.ji-rail-item__foot { padding-top: 7px; border-top: 1px dashed #d3dce6; }
+.ji-stage-dots { gap: 4px; }
+.ji-quick-actions .k-btn { min-height: 38px; }
+@media (min-width: 1180px) { .ji-split { grid-template-columns: minmax(0, 1fr) minmax(260px, 32%); } }

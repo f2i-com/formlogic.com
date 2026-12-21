@@ -1,0 +1,24 @@
+/* Electrical jobs. Test bench labels and copper traces. */
+html {
+  --ink: #192741;
+  --ink-accent: #9c4016;
+  --paper: #fff;
+  --canvas: #f5f4f1;
+  --mast: #1a2c40;
+  --heading: #fff;
+  --round: 6px;
+  --button: 4px;
+  --display: Consolas, ui-monospace, monospace;
+  --display-weight: 670;
+  --stamp: 5px;
+  --tab: 3px;
+  --tab-gap: 2px;
+  --tracking: -.04em;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M6 17h47l19 18m-68 6h43l21 19h16m21-44h22l14 15h45m-70 21h47l10-10h13M54 37a4 4 0 1 1-1 0m93-25a4 4 0 1 1-1 0'/%3E%3Cpath fill='%23fbb740' d='M94 5 70 43h21l-5 27 30-42H96l9-23z'/%3E%3C/svg%3E");
+}
+.fl-nav-btn { font-family: var(--fl-font-mono) }
+.fl-topbar { border-bottom: 3px solid #fbb740 }
+.fl-main .spk-kpi:where(:not([class*=" is-"])) { border-radius: var(--round); border-top: 3px solid #9c4016; box-shadow: none }
+.spk-search-bar { border-radius: 4px; border: 1px solid #c8ced7; background: white }
+.spk-search-input { font-family: var(--fl-font-mono) }
+.spk-site-group { border-left: 3px solid #ba5d20; padding-left: 8px }

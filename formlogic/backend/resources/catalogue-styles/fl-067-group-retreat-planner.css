@@ -1,0 +1,23 @@
+/* Retreats. Layered mountain ranges and a soft itinerary. */
+html {
+  --ink: #293b2b;
+  --ink-accent: #466049;
+  --paper: #fff;
+  --canvas: #f5f4ea;
+  --mast: #e4e9d3;
+  --heading: #293b2b;
+  --round: 14px;
+  --button: 10px;
+  --display: Georgia, serif;
+  --display-weight: 500;
+  --stamp: 24px 4px 24px 4px;
+  --tab-gap: 2px;
+  --tab: 4px 15px 4px 15px;
+  --tray-radius: 0;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23cb8454' d='M129 5a17 17 0 1 0 .1 0'/%3E%3Cpath fill='%2371946b' opacity='.26' d='M4 65 70 8l43 57z'/%3E%3Cpath fill='%2371946b' d='M39 65 112 24l66 41z'/%3E%3Cpath fill='%23293b2b' d='M0 64q72-21 188 0v5H0z'/%3E%3C/svg%3E");
+}
+.fl-topbar { margin: 15px var(--page-gutter) 0; border-radius: 19px 19px 19px 4px; position: relative }
+.fl-demo-banner { background: transparent; border: none }
+.rt-hero { background: linear-gradient(120deg,#314e40,#55623e); border-radius: 20px 20px 5px 20px }
+.rt-hero-title { font-family: Georgia,serif }
+.rt-pill { min-height: 42px }

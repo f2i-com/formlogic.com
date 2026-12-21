@@ -1,0 +1,24 @@
+/* Laundry. Hanging shirts and a collection ticket. */
+html {
+  --ink: #273754;
+  --ink-accent: #235583;
+  --paper: #fff;
+  --canvas: #f0f7fc;
+  --mast: #d6eafa;
+  --heading: #273754;
+  --round: 20px;
+  --button: 18px;
+  --display: "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 700;
+  --stamp: 48% 52% 48% 42%;
+  --tab: 22px;
+  --tray-radius: 25px;
+  --tab-tray: #ffffffd9;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23669cbd' opacity='.26' d='M15 7h162v62H15z'/%3E%3Cpath fill='none' stroke='%23273754' stroke-width='2' d='M8 14q86 14 176 0M63 26l18-7q13 17 27 0l19 7 11 17-17 7-5-7v22H74V43l-6 7-17-7zM27 24v25h15V24zm123-1v28h13V23z'/%3E%3C/svg%3E");
+}
+.fl-brand::before { transform: rotate(-5deg) }
+.fl-card { border-radius: 21px 21px 21px 6px }
+.dc-hero { background: #20496d; border-radius: 22px 22px 4px 4px }
+.dc-search-row { padding: 7px; border-radius: 12px; background: #ffffff1c }
+.dc-search-row input { min-height: 45px }

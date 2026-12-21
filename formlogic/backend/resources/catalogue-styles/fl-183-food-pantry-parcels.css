@@ -1,0 +1,64 @@
+/* fl-183-food-pantry-parcels */
+@media screen {
+  html[data-fl-app="fl-183-food-pantry-parcels"] :is(body,#root,.app-shell) { background-color:#f8f6eb; color-scheme:light }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .app-shell { --catalogue-accent:#226647; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar { background:radial-gradient(ellipse 170px 115px at 82% 100%,#233e320b 0 65%,transparent 66%),radial-gradient(ellipse 100px 165px at 72% 5%,#233e320b 0 68%,transparent 69%),#fff; border:0; border-bottom:4px solid #226647; color:#233e32; box-shadow:0 4px 12px #233e320b; min-width:0; height:auto; border-radius:7px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar .brand-title { font-family:Rockwell,Georgia,serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#233e32 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar .brand-sub { font-size:12px; line-height:1.45; color:#233e32; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar .brand-title::before { content:"♡" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:7px; background:#233e3218; color:#233e32; border:1px solid #233e3248; margin-inline-end:.45em }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f8f6eb; border:1px solid #233e3220; border-radius:7px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills .nav-pill { background:transparent; border:0; border-radius:7px; color:#233e32; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills .nav-pill:hover { background:#22664712; color:#233e32 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills .nav-pill:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#233e32; color:#fff }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills .nav-pill .nav-count { background:#f8f6eb; color:#233e32; border:1px solid #233e3228; min-width:1.45em }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-card { min-width:0; border-radius:7px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-value { font-family:Rockwell,Georgia,serif; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#233e32; overflow-wrap:anywhere }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-card { border-radius:24px; border-color:#233e3213; box-shadow:0 5px 9px #233e3209 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-value { font-weight:720 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .panel { border-radius:7px; border-color:#233e3224; box-shadow:0 2px 3px #233e3205,0 8px 22px #233e3206; min-width:0 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .panel-title { font-family:Rockwell,Georgia,serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:18px; line-height:1.35; color:#233e32; overflow-wrap:anywhere }
+  html[data-fl-app="fl-183-food-pantry-parcels"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-183-food-pantry-parcels"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#226647; border-color:#226647; color:#fff; border-radius:7px; font-weight:650 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#233e32; border-color:#233e32 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:7px; max-width:100% }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .parcel-card { min-width:0; border-radius:6px; border-style:solid dashed; border-width:1px 2px; box-shadow:0 3px 0 #233e3214; padding:14px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .panel-header { min-width:0; border-bottom:1px solid #233e3226; padding-bottom:12px; margin-bottom:12px; row-gap:8px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .rc-select-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .rc-select-trigger .rc-select-value { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .parcel-head { padding-bottom:10px; margin-bottom:10px; border-bottom:1px dashed #233e323a }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .bar-track { height:14px; border-radius:8px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .legend-dot { outline:1px solid #233e3226; outline-offset:1px }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar { display:flex; flex-wrap:wrap; row-gap:14px; align-items:center; padding-block:18px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar .nav-pills { flex:1 1 100%; order:3; width:100%; justify-content:flex-start; flex-wrap:wrap }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills .nav-pill { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills .nav-pill { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-card { padding:12px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .nav-pills { order:3; flex-basis:100% }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar { padding:12px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .topbar .brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-183-food-pantry-parcels"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-183-food-pantry-parcels"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .panel { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .panel-title { font-size:16px }
+  html[data-fl-app="fl-183-food-pantry-parcels"] .parcel-card { padding:11px }
+}

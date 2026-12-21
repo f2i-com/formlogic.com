@@ -1,0 +1,25 @@
+/* Starter desk. Readiness cards and a welcome check. */
+html {
+  --ink: #233641;
+  --ink-accent: #116665;
+  --paper: #fff;
+  --canvas: #edf6f4;
+  --mast: #b9e5dc;
+  --heading: #233641;
+  --round: 20px;
+  --button: 18px;
+  --display: "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 700;
+  --stamp: 48% 52% 48% 42%;
+  --tab: 22px;
+  --tray-radius: 25px;
+  --tab-tray: #ffffffd9;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23268275' d='M30 10h87v47H30zm-8 51h104v6H22z'/%3E%3Cpath fill='%23e9aa50' d='M142 17a21 21 0 1 0 .1 0'/%3E%3Cpath fill='none' stroke='%23233641' stroke-width='2' d='M131 37l9 10 16-19M41 20h66v27H41z'/%3E%3C/svg%3E");
+}
+.fl-brand::before { transform: rotate(-5deg) }
+.fl-card { border-radius: 21px 21px 21px 6px }
+.fl-main .ob-kpi-card:where(:not([class*=" is-"])) { border-radius: 18px; box-shadow: 0 5px 18px #23364110; border-color: transparent }
+.ob-queue-strip { background: #d6eee9; border-radius: 18px; padding: 10px }
+.ob-starter-head { border-bottom: 1px solid #cee2dc; padding-bottom: 13px }
+.ob-starter-card { border-radius: 18px; box-shadow: 0 3px #1c676414 }

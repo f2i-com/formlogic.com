@@ -1,0 +1,62 @@
+/* fl-187-charity-donation-sorting */
+@media screen {
+  html[data-fl-app="fl-187-charity-donation-sorting"] :is(body,#root,.fl-shell) { background-color:#f4f6ed; color-scheme:light }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-shell { --catalogue-accent:#256353; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-header { background:linear-gradient(135deg,#ffffff10 25%,transparent 25%) 0 0/42px 42px,linear-gradient(-45deg,#ffffff10 25%,transparent 25%) 0 0/42px 42px,#1d4136; border:0; border-bottom:1px solid #1d413627; color:#fff; box-shadow:0 4px 12px #1d41360b; min-width:0; height:auto; border-radius:17px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-header .fl-brand-title { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-header .fl-brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-header .fl-brand-title::before { content:"♧" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:17px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #1d413620; border-radius:17px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-tabs .fl-tab { background:transparent; border:0; border-radius:4px; color:#1d4136; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-tabs .fl-tab:hover { background:#25635312; color:#1d4136 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-tabs .fl-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#25635316; color:#1d4136; box-shadow:inset 4px 0 0 #256353 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-tabs .fl-tab .fl-tab-count { background:#f4f6ed; color:#1d4136; border:1px solid #1d413628; min-width:1.45em }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-card { min-width:0; border-radius:17px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-value { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#1d4136; overflow-wrap:anywhere }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-grid { gap:0; border-block:2px solid #1d4136; padding-block:6px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-card { border-radius:0; border-width:0 1px 0 0 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-card { border-radius:17px; border-color:#1d413624; box-shadow:0 2px 3px #1d413605,0 8px 22px #1d413606; min-width:0 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-card-title { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:18px; line-height:1.35; color:#1d4136; overflow-wrap:anywhere }
+  html[data-fl-app="fl-187-charity-donation-sorting"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-187-charity-donation-sorting"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#256353; border-color:#256353; color:#fff; border-radius:4px; font-weight:650 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#1d4136; border-color:#1d4136 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:11px; max-width:100% }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-demand-card { min-width:0; border-radius:17px; box-shadow:inset 0 0 0 3px #ffffff80,0 3px 9px #1d413610; padding:14px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-invariant-banner { min-width:0; border-width:1px 1px 1px 5px; border-radius:4px 17px 17px 4px; padding:12px 14px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-sselect-btn { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-sselect-btn .fl-sselect-val { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-demand-grid { gap:14px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-measure-strip { padding-block:10px; border-block:1px dashed #1d413633 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-item { border-radius:5px; border-inline-start-width:4px }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-header { padding-block:17px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-tabs .fl-tab { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-tabs .fl-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-card { padding:12px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-header { padding:12px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-header .fl-brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-card { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-187-charity-donation-sorting"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-187-charity-donation-sorting"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-card-title { font-size:16px }
+  html[data-fl-app="fl-187-charity-donation-sorting"] .fl-demand-card { padding:11px }
+}

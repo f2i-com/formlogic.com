@@ -1,0 +1,24 @@
+/* Pool route. Wave bands and poolside service cards. */
+html {
+  --ink: #0f394d;
+  --ink-accent: #026681;
+  --paper: #fff;
+  --canvas: #ebf7f9;
+  --mast: #97e1e8;
+  --heading: #0f394d;
+  --round: 16px;
+  --button: 11px;
+  --display: "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 710;
+  --stamp: 12px 12px 16px 16px;
+  --tab: 12px;
+  --tab-tray: #ffffffed;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23ffe6a0' d='M145 8a20 20 0 1 0 .1 0'/%3E%3Cpath fill='%23147e9c' d='M0 46q24-18 48 0t48 0 48 0 48 0v24H0z'/%3E%3Cpath fill='none' stroke='%230f394d' stroke-width='2' d='M3 55q24-15 47 0t47 0 47 0 47 0M34 42V15a9 9 0 0 1 18 0v5m21 28V15a9 9 0 0 1 18 0v5m-57 5h39M34 34h39'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px }
+.fl-main { padding-top: 16px }
+.fl-main .ps-kpi:where(:not([class*=" is-"])) { border-radius: 18px; box-shadow: 0 5px 18px #0f394d10; border-color: transparent }
+.ps-stop-row { border-radius: 14px; box-shadow: inset 4px 0 #2788a1 }
+.ps-code { letter-spacing: .04em; font-family: var(--fl-font-mono) }
+.ps-head { border-bottom: 2px solid #b2ddde; padding-bottom: 10px }

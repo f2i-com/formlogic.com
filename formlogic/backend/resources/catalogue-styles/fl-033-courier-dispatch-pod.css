@@ -1,0 +1,23 @@
+/* Courier dispatch. A route map with contrasting stops and a dispatch bench. */
+html {
+  --ink: #213042;
+  --ink-accent: #145681;
+  --paper: #fff;
+  --canvas: #f2f5f9;
+  --mast: #13314c;
+  --heading: #fff;
+  --round: 10px;
+  --button: 7px;
+  --display: system-ui, sans-serif;
+  --display-weight: 730;
+  --stamp: 9px;
+  --tab-gap: 2px;
+  --tab-tray: #ffffff16;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M17 51h34q9 0 9-10v-9q0-10 10-10h24q7 0 7 12v13q0 9 12 9h29q11 0 11-11V26'/%3E%3Cpath fill='%23f9b849' d='M17 44a7 7 0 1 0 .1 0M85 15a7 7 0 1 0 .1 0M121 49a7 7 0 1 0 .1 0M141 15a12 12 0 1 1 24 0l-12 20z'/%3E%3C/svg%3E");
+}
+.fl-nav { border-top: 1px solid #ffffff38; border-radius: 0; padding-top: 8px }
+.fl-nav-btn.is-active { box-shadow: inset 0 -3px #f9b849 }
+.fl-main .fl-kpi:where(:not([class*=" is-"])) { border-radius: 5px; border-inline-start: 4px solid #145681; box-shadow: none }
+.fl-panel-head { border-bottom: 2px solid #9cbddd; padding: 12px 14px }
+.fl-panel { border-radius: 11px }
+.fl-filter-bar { background: #e8f1f9; padding: 9px }

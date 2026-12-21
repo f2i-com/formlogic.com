@@ -428,6 +428,7 @@ HTML;
      *   hasBackend: bool,
      *   backendRuntime: ?string,
      *   sourceProtected: bool,
+     *   catalogueDesign: ?array,
      *   framePath: string,
      *   slug: string
      * }
@@ -450,6 +451,7 @@ HTML;
         }
         $info = self::inspectProject($project);
 
+        $design = CatalogueBrand::options($project['files'] ?? []);
         $sessionId = 'sbx' . bin2hex(random_bytes(12));
         $expiresAt = time() + self::SESSION_TTL_SECONDS;
         $token = $this->signToken($slug, $demoAppId, $sessionId, $expiresAt);
@@ -480,6 +482,7 @@ HTML;
         return [
             'token' => $token,
             'frameSignal' => 1,
+            'catalogueDesign' => ($design['slug'] ?? null) === $slug ? $design : null,
             'seedStatus' => in_array($seedStatus, ['ready','empty','unsupported','partial','failed'], true) ? $seedStatus : 'unknown',
             'expiresAt' => gmdate('c', $expiresAt),
             'renderMode' => $info['renderMode'],
@@ -614,7 +617,7 @@ HTML;
         $entryHtml = is_array($manifest) && is_string($manifest['main'] ?? null) ? $manifest['main'] : 'index.html';
         $rel = $cleanPath === '' ? $entryHtml : $cleanPath;
         if ($rel === 'index.html' || !str_contains(basename($rel), '.')) {
-            $files = CataloguePresentation::decorate($slug, $files);
+            $files = CatalogueBrand::preview($slug, $files);
         }
 
         if (isset($files[$rel]) && !self::isForbiddenWebPath($rel)) {

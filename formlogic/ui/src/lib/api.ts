@@ -7665,6 +7665,7 @@ export function resolveFileUrl(url?: string | null): string {
 interface MarketplaceDemoSession {
   token: string;
   frameSignal?: 1;
+  catalogueDesign?: import('./nativeHosting').CatalogueDesign | null;
   seedStatus?: 'ready' | 'unsupported' | 'empty' | 'failed' | 'partial' | 'unknown';
   expiresAt: string;
   renderMode: 'dom_ssr' | 'sandbox_web';

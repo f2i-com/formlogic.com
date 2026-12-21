@@ -1,0 +1,25 @@
+/* Mobile storage. Zone plan with outlined inventory bins. */
+html {
+  --ink: #253543;
+  --ink-accent: #205271;
+  --paper: #fff;
+  --canvas: #f3f5f7;
+  --mast: #e4edf1;
+  --heading: #253543;
+  --round: 5px;
+  --button: 4px;
+  --display: "Segoe UI", system-ui, sans-serif;
+  --display-weight: 740;
+  --stamp: 6px;
+  --active: var(--ink);
+  --tray-radius: 3px;
+  --tab-gap: 0;
+  --nav-gap: 8px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23467895' d='M19 38h70v25H19zm77 0h70v25H96z'/%3E%3Cpath fill='%23bb693f' d='M57 9h70v25H57z'/%3E%3Cpath fill='none' stroke='%23253543' stroke-width='2' d='M10 67h170M62 15v14m10-14v14m10-14v14m11-14v14m11-14v14m11-14v14m-90 14v13m11-13v13m11-13v13m11-13v13m11-13v13m11-13v13'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-top: 4px solid #467895 }
+.fl-brand-sub { font-family: var(--fl-font-mono) }
+.fl-main .yd-kpi:where(:not([class*=" is-"])) { box-shadow: none; border-radius: 3px; border: 1px solid #2535434d }
+.yd-zone-tabs { padding: 5px; background: #e5eef3; border-radius: 8px }
+.yd-col .fl-card-header { border-bottom: 1px solid #b5cbd8; padding-bottom: 9px }
+.yd-row-actions { gap: 11px }

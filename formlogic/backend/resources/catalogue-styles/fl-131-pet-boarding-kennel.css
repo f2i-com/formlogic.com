@@ -1,0 +1,25 @@
+/* Kennels. Pitched roofs and soft boarding cards. */
+html {
+  --ink: #263e38;
+  --ink-accent: #28624e;
+  --paper: #fff;
+  --canvas: #f8f6ef;
+  --mast: #f6dfb4;
+  --heading: #263e38;
+  --round: 20px;
+  --button: 18px;
+  --display: "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 700;
+  --stamp: 48% 52% 48% 42%;
+  --tab: 22px;
+  --tray-radius: 25px;
+  --tab-tray: #ffffffd9;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%239b6236' d='M54 61V32L91 9l41 23v29z'/%3E%3Cpath fill='%2334735e' d='M77 61V48a15 15 0 0 1 30 0v13z'/%3E%3Cpath fill='none' stroke='%23263e38' stroke-width='2' d='M41 34 91 5l53 29M30 65h131m-14-24v23m-8-22 8 8 8-8'/%3E%3C/svg%3E");
+}
+.fl-brand::before { transform: rotate(-5deg) }
+.fl-card { border-radius: 21px 21px 21px 6px }
+.fl-main .kb-kpi:where(:not([class*=" is-"])) { border-radius: 14px 14px 4px 14px; border-color: transparent; box-shadow: 0 3px 0 #263e3813 }
+.kb-card { border-radius: 20px; border-color: #d7dfd3 }
+.kb-card-title { font-size: 1.15rem }
+.kb-filters { padding: 12px; background: #edf2e7; border-radius: 14px }

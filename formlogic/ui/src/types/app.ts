@@ -120,6 +120,8 @@ export interface AppSettings {
   softnMadeBy?: { app: string; from: string };
   /** How a hosted SoftN app looks before it opens and where it is shared (AppLookService). */
   softnLook?: SoftnLook;
+  /** Optional in-app colours and a resized PNG logo for a reviewed catalogue app. */
+  softnBrand?: SoftnBrand;
   /** Optional sibling app ID whose SQLite database this hosted app shares directly. */
   sharedDatabaseAppId?: string;
   /** True when a Form App has enabled Unified SQLite (each form acts as a real SQLite table). */
@@ -155,6 +157,12 @@ export interface AppSettings {
  * media files), a description, and its loading screen's colours. What is absent is the app's own
  * (its manifest's icon and description) or FormLogic's.
  */
+export interface SoftnBrand {
+  primary?: string;
+  secondary?: string;
+  logo?: string;
+}
+
 export interface SoftnLook {
   icon?: string;
   shareImage?: string;

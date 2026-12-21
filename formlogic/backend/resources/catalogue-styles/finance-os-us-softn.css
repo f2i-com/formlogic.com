@@ -1,0 +1,26 @@
+/* Finance OS US · household statements */
+:root {
+  --desk-ink: #f6f9ff;
+  --desk-detail: #ffdeaa;
+  --desk-banner: linear-gradient(108deg, #101c34, #1c3659);
+  --desk-radius: 4px;
+  --desk-face: var(--guest-font);
+  --desk-stat: #ffffff0d;
+  --desk-section: #eef2f8;
+  --desk-corner: 2px;
+  --desk-nav-radius: 2px;
+  --desk-button: 3px;
+  --desk-cta: #f8d69d;
+  --desk-cta-text: #12233b;
+  --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23f6dcaa' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23375c88' d='M10 30L48 9L86 30Z'/%3E%3Cpath fill='%23b78a54' d='M15 36H80V41H15ZM13 72H83V78H13ZM8 82H88V87H8Z'/%3E%3Cpath d='M21 46V67M29 46V67M44 46V67M52 46V67M67 46V67M75 46V67M47 20A2 2 0 1 1 46.9 20Z'/%3E%3C/svg%3E");
+}
+
+.us-pipeline .us-stage-col { border-radius: 0; background: #f6f8fb; padding-inline: 9px; }
+.us-stage-col__head { font-size: 11.5px; padding: 5px 2px 9px; }
+.us-pipeline .tk-ticket { border-radius: 7px; box-shadow: 0 2px 6px #172b4a10; }
+.us-stage-col .tk-ticket__foot .k-btn--sm { min-height: 31px; }
+.us-stage-col .us-risk-mini__head { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .us-pipeline .us-stage-col:not(:has(.tk-ticket)) { min-height: 0; padding-block: 6px; gap: 2px; }
+  .us-stage-col:not(:has(.tk-ticket)) .us-stage-col__head { padding: 3px; }
+}

@@ -1,0 +1,58 @@
+/* Haul road maintenance */
+html[data-fl-app="fl-116-haul-road-maintenance"] { --catalogue-accent: #9d450b; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f8f5ef; --fl-primary: #9d450b; --fl-primary-hover: #392c24; --fl-primary-soft: #f7f0ec; --fl-primary-border: #dfdddc; }
+:is(body, .fl-shell) { background-color: #f8f5ef; font-family: system-ui,"Segoe UI",sans-serif; }
+.hr-topbar { background: repeating-linear-gradient(120deg,transparent 0 11px,#ffffff0d 11px 19px), #392c24; color: white; border-bottom: 4px solid #ffbd53; box-shadow: none; }
+.hr-topbar { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.hr-brand { min-width: 0; max-width: 100%; }
+.hr-topbar .hr-brand-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,20px); letter-spacing: -.045em; font-weight: 800; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.hr-topbar .hr-brand-sub { color: #ffe0ae; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+html[data-fl-app] .hr-topbar .hr-brand-mark { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23392c24%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M9%205h8.5a1%201%200%200%201%200%207h-11a1%201%200%200%200%200%207H15%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2219%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%226%22%20cy%3D%225%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #ffbd53; border: 0; border-radius: 6px 14px 6px 6px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
+.fl-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.hr-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.hr-nav .hr-nav-btn { border: 0; border-radius: 5px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.hr-nav .hr-nav-btn:hover { background: #ffffff22; }
+.hr-nav .hr-nav-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.hr-nav-btn-active) { background: #ffbd53; color: #392c24; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.hr-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.hr-kpi-grid > .hr-kpi { min-width: 0; padding: 14px; border-radius: 6px; overflow-wrap: anywhere; box-shadow: none; }
+.hr-kpi .hr-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.hr-kpi .hr-kpi-value { font-size: clamp(17px,1.57vw,24px); font-family: "Arial Black","Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: normal; }
+.hr-kpi-grid > .hr-kpi { border-radius: 4px; border-bottom: 4px solid #9d450b; background-image: repeating-linear-gradient(90deg,#dfdddc 0 1px,transparent 1px 8px); background-size: 100% 5px; background-repeat: no-repeat; background-position: bottom; }
+
+/* Work surface */
+.fl-card { border-radius: 6px; border-color: #dfdddc; box-shadow: 0 2px 6px #392c240c; min-width: 0; }
+.fl-card-header { border-color: #dfdddc; align-items: center; }
+.fl-card-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: 17px; letter-spacing: -.045em; font-style: normal; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
+body table thead th { background-color: #f7f0ec; color: #392c24; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .hr-split { grid-template-columns: minmax(0,6fr) minmax(0,5fr); gap: 20px; align-items: start; }
+}
+.hr-sec-tile { padding: 12px; border-radius: 6px 16px 6px 6px; box-shadow: inset 0 -3px #392c2413; border-bottom-width: 1px; }
+.hr-sec-tile:is(:focus-visible,:hover) { outline: 2px solid #9d450b; outline-offset: -2px; }
+.hr-road-tag { font-family: ui-monospace,Consolas,monospace; font-weight: 750; letter-spacing: .05em; border-radius: 4px; outline: 1px solid currentColor; outline-offset: -3px; padding: 6px 9px; }
+.hr-sec-name { font: normal 700 17px/1.34 "Arial Black","Segoe UI",sans-serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
+
+@media (max-width: 960px) {
+  .hr-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .hr-topbar { height: auto; flex-wrap: wrap; }
+  .hr-nav { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .hr-topbar { position: relative; top: auto; height: auto; }
+  .hr-topbar { gap: 10px; padding-inline: 12px; }
+  .hr-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .hr-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .hr-nav .hr-nav-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .hr-nav .hr-nav-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hr-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .hr-kpi-grid > .hr-kpi { padding: 10px; }
+  .hr-kpi-grid > .hr-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hr-kpi .hr-kpi-value { font-size: 17px; }
+}

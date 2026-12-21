@@ -1,0 +1,62 @@
+/* Industrial shutdown kitting */
+html[data-fl-app="fl-120-industrial-shutdown-kitting"] { --catalogue-accent: #92531e; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f1f4f8; --fl-primary: #92531e; --fl-primary-hover: #172d44; --fl-primary-soft: #f6f2ed; --fl-primary-border: #dadde1; }
+:is(body, .sk-shell) { background-color: #f1f4f8; font-family: system-ui,"Segoe UI",sans-serif; }
+.sk-header { background: linear-gradient(135deg,#ffffff09 25%,transparent 25%) 0 0/51px 51px,linear-gradient(315deg,#ffffff09 25%,transparent 25%) 0 0/51px 51px, #172d44; color: white; border-bottom: 4px solid #fcc973; box-shadow: none; }
+.sk-header { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.sk-brand { min-width: 0; max-width: 100%; }
+.sk-header .sk-brand-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,20px); letter-spacing: -.045em; font-weight: 800; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.sk-header .sk-brand-sub { color: #fee6bd; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.sk-brand { position: relative; padding-left: 56px; min-height: 42px; }
+.sk-brand::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23172d44%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M12%2022V12%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m16%2017%202%202%204-4%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M21%2011.127V8a2%202%200%200%200-1-1.73l-7-4a2%202%200%200%200-2%200l-7%204A2%202%200%200%200%203%208v8a2%202%200%200%200%201%201.729l7%204a2%202%200%200%200%202%20.001l1.32-.753%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M3.29%207%2012%2012l8.71-5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m7.5%204.27%208.997%205.148%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #fcc973; border: 0; border-radius: 6px 14px 6px 6px; box-shadow: 0 0 0 3px #ffffff15; }
+.sk-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.sk-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.sk-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; height: auto; }
+.sk-nav { order: 3; flex: 1 0 100%; width: 100%; height: auto; justify-content: flex-start; padding-top: 10px; border-top: 1px solid #ffffff30; }
+.sk-nav .sk-tab-btn { border: 0; border-radius: 5px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.sk-nav .sk-tab-btn:hover { background: #ffffff22; }
+.sk-nav .sk-tab-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.sk-tab-btn-active) { background: #fcc973; color: #172d44; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.sk-kpi-strip { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.sk-kpi-strip > .sk-kpi-card { min-width: 0; padding: 14px; border-radius: 6px; overflow-wrap: anywhere; box-shadow: none; }
+.sk-kpi-card .sk-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.sk-kpi-card .sk-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: "Arial Black","Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: normal; }
+.sk-kpi-strip > .sk-kpi-card { border-inline-start: 5px solid #92531e; }
+
+/* Work surface */
+.sk-panel { border-radius: 6px; border-color: #dadde1; box-shadow: 0 2px 6px #172d440c; min-width: 0; }
+.sk-panel-header { border-color: #dadde1; align-items: center; }
+.sk-panel-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: 17px; letter-spacing: -.045em; font-style: normal; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
+body table thead th { background-color: #f6f2ed; color: #172d44; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .sk-split { grid-template-columns: minmax(0,7fr) minmax(0,6fr); gap: 20px; align-items: start; }
+}
+.sk-kit-card { border-block-width: 1px; border-inline-start: 2px dashed #c09b7c; border-radius: 5px; padding: 13px 14px; box-shadow: 0 2px 5px #172d440c; }
+.sk-kit-card:is(:focus-visible,:hover) { outline: 2px solid #92531e; outline-offset: -2px; }
+.sk-progress-track { border-radius: 3px; height: 10px; background-color: #dadde1; background-image: repeating-linear-gradient(90deg,#ffffff60 0 1px,transparent 1px 10%); }
+.sk-bom-item { border-inline-start: 3px solid #dadde1; padding: 12px 14px; border-radius: 0 5px 5px 0; margin-block-end: 8px; }
+.sk-bom-item:is(:focus-visible,:hover) { outline: 2px solid #92531e; outline-offset: -2px; }
+
+@media (max-width: 960px) {
+  .sk-kpi-strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .sk-header { height: auto; flex-wrap: wrap; }
+  .sk-nav { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .sk-header { position: relative; top: auto; height: auto; }
+  .sk-header { gap: 10px; padding-inline: 12px; }
+  .sk-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .sk-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .sk-nav .sk-tab-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .sk-nav .sk-tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sk-kpi-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .sk-kpi-strip > .sk-kpi-card { padding: 10px; }
+  .sk-kpi-strip > .sk-kpi-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sk-kpi-card .sk-kpi-val { font-size: 17px; }
+}

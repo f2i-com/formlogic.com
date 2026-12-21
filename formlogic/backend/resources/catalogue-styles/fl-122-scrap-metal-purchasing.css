@@ -1,0 +1,25 @@
+/* Scrap yard. Weigh tickets and a steel balance. */
+html {
+  --ink: #263938;
+  --ink-accent: #306054;
+  --paper: #fff;
+  --canvas: #f2f3ee;
+  --mast: #d9e1d8;
+  --heading: #263938;
+  --round: 5px;
+  --button: 4px;
+  --display: "Segoe UI", system-ui, sans-serif;
+  --display-weight: 740;
+  --stamp: 6px;
+  --active: var(--ink);
+  --tray-radius: 3px;
+  --tab-gap: 0;
+  --nav-gap: 8px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='none' stroke='%23263938' stroke-width='2' d='M97 7v54M66 63h62M26 14h139m-120 0-22 29h44L45 14m101 0-22 29h44z'/%3E%3Cpath fill='%2373583a' d='M23 45h44q-22 31-44 0m101 0h44q-22 31-44 0'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-top: 4px solid #73583a }
+.fl-brand-sub { font-family: var(--fl-font-mono) }
+.fl-main .fl-kpi-card:where(:not([class*=" is-"])) { box-shadow: none; border: 1px dashed #306054; border-radius: 8px }
+.fl-yard-grid .fl-card { border-radius: 4px }
+.fl-kpi-val { font-family: var(--fl-font-mono) }
+.fl-card-head { background: #f0f4ef; padding: 12px }

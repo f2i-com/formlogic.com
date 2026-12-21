@@ -11,7 +11,14 @@ import type { NativeStorageScope } from './nativeAppStorage';
 export interface NativeKeptMedia { kept: string; size: number }
 /** One of a project's media files: its bytes in base64, or (on its owner's page) named. */
 export type NativeMedia = string | NativeKeptMedia;
-export interface NativeProject { home?: boolean; version: number; updatedAt?: string; files: Record<string,string>; assets: Record<string, NativeMedia>; access: 'application' | 'members' }
+export interface CatalogueDesign {
+  slug: string;
+  primary: string;
+  secondary: string;
+  choices: { name: string; primary: string; secondary: string }[];
+}
+
+export interface NativeProject { catalogueDesign?: CatalogueDesign; home?: boolean; version: number; updatedAt?: string; files: Record<string,string>; assets: Record<string, NativeMedia>; access: 'application' | 'members' }
 /** A project with every media file's bytes: as a .softn file is read, and as a download or an editor takes it. */
 export type NativeProjectBytes = Omit<NativeProject, 'assets'> & { assets: Record<string, string> };
 

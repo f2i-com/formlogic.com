@@ -1,0 +1,25 @@
+/* Photographer selections. A dark contact sheet and wide matte frames. */
+html {
+  --ink: #302c2b;
+  --ink-accent: #524442;
+  --paper: #fff;
+  --canvas: #f4f0ea;
+  --mast: #252521;
+  --heading: #fff;
+  --round: 11px;
+  --button: 7px;
+  --display: Georgia, serif;
+  --display-weight: 530;
+  --stamp: 40% 40% 4px 4px;
+  --tab-gap: 6px 0 0;
+  --tab: 0;
+  --active: transparent;
+  --active-text: var(--heading);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23d9b07b' opacity='.26' d='M15 7h161v62H15z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M22 17h45v42H22zm53 0h42v42H75zm50 0h43v42h-43z'/%3E%3Cpath fill='%23d9b07b' d='M28 52l12-21 21 21zm52 0 20-24 11 24zm51 0 17-16 15 16zM141 22a5 5 0 1 0 .1 0'/%3E%3C/svg%3E");
+}
+.fl-nav { border-top: 1px solid color-mix(in srgb, var(--heading) 20%, transparent); border-radius: 0 }
+.fl-nav-btn:is(.is-active,[aria-current=page]) { box-shadow: inset 0 -3px #d9b07b }
+.fl-main .ps-kpi:where(:not([class*=" is-"])) { border-block: none; border-right: none; border-radius: 0; border-left: 2px solid #524442; box-shadow: none; background: transparent }
+.ps-frame-card { border-radius: 4px; box-shadow: 0 3px 13px #372e2410; padding: 7px }
+.ps-contact-grid { gap: 16px }
+.ps-frame-title { font-family: Georgia,serif }

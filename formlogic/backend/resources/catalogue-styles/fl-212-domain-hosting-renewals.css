@@ -1,0 +1,24 @@
+/* Hosting renewals. Connected nodes and expiry readouts. */
+html {
+  --ink: #162e43;
+  --ink-accent: #165b80;
+  --paper: #fff;
+  --canvas: #f0f5f8;
+  --mast: #14344a;
+  --heading: #fff;
+  --round: 6px;
+  --button: 4px;
+  --display: Consolas, ui-monospace, monospace;
+  --display-weight: 670;
+  --stamp: 5px;
+  --tab: 3px;
+  --tab-gap: 2px;
+  --tracking: -.04em;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M26 18 93 51l70-38M43 64l50-13 5-40m-5 40 49 14'/%3E%3Cpath fill='%2371dcf1' d='M26 9a9 9 0 1 0 .1 0M93 38a13 13 0 1 0 .1 0M163 6a7 7 0 1 0 .1 0M43 58a6 6 0 1 0 .1 0M98 5a6 6 0 1 0 .1 0M142 58a6 6 0 1 0 .1 0'/%3E%3C/svg%3E");
+}
+.fl-nav-btn { font-family: var(--fl-font-mono) }
+.fl-topbar { border-bottom: 3px solid #71dcf1 }
+.fl-main .kpi-card:where(:not([class*=" is-"])) { border-radius: 12px; border-color: #162e4329; box-shadow: none }
+.asset-card { border-left: 4px solid #2983a4; border-radius: 7px }
+.asset-title { font-family: var(--fl-font-mono) }
+.meta-row { padding-block: 7px }

@@ -25,6 +25,7 @@ import { useAppSectionSidebar } from '../../components/layout/useAppSectionSideb
 import { Panel, PANEL_COLUMNS } from '../../components/ui/Panel';
 import { PAGE_GUTTER } from '../../components/layout/PageBody';
 import { CustomDomainsPanel } from '../../components/apps/CustomDomainsPanel';
+import { CatalogueBrandPanel } from '../../components/apps/CatalogueBrandPanel';
 import { SoftnLookPanel } from '../../components/apps/SoftnLookPanel';
 import { PhoneSignInPanel } from '../../components/apps/PhoneSignInPanel';
 import { AppAiPanel } from '../../components/apps/AppAiPanel';
@@ -73,7 +74,7 @@ import { useAppStore } from '../../stores/appStore';
 import { useAuthStore } from '../../stores/authStore';
 import { toast } from '../../stores/toastStore';
 import { useUIStore, type SoftnOpen } from '../../stores/uiStore';
-import { viewerOwnsApp, type App, type AppRequirement, type SoftnLook } from '../../types/app';
+import { viewerOwnsApp, type App, type AppRequirement, type SoftnBrand, type SoftnLook } from '../../types/app';
 
 const DATA_VIEWS: readonly DataView[] = ['browse', 'structure', 'export', 'import'];
 /** The parts of the address after /softn/, decoded; a part that is not valid text is dropped. */
@@ -359,6 +360,23 @@ function Workspace({ app }: { app: App }) {
           : (on ? 'The app can offer the apps it makes. Each person is asked.' : 'The app cannot offer apps.'));
       }
     } finally { setAsksBusy(false); }
+  };
+
+  const changeBrand = async (value: SoftnBrand) => {
+    if (readOnly || app.ownerId !== userId) return false;
+    await fetchApps(true);
+    const store = useAppStore.getState();
+    const latest = store.getApp(app.id);
+    if (store.error || !latest || latest.ownerId !== userId) return false;
+    const settings = { ...latest.settings };
+    if (Object.keys(value).length) settings.softnBrand = value;
+    else delete settings.softnBrand;
+    if (!await updateApp(app.id, { settings })) return false;
+    const saved = useAppStore.getState().getApp(app.id)?.settings?.softnBrand;
+    if (saved?.primary !== value.primary || saved?.secondary !== value.secondary || saved?.logo !== value.logo) return false;
+    reloadPreview();
+    toast.success('App design saved', 'Open the app again to see your changes.');
+    return true;
   };
 
   // The app's look and sharing (AppLookService), with the browser bar colour, merged as the rest is.
@@ -816,7 +834,7 @@ function Workspace({ app }: { app: App }) {
             {([['settings-access', 'Who can use it', true], ['settings-before', 'Before it opens', isOwner], ['settings-files', 'Files on this device', isOwner && !isSite],
               ['settings-listening', 'Listening', isOwner && !isSite], ['settings-apps', 'Apps it makes', isOwner && !isSite], ['settings-outside', 'Outside sites', isOwner && isSite],
               ['settings-signin', 'Phone sign-in codes', showsCodes], ['app-ai-settings', 'AI', isOwner && backend && declaresFormlogicAi(project)],
-              ['settings-payments', 'Payments', isOwner && backend && declaresFormlogicPayments(project)], ['settings-plugins', 'Modular plugins', isOwner], ['settings-look', 'Look and sharing', isOwner],
+              ['settings-payments', 'Payments', isOwner && backend && declaresFormlogicPayments(project)], ['settings-plugins', 'Modular plugins', isOwner], ['settings-brand', 'App colours and logo', isOwner && !!project?.catalogueDesign], ['settings-look', 'Look and sharing', isOwner],
               ['settings-engine', 'Engine', !isSite && !!(draft.engine && draft.enginePolicy)], ['settings-more', 'More tools', true]] as const)
               .filter(([, , shown]) => shown).map(([id, label]) =>
                 <Link key={id} to={{ hash: `#${id}` }} replace className="inline-flex items-center font-medium text-primary-700 underline-offset-2 hover:underline dark:text-primary-300 max-sm:min-h-11">{label}</Link>)}
@@ -877,6 +895,12 @@ function Workspace({ app }: { app: App }) {
           {app.ownerId === userId && backend && declaresFormlogicPayments(project) && <Panel id="settings-payments" className="scroll-mt-24" title="Payments" icon={<Wallet className="h-4 w-4" />}>
             <AppPaymentsPanel appId={app.id} />
           </Panel>}
+          {app.ownerId === userId && project?.catalogueDesign && (
+            <Panel id="settings-brand" className="scroll-mt-24" title="App colours and logo" icon={<Palette className="h-4 w-4" />}>
+              <CatalogueBrandPanel key={app.id} name={app.name} design={project.catalogueDesign}
+                saved={app.settings?.softnBrand} disabled={readOnly || busy} onSave={changeBrand} />
+            </Panel>
+          )}
           {app.ownerId === userId && <Panel id="settings-look" className="scroll-mt-24" title="Look and sharing" icon={<Palette className="h-4 w-4" />}>
 
             <SoftnLookPanel appId={app.id} project={project} look={app.settings?.softnLook} themeColor={app.settings?.pwaThemeColor} disabled={readOnly} onSave={changeLook} />

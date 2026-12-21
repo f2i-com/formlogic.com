@@ -488,3 +488,373 @@
     transition: none;
   }
 }
+
+/* The host includes one reviewed app's palette, illustration and workflow
+   styles after this file. Older shells without an app ID retain the layout
+   above. Keep the owner's brand, progress values and status flags live. */
+@media screen {
+  :where(html[data-fl-guest="bundled"][data-fl-app]) {
+    --desk-ink: #fff;
+    --desk-detail: #efefef;
+    --desk-banner: var(--t-rail);
+    --desk-art: none;
+    --desk-radius: 12px;
+  }
+  html[data-fl-guest="bundled"][data-fl-app] {
+    --desk-muted: color-mix(in srgb, var(--desk-ink) 82%, transparent);
+    --desk-rule: color-mix(in srgb, var(--desk-ink) 16%, transparent);
+    --desk-brand: color-mix(in srgb, var(--k-accent) 72%, var(--k-text));
+    --desk-serif: Georgia, "Times New Roman", serif;
+    --desk-mono: "SFMono-Regular", Consolas, monospace;
+    --desk-rounded: "Trebuchet MS", var(--guest-font);
+
+    & .tk-main { background: var(--desk-page, var(--k-bg)); }
+    & .tk-rail {
+      background: var(--desk-rail, var(--t-rail));
+      border-right: 1px solid var(--guest-line);
+    }
+    & .tk-nav__item { border-radius: var(--desk-nav-radius, 8px); }
+    & .tk-nav__item.is-on {
+      box-shadow: var(--desk-nav-mark, inset 3px 0 color-mix(in srgb, white 54%, var(--k-accent)));
+    }
+    & .tk-brand__mark { border-radius: var(--desk-nav-radius, 10px); }
+    & .tk-sheet { border-radius: var(--desk-radius); }
+    & .tk-sheet__head {
+      background: var(--desk-section, var(--k-surface));
+      border-color: var(--guest-line);
+    }
+    & .tk-sheet__title { font-family: var(--desk-face, var(--k-font-display)); }
+    & [class$="-rail-card"] { border-radius: var(--desk-radius); box-shadow: var(--t-card-shadow); }
+    & [class$="-rail-card__head"] { background: var(--desk-section, var(--k-surface)); }
+    & [class$="-rail-card__title"] { font-size: 11.5px; letter-spacing: .05em; }
+    & [class$="-rail-item__name"] { font-size: 13.5px; line-height: 1.35; }
+    & [class$="-rail-item__sub"] { font-size: 12.5px; line-height: 1.4; }
+
+    & .tk-main :is([class$="-masthead"], [class*="-masthead "]):has(> [class*="-masthead__pods"]) {
+      background: var(--desk-banner);
+      color: var(--desk-ink);
+      border: var(--desk-frame, 1px solid var(--desk-rule));
+      border-radius: var(--desk-radius);
+      box-shadow: var(--desk-shadow, none);
+      gap: 13px var(--desk-space, 9px);
+      padding: clamp(14px, 1.45vw, 22px);
+    }
+    & [class*="-masthead__copy"] {
+      position: relative;
+      padding-inline-start: clamp(70px, 9cqi, 104px);
+      min-height: clamp(68px, 8cqi, 94px);
+      align-content: center;
+      gap: 4px;
+    }
+    & [class*="-masthead__copy"]::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: clamp(60px, 8cqi, 90px);
+      background: var(--desk-art) no-repeat center / contain;
+      pointer-events: none;
+    }
+    & [class*="-masthead__copy"] [class$="-masthead__eyebrow"] {
+      color: var(--desk-detail);
+      font-weight: 750;
+      letter-spacing: .09em;
+      text-shadow: none;
+    }
+    & [class*="-masthead__copy"] [class$="-masthead__title"] {
+      font: var(--desk-weight, 730) clamp(25px, 3.5cqi, 37px)/1.1 var(--desk-face, var(--k-font-display));
+      letter-spacing: var(--desk-tracking, -.025em);
+      color: var(--desk-ink);
+      text-shadow: none;
+    }
+    & [class*="-masthead__copy"] [class*="-masthead__meta"] { color: var(--desk-muted); }
+    /* A few templates hard-code pale highlights inline for dark banners. */
+    & [class*="-masthead__copy"] [class*="-masthead__meta"] :is(strong, b) { color: var(--desk-ink) !important; }
+    & [class*="-masthead__pods"] > [class*="-pod"] {
+      background: var(--desk-stat, transparent);
+      color: var(--desk-ink);
+      border: var(--desk-outline, 1px solid var(--desk-rule));
+      border-radius: var(--desk-corner, max(4px, var(--desk-radius) - 5px));
+      box-shadow: var(--desk-divide, none);
+      padding-block: var(--desk-pad, 10px);
+    }
+    & [class*="-masthead__pods"] :is([class*="-pod__lbl"], [class*="-pod__sub"]) { color: var(--desk-muted); }
+    & [class*="-masthead__pods"] [class*="-pod--wide-sm"] > span { order: 0; }
+    & [class*="-masthead__pods"] [class*="-pod__val"] {
+      color: var(--desk-ink);
+      font-family: var(--desk-figures, var(--guest-font));
+      text-shadow: none;
+    }
+    & [class*="-masthead__pods"] > [class*="-pod--alert"] {
+      background: color-mix(in srgb, #f43f5e 12%, var(--desk-stat, transparent));
+      border-color: color-mix(in srgb, #be123c 38%, transparent);
+    }
+    & [class*="-masthead__pods"] .tk-ring { --ring-track: var(--desk-rule); }
+    & [class*="-masthead__pods"] .tk-ring::before { background: var(--t-rail); }
+    & [class*="-masthead__pods"] .tk-ring__val { color: white; }
+    & [class*="-masthead__pods"] > :is(a, button)[class*="-pod"]:is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--k-accent) 12%, var(--desk-stat, transparent));
+      border-color: currentColor;
+    }
+    & [class*="-masthead__pods"] .k-btn {
+      background: var(--desk-cta, var(--desk-brand));
+      color: var(--desk-cta-text, white);
+      border: 1px solid transparent;
+      border-radius: var(--desk-button, 8px);
+      box-shadow: none;
+      text-shadow: none;
+    }
+    & [class*="-masthead__pods"] > :not([class*="-pod"]) .k-btn:is(:not(:first-child), :has(~ .k-btn--primary)):not(.k-btn--primary) {
+      background: var(--desk-stat, transparent);
+      border-color: color-mix(in srgb, var(--desk-ink) 35%, transparent);
+      color: var(--desk-ink);
+    }
+    & [class*="-masthead__pods"] .k-btn:hover { box-shadow: inset 0 0 0 1px currentColor; }
+    & [class*="-masthead__pods"] .k-btn:focus-visible { outline-color: var(--desk-ink); }
+  }
+
+  @container preview-head (width < 650px) {
+    html[data-fl-guest="bundled"][data-fl-app] {
+      & .tk-main [class*="-masthead__copy"] {
+        padding-inline-start: 0;
+        padding-inline-end: 0;
+        min-height: 54px;
+      }
+      & [class*="-masthead__copy"] > :not([class*="-masthead__meta"]) { max-width: calc(100% - 55px); }
+      & [class*="-masthead__copy"] > [class*="-masthead__meta"] { margin-top: 3px; }
+      & [class*="-masthead__copy"]::before {
+        inset: 0 0 auto auto;
+        width: 48px;
+        height: 45px;
+      }
+      & [class*="-masthead__copy"] [class$="-masthead__title"] { font-size: clamp(22px, 6cqi, 27px); }
+      & [class*="-masthead__pods"] > [class*="-pod"] { padding-block: 7px; }
+    }
+  }
+}
+
+/* Keep the menu or dining room above the fold on counter terminals. */
+@media screen {
+  @container preview-head (width >= 850px) {
+    html[data-fl-guest="bundled"][data-fl-app] .tk-page
+      :is(.bd-masthead, .gs-masthead, .pm-masthead):has(> [class*="-masthead__pods"] > [class*="-pod"]:nth-child(4):last-child) {
+      & [class*="-masthead__copy"] { grid-column: 1 / 5; }
+      & [class*="-masthead__copy"] [class*="-masthead__title"] { font-size: clamp(25px, 2.5cqi, 32px); }
+      & [class*="-masthead__pods"] > [class*="-pod"] { grid-column: span 2; padding-inline: 10px; }
+      & [class*="-masthead__pods"] [class*="-pod__val"] { font-size: clamp(17px, 1.9cqi, 22px); }
+      & [class*="-masthead__pods"] .tk-ring { width: 33px; height: 33px; }
+    }
+  }
+
+  /* Put dispatch and queue actions below the heading, with live values
+     alongside. Only use this arrangement on full four-metric dashboards. */
+  @container preview-head (width >= 800px) {
+    html[data-fl-guest="bundled"]:is(
+      [data-fl-app="aokie-receptionist-softn"], [data-fl-app="cleanshift-cleaning-softn"],
+      [data-fl-app="pawroute-pet-care-softn"], [data-fl-app="plumbing-field-service-softn"],
+      [data-fl-app="mechanic-workshop-softn"], [data-fl-app="repairbench-device-repair-softn"],
+      [data-fl-app="stayready-short-stay-softn"], [data-fl-app="catercraft-catering-softn"],
+      [data-fl-app="fitstudio-coaching-softn"], [data-fl-app="agrilog-farm-softn"]
+    ) .tk-page :is([class$="-masthead"], [class*="-masthead "]):has(> [class*="-masthead__pods"] > [class*="-pod"]:nth-child(4) + :not([class*="-pod"])) {
+      & [class*="-masthead__copy"] { grid-column: 1 / 7; align-self: end; padding-right: 12px; }
+      & [class*="-masthead__pods"] > :not([class*="-pod"]) {
+        grid-column: 1 / 7;
+        grid-row: 2;
+        justify-content: start;
+        justify-self: start;
+        align-self: center;
+      }
+      & [class*="-masthead__pods"] > [class*="-pod"]:nth-child(odd) { grid-column: 7 / 10; }
+      & [class*="-masthead__pods"] > [class*="-pod"]:nth-child(even) { grid-column: 10 / 13; }
+      & [class*="-masthead__pods"] > [class*="-pod"]:nth-child(-n+2) { grid-row: 1; }
+      & [class*="-masthead__pods"] > [class*="-pod"]:nth-child(n+3) { grid-row: 2; }
+      & [class*="-masthead__pods"] [class*="-pod__val"] { font-size: 20px; }
+    }
+  }
+}
+
+/* Light navigation for businesses whose work is organised as a book,
+   menu or roster. Retain the app's own dark rail in dark environments. */
+@media screen and (prefers-color-scheme: light) {
+  html[data-fl-guest="bundled"]:is(
+    [data-fl-app="salon-beauty-studio-softn"], [data-fl-app="hr-people-softn"],
+    [data-fl-app="pawroute-pet-care-softn"], [data-fl-app="clinic-appointment-intake-softn"],
+    [data-fl-app="brewdesk-cafe-ops-softn"], [data-fl-app="tutortrack-tutoring-softn"],
+    [data-fl-app="property-maintenance-softn"], [data-fl-app="stayready-short-stay-softn"],
+    [data-fl-app="cleanshift-cleaning-softn"], [data-fl-app="counterflow-retail-ops-softn"],
+    [data-fl-app="job-invoice-management-softn"], [data-fl-app="venueops-venue-hire-softn"]
+  ) .tk-rail {
+    --t-rail-text: var(--k-text);
+    --t-rail-on: var(--desk-brand);
+    --t-rail-muted: var(--k-muted);
+    color: var(--k-text);
+    background: var(--desk-paper, var(--k-surface));
+    & :is(.tk-brand, .tk-rail__foot, .tk-user-chip) { border-color: var(--guest-line); }
+    & .tk-nav__item:hover, & .tk-nav__count:not(.tk-nav__count--alert) { background: var(--k-accent-soft); }
+    & .tk-nav__item.is-on {
+      background: var(--desk-brand);
+      color: white;
+      box-shadow: none;
+    }
+    & .tk-nav__item.is-on .tk-nav__count:not(.tk-nav__count--alert) { background: #fff; }
+    & .tk-nav__item:focus-visible { outline-color: var(--desk-brand); }
+  }
+}
+
+@media screen and (max-width: 640px) {
+  html[data-fl-guest="bundled"][data-fl-app] {
+    & .tk-main :is([class$="-masthead"], [class*="-masthead "]):has(> [class*="-masthead__pods"]) {
+      gap: 8px min(6px, var(--desk-space, 9px));
+      padding: 12px;
+    }
+    & .tk-main [class*="-masthead__copy"] [class$="-masthead__eyebrow"] { font-size: 10px; letter-spacing: .04em; }
+    & .tk-main .tk-segmented:has(> :nth-child(5)) .tk-pill { flex-basis: 28%; }
+    & .tk-main .tk-segmented:has(> :nth-child(4):last-child) .tk-pill { flex-basis: 40%; }
+    & .tk-main :is(.tk-search, .tk-segmented) { width: 100%; max-width: 100%; }
+  }
+}
+
+/* Optional workspace branding. Only the host supplies these properties.
+   Keep readable ink for inherited links and reserve the unmodified colours
+   for controls and panels with their matching foregrounds. */
+@media screen {
+  html[data-fl-guest="bundled"][data-fl-brand] {
+    --desk-brand: var(--brand-ink);
+    --desk-page: var(--brand-paper);
+    --desk-paper: color-mix(in srgb, var(--brand-paper), white);
+    --desk-section: var(--brand-soft);
+    --desk-rail: color-mix(in srgb, var(--brand-ink) 40%, #0c1422);
+    --desk-cta: var(--brand-primary);
+    --desk-cta-text: var(--brand-on);
+    --desk-ink: var(--brand-on-secondary);
+    --desk-muted: var(--brand-on-secondary);
+    --desk-detail: var(--brand-on-secondary);
+    --desk-stat: var(--brand-paper);
+    --desk-rule: color-mix(in srgb, var(--brand-on-secondary) 24%, transparent);
+    --desk-outline: 1px solid var(--desk-rule);
+    --desk-divide: none;
+    --guest-ink: var(--brand-ink);
+    --guest-focus: var(--brand-ink);
+    --brand-edge: color-mix(in srgb, var(--brand-on) 35%, transparent);
+
+    /* The original kit writes its preset to the root at startup. Override
+       inherited tokens inside the body so disabling branding restores it. */
+    & body {
+      --k-accent: var(--brand-ink);
+      --k-accent-soft: var(--brand-soft);
+      --k-accent-text: white;
+      --k-bg: var(--brand-paper);
+      --k-surface-2: var(--brand-soft);
+      --t-rail: var(--desk-rail);
+      accent-color: var(--brand-ink);
+    }
+    & .tk-topbar, & .tk-door__card { border-color: var(--guest-line); }
+    & .tk-topbar__brand { color: var(--brand-ink); }
+    & .tk-brand__mark, & .tk-door__icon {
+      color: var(--brand-on);
+      background: var(--brand-primary);
+      box-shadow: inset 0 0 0 1px var(--brand-edge);
+    }
+
+    & .tk-main :is([class$="-masthead"], [class*="-masthead "]):has(> [class*="-masthead__copy"]) {
+      background: var(--brand-secondary);
+      box-shadow: none;
+      border-color: var(--guest-line);
+    }
+    /* Retain the artist's contrast behind each original line drawing. */
+    & [class*="-masthead__copy"]::before {
+      background: var(--desk-art) no-repeat center / 85% auto, var(--desk-banner);
+      border-radius: var(--desk-radius);
+      box-shadow: inset 0 0 0 1px rgb(15 23 42 / .09);
+    }
+    /* Phone numbers, venue names and reminders can carry a light colour
+       inline. Their contrast must follow the selected header background. */
+    & [class*="-masthead__copy"] [class*="-masthead__meta"] > :is(a, span) {
+      color: var(--brand-on-secondary) !important;
+    }
+    & [class*="-masthead__pods"] > [class*="-pod"] {
+      --desk-ink: #172036;
+      --desk-muted: #414b5e;
+      --desk-rule: #16233633;
+    }
+    & [class*="-masthead__pods"] > [class*="-pod--alert"] {
+      --desk-ink: #881337;
+      --desk-muted: #9f1239;
+      --desk-stat: #fff1f2;
+      background: var(--desk-stat);
+    }
+    & [class*="-masthead__pods"] > :is(a, button)[class*="-pod"]:is(:hover, :focus-visible) {
+      background: var(--desk-stat);
+      box-shadow: inset 0 0 0 1px currentColor;
+    }
+    & [class*="-masthead__pods"] > :not([class*="-pod"]) .k-btn:is(:not(:first-child), :has(~ .k-btn--primary)):not(.k-btn--primary) {
+      background: transparent;
+      color: var(--brand-on-secondary);
+      border-color: currentColor;
+    }
+
+    /* Use a keyline on hover instead of darkening the chosen colour.
+       Light and dark selections retain the intended text contrast. */
+    & .tk-rail .tk-nav__item.is-on,
+    & .tk-tabbar .tk-tabbar__item.is-on,
+    & .tk-main .tk-pill.is-on,
+    & .k-btn.k-btn--primary,
+    & [class*="-masthead__pods"] .k-btn {
+      background: var(--brand-primary);
+      color: var(--brand-on);
+      border-color: var(--brand-edge);
+      box-shadow: inset 0 0 0 1px var(--brand-edge);
+      text-shadow: none;
+      transition: box-shadow .14s ease;
+      &:is(:hover, :active):not(:disabled) {
+        filter: none;
+        box-shadow: inset 0 0 0 2px currentColor;
+      }
+    }
+    & .tk-rail .tk-nav__item.is-on .tk-nav__count:not(.tk-nav__count--alert) {
+      color: var(--brand-ink);
+      background: white;
+    }
+    & .tk-rail .tk-nav__item.is-on:focus-visible,
+    & .tk-tabbar .tk-tabbar__item.is-on:focus-visible { box-shadow: inset 0 0 0 3px currentColor; }
+    & .tk-main .tk-segmented .tk-pill.is-on { color: var(--brand-on); background: var(--brand-primary); }
+    & .k-btn--soft:is(:hover, :focus-visible) {
+      background: var(--brand-soft);
+      color: var(--brand-ink);
+      border-color: currentColor;
+    }
+  }
+
+  /* A logo may be used on its own. Contain wide and tall artwork while
+     retaining the business name and the existing home link. */
+  html[data-fl-guest="bundled"][data-fl-logo] {
+    & .tk-brand__mark, & .tk-door__icon, & .tk-topbar__brand::before {
+      background: white var(--brand-logo) center / contain no-repeat content-box;
+      background-clip: padding-box;
+      box-shadow: 0 0 0 1px var(--guest-line);
+      border: none;
+      border-radius: 8px;
+      padding: 3px;
+      overflow: hidden;
+    }
+    & .tk-brand__mark { width: 44px; height: 42px; }
+    & .tk-brand__mark > svg, & .tk-door__icon > svg { display: none; }
+    & .tk-topbar__brand {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-inline-start: 40px;
+      min-height: 32px;
+      overflow-wrap: anywhere;
+    }
+    & .tk-topbar__brand::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 1px;
+      width: 31px;
+      height: 30px;
+    }
+    @media (min-width: 921px) {
+      & .tk-topbar__brand { display: none; }
+    }
+  }
+}

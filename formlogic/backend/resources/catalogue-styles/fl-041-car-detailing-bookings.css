@@ -1,0 +1,57 @@
+/* Car detailing bookings */
+html[data-fl-app="fl-041-car-detailing-bookings"] { --catalogue-accent: #2851c0; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f1f5fd; --fl-primary: #2851c0; --fl-primary-hover: #1b2537; --fl-primary-soft: #eef1fa; --fl-primary-border: #dbdcdf; }
+:is(body, .dt-app) { background-color: #f1f5fd; font-family: system-ui,"Segoe UI",sans-serif; }
+.dt-header { background: linear-gradient(110deg,transparent 50%,#ffffff10 50% 54%,transparent 54% 55%,#ffffff16 55% 57%,transparent 57% 58%,#ffffff16 58% 59%,transparent 59%), #1b2537; color: white; border-bottom: 4px solid #87bfff; box-shadow: none; }
+.dt-header-inner { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.dt-brand { min-width: 0; max-width: 100%; }
+.dt-header .dt-brand-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,20px); letter-spacing: -.045em; font-weight: 800; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.dt-header .dt-brand-sub { color: #c7e1ff; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+html[data-fl-app] .dt-header .dt-brand-badge { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231b2537%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m21%208-2%202-1.5-3.7A2%202%200%200%200%2015.646%205H8.4a2%202%200%200%200-1.903%201.257L5%2010%203%208%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M7%2014h.01%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M17%2014h.01%22%3E%3C%2Fpath%3E%3Crect%20width%3D%2218%22%20height%3D%228%22%20x%3D%223%22%20y%3D%2210%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M5%2018v2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M19%2018v2%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #87bfff; border: 0; border-radius: 6px 14px 6px 6px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
+.dt-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.dt-nav-bar { height: auto; max-width: 100%; min-width: 0; background: transparent; border: none; box-shadow: none; }
+.dt-nav-inner { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.dt-nav-bar { background-color: #1b2537; border-radius: 6px; padding: 7px; }
+.dt-nav-bar .dt-tab { border: 0; border-radius: 5px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.dt-nav-bar .dt-tab:hover { background: #ffffff22; }
+.dt-nav-bar .dt-tab:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.dt-tab-active) { background: #87bfff; color: #1b2537; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.dt-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.dt-kpi-grid > .dt-kpi-card { min-width: 0; padding: 14px; border-radius: 6px; overflow-wrap: anywhere; box-shadow: none; }
+.dt-kpi-card .dt-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.dt-kpi-card .dt-kpi-value { font-size: clamp(17px,1.57vw,24px); font-family: "Arial Black","Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: normal; }
+.dt-kpi-grid > .dt-kpi-card { border-radius: 4px; border-bottom: 4px solid #2851c0; background-image: repeating-linear-gradient(90deg,#dbdcdf 0 1px,transparent 1px 8px); background-size: 100% 5px; background-repeat: no-repeat; background-position: bottom; }
+
+/* Work surface */
+.dt-card { border-radius: 6px; border-color: #dbdcdf; box-shadow: 0 2px 6px #1b25370c; min-width: 0; }
+.dt-card-head { border-color: #dbdcdf; align-items: center; }
+.dt-card-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: 17px; letter-spacing: -.045em; font-style: normal; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
+body table thead th { background-color: #eef1fa; color: #1b2537; font-weight: 700; }
+.dt-bay-meta { padding: 13px; background-color: #eef1fa; border: 1px solid #dbdcdf; border-radius: 6px; }
+.dt-bay-name { font: 700 13px/1.4 ui-monospace,Consolas,monospace; letter-spacing: .025em; font-variant-numeric: tabular-nums; }
+.dt-bay-row { padding-block: 10px; border-block-end: 1px dashed #bbbec3; }
+.dt-booking-chip { border-radius: 3px 6px 3px 3px; box-shadow: inset 0 -3px #1b253718; }
+.dt-booking-chip:is(:focus-visible,:hover) { outline: 2px solid #2851c0; outline-offset: -2px; }
+.dt-silhouette-layout { outline: 1px solid #dbdcdf; outline-offset: -1px; border-radius: 6px; box-shadow: inset 0 0 16px #1b253710; }
+
+@media (max-width: 960px) {
+  .dt-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .dt-header-inner { height: auto; flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .dt-header { position: relative; top: auto; height: auto; }
+  .dt-header-inner { gap: 10px; padding-inline: 12px; }
+  .dt-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .dt-nav-inner { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .dt-nav-bar .dt-tab { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .dt-nav-bar .dt-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .dt-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .dt-kpi-grid > .dt-kpi-card { padding: 10px; }
+  .dt-kpi-grid > .dt-kpi-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .dt-kpi-card .dt-kpi-value { font-size: 17px; }
+}

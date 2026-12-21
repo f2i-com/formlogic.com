@@ -1,0 +1,61 @@
+/* fl-162-driving-lesson-packages */
+@media screen {
+  html[data-fl-app="fl-162-driving-lesson-packages"] :is(body,#root,.dr-shell) { background-color:#f1f6f6; color-scheme:light }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-shell { --catalogue-accent:#00605b; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-header { background:linear-gradient(121deg,transparent 58%,#103c4a0b 58% 66%,transparent 66% 67%,#103c4a0b 67% 69%,transparent 69%),#fff; border:0; border-bottom:4px solid #00605b; color:#103c4a; box-shadow:0 4px 12px #103c4a0b; min-width:0; height:auto; border-radius:6px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-header .dr-brand-title { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#103c4a }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-header .dr-brand-sub { font-size:12px; line-height:1.45; color:#103c4a; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-header .dr-brand-title::before { content:"↗" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:6px; background:#103c4a18; color:#103c4a; border:1px solid #103c4a48; margin-inline-end:.45em }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #103c4a20; border-radius:6px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-tabs .dr-tab { background:transparent; border:0; border-radius:4px; color:#103c4a; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-tabs .dr-tab:hover { background:#00605b12; color:#103c4a }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-tabs .dr-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#00605b16; color:#103c4a; box-shadow:inset 4px 0 0 #00605b }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi { min-width:0; border-radius:6px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi-value { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#103c4a; overflow-wrap:anywhere }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi:first-child { background:#103c4a; color:white; border-color:#103c4a }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi:first-child > * { color:white; opacity:1 }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-card { border-radius:6px; border-color:#103c4a24; box-shadow:0 2px 3px #103c4a05,0 8px 22px #103c4a06; min-width:0 }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-card-title { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#103c4a; overflow-wrap:anywhere }
+  html[data-fl-app="fl-162-driving-lesson-packages"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-162-driving-lesson-packages"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#00605b; border-color:#00605b; color:#fff; border-radius:4px; font-weight:650 }
+  html[data-fl-app="fl-162-driving-lesson-packages"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#103c4a; border-color:#103c4a }
+  html[data-fl-app="fl-162-driving-lesson-packages"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:6px; max-width:100% }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-pkg-card { min-width:0; border-radius:6px; border-style:solid dashed; border-width:1px 2px; box-shadow:0 3px 0 #103c4a14; padding:14px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-reorder-strip { min-width:0; padding:12px; background:#00605b0c; border:1px solid #103c4a22; border-radius:6px; gap:10px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-select-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-select-trigger .dr-select-value { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-bar-track { height:12px; border-radius:2px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-bar-used { background-image:repeating-linear-gradient(120deg,transparent 0 7px,#ffffff28 7px 10px) }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-table th { font-size:12px; text-transform:uppercase; letter-spacing:.05em }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-header { padding-block:17px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-tabs .dr-tab { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-tabs .dr-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi { padding:12px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-header { padding:12px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-header .dr-brand-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-162-driving-lesson-packages"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-162-driving-lesson-packages"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-card-title { font-size:16px }
+  html[data-fl-app="fl-162-driving-lesson-packages"] .dr-pkg-card { padding:11px }
+}

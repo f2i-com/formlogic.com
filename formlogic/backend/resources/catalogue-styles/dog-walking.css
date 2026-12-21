@@ -1,0 +1,43 @@
+/* Dog Walking. A park horizon and a clear route from one stop to the next. */
+.walking {
+  --paper: #fffefa;
+  --mint: #e0efdc;
+  --pine: #16503d;
+  background: linear-gradient(163deg,#d7ead7 0, #f5f3e8 440px);
+}
+.walking .page { max-width: 1190px }
+.walking .page > header { gap: 12px }
+.walking header h1 { color: #143f32 }
+.walking header .dog { transform: rotate(-5deg) }
+.walking .panel { border-color: #d1dcce; box-shadow: 0 5px 15px #24422e09 }
+.walking .page > .note { border-radius: 15px; border: 1px solid #deb676; background: #fff3d6 }
+.walking .progress { height: 8px; margin-bottom: 14px }
+.walking .summary { margin: 8px 0 11px }
+.walking .walk {
+  padding: 16px;
+  background: #fff;
+  margin-top: 12px;
+  border: 1px solid #dce5dc;
+  border-left: 4px solid #58805f;
+  border-radius: 6px 17px 17px 6px;
+}
+.walking .walk.completed { background: #f0f6eb; border-left-color: #94a98f }
+.walking .walk.cancelled { background: #faf4ef; border-left-color: #bd8973 }
+.walking .walk .time { color: var(--pine); font-variant-numeric: tabular-nums }
+.walking .walk .notes { background: #f7f4eb; padding: 6px 10px; border-radius: 8px; line-height: 1.5 }
+.walking .walk .actions button { min-height: 42px }
+.walking .upcoming { background: #edf3e8 }
+@container (min-width: 800px) {
+  .walking .page > header {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 76'%3E%3Ccircle cx='139' cy='22' r='17' fill='%23edad64'/%3E%3Cpath fill='%23afd1a2' d='M13 70Q50 6 144 41T245 70z'/%3E%3Cpath fill='%23639876' d='M65 70Q169 9 247 70z'/%3E%3Cpath fill='%23fff2d5' d='M105 70Q92 52 172 43q-54 13-36 27z'/%3E%3Cpath fill='%232b6250' d='M30 56 45 8l14 48zm16 3 16-37 14 37zm142 5 15-46 16 46z'/%3E%3Cpath stroke='%2334543b' stroke-width='3' d='M45 51v16m16-12v14m142-21v17'/%3E%3C/svg%3E") center bottom / 219px auto no-repeat;
+    padding-block: 10px;
+  }
+  .walking .page > header h1 { max-width: 37% }
+  .walking .page > header > div { max-width: 37%; justify-content: flex-end }
+}
+@container (max-width: 650px) {
+  .walking .day { margin-top: 15px }
+  .walking .walk { padding: 13px 11px }
+  .walking .walk .actions { gap: 6px }
+  .walking .walk .actions button { padding-inline: 8px; min-height: 44px }
+}

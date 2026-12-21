@@ -1,0 +1,23 @@
+/* Roof estimator. Roof pitch and tile chips. */
+html {
+  --ink: #343237;
+  --ink-accent: #973a28;
+  --paper: #fff;
+  --canvas: #f3f4f6;
+  --mast: #f7ede7;
+  --heading: #343237;
+  --round: 3px;
+  --button: 3px;
+  --display: system-ui, sans-serif;
+  --display-weight: 800;
+  --stamp: 3px;
+  --tab: 2px;
+  --tab-gap: 1px;
+  --active: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23ba5637' d='M9 52 56 12h92l38 40H97L56 23 24 52z'/%3E%3Cpath fill='none' stroke='%23343237' stroke-width='2' d='M21 57v8h69v-8m10-1v9h75v-9M59 30v35M27 50l31-21 27 22M133 8v-4h16v8'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.045em; font-weight: 810 }
+.fl-topbar { border-bottom: 2px solid var(--ink) }
+.rf-job-bar { background: #fff; border-top: 3px solid #b34f3b; border-radius: 3px }
+.rf-swatch-dot { width: 22px; height: 22px }
+.rf-swatch-pill { padding: 6px 12px }

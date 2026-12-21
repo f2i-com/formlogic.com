@@ -1,0 +1,65 @@
+/* fl-191-wedding-seating-guests */
+@media screen {
+  html[data-fl-app="fl-191-wedding-seating-guests"] :is(body,#root,.wd-shell) { background-color:#f8f6f1; color-scheme:light }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-shell { --catalogue-accent:#40604e; font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-header { background:radial-gradient(ellipse 250px 120px at 70% -45px,#303f380b 0 70%,transparent 71%),radial-gradient(ellipse 250px 130px at 90% -45px,#303f380b 0 75%,transparent 76%),#fff; border:0; border-bottom:1px solid #303f3827; color:#303f38; box-shadow:0 4px 12px #303f380b; min-width:0; height:auto; border-radius:3px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-header .wd-title { font-family:Georgia,serif; font-weight:500; font-style:italic; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#303f38 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-header .wd-subtitle { font-size:12px; line-height:1.45; color:#303f38; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-header .wd-title::before { content:"❦" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:3px; background:#303f3818; color:#303f38; border:1px solid #303f3848; margin-inline-end:.45em }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f8f6f1; border:1px solid #303f3820; border-radius:3px; padding-inline:6px; box-shadow:none; counter-reset:tab }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-tabs .wd-tab { background:transparent; border:0; border-radius:24px; color:#303f38; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-tabs .wd-tab:hover { background:#40604e12; color:#303f38 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-tabs .wd-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#40604e; color:#fff; box-shadow:0 2px 3px #303f381c }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-tabs .wd-tab .wd-tab-badge { background:#f8f6f1; color:#303f38; border:1px solid #303f3828; min-width:1.45em }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi-grid { min-width:0; align-items:stretch; gap:10px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi { min-width:0; border-radius:3px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi-value { font-family:Georgia,serif; font-weight:500; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#303f38; overflow-wrap:anywhere }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi { border-radius:30px 30px 6px 6px; text-align:center; padding-top:20px; box-shadow:0 5px 12px #303f380a }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-card { border-radius:3px; border-color:#303f3824; box-shadow:0 2px 3px #303f3805,0 8px 22px #303f3806; min-width:0 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-card-title { font-family:Georgia,serif; font-weight:500; font-style:italic; letter-spacing:-.025em; font-size:18px; line-height:1.35; color:#303f38; overflow-wrap:anywhere }
+  html[data-fl-app="fl-191-wedding-seating-guests"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
+  html[data-fl-app="fl-191-wedding-seating-guests"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#40604e; border-color:#40604e; color:#fff; border-radius:24px; font-weight:650 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#303f38; border-color:#303f38 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { border-radius:3px; max-width:100% }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-table-card { min-width:0; border-radius:24px; border-top:3px double #40604e; padding:18px; box-shadow:0 4px 8px #303f380c }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-meal-strip { min-width:0; padding:12px; background:#40604e0c; border:1px solid #303f3822; border-radius:3px; gap:10px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-select-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-select-trigger .wd-select-value { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-floor-grid { grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr)) }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-seat-ring { grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr)) }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-seat-slot-head { flex-wrap:wrap }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-seat-guest { white-space:normal; overflow-wrap:anywhere; line-height:1.4 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-seat-meal { white-space:normal; overflow-wrap:anywhere }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-seat-slot { border-radius:12px; padding:9px; min-width:0 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-table-name { font:italic 20px/1.4 Georgia,serif }
+}
+@media screen and (min-width: 901px) {
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-header { padding-block:22px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-tabs { flex-wrap:wrap; row-gap:5px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-tabs .wd-tab { padding:9px 14px }
+}
+@media screen and (max-width: 900px) {
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-tabs .wd-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi { padding:12px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi:last-child:nth-child(5) { grid-column:span 2 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi:last-child:nth-child(7) { grid-column:1/-1 }
+}
+@media screen and (max-width: 600px) {
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-header { padding:12px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-header > * { min-width:0; max-width:100% }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-header .wd-title { font-size:20px; line-height:1.2 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi { padding:11px 10px; height:auto }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
+  html[data-fl-app="fl-191-wedding-seating-guests"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
+  html[data-fl-app="fl-191-wedding-seating-guests"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-card { min-width:0; max-width:100%; padding-inline:12px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-card-title { font-size:16px }
+  html[data-fl-app="fl-191-wedding-seating-guests"] .wd-table-card { padding:11px }
+}

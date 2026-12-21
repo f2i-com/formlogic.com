@@ -1,0 +1,24 @@
+/* Air service. Cool air, warm return and fan fins. */
+html {
+  --ink: #123443;
+  --ink-accent: #1e6085;
+  --paper: #fff;
+  --canvas: #f0f5fa;
+  --mast: #d4e9fa;
+  --heading: #123443;
+  --round: 13px;
+  --button: 9px;
+  --display: Georgia, serif;
+  --display-weight: 500;
+  --stamp: 50%;
+  --tab: 22px;
+  --tab-tray: #ffffffb8;
+  --nav-ink: var(--ink);
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%233780b0' d='M57 36C11 27 54-10 62 16L59 35C82-9 113 44 79 40L60 38C99 60 43 84 52 54L57 37C37 76 1 31 32 33z'/%3E%3Cpath fill='%23f5b658' d='M140 12a8 8 0 1 0 .1 0'/%3E%3Cpath fill='none' stroke='%23123443' stroke-width='2' d='M109 36h51q14 0 14-11M100 46h53q16 0 14 13m-67-3h32'/%3E%3C/svg%3E");
+}
+.fl-brand-title { letter-spacing: -.037em }
+.fl-nav { box-shadow: 0 1px 3px #19273114 }
+.fl-main .hv-kpi-card:where(:not([class*=" is-"])) { border-radius: 12px; border-color: #12344329; box-shadow: none }
+.hv-actions-row { border-radius: 20px; gap: 12px }
+.hv-workbench .fl-card-header { border-bottom: 1px solid #b6d6ee; padding-bottom: 10px }
+.hv-kpi-value { font-family: var(--fl-font-mono) }

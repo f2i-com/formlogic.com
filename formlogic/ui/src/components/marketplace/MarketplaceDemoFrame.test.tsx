@@ -6,6 +6,7 @@ import { api, type MarketplaceDemoSession } from '../../lib/api';
 import { ensureSandboxSession, readStoredSandboxSession, sandboxSession } from '../../lib/demoSandboxSession';
 import { bumpSessionGeneration, currentSessionGeneration } from '../../lib/sessionGeneration';
 import { measurePilot } from '../../lib/pilotMetrics';
+import * as demoDesign from '../../lib/demoDesign';
 import { MarketplaceDemoFrame } from './MarketplaceDemoFrame';
 
 vi.mock('../../lib/pilotMetrics', () => ({ measurePilot: vi.fn() }));
@@ -53,6 +54,64 @@ afterEach(() => {
 });
 
 describe('MarketplaceDemoFrame lifecycle', () => {
+  it('keeps preview colours in the current viewer without replacing the frame or writing to session storage', async () => {
+    const start = vi.spyOn(api, 'startMarketplaceDemo').mockResolvedValue({ data: session() });
+    const apply = vi.fn().mockResolvedValue(true);
+    const cleanup = vi.fn();
+    const design = {
+      slug, primary: '#16503d', secondary: '#fffefa',
+      choices: [{ name: 'Coastal', primary: '#076582', secondary: '#8cdeec' }],
+    };
+    vi.spyOn(demoDesign, 'subscribeDemoDesign').mockImplementation((ref, target, publish) => {
+      expect(ref.current).toBe(host.querySelector('iframe'));
+      expect(target.slug).toBe(slug);
+      publish({ design, apply });
+      return cleanup;
+    });
+    async function openViewer(refreshSignal = 0) {
+      await act(async () => {
+        root.render(<MarketplaceDemoFrame slug={slug} name="Quarry" autoLaunch compact fullHeight refreshSignal={refreshSignal} />);
+      });
+    }
+    await openViewer();
+    const frame = host.querySelector('iframe')!;
+    const toggle = button('Try colours and logo');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    await click('Try colours and logo');
+    expect(frame.hasAttribute('inert')).toBe(true);
+    expect(host.textContent).not.toContain('Save app design');
+    await click('Coastal');
+    expect(apply).not.toHaveBeenCalled();
+    await click('Apply preview');
+    expect(apply).toHaveBeenCalledExactlyOnceWith({ primary: '#076582', secondary: '#8cdeec' });
+    expect(JSON.stringify(sessionStorage)).not.toContain('#076582');
+    expect(frame.hasAttribute('inert')).toBe(false);
+    expect(host.querySelector('iframe')).toBe(frame);
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(toggle);
+    await click('Try colours and logo');
+    expect(button('Coastal').getAttribute('aria-pressed')).toBe('true');
+    await click('Restore original design');
+    await click('Apply preview');
+    expect(apply).toHaveBeenLastCalledWith({});
+    expect(host.querySelector('iframe')).toBe(frame);
+    await click('Try colours and logo');
+    await click('Coastal');
+    await click('Apply preview');
+    await openViewer(1);
+    expect(cleanup).toHaveBeenCalledTimes(1);
+    expect(host.querySelector('iframe')).not.toBe(frame);
+    await click('Try colours and logo');
+    expect(button('Original').getAttribute('aria-pressed')).toBe('true');
+    await click('Coastal');
+    await act(async () => {
+      button('Coastal').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    });
+    expect(apply).toHaveBeenCalledTimes(3);
+    expect(document.activeElement).toBe(button('Try colours and logo'));
+    expect(host.querySelector('fieldset')).toBeNull();
+  });
+
   it('launches on browsers without AbortSignal.timeout and still bounds stalled requests', async () => {
     vi.useFakeTimers({ toFake:['Date','setTimeout','clearTimeout'] });
     const native = Object.getOwnPropertyDescriptor(AbortSignal, 'timeout');
@@ -82,6 +141,7 @@ describe('MarketplaceDemoFrame lifecycle', () => {
     await act(async () => {
       root.render(<StrictMode><MarketplaceDemoFrame slug={slug} name="Quarry" autoLaunch compact fullHeight /></StrictMode>);
     });
+    expect(host.textContent).not.toContain('Try colours and logo');
     const old = host.querySelector('iframe')!;
     expect(old.getAttribute('sandbox')).toBe('allow-scripts allow-forms');
     const signal = (source: Window, origin = 'null') => {

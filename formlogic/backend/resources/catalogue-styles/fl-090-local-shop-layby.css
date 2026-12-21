@@ -1,0 +1,70 @@
+/* Local shop layby */
+html[data-fl-app="fl-090-local-shop-layby"] { --catalogue-accent: #145996; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f1f6fc; --fl-primary: #145996; --fl-primary-hover: #1b3458; --fl-primary-soft: #edf2f7; --fl-primary-border: #dbdfe4; }
+:is(body, .layby-app) { background-color: #f1f6fc; font-family: system-ui,"Segoe UI",sans-serif; }
+.layby-header { background: repeating-linear-gradient(0deg,#ffffff0c 0 1px,transparent 1px 18px), #1b3458; color: white; border-bottom: 4px solid #a2dafa; box-shadow: none; }
+.layby-header { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.layby-header > div:first-child { min-width: 0; max-width: 100%; }
+.layby-header .layby-title { font-family: "Trebuchet MS","Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,22px); letter-spacing: -.035em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.layby-header .layby-kicker { color: #d3eefd; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.layby-header > div:first-child { position: relative; padding-left: 56px; min-height: 42px; }
+.layby-header > div:first-child::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231b3458%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M19%207V4a1%201%200%200%200-1-1H5a2%202%200%200%200%200%204h15a1%201%200%200%201%201%201v4h-3a2%202%200%200%200%200%204h3a1%201%200%200%200%201-1v-2a1%201%200%200%200-1-1%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M3%205v14a2%202%200%200%200%202%202h15a1%201%200%200%200%201-1v-4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #a2dafa; border: 0; border-radius: 16px; box-shadow: 0 0 0 3px #ffffff15; }
+.layby-container { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.layby-tabs { height: auto; max-width: 100%; min-width: 0; background: transparent; border: none; box-shadow: none; }
+.layby-tabs { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.layby-tabs { padding: 8px; background: #1b3458; border-radius: 14px; }
+.layby-tabs .layby-tab-btn { border: 0; border-radius: 9px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.layby-tabs .layby-tab-btn:hover { background: #ffffff22; }
+.layby-tabs .layby-tab-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.layby-tab-btn-active) { background: #a2dafa; color: #1b3458; font-weight: 750; box-shadow: none; }
+
+@media (min-width: 1180px) {
+  .layby-app { display: grid; grid-template-columns: 168px minmax(0,1fr); align-items: start; column-gap: 16px; }
+  .layby-header { grid-column: 1 / -1; }
+  .layby-container { grid-column: 2; width: 100%; padding-inline: 0 18px; }
+  .layby-tabs { margin: 18px 0 0 12px; }
+  .layby-tabs { grid-column: 1; align-self: start; position: relative; top: 0; flex-direction: column; }
+  .layby-tabs .layby-tab-btn { width: 100%; flex: 0 0 auto; justify-content: flex-start; min-height: 46px; }
+}
+
+/* Summary */
+.layby-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.layby-kpi-grid > .layby-kpi { min-width: 0; padding: 14px; border-radius: 14px; overflow-wrap: anywhere; box-shadow: none; }
+.layby-kpi .layby-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.layby-kpi .layby-kpi-value { font-size: clamp(17px,1.57vw,24px); font-family: "Trebuchet MS","Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: normal; }
+.layby-kpi-grid > .layby-kpi:first-child { background: #1b3458; border-color: #1b3458; color: white; }
+.layby-kpi-grid > .layby-kpi:first-child > * { color: #fff; }
+.layby-kpi-grid > .layby-kpi:first-child .layby-kpi-value { color: #a2dafa; }
+
+/* Work surface */
+.layby-card { border-radius: 14px; border-color: #dbdfe4; box-shadow: 0 2px 6px #1b34580c; min-width: 0; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 9px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 9px; }
+body table thead th { background-color: #edf2f7; color: #1b3458; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .layby-grid { grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 20px; align-items: start; }
+}
+.layby-filter-bar { padding-block: 11px; border-block: 1px solid #dbdfe4; gap: 10px; }
+.layby-plan-item { border-block-width: 1px; border-inline-start: 2px dashed #779fc2; border-radius: 9px; padding: 13px 14px; box-shadow: 0 2px 5px #1b34580c; }
+.layby-plan-item:is(:focus-visible,:hover) { outline: 2px solid #145996; outline-offset: -2px; }
+.layby-progress-track { border-radius: 3px; height: 10px; background-color: #dbdfe4; background-image: repeating-linear-gradient(90deg,#ffffff60 0 1px,transparent 1px 10%); }
+.layby-app > :not(.layby-tabs,.layby-container) { grid-column: 1 / -1; }
+
+@media (max-width: 960px) {
+  .layby-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .layby-header { height: auto; flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .layby-header { position: relative; top: auto; height: auto; }
+  .layby-header { gap: 10px; padding-inline: 12px; }
+  .layby-header > div:first-child { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .layby-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .layby-tabs .layby-tab-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .layby-tabs .layby-tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .layby-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .layby-kpi-grid > .layby-kpi { padding: 10px; }
+  .layby-kpi-grid > .layby-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .layby-kpi .layby-kpi-value { font-size: 17px; }
+}

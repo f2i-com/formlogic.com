@@ -1,0 +1,25 @@
+/* Trailer hire. Depot identification plates and a hitch diagram. */
+html {
+  --ink: #223341;
+  --ink-accent: #8c4311;
+  --paper: #fff;
+  --canvas: #f5f4ef;
+  --mast: #f3d390;
+  --heading: #223341;
+  --round: 5px;
+  --button: 4px;
+  --display: "Segoe UI", system-ui, sans-serif;
+  --display-weight: 740;
+  --stamp: 6px;
+  --active: var(--ink);
+  --tray-radius: 3px;
+  --tab-gap: 0;
+  --nav-gap: 8px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%238c4311' opacity='.26' d='M20 16h123v34H20z'/%3E%3Cpath fill='none' stroke='%23223341' stroke-width='2' d='M12 64h168M19 15h125v34H19zm41 0v34m42-34v34M13 50h145l17-9h9M17 37h128'/%3E%3Cpath fill='%23223341' d='M55 44a10 10 0 1 0 .1 0M80 44a10 10 0 1 0 .1 0'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-top: 4px solid #8c4311 }
+.fl-brand-sub { font-family: var(--fl-font-mono) }
+.fl-main .th-depot-card:where(:not([class*=" is-"])) { border-radius: 5px; border-inline-start: 4px solid #8c4311; box-shadow: none }
+.th-depot-code { font: 750 1.08rem var(--fl-font-mono); letter-spacing: .06em }
+.th-depot-head { border-bottom: 1px dashed #b6a58c; padding-bottom: 8px }
+.th-depot-strip { gap: 9px }

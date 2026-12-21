@@ -1,0 +1,64 @@
+/* Mine shift handover */
+html[data-fl-app="fl-111-mine-shift-handover"] { --catalogue-accent: #99501d; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #eff4f9; --fl-primary: #99501d; --fl-primary-hover: #112b42; --fl-primary-soft: #f7f1ed; --fl-primary-border: #d9dde1; }
+:is(body, .ms-shell) { background-color: #eff4f9; font-family: system-ui,"Segoe UI",sans-serif; }
+.ms-header { background: linear-gradient(114deg,transparent 44%,#ffffff13 44% 67%,transparent 67%),linear-gradient(-74deg,transparent 25%,#ffffff0d 25% 47%,transparent 47%), #112b42; color: white; border-bottom: 4px solid #fbb951; box-shadow: none; }
+.ms-header { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
+.ms-brand { min-width: 0; max-width: 100%; }
+.ms-header .ms-brand-title { font-family: ui-monospace,Consolas,"Liberation Mono",monospace; font-size: clamp(18px,1.68vw,19px); letter-spacing: -.045em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.ms-header .ms-brand-sub { color: #fddead; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.ms-brand { position: relative; padding-left: 56px; min-height: 42px; }
+.ms-brand::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23112b42%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M8%203%204%207l4%204%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M4%207h16%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m16%2021%204-4-4-4%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M20%2017H4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #fbb951; border: 0; border-radius: 4px; box-shadow: 0 0 0 3px #ffffff15; }
+.ms-main { min-width: 0; max-width: 100%; }
+
+/* Navigation */
+.ms-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
+.ms-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; height: auto; }
+.ms-nav { order: 3; flex: 1 0 100%; width: 100%; height: auto; justify-content: flex-start; padding-top: 10px; border-top: 1px solid #ffffff30; }
+.ms-nav .ms-tab-btn { border: 0; border-radius: 5px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.ms-nav .ms-tab-btn:hover { background: #ffffff22; }
+.ms-nav .ms-tab-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.ms-tab-btn-active) { background: #fbb951; color: #112b42; font-weight: 750; box-shadow: none; }
+
+/* Summary */
+.ms-kpi-strip { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; gap: 10px; }
+.ms-kpi-strip > .ms-kpi-card { min-width: 0; padding: 14px; border-radius: 5px; overflow-wrap: anywhere; box-shadow: none; }
+.ms-kpi-card .ms-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
+.ms-kpi-card .ms-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: ui-monospace,Consolas,"Liberation Mono",monospace; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: normal; }
+.ms-kpi-strip { gap: 0; background: white; border-radius: 5px; border: 1px solid #d9dde1; }
+.ms-kpi-strip > .ms-kpi-card { border-radius: 0; border-width: 0 0 0 1px; border-left-color: #d9dde1; box-shadow: inset 0 -1px #d9dde1; }
+.ms-kpi-card .ms-kpi-label { padding-bottom: 6px; margin-bottom: 5px; border-bottom: 2px solid #d9dde1; }
+
+/* Work surface */
+.ms-panel { border-radius: 5px; border-color: #d9dde1; box-shadow: 0 2px 6px #112b420c; min-width: 0; }
+.ms-panel-header { border-color: #d9dde1; align-items: center; }
+.ms-panel-title { font-family: ui-monospace,Consolas,"Liberation Mono",monospace; font-size: 15px; letter-spacing: -.045em; font-style: normal; }
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
+body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
+body table thead th { background-color: #f7f1ed; color: #112b42; font-weight: 700; }
+
+@media (min-width: 1180px) {
+  .ms-workbench-grid { grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 20px; align-items: start; }
+}
+.ms-shift-card { padding: 12px; border-radius: 6px 15px 6px 6px; box-shadow: inset 0 -3px #112b4213; border-bottom-width: 1px; }
+.ms-shift-card:is(:focus-visible,:hover) { outline: 2px solid #99501d; outline-offset: -2px; }
+.ms-entry-card { border-inline-start: 3px solid #d9dde1; padding: 12px 14px; border-radius: 0 5px 5px 0; margin-block-end: 8px; }
+.ms-entry-card:is(:focus-visible,:hover) { outline: 2px solid #99501d; outline-offset: -2px; }
+.ms-provenance-strip { padding-block: 11px; border-block: 1px solid #d9dde1; gap: 10px; }
+
+@media (max-width: 960px) {
+  .ms-kpi-strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .ms-header { height: auto; flex-wrap: wrap; }
+  .ms-nav { order: 3; flex: 1 0 100%; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .ms-header { position: relative; top: auto; height: auto; }
+  .ms-header { gap: 10px; padding-inline: 12px; }
+  .ms-brand { width: 100%; max-width: 100%; flex: 1 0 100%; }
+  .ms-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
+  .ms-nav .ms-tab-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
+  .ms-nav .ms-tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ms-kpi-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .ms-kpi-strip > .ms-kpi-card { padding: 10px; }
+  .ms-kpi-strip > .ms-kpi-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ms-kpi-card .ms-kpi-val { font-size: 17px; }
+}

@@ -1,0 +1,25 @@
+/* Fencing jobs. Timber posts, measured spans and job sheets. */
+html {
+  --ink: #322c22;
+  --ink-accent: #794626;
+  --paper: #fff;
+  --canvas: #f6f2e9;
+  --mast: #e2c6a3;
+  --heading: #322c22;
+  --round: 5px;
+  --button: 4px;
+  --display: "Segoe UI", system-ui, sans-serif;
+  --display-weight: 740;
+  --stamp: 6px;
+  --active: var(--ink);
+  --tray-radius: 3px;
+  --tab-gap: 0;
+  --nav-gap: 8px;
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 76' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23905f3b' opacity='.26' d='M14 27h166v9H14zm0 19h166v9H14z'/%3E%3Cpath fill='%23905f3b' d='M21 60V18l8-7 8 7v42zm34 0V18l8-7 8 7v42zm34 0V18l8-7 8 7v42zm34 0V18l8-7 8 7v42zm34 0V18l8-7 8 7v42z'/%3E%3Cpath fill='none' stroke='%23322c22' stroke-width='2' d='M18 68h158m-157-4v8m156-8v8'/%3E%3C/svg%3E");
+}
+.fl-topbar { border-top: 4px solid #905f3b }
+.fl-brand-sub { font-family: var(--fl-font-mono) }
+.fl-main .fn-kpi-card:where(:not([class*=" is-"])) { border-radius: 5px; border-inline-start: 4px solid #794626; box-shadow: none }
+.fn-job-bar { border-bottom: 2px solid #bd946b; background: #fffaf2 }
+.fn-job-bar-left .fl-select { font-weight: 660 }
+.fn-actions .fl-btn { border-radius: 5px }
