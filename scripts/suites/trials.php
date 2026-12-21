@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 use FormLogic\Services\Suites\{SuiteCatalogue,SuitePackage,SuiteRoutes};
-use FormLogic\Services\Workspace\{FactoryLookup,HandoffInbox,MatchedInbox,MembershipInbox,PrivateSupportInbox,SlotInbox,SupplyInbox,VacancyInbox};
+use FormLogic\Services\Workspace\{AssetInbox,ReleaseInbox,SupplementalInbox,SourcingInbox,MediaInbox,ServiceInbox,RosterInbox,FinanceInbox,FactoryLookup,HandoffInbox,MatchedInbox,MembershipInbox,PrivateSupportInbox,SlotInbox,SupplyInbox,VacancyInbox};
 
 if (PHP_SAPI!=='cli') exit(1);
 require dirname(__DIR__,2).'/formlogic/backend/vendor/autoload.php';
@@ -12,23 +12,39 @@ $_ENV['SUITES_X002_TRIAL']='0';
 $_ENV['WORKSPACE_CONNECTION_EPOCH']='offline-adapter-qualification';
 $pins=SuitePackage::pins();
 $data=SuiteCatalogue::release();
-$rows=[];
+$versions=[];
 foreach ($data['routes'] as $key=>$r) {
     if ($key[0]!=='C') continue;
     $version=static fn(string $side)=>$pins[$data['apps'][$r[$side]]['slug']]['version'];
-    $a=$version('source');
-    $b=$version('destination');
-    $_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='0';
-    $original=SuiteRoutes::capability($key,$a,$b);
-    $_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='1';
+    $versions[$key]=[$version('source'),$version('destination')];
+}
+// Keep one capability profile per pass. Rebuilding the full set of recipes twice
+// per route is needlessly expensive, particularly on a Windows checkout.
+$gates=['SUITES_ROSTER_REVIEW','SUITES_SERVICE_REVIEW','SUITES_MEDIA_REVIEW','SUITES_SOURCING_REVIEW',
+    'SUITES_SUPPLEMENTAL_REVIEW','SUITES_RELEASE_REVIEW','SUITES_FINANCE_REVIEW','SUITES_ASSET_REVIEW',
+    'SUITES_PRIVATE_LOOKUPS','SUITES_REVIEW_INBOX','SUITES_EXTRA_LOOKUPS'];
+foreach ($gates as $name) $_ENV[$name]='0';
+$baseline=[];
+foreach ($versions as $key=>[$a,$b]) $baseline[$key]=SuiteRoutes::capability($key,$a,$b)['ready'];
+foreach ($gates as $name) $_ENV[$name]='1';
+$rows=[];
+foreach ($versions as $key=>[$a,$b]) {
     $trial=SuiteRoutes::capability($key,$a,$b);
-    $row=['baselineMatch'=>$original['ready'],'trial'=>null];
-    if ($trial['partial'] && !$original['ready']) {
+    $row=['baselineMatch'=>$baseline[$key],'trial'=>null];
+    if ($trial['partial'] && !$baseline[$key]) {
         $required=$trial['requiredVersions'];
         $available=SuiteRoutes::capability($key,$required['source'],$required['destination']);
         if (!$available['ready'] || $available['enabled']) throw new RuntimeException("$key invalid trial");
         $row['trial']=['group'=>match(true) {
             FactoryLookup::supplemental($key)=>'lookup',
+            isset(RosterInbox::PLANS[$key])=>'roster',
+            isset(ServiceInbox::PLANS[$key])=>'service',
+            isset(MediaInbox::PLANS[$key])=>'media',
+            isset(SourcingInbox::PLANS[$key])=>'sourcing',
+            isset(SupplementalInbox::PLANS[$key])=>'supplemental',
+            isset(ReleaseInbox::PLANS[$key])=>'release',
+            isset(FinanceInbox::PLANS[$key])=>'finance',
+            isset(AssetInbox::PLANS[$key])=>'assets',
             isset(SupplyInbox::PLANS[$key])=>'supply',
             isset(HandoffInbox::PLANS[$key])=>'handoff',
             isset(PrivateSupportInbox::PLANS[$key])=>'support',

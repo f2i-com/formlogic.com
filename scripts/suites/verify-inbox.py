@@ -17,13 +17,21 @@ GENERAL = """Checklist DispatchRoutes FieldServiceEvidence FinanceEvidence Mater
              OperationsReader RequestEvidence ServiceProposal SessionEvidence Support SuiteDuty"""
 SPECIAL = 'AuthorityLookup RouteCards ServiceReminder RequestEvidence'
 INSTALLED = {'lookups': ('lookup', 'SuiteLookup SuiteDecisionLookup SuitePrivateLookup', 'catalogue'),
+             'finance': ('finance', 'SuiteFinanceReview', 'catalogue'),
+             'assets': ('assets', 'SuiteAssetReview', 'catalogue'),
+             'roster': ('roster', 'SuiteRosterReview SuiteShiftReview', 'catalogue'),
+             'service': ('service', 'SuiteServiceReview SuiteTransportReview SuiteScheduleReview', 'catalogue'),
+             'media': ('media', 'SuiteMediaReview', 'projects'),
+             'sourcing': ('sourcing', 'SuiteSourcingReview', 'catalogue'),
+             'supplemental': ('supplemental', 'SuiteSupplementalReview', 'projects'),
+             'release': ('release', 'SuiteReleaseReview', 'projects'),
              'vacancies': ('vacancy', 'SuiteVacancy', 'catalogue'),
              'support': ('support', 'SuitePrivateSupport', 'projects'),
              'members': ('membership', 'SuiteMembership', 'projects'),
              'handoffs': ('handoff', 'SuiteVisitorHandoff SuiteCollectionHandoff SuiteCourierHandoff', 'catalogue'),
              'slots': ('slot', 'SuiteSlot', 'projects'),
              'supply': ('supply', 'SuiteSupply SuiteTrace SuiteProduction', 'catalogue')}
-DOUBLE = {'supply', 'slots', 'members', 'support'}
+DOUBLE = {'finance', 'release', 'sourcing', 'media', 'roster', 'supply', 'slots', 'members', 'support'}
 CUSTOM = {'C117': 'testBakeryAdjusts', 'C120': 'testCupReturn', 'C089': 'testRoomReviewRequires',
           'C312': 'testOwnerServiceReview', 'C385': 'testOwnerServiceReview', 'C005': 'testHostHandoff'}
 
@@ -47,27 +55,19 @@ def inventory():
 def inputs():
     api = BASE / 'formlogic/backend'
     files = [Path(__file__).resolve(), BASE / REGISTRY, BASE / 'scripts/test-workspace.py',
-             api / 'tests/Suites/SuiteConsentFixture.php', api / 'tests/Suites/SuitePackFixture.php']
-    for name in ('HireInbox', 'MatchedInbox', 'DutyReview', 'RequestCatalogue', 'RequestInbox', 'DispatchReader',
-                 'FactoryLookup', 'FactoryReader', 'SupplementalLookups', 'WorkspaceService', 'MiningAdapter',
-                 'MiningContract', 'ReviewedReader', 'RequestBindings', 'FieldContract', 'RoutePolicy',
-                 'HandoffInbox', 'HandoffChoices', 'VisitorReader', 'CourierHandoff', 'CourierReader', 'CollectionReader',
-                 'MembershipInbox', 'PrivateSupportInbox', 'SupportReader', 'SupportSources', 'TraceEvidence', 'SourcingReader', 'MiningSupplyReader', 'OperationsReader', 'RouteCatalogue',
-                 'SlotInbox', 'TraceInbox', 'SupplyInbox', 'ProductionInbox', 'ScopedLookupReader', 'DecisionLookups',
-                 'PrivateLookup', 'ValidationApproval', 'VacancyInbox', 'VacancyChoices', 'VacancyReader', 'ServiceProposalReader'):
-        files.append(api / 'src/Services/Workspace' / (name+'.php'))
+             api / 'src/Services/AppUserService.php']
+    files.extend((api / 'src/Services/Workspace').glob('*.php'))
+    files.extend((api / 'tests/Suites').glob('*.php'))
+    files.extend(p for p in (api / 'tests/Integration').glob('*.php') if not p.name.endswith('Test.php'))
     for name in ('SuiteFlags', 'SuitePlanner', 'SuiteHome', 'SuiteRoutes'):
         files.append(api / 'src/Services/Suites' / (name+'.php'))
-    files.append(api / 'tests/Suites/SupplyReviewRecords.php')
-    tests = [GENERAL, SPECIAL, 'HireConnections TraceEvidence', *(names for _, names, _ in INSTALLED.values())]
+    tests = [GENERAL, SPECIAL, 'HireConnections TraceEvidence RosterEvidence FinanceEvidence SettlementEvidence SourcingRoutes', *(names for _, names, _ in INSTALLED.values())]
     for name in set(' '.join(tests).split()):
         files.append(api / 'tests/Integration' / (name+'Test.php'))
-    for name in ('SpecialistFixture', 'RequestWizardChecks', 'SuiteHireChecks', 'HireHostChecks', 'SyntheticGuestRows', 'SuiteLookupFixture', 'SuiteHandoffFixture'):
-        files.append(api / 'tests/Integration' / (name+'.php'))
     for path in ('suites/pack-pins.json', 'workspace/suite-adapters.v1.json', 'workspace/request-pickers.v1.json',
                  'workspace/operations.v1.json', 'workspace/routes.v1.json'):
         files.append(api / 'resources' / path)
-    return {p.relative_to(BASE).as_posix(): digest(p) for p in sorted(files)}
+    return {p.relative_to(BASE).as_posix(): digest(p) for p in sorted(set(files))}
 
 
 def work(args, group, index, ids, suites, packs, pins):
@@ -79,7 +79,7 @@ def work(args, group, index, ids, suites, packs, pins):
     command = [sys.executable, '-B', 'scripts/test-workspace.py', '--projects', str(getattr(args, packs).resolve())]
     command += [f'tests/Integration/{name}Test.php' for name in suites.split()]
     command += ['--', '--fail-on-skipped', '--fail-on-warning']
-    if group not in INSTALLED or group == 'supply':
+    if group not in INSTALLED or group in ('supply', 'release', 'supplemental', 'sourcing', 'media', 'service', 'roster', 'finance', 'assets'):
         command += ['--filter', '|'.join(sorted({CUSTOM.get(key, key) for key in ids}))]
     # Resume only a successful shard of this exact run. Recheck the log, including
     # every required marker. A changed input invalidates all cached shards.
@@ -148,7 +148,7 @@ def main():
             if args.group and group != args.group:
                 continue
             require(getattr(args, packs) and getattr(args, packs).is_dir(), 'Supply --'+packs)
-            count = min(args.jobs, len(ids)) if group in ('requests', 'supply') else 1
+            count = min(args.jobs, len(ids)) if group in ('requests', 'supply', 'release', 'supplemental', 'sourcing', 'media', 'service', 'roster', 'finance', 'assets') else 1
             for i in range(count):
                 runs.append(pool.submit(work, args, group, i, ids[i::count], files, packs, pins))
         rows = [run.result() for run in runs]

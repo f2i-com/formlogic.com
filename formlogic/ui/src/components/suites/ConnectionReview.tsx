@@ -5,6 +5,7 @@ import { api } from '../../lib/api';
 import { softnWorkspacePath } from '../../lib/hostedAppPaths';
 import { human, planError, type PlannedRoute, type SuiteDecision, type SuiteHome } from '../../lib/suites';
 import { emptyDecision, ownerDecision } from '../apps/ownerDecisions';
+import { ReviewerAddress } from '../apps/ReviewAssignment';
 import { Wizard } from '../apps/WorkspaceConnections';
 import type { Overview } from '../apps/workspaceModel';
 import { Load, Note, Scope, Title } from './Shared';
@@ -53,7 +54,8 @@ function Review({ home, route, refresh, stage }: {
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const individual = ownerDecision(route.id, emptyDecision).active;
+  const independent = ['confirmedFinance','confirmedRoster','confirmedMedia','confirmedSourcing','confirmedRelease'].includes(route.requires ?? '');
+  const individual = independent || route.requires === 'confirmedAsset' || ownerDecision(route.id, emptyDecision).active;
   const match = individual ? undefined : route.candidates?.find(item => item.id === candidate);
   const { sourceId, destinationId, recipe, linkId } = route;
   if (route.ready === false || route.state === 'blocked') return null;
@@ -65,13 +67,17 @@ function Review({ home, route, refresh, stage }: {
   const inbox = route.workflow === 'review' && route.id !== 'X002';
   const projectOnly = route.requires === 'projectOnly';
   if (linkId) return <div className="su-stack">
-    {inbox && <p>Enable review requests separately in the source app. A recipient can acknowledge or decline each request.</p>}
+    {independent && <>
+      <p>Enable requests in the source app, send the proposal and share the review link with the selected member.</p>
+      <ReviewerAddress destination={destinationId} link={linkId} action="su-btn"/>
+    </>}
+    {inbox && !independent && <p>Enable review requests separately in the source app. A recipient can acknowledge or decline each request.</p>}
     <Link className="su-link" to={softnWorkspacePath(sourceId) + '?connection=' + encodeURIComponent(linkId)}>
       {inbox ? 'Manage review requests in the source app' : 'Manage permissions and delivery in the source app'} <ArrowUpRight size={16} aria-hidden="true"/>
     </Link>
-    <Link className="su-link" to={softnWorkspacePath(destinationId) + '?connection=' + encodeURIComponent(linkId)}>
+    {!independent && <Link className="su-link" to={softnWorkspacePath(destinationId) + '?connection=' + encodeURIComponent(linkId)}>
       {inbox ? 'Open the receiving inbox' : 'Open the receiving connection'} <ArrowUpRight size={16} aria-hidden="true"/>
-    </Link>
+    </Link>}
   </div>;
   if (inbox && !route.reviewOnly) return <Note>Inbox review is unavailable on this host.</Note>;
   if (home.state !== 'active' || route.state !== 'draft') return null;

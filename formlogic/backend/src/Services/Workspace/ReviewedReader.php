@@ -299,8 +299,8 @@ abstract class ReviewedReader
         };
         // The maintenance and conference patch releases only changed the UI.
         if (($manifest['version']??null)==='1.0.1' && (
-            ($code==='FL-052' && in_array($route,['C177','C334'],true))
-            || ($code==='FL-195' && $route==='C246'))) $version='1.0.1';
+            ($code==='FL-052' && in_array($route,['C027','C051','C086','C177','C332','C334'],true))
+            || ($code==='FL-195' && in_array($route,['C246','C419'],true)))) $version='1.0.1';
         PolicyFailure::check(($manifest['version']??null)===$version && ($manifest['backend']['entry']??null)==='backend/index.php'
             && ($manifest['databases'][0]['schemaVersion']??null)===$schema
             && self::BACKENDS[$code]===hash('sha256',json_encode($backend,JSON_THROW_ON_ERROR)),'unreviewed_backend',409);

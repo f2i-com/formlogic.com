@@ -22,7 +22,7 @@ final class CustodyReader extends ReviewedReader
         'C336'=>[], 'C372'=>[], 'C437'=>[],
     ];
 
-    public function __construct(NativeAppService $native,private AppService $apps)
+    public function __construct(NativeAppService $native,private AppService|\Closure $apps)
     {
         parent::__construct($native);
     }
@@ -92,8 +92,13 @@ final class CustodyReader extends ReviewedReader
         // FL-243 restricts serial numbers to the owner. Check actual installed
         // ownership on both sides rather than accepting a claimed guest role.
         foreach (['source'=>'release_actor','destination'=>'reviewer'] as $side=>$principal) {
-            $app=$this->apps->getApp($c[$side.'_install']);
             $owner=$c[$principal]??null;
+            if ($this->apps instanceof \Closure) {
+                PolicyFailure::check(is_string($owner) && $owner!=='' && ($this->apps)($c[$side.'_install'],$owner)===true,
+                    'guest_owner_required',403);
+                continue;
+            }
+            $app=$this->apps->getApp($c[$side.'_install']);
             PolicyFailure::check(is_string($owner) && $owner!=='' && $app && ($app['ownerId']??null)===$owner
                 && $this->apps->isRuntimeVisible($app,$owner),'guest_owner_required',403);
         }

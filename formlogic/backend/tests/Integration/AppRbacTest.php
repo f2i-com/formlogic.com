@@ -428,6 +428,121 @@ class AppRbacTest extends TestCase
         $this->assertFalse(self::$svc->hasPermission($appId, $admin, AppPermissions::MANAGE_APP));
     }
 
+    public static function protectedResponseGrants(): iterable
+    {
+        yield 'read across the app' => [AppPermissions::VIEW_ALL_RESPONSES];
+        yield 'edit across the app' => [AppPermissions::EDIT_RESPONSES];
+    }
+
+    private function refusedForNonOwner(callable $action): void
+    {
+        try {
+            $action();
+            self::fail('Expected the owner-only permission check');
+        } catch (\RuntimeException $e) {
+            self::assertStringStartsWith('Only the app owner can ', $e->getMessage());
+        }
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('protectedResponseGrants')]
+    public function testOnlyOwnersCanChangeGlobalResponseGrants(string $permission): void
+    {
+        $owner = $this->makeUser();
+        $app = $this->makeApp($owner);
+        $form = $this->makeForm($owner);
+        self::$pdo->prepare("INSERT INTO app_forms (id, app_id, form_id, display_name, sort_order, is_visible, settings)
+            VALUES (?, ?, ?, 'T', 0, 1, '{}')")->execute(['af-' . $this->uuid(), $app, $form]);
+        $role = $this->makeRole($app, 'Review');
+        $scoped = ['permission' => $permission, 'formId' => $form];
+        $global = ['permission' => $permission, 'formId' => null];
+        $flows = ['permission' => AppPermissions::EXECUTE_FLOWS];
+        $save = static fn (array $rows) => self::$svc->setRolePermissions($role, $rows, false);
+
+        $save([$scoped, $flows]);
+        $initial = self::$svc->getRolePermissions($role);
+        self::assertCount(2, $initial);
+        foreach ([[$global], [['permission' => $permission]], [$global, $scoped]] as $rows) {
+            $this->refusedForNonOwner(fn () => $save($rows));
+            self::assertSame($initial, self::$svc->getRolePermissions($role));
+        }
+
+        self::$svc->setRolePermissions($role, [$global, $flows], true);
+        $this->grant($role, 'connector.example.open');
+        $protected = self::$svc->getRolePermissions($role);
+        foreach ([[], [$scoped], [['permission' => $permission, 'formId' => '']]] as $rows) {
+            $this->refusedForNonOwner(fn () => $save($rows));
+            self::assertSame($protected, self::$svc->getRolePermissions($role));
+        }
+
+        // Round-tripping a disabled permission must preserve its row and the
+        // unrelated connector. A local grant remains editable in either direction.
+        $save([$global, $global, $scoped]);
+        self::assertCount(3, self::$svc->getRolePermissions($role));
+        $save([$global]);
+        self::assertEqualsCanonicalizing(array_values(array_filter($protected,
+            static fn (array $row): bool => $row['permission'] !== AppPermissions::EXECUTE_FLOWS
+        )), self::$svc->getRolePermissions($role));
+        $this->refusedForNonOwner(fn () => self::$svc->deleteRole($role, $this->makeUser()));
+        self::$svc->setRolePermissions($role, [$scoped], true);
+        self::assertEqualsCanonicalizing([$permission, 'connector.example.open'],
+            array_column(self::$svc->getRolePermissions($role), 'permission'));
+        self::assertTrue(self::$svc->deleteRole($role, $owner));
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('protectedResponseGrants')]
+    public function testDelegatedManagerCannotAssignOrInviteEvenWhenTheyHoldGlobalAccess(string $permission): void
+    {
+        $owner = $this->makeUser();
+        $app = $this->makeApp($owner);
+        $form = $this->makeForm($owner);
+        self::$pdo->prepare("INSERT INTO app_forms (id, app_id, form_id, display_name, sort_order, is_visible, settings)
+            VALUES (?, ?, ?, 'T', 0, 1, '{}')")->execute(['af-' . $this->uuid(), $app, $form]);
+        $admin = $this->makeUser();
+        $member = $this->makeUser();
+        $invitee = $this->makeUser();
+        $adminRole = $this->makeRole($app, 'Admin');
+        $ordinary = $this->makeRole($app, 'Member');
+        $oneForm = $this->makeRole($app, 'Local reviewer');
+        $wholeApp = $this->makeRole($app, 'Global reviewer');
+        foreach ([AppPermissions::MANAGE_USERS, AppPermissions::MANAGE_ROLES, $permission] as $grant) {
+            $this->grant($adminRole, $grant);
+        }
+        $this->grant($ordinary, AppPermissions::EXECUTE_FLOWS);
+        $this->grant($oneForm, $permission, $form);
+        $this->grant($wholeApp, $permission);
+        $this->addMember($app, $admin, $adminRole);
+        $this->addMember($app, $member, $ordinary);
+        $getId = self::$pdo->prepare('SELECT id FROM app_users WHERE app_id=? AND user_id=?');
+        $getId->execute([$app, $member]);
+        $id = $getId->fetchColumn();
+        $assign = static fn (string $role, string $actor) => self::$svc->updateAppUser($id, ['roleId' => $role], $actor, $app);
+        $invite = static fn (string $role, string $actor) => self::$svc->createInvitation($app, "$invitee@test.local", $role, $actor);
+
+        self::assertTrue(self::$svc->hasPermission($app, $admin, $permission));
+        self::assertFalse(self::$svc->memberHoldsAppLevelRole($id));
+        self::assertTrue($assign($oneForm, $admin));
+        self::assertTrue(self::$svc->hasPermission($app, $member, $permission, $form));
+        self::assertFalse(self::$svc->hasPermission($app, $member, $permission));
+        $this->refusedForNonOwner(fn () => $assign($wholeApp, $admin));
+        $this->refusedForNonOwner(fn () => $invite($wholeApp, $admin));
+        self::assertTrue($assign($wholeApp, $owner));
+        self::assertTrue(self::$svc->memberHoldsAppLevelRole($id));
+        $this->refusedForNonOwner(fn () => $assign($ordinary, $admin));
+        $this->refusedForNonOwner(fn () => self::$svc->updateAppUser($id, ['status' => 'suspended'], $admin, $app));
+        $this->refusedForNonOwner(fn () => self::$svc->removeAppUser($id, $admin, $app));
+        self::assertTrue(self::$svc->hasPermission($app, $member, $permission));
+        self::assertTrue($assign($ordinary, $owner));
+
+        $pending = $invite($oneForm, $admin);
+        $this->grant($oneForm, $permission);
+        $this->refusedForNonOwner(fn () => self::$svc->acceptInvitation($pending['token'], $invitee));
+        self::assertFalse(self::$svc->hasPermission($app, $invitee, $permission));
+        self::assertTrue(self::$svc->revokeInvitation($pending['id']));
+        $approved = $invite($wholeApp, $owner);
+        self::assertSame($wholeApp, self::$svc->acceptInvitation($approved['token'], $invitee)['roleId']);
+        self::assertTrue(self::$svc->hasPermission($app, $invitee, $permission));
+    }
+
     public function testNonMemberDenied(): void
     {
         $owner = $this->makeUser();

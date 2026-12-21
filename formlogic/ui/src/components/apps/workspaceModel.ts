@@ -10,6 +10,14 @@ export interface Recipe {
   hireReview?:boolean;
   calendar?:boolean;
   ownerOnly?:boolean;
+  requiresReviewer?:boolean;
+  finance?:boolean;
+  roster?:boolean;
+  rosterShift?:boolean;
+  media?:boolean;
+  sourcing?:boolean;
+  release?:boolean;
+  privateFinance?:boolean;
   confirmSite?:boolean;
   lookup?:boolean;
   source: string; destination: string; consumes: string; provides: string;
@@ -74,6 +82,10 @@ export interface Inspection extends Page<RecordRow> {
     assessmentEnabled?:boolean;
     assessment?:AssessmentOptions;
     localPriority?:string|null;
+    requiresReviewer?:boolean;
+    reviewerLabel?:string;
+    financePeriod?:string;
+    evidenceRef?:string;
     requestStatus?:'unsent'|'review'|'reviewed'|'rejected';
     avEnabled?:boolean;
     avSession?:{

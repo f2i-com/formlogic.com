@@ -8,6 +8,8 @@ import re
 import subprocess
 import sys
 
+from authorities.stage import installed_report
+
 BASE = Path(__file__).resolve().parents[2]
 DOC = BASE / 'docs/suites'
 RES = BASE / 'formlogic/backend/resources'
@@ -87,21 +89,38 @@ def industry_report(data, proof, status):
         suffix = 'Core with matching version and local eligibility – ' + ', '.join(available) + '.' if available else 'No eligible core route matches the public versions.'
         limited = [r for r in s['core']['routes'] if r in status['publicTrialMatch']]
         if limited:
-            suffix += ' Limited owner reviews or lookups tested with the installed pair - ' + ', '.join(limited) + '.'
+            suffix += ' Limited reviews or lookups tested with the installed pair - ' + ', '.join(limited) + '.'
         example = s['acceptance'].replace('|', r'\|')
         lines.append(f"| {key} · {s['name']} | {len(starts)} | {example} | {TRIALS.get(key, 'Installer only.')} {suffix} |")
     return '\n'.join(lines) + '\n'
 
 
-BROWSER_TRIALS = {'C094': 'visit', 'C208': 'window', 'C398': 'supply', 'C410': 'member', 'C435': 'schema'}
+INDEPENDENT = {'roster', 'media', 'sourcing', 'finance', 'release'}
+BROWSER_TRIALS = {'C029': 'finance', 'C306': 'asset', 'C094': 'visit', 'C208': 'window', 'C398': 'supply', 'C410': 'member', 'C435': 'schema'}
 
 
 def trial_gates(trial, policies):
     gates = ['SUITES_DELIVERY', 'WORKSPACE_READ']
     if trial['scope'] == 'review':
         gates.extend(['SUITES_REVIEW_INBOX', 'WORKSPACE_WRITE', 'WORKSPACE_EVENTS'])
-    private = trial['group'] in ('handoff', 'membership', 'support', 'vacancy') or (
-        trial['group'] == 'lookup' and 'private' in policies)
+    if trial['group'] == 'roster':
+        gates.append('SUITES_ROSTER_REVIEW')
+    if trial['group'] == 'service':
+        gates.append('SUITES_SERVICE_REVIEW')
+    if trial['group'] == 'media':
+        gates.append('SUITES_MEDIA_REVIEW')
+    if trial['group'] == 'sourcing':
+        gates.append('SUITES_SOURCING_REVIEW')
+    if trial['group'] == 'supplemental':
+        gates.append('SUITES_SUPPLEMENTAL_REVIEW')
+    if trial['group'] == 'release':
+        gates.append('SUITES_RELEASE_REVIEW')
+    if trial['group'] == 'finance':
+        gates.append('SUITES_FINANCE_REVIEW')
+    if trial['group'] == 'assets':
+        gates.append('SUITES_ASSET_REVIEW')
+    private = trial['group'] in ('assets', 'release', 'supplemental', 'sourcing', 'media', 'service', 'roster', 'handoff', 'membership', 'support', 'vacancy') or (
+        trial['group'] in ('lookup', 'finance') and 'private' in policies)
     if private or trial['scope'] == 'lookup':
         gates.append('SUITES_EXTRA_LOOKUPS')
     if private:
@@ -109,14 +128,23 @@ def trial_gates(trial, policies):
     return gates
 
 
-def remaining_report(pending, ledger, progress):
-    lines = ['# Suite connections awaiting installed verification', '',
-             'These routes have no installed suite workflow. Earlier guest or policy tests may cover only part of a route. '
+def remaining_report(pending, ledger, progress, private):
+    lines = ['# Suite connections unavailable on the released packages', '',
+             'The released packages cannot perform these workflows. Earlier guest or policy tests may cover only part of a route. '
              'Each row links to the recorded evidence and describes the outstanding requirement. '
-             'A successful recheck alone does not authorise activation.', '',
+             'All of these pairs also passed [installed refusal checks](unavailable.json) with every review family on. '
+             'A successful recheck alone does not authorise activation. See [the proposed scope changes](authority-gaps.md).', '',
              'Run `python -B scripts/suites/progress.py --check --resume C442` with any ID below for its app versions, fields and test references. '
              'Use `python -B scripts/connections/recheck.py ID` to list the existing installed tests. '
              'Re-run them in isolated databases using [the verification instructions](route-verification.md).', '']
+    lines += ['## Private guest builds only', '',
+              'These additional pairs passed both decisions in an isolated CLI host with a versioned SoftN migration. '
+              'They still fail closed in the stock catalogue. [Build and test instructions](authority-trials.md).', '',
+              '| ID | Candidate → stock app | Missing from the released build |', '|---|---|---|']
+    for key, pair in sorted(private.items()):
+        reason = ledger[key]['reason'].replace('|', r'\|').replace('\n', ' ')
+        lines.append(f"| {key} | {pair['source']} → {pair['destination']} | {reason} |")
+    lines += ['', '## No installed workflow in any tested build', '']
     for mode, keys in sorted(pending.items()):
         lines.extend([f'## {mode} ({len(keys)})', '', '| ID | Source → destination | Required controls | Evidence or dependency |',
                       '|---|---|---|---|'])
@@ -131,9 +159,29 @@ def remaining_report(pending, ledger, progress):
     return '\n'.join(lines)
 
 
+def unavailable_proof(keys, args, inbox):
+    path = DOC / 'unavailable.json'
+    test = 'formlogic/backend/tests/Integration/SuiteUnavailableTest.php'
+    inputs = {test: digest(BASE / test), **inbox['inputs']}
+    if args.record_denials:
+        require(not args.check, 'Record and check separately')
+        raw = args.record_denials.read_text(encoding='utf8')
+        ids = sorted(re.findall(r'^Unavailable proof (C[0-9]{3})\s*$', raw, re.M))
+        result = re.search(r'OK \((\d+) tests?, (\d+) assertions\)\s*$', raw)
+        require(result and ids == sorted(keys) and int(result[1]) == len(keys),
+                'Incomplete or unexpected unavailable route checks')
+        emit(path, dict(test=test, inputs=inputs, routes=ids, assertions=int(result[2]),
+                        scope='Each pair installed. Unavailable contracts still denied with the review gates on.'))
+    proof = read(path)
+    require(proof['routes'] == sorted(keys) and proof['inputs'] == inputs and proof['assertions'] > 0,
+            'Rerun the unavailable route checks against this build')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--record-denials', type=Path, metavar='UNAVAILABLE-TEST-LOG',
+                        help='Record only the exact set of failed-closed installed route checks')
     parser.add_argument('--record', nargs='+', type=Path, metavar='PASSING-SHARD-LOG')
     parser.add_argument('--resume', nargs='?', const='next', metavar='CONNECTION-ID',
                         help='Show the pending queues or the current evidence and next action for an ID')
@@ -196,7 +244,8 @@ def main():
     require(set(BROWSER_TRIALS) <= set(trials), 'Browser verification must match installed trials')
     require(set(live) == set(ledger), 'Missing adapter version checks')
     progress = {}
-    lists = {name: [] for name in ['fullyVerified', 'eligibleSubset', 'installedIneligible', 'noInstalledPath',
+    private = installed_report(read(DOC / 'authority-trials.json'), ledger)
+    lists = {name: [] for name in ['privateAuthority', 'fullyVerified', 'eligibleSubset', 'installedIneligible', 'noInstalledPath',
                                    'proposalOnly', 'privateReviewTrial', 'publicVersionMatch', 'limitedReview',
                                    'limitedLookup', 'privateVersionRequired', 'publicTrialMatch']}
     for key, detail in sorted(adapters.items()):
@@ -234,7 +283,17 @@ def main():
                 command = 'python -B scripts/suites/verify-inbox.py --check'
                 todo = ('Owner decision only. Qualify native action and recovery separately.' if bucket == 'limitedReview'
                         else 'Lookup only. Qualify omitted fields and keep destination commands disabled.')
+                if trial['group'] in INDEPENDENT:
+                    todo = 'An owner proposes and a different member decides. Qualify native action and recovery separately.'
+                if trial['group'] == 'finance':
+                    todo = 'Independent evidence review only. No posting, billing, settlement, renewal or guest edits.'
                 evidence = 'docs/suites/inbox.json#' + key
+            elif key in private:
+                require(bucket == 'noInstalledPath', 'Requalify released and private versions separately for ' + key)
+                bucket = 'privateAuthority'
+                command = 'python -B scripts/suites/authorities/stage.py --check'
+                evidence = 'docs/suites/authority-trials.json#' + key
+                todo = 'Private guest and CLI host only. Verify a supported owner UI, upgraded installations and reviewed package versions.'
             elif bucket == 'noInstalledPath':
                 todo = original['reason'] + ' Recheck the installed pair before adding an owner workflow.'
         else:
@@ -256,8 +315,15 @@ def main():
                              revision=detail['descriptorRevision'], limitation=restriction, next=todo,
                              evidence=evidence, tests=detail['tests'], check=command)
         if key in trials:
-            progress[key]['localTrial'] = trials[key]
+            trial = trials[key]
+            progress[key]['localTrial'] = trial
+            progress[key]['decision'] = ('independent' if trial['group'] in INDEPENDENT else
+                                         'owner' if trial['scope'] == 'review' else 'lookup')
+            progress[key]['trialFields'] = trial['fields']
+            progress[key]['fieldsOutsideTrial'] = [field for field in spec['fields'] if field not in trial['fields']]
+            require(set(trial['fields']) <= set(spec['fields']), f'Unexpected projection in {key}')
             progress[key]['testGroup'] = verification_groups[key]
+            progress[key]['requiresPrivateBuild'] = not trial['publicVersionMatch']
             progress[key]['requiredGates'] = trial_gates(trials[key], ledger[key]['policies'])
             if key in BROWSER_TRIALS:
                 browser = BROWSER_TRIALS[key] + '-browser.json'
@@ -266,21 +332,40 @@ def main():
                 progress[key]['installedBrowserEvidence'] = browser
             progress[key]['installedPath'] = trials[key]['scope']
             progress[key]['evidenceVersions'] = trials[key]['versions']
+        if key in private:
+            progress[key]['privateTrial'] = private[key]
+            progress[key]['testGroup'] = 'privateAuthority'
+            progress[key]['trialFields'] = spec['fields']
+            progress[key]['fieldsOutsideTrial'] = []
+            progress[key]['requiredGates'] = trial_gates(dict(group='release', scope='review'), ledger[key]['policies'])
+            progress[key]['requiresPrivateBuild'] = True
+            progress[key]['decision'] = 'independent'
+            progress[key]['installedPath'] = 'private review'
+            progress[key]['evidenceVersions'] = {side: private[key][side+'Version'] for side in ('source','destination')}
         if key in ledger:
             progress[key]['mode'] = ledger[key]['mode']
             progress[key]['policies'] = ledger[key]['policies']
+    denied = lists['noInstalledPath'] + lists['privateAuthority']
+    unavailable_proof(denied, args, inbox)
     pending = {}
+    for key in denied:
+        progress[key]['installedDenialEvidence'] = 'unavailable.json'
     for key in lists['noInstalledPath']:
         pending.setdefault(progress[key]['mode'], []).append(key)
-    require(sorted(k for group in ('limitedReview', 'limitedLookup', 'eligibleSubset', 'installedIneligible', 'noInstalledPath')
+    require(sorted(k for group in ('privateAuthority', 'limitedReview', 'limitedLookup', 'eligibleSubset', 'installedIneligible', 'noInstalledPath')
                    for k in lists[group]) == sorted(ledger), 'Overlapping or unclassified C designs')
     counts = dict(industries=len(suites), starts=len(presets), packages=len(apps), designs=len(progress),
                   usages=sum(len(p['routes']) for p in presets.values()),
                   **{name: len(ids) for name, ids in lists.items()})
+    counts['namedReviewer'] = sum(1 for t in trials.values() if t['group'] in INDEPENDENT)
+    counts['ownerDecision'] = counts['limitedReview'] - counts['namedReviewer']
+    counts['deniedOnReleasedPair'] = len(denied)
+    counts['installedSubsetOrTrial'] = len(trials) + counts['eligibleSubset'] + len(private)
+    counts['matchingSubsetOrTrial'] = counts['publicVersionMatch'] + counts['publicTrialMatch']
     require(counts['usages'] == 479 and len(ledger) == 450 and len(extensions) == 31, 'Incomplete release')
     p95 = {k: sorted(r[k] for r in proof['starts'].values())[math.ceil(.95 * len(presets))-1]
            for k in ['planMs', 'enqueueWithReplayMs', 'workerAndHomeMs']}
-    result = dict(schema=2, pendingByMode=pending, trialEvidence='inbox.json', release=hashes, verifiedBaseCommit=proof['baseCommit'], source=proof['source'],
+    result = dict(schema=2, denialEvidence='unavailable.json', pendingByMode=pending, trialEvidence='inbox.json', release=hashes, verifiedBaseCommit=proof['baseCommit'], source=proof['source'],
                   test=proof['test'], installationEvidence='verification.json', p95AcrossStarts=p95, counts=counts,
                   guestEvidence='guest.json', browserEvidence='public-browser.json', guestViewports=guests['viewports'],
                   scope='No full contract asserted. Version matches do not measure grants, availability or delivery.',
@@ -292,7 +377,7 @@ def main():
     else:
         industries.write_bytes(lines.encode())
     remaining = DOC / 'remaining.md'
-    queue = remaining_report(pending, ledger, progress)
+    queue = remaining_report(pending, ledger, progress, private)
     if args.check:
         require(remaining.exists() and remaining.read_text(encoding='utf8') == queue, 'Regenerate remaining.md')
     else:
@@ -308,7 +393,7 @@ def main():
         print('Read docs/suites/README.md and route-verification.md. Verify pins before editing.')
         for mode, keys in sorted(pending.items()):
             print(mode, len(keys), 'remaining.', keys[0], progress[keys[0]]['next'])
-        for group in ['installedIneligible', 'privateReviewTrial', 'proposalOnly']:
+        for group in ['privateAuthority', 'installedIneligible', 'privateReviewTrial', 'proposalOnly']:
             if lists[group]:
                 key = lists[group][0]
                 print(key, progress[key]['limitation'], progress[key]['next'])

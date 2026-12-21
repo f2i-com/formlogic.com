@@ -7,7 +7,9 @@ import { RoadRequestReview } from './RoadRequestReview';
 import { AvSessionReview } from './AvSessionReview';
 import { HallSessionReview } from './HallSessionReview';
 import { TicketDecision } from './TicketDecision';
-import { decisionMatches, emptyDecision, ownerDecision } from './ownerDecisions';
+import { ReviewerPicker, ReviewerAddress, type Reviewer } from './ReviewAssignment';
+import { changeDecision, decisionMatches, emptyDecision, ownerDecision } from './ownerDecisions';
+import { dutyRequests, needsInstalledSuite } from './workspaceSetup';
 import { OwnerDecisionFields } from './OwnerDecisionFields';
 import { ServiceDue } from './ServiceDue';
 import { RebuildApproval } from './RebuildApproval';
@@ -113,6 +115,7 @@ const feedback: Record<string,string> = {
   site_confirmation_required: 'Confirm that both installations cover this one site.',
   mapping_ambiguous: 'More than one matching code. Resolve duplicates in the source app before trying again.',
   mapping_missing: 'No permitted record matches this code. Check the original record.',
+  suite_review_required: 'Review this connection from its installed business suite.',
   setup_required: 'Complete setup in both apps first.',
   already_reviewed: 'A decision has already been recorded for this request.',
   checklist_unavailable: 'Select a published checklist with no other active run on that day.',
@@ -132,6 +135,14 @@ const feedback: Record<string,string> = {
   invalid_units: 'The pilot supports whole kilograms or tonnes stored as whole kilograms.',
   stale_record: 'The record changed. Refresh and check its latest version.',
   reviewed_request_required: 'Review the original assessment request before linking a completion.',
+  reviewer_changed: 'Membership changed. Check both apps and request fresh approval.',
+  independent_reviewer_required: 'Choose an eligible member other than yourself.',
+  finance_approval_required: 'The reviewer must check the evidence against the original proposal.',
+  period_required: 'Choose the accounting period end.',
+  reviewer_required: 'Select an eligible independent reviewer.',
+  reviewer_unavailable: 'Refresh reviewers and check the member’s permissions in both apps.',
+  reviewer_mismatch: 'Only the assigned reviewer can respond to this request.',
+  manual_approval_required: 'Check the evidence against this proposal first.',
   owner_review_required: 'Only the owner can review this connection.',
   calendar_unavailable: 'The matching shift calendar is incomplete or ambiguous. Confirm the shift in both apps.',
   open_interval: 'An event is still open. No final duration is available yet.',
@@ -211,7 +222,7 @@ function acceptsReceiver(key:string, contract:Recipe, item:Installation) {
 function SuitePlan({app,overview,choose}:{app:string;overview:Overview;choose:(recipe:string)=>void}) {
   const current=overview.instances.find(i=>i.id===app);
   return <details className={panel}>
-    <summary className="cursor-pointer font-medium">{Object.values(overview.recipes).some(r=>r.desk && [r.source,r.destination].includes(current?.type??''))?'Connections available here':'Set up the Mining Operations suite'}</summary>
+    <summary className="cursor-pointer font-medium">{Object.entries(overview.recipes).some(([key,r])=>(r.desk || needsInstalledSuite(key,r)) && [r.source,r.destination].includes(current?.type??''))?'Connections available here':'Set up the Mining Operations suite'}</summary>
     <p className={muted}>Start each link from its source. Check both site names and approve one mapping at a time. You can stop after any step.</p>
     <ol className="mt-3 space-y-3">
       {Object.entries(overview.recipes).map(([key,recipe])=>{
@@ -225,7 +236,7 @@ function SuitePlan({app,overview,choose}:{app:string;overview:Overview;choose:(r
           <p className="font-medium">{overview.recipes[key]?.title??labels[key]}</p>
           <p className={muted}>{recipe.effect}</p>
           <p className={muted}>{active} active here · {sources.length} source and {targets.length} receiving installations at this site</p>
-          {!sources.length || !targets.length ? <p>Complete setup for both apps at this site first.</p>
+          {needsInstalledSuite(key,recipe) ? <p>Review this connection from its installed business suite.</p>
             : current?.type===recipe.source
               ? <button className={action} type="button" onClick={()=>choose(key)}>Set up {overview.recipes[key]?.title??labels[key]}</button>
               : sources.map(i=><Link className="block underline" key={i.id} to={softnWorkspacePath(i.id)}>Start from {i.name} · {i.installation}</Link>)}
@@ -308,6 +319,7 @@ export function Wizard({app,overview,onDone,binding}: {
 }) {
   const source=overview.instances.find(i=>i.id===app);
   const recipes=Object.entries(overview.recipes).filter(([key,r])=>r.source===source?.type
+    && (binding ? key===binding.recipe : !needsInstalledSuite(key,r))
     && overview.instances.some(i=>acceptsReceiver(key,r,i) && !i.unavailable && i.site===source.site
       && (!source.business || !i.business || i.business===source.business)));
   const [business,setBusiness]=useState(source?.business || '');
@@ -333,18 +345,21 @@ export function Wizard({app,overview,onDone,binding}: {
   const [materialMatch,setMaterialMatch]=useState(false);
   const needsMatch=['C099','C117','C120','C175','C314','C346'].includes(recipe);
   const [priority,setPriority]=useState('');
-  const mediaDeadline=['C254','C256','C261','C428'].includes(recipe);
+  const mediaDeadline=['C254','C255','C256','C261','C428'].includes(recipe);
   const needsSchedule=recipe==='C085'||recipe==='C228'||mediaDeadline;
   const [checkPeriodConfirmed,setCheckPeriodConfirmed]=useState(false);
   const [confirmedHandoff,setConfirmedHandoff]=useState(false);
   const [confirmedDuty,setConfirmedDuty]=useState(false);
-  const duty=['C224','C227','C230','C236','C237','C405','C409'].includes(recipe);
+  const duty=dutyRequests.has(recipe);
   const [limitedConsent,setLimitedConsent]=useState(false);
   const inbox=binding?.reviewOnly===true;
   const projectOnly=binding?.requires==='projectOnly';
   const limited=inbox || projectOnly;
   const [approval,setApproval]=useState(emptyDecision);
-  const decision=ownerDecision(recipe,approval);
+  const def=overview.recipes[recipe];
+  const independent=!!(def?.requiresReviewer || def?.finance);
+  const [reviewer,setReviewer]=useState<Reviewer>();
+  const decision=ownerDecision(recipe,approval,def);
   const lookupPeriod=['C134','C386','C138','C142','C358','C345','C363'].includes(recipe);
   const needsZone=decision.needsZone || ['C002','C303','C121','C229','C138','C315','C345','C358','C180'].includes(recipe);
   const [roadRequest,setRoadRequest]=useState(false);
@@ -356,7 +371,7 @@ export function Wizard({app,overview,onDone,binding}: {
   const reminder=recipe==='C312'||recipe==='C385';
   const [avSessions,setAvSessions]=useState(false);
   const [hallSessions,setHallSessions]=useState(false);
-  const clearSubject=()=>{setApproval(emptyDecision);setCheckPeriodConfirmed(false);setConfirmedHandoff(false);setConfirmedDuty(false);setLimitedConsent(false);setFactoryMatch(false);setConfirmedService(false);setMaterialMatch(false);setPriority('');setScheduledFor('');setAvSessions(false);setHallSessions(false);setConfirmedGate(false);setTicketSubjectConfirmed(false);setHardwareConfirmed(false);};
+  const clearSubject=()=>{setReviewer(undefined);setApproval(emptyDecision);setCheckPeriodConfirmed(false);setConfirmedHandoff(false);setConfirmedDuty(false);setLimitedConsent(false);setFactoryMatch(false);setConfirmedService(false);setMaterialMatch(false);setPriority('');setScheduledFor('');setAvSessions(false);setHallSessions(false);setConfirmedGate(false);setTicketSubjectConfirmed(false);setHardwareConfirmed(false);};
   const [assessment,setAssessment]=useState(false);
   const [completionEvidence,setCompletionEvidence]=useState(false);
   const clearScope=()=>{clearSubject();setAssessment(false);setCompletionEvidence(false);setRoadRequest(false);setRequired(false);setOptional(false);setExpiry('');setConfirmedSite(false);setZone('');setCheckPeriodConfirmed(false);};
@@ -364,19 +379,19 @@ export function Wizard({app,overview,onDone,binding}: {
   const [busy,setBusy]=useState(false);
   const form=useRef<HTMLFormElement>(null);
   const review=useRef<HTMLHeadingElement>(null);
-  const def=overview.recipes[recipe];
   const candidates=overview.instances.filter(i=>def && acceptsReceiver(recipe,def,i) && !i.unavailable && i.site===source?.site
     && (!i.business || i.business===business));
   const optional=overview.optionalFields?.[recipe]??[];
   const selection={fields:required?def.fields.filter(f=>includeOptional||!optional.includes(f)):[],targetFields:required?def.targetFields.filter(f=>includeOptional||!optional.includes(f)):[]};
   const expiresAt=expiry?Math.floor(new Date(expiry).getTime()/1000):null;
   const stock=recipe==='stockpile';
-  const dependsOnReference=duty || decision.request || ['C002','C005','C303'].includes(recipe);
+  const dependsOnReference=independent || duty || decision.request || ['C002','C005','C303'].includes(recipe);
   const expiryRequired=!!binding || !!(recipe==='C062'||recipe==='C362'||recipe==='C209'||def?.desk||def?.ticket||def?.factoryLookup||def?.hireReview);
   const declinedAction=binding ? 'Required for this suite operation.' : 'Leave unchecked for review only.';
   const reset=()=>{setPreview(undefined);setError('');setConsent(false);};
   const data={business,recipe,destination,reference,target,holding,delegate,role,selection,expiresAt,
     ...decision.data,
+    ...(independent && reviewer ? {reviewerId:reviewer.id}:{}),
     ...(inbox && limitedConsent ? {reviewOnly:true}:{}),
     ...(projectOnly && limitedConsent ? {projectOnly:true}:{}),
     ...(binding && stock && stockPair ? {stockPair}:{}),
@@ -399,7 +414,7 @@ export function Wizard({app,overview,onDone,binding}: {
     reset();clearScope();setRecipe(value);setDelegate('');setRole('read');setDestination('');setTarget('');setReference('');setHolding('');
   }
   const suite=!binding && <SuitePlan app={app} overview={overview} choose={changeRecipe}/>;
-  if (!source || !def) return <><p className={muted}>Choose a compatible source at this site to set up a link. You can still review existing connections here.</p>{source && suite}</>;
+  if (!source || !def) return <><p className={muted}>No standalone link can be set up from this app at this site. You can still review existing connections here.</p>{source && suite}</>;
   if (binding && (!overview.owner || source.business!==binding.businessId ||
     !recipes.some(([key])=>key===recipe) || !candidates.some(i=>i.id===destination && i.business===business))) {
     return <p role="alert">Access required. Check both apps belong to this business and site.</p>;
@@ -419,7 +434,7 @@ export function Wizard({app,overview,onDone,binding}: {
   const limitLabel=accessLimit===86400 ? '24 hours' : 'five minutes';
   const invalidWindow=accessLimit!==null && !!expiresAt &&
     (expiresAt*1000<=expiryEnteredAt || expiresAt*1000>expiryEnteredAt+accessLimit*1000);
-  const needsConfirmation=decision.blocked || invalidWindow ||
+  const needsConfirmation=(independent && (!reviewer || (needsSchedule && !scheduledFor))) || decision.blocked || invalidWindow ||
     (decision.active && (!reference || !target || !expiresAt || (decision.lookup && !factoryMatch) ||
       (decision.needsZone && !zone.trim()))) || (limited && !limitedConsent) || ((lookupPeriod || recipe==='C002') && !checkPeriodConfirmed)
     || (recipe==='C303' && !confirmedHandoff) || (duty && !confirmedDuty);
@@ -478,7 +493,7 @@ export function Wizard({app,overview,onDone,binding}: {
         </label>}
         <Picker key={recipe+business+destination+'-source'} business={business} recipe={recipe} app={app} instance={app} name={def.sourceLabel??lookupLabels[recipe]?.[0]??(recipe==='C157'?'Completed rebuild':def.lookup?(def.source==='register'?'Register asset':recipe==='C160'?'Road section':'Plant record'):stock?'Product':'Outstanding shift action')} value={reference}
           onChange={id=>{setReference(id);clearSubject();if(dependsOnReference)setTarget('');}}/>
-        {dependsOnReference && !reference ? <p className={muted}>{decision.support
+        {dependsOnReference && !reference ? <p className={muted}>{independent || decision.asset || decision.support
           ? 'Choose a source record to check suitable receiving records.' : decision.membership
           ? 'Choose an active member to check matching records.' : decision.handoff
           ? 'Choose a source record to check available handoffs.' : decision.vacancy
@@ -546,15 +561,18 @@ export function Wizard({app,overview,onDone,binding}: {
         </div>
         {(recipe==='C089' || recipe==='C062' || def.desk || def.calendar || def.hireReview || needsZone) && <label>Site time zone<input className={control} value={zone} required placeholder="Australia/Sydney" maxLength={100} onChange={e=>{
           setZone(e.target.value);
-          if (decision.active) setApproval({...approval,confirmed:false,confirmedWindow:false,confirmedPrivate:false,confirmedHandling:false,collectorVerified:false});
+          if (decision.active) { setApproval(changeDecision(approval)); setLimitedConsent(false); }
         }}/></label>}
         {def.factoryLookup && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" required disabled={!reference||!target} checked={factoryMatch} onChange={e=>setFactoryMatch(e.target.checked)}/>
           {lookupMatch[recipe] ?? (recipe==='C136'?'I verified this specific shipment line and unit against the local delivery.':
             'I verified the production specification and revision independently against this local component.')}
         </label>}
-        {decision.active && <OwnerDecisionFields id={recipe} value={approval}
-          disabled={!reference || !target} control={control} muted={muted} onChange={next=>{
+        {independent && reference && target && <ReviewerPicker key={JSON.stringify([business,recipe,destination,reference,target])}
+          app={app} business={business} recipe={recipe} destination={destination} value={reviewer} control={control} action={action}
+          onChange={next=>{reset();setReviewer(next);setLimitedConsent(false);setApproval(changeDecision(approval));}}/>}
+        {decision.active && <OwnerDecisionFields id={recipe} decision={decision} value={approval}
+          disabled={!reference || !target || (independent && !reviewer)} control={control} muted={muted} onChange={next=>{
             setApproval(next);
             if (decision.request && !next.confirmed) setLimitedConsent(false);
           }}/>}
@@ -568,8 +586,11 @@ export function Wizard({app,overview,onDone,binding}: {
             'I verified the box and meal against this standing order. Each portion requires one roll.'}
         </label>}
         {needsSchedule && <label>{mediaDeadline?'Approved deadline in site time':'Approved schedule in site time'}
-          <input className={control} type="datetime-local" value={scheduledFor} required onChange={e=>setScheduledFor(e.target.value)}/>
-          <span className={muted}>{mediaDeadline?'Use the original due date. Confirm the time with the owner.':recipe==='C228'?'Use the scheduled reset day.':'Use the move-out date or a later day.'}</span>
+          <input className={control} type="datetime-local" value={scheduledFor} required onChange={e=>{
+            setScheduledFor(e.target.value);
+            if (independent) { setApproval(changeDecision(approval)); setLimitedConsent(false); }
+          }}/>
+          <span className={muted}>{recipe==='C255'?'Use the date shown in the segment code and the approved local time.':mediaDeadline?'Use the original due date. Confirm the time with the owner.':recipe==='C228'?'Use the scheduled reset day.':'Use the move-out date or a later day.'}</span>
         </label>}
         {recipe==='C337' && <label>Local review priority
           <select className={control} value={priority} required onChange={e=>setPriority(e.target.value)}>
@@ -618,7 +639,7 @@ export function Wizard({app,overview,onDone,binding}: {
               : ' The recipient reviews a request. No underlying action is authorised.'}
           </span>}
         </label>}
-        {!binding && recipe!=='C157' && !def.ownerOnly && <label>Optional member ID<input className={control} value={delegate} onChange={e=>{setRole('read');setDelegate(e.target.value);}} maxLength={36}/></label>}
+        {!binding && !independent && recipe!=='C157' && !def.ownerOnly && <label>Optional member ID<input className={control} value={delegate} onChange={e=>{setRole('read');setDelegate(e.target.value);}} maxLength={36}/></label>}
         {delegate && <label>Allow this member to<select value={role} onChange={e=>setRole(e.target.value)} className={control}>
           <option value="read">View the mapped references</option>
           {def.actions.length>0 && <option value="propose">View and propose for review</option>}
@@ -640,8 +661,13 @@ export function Wizard({app,overview,onDone,binding}: {
         </div>
       </details>
       {expiresAt!=null && <p>Expires {date(expiresAt)} · {new Date(expiresAt*1000).toISOString()}</p>}
+      {independent && reviewer && <div className={panel}>
+        <p className="font-medium">Independent review by {reviewer.displayName} · {reviewer.roleName}</p>
+        <p>Evidence {approval.evidenceRef}{decision.finance && <> · Period ending {approval.financePeriod}</>}</p>
+        {decision.finance && <p className={muted}>The reviewer sees the proposal digest first. Only their approval releases the reviewed fields.</p>}
+      </div>}
       {preview.reviewFields && <div className={panel+' space-y-2'}>
-        <h5 className="font-semibold">What the receiving app will see</h5>
+        <h5 className="font-semibold">{independent ? 'Evidence for independent review' : 'What the receiving app will see'}</h5>
         <ReferenceFields row={preview.reviewFields}/>
         {priority && <p>Local review priority · {priority}</p>}
         {scheduledFor && <p>Approved schedule · {scheduledFor.replace('T',' ')} · {zone}</p>}
@@ -657,7 +683,7 @@ export function Wizard({app,overview,onDone,binding}: {
       <label className="flex items-start gap-2"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-1"/>I confirm both installations belong to this business and approve this read-only link{delegate?' with the specified member':''}. Commands require separate approval.</label>
     </div>}
     {error && <p role="alert" className="text-rose-700 dark:text-rose-300">{error}</p>}
-    {preview && !limited && !decision.active && binding?.stage && <button type="button" className={action+' mr-2'}
+    {preview && !independent && !limited && !decision.active && binding?.stage && <button type="button" className={action+' mr-2'}
       disabled={busy || !consent} onClick={()=>{
         if (!form.current?.reportValidity() || !expiresAt || expiredGrant(expiresAt)) {
           reset(); setError(message('grant_expired')); return;
@@ -737,7 +763,7 @@ function Summary({view,destination}:{view:Inspection;destination?:string}) {
 }
 
 function RequestDecision({view,busy,act}:{view:Inspection;busy:boolean;act:(op:string,data:Record<string,unknown>)=>Promise<void>}) {
-  const {requestStatus:status,sending,canRespond,references,decisionToken,reason}=view.state;
+  const {requestStatus:status,sending,canRespond,references,decisionToken,reason,requiresReviewer,reviewerLabel,financePeriod,evidenceRef}=view.state;
   const [decline,setDecline]=useState('');
   const [confirm,setConfirm]=useState(false);
   const descriptions={
@@ -747,7 +773,16 @@ function RequestDecision({view,busy,act}:{view:Inspection;busy:boolean;act:(op:s
   };
   if (!status) return <p role="alert">Refresh to check the latest request.</p>;
   return <section className={panel+' space-y-4'}>
-    <h4 className="font-semibold">{descriptions[status]}</h4>
+    <h4 className="font-semibold">{requiresReviewer && status==='review' && !canRespond ? 'Waiting for independent review' : descriptions[status]}</h4>
+    {requiresReviewer && <div className="space-y-1">
+      <p className="font-medium">Independent reviewer · {reviewerLabel}</p>
+      {financePeriod && <p>Period ending {financePeriod}</p>}
+      {evidenceRef && <p>Evidence reference · {evidenceRef}</p>}
+      {status==='review' && <p>{canRespond
+        ? financePeriod ? 'Check this digest against the original evidence. Approval releases the reviewed facts here. It creates no transaction or payment.'
+          : 'Check the selected records against the original evidence. This review does not change either app.'
+        : 'Only the assigned reviewer can accept or decline this proposal.'}</p>}
+    </div>}
     {view.state.serviceDue && <ServiceDue due={view.state.serviceDue} agreement={view.map.destination.code} zone={view.state.zone}/>}
     {view.state.localPriority && <p>Local review priority · {view.state.localPriority}</p>}
     {reason && <p className={muted}>Reason · {reason.replaceAll('_',' ')}</p>}
@@ -757,12 +792,14 @@ function RequestDecision({view,busy,act}:{view:Inspection;busy:boolean;act:(op:s
     {!sending && status==='reviewed' && view.state.hallSession &&
       <HallSessionReview key={view.state.hallSession.token} view={view} busy={busy} act={act}/>}
     {sending && view.canPropose && <button type="button" className={primary} disabled={busy} onClick={()=>void act('propose',{confirm:view.digest})}>Send for review</button>}
-    {canRespond && decisionToken && <div className="space-y-3">
+    {canRespond && decisionToken && (!requiresReviewer || (!sending && !view.owner && status==='review')) && <div className="space-y-3">
       <label className="flex items-center gap-2">
         <input type="checkbox" checked={confirm} onChange={e=>setConfirm(e.target.checked)}/>
-        I checked the mapping and will complete any follow-up work in this app.
+        {requiresReviewer ? financePeriod ? 'I independently verified the evidence, period and proposal digest. I approve releasing the reviewed fields.'
+          : 'I independently verified the evidence and matched the records. I approve this request for follow-up only.'
+          : 'I checked the mapping and will complete any follow-up work in this app.'}
       </label>
-      <button type="button" className={primary} disabled={!confirm || busy} onClick={()=>void act('acknowledge',{confirm:decisionToken})}>Accept for follow-up</button>
+      <button type="button" className={primary} disabled={!confirm || busy} onClick={()=>void act('acknowledge',{confirm:decisionToken,...(requiresReviewer?{manualApproval:true}:{})})}>{requiresReviewer?financePeriod?'Approve evidence':'Approve for follow-up':'Accept for follow-up'}</button>
       <details>
         <summary className="cursor-pointer py-2 font-medium">Decline request</summary>
         <label>Reason<select value={decline} className={control} onChange={e=>setDecline(e.target.value)}>
@@ -776,7 +813,7 @@ function RequestDecision({view,busy,act}:{view:Inspection;busy:boolean;act:(op:s
   </section>;
 }
 
-function LinkView({app,link,overview,refresh}:{app:string; link:Connection; overview:Overview; refresh:()=>void}) {
+export function LinkView({app,link,overview,refresh}:{app:string; link:Connection; overview:Overview; refresh:()=>void}) {
   const [view,setView]=useState<Inspection>();
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
@@ -790,7 +827,8 @@ function LinkView({app,link,overview,refresh}:{app:string; link:Connection; over
   const seq=useRef(0);
   const [combined,setCombined]=useState(false);
   const recipe=overview.recipes[link.recipe];
-  const active=['read','commands'].includes(link.status);
+  const independent=!!(recipe?.requiresReviewer || recipe?.finance);
+  const active=!!recipe && ['read','commands'].includes(link.status);
   const stock=link.recipe==='stockpile';
   const commands=link.status==='commands' && overview.flags.write;
   useEffect(()=>{
@@ -801,6 +839,18 @@ function LinkView({app,link,overview,refresh}:{app:string; link:Connection; over
       const res=await api.workspace<Inspection>(app,{operation:'inspect',link:link.id,revision:link.revision,cursor,...(eventCursor?{eventCursor}:{}),...(combined?{includeShiftSummary:true}:{})});
       if (!activeView || current!==seq.current) return;
       if (!res.data) {setError(message(res.code));setView(undefined);setConfirm('');return;}
+      const state=res.data.state;
+      // Membership alone does not release the evidence. An assigned recipient
+      // sees only a waiting state until the sender explicitly proposes.
+      const waiting = !overview.owner && state?.requestStatus === 'unsent';
+      const invalidEvidence = waiting
+        ? 'evidenceRef' in state || 'financePeriod' in state || state.canRespond !== false ||
+          state.decisionToken !== null || !Array.isArray(state.references) || state.references.length !== 0
+        : !state?.evidenceRef || (!!recipe.finance && !state.financePeriod);
+      if (independent && (!state?.requiresReviewer || !state.reviewerLabel || invalidEvidence ||
+          (!overview.owner && (res.data.owner !== false || app!==link.destination || state.sending!==false)))) {
+        setError(message('reviewer_changed')); setView(undefined); setConfirm(''); return;
+      }
       setView(res.data);setError('');
     };
     const invalidate=()=>{++seq.current;};
@@ -809,7 +859,7 @@ function LinkView({app,link,overview,refresh}:{app:string; link:Connection; over
     const timer=window.setInterval(()=>{if(!document.hidden) void load();},30000);
     document.addEventListener('visibilitychange',visible);
     return ()=>{activeView=false;invalidate();clearInterval(timer);document.removeEventListener('visibilitychange',visible);};
-  },[active,app,link.id,link.revision,cursor,eventCursor,revision,combined]);
+  },[active,app,link.id,link.destination,link.revision,cursor,eventCursor,revision,combined,independent,recipe?.finance,overview.owner]);
 
   useEffect(()=>{
     if(!view?.expiresAt) return;
@@ -859,13 +909,17 @@ function LinkView({app,link,overview,refresh}:{app:string; link:Connection; over
     setNotice(res.data.failure?message(res.data.failure):'Saved · '+res.data.status);
     reload(x=>x+1);
   }
+  if (!recipe) return <p role="alert">This workflow is unavailable. Ask the owner to check the installed apps and review settings.</p>;
   const permission=overview.owner && active;
   const who=overview.instances.find(i=>i.id===link.source);
   const to=overview.instances.find(i=>i.id===link.destination);
   return <div className="space-y-3">
-    <p className={muted}>{overview.recipes[link.recipe]?.title??labels[link.recipe]} · {link.status} · revision {link.revision} · Approved by {link.approvedBy} on {date(link.approvedAt)}</p>
+    <p className={muted}>{overview.recipes[link.recipe]?.title??labels[link.recipe]} · {link.status} · revision {link.revision}
+      {overview.owner && <> · Approved by {link.approvedBy} on {date(link.approvedAt)}</>}</p>
     {who && to && <p><Link to={softnWorkspacePath(who.id)} className="underline">{who.name}</Link> → <Link to={softnWorkspacePath(to.id)} className="underline">{to.name}</Link></p>}
     <p className={muted}>{recipe.effect}</p>
+    {overview.owner && view?.state.requiresReviewer && view.state.requestStatus==='review' &&
+      <ReviewerAddress destination={link.destination} link={link.id} action={action}/>}
     {!active && <p>The connection is inactive. Review setup in both apps, then preview the same mapping to reconnect read-only.</p>}
     {error && <p role="alert">{error}</p>}
     <div role="status" className={muted}>{busy?'Saving…':notice}</div>
@@ -892,7 +946,7 @@ function LinkView({app,link,overview,refresh}:{app:string; link:Connection; over
       </label>}
       {recipe.ticket?<TicketDecision key={view.state.token} destination={link.destination} view={view} busy={busy} act={run}/> :
         recipe.hireReview?<HireReview key={view.state.token} view={view} busy={busy} act={run}/> :
-        recipe.desk?<RequestDecision key={view.state.requestStatus} view={view} busy={busy} act={run}/> :
+        recipe.desk?<RequestDecision key={JSON.stringify([view.state.requestStatus,view.state.decisionToken,view.state.evidenceRef,view.state.financePeriod])} view={view} busy={busy} act={run}/> :
         link.recipe==='C089'? <RoomReview view={view} busy={busy} act={run}/> : recipe.lookup ? <div className={panel+' space-y-3'}>
         {view.state.destinationOnly ? <p>Open the receiving app to request the current reference.</p> : view.state.references ? <>
           <h4 className="font-semibold">{overview.recipes[link.recipe]?.title??labels[link.recipe]} · Source revision {view.state.sourceRevision}</h4>

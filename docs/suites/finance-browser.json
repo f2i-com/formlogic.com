@@ -1,0 +1,12 @@
+{
+  "steps": [
+    "Guest APIs accepted an October quote and configured quote review",
+    "Owner acknowledged app-wide access in both role editors and saved both grants for a dedicated role. Separate member accepted local invitations",
+    "Owner chose a separate eligible member, period and evidence reference",
+    "Only matching target offered. Separate consent, expiry and read-only grant. No batch",
+    "Before proposal, the receiving account had no evidence reference, finance period, approval token or price",
+    "Sender could not approve even through the receiver address. Reviewer verified the matching digest, then saw the exact quote price after attestation",
+    "Explicit enable, sender proposal, receiver acknowledgement, unchanged quote and receiving quotes"
+  ],
+  "errors": []
+}

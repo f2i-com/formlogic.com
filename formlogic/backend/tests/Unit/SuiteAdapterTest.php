@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace FormLogic\Tests\Unit;
 
-use FormLogic\Services\Suites\{SuiteCatalogue, SuitePackage, SuiteReport, SuiteRoutes};
+use FormLogic\Services\Suites\{SuiteCatalogue, SuitePackage, SuitePlanner, SuiteReport, SuiteRoutes};
 use FormLogic\Services\Workspace\{MiningContract, OperationalLookup, PickupReview, RequestCatalogue};
 use PDO;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -12,10 +12,13 @@ use PHPUnit\Framework\TestCase;
 final class SuiteAdapterTest extends TestCase
 {
     private array $before=[];
+    private const REVIEWS=['FINANCE'=>64, 'ASSET'=>25, 'SERVICE'=>41, 'ROSTER'=>20, 'MEDIA'=>8,
+        'SOURCING'=>6, 'RELEASE'=>14, 'SUPPLEMENTAL'=>25];
 
     protected function setUp(): void
     {
         $this->before=$_ENV;
+        foreach (self::REVIEWS as $name=>$_) $_ENV["SUITES_{$name}_REVIEW"]='0';
         foreach (['SUITES_DELIVERY','WORKSPACE_READ','WORKSPACE_WRITE','WORKSPACE_EVENTS'] as $name) $_ENV[$name]='1';
         $_ENV['WORKSPACE_CONNECTION_EPOCH']='isolated-unit-test-epoch';
         $_ENV['SUITES_X002_TRIAL']=$_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='0';
@@ -176,6 +179,79 @@ final class SuiteAdapterTest extends TestCase
         self::assertArrayNotHasKey('C303',MiningContract::recipes());
         self::assertArrayNotHasKey('C224',MiningContract::recipes());
         self::assertArrayNotHasKey('C142',MiningContract::recipes());
+    }
+
+    public function testFamilyGatesAreIndependentAndCacheOnlyDeclarations(): void
+    {
+        $_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='1';
+        $versions=[];
+        $pins=SuitePackage::pins();
+        foreach (SuiteCatalogue::release()['apps'] as $id=>$app) $versions[$id]=$pins[$app['slug']]['version'];
+        $available=static fn()=>array_filter(SuiteReport::inventory($versions,true),static fn($r)=>$r['available']);
+        $before=$available();
+        $old=SuitePlanner::accessSnapshot();
+        $recipes=$packs=$snapshots=[];
+        foreach ($versions as $app=>$_) {
+            if ($pack=RequestCatalogue::pack($app)) $packs[$app]=$pack;
+        }
+        foreach (self::REVIEWS as $family=>$count) {
+            $flag="SUITES_{$family}_REVIEW";
+            $_ENV[$flag]='1';
+            $snapshots[]=SuitePlanner::accessSnapshot();
+            $enabled=$available();
+            self::assertSame([],array_diff_key($before,$enabled));
+            $added=array_diff_key($enabled,$before);
+            self::assertCount($count,$added,$flag);
+            foreach ($added as $id=>$entry) {
+                self::assertArrayNotHasKey($id,$recipes);
+                self::assertTrue($entry['limited'] && $entry['reviewOnly'],$id);
+                $recipes[$id]=$recipe=MiningContract::recipe($id);
+                self::assertSame(in_array($family,['FINANCE','ROSTER','MEDIA','SOURCING','RELEASE'],true),
+                    $recipe['requiresReviewer']??false,$id);
+                self::assertSame(['propose','accept','reject'],$recipe['actions'],$id);
+                $route=SuiteCatalogue::route($id);
+                foreach (['source','destination'] as $end) {
+                    $key=$route[$end];
+                    $pack=RequestCatalogue::pack($key);
+                    if ($pack) {
+                        $packs[$key]??=$pack;
+                        self::assertSame($packs[$key],$pack,$key);
+                    }
+                }
+                $a=$versions[$route['source']];
+                $b=$versions[$route['destination']];
+                self::assertFalse(SuiteRoutes::capability($id,$a,$b)['enabled']);
+                self::assertFalse(SuiteRoutes::capability($id,$a,'unknown')['ready']);
+                self::assertFalse(SuiteRoutes::capability($id,'unknown',$b)['ready']);
+            }
+            $_ENV[$flag]='0';
+            self::assertSame($old,SuitePlanner::accessSnapshot());
+            self::assertSame([],array_intersect_key(MiningContract::recipes(),$added));
+        }
+        self::assertCount(count(self::REVIEWS),array_unique($snapshots));
+        foreach (self::REVIEWS as $name=>$_) $_ENV["SUITES_{$name}_REVIEW"]='1';
+        $active=SuiteReport::inventory($versions,true);
+        $totals=SuiteReport::totals($active);
+        self::assertSame(413,$totals['available']);
+        self::assertSame(380,$totals['limitedAvailable']);
+        self::assertSame(112,$totals['independentReviews']);
+        self::assertSame(425,$totals['installedTestPath']);
+        foreach ($recipes as $id=>$recipe) {
+            self::assertTrue($active[$id]['mappingCompiled'],$id);
+            self::assertSame($recipe['requiresReviewer']??false,$active[$id]['requiresReviewer'],$id);
+        }
+        foreach ($packs as $key=>$pack) self::assertSame($pack,RequestCatalogue::pack($key),$key);
+        foreach ($recipes as $id=>$recipe) self::assertSame($recipe,MiningContract::recipe($id),$id);
+        foreach (['SUITES_REVIEW_INBOX','SUITES_DELIVERY','WORKSPACE_WRITE','WORKSPACE_READ','WORKSPACE_EVENTS'] as $gate) {
+            $_ENV[$gate]='0';
+            self::assertSame([],array_intersect_key($available(),$recipes),$gate);
+            $_ENV[$gate]='1';
+        }
+        $_ENV['SUITES_PRIVATE_LOOKUPS']='0';
+        foreach (array_intersect_key($available(),$recipes) as $id=>$row) {
+            self::assertContains('finance',SuiteCatalogue::route($id)['policies']);
+            self::assertNotContains('private',SuiteCatalogue::route($id)['policies']);
+        }
     }
 
     public function testOperationalProjectionOnlySignalsTruncationAfterFiftyMatches(): void

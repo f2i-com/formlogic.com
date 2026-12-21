@@ -9,6 +9,8 @@ const mocks = vi.hoisted(() => ({
   getPermissions: vi.fn(),
   savePermissions: vi.fn(),
   viewer: 'owner',
+  isDemo: false,
+  workspace: vi.fn(),
   acting: null as { ownerId: string } | null,
   getApp: vi.fn(),
   store: {
@@ -18,9 +20,9 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock('../../stores/appStore', () => ({ useAppStore: () => mocks.store }));
 vi.mock('../../stores/authStore', () => ({
-  useAuthStore: (selector: (state: { user: { id: string } }) => unknown) => selector({ user: { id: mocks.viewer } }),
+  useAuthStore: (selector: (state: { user: { id: string; isDemo: boolean } }) => unknown) => selector({ user: { id: mocks.viewer, isDemo: mocks.isDemo } }),
 }));
-vi.mock('../../lib/api', () => ({ api: { getAppRolePermissions: mocks.getPermissions, setAppRolePermissions: mocks.savePermissions, getApp: mocks.getApp } }));
+vi.mock('../../lib/api', () => ({ api: { getAppRolePermissions: mocks.getPermissions, setAppRolePermissions: mocks.savePermissions, getApp: mocks.getApp, workspace: mocks.workspace } }));
 vi.mock('../../components/admin/AdminActingContext', () => ({
   useResourcePaths: () => ({ appSub: (id: string, path: string) => `/apps/${id}/${path}` }),
   useAdminActing: () => mocks.acting,
@@ -61,6 +63,8 @@ describe('role permission loading', () => {
     mocks.store.fetchAppForms.mockResolvedValue([]);
     mocks.store.getApp.mockReturnValue({ ownerId: 'owner', canManage: true });
     mocks.viewer = 'owner';
+    mocks.isDemo = false;
+    mocks.workspace.mockResolvedValue({ data: { enabled:false } });
     mocks.acting = null;
     // GET /apps/{id} for an app that is not the asker's to open is answered not found.
     mocks.getApp.mockResolvedValue({ error: 'App not found or access denied', status: 404 });
@@ -132,6 +136,96 @@ describe('role permission loading', () => {
     await act(async () => alpha.resolve({ data: { permissions: [{ formId: 'alpha-form', permission: 'read' }] } }));
     expect(container.querySelector('[data-testid="permissions"]')?.textContent).toContain('beta-form');
     expect(container.querySelector('[data-testid="permissions"]')?.textContent).not.toContain('alpha-form');
+  });
+
+  describe('independent reviewer permissions', () => {
+    const edit = 'I understand the scope. Edit app-wide access';
+    const initial = [{ formId:'form-1', permission:'edit_responses' }, { formId:null, permission:'execute_flows' }];
+    const view = { formId:null, permission:'view_all_responses' };
+    const update = { formId:null, permission:'edit_responses' };
+    const controls = () => [...container.querySelectorAll<HTMLInputElement>('details input[type=checkbox]')];
+    const toggle = async (index: number) => { await act(async () => controls()[index].click()); };
+    const host = { enabled:true, owner:true, instances:[{ id:'app', type:'destination' }],
+      recipes:{ C029:{ source:'other', destination:'destination', requiresReviewer:true } } };
+    beforeEach(() => {
+      mocks.store.getApp.mockReturnValue({ ownerId:'owner', canManage:true, settings:{ softnApp:true } });
+      mocks.getPermissions.mockResolvedValue({ data:{ permissions:initial } });
+      mocks.savePermissions.mockResolvedValue({ data:{} });
+      mocks.workspace.mockResolvedValue({ data:host });
+    });
+
+    it('requires explicit scope acknowledgement and separate grants, preserving form-level and unrelated access', async () => {
+      await mount();
+      expect(container.textContent).toContain('all current and future members');
+      expect(controls().map(box => box.checked)).toEqual([false, false]);
+      await toggle(0);
+      await click(edit);
+      await click('Save permissions');
+      expect(mocks.savePermissions).not.toHaveBeenCalled();
+      await toggle(0);
+      expect(controls().map(box => box.checked)).toEqual([true, false]);
+      await toggle(1);
+      await click('Save permissions');
+      expect(mocks.savePermissions).toHaveBeenCalledWith('app', 'alpha', [...initial, view, update]);
+      expect(container.textContent).toContain(edit);
+      await click(edit);
+      await toggle(1);
+      await click('Save permissions');
+      expect(mocks.savePermissions).toHaveBeenLastCalledWith('app', 'alpha', [...initial, view]);
+    });
+
+    it('resets the acknowledgement on each role and leaves the second role untouched', async () => {
+      await mount();
+      await click(edit);
+      await click('Beta');
+      expect(container.textContent).toContain(edit);
+      await toggle(1);
+      expect(controls()[1].checked).toBe(false);
+      expect(mocks.savePermissions).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { enabled:false }, { ...host, owner:false }, { ...host, recipes:{} },
+      { ...host, instances:[{id:'another', type:'destination'}] },
+    ])('hides new grants on hosts without an eligible reviewer recipe for this app (%#)', async data => {
+      mocks.workspace.mockResolvedValue({ data });
+      await mount();
+      expect(controls()).toHaveLength(0);
+    });
+
+    it('allows removal when the service is offline and prevents adding a missing grant', async () => {
+      mocks.workspace.mockRejectedValue(new Error('offline'));
+      mocks.getPermissions.mockResolvedValue({ data:{ permissions:[...initial, update] } });
+      await mount();
+      expect(controls().map(box => box.checked)).toEqual([false, true]);
+      await click(edit);
+      expect(controls()[0].disabled).toBe(true);
+      await toggle(1);
+      await click('Save permissions');
+      expect(mocks.savePermissions).toHaveBeenCalledWith('app', 'alpha', initial);
+      expect(controls()).toHaveLength(0);
+    });
+
+    it('keeps stored grants intact when a delegated manager changes a single form', async () => {
+      mocks.viewer = 'manager';
+      mocks.store.getApp.mockReturnValue({ canManage:false, settings:{ softnApp:true } });
+      mocks.getPermissions.mockResolvedValue({ data:{ permissions:[...initial, update, view] } });
+      await mount();
+      expect(mocks.workspace).not.toHaveBeenCalled();
+      expect(controls()).toHaveLength(0);
+      await click('add form grant');
+      await click('Save permissions');
+      expect(mocks.savePermissions).toHaveBeenCalledWith('app', 'alpha', [
+        ...initial, update, view, { formId:'form-x', permission:'view_all_responses' },
+      ]);
+    });
+
+    it('does not check workspace roles or offer broader permissions on a shared demo', async () => {
+      mocks.isDemo = true;
+      await mount();
+      expect(mocks.workspace).not.toHaveBeenCalled();
+      expect(controls()).toHaveLength(0);
+    });
   });
 
   // App-level grants are the owner's alone to give or take away. Who the owner is comes from the

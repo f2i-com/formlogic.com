@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace FormLogic\Services\Suites;
 
 use FormLogic\Database\MySQLConnection;
+use FormLogic\Services\Workspace\MiningContract;
 use FormLogic\Services\{FolderPackCatalog,NativeAppService,SoftnPackCatalog};
 
 /** Local operator report. Only public design IDs and aggregate counts may leave this class. */
@@ -14,6 +15,7 @@ final class SuiteReport
     public static function inventory(array $verifiedVersions = [], bool $reviewed = false): array
     {
         $result = [];
+        $recipes = MiningContract::recipes();
         foreach (SuiteCatalogue::release()['routes'] as $id=>$row) {
             $d = SuiteRoutes::descriptor($id);
             $a = $verifiedVersions[$d['source']] ?? null;
@@ -26,7 +28,8 @@ final class SuiteReport
             };
             $result[$id] = [
                 'requestedBy'=>$row['requested_by'],'evidence'=>$d['stage'],'installedPath'=>$cap['workflow'],'limited'=>$cap['partial'],'reviewOnly'=>$cap['reviewOnly'],
-                'adapter'=>$cap['adapterRevision'],'mappingCompiled'=>(bool)$d['supported'],'subset'=>$cap['supportedFields'],'limit'=>$row['limit'],
+                'adapter'=>$cap['adapterRevision'],'mappingCompiled'=>(bool)($d['supported'] || $cap['supportedFields']),'subset'=>$cap['supportedFields'],'limit'=>$row['limit'],
+                'requiresReviewer'=>!empty($recipes[$cap['recipe']]['requiresReviewer']),
                 'tests'=>$d['tests'],'available'=>$reason===null,'reason'=>$reason,
                 'reviewed'=>0,'active'=>0,'suspended'=>0,'references'=>0,
             ];
@@ -38,12 +41,13 @@ final class SuiteReport
     public static function totals(array $rows): array
     {
         $out = ['designs'=>count($rows),'presetUsages'=>0,'mappingsCompiled'=>0,'installedTestPath'=>0,
-            'eligibleSubset'=>0,'limitedAvailable'=>0,'available'=>0,'reviewed'=>0,'active'=>0,'suspended'=>0,'unsupported'=>0];
+            'eligibleSubset'=>0,'limitedAvailable'=>0,'independentReviews'=>0,'available'=>0,'reviewed'=>0,'active'=>0,'suspended'=>0,'unsupported'=>0];
         foreach ($rows as $row) {
             $out['presetUsages'] += count($row['requestedBy']);
             $out['mappingsCompiled'] += (int)$row['mappingCompiled'];
             $out['installedTestPath'] += (int)(bool)$row['installedPath'];
             $out['eligibleSubset'] += (int)($row['evidence']==='eligible');
+            $out['independentReviews'] += (int)!empty($row['requiresReviewer']);
             $out['limitedAvailable'] += (int)($row['available'] && !empty($row['limited']));
             $out['unsupported'] += (int)($row['evidence']!=='eligible' && !$row['available']);
             foreach (['available','reviewed','active','suspended'] as $key) $out[$key] += (int)(bool)$row[$key];

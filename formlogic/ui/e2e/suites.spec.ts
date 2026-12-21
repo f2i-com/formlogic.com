@@ -74,6 +74,51 @@ async function fits(page: Page) {
 }
 
 for (const width of [360, 1440]) {
+  test('reviewer roles require acknowledgement and preserve the form grants at ' + width, async ({ page }) => {
+    await fixtures(page, 'owner');
+    const writes: unknown[] = [];
+    const app = { id:'source', name:'Source app', ownerId:'owner', status:'draft', canManage:true, settings:{ softnApp:true } };
+    const role = { id:'review', appId:app.id, name:'Dedicated reviewers', isSystem:false };
+    const original = [{ permission:'edit_responses', formId:'existing' }];
+    await page.route('**/api/apps**', async route => {
+      const request = route.request();
+      const path = new URL(request.url()).pathname.replace(/^.*\/api/, '');
+      if (path === '/apps') return route.fulfill({ json:{ apps:[app] } });
+      if (path === '/apps/source') return route.fulfill({ json:{ app } });
+      if (path === '/apps/source/roles') return route.fulfill({ json:{ roles:[role] } });
+      if (path === '/apps/source/workspace') return route.fulfill({ json:{
+        enabled:true, owner:true, instances:[{ id:app.id, type:'eligible' }],
+        recipes:{ C029:{ source:'eligible', destination:'other', requiresReviewer:true } },
+      } });
+      if (path === '/apps/source/roles/review/permissions') {
+        if (request.method() === 'PUT') writes.push(request.postDataJSON());
+        return route.fulfill({ json:{ permissions:original } });
+      }
+      return route.fallback();
+    });
+    await page.setViewportSize({ width, height:900 });
+    await page.goto('/apps/source/roles');
+    await page.locator('summary').filter({ hasText:'App-wide response access' }).click();
+    const view = page.getByLabel('View all responses in this app');
+    const edit = page.getByLabel('Edit all responses in this app');
+    await expect(view).toBeDisabled();
+    await expect(edit).toBeDisabled();
+    await expect(page.getByText(/all current and future members/)).toBeVisible();
+    await page.getByRole('button', { name:/I understand the scope/ }).click();
+    const save = page.getByRole('button', { name:'Save permissions' });
+    await expect(save).toBeDisabled();
+    await view.check();
+    await expect(edit).not.toBeChecked();
+    await edit.check();
+    expect(writes).toHaveLength(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    await save.click();
+    await expect.poll(() => writes).toEqual([{ permissions:[...original,
+      { permission:'view_all_responses', formId:null }, { permission:'edit_responses', formId:null },
+    ] }]);
+    expect(await page.pageErrors()).toEqual([]);
+  });
+
   test('public suite directory and all core workflows at ' + width, async ({ page }, info) => {
     test.setTimeout(120000);
     const log = await fixtures(page, 'guest');
@@ -318,10 +363,61 @@ const handoffs = [...visit, ...collection, ...courier];
 const memberships = ['C232','C310','C410','C411','C414'];
 const support = ['C090','C200','C266','C272','C273','C275','C277','C287','C293','C448'];
 const privateReview = [...memberships, ...support];
-const individual = [...privateReview,...handoffs,...slots,...production,...supply,...trace,...decisionsOnly,...restricted,...vacancies];
+const withTime = ['C118','C008','C019','C093','C097','C182','C211','C338','C400'];
+const withDay = ['C027','C096','C106','C207','C351','C397'];
+const withCount = ['C103','C093','C096','C097','C118','C143','C338','C341','C351'];
+const instructions = [...withTime,...withDay,'C051','C143','C222','C087','C320','C332','C416','C095','C341','C103'];
+const transfers = ['C013','C017','C322','C185','C191','C193'];
+const transport = [...transfers,'C056','C195','C213','C068','C330'];
+const equipmentHandoffs = ['C046','C060','C196'];
+const equipment = ['C007','C009','C012','C033','C083','C331',...equipmentHandoffs];
+const releaseTimes = ['C025','C178','C179','C199','C215','C368'];
+const ledgerReleases = ['C164','C146','C327'];
+const releases = [...releaseTimes,'C043','C052','C072','C086','C418',...ledgerReleases];
+const services = [
+  ...transport,
+  'C065','C082','C169','C188','C197','C233','C278','C289','C297','C445','C212','C216','C131',
+  'C290','C360','C066','C172','C201','C242','C274','C279',...equipment,
+];
+const media = ['C214','C241','C255','C262','C419','C424','C429','C252'];
+const sourcing = ['C015','C221','C226','C390','C403','C443'];
+const shifts = ['C030','C318','C325','C329','C366','C374','C379','C382','C387','C438'];
+const rosters = ['C024','C204','C217','C245','C283','C284','C292','C420','C423','C441'];
+const finance = [
+  'C034','C380',
+  'C003','C132','C163','C166','C170','C286','C302','C038','C301',
+  'C014','C018','C020','C022','C029','C044','C045','C048','C050','C054','C055','C057','C067','C069',
+  'C073','C077','C084','C092','C100','C111','C119','C125','C235','C263','C264','C276','C294','C298',
+  'C309','C316','C319','C326','C335','C348','C352','C354','C355','C357','C361','C365','C376','C393',
+  'C394','C396','C422','C426','C430','C431','C433','C436','C439','C446','C450',
+];
+const assetCodes = ['C031','C306','C311','C336','C372','C437'];
+const movements = [...assetCodes,'C006','C070','C231','C267','C288','C130','C373','C381','C404'];
+const assetTransfers = ['C109','C113','C116','C122','C123','C353','C152'];
+const assets = [...movements,...assetTransfers,'C181','C234','C296'];
+const independent = [...releases,...shifts,...media,...sourcing,...rosters,...finance];
+const individual = [...instructions,...services,...independent,...assets,...privateReview,...handoffs,...slots,...production,...supply,...trace,...decisionsOnly,...restricted,...vacancies];
 const duties = ['C224', 'C227', 'C230', 'C236', 'C237', 'C405', 'C409'];
 const baseInbox = [...duties,'C002','C303','C005'];
 const groups = [
+  ...Array.from({ length:Math.ceil(finance.length/9) }, (_,i) => ({
+    title:'independent finance decisions ' + (i+1), ids:finance.slice(i*9, i*9+9),
+  })),
+  { title:'independent media decisions', ids:media },
+  { title:'independent sourcing decisions', ids:sourcing },
+  { title:'exact roster coverage', ids:shifts },
+  { title:'independent published schedule', ids:rosters },
+  { title:'timed instructions', ids:withTime },
+  { title:'service instructions and defect categories', ids:instructions.slice(withTime.length,withTime.length+9) },
+  { title:'matched condition and snapshot checks', ids:instructions.slice(withTime.length+9) },
+  { title:'scheduled transport and delivery checks', ids:transport },
+  { title:'scoped service requests', ids:services.slice(transport.length,transport.length+10) },
+  { title:'service and record checks', ids:services.slice(transport.length+10,-equipment.length) },
+  { title:'timed equipment and key reviews', ids:equipment },
+  { title:'independent release evidence', ids:releases },
+  { title:'asset registration controls', ids:assetCodes },
+  { title:'private asset movement review', ids:movements.slice(assetCodes.length) },
+  { title:'internal asset requests and handoffs', ids:assets.slice(movements.length) },
   { title: 'limited lookups and courier handoffs', ids: [...baseInbox, 'C041', 'C121', 'C229', 'C138', 'C142', 'C180', 'C315', 'C345', 'C358', 'C363'] },
   { title: 'owner-only production, schema, calendar and privacy decisions', ids: [...decisionsOnly,...restricted] },
   { title: 'supply requests with explicit unit checks', ids: supply },
@@ -342,12 +438,12 @@ for (const width of [360, 1440]) for (const { title, ids } of groups) test(
   const log = await fixtures(page, 'owner');
   const periods = ['C002', 'C134', 'C138', 'C142', 'C345', 'C358', 'C363', 'C386'];
   const zones = [...individual.filter(id=>id!=='C435'), ...baseInbox, 'C121', 'C229', 'C138', 'C180', 'C315', 'C345', 'C358'];
-  const inboxes = [...baseInbox, ...supply, ...trace, ...vacancies, ...production, ...slots, ...handoffs, ...privateReview];
+  const inboxes = [...instructions,...services,...independent,...assets, ...baseInbox, ...supply, ...trace, ...vacancies, ...production, ...slots, ...handoffs, ...privateReview];
   const links = ids.map(id => ({
     ...catalogue.routes[id], state: 'draft', recipe: id, sourceId: 'source-' + id, destinationId: 'target-' + id,
     workflow: inboxes.includes(id) ? 'review' : 'lookup', reviewOnly: inboxes.includes(id), partial: true,
     candidates: individual.includes(id) ? [{id:'existing'}] : [],
-    requires: id === 'C041' ? 'projectOnly' : null,
+    requires: releases.includes(id) ? 'confirmedRelease' : instructions.includes(id) ? 'confirmedSupplemental' : media.includes(id) ? 'confirmedMedia' : sourcing.includes(id) ? 'confirmedSourcing' : [...rosters,...shifts].includes(id) ? 'confirmedRoster' : services.includes(id) ? 'confirmedServiceReview' : finance.includes(id) ? 'confirmedFinance' : assets.includes(id) ? 'confirmedAsset' : id === 'C041' ? 'projectOnly' : null,
   }));
   const instance = (id: string, type: string) => ({ id, name: id, type, installation: id, business: 'biz', site: 'North', version: '1.0.0' });
   const decisions: Record<string, unknown>[] = [];
@@ -358,12 +454,20 @@ for (const width of [360, 1440]) for (const { title, ids } of groups) test(
       enabled: true, owner: true, recipes: { [item.id]: {
         source: item.source, destination: item.destination, title: item.purpose, effect: item.limit,
         factoryLookup: ![...inboxes, 'C041'].includes(item.id), lookup: !inboxes.includes(item.id),
-        hireReview: item.id === 'C005', desk: [...duties, ...supply, ...trace, ...vacancies, ...production, ...slots, ...handoffs, ...privateReview].includes(item.id), confirmSite: true, fields: item.fields.slice(0,1), targetFields: item.fields.slice(1),
+        finance: finance.includes(item.id), privateFinance: finance.includes(item.id) && item.policies.includes('private'),
+        requiresReviewer: independent.includes(item.id), roster:[...rosters,...shifts].includes(item.id), rosterShift:shifts.includes(item.id),
+        release:releases.includes(item.id), media:media.includes(item.id), sourcing:sourcing.includes(item.id),
+        hireReview: item.id === 'C005', desk: [...instructions,...services,...independent,...assets, ...duties, ...supply, ...trace, ...vacancies, ...production, ...slots, ...handoffs, ...privateReview].includes(item.id), confirmSite: true, fields: item.fields.slice(0,1), targetFields: item.fields.slice(1),
         actions: [], events: [], sourceLabel: 'Sending record', destinationLabel: 'Receiving record',
       } }, links: [], flags: { read: true, write: true, events: true }, businesses: [{ id: 'biz', label: 'Site owner' }],
       instances: [instance(item.sourceId, item.source), instance(item.destinationId, item.destination)],
     } });
     const request = route.request().postDataJSON();
+    if (request.operation === 'reviewers') {
+      expect(independent).toContain(item.id);
+      expect(request).toMatchObject({ destination:item.destinationId, recipe:item.id, business:'biz' });
+      return route.fulfill({ json:{ reviewers:[{ id:'assigned', displayName:'Casey', roleName:'Senior reviewer' }] } });
+    }
     expect(request.operation).toBe('choices');
     if (inboxes.includes(item.id) && request.instance === item.destinationId) expect(request.reference).toBe('one');
     return route.fulfill({ json: { rows: [{ id: 'one', code: '012', label: 'Local reference' }], next: null } });
@@ -381,11 +485,48 @@ for (const width of [360, 1440]) for (const { title, ids } of groups) test(
     const handoff = handoffs.includes(id);
     const visitTime = id === 'C081' || id === 'C425';
     expect(item.collectorVerified).toBe(id === 'C081' ? true : undefined);
-    expect(item.confirmedHandling).toBe(courier.includes(id) ? true : undefined);
-    expect(item.confirmedHandoff).toBe(handoff || id === 'C303' ? true : undefined);
+    expect(item.confirmedHandling).toBe(id === 'C152' || courier.includes(id) ? true : undefined);
+    expect(item.approvedStart).toBe(id === 'C007' ? '16:00' : undefined);
+    expect(item.approvedEnd).toBe(id === 'C007' ? '17:00' : undefined);
+    expect(item.serviceCode).toBe(id === 'C012' ? 'CON-01' : undefined);
+    expect(item.approvedTime).toBe(['C006','C009','C193','C056'].includes(id) ? '16:15' : undefined);
+    expect(item.confirmedHandoff).toBe([...equipmentHandoffs,...transfers,'C132','C360'].includes(id) || assetTransfers.includes(id) || handoff || id === 'C303' ? true : undefined);
     expect(item.projectOnly).toBe(id === 'C041' ? true : undefined);
     expect(item.factoryMatch).toBe([...inboxes, 'C041'].includes(id) ? undefined : true);
-    expect(item.checkPeriodConfirmed).toBe(periods.includes(id) ? true : undefined);
+    expect(item.confirmedAsset).toBe(assets.includes(id) ? true : undefined);
+    expect(item.assetCode).toBe(assetCodes.includes(id) ? 'CAM-501' : undefined);
+    expect(item.modelCode).toBe(id === 'C031' ? 'MODEL-01' : undefined);
+    expect(item.confirmedFinance).toBe(finance.includes(id) ? true : undefined);
+    expect(item.confirmedAccount).toBe(id === 'C111' ? true : undefined);
+    expect(item.confirmedPeriodBoundary).toBe(['C431','C433'].includes(id) ? true : undefined);
+    expect(item.financePeriod).toBe(finance.includes(id) ? '2026-10-31' : undefined);
+    expect(item.confirmedCost).toBe(id === 'C003' ? true : undefined);
+    expect(item.approvedChargeMinor).toBe(id === 'C003' ? 41800 : undefined);
+    expect(item.confirmedMeasurement).toBe(['C163','C166'].includes(id) ? true : undefined);
+    expect(item.confirmedFinish).toBe(id === 'C034' ? true : undefined);
+    expect(item.confirmedCurrency).toBe(['C170','C380'].includes(id) ? true : undefined);
+    expect(item.confirmedLabour).toBe(id === 'C286' ? true : undefined);
+    expect(item.confirmedAggregate).toBe(id === 'C302' ? true : undefined);
+    expect(item.confirmedMedia).toBe(media.includes(id) ? true : undefined);
+    expect(item.confirmedSourcing).toBe(sourcing.includes(id) ? true : undefined);
+    expect(item.confirmedRelease).toBe(releases.includes(id) ? true : undefined);
+    expect(item.scheduledEnd).toBe(id === 'C368' || shifts.includes(id) ? '2030-10-02T14:35' : undefined);
+    expect(item.scheduledFor).toBe(releaseTimes.includes(id) || shifts.includes(id) ? '2030-10-02T12:30' : id === 'C255' ? '2029-07-07T11:00' : undefined);
+    expect(item.confirmedRoster).toBe([...rosters,...shifts].includes(id) ? true : undefined);
+    expect(item.confirmedGroupMapping).toBe(id === 'C103' ? true : undefined);
+    expect(item.confirmedSupplemental).toBe(instructions.includes(id) ? true : undefined);
+    expect(item.instructionCode).toBe(id === 'C019' ? 'mechanical' : id === 'C051' ? 'plumbing' : undefined);
+    expect(item.instructionPriority).toBe(id === 'C051' ? 'normal' : undefined);
+    expect(item.instructionCount).toBe(withCount.includes(id) ? 11 : undefined);
+    expect(item.instructionAt).toBe(withTime.includes(id) ? '2030-07-03T10:00' : undefined);
+    expect(item.instructionEnd).toBe(id === 'C400' ? '2030-07-03T12:00' : undefined);
+    expect(item.instructionDate).toBe(id === 'C106' ? '2026-10-05' : withDay.includes(id) ? '2030-07-03' : undefined);
+    expect(item.confirmedServiceReview).toBe(services.includes(id) ? true : undefined);
+    expect(item.minimumGroup).toBe(['C103','C242','C341','C416'].includes(id) ? 5 : undefined);
+    expect(item.mealCode).toBe(id === 'C242' ? 'MAIN' : undefined);
+    expect(item.measureCode).toBe(id === 'C445' ? 'T10' : undefined);
+    expect(item.reviewerId).toBe(independent.includes(id) ? 'assigned' : undefined);
+    expect(item.checkPeriodConfirmed).toBe(ledgerReleases.includes(id) || id === 'C252' || sourcing.includes(id) || movements.includes(id) || periods.includes(id) ? true : undefined);
     expect(item.zone).toBe(zones.includes(id) ? 'Australia/Sydney' : undefined);
     expect(item.confirmedSupply).toBe(supply.includes(id) ? true : undefined);
     expect(item.approvedPartsQuantity).toBe(id === 'C139' ? 20 : undefined);
@@ -398,7 +539,7 @@ for (const width of [360, 1440]) for (const { title, ids } of groups) test(
     expect(item.confirmedVacancy).toBe(vacancy ? true : undefined);
     expect(item.durationMinutes).toBe(vacancy ? 45 : undefined);
     expect(item.capacityCount).toBe(vacancy ? (['C225','C407'].includes(id) ? 3 : 1) : undefined);
-    expect(item.evidenceRef).toBe([...decisionsOnly,...restricted,...vacancies,...slots,...handoffs,...privateReview].includes(id) ? 'AB/23.7-0' : undefined);
+    expect(item.evidenceRef).toBe([...instructions,...services,...independent,...assets,...decisionsOnly,...restricted,...vacancies,...slots,...handoffs,...privateReview].includes(id) ? 'AB/23.7-0' : undefined);
     expect(item.approvedCutTenths).toBe(id === 'C398' ? 40 : undefined);
     expect(item.effectiveOnRelease).toBe(id === 'C134' ? true : undefined);
     expect(item.approveSchema).toBe(id === 'C435' ? true : undefined);
@@ -407,7 +548,7 @@ for (const width of [360, 1440]) for (const { title, ids } of groups) test(
     if (support.includes(id)) {
       for (const key of ['device_ref','device_type','category_code','equipment_ref','localContact']) expect(item[key]).toBeUndefined();
     }
-    expect(item.confirmedPrivate).toBe(privateReview.includes(id) || handoff || vacancy || restricted.includes(id) ? true : undefined);
+    expect(item.confirmedPrivate).toBe(services.includes(id) || ([...instructions,...independent].includes(id) && catalogue.routes[id].policies.includes('private')) || assets.includes(id) || privateReview.includes(id) || handoff || vacancy || restricted.includes(id) ? true : undefined);
     const short = vacancy || ['C186','C208'].includes(id);
     expect(item.confirmedWindow).toBe(short ? true : undefined);
     if (privateReview.includes(id)) expect(item.expiresAt).toBeLessThanOrEqual(now()+86400);
@@ -439,8 +580,133 @@ for (const width of [360, 1440]) for (const { title, ids } of groups) test(
     await row.getByRole('checkbox', { name: /I confirm both installations cover/ }).check();
     await row.getByRole('button', { name: 'Select required fields' }).click();
     if (zones.includes(id)) await row.getByLabel('Site time zone').fill('Australia/Sydney');
-    await row.locator('input[type=datetime-local]').fill('2033-05-06T10:20');
+    await row.locator('input[type=datetime-local]').last().fill('2033-05-06T10:20');
+    if (['C226','C403'].includes(id)) await expect(row).toContainText('three contributors');
+    if (['C241','C262'].includes(id)) await expect(row).toContainText('exactly one match');
+    if (id === 'C255') await row.getByLabel('Approved deadline in site time').fill('2029-07-07T11:00');
     const submit = row.getByRole('button', { name: 'Preview mapping' });
+    if (independent.includes(id)) {
+      const reviewer = row.getByLabel('Independent reviewer');
+      await expect(reviewer).toHaveValue('');
+      await expect(row.getByLabel('Decision reference')).toBeDisabled();
+      await reviewer.selectOption('assigned');
+      await row.getByLabel('Decision reference').fill('AB/23.7-0');
+      if (releaseTimes.includes(id)) {
+        await row.locator('input[type=datetime-local]').first().fill('2030-10-02T12:30');
+        if (id === 'C368') {
+          await row.getByLabel('Conflict end').fill('2030-10-03T14:35');
+          await expect(row.getByLabel(/original release documentation/)).toBeDisabled();
+          await row.getByLabel('Conflict end').fill('2030-10-02T14:35');
+        }
+      }
+      if (id === 'C072') await expect(row).toContainText('VIN and year locally');
+      if (id === 'C327') await expect(row).toContainText('existing internal fabrication order');
+      if (id === 'C146') await expect(row).toContainText('existing local meter and maintenance plan');
+      if (id === 'C418') await expect(row).toContainText('poster revision for this exact show');
+      if (shifts.includes(id)) {
+        await row.getByLabel('Appointment start').fill('2030-10-02T12:30');
+        const end = row.getByLabel(id === 'C318' ? 'Repair appointment due' : 'Appointment end');
+        await end.fill('2030-10-02T12:30');
+        await expect(row.getByLabel(/selected private references/)).toBeDisabled();
+        await end.fill('2030-10-03T09:00');
+        await expect(row.getByText('Choose a later end on the same day.')).toBeVisible();
+        await end.fill('2030-10-02T14:35');
+      }
+      if (finance.includes(id)) await row.getByLabel('Accounting period end').fill('2026-10-31');
+      if (id === 'C003') {
+        await row.getByLabel('Approved hire charge in AUD cents').fill('100000000');
+        await expect(row.getByLabel(/independently approved hire charge/)).toBeDisabled();
+        await row.getByLabel('Approved hire charge in AUD cents').fill('41800');
+        await row.getByLabel(/independently approved hire charge/).check();
+      }
+      if (id === 'C132') await row.getByLabel(/verified payment and the local collector/).check();
+      if (id === 'C163' || id === 'C166') await row.getByLabel(/exact tonne rate/).check();
+      if (id === 'C034') await row.getByLabel(/approved room finish code/).check();
+      if (id === 'C380') await row.getByLabel(/proposal used AUD/).check();
+      if (id === 'C170') await row.getByLabel(/currency was AUD/).check();
+      if (id === 'C286') await row.getByLabel(/entry and its timesheet/).check();
+      if (id === 'C302') await row.getByLabel(/final completed monthly cohort/).check();
+      if (id === 'C111') await row.getByLabel(/selected product and customer/).check();
+      if (['C431','C433'].includes(id)) await row.getByLabel(/exactly matches the agreement end/).check();
+      if (sourcing.includes(id) || id === 'C252' || ledgerReleases.includes(id)) await row.getByLabel(/accounting period is open/).check();
+      if (catalogue.routes[id].policies.includes('private')) await row.getByLabel(/selected private references/).check();
+    }
+    if (instructions.includes(id)) {
+      await row.getByLabel('Decision reference').fill('AB/23.7-0');
+      const consent = row.getByLabel(/I verified the exact service/);
+      if (!['C222','C087','C095','C320','C332'].includes(id)) await expect(consent).toBeDisabled();
+      if (['C103','C341','C416'].includes(id)) await row.getByLabel('Minimum group size').fill('5');
+      if (withTime.includes(id)) await row.locator('input[type=datetime-local]').first().fill('2030-07-03T10:00');
+      if (withDay.includes(id)) await row.locator('input[type=date]').fill(id === 'C106' ? '2026-10-05' : '2030-07-03');
+      if (id === 'C400') {
+        await row.getByLabel('Instrument request ends').fill('2030-07-04T11:00');
+        await expect(consent).toBeDisabled();
+        await row.getByLabel('Instrument request ends').fill('2030-07-03T12:00');
+      }
+      if (withCount.includes(id)) {
+        const count = id === 'C103' ? row.getByLabel('Authorised bed total')
+          : id === 'C341' ? row.getByLabel('Released portions for confirmed meal selections')
+          : id === 'C118' ? row.getByLabel('Approved power load in amps') : row.locator('input[inputmode=numeric]');
+        await count.fill('10000');
+        await expect(consent).toBeDisabled();
+        if (id === 'C341' || id === 'C103') {
+          await count.fill('4');
+          await expect(row.getByText(/must meet the minimum group size/)).toBeVisible();
+          await expect(consent).toBeDisabled();
+        }
+        if (id === 'C118') await expect(row).toContainText('arrival inside the allocated setup window');
+        await count.fill('11');
+      }
+      if (id === 'C103') await row.getByLabel(/every shared bunk/).check();
+      if (id === 'C019') await row.getByLabel('Instrument fault').selectOption('mechanical');
+      if (id === 'C051') {
+        await row.getByLabel('Defect category').selectOption('plumbing');
+        await expect(consent).toBeDisabled();
+        await row.getByLabel('Defect priority').selectOption('normal');
+      }
+      if (catalogue.routes[id].policies.includes('private')) await row.getByLabel(/selected private references/).check();
+    }
+    if (services.includes(id)) {
+      await row.getByLabel('Decision reference').fill('AB/23.7-0');
+      if (id === 'C007') {
+        await row.getByLabel('Approved shoot start').fill('16:00');
+        await row.getByLabel('Approved shoot end').fill('15:00');
+        await expect(row.getByLabel(/selected private references/)).toBeDisabled();
+        await row.getByLabel('Approved shoot end').fill('17:00');
+      }
+      if (id === 'C012') await row.getByLabel('Contracted service code').fill('CON-01');
+      if (id === 'C009' || id === 'C056' || id === 'C193') {
+        await expect(row.getByLabel(/selected private references/)).toBeDisabled();
+        await row.getByLabel(/Approved pickup time|Approved loan due time|Due time on the reservation return date/).fill('16:15');
+      }
+      if ([...equipmentHandoffs,...transfers].includes(id)) await row.getByLabel(/local contact and the handoff details/).check();
+      if (id === 'C360') await row.getByLabel(/completed pick is ready/).check();
+      if (id === 'C242') {
+        await row.getByLabel('Main meal code').fill('MAIN');
+        await row.getByLabel('Minimum group size').fill('4');
+        await expect(row.getByLabel(/selected private references/)).toBeDisabled();
+        await row.getByLabel('Minimum group size').fill('5');
+      }
+      if (id === 'C445') await row.getByLabel('Approved trial measure code', { exact:true }).fill('T10');
+      await row.getByLabel(/selected private references/).check();
+    }
+    if (assets.includes(id)) {
+      await row.getByLabel('Decision reference').fill('AB/23.7-0');
+      if (id === 'C006') {
+        await expect(row.getByLabel(/selected private references/)).toBeDisabled();
+        await row.getByLabel(/Authorised due time on the kit end date/).first().fill('16:15');
+      }
+      if (assetCodes.includes(id)) {
+        await row.getByLabel('Receiving asset code').fill('bad/code');
+        await expect(row.getByLabel(/selected private references/)).toBeDisabled();
+        await row.getByLabel('Receiving asset code').fill('CAM-501');
+      }
+      if (id === 'C031') await row.getByLabel('Source model code').fill('MODEL-01');
+      if (movements.includes(id)) await row.getByLabel(/period is open, quantities/).check();
+      if (assetTransfers.includes(id)) await row.getByLabel(/local contact and the handoff/).check();
+      if (id === 'C152') await row.getByLabel(/handling requirements with/).check();
+      await row.getByLabel(/selected private references/).check();
+    }
     if (privateReview.includes(id)) {
       await row.getByLabel('Decision reference').fill('AB/23.7-0');
       await expect(row.getByText(/Choose a future time/)).toBeVisible();
@@ -517,6 +783,10 @@ for (const width of [360, 1440]) for (const { title, ids } of groups) test(
     if (inboxes.includes(id) || id === 'C041') {
       await expect(submit).toBeDisabled();
       await row.getByRole('checkbox', { name: /inbox review only|project drawing revision lookup only/ }).check();
+      if (instructions.includes(id) || services.includes(id) || assets.includes(id) || independent.includes(id)) {
+        await expect(submit).toBeDisabled();
+        await row.getByLabel(/no inventory or custody changes|I request an independent review only|Nobody is assigned|current service record|I verified the exact service|matched the current media|current proof, print quantity|ruled out duplicate supply|original release documentation/).check();
+      }
       if (vacancies.includes(id)) {
         await expect(submit).toBeDisabled();
         await row.getByRole('checkbox',{name:/sharing the selected vacancy/}).check();
@@ -598,6 +868,16 @@ for (const width of [360, 1440]) for (const { title, ids } of groups) test(
     await expect(row.getByRole('button', { name: 'Add to reviewed group' })).toHaveCount(0);
     await fits(page);
     await row.getByRole('checkbox', { name: /I confirm both installations belong/ }).check();
+    if (id === 'C022') {
+      await row.getByRole('button', {name:'Refresh reviewers'}).click();
+      await expect(allow).toHaveCount(0);
+      await expect(submit).toBeDisabled();
+      await row.getByLabel('Independent reviewer').selectOption('assigned');
+      await row.getByLabel(/I request an independent review only/).check();
+      await row.getByLabel(/inbox review only/).check();
+      await submit.click();
+      await row.getByRole('checkbox', { name: /I confirm both installations belong/ }).check();
+    }
     if (id === 'C435') {
       await row.getByLabel('Schema revision').fill('2');
       await expect(allow).toHaveCount(0);
@@ -611,8 +891,91 @@ for (const width of [360, 1440]) for (const { title, ids } of groups) test(
     await allow.click();
     await expect(row.getByRole('button', { name: 'Review a new mapping' })).toHaveCount(0);
   }
-  expect(decisions.map(item => item.operation)).toEqual(ids.flatMap(id => id === 'C435' ? ['preview','preview','activate'] : ['preview', 'activate']));
+  expect(decisions.map(item => item.operation)).toEqual(ids.flatMap(id => id === 'C435' || id === 'C022' ? ['preview','preview','activate'] : ['preview', 'activate']));
   expect(log.actions).toEqual([]);
+});
+
+for (const width of [360,1440]) test('the assigned review stays scoped and checks fresh evidence at ' + width + ' px', async ({ page }) => {
+  await fixtures(page, 'owner');
+  await page.setViewportSize({ width, height:844 });
+  let token = 'first';
+  const seen:string[] = [];
+  const responded:string[] = [];
+  await page.route('**/api/apps/receiver/workspace', route => {
+    const body = route.request().postDataJSON();
+    expect(['specific','stale','decline','waiting','premature','incomplete']).toContain(body.link);
+    if (body.operation === 'overview') {
+      const link = { id:body.link, status:'commands', recipe:'C022', revision:2, source:'source', destination:'receiver' };
+      return route.fulfill({json:{ enabled:true, owner:false, flags:{ write:true, read:true, events:true },
+        instances:[], recipes:{ C022:{ requiresReviewer:true, finance:true, desk:true, title:'Review service', effect:'No costs posted.' } },
+        links:[{ ...link, id:'other' }, ...(body.link === 'stale' ? [] : [link])],
+      }});
+    }
+    expect(body.revision).toBe(2);
+    if (body.operation === 'inspect') {
+      seen.push(body.link);
+      const waiting = body.link === 'waiting' || body.link === 'premature';
+      const status = waiting ? 'unsent' : responded.includes(body.link) ? body.link === 'decline' ? 'rejected' : 'reviewed' : 'review';
+      return route.fulfill({ json:{ map:{ source:{code:'visit'},destination:{code:'job'} },
+        owner:false, site:'North', asOf:now(), state:{ sending:false, requestStatus:status, requiresReviewer:true,
+          ...(body.link === 'waiting' || body.link === 'incomplete' ? {} : {financePeriod:'2026-10-31', evidenceRef:'CASE/101'}),
+          reviewerLabel:'Alex', references: waiting ? [] : status === 'reviewed' ? [{ duration_min:30 }] : [{ digest:token + 'c'.repeat(64) }],
+          decisionToken:waiting ? null : token, canRespond:status === 'review',
+        }, events:[], rows:[], audit:[],
+      }});
+    }
+    expect(body.confirm).toBe('second');
+    if (body.link === 'specific') {
+      expect(body.operation).toBe('acknowledge');
+      expect(body.manualApproval).toBe(true);
+    } else {
+      expect(body.operation).toBe('decline');
+      expect(body.manualApproval).toBeUndefined();
+      expect(body.reason).toBe('duplicate');
+    }
+    responded.push(body.link);
+    return route.fulfill({json:{ status:body.link === 'specific' ? 'reviewed' : 'rejected' }});
+  });
+  await page.goto('/apps/receiver/review/stale');
+  await expect(page.getByText(/review is unavailable/)).toBeVisible();
+  expect(seen).toEqual([]);
+  await page.goto('/apps/receiver/review/waiting');
+  await expect(page.getByText('Waiting for the source app to send a request')).toBeVisible();
+  await expect(page.locator('.su')).not.toContainText(/CASE\/101|2026-10-31|Digest|Approve evidence/);
+  for (const invalid of ['premature','incomplete']) {
+    await page.goto('/apps/receiver/review/' + invalid);
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(page.locator('.su')).not.toContainText(/CASE\/101|2026-10-31|Digest|Approve evidence/);
+  }
+  await page.goto('/apps/receiver/review/specific');
+  const agree = page.getByLabel(/I independently verified the evidence/);
+  const approve = page.getByRole('button',{name:'Approve evidence'});
+  await expect(approve).toBeDisabled();
+  await expect(page.locator('.su')).not.toContainText('Duration min');
+  await expect(page.getByRole('button',{name:/Disconnect|Send for review|Enable commands|Pause/})).toHaveCount(0);
+  await agree.check();
+  await fits(page);
+  token = 'second';
+  await page.getByRole('button', {name:'Test and refresh'}).click();
+  await expect(agree).not.toBeChecked();
+  await expect(approve).toBeDisabled();
+  await agree.check();
+  await approve.click();
+  await expect(page.getByText('Duration min')).toBeVisible();
+  await page.goto('/apps/receiver/review/decline');
+  await page.getByText('Decline request').click();
+  await page.getByLabel('Reason').selectOption('duplicate');
+  await page.getByRole('button',{name:'Confirm decline'}).click();
+  await expect(page.getByText('Declined', {exact:true})).toBeVisible();
+  expect(responded).toEqual(['specific','decline']);
+  expect(seen).not.toContain('other');
+});
+
+test('a review address preserves the exact destination across sign-in', async ({page}) => {
+  await fixtures(page,'guest');
+  await page.goto('/apps/receiver/review/request');
+  await expect(page).toHaveURL(/\/login\?/);
+  expect(new URL(page.url()).searchParams.get('redirect')).toBe('/apps/receiver/review/request');
 });
 
 test('the reviewed depot can receive register lookups, older depots cannot receive kit reservations', async ({ page }) => {

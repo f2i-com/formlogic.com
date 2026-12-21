@@ -2,6 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useReturnTo, type ReturnToState } from '../../hooks/useReturnTo';
 import { Plus, Trash2, Shield, X, Pencil, Check, ChevronDown, Search, Lock, Save } from 'lucide-react';
+import { useAuthStore } from '../../stores/authStore';
+import { ReviewerPermissions } from '../../components/apps/ReviewerPermissions';
+import type { Overview } from '../../components/apps/workspaceModel';
 import { useAppStore } from '../../stores/appStore';
 import { useResourcePaths } from '../../components/admin/AdminActingContext';
 import { Header } from '../../components/layout/Header';
@@ -145,7 +148,24 @@ function AppRoleEditorContent() {
   // and then a refusal, while taking it as someone else's locked an owner whose list was late or
   // had failed to load, and a platform admin acting for the owner (see useViewerOwnsApp).
   const app = appId ? getApp(appId) : undefined;
-  const viewerIsNotOwner = useViewerOwnsApp(appId, app) === false;
+  const viewerOwns = useViewerOwnsApp(appId, app);
+  const viewerIsNotOwner = viewerOwns === false;
+  const user = useAuthStore(state => state.user);
+  const mayEditResponses = viewerOwns === true && !!user?.id && !user.isDemo;
+  const checkWorkspace = mayEditResponses && (!app || app.settings?.softnApp === true);
+  const [reviewOwner, setReviewOwner] = useState<string>();
+  const [reviewRevision, setReviewRevision] = useState(0);
+  useEffect(() => {
+    if (!checkWorkspace || !appId || !user?.id) return;
+    let current = true;
+    void api.workspace<Overview>(appId).then(({ data }) => {
+      if (!current || !data?.enabled || !data.owner) return;
+      const type = data.instances.find(item => item.id === appId)?.type;
+      if (type && Object.values(data.recipes).some(recipe => recipe.requiresReviewer &&
+          (recipe.source === type || recipe.destination === type))) setReviewOwner(user.id);
+    }).catch(() => { /* Keep new permissions unavailable when the workspace cannot be checked. */ });
+    return () => { current = false; };
+  }, [appId, checkWorkspace, user?.id]);
 
   const startRenameRole = (role: AppRole) => {
     setEditingRoleId(role.id);
@@ -179,6 +199,7 @@ function AppRoleEditorContent() {
         toast.error('Save failed', result.error);
       } else {
         setSaveSuccess(true);
+        setReviewRevision(previous => previous + 1);
         setDirty(false);
         setTimeout(() => setSaveSuccess(false), 2000);
       }
@@ -356,7 +377,7 @@ function AppRoleEditorContent() {
                 </div>
                 {isOwnerRole ? <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"><Lock className="size-3" />Read only</span> :
                 <Button size="sm" onClick={handleSavePermissions} disabled={saving || !dirty || !permsLoaded} leftIcon={<Save className="size-4" />}>
-                  {saving ? 'Saving...' : saveSuccess ? 'Saved!' : 'Save permissions'}
+                  {saving ? 'Saving...' : saveSuccess && !dirty ? 'Saved!' : 'Save permissions'}
                 </Button>}
               </div>
               {isOwnerRole ? (
@@ -377,13 +398,19 @@ function AppRoleEditorContent() {
                   Loading permissions…
                 </div>
               ) : (
-                <PermissionMatrix
-                  disabled={saving}
-                  permissions={permissions}
-                  forms={appForms.map((f) => ({ formId: f.formId, displayName: f.displayName }))}
-                  onChange={(p) => { setPermissions(p); setDirty(true); }}
-                  appLevelDisabled={viewerIsNotOwner}
-                />
+                <div className="space-y-6">
+                  {mayEditResponses && <ReviewerPermissions key={permissionKey + '/' + reviewRevision}
+                    permissions={permissions} roleName={selectedRole.name} disabled={saving}
+                    allowNew={checkWorkspace && reviewOwner === user.id}
+                    onChange={p => { setPermissions(p); setDirty(true); }}/>}
+                  <PermissionMatrix
+                    disabled={saving}
+                    permissions={permissions}
+                    forms={appForms.map((f) => ({ formId: f.formId, displayName: f.displayName }))}
+                    onChange={(p) => { setPermissions(p); setDirty(true); }}
+                    appLevelDisabled={viewerIsNotOwner}
+                  />
+                </div>
               )}
             </>
           ) : rolesLoading ? (

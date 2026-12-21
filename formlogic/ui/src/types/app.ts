@@ -821,9 +821,14 @@ export function viewerOwnsApp(app: Partial<Pick<App, 'ownerId' | 'canManage'>> |
 /** Why a manager who is not the Owner cannot act on such a member or hand out such a role. */
 export const OWNER_ONLY_MEMBER_REASON = 'Only the app owner can change the role of, suspend or remove a member whose role has app-level permissions.';
 
-/** Does this role grant a permission only the Owner may manage (see OWNER_GUARDED_PERMISSIONS)? */
+// AppUserService::OWNER_MANAGED_WHEN_GLOBAL protects only the app-wide scope.
+// Keep per-form grants in FORM_LEVEL_PERMISSIONS and outside the admin list.
+export const APP_WIDE_RESPONSE_PERMISSIONS = ['view_all_responses', 'edit_responses'] as const;
+
+/** Does this role include a grant only the app owner may manage? */
 export function roleGrantsOwnerGuarded(role: Pick<AppRole, 'permissions'> | undefined): boolean {
-  return !!role?.permissions?.some((p) => OWNER_GUARDED_PERMISSIONS.includes(p.permission));
+  return !!role?.permissions?.some((p) => OWNER_GUARDED_PERMISSIONS.includes(p.permission) ||
+    (p.formId == null && APP_WIDE_RESPONSE_PERMISSIONS.some(permission => permission === p.permission)));
 }
 
 export const FORM_LEVEL_PERMISSIONS: PermissionAction[] = [

@@ -6,9 +6,11 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { OWNER_GUARDED_PERMISSIONS, roleGrantsOwnerGuarded, viewerOwnsApp, type AppPermission, type PermissionAction } from './app';
+import { APP_WIDE_RESPONSE_PERMISSIONS, OWNER_GUARDED_PERMISSIONS, roleGrantsOwnerGuarded, viewerOwnsApp, type AppPermission, type PermissionAction } from './app';
 
 const php = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../../backend/src/Constants/AppPermissions.php'), 'utf8');
+
+const users = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../../backend/src/Services/AppUserService.php'), 'utf8');
 
 function serverAppLevel(): string[] {
   const values = new Map([...php.matchAll(/public const (\w+) = '([^']+)';/g)].map((m) => [m[1], m[2]]));
@@ -25,11 +27,22 @@ describe('the client copy of the server’s app-level rule', () => {
     expect([...OWNER_GUARDED_PERMISSIONS].sort()).toEqual([...server].sort());
   });
 
+  it('matches the server permissions guarded specifically at app-wide scope', () => {
+    const values = new Map([...php.matchAll(/public const (\w+) = '([^']+)';/g)].map(m => [m[1], m[2]]));
+    const guarded = users.match(/private const OWNER_MANAGED_WHEN_GLOBAL = \[([\s\S]*?)\];/)?.[1] ?? '';
+    const names = [...guarded.matchAll(/AppPermissions::(\w+)/g)].map(m => values.get(m[1]));
+    expect(names.sort()).toEqual([...APP_WIDE_RESPONSE_PERMISSIONS].sort());
+  });
+
   it('counts a form-scoped grant, and not running flows', () => {
     expect(roleGrantsOwnerGuarded({ permissions: [grant('manage_users', 'form-1')] })).toBe(true);
     expect(roleGrantsOwnerGuarded({ permissions: [grant('view_analytics', null)] })).toBe(true);
     expect(roleGrantsOwnerGuarded({ permissions: [grant('execute_flows', null)] })).toBe(false);
     expect(roleGrantsOwnerGuarded({ permissions: [grant('view_all_responses', 'form-1')] })).toBe(false);
+    expect(roleGrantsOwnerGuarded({ permissions: [grant('edit_responses', 'form-1')] })).toBe(false);
+    expect(roleGrantsOwnerGuarded({ permissions: [grant('edit_responses', null)] })).toBe(true);
+    expect(roleGrantsOwnerGuarded({ permissions: [grant('view_all_responses', null)] })).toBe(true);
+    expect(roleGrantsOwnerGuarded({ permissions: [grant('submit_responses', null)] })).toBe(false);
   });
 });
 

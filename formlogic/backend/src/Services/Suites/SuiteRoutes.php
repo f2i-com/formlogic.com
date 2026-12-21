@@ -83,9 +83,11 @@ final class SuiteRoutes
         // pinned compatible read path. There is no version range or reverse alias.
         $additional = match ($id) {
             'C001' => ['source'=>'1.0.0','destination'=>'1.1.1'],
+            'C419' => ['source'=>'1.0.1','destination'=>'1.0.0'],
             'C246' => ['source'=>'1.0.1','destination'=>'1.1.0'],
             'C415' => ['source'=>'1.1.0','destination'=>'1.0.1'],
-            'C177','C334' => ['source'=>'1.0.0','destination'=>'1.0.1'],
+            'C086'=>['source'=>'1.0.1','destination'=>'1.0.0'],
+            'C027','C051','C177','C332','C334' => ['source'=>'1.0.0','destination'=>'1.0.1'],
             'C154' => ['source'=>'1.0.0','destination'=>'1.0.2'],
             'C371' => ['source'=>'1.0.2','destination'=>'1.0.1'],
             default => null,

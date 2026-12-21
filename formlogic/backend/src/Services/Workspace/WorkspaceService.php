@@ -14,7 +14,7 @@ use PDO;
 /** Explicit business membership and opt-in, non-transitive, fixed-field links. */
 final class WorkspaceService
 {
-    use RequestInbox;
+    use RequestInbox, IndependentReview;
     use TicketDelivery;
     use HireReview;
     use Delivery, BusinessDirectory, RoomReview, RoadDelivery;
@@ -97,13 +97,16 @@ final class WorkspaceService
     }
 
     /** Stable pagination across both app roles. Return metadata only after checking each grant. */
-    private function appLinks(string $id,string $actor,bool $owner,mixed $cursor=''): array
+    private function appLinks(string $id,string $actor,bool $owner,mixed $cursor='',?string $only=null): array
     {
         $scope='links/'.$id.'/'.$actor;
         $after=self::decodeCursor($scope,$cursor);
         $args=[$actor,'read',$id,$id];
         $where='';
-        if ($after!=='') {
+        if ($only!==null) {
+            $where=' AND id=?';
+            $args[]=$only;
+        } elseif ($after!=='') {
             [$rank,$stamp,$last]=explode('/',$after,3);
             $where=' AND (bucket>? OR (bucket=? AND (approved_at<? OR (approved_at=? AND id>?))))';
             array_push($args,$rank,$rank,$stamp,$stamp,$last);
@@ -123,7 +126,8 @@ final class WorkspaceService
         $links=[];
         foreach ($rows as $link) {
             try {
-                $this->authorise($link,$actor,'read');
+                $grantPolicy=$this->authorise($link,$actor,'read');
+                if (isset($grantPolicy['reviewerId']) && $actor===$grantPolicy['reviewerId'] && $id!==$link['destination_id']) continue;
                 $status=$link['status'];
             } catch (\Throwable) {
                 if (!$owner || $link['approved_by']!==$actor) continue;
@@ -136,7 +140,7 @@ final class WorkspaceService
         return ['links'=>$links,'linksNext'=>$next];
     }
 
-    private function overview(string $id,string $actor): array
+    private function overview(string $id,string $actor,?string $only=null): array
     {
         $app=$this->app($id,$actor,false);
         $owner=$actor===$app['owner_id'];
@@ -157,7 +161,7 @@ final class WorkspaceService
                 $items[]=$row;
             }
         }
-        $page=$this->appLinks($id,$actor,$owner);
+        $page=$this->appLinks($id,$actor,$owner,'',$only);
         $recipes=MiningContract::recipes();
         // Advertise the optional action without changing existing review-only policy digests.
         foreach (HallSession::ROUTES as $key) {
@@ -184,7 +188,7 @@ final class WorkspaceService
             $owner=$this->app($app,$actor,false)['owner_id']===$actor;
             return $this->appLinks($app,$actor,$owner,$input['cursor']??'');
         }
-        if ($op==='overview') return $this->overview($app,$actor);
+        if ($op==='overview') return $this->overview($app,$actor,isset($input['link'])?self::input($input,'link'):null);
         $this->db->beginTransaction();
         try {
             $result=$this->command($app,$actor,$op,$input);
@@ -210,6 +214,7 @@ final class WorkspaceService
             $this->sql('INSERT INTO workspace_businesses(id,owner_id,label,created_at) VALUES(?,?,?,?)',[$id,$actor,$label,time()]);
             return ['id'=>$id];
         }
+        if ($op==='reviewers') return $this->reviewers($app,$actor,$in);
         if ($op==='choices') {
             $this->app($app,$actor);
             $id=self::input($in,'instance');
@@ -467,6 +472,15 @@ final class WorkspaceService
                 PolicyFailure::check(isset($suite['adapters'][$recipe]),'suite_review_required');
                 $consent=MatchedInbox::consent($recipe);
                 PolicyFailure::check(($in[$consent]??null)===true,'consent_required',422);
+                if (AssetInbox::supports($recipe)) $policy+=AssetInbox::consent($recipe,$in);
+                if (RosterInbox::supports($recipe)) $policy+=RosterInbox::consent($recipe,$in);
+                if (ServiceInbox::supports($recipe)) $policy+=ServiceInbox::consent($recipe,$in);
+                if (MediaInbox::supports($recipe)) $policy+=MediaInbox::consent($recipe,$in);
+                if (SourcingInbox::supports($recipe)) $policy+=SourcingInbox::consent($recipe,$in);
+                if (SupplementalInbox::supports($recipe)) $policy+=SupplementalInbox::consent($recipe,$in);
+                if (ReleaseInbox::supports($recipe)) $policy+=ReleaseInbox::consent($recipe,$in);
+                if (FinanceInbox::supports($recipe)) $policy+=FinanceInbox::consent($recipe,$in);
+                if ($contract['requiresReviewer']??false) $policy['reviewerBinding']=$this->reviewerBinding($policy);
                 if (VacancyInbox::supports($recipe)) $policy+=VacancyInbox::consent($recipe,$in);
                 if (HandoffInbox::supports($recipe)) $policy+=HandoffInbox::consent($recipe,$in);
                 $policy[$consent]=true;
@@ -510,7 +524,7 @@ final class WorkspaceService
             if ($recipe==='C398') $policy['approvedCutTenths']=$in['approvedCutTenths']??null;
             $receipt=null;
             $reviewFields=$this->requestProjection($policy,'propose',null,$receipt);
-            if ($receipt!==null) $policy['supplyProof']=$receipt;
+            if ($receipt!==null) $policy[isset($policy['reviewerId'])?'reviewProof':'supplyProof']=$receipt;
             if (isset($policy['hallSessions'])) HallSession::window($reviewFields,$policy['zone']);
             $policy['evidence']=hash('sha256',MiningContract::canonical($reviewFields));
         }
@@ -592,7 +606,14 @@ final class WorkspaceService
             foreach (HireHost::grants($recipe) as $action) $actors[]=[$actor,$action];
         }
         if (self::reconciliationSupported($recipe)) $actors[]=[$actor,'export'];
-        if ($recipe==='C089' || RequestCatalogue::supports($recipe)) foreach (['review','reject','accept'] as $action) $actors[]=[$actor,$action];
+        if (isset($policy['reviewerId'])) $actors[]=[$policy['reviewerId'],'read'];
+        if ($recipe==='C089' || RequestCatalogue::supports($recipe)) {
+            foreach (['review','reject','accept'] as $action) $actors[]=[$policy['reviewerId']??$actor,$action];
+        }
+        foreach (self::extraScopes($recipe) as $scope) {
+            $actors[]=[$actor,$scope];
+            if (isset($policy['reviewerId'])) $actors[]=[$policy['reviewerId'],$scope];
+        }
         if (isset($policy['road'])) $actors[]=[$actor,'issue_road'];
         if (isset($policy['hallSessions'])) $actors[]=[$actor,'hall_book'];
         if (isset($policy['avSessions'])) $actors[]=[$actor,'av_book'];
@@ -606,7 +627,7 @@ final class WorkspaceService
             $actors[]=[$actor,'private'];
             if (isset($policy['confirmedWindow'])) $actors[]=[$actor,'vacancy'];
         }
-        if (isset(SupplyInbox::PLANS[$recipe]) || isset($policy['checkPeriodConfirmed']) ||
+        if (isset(SupplyInbox::PLANS[$recipe]) || (isset($policy['checkPeriodConfirmed']) && !in_array('ledger',self::extraScopes($recipe),true)) ||
             in_array($recipe,['C362','C002'],true)) $actors[]=[$actor,'ledger'];
         if ($delegate!=='') $actors[]=[$delegate,'read'];
         if ($contract['lookup']??false) {
@@ -675,7 +696,9 @@ final class WorkspaceService
             && $policy['epoch']===MiningContract::epoch() && hash('sha256',MiningContract::canonical($policy))===$link['digest']
             && $policy['actor']===$link['approved_by'] && $policy['source']['business']===$link['business_id'],
             'revalidation_required',409);
-        PolicyFailure::check($actor===$policy['actor'] || ($policy['delegate']!=='' && $actor===$policy['delegate']
+        if ($contract['requiresReviewer']??false) {
+            $this->checkDecisionRole($policy,$actor,$operation);
+        } else PolicyFailure::check($actor===$policy['actor'] || ($policy['delegate']!=='' && $actor===$policy['delegate']
             && (in_array($operation,['read','lookup'],true) || $policy['role']==='propose')) || ($operation==='deliver' && $actor==='@stock'));
         ConnectionScope::expires($policy['expiresAt']??null);
         if (isset($policy['suite'])) SuiteRoutes::guard($this->db, $link, $policy['suite']);

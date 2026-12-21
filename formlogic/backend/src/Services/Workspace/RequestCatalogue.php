@@ -48,8 +48,18 @@ final class RequestCatalogue
         return self::packs()[$code]??[];
     }
 
+    /** Cache declarations only. Grants, installed versions and selected records are always read live. */
+    private static function gates(): array
+    {
+        return [SuiteFlags::reviewInbox(),SuiteFlags::extraLookups(),SuiteFlags::privateLookups(),PickupReview::available(),
+            SuiteFlags::financeReview(),SuiteFlags::assetReview(),SuiteFlags::serviceReview(),SuiteFlags::mediaReview(),SuiteFlags::sourcingReview(),SuiteFlags::supplementalReview(),SuiteFlags::releaseReview(),SuiteFlags::rosterReview()];
+    }
+
     private static function packs(): array
     {
+        static $cache,$profile;
+        $current=self::gates();
+        if ($profile===$current) return $cache;
         // Always prefer an established pack's identity and site key across gates.
         $packs=self::pickers()['apps'];
         if (HireInbox::supports('C002')) $packs['FL-097']=HireInbox::MACHINE;
@@ -60,7 +70,16 @@ final class RequestCatalogue
         if (MembershipInbox::available()) $packs+=MembershipInbox::packs()+PrivateSupportInbox::packs();
         if (VacancyInbox::available()) $packs+=VacancyInbox::packs();
         if (HandoffInbox::available()) $packs+=HandoffInbox::packs();
-        return $packs;
+        if (SuiteFlags::financeReview()) $packs+=FinanceInbox::packs();
+        if (SuiteFlags::assetReview()) $packs+=AssetInbox::packs();
+        if (SuiteFlags::rosterReview()) $packs+=RosterInbox::packs();
+        if (SuiteFlags::serviceReview()) $packs+=ServiceInbox::packs();
+        if (SuiteFlags::mediaReview()) $packs+=MediaInbox::packs();
+        if (SuiteFlags::sourcingReview()) $packs+=SourcingInbox::packs();
+        if (SuiteFlags::supplementalReview()) $packs+=SupplementalInbox::packs();
+        if (SuiteFlags::releaseReview()) $packs+=ReleaseInbox::packs();
+        $profile=$current;
+        return $cache=$packs;
     }
 
     public static function identity(array $manifest,?string $app): ?string
@@ -98,6 +117,22 @@ final class RequestCatalogue
     public static function plan(string $id): array
     {
         PolicyFailure::check(self::supports($id),'unknown_contract',422);
+        if (RosterInbox::supports($id)) return ['source'=>RosterInbox::PLANS[$id][0],'destination'=>RosterInbox::PLANS[$id][1],
+            'reader'=>'RosterInbox','local'=>null];
+        if (ServiceInbox::supports($id)) return ['source'=>ServiceInbox::PLANS[$id][0],'destination'=>ServiceInbox::PLANS[$id][1],
+            'reader'=>'ServiceInbox','local'=>null];
+        if (MediaInbox::supports($id)) return ['source'=>MediaInbox::PLANS[$id][0],'destination'=>MediaInbox::PLANS[$id][1],
+            'reader'=>'MediaInbox','local'=>null];
+        if (SourcingInbox::supports($id)) return ['source'=>SourcingInbox::PLANS[$id][0],'destination'=>SourcingInbox::PLANS[$id][1],
+            'reader'=>'SourcingInbox','local'=>null];
+        if (SupplementalInbox::supports($id)) return ['source'=>SupplementalInbox::PLANS[$id][0],'destination'=>SupplementalInbox::PLANS[$id][1],
+            'reader'=>'SupplementalInbox','local'=>null];
+        if (ReleaseInbox::supports($id)) return ['source'=>ReleaseInbox::PLANS[$id][0],'destination'=>ReleaseInbox::PLANS[$id][1],
+            'reader'=>'ReleaseInbox','local'=>null];
+        if (FinanceInbox::supports($id)) return ['source'=>FinanceInbox::PLANS[$id][0],'destination'=>FinanceInbox::PLANS[$id][1],
+            'reader'=>'FinanceInbox','local'=>null];
+        if (AssetInbox::supports($id)) return ['source'=>AssetInbox::PLANS[$id][0],'destination'=>AssetInbox::PLANS[$id][1],
+            'reader'=>'AssetInbox','local'=>null];
         if (HandoffInbox::supports($id)) return ['source'=>HandoffInbox::PLANS[$id][0],'destination'=>HandoffInbox::PLANS[$id][1],
             'reader'=>'HandoffInbox','local'=>null];
         if (VacancyInbox::supports($id)) return ['source'=>VacancyInbox::PLANS[$id][0],'destination'=>'FL-245',
@@ -119,7 +154,34 @@ final class RequestCatalogue
 
     public static function recipes(): array
     {
+        static $cache,$profile;
+        $current=self::gates();
+        if ($profile===$current) return $cache;
         $base=self::standardRecipes();
+        if (SuiteFlags::rosterReview()) {
+            foreach (RosterInbox::PLANS as $id=>$_) if (RosterInbox::supports($id)) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (SuiteFlags::serviceReview()) {
+            foreach (ServiceInbox::PLANS as $id=>$_) if (ServiceInbox::supports($id)) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (SuiteFlags::mediaReview()) {
+            foreach (MediaInbox::PLANS as $id=>$_) if (MediaInbox::supports($id)) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (SuiteFlags::sourcingReview()) {
+            foreach (SourcingInbox::PLANS as $id=>$_) if (SourcingInbox::supports($id)) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (SuiteFlags::supplementalReview()) {
+            foreach (SupplementalInbox::PLANS as $id=>$_) if (SupplementalInbox::supports($id)) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (SuiteFlags::releaseReview()) {
+            foreach (ReleaseInbox::PLANS as $id=>$_) if (ReleaseInbox::supports($id)) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (SuiteFlags::financeReview()) {
+            foreach (FinanceInbox::PLANS as $id=>$_) if (FinanceInbox::supports($id)) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (SuiteFlags::assetReview()) {
+            foreach (AssetInbox::PLANS as $id=>$_) if (AssetInbox::supports($id)) $base[$id]=MatchedInbox::recipe($id);
+        }
         if (HandoffInbox::available()) {
             foreach (HandoffInbox::PLANS as $id=>$_) $base[$id]=MatchedInbox::recipe($id);
         }
@@ -133,7 +195,8 @@ final class RequestCatalogue
             foreach (HireInbox::CONSENT+DutyReview::PLANS+SupplyInbox::PLANS+SlotInbox::PLANS as $id=>$_) $base[$id]=MatchedInbox::recipe($id);
         }
         if (PickupReview::available()) $base['X002']=PickupReview::RECIPE;
-        return $base;
+        $profile=$current;
+        return $cache=$base;
     }
 
     private static function standardRecipes(): array

@@ -98,7 +98,9 @@ const suiteCatalogue = <>
   <Route path="/suites" element={<Suites />} />
   <Route path="/suites/:slug" element={<Suites />} />
 </>;
+const IndependentReview = lazyWithRetry(() => import('./pages/apps/IndependentReview'));
 const suiteWorkspaces = <>
+  <Route path="/apps/:appId/review/:linkId" element={<IndependentReview />} />
   <Route path="/suite-jobs/:jobId" element={<Suites />} />
   <Route path="/suite-installations/:installationId" element={<Suites />} />
 </>;

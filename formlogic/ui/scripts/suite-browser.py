@@ -32,6 +32,10 @@ def main():
     parser.add_argument('--mysql', type=Path, required=True)
     parser.add_argument('--staged', type=Path, required=True)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--asset-only', action='store_true',
+                      help='Review available studio gear without registering a new asset.')
+    mode.add_argument('--finance-only', action='store_true',
+                      help='Review a quote with a separate active member. No external mail provider.')
     mode.add_argument('--member-only', action='store_true',
                       help='Check current fishing club membership without changing either record.')
     mode.add_argument('--visit-only', action='store_true',
@@ -77,6 +81,11 @@ def main():
         config.update(SUITES_DISCOVERY='1', SUITES_INSTALL='1', SUITES_DELIVERY='1',
                       WORKSPACE_READ='1', WORKSPACE_WRITE='1', WORKSPACE_EVENTS='1',
                       WORKSPACE_CONNECTION_EPOCH=secrets.token_hex(16))
+        if args.asset_only:
+            config.update(SUITES_REVIEW_INBOX='1', SUITES_EXTRA_LOOKUPS='1',
+                          SUITES_PRIVATE_LOOKUPS='1', SUITES_ASSET_REVIEW='1')
+        if args.finance_only:
+            config.update(SUITES_REVIEW_INBOX='1', SUITES_FINANCE_REVIEW='1')
         if args.member_only or args.visit_only or args.inbox_only or args.issued_only or args.repair_only or args.duty_only or args.supply_only:
             config.update(SUITES_REVIEW_INBOX='1')
         if args.window_only or args.visit_only or args.member_only:
@@ -129,7 +138,8 @@ def main():
         else:
             raise RuntimeError('Temporary host did not initialise')
         cmd = ['node', Path(__file__).with_name('suite-browser.cjs'), port, backend,
-               'public' if args.public_only else 'duty' if args.duty_only else 'repair' if args.repair_only else
+               'asset' if args.asset_only else
+               'finance' if args.finance_only else 'public' if args.public_only else 'duty' if args.duty_only else 'repair' if args.repair_only else
                'member' if args.member_only else 'visit' if args.visit_only else 'window' if args.window_only else 'supply' if args.supply_only else 'issued' if args.issued_only else 'schema' if args.schema_only else
                'inbox' if args.inbox_only else 'lookup' if args.lookup_only else 'owner']
         if args.screenshots:

@@ -17,7 +17,11 @@ Checked on 21 December 2026 with isolated databases, private build directories a
 | 13 | Released capacity on an eligible calendar | [Short-lived waitlist review](vacancies.md) |
 | 22 | Seven schedule, five membership and ten support requests | [Approved evidence and local choices](private-and-scheduled.md) |
 | 11 | Five [decision-based comparisons](supplemental.md) and six [private lookups](private-and-scheduled.md) | Destination-only facts with explicit expiry |
-| 228 | C designs without a registered host workflow | [Remaining evidence by ID](remaining.md) |
+| 66 | Asset, service, transport and schedule decisions | [Owner controls](asset-and-service-reviews.md) |
+| 25 | Additional instructions and privately released group totals | [Owner instructions](finance-and-instructions.md) |
+| 112 | Independently decided proposals | [64 finance, 20 roster, eight media, six sourcing and 14 other releases](independent-reviews.md) |
+| 5 | Private source app migrations with a CLI host | [Local authority trials](authority-trials.md). The released apps still deny these paths. |
+| 20 | No eligible pair on any tested version | [Remaining dependencies by ID](remaining.md) |
 | 31 | Original X source and receiver schema checks plus synthetic typed policy and journal tests | No released X recipe |
 | 2 | X001 in an isolated CLI workflow and X002 in a separate kitchen build | [Private trials](candidates.md) with individual owner review |
 

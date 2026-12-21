@@ -485,7 +485,113 @@ async function memberPair(guest) {
   return { source:{}, target:angler.id, snapshot:()=>Promise.all([club('members'), club('renewals'), fishing('anglers')]) };
 }
 
+async function assetPair(guest) {
+  const register = guest('FL-243');
+  const cameras = guest('FL-003');
+  await register('setup', { organisation_name:'Depot', default_site_name:'West',
+    default_location_code:'W01', asset_prefix:'CAM', currency:'AUD', default_unit:'unit' });
+  await register('locations', { location_code:'W01', name:'West yard', site_name:'West' });
+  const { settings } = await cameras('bootstrap');
+  await cameras('setup', { house_name:'West', version:settings.version, label_prefix:'CAM',
+    currency:'AUD', date_format:'DD/MM/YYYY', gst_percent:10, barcode_format:'CODE128' });
+  await cameras('gear', { asset_tag:'CAM-01', serial_number:'0000712-A', gear_type:'camera_body', name:'Private gear',
+    mount_type:'PL', daily_rate_cents:145000, replacement_value_cents:9800000 });
+  return { source:{}, target:null, snapshot:async () => [
+    (await cameras('bootstrap')).gear, (await register('assets')).assets,
+  ] };
+}
+
+async function financePair(guest) {
+  const glass = guest('FL-015');
+  const packages = guest('FL-242');
+  const { settings } = await glass('bootstrap');
+  await glass('setup', { version:settings.version, business_name:'West', currency:'AUD', date_format:'DD/MM/YYYY',
+    gst_percent:10, min_callout_cents:12000, hourly_labour_cents:8500, ext_standard_pane_cents:550,
+    int_standard_pane_cents:450, ext_shopfront_pane_cents:900, int_shopfront_pane_cents:700,
+    ext_french_louvre_cents:850, int_french_louvre_cents:750, ext_skylight_balustrade_cents:1100,
+    int_skylight_balustrade_cents:850, flyscreen_rate_cents:400, track_sill_rate_cents:350 });
+  const { property } = await glass('properties', { property_code:'SHOP-01', property_name:'Shop front', property_type:'storefront',
+    client_name:'Private client', contact_name:'Private visitor', address:'Private street', suburb:'West' });
+  const { elevation } = await glass('properties/' + property.id + '/elevations', {
+    elevation_name:'Glass front', floor_level:0, sort_order:1 });
+  await glass('elevations/' + elevation.id + '/panes', { pane_type:'shopfront', pane_count:12,
+    unit:'panels', access_method:'ground', include_internal:true, flyscreen_count:0, track_sill_count:4 });
+  const { quote } = await glass('properties/' + property.id + '/quotes', {
+    quote_date:'2026-10-01', valid_until:'2026-10-31', selected_scope:'both', include_tracks:true });
+  await glass('quotes/' + quote.id + '/accept', { round_name:'Shopfront', frequency:'fortnightly',
+    start_date:'2026-10-04', generate_visits_count:1, preferred_day:'Tuesday', assigned_cleaner:'Private cleaner' });
+  await packages('setup', { business_name:'West', currency:'AUD', date_format:'DD/MM/YYYY', quantity_unit:'each',
+    tax_rate_bps:1000, default_validity_days:30, default_deposit_pct:25, quote_prefix:'TEST' });
+  return { source:{}, target:null, snapshot:async () => [
+    (await glass('bootstrap')).quotes, (await packages('bootstrap')).quotes,
+  ] };
+}
+
+async function memberForQuote(page, guest) {
+  assert(!process.env.SMTP_HOST);
+  const other = await page.context().browser().newPage({ viewport:{ width:1440, height:900 }, serviceWorkers:'block' });
+  await other.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  const email = 'review-' + randomUUID() + '@example.test';
+  const registered = await other.request.post(origin + '/api/auth/register', {
+    data:{ email, password:randomUUID() + 'Az8!', name:'Example reviewer', timezone:'Australia/Sydney' },
+    headers:{ Origin:origin }, maxRedirects:0,
+  });
+  assert(registered.ok(), 'Reviewer registration failed');
+  async function post(client, path, data, method = 'POST') {
+    const csrf = (await client.context().cookies()).find(cookie => cookie.name.endsWith('_csrf'));
+    assert(csrf);
+    const response = await client.request.fetch(origin + '/api/apps/' + path, { method,
+      data, maxRedirects:0, headers:{ Origin:origin, 'X-CSRF-Token':decodeURIComponent(csrf.value) },
+    });
+    const body = await response.json();
+    assert(response.ok(), 'Local test membership ' + response.status() + ' ' + body.message);
+    return body;
+  }
+  for (const key of ['FL-015','FL-242']) {
+    const id = guest.installedId(key);
+    const { role: { id:roleId } } = await post(page, id + '/roles', { name:'Review team' });
+    await page.goto(origin + '/apps/' + id + '/roles');
+    const role = page.locator('#app-role-list button').filter({ hasText:/^Review team$/ });
+    await expect(role).toBeAttached();
+    if (!await role.isVisible()) await page.locator('[aria-controls=app-role-list]').click();
+    await role.click();
+    await page.locator('summary').filter({ hasText:'App-wide response access' }).click();
+    const view = page.getByLabel('View all responses in this app');
+    const update = page.getByLabel('Edit all responses in this app');
+    await expect(view).toBeDisabled();
+    await expect(update).toBeDisabled();
+    await expect(page.getByText(/all current and future members/)).toBeVisible();
+    await page.getByRole('button', { name:/I understand the scope/ }).click();
+    const save = page.getByRole('button', { name:'Save permissions' });
+    await expect(save).toBeDisabled();
+    await view.check();
+    await expect(update).not.toBeChecked();
+    await update.check();
+    const path = '/api/apps/' + id + '/roles/' + roleId + '/permissions';
+    const saving = page.waitForResponse(r => r.url().endsWith(path) && r.request().method() === 'PUT');
+    await save.click();
+    assert((await saving).ok(), 'Role update failed');
+    const readBack = await page.request.get(origin + path, { maxRedirects:0 });
+    assert(readBack.ok(), 'Role permission verification failed');
+    const { permissions } = await readBack.json();
+    assert.deepEqual(permissions.map(p => p.permission).sort(), ['edit_responses','view_all_responses']);
+    assert(permissions.every(p => p.formId == null));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
+    const { invitation } = await post(page, id + '/invitations', { email, roleId });
+    await post(other, 'invitations/accept', { token:invitation.token });
+  }
+  return other;
+}
+
 const inboxCases = {
+  asset: { preset:'equipment-hire?presets=S01-M02', suite:'Studio gear', count:3, id:'C306', create:assetPair,
+    source:'Available camera equipment', target:'Receiving location', consent:/no inventory or custody changes/,
+    setup:'Guest APIs created a camera and a receiving location',
+    scope:'Owner confirmed an open period, asset code and private serial release', unchanged:'gear and register assets' },
+  finance: { preset:'trades', suite:'Field service', count:5, id:'C029', create:financePair,
+    source:'Accepted window cleaning quote', target:'Quote review desk', consent:/independent review only/,
+    setup:'Guest APIs accepted an October quote and configured quote review',
+    scope:'Owner chose a separate eligible member, period and evidence reference', unchanged:'quote and receiving quotes' },
   member: { preset:'sport?presets=S18-M08', suite:'Fishing', count:3, id:'C410', create:memberPair,
     source:'Member and season codes', target:'Angler', consent:/I matched this member/,
     setup:'Guest APIs renewed one fee-free individual membership and registered an angler',
@@ -538,9 +644,18 @@ async function checkInbox(page, button, consume, screenshot, errors) {
   const url = page.url();
   const guest = await guestApps(page, url);
   const { source, target, snapshot } = await current.create(guest);
+  const reviewer = mode === 'finance' ? await memberForQuote(page, guest) : null;
+  if (reviewer) reviewer.on('pageerror', error => errors.push(error.name));
   const before = await snapshot();
+  if (['finance','asset'].includes(mode)) {
+    assert.equal(before[0].length, 1);
+    assert.equal(before[1].length, 0);
+  }
   steps.push(current.setup);
-  await page.reload();
+  if (reviewer) {
+    steps.push('Owner acknowledged app-wide access in both role editors and saved both grants for a dedicated role. Separate member accepted local invitations');
+    await page.goto(url);
+  } else await page.reload();
   await button('Review connections').click();
   const row = page.locator('.su-scope').filter({ hasText: delivery.purpose });
   await row.locator('summary').first().click();
@@ -549,7 +664,7 @@ async function checkInbox(page, button, consume, screenshot, errors) {
   await expect(inspection.locator('option')).toHaveCount(2);
   await inspection.selectOption(source.reference == null ? { index: 1 } : String(source.reference));
   const stop = row.getByRole('combobox', { name: current.target });
-  await stop.selectOption(String(target));
+  await stop.selectOption(target === null ? {index:1} : String(target));
   await expect(stop.locator('option')).toHaveCount(2);
   await row.getByRole('checkbox', { name: /I confirm both installations cover/ }).check();
   await row.getByRole('button', { name: 'Select required fields' }).click();
@@ -557,6 +672,20 @@ async function checkInbox(page, button, consume, screenshot, errors) {
   await row.locator('input[type=datetime-local]').fill(new Date(Date.now()+3600_000*24).toISOString().slice(0,16));
   const preview = row.getByRole('button', { name: 'Preview mapping' });
   await expect(preview).toBeDisabled();
+  if (mode === 'asset') {
+    await row.getByLabel('Decision reference').fill('CHECK-306');
+    await row.getByLabel('Receiving asset code').fill('CAM-501');
+    await row.getByLabel(/period is open, quantities/).check();
+    await row.getByLabel(/selected private references/).check();
+  }
+  if (reviewer) {
+    const chooser = row.getByLabel('Independent reviewer');
+    await expect(chooser).toHaveValue('');
+    await expect(chooser.locator('option')).toHaveCount(2);
+    await chooser.selectOption({ index:1 });
+    await row.getByLabel('Decision reference').fill('QUOTE-029');
+    await row.getByLabel('Accounting period end').fill('2026-10-31');
+  }
   if (mode === 'member') {
     await row.getByLabel('Decision reference').fill('CHECK-410');
     await row.getByRole('button',{ name:'End within 24 hours' }).click();
@@ -574,6 +703,10 @@ async function checkInbox(page, button, consume, screenshot, errors) {
   }
   await preview.click();
   await expect(row.getByRole('button', { name: 'Add to reviewed group' })).toHaveCount(0);
+  if (mode === 'asset') {
+    await expect(row).toContainText('0000712-A');
+    await expect(row).not.toContainText(/Private gear|9800000/);
+  }
   if (mode === 'member') {
     await expect(row.getByText('Active flag', {exact:true})).toBeVisible();
     await expect(row).not.toContainText(/Private member/);
@@ -583,6 +716,8 @@ async function checkInbox(page, button, consume, screenshot, errors) {
     await expect(row.getByText('3', {exact:true})).toBeVisible();
     await expect(row).not.toContainText(/Private client|Private Fabric|240000/);
   }
+  const digest = reviewer ? await row.getByText('Digest',{exact:true}).locator('..').locator('dd').innerText() : null;
+  if (reviewer) assert.match(digest,/^[a-f0-9]{64}$/);
   const connect = row.getByRole('button', { name: 'Connect for inbox review' });
   await expect(connect).toBeDisabled();
   await row.getByRole('checkbox', { name: /I confirm both installations belong/ }).check();
@@ -590,25 +725,66 @@ async function checkInbox(page, button, consume, screenshot, errors) {
   await connect.click();
   await expect(row.locator('summary').first()).toContainText('Read only');
   await row.locator('summary').first().click();
-  const destination = await row.getByRole('link', { name: 'Open the receiving inbox' }).getAttribute('href');
+  const destination = reviewer ? await row.getByLabel('Reviewer link').inputValue()
+    : origin + await row.getByRole('link', { name: 'Open the receiving inbox' }).getAttribute('href');
   steps.push('Only matching target offered. Separate consent, expiry and read-only grant. No batch');
+  if (reviewer) {
+    assert.equal(new URL(destination).origin, origin);
+    const waiting = reviewer.waitForResponse(response => response.url().endsWith('/workspace') &&
+      response.request().method() === 'POST' && response.request().postDataJSON().operation === 'inspect');
+    await reviewer.goto(destination);
+    const pending = await (await waiting).json();
+    assert.equal(pending.state.requestStatus, 'unsent');
+    assert.equal(pending.state.canRespond, false);
+    assert.equal(pending.state.decisionToken, null);
+    assert.deepEqual(pending.state.references, []);
+    assert(!('evidenceRef' in pending.state) && !('financePeriod' in pending.state));
+    assert(!JSON.stringify(pending).includes('QUOTE-029'));
+    await expect(reviewer.getByText('Waiting for the source app to send a request')).toBeVisible();
+    await expect(reviewer.getByRole('button', { name:'Approve evidence' })).toHaveCount(0);
+    await expect(reviewer.locator('.su')).not.toContainText(/Price minor|Private client|Private street|QUOTE-029|Period ending/);
+    steps.push('Before proposal, the receiving account had no evidence reference, finance period, approval token or price');
+  }
   await row.getByRole('link', { name: 'Manage review requests in the source app' }).click();
   await button('Review commands').click();
   await button('Enable commands').click();
   await button(desk ? 'Send for review' : 'Send handoff for review').click();
-  await expect(page.getByText(desk ? 'Sent · awaiting review' : 'Waiting for owner review')).toBeVisible();
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(origin + destination);
-  const acknowledge = button(desk ? 'Accept for follow-up' : 'Acknowledge handoff');
-  await expect(acknowledge).toBeVisible();
-  await expect(page.locator('section[aria-label="Connections"]')).not.toContainText(/Private|123456|QA-V01|LOCALMEMBER/);
-  if (desk) {
-    await expect(acknowledge).toBeDisabled();
-    await page.getByRole('checkbox', { name: /I checked the mapping/ }).check();
+  if (reviewer) {
+    await expect(page.getByText('Waiting for independent review')).toBeVisible();
+    await expect(page.getByLabel('Reviewer link')).toHaveValue(destination);
+    await expect(button('Approve evidence')).toHaveCount(0);
+    await page.goto(destination);
+    await expect(page.getByText(/review is unavailable|Access required/)).toBeVisible();
+    await expect(button('Approve evidence')).toHaveCount(0);
+    await reviewer.reload();
+    await expect(reviewer.getByText(digest,{exact:true})).toBeVisible();
+    const approve = reviewer.getByRole('button', {name:'Approve evidence'});
+    await expect(approve).toBeDisabled();
+    await expect(reviewer.getByText(/Evidence reference · QUOTE-029/)).toBeVisible();
+    await expect(reviewer.locator('.su')).not.toContainText(/Price minor|Private client|Private street/);
+    await reviewer.getByLabel(/I independently verified the evidence/).check();
+    await approve.click();
+    await expect(reviewer.getByText('Accepted for follow-up')).toBeVisible();
+    const amount = reviewer.getByText('Price minor', {exact:true}).locator('..').locator('dd');
+    await expect(amount).toHaveText(String(before[0][0].total_inc_gst_cents));
+    await expect(reviewer.locator('.su')).not.toContainText(/Private client|Private street/);
+    await reviewer.close();
+    steps.push('Sender could not approve even through the receiver address. Reviewer verified the matching digest, then saw the exact quote price after attestation');
+  } else {
+    await expect(page.getByText(desk ? 'Sent · awaiting review' : 'Waiting for owner review')).toBeVisible();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(destination);
+    const acknowledge = button(desk ? 'Accept for follow-up' : 'Acknowledge handoff');
+    await expect(acknowledge).toBeVisible();
+    await expect(page.locator('section[aria-label="Connections"]')).not.toContainText(/Private|123456|QA-V01|LOCALMEMBER/);
+    if (desk) {
+      await expect(acknowledge).toBeDisabled();
+      await page.getByRole('checkbox', { name: /I checked the mapping/ }).check();
+    }
+    await acknowledge.click();
+    await expect(page.getByText(desk ? 'Accepted for follow-up' : 'Handoff acknowledged')).toBeVisible();
+    await screenshot('inbox-acknowledged');
   }
-  await acknowledge.click();
-  await expect(page.getByText(desk ? 'Accepted for follow-up' : 'Handoff acknowledged')).toBeVisible();
-  await screenshot('inbox-acknowledged');
   const after = await snapshot();
   assert.deepEqual(after, before);
   await page.goto(url);

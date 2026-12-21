@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ownerDecision, emptyDecision, type Draft } from './ownerDecisions';
+import { changeDecision, ownerDecision, emptyDecision, type Draft } from './ownerDecisions';
 
 const confirmed: Draft = {
   ...emptyDecision, confirmed: true, confirmedPrivate: true, confirmedWindow: true,
@@ -20,6 +20,128 @@ describe('route-specific owner decisions', () => {
     expect(check('C139').data).toEqual({ confirmedProduction: true, approvedPartsQuantity: 9 });
     expect(check('C398').data).toEqual({ confirmedSupply: true, approvedCutTenths: 40 });
     expect(check('C295').data).toEqual({ confirmedSupply: true });
+  });
+
+  it('requires matching dorm confirmation, sufficient capacity and a private group before C103 review', () => {
+    const group = { minimumGroup:'5', instructionCount:'5', confirmedGroupMapping:true };
+    expect(check('C103', group).blocked).toBe(false);
+    for (const field of [{minimumGroup:'4'}, {instructionCount:'4'}, {instructionCount:'10000'},
+      {minimumGroup:'6'}, {confirmedPrivate:false}, {confirmedGroupMapping:false}]) {
+      expect(check('C103', { ...group, ...field }).blocked).toBe(true);
+    }
+    const changed = changeDecision({ ...confirmed, ...group }, { instructionCount:'9' });
+    expect(changed.confirmedGroupMapping).toBe(false);
+    expect(check('C341', group).data).not.toHaveProperty('confirmedGroupMapping');
+  });
+
+  it('requires an open period for meter and fabrication checks only on the matching release routes', () => {
+    for (const id of ['C146','C327','C164']) {
+      expect(ownerDecision(id, confirmed, { release:true }).blocked).toBe(true);
+      expect(ownerDecision(id, { ...confirmed, checkPeriodConfirmed:true }, { release:true }).blocked).toBe(false);
+    }
+    expect(ownerDecision('C418', confirmed, { release:true }).data).not.toHaveProperty('checkPeriodConfirmed');
+  });
+
+  it('only releases period and code fields on the exact asset routes', () => {
+    const value = { ...confirmed, assetCode:'A-1', modelCode:'M3', checkPeriodConfirmed:true,
+      confirmedHandoff:true, confirmedHandling:true };
+    expect(check('C031', value).blocked).toBe(false);
+    expect(check('C031', { ...value, modelCode:'A/1' }).blocked).toBe(true);
+    expect(check('C306', { ...value, assetCode:'a'.repeat(41) }).blocked).toBe(true);
+    expect(check('C306', value).data).not.toHaveProperty('modelCode');
+    expect(check('C109', value).data).not.toHaveProperty('assetCode');
+    expect(check('C152', { ...value, confirmedHandling:false }).blocked).toBe(true);
+    expect(check('C109', { ...value, confirmedHandoff:false }).blocked).toBe(true);
+    expect(check('C234', value).data).toEqual({ evidenceRef:value.evidenceRef, confirmedAsset:true, confirmedPrivate:true });
+    expect(check('C130', { ...value, checkPeriodConfirmed:false }).blocked).toBe(true);
+    expect(changeDecision(value).confirmedHandoff).toBe(false);
+  });
+
+  it('requires independent evidence, exact end dates and separate finance checks when requested', () => {
+    const value = { ...confirmed, financePeriod:'2027-02-28', confirmedAccount:true, confirmedPeriodBoundary:true };
+    const finance = { finance:true };
+    expect(ownerDecision('C022', value, finance).data).toEqual({
+      evidenceRef:value.evidenceRef, financePeriod:value.financePeriod, confirmedFinance:true,
+    });
+    expect(ownerDecision('C022', { ...value, financePeriod:'2027-02-29' }, finance).blocked).toBe(true);
+    expect(ownerDecision('C022', { ...value, evidenceRef:'' }, finance).blocked).toBe(true);
+    expect(ownerDecision('C111', { ...value, confirmedAccount:false }, finance).blocked).toBe(true);
+    expect(ownerDecision('C431', { ...value, confirmedPeriodBoundary:false }, finance).blocked).toBe(true);
+    const privateFinance = { ...finance, privateFinance:true };
+    expect(ownerDecision('C433', { ...value, confirmedPrivate:false }, privateFinance).blocked).toBe(true);
+    expect(ownerDecision('C433', value, privateFinance).blocked).toBe(false);
+    expect(ownerDecision('C433', changeDecision(value), privateFinance).blocked).toBe(true);
+    expect(ownerDecision('C433', value).data).toEqual({});
+  });
+
+  it('checks local transport times with separate handoff consent where requested', () => {
+    expect(check('C193', { approvedTime:'17:30' }).blocked).toBe(true);
+    expect(check('C193', { approvedTime:'17:30', confirmedHandoff:true }).blocked).toBe(false);
+    expect(check('C056', { approvedTime:'24:00' }).blocked).toBe(true);
+    expect(check('C056', { approvedTime:'00:00' }).blocked).toBe(false);
+    expect(check('C056').data).not.toHaveProperty('confirmedHandoff');
+    expect(check('C185').data).not.toHaveProperty('approvedTime');
+    expect(changeDecision({ ...confirmed, confirmedHandoff:true },{ approvedTime:'09:00' }).confirmedHandoff).toBe(false);
+  });
+
+  it('requires local minute timestamps for released roster appointments only', () => {
+    const shift = { roster:true, rosterShift:true };
+    const interval = { ...confirmed, scheduledFor:'2026-10-01T09:00', scheduledEnd:'2026-10-01T10:00' };
+    expect(ownerDecision('C030', interval, shift).blocked).toBe(false);
+    for (const scheduledEnd of ['', interval.scheduledFor, '2026-10-01T08:00', '2026-10-01T25:00', '2026-10-02T09:15', '2026-11-31T08:00', '2026-10-01T09:30Z']) {
+      expect(ownerDecision('C030', { ...interval, scheduledEnd }, shift).blocked).toBe(true);
+    }
+    expect(ownerDecision('C024', interval, { roster:true }).data).not.toHaveProperty('scheduledFor');
+    expect(ownerDecision('C030', interval, shift).data).not.toHaveProperty('financePeriod');
+  });
+
+  it('restricts service instructions to the selected date, quantity and permitted category', () => {
+    const instructionAt = '2030-03-09T12:15';
+    expect(check('C019', { instructionAt, instructionCode:'mechanical' }).blocked).toBe(false);
+    expect(check('C019', { instructionAt, instructionCode:'safety' }).blocked).toBe(true);
+    expect(check('C051', { instructionPriority:'normal', instructionCode:'safety' }).blocked).toBe(false);
+    expect(check('C051', { instructionPriority:'normal', instructionCode:'mechanical' }).blocked).toBe(true);
+    expect(check('C051', { instructionPriority:'other', instructionCode:'safety' }).blocked).toBe(true);
+    expect(check('C400', { instructionAt, instructionEnd:'2030-03-10T12:30' }).blocked).toBe(true);
+    expect(check('C400', { instructionAt, instructionEnd:'2030-03-09T12:30' }).blocked).toBe(false);
+    for (const instructionCount of ['0','5.0','1e1','10000']) expect(check('C143',{instructionCount}).blocked).toBe(true);
+    expect(check('C143', { instructionCount:'9999' }).data.instructionCount).toBe(9999);
+    expect(check('C222', { instructionCount:'2' }).data).not.toHaveProperty('instructionCount');
+  });
+
+  it('requires release evidence and scopes timing, privacy and ledger checks separately', () => {
+    const release = {release:true};
+    const scheduledFor = '2027-02-20T14:00';
+    expect(ownerDecision('C025', confirmed, release).blocked).toBe(true);
+    expect(ownerDecision('C025', { ...confirmed, scheduledFor }, release).blocked).toBe(false);
+    expect(ownerDecision('C072', { ...confirmed, confirmedPrivate:false }, release).blocked).toBe(true);
+    expect(ownerDecision('C164', confirmed, release).blocked).toBe(true);
+    expect(ownerDecision('C164', { ...confirmed, checkPeriodConfirmed:true }, release).blocked).toBe(false);
+    expect(ownerDecision('C368', { ...confirmed, scheduledFor, scheduledEnd:'2027-02-20T14:01' }, release).blocked).toBe(false);
+    expect(ownerDecision('C368', { ...confirmed, scheduledFor, scheduledEnd:'2027-02-21T14:01' }, release).blocked).toBe(true);
+    expect(ownerDecision('C052', { ...confirmed, scheduledFor }, release).data).toEqual({
+      confirmedRelease:true, evidenceRef:confirmed.evidenceRef,
+    });
+    expect(ownerDecision('C281', confirmed).active).toBe(false);
+    expect(check('C007', { approvedStart:'18:45', approvedEnd:'18:44' }).blocked).toBe(true);
+    expect(check('C007', { approvedStart:'18:45', approvedEnd:'18:46' }).blocked).toBe(false);
+    expect(check('C012', { serviceCode:'CON/01' }).blocked).toBe(true);
+    expect(check('C012', { serviceCode:'CON-01' }).blocked).toBe(false);
+  });
+
+  it('requires exact approved amp and meal counts and respects the release threshold', () => {
+    const instructionAt = '2030-10-02T15:30';
+    for (const instructionCount of ['','0','1.2','10000']) {
+      expect(check('C118', { instructionAt, instructionCount }).blocked).toBe(true);
+      expect(check('C341', { minimumGroup:'5', instructionCount }).blocked).toBe(true);
+    }
+    expect(check('C118', { instructionAt, instructionCount:'1' }).blocked).toBe(false);
+    expect(check('C118', { instructionAt, instructionCount:'9999' }).data.instructionCount).toBe(9999);
+    expect(check('C341', { minimumGroup:'6', instructionCount:'5' }).blocked).toBe(true);
+    expect(check('C341', { minimumGroup:'5', instructionCount:'5' }).blocked).toBe(false);
+    expect(check('C341', { minimumGroup:'9999', instructionCount:'9999' }).blocked).toBe(false);
+    expect(check('C341', { minimumGroup:'5', instructionCount:'11', confirmedPrivate:false }).blocked).toBe(true);
+    expect(check('C416', { minimumGroup:'1000000' }).blocked).toBe(false);
   });
 
   it('blocks missing evidence, malformed references and non-integer revision identifiers', () => {

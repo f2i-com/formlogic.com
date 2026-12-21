@@ -308,6 +308,20 @@ class AdminActingAsMembersTest extends TestCase
         $this->assertSame(400, $grant->getStatusCode());
     }
 
+    public function testOnlyTheOwnerCanDeleteAnUnusedRoleWithGlobalResponseAccess(): void
+    {
+        $role = $this->makeRole('Global reviewer', [AppPermissions::VIEW_ALL_RESPONSES]);
+        $path = "/apps/{$this->appId}/roles/$role";
+        $refused = $this->acting($this->managerId, 'DELETE', $path);
+        $this->assertSame(400, $refused->getStatusCode());
+        $this->assertStringContainsString('Only the app owner', $this->json($refused)['message'] ?? '');
+        $this->assertTrue(self::$appUsers->roleBelongsToApp($role, $this->appId));
+
+        $this->assertSame(200, $this->acting($this->ownerId, 'DELETE', $path)->getStatusCode());
+        $this->assertFalse(self::$appUsers->roleBelongsToApp($role, $this->appId));
+        $this->assertSame(200, $this->acting($this->managerId, 'DELETE', "/apps/{$this->appId}/roles/{$this->memberRoleId}")->getStatusCode());
+    }
+
     public function testWithoutActingAnAdminIsNoMemberOfTheApp(): void
     {
         // The admin's own id on the acting route: the same controllers, run as the admin's account.

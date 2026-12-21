@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormLogic\Services\Workspace;
 
-/** Owner-only review, inside the host transaction. A receipt never executes a guest mutation. */
+/** Scoped review, inside the host transaction. A receipt never executes a guest mutation. */
 trait RequestInbox
 {
     use HallSessionReview;
@@ -13,7 +13,7 @@ trait RequestInbox
             'destination_id'=>$p['destination']['app']],$p['reference'],'request.'.$p['recipe']);
     }
 
-    private function requestProjection(array $p,string $op,?string $reason=null,?string &$receipt=null): array
+    private function requestProjection(array $p,string $op,?string $reason=null,?string &$receipt=null,?array $approval=null): array
     {
         $id=$p['recipe'];
         $plan=RequestCatalogue::plan($id);
@@ -40,6 +40,34 @@ trait RequestInbox
             'codes'=>['priority_code'=>['low','normal','high','urgent']],
             'approved_codes'=>['exception_code'=>['missing','damaged_in_transit','short_shipped','wrong_variant_sensor'],
                 'fault_code'=>['damaged']],'unit'=>'panel','hostBindings'=>new RequestBindings()];
+        $c['grants']=array_merge($c['grants'],self::extraScopes($id));
+        if ($plan['reader']==='SourcingInbox') return (new SourcingInbox($this->native))->project($p,$c,$op,$read,$receipt);
+        if ($plan['reader']==='ReleaseInbox') return (new ReleaseInbox($this->native))->project($p,$c,$op,$read);
+        if ($plan['reader']==='MediaInbox') return (new MediaInbox($this->native))->project($p,$c,$op,$read,$receipt);
+        if ($plan['reader']==='RosterInbox') return (new RosterInbox($this->native))->project($p,$c,$op,$read);
+        if ($plan['reader']==='FinanceInbox') {
+            $c['originator']=$p['actor'];
+            $c['finance_reviewer']=$p['reviewerId'];
+            if ($op==='review') {
+                PolicyFailure::check($approval!==null && $approval['by']===$p['reviewerId'],'finance_approval_required',409);
+                $c['actor']=$approval['by'];
+                $c['manual_finance_approval']=true;
+                $c['approval']=$approval;
+            }
+            return (new FinanceInbox($this->native))->project($p,$c,$op);
+        }
+        if (in_array($plan['reader'],['AssetInbox','ServiceInbox','SupplementalInbox'],true)) {
+            $owner=function(string $app,string $actor): bool {
+                $row=$this->app($app,$actor);
+                return $row['owner_id']===$actor && in_array($row['status'],['draft','published'],true);
+            };
+            $reader=match($plan['reader']) {
+                'AssetInbox'=>new AssetInbox($this->native,$owner),
+                'ServiceInbox'=>new ServiceInbox($this->native,$owner),
+                'SupplementalInbox'=>new SupplementalInbox($this->native,$owner),
+            };
+            return $reader->project($p,$c,$op,$read);
+        }
         if (isset(PrivateSupportInbox::PLANS[$id])) $c=PrivateSupportInbox::context($p,$c);
         if ($plan['reader']==='MembershipInbox') return MembershipInbox::project($this->native,$p,$c,$op,$read);
         if ($plan['reader']==='VacancyInbox') return (new VacancyInbox($this->native))->project($p,$c,$op,$read);
@@ -115,12 +143,20 @@ trait RequestInbox
     private function requestInbox(string $app,string $actor,string $op,array $link,array $p,array $in): array
     {
         $booking=in_array($op,['prepare_hall','book_hall','recover_hall','prepare_av','book_av','recover_av'],true);
-        PolicyFailure::check($actor===$link['approved_by'] && ($booking || in_array($op,['inspect','propose','acknowledge','decline'],true)));
         $sending=$app===$link['source_id'];
+        $owner=$actor===$link['approved_by'];
+        $independent=isset($p['reviewerId']);
+        $finance=FinanceInbox::supports($p['recipe']);
+        $reviewer=$independent && $actor===$p['reviewerId'];
+        PolicyFailure::check(($owner || ($reviewer && !$sending)) && ($booking || in_array($op,['inspect','propose','acknowledge','decline'],true)));
+        if ($independent) {
+            PolicyFailure::check(!$booking && ($op==='inspect' || ($op==='propose' ? $owner && $sending : $reviewer && !$sending)));
+        }
         $grant=match($op) {
-            'propose'=>'propose','acknowledge'=>'accept','decline'=>'reject',default=>$sending?'propose':'review',
+            'propose'=>'propose','acknowledge'=>'accept','decline'=>'reject',default=>($sending || ($independent && $owner))?'propose':'review',
         };
         $this->authorise($link,$actor,$grant);
+        foreach (self::extraScopes($p['recipe']) as $scope) $this->authorise($link,$actor,$scope);
         if (HandoffInbox::supports($p['recipe'])) {
             $this->authorise($link,$actor,'private');
             $this->authorise($link,$actor,'handoff');
@@ -141,7 +177,12 @@ trait RequestInbox
             && (int)$e['resource_version']===$rec['version'] && $e['payload_json']===$payload;
         PolicyFailure::check(!$e || $current || ($e['status']==='held' && $e['link_id']===$link['id']),'stale_record',409);
         $state=$current?$e['status']:'unsent';
+        if ($independent && $current) {
+            PolicyFailure::check($e['actor']===$p['actor'] && ($state==='review' ? $e['approver']===null : $e['approver']===$p['reviewerId']),
+                'decision_changed',409);
+        }
         $commands=MiningContract::flags()['events'] && $link['status']==='commands';
+        $mayRespond=!$sending && $state==='review' && (!$independent || $reviewer);
         $token=self::reviewToken($id,$p['revision'],$payload);
         $av=isset($p['avSessions']);
         $hall=($av || isset($p['hallSessions'])) && $state==='reviewed';
@@ -157,17 +198,43 @@ trait RequestInbox
             PolicyFailure::check(($in['confirm']??null)===($sending?$link['digest']:$token),'stale_preview',409);
             PolicyFailure::check($sending || $current,'stale_record',409);
         }
+        if ($independent && $reason!==null) {
+            PolicyFailure::check(in_array($reason,['duplicate','stale','incorrect_mapping','ineligible','declined'],true),'reason_required',422);
+        }
+        if ($independent && $op==='acknowledge') {
+            PolicyFailure::check(($in['manualApproval']??null)===true,$finance?'finance_approval_required':'manual_approval_required',409);
+            PolicyFailure::check(in_array($state,['review','reviewed'],true),'already_reviewed',409);
+        }
         $facts=[];
         // Once accepted, a hall booking may occupy the original space. Only the receiver
         // can verify the native receipt. A fresh projection is mandatory before writing.
         if (!$hall && ($sending || $current)) {
-            $facts=$this->requestProjection($p,$grant,$reason);
+            if ($reviewer) {
+                // Recheck the sender's live mandate as well as the member's before reading a proposal.
+                foreach (array_merge(['propose'],self::extraScopes($p['recipe'])) as $scope) {
+                    $this->authorise($link,$p['actor'],$scope);
+                }
+            }
+            $facts=$this->requestProjection($p,$finance?'propose':$grant,$reason);
             PolicyFailure::check(hash('sha256',MiningContract::canonical($facts))===$p['evidence'],'stale_preview',409);
+            if ($finance && $reviewer && ($op==='acknowledge' || ($op==='inspect' && $state==='reviewed'))) {
+                // No approval data comes from the guest or from a client-provided identity.
+                $receipt=null;
+                $facts=$this->requestProjection($p,'review',null,$receipt,['digest'=>$facts['digest'],'by'=>$actor]);
+            }
         }
         if ($op==='inspect') {
-            $stateData=['requestStatus'=>$state,'sending'=>$sending,'canRespond'=>$commands && !$sending && $state==='review',
+            $stateData=['requestStatus'=>$state,'sending'=>$sending,'canRespond'=>$commands && $mayRespond,
                 'references'=>$facts?[$facts]:[],'sourceRevision'=>$rec['version'],'zone'=>$p['zone'],'localPriority'=>$p['priority']??null,
-                'decisionToken'=>!$sending && $state==='review'?$token:null,'reason'=>$current?$e['failure_code']:null];
+                'decisionToken'=>$mayRespond?$token:null,'reason'=>$current?$e['failure_code']:null];
+            if ($independent) {
+                $member=$this->reviewerRows($link['source_id'],$link['destination_id'],$p['actor'],$p['reviewerId']);
+                $stateData+=['requiresReviewer'=>true,'reviewerLabel'=>self::reviewerLabel($member[0])];
+                if ($owner || $current) {
+                    $stateData['evidenceRef']=$p['evidenceRef'];
+                    if ($finance) $stateData['financePeriod']=$p['financePeriod'];
+                }
+            }
             if (!$sending && isset(ServiceReminder::PLANS[$p['recipe']]) && $state==='reviewed') {
                 $stateData['serviceDue']=ServiceReminder::due($p,$facts);
             }
@@ -181,8 +248,8 @@ trait RequestInbox
             $audit=$this->sql('SELECT action,occurred_at,actor,trace_id FROM workspace_audit WHERE link_id=? AND revision=? ORDER BY occurred_at DESC LIMIT 20',
                 [$link['id'],$p['revision']])->fetchAll(\PDO::FETCH_ASSOC);
             return ['state'=>$stateData,'rows'=>[],'next'=>null,'events'=>[],'audit'=>$audit,'asOf'=>time(),
-                'expiresAt'=>$p['expiresAt'],'map'=>$map,'site'=>$p['source']['site'],'owner'=>true,
-                'canPropose'=>$commands && $sending && $state==='unsent','digest'=>$link['digest']];
+                'expiresAt'=>$p['expiresAt'],'map'=>$map,'site'=>$p['source']['site'],'owner'=>$owner,
+                'canPropose'=>$owner && $commands && $sending && $state==='unsent','digest'=>$owner?$link['digest']:null];
         }
         if ($sending) {
             if ($current) return ['status'=>$state];

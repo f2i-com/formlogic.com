@@ -171,7 +171,7 @@ class AppUserController
         }
 
         try {
-            $this->appUserService->deleteRole($args['roleId']);
+            $this->appUserService->deleteRole($args['roleId'], $userId);
             $this->audit($request, 'role.delete', 'role', $args['roleId'], ['appId' => $appId]);
             return $this->jsonResponse($response, ['success' => true, 'message' => 'Role deleted']);
         } catch (\RuntimeException $e) {

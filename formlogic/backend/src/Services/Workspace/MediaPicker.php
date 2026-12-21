@@ -10,6 +10,14 @@ trait MediaPicker
 {
     // Root key, local display code, related key (when required), receiver key and display code.
     private const PICKERS=[
+        'C214'=>['r.id','r.recital_code','p.id','id','production_code'],
+        'C241'=>['s.id',"s.show_code||' / '||b.broadcast_date||' '||b.start_time",'b.id','id','show_code'],
+        'C252'=>['t.id','t.ticket_code',null,'id','sku'],
+        'C255'=>['g.id',"e.episode_code||' / '||g.sort_order||' / '||e.record_date",null,'id','room_code'],
+        'C262'=>['d.id',"d.manifest_code||' / '||m.mix_code",'m.id','e.id','e.episode_code'],
+        'C419'=>['a.id','a.appearance_code',null,'id','production_code'],
+        'C424'=>['e.id','e.edit_code',null,'id','project_code'],
+        'C429'=>['h.id','h.chapter_code','d.id','id','pair_code'],
         'C243'=>['a.id','a.allocation_code',null,'s.id','s.service_code'],
         'C244'=>['s.id','s.show_code',null,'id','production_code'],
         'C247'=>['b.id',"b.booking_code||' / '||p.prop_code",'a.id','CAST(id AS TEXT)','code'],

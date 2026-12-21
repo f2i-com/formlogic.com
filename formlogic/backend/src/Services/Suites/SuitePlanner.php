@@ -169,6 +169,9 @@ final class SuitePlanner
 
     public static function accessSnapshot(): string
     {
-        return SuiteStore::digest([MiningContract::flags(),MiningContract::epoch(),SuiteFlags::delivery(),SuiteFlags::reviewInbox(),SuiteFlags::extraLookups(),SuiteFlags::privateLookups(),SuitePackage::DIGEST,SuiteRoutes::releaseDigest()]);
+        $snapshot=[MiningContract::flags(),MiningContract::epoch(),SuiteFlags::delivery(),SuiteFlags::reviewInbox(),SuiteFlags::extraLookups(),SuiteFlags::privateLookups()];
+        $reviews=[SuiteFlags::financeReview(),SuiteFlags::assetReview(),SuiteFlags::releaseReview(),SuiteFlags::supplementalReview(),SuiteFlags::sourcingReview(),SuiteFlags::mediaReview(),SuiteFlags::serviceReview(),SuiteFlags::rosterReview()];
+        if (in_array(true,$reviews,true)) $snapshot[]=$reviews;
+        return SuiteStore::digest([...$snapshot,SuitePackage::DIGEST,SuiteRoutes::releaseDigest()]);
     }
 }

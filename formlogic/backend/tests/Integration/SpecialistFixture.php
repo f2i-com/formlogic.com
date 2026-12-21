@@ -56,13 +56,14 @@ trait SpecialistFixture
         self::assertSame($expected['slug'],$slug);
         self::assertSame($expected['staged_archive_sha256'],hash_file('sha256',"$src/".$meta['softnArchive']));
         self::assertSame($expected['version'],$meta['version']);
-        // FL-052's patch changes presentation only. Test the actual released
+        // FL-052 and FL-195 have UI patches. Test the actual released
         // package after validating the original archive and pinning the new one.
-        if ($number==='052' && \FormLogic\Tests\Suites\SuiteConsentFixture::requested()) {
-            $src=getenv('FORMLOGIC_TEST_CATALOGUE')."/FL-052/pack";
+        if (in_array($number,['052','195'],true) && \FormLogic\Tests\Suites\SuiteConsentFixture::requested()) {
+            $src=getenv('FORMLOGIC_TEST_CATALOGUE')."/FL-$number/pack";
             $meta=json_decode(file_get_contents("$src/pack.json"),true,32,JSON_THROW_ON_ERROR);
             self::assertSame($slug,$meta['slug']);
             self::assertSame('1.0.1',$meta['version']);
+            if ($number==='195') self::assertSame('115114ef427c6881c796397d8f73c4c919be3ba623bb3805b2341b8811244594',$meta['softnArchiveSha256']);
             self::assertSame($meta['softnArchiveSha256'],hash_file('sha256',"$src/".$meta['softnArchive']));
         }
         $dest="$this->tmp/packs-$number/$slug";

@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { config, dispatch, inspection, overview, reply } from '../../../scripts/workspace-ui/fixtures';
-import WorkspaceConnections from './WorkspaceConnections';
+import WorkspaceConnections, { Wizard } from './WorkspaceConnections';
 import { reconciliation, reportCsv, tonnes } from './workspaceModel';
 
 const workspace = vi.hoisted(() => vi.fn());
@@ -72,6 +72,37 @@ describe('workspace connection decisions', () => {
     await act(async () => root.unmount());
     container.remove();
     vi.resetAllMocks();
+  });
+
+  it('starts only standalone recipes in the app while keeping suite links and bound approvals available', async () => {
+    const data = overview();
+    const desk = { ...data.recipes.stockpile, desk:true, ownerOnly:true };
+    const lookup = { ...data.recipes.stockpile, factoryLookup:true, lookup:true };
+    data.recipes = {
+      C029:{ ...desk, title:'Cost review', requiresReviewer:true, finance:true },
+      C306:{ ...desk, title:'Asset review' }, C303:{ ...desk, title:'Courier review' },
+      C224:{ ...desk, title:'Duty request' }, C315:{ ...lookup, title:'Drawing comparison' },
+      X002:{ ...desk, title:'Private pickup' },
+      C117:{ ...desk, title:'Serving request' }, C136:{ ...lookup, title:'Original lookup' },
+      C137:{ ...lookup, title:'Second lookup' }, ...data.recipes,
+    };
+    data.links = [{ ...config, recipe:'C029' }];
+    workspace.mockResolvedValueOnce({ data });
+    await mount();
+    await click('Manage connections');
+    expect([...select('Workflow').options].map(option => option.value)).toEqual(['C117','C136','C137','stockpile']);
+    expect(button('Set up Cost review')).toBeUndefined();
+    expect(button('Set up Asset review')).toBeUndefined();
+    expect(button('Set up Serving request')).toBeTruthy();
+    expect(button('Cost review')).toBeTruthy();
+    expect(container.textContent).toContain('Review this connection from its installed business suite.');
+    const bound = { ...data, instances:data.instances.map(instance => ({ ...instance, business:'business-a' })) };
+    const html = renderToStaticMarkup(<MemoryRouter><Wizard app="quarry" overview={bound} onDone={() => {}}
+      binding={{ recipe:'C029', routeId:'C029', reviewOnly:true, installationId:'installed', revision:1,
+        businessId:'business-a', destinationId:'stock' }}/></MemoryRouter>);
+    expect(html).toContain('Cost review');
+    expect(html).toContain('Preview mapping');
+    expect(html).not.toContain('Serving request');
   });
 
   it('keeps earlier links visible while paging through a large installation', async () => {

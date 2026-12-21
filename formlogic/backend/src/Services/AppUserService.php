@@ -178,7 +178,7 @@ class AppUserService
         return true;
     }
 
-    public function deleteRole(string $roleId): bool
+    public function deleteRole(string $roleId, ?string $actorUserId = null): bool
     {
         $role = $this->getRole($roleId);
         if (!$role) {
@@ -186,6 +186,12 @@ class AppUserService
         }
         if ($role['isSystem']) {
             throw new \RuntimeException('Cannot delete system role');
+        }
+
+        // Internal rollback of newly created blueprint roles has no actor. HTTP
+        // callers must supply the authenticated actor, even for an unused role.
+        if ($actorUserId !== null && !$this->isAppOwner($role['appId'], $actorUserId) && $this->roleGrantsAppLevel($roleId)) {
+            throw new \RuntimeException('Only the app owner can remove app-level permissions');
         }
 
         // Check if any users are assigned to this role
@@ -228,20 +234,32 @@ class AppUserService
         return $permissions;
     }
 
-    /**
-     * Does this role grant any app-level permission (MANAGE_APP / MANAGE_USERS /
-     * MANAGE_ROLES / VIEW_ANALYTICS / EXECUTE_FLOWS / connector.*)? Used to enforce
-     * a privilege ceiling so a delegated MANAGE_USERS holder cannot assign an app-admin
-     * or desktop-connector role and escalate.
-     */
+    // A null form scope covers every form, including forms added in future.
+    // Keep these permissions delegable when restricted to a particular form.
+    private const OWNER_MANAGED_WHEN_GLOBAL = [
+        AppPermissions::VIEW_ALL_RESPONSES,
+        AppPermissions::EDIT_RESPONSES,
+    ];
+
+    /** @return array{string,list<string>} SQL predicate and its bound parameters. */
+    private static function ownerManagedGrants(): array
+    {
+        $app = implode(',', array_fill(0, count(AppPermissions::APP_LEVEL), '?'));
+        $global = implode(',', array_fill(0, count(self::OWNER_MANAGED_WHEN_GLOBAL), '?'));
+        return [
+            "(permission IN ($app) OR (form_id IS NULL AND permission IN ($global)))",
+            array_merge(AppPermissions::APP_LEVEL, self::OWNER_MANAGED_WHEN_GLOBAL),
+        ];
+    }
+
+    /** Only an owner may delegate a role carrying app-wide authority or connector access. */
     private function roleGrantsAppLevel(string $roleId): bool
     {
+        [$predicate, $params] = self::ownerManagedGrants();
         $stmt = $this->mysql->prepare(
-            "SELECT 1 FROM app_role_permissions WHERE role_id = ? AND (permission IN ("
-            . implode(',', array_fill(0, count(AppPermissions::APP_LEVEL), '?'))
-            . ") OR permission LIKE 'connector.%') LIMIT 1"
+            "SELECT 1 FROM app_role_permissions WHERE role_id = ? AND ($predicate OR permission LIKE 'connector.%') LIMIT 1"
         );
-        $stmt->execute(array_merge([$roleId], AppPermissions::APP_LEVEL));
+        $stmt->execute([$roleId, ...$params]);
         return $stmt->fetchColumn() !== false;
     }
 
@@ -434,9 +452,9 @@ class AppUserService
         // would be stored ($rows), not on the request: a grant sent with a formId the save skips
         // ("" for one) is a grant dropped, however unchanged the request made it look.
         if (!$actorIsOwner) {
-            $appLevelPlaceholders = implode(',', array_fill(0, count(AppPermissions::APP_LEVEL), '?'));
-            $cur = $this->mysql->prepare("SELECT permission, form_id FROM app_role_permissions WHERE role_id = ? AND permission IN ($appLevelPlaceholders)");
-            $cur->execute(array_merge([$roleId], AppPermissions::APP_LEVEL));
+            [$predicate, $params] = self::ownerManagedGrants();
+            $cur = $this->mysql->prepare("SELECT permission, form_id FROM app_role_permissions WHERE role_id = ? AND $predicate");
+            $cur->execute([$roleId, ...$params]);
             $currentAppLevel = [];
             foreach ($cur->fetchAll() as $row) {
                 // A grant left on a form since taken out of the app cannot be stored again by
@@ -445,13 +463,19 @@ class AppUserService
                     $currentAppLevel[$row['permission'] . '|' . ($row['form_id'] ?? '')] = true;
                 }
             }
-            $storedAppLevel = array_filter($rows, static fn (array $r): bool => in_array($r['permission'], AppPermissions::APP_LEVEL, true));
+            $storedAppLevel = array_filter($rows, static fn (array $r): bool =>
+                in_array($r['permission'], AppPermissions::APP_LEVEL, true)
+                || ($r['formId'] === null && in_array($r['permission'], self::OWNER_MANAGED_WHEN_GLOBAL, true))
+            );
             if (array_diff_key($storedAppLevel, $currentAppLevel) !== []) {
                 throw new \RuntimeException('Only the app owner can grant app-level permissions');
             }
             if (array_diff_key($currentAppLevel, $storedAppLevel) !== []) {
                 throw new \RuntimeException('Only the app owner can remove app-level permissions');
             }
+            // A delegated save never rewrites owner-managed grants, even if an
+            // owner changes them after the comparison above.
+            $rows = array_diff_key($rows, $storedAppLevel);
         }
 
         $inTransaction = $this->mysql->inTransaction();
@@ -463,8 +487,11 @@ class AppUserService
             // setConnectorGrants() and must survive a role-editor save (the editor doesn't carry
             // them, so a blanket delete-all here would silently wipe them).
             if ($replace) {
-                $stmt = $this->mysql->prepare("DELETE FROM app_role_permissions WHERE role_id = :role_id AND permission NOT LIKE 'connector.%'");
-                $stmt->execute(['role_id' => $roleId]);
+                $delete = "DELETE FROM app_role_permissions WHERE role_id = ? AND permission NOT LIKE 'connector.%'";
+                if (!$actorIsOwner) {
+                    $delete .= " AND NOT $predicate";
+                }
+                $this->mysql->prepare($delete)->execute($actorIsOwner ? [$roleId] : [$roleId, ...$params]);
             }
 
             // Insert new permissions
@@ -473,7 +500,6 @@ class AppUserService
                 VALUES (:id, :role_id, :form_id, :permission)
             ");
 
-            // (A non-owner's app-level grants were checked above to equal the role's own.)
             foreach ($rows as $row) {
                 $stmt->execute([
                     'id' => $this->generateUuid(),
@@ -1041,6 +1067,13 @@ class AppUserService
 
         $this->mysql->beginTransaction();
         try {
+            // A delegated invitation can outlive the original, form-scoped
+            // role. Recheck its current scope before granting membership.
+            if (!$this->isAppOwner($invitation['app_id'], (string) $invitation['invited_by'])
+                && $this->roleGrantsAppLevel($invitation['role_id'])) {
+                throw new \RuntimeException('Only the app owner can invite users to roles with app-level permissions');
+            }
+
             // Atomically mark invitation as accepted (prevents race condition with concurrent accepts)
             $stmt = $this->mysql->prepare("UPDATE app_invitations SET status = 'accepted' WHERE id = :id AND status = 'pending'");
             $stmt->execute(['id' => $invitation['id']]);

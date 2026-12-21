@@ -37,12 +37,13 @@ describe('published suite previews', () => {
       'C236', 'C237', 'C303', 'C315', 'C345', 'C358', 'C363', 'C405', 'C409', 'X002',
     ]);
     const requireOwner = Object.keys(catalogue.routes).filter(id => ownerDecision(id, emptyDecision).active);
-    expect(requireOwner).toHaveLength(104);
+    expect(requireOwner).toHaveLength(195);
     for (const id of requireOwner) {
       expect(ownerDecision(id, emptyDecision).blocked).toBe(true);
       trials.add(id);
     }
-    expect(requireOwner).not.toContain('C252');
+    expect(ownerDecision('C252', emptyDecision, { media:true }).blocked).toBe(true);
+    expect(ownerDecision('C252', emptyDecision).active).toBe(false);
     const slugs = new Set<string>(workspaceManifests.map(([slug]) => slug));
     for (const route of Object.values(catalogue.routes)) {
       if (!route.workflow && !trials.has(route.id)) continue;
