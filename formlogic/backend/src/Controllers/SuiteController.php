@@ -15,6 +15,24 @@ final class SuiteController
     public function __construct(private SuiteStore $store, private SuitePlanner $planner, private SuiteJobs $jobs,
         private SuiteHome $home, private SuiteRoutes $routes) {}
 
+    /** Web navigation needs the installed app slug. A catalogue slug may identify a different copy. */
+    private function businessHome(string $owner,string $id): array
+    {
+        $data=$this->home->show($owner,$id);
+        $ids=array_column($data['apps'],'appId');
+        if (!$ids) return $data;
+        $marks=implode(',',array_fill(0,count($ids),'?'));
+        $launch=array_column($this->store->rows(
+            "SELECT a.id,a.slug FROM apps a JOIN workspace_instances i ON i.app_id=a.id
+             WHERE a.owner_id=? AND i.enrolled_by=a.owner_id AND a.status<>'archived'
+               AND i.business_id=? AND i.site=? AND a.id IN ($marks)",
+            [$owner,$data['businessId'],$data['siteId'],...$ids]),'slug','id');
+        foreach ($data['apps'] as $index=>$app) {
+            if (isset($launch[$app['appId']])) $data['apps'][$index]['launchSlug']=$launch[$app['appId']];
+        }
+        return $data;
+    }
+
     public function handle(Request $request, Response $response, string $op, array $args): Response
     {
         $response = $response->withHeader('Cache-Control','private, no-store');
@@ -36,7 +54,7 @@ final class SuiteController
                 'install' => $this->jobs->enqueue($owner,$id,$input['digest'],$request->getHeaderLine('Idempotency-Key')),
                 'status' => $this->jobs->status($owner,$id),
                 'retry','cancel' => $this->jobs->change($owner,$id,$op),
-                'home' => $this->home->show($owner,$id),
+                'home' => $this->businessHome($owner,$id),
                 'review' => $this->store->exclusive($owner,fn()=>$this->routes->review($id,$owner,$input)),
                 default => throw new SuiteFailure('not_found',404),
             };

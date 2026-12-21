@@ -28,7 +28,7 @@ final class SuiteSetupController
             PolicyFailure::check(is_array($body) && is_string($body['operation']??null) && is_string($body['route']??null)
                 && preg_match('/^[a-zA-Z0-9_-]{1,36}$/D',$suite)===1 && strlen(json_encode($body,JSON_THROW_ON_ERROR))<=49152,
                 'invalid_input',422);
-            $revoking=$body['operation']==='revoke';
+            $revoking=in_array($body['operation'],['revoke','history'],true);
             PolicyFailure::check($revoking || (SuiteFlags::install() && SuiteFlags::delivery()
                 && Environment::get('SUITES_OWNER_SETUP')==='1'),'adapter_unavailable',409);
             $this->store->actor($actor,!$revoking);

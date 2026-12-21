@@ -88,6 +88,11 @@ final class SuiteStore
         SuiteFailure::check(self::reviewedRelease($this->db),'release_not_reviewed',409);
     }
 
+    public function isReviewed(): bool
+    {
+        return self::reviewedRelease($this->db);
+    }
+
     public static function reviewedRelease(PDO $db, bool $lock=false): bool
     {
         $release = SuiteCatalogue::release();

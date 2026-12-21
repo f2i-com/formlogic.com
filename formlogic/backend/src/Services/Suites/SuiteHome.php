@@ -44,25 +44,52 @@ final class SuiteHome
         $suite = $s->suite($owner,$id);
         $selection = SuiteStore::decode($suite['selection_json']);
         $pick = SuiteCatalogue::select($selection['selections'],$selection['exclude'],true);
-        $refs = $s->rows("SELECT r.*,a.name FROM suite_app_refs r
+        $refs = $s->rows("SELECT r.*,a.name,p.pack_version installed_version FROM suite_app_refs r
             JOIN workspace_instances i ON i.app_id=r.app_id AND i.installation_id=r.installation_id
             JOIN apps a ON a.id=i.app_id AND a.owner_id=i.enrolled_by AND a.status<>'archived'
             JOIN pack_installations p ON p.id=i.installation_id AND p.user_id=a.owner_id AND JSON_CONTAINS(p.app_ids,JSON_QUOTE(a.id))
             WHERE r.suite_id=? AND i.business_id=? AND i.site=? AND i.enrolled_by=?",
             [$id,$suite['business_id'],$suite['site'],$owner]);
-        $apps = $bindings = [];
+        $apps = $bindings = $verified = [];
+        $pins = SuitePackage::pins();
+        $reviewed = $suite['release_id']===SuiteCatalogue::DIGEST && $s->isReviewed();
+        $allowed = SuiteRollout::allowsInstallation($suite);
         foreach ($refs as $r) {
             $key = $r['logical_id'];
             if (!isset($pick['apps'][$key]) || !$this->users->hasPermission($r['app_id'],$owner,AppPermissions::VIEW_ALL_RESPONSES)) continue;
             $bindings[$key] = $r['app_id'];
-            $apps[$key] = ['name'=>$r['name'],'appId'=>$r['app_id'],'version'=>$r['version'],
+            $pin = $pins[$pick['apps'][$key]['slug']] ?? null;
+            $verified[$key] = false;
+            try {
+                $project=$this->native->get($r['app_id']);
+                $verified[$key]=$pin && $project && $r['installed_version']===$r['version']
+                    && $pin['version']===$r['version'] && $this->native->databaseAppId($r['app_id'])===$r['app_id']
+                    && hash_equals($pin['project'],SuitePackage::projectDigest($project));
+            } catch (\Throwable) {
+                // Keep the app shortcut for recovery, withhold the data.
+            }
+            $apps[$key] = ['name'=>$r['name'],'appId'=>$r['app_id'],'version'=>$r['installed_version'],
                 'action'=>$r['created_here'] ? 'create' : 'reuse'] + $pick['apps'][$key];
         }
         // The selected start decides which app leads, even when an alternative is installed alone.
         if (isset($apps[$pick['home']])) $apps = [$pick['home']=>$apps[$pick['home']]] + $apps;
         $health = array_column($this->routes->routes($id,$owner),null,'id');
         $connections = [];
-        $full = $suite['state']==='active' && $suite['release_id']===SuiteCatalogue::DIGEST &&
+        $withdraw = [];
+        if (SuiteBlueprint::all() && strlen((string)\FormLogic\Support\Environment::nonEmpty('SUITES_HANDOFF_KEY'))>=32) {
+            try {
+                foreach ($s->rows("SELECT DISTINCT route_id,source_id,destination_id FROM suite_setup_requests
+                    WHERE owner_id=? AND suite_id=? AND release_key IS NOT NULL AND state<>'revoked'",[$owner,$id]) as $record) {
+                    $withdraw[$record['route_id']][$record['source_id']][$record['destination_id']]=true;
+                }
+            } catch (\PDOException $error) {
+                // Discovery is possible before the two additive setup migrations.
+                if ($error->getCode()!=='42S02') throw $error;
+            }
+        }
+        $repair=!$reviewed || count($apps)!==count($pick['apps']) || in_array(false,$verified,true)
+            || count($health)!==count($pick['routes']);
+        $full = !$repair && $allowed && $suite['state']==='active' && $suite['release_id']===SuiteCatalogue::DIGEST &&
             count($apps)===count($pick['apps']) && count($health)===count($pick['routes']) && (bool)$health;
         $pending = $failed = null;
         $recent = [];
@@ -73,6 +100,17 @@ final class SuiteHome
             } elseif ($suite['state']!=='active') {
                 $r = ['state'=>$suite['state'],'reason'=>'suite_not_active'];
             }
+            $src=$design['source'];
+            $dst=$design['destination'];
+            $pair=['source'=>$apps[$src]['version']??null,'destination'=>$apps[$dst]['version']??null];
+            $valid=!empty($verified[$src]) && !empty($verified[$dst]);
+            if (!$valid && isset($apps[$src],$apps[$dst]) && $suite['state']==='active') {
+                $r=['state'=>'blocked','reason'=>'instance_changed','enabled'=>false,'ready'=>false,
+                    'setupEnabled'=>false,'candidates'=>[]]+$r;
+            }
+            $r['withdrawEnabled']=isset($bindings[$src],$bindings[$dst],$withdraw[$rid][$bindings[$src]][$bindings[$dst]]);
+            if (in_array($r['reason'] ?? null,['adapter_revision_changed','instance_changed','suite_scope_changed'],true)) $repair=true;
+            $r=SuiteReadiness::describe($rid,$r+$design,$pair,$reviewed && $valid)+$r;
             if (isset($r['pending'],$r['failed'])) {
                 $pending = ($pending ?? 0) + $r['pending'];
                 $failed = ($failed ?? 0) + $r['failed'];
@@ -100,7 +138,9 @@ final class SuiteHome
             [$label,$value,$scope] = $counts[$i];
             $tiles[$i] = ['label'=>$label,'value'=>$suite['state']==='active' ? $value : 'Unavailable','scope'=>$scope];
         }
-        return ['installationId'=>$id,'businessId'=>$suite['business_id'],'businessName'=>$suite['label'],'siteId'=>$suite['site'],
+        $upcoming=$suite['state']==='active' && $reviewed ? SuiteSchedule::upcoming($this->native,$spec['id'],$apps,$verified) : [];
+        return ['upcoming'=>$upcoming,'deliveryEnabled'=>SuiteFlags::delivery(),'rolloutAllowed'=>$allowed,
+            'needsRepair'=>$repair && $suite['state']==='active','installationId'=>$id,'businessId'=>$suite['business_id'],'businessName'=>$suite['label'],'siteId'=>$suite['site'],
             'state'=>$suite['state'],'folderId'=>$suite['folder_id'],'slug'=>$suite['slug'],'name'=>$suite['name'],'instanceKey'=>$suite['instance_key'],
             'revision'=>(int)$suite['revision'],'apps'=>array_values($apps),'bindings'=>$bindings,'home'=>$pick['home'],
             'connections'=>$connections,'tiles'=>$tiles,'firstTask'=>$pick['firstTask'],'pendingReviews'=>$pending,

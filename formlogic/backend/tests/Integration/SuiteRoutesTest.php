@@ -239,6 +239,58 @@ final class SuiteRoutesTest extends TestCase
         self::assertStringContainsString('finance',$rows['C003']['limit']);
     }
 
+    public function testSalonCancellationCannotOverrideAnIndependentRental(): void
+    {
+        $this->bootInstaller(false);
+        $this->suite=$this->complete($this->planner->plan($this->user,[
+            'businessName'=>'West salon','siteId'=>'West','selections'=>['S16']]));
+        $home=fn()=>$this->home->show($this->user,$this->suite);
+        $this->appsById=$home()['bindings'];
+        self::assertCount(5,$this->appsById);
+        foreach ($this->appsById as $app) $this->api($app,'/api/bootstrap');
+        ['FL-151'=>$barber,'FL-158'=>$rental]=$this->appsById;
+        $day=gmdate('Y-m-d',time()+30*86400);
+        // Only synthetic starting data is seeded. Cancellations, releases, rebooking,
+        // authorisations and all cross-app reads use the installed runtime.
+        $this->seed($barber,"UPDATE settings SET setup_completed=1, shop_name='West'");
+        $this->seed($rental,"UPDATE settings SET setup_completed=1, studio_name='West'");
+        $this->seed($barber,"INSERT INTO barbers (id,barber_code,display_name) VALUES ('worker','W','Private')");
+        $this->seed($barber,"INSERT INTO chairs (id,chair_code,chair_name) VALUES ('chair','Ch-02','Private')");
+        $this->seed($rental,"INSERT INTO spaces (id,space_code,name,space_type,created_at,updated_at)
+            VALUES ('space','Ch-02','Private','styling_chair','T','T')");
+        $this->seed($rental,"INSERT INTO renters (id,renter_code,full_name,created_at,updated_at)
+            VALUES ('renter','R','Private','T','T')");
+        $this->seed($rental,"INSERT INTO agreements (id,agreement_code,space_id,renter_id,title,start_date,end_date,created_at,updated_at)
+            VALUES ('agreement','AG','space','renter','Private','2000-01-01','2091-01-01','T','T')");
+        $this->seed($rental,"INSERT INTO blocks (id,block_code,agreement_id,space_id,renter_id,block_date,status,created_at,updated_at)
+            VALUES ('block','B','agreement','space','renter',?,'booked','T','T')",[$day]);
+        $this->seed($barber,"INSERT INTO appointments (id,appointment_code,service_date,start_time,customer_name,service_name,barber_id,chair_id)
+            VALUES ('appointment','A',?,'11:30','Private','Cut','worker','chair')",[$day]);
+        $labels=fn()=>array_column($home()['upcoming'],'label');
+        self::assertContains('Barber appointment',$labels());
+        $this->api($barber,'/api/appointments/appointment/cancel',['version'=>1]);
+        self::assertSame(['Space reserved'],$labels());
+        $options=['zone'=>'Australia/Sydney','confirmedSite'=>true,'checkPeriodConfirmed'=>true];
+        $recipe=MiningContract::recipe('C209');
+        $preview=$this->decision(['operation'=>'preview','routeId'=>'C209','reference'=>'block','target'=>'chair',
+            'selection'=>array_intersect_key($recipe,['fields'=>1,'targetFields'=>1]),'expiresAt'=>time()+1800]+$options);
+        self::assertFalse($preview['success']);
+        self::assertSame('mapping_missing',$preview['code']);
+        self::assertSame(0,(int)$this->db->query("SELECT COUNT(*) FROM workspace_links WHERE recipe='C209'")->fetchColumn());
+        $this->api($rental,'/api/blocks/block/release',['version'=>1]);
+        self::assertSame([],$labels());
+        $ctx=$this->connect('C209','block','chair',$options);
+        $record=$this->view($barber,$ctx)['state']['references'][0];
+        self::assertSame('released',$record['availability_code']);
+        self::assertStringNotContainsString('Private',json_encode($record,JSON_THROW_ON_ERROR));
+        self::assertSame($record,$this->view($barber,$ctx)['state']['references'][0]);
+        $this->api($rental,'/api/blocks/block/reopen',['version'=>2]);
+        self::assertSame(['Space reserved'],$labels());
+        $this->denied('mapping_missing',fn()=>$this->view($barber,$ctx));
+        self::assertSame(['cancelled'],$this->native->withDatabase($barber,
+            static fn(PDO $db)=>$db->query('SELECT status FROM appointments')->fetchAll(PDO::FETCH_COLUMN),true));
+    }
+
     public function testConferenceSessionAndHallClosureUseActualGuestRecords(): void
     {
         $this->bootInstaller(false);

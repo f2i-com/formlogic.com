@@ -91,15 +91,16 @@ final class SuiteHandoff
         foreach (['suite','id','target','reviewer'] as $k) {
             PolicyFailure::check(is_string($p[$k]) && preg_match('/^[A-Za-z0-9_.-]{1,64}$/D',$p[$k])===1);
         }
-        $pair=$this->find("SELECT s.id,s.business_id,s.owner_id,s.site,s.revision,r.source_id,r.destination_id,
+        $pair=$this->find("SELECT s.id,s.business_id,s.owner_id,s.site,s.revision,s.release_id,s.selection_json,r.source_id,r.destination_id,
             r.adapter_revision,r.mapping_digest,a.version av,b.version bv,a.installation_id ai,b.installation_id bi
             FROM suite_installations s JOIN suite_route_refs r ON r.suite_id=s.id AND r.site=s.site
             JOIN suite_app_refs a ON a.suite_id=s.id AND a.app_id=r.source_id AND a.logical_id=?
             JOIN suite_app_refs b ON b.suite_id=s.id AND b.app_id=r.destination_id AND b.logical_id=?
             JOIN workspace_businesses w ON w.id=s.business_id AND w.owner_id=s.owner_id
-            WHERE s.id=? AND s.state='active' AND s.release_id=? AND r.route_id=? AND r.state='draft'
+            WHERE s.id=? AND s.state='active' AND s.release_id=? AND r.route_id=? AND r.state IN ('draft','blocked')
               AND r.link_id IS NULL AND r.source_id<>r.destination_id",
             [$d['source'],$d['destination'],$p['suite'],SuiteCatalogue::DIGEST,$id]);
+        PolicyFailure::check(\FormLogic\Services\Suites\SuiteRollout::allowsInstallation($pair),'suite_rollout_restricted');
         $owner=$pair['owner_id'];
         $lookup=$id==='C442';
         $member=in_array($op,['lookup','inspect','reviewed','rejected'],true);

@@ -26,7 +26,9 @@ final class SuiteReport
                 !$a || !$b => 'required_package_unavailable',
                 default => $cap['reason'],
             };
-            $result[$id] = [
+            $result[$id] = SuiteReadiness::describe($id,['reason'=>$reason]+$cap,
+                ['source'=>$a,'destination'=>$b],$reviewed) + [
+                'source'=>$row['source'],'destination'=>$row['destination'],'purpose'=>$row['purpose'],
                 'requestedBy'=>$row['requested_by'],'evidence'=>$d['stage'],'installedPath'=>$cap['workflow'],'limited'=>$cap['partial'],'reviewOnly'=>$cap['reviewOnly'],
                 'adapter'=>$cap['adapterRevision'],'mappingCompiled'=>(bool)($d['supported'] || $cap['supportedFields']),'subset'=>$cap['supportedFields'],'limit'=>$row['limit'],
                 'requiresReviewer'=>!empty($recipes[$cap['recipe']]['requiresReviewer']),
@@ -92,13 +94,16 @@ final class SuiteReport
                 if (!isset($rows[$id])) { ++$errors; continue; }
                 ++$rows[$id]['references'];
                 $current = $health[$id] ?? [];
+                $reason=$current['reason'] ?? ($s['state']==='active'?'no_link':'suite_not_active');
+                $rows[$id]['installationReasons'][$reason]=($rows[$id]['installationReasons'][$reason] ?? 0)+1;
                 if ($ref['state']==='paused' || ($current['state'] ?? '')==='paused') ++$rows[$id]['suspended'];
                 if (!$ref['link_id'] || !in_array($current['state'] ?? '', ['active','read'],true)) continue;
                 ++$rows[$id]['reviewed'];
                 if (!empty($current['enabled'])) ++$rows[$id]['active'];
             }
         }
-        return ['release'=>SuiteCatalogue::DIGEST,'reviewedRelease'=>$reviewed,'checkedAt'=>gmdate('c'),
+        return ['rollout'=>SuiteRollout::mode(),'pinDigest'=>SuitePackage::DIGEST,
+            'preconfigured'=>count(SuiteBlueprint::all()),'release'=>SuiteCatalogue::DIGEST,'reviewedRelease'=>$reviewed,'checkedAt'=>gmdate('c'),
             'discovery'=>SuiteFlags::discover(),'installation'=>SuiteFlags::install(),'delivery'=>SuiteFlags::delivery(),
             'verifiedPackages'=>count($versions),'healthErrors'=>$errors,'counts'=>self::totals($rows),'routes'=>$rows];
     }

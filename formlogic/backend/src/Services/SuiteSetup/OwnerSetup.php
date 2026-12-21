@@ -56,7 +56,7 @@ final class OwnerSetup
     private function pair(string $actor,string $suite,string $id,bool $revoke): array
     {
         $d=SuiteCatalogue::route($id);
-        $p=$this->one("SELECT s.id,s.owner_id,s.revision,s.state,s.business_id,s.site,s.release_id,
+        $p=$this->one("SELECT s.id,s.owner_id,s.revision,s.state,s.business_id,s.site,s.release_id,s.selection_json,
                 r.route_id,r.source_id,r.destination_id,r.adapter_revision,r.mapping_digest,r.state route_state,r.link_id,
                 a.installation_id ai,b.installation_id bi,a.version av,b.version bv
             FROM suite_installations s JOIN workspace_businesses w ON w.id=s.business_id AND w.owner_id=s.owner_id
@@ -69,10 +69,12 @@ final class OwnerSetup
         $authority=in_array($id,self::AUTHORITY,true);
         $p['kind']=$authority?'authority':($id==='C442'?'lookup':'review');
         if (!$revoke) {
+            PolicyFailure::check(\FormLogic\Services\Suites\SuiteRollout::allowsInstallation($p),'suite_rollout_restricted');
             $cap=SuiteRoutes::capability($id,$p['av'],$p['bv']);
             PolicyFailure::check($p['state']==='active' && $p['release_id']===SuiteCatalogue::DIGEST
                 && SuiteStore::reviewedRelease($this->db) && $cap['ready'] && $cap['adapterRevision']===$p['adapter_revision']
-                && ($authority ? $cap['recipe']===$id : ($cap['recipe']===null && $p['route_state']==='draft' && !$p['link_id'])),
+                && ($authority ? $cap['recipe']===$id : ($cap['recipe']===null &&
+                    in_array($p['route_state'],['draft','blocked'],true) && !$p['link_id'])),
                 'adapter_unavailable',409);
             $p['permission']=$cap['requires'];
         }
@@ -135,15 +137,12 @@ final class OwnerSetup
                     PolicyFailure::check((int)$db->query('PRAGMA user_version')->fetchColumn()===$p[$side.'_schema'],'instance_changed',409);
                 }
                 if ($op==='describe') {
-                    $history=$this->sql('SELECT * FROM suite_setup_requests WHERE suite_id=? AND route_id=? AND owner_id=?
-                        AND source_id=? AND destination_id=? ORDER BY created_at DESC,id DESC LIMIT 100',
-                        [$p['id'],$id,$p['owner_id'],$p['source_id'],$p['destination_id']])->fetchAll(PDO::FETCH_ASSOC);
                     return ['route'=>$id,'purpose'=>$p['purpose'],'site'=>$p['site'],'sourceApp'=>$p['source_name'],
                         'destinationApp'=>$p['destination_name'],'kind'=>$p['kind'],'finance'=>$p['finance'],'fields'=>$p['fields'],
                         'sources'=>$authority?AuthorityForms::choices($id,$a):PairForms::choices($id,$a,true),
                         'targets'=>$authority?[]:PairForms::choices($id,$b,false),
                         'reviewers'=>array_values(array_map(static fn($r)=>['id'=>$r['id'],'label'=>$r['label']],$reviewers)),
-                        'history'=>array_map([$this,'history'],$history)];
+                        'history'=>$this->records($p)];
                 }
                 $source=$in['source']??null;
                 $target=$in['target']??null;
@@ -342,13 +341,34 @@ final class OwnerSetup
         return $this->history($this->request($p,$key));
     }
 
+    private function records(array $p, bool $withdrawOnly=false): array
+    {
+        $rows=$this->sql('SELECT * FROM suite_setup_requests WHERE suite_id=? AND route_id=? AND owner_id=?
+            AND source_id=? AND destination_id=? ORDER BY created_at DESC,id DESC LIMIT 100',
+            [$p['id'],$p['route_id'],$p['owner_id'],$p['source_id'],$p['destination_id']])->fetchAll(PDO::FETCH_ASSOC);
+        $out=[];
+        foreach ($rows as $row) {
+            $item=$this->history($row);
+            if ($withdrawOnly) {
+                $item['canSend']=false;
+                unset($item['link']);
+            }
+            $out[]=$item;
+        }
+        return $out;
+    }
+
     public function run(string $actor,string $suite,array $in): array
     {
         $op=$in['operation'];
         $id=$in['route'];
-        PolicyFailure::check(in_array($op,['describe','form','preview','grant','send','revoke'],true),'invalid_input',422);
-        $p=$this->pair($actor,$suite,$id,$op==='revoke');
+        PolicyFailure::check(in_array($op,['describe','form','preview','grant','send','revoke','history'],true),'invalid_input',422);
+        $p=$this->pair($actor,$suite,$id,in_array($op,['revoke','history'],true));
         $keys=['route','operation'];
+        if ($op==='history') {
+            self::exact($in,$keys);
+            return ['history'=>$this->records($p,true)];
+        }
         if (in_array($op,['send','revoke'],true)) {
             self::exact($in,[...$keys,'manual','id']);
             PolicyFailure::check($in['manual']===true && is_string($in['id']) && preg_match('/^[a-f0-9]{32}$/D',$in['id'])===1);
