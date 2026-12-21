@@ -133,6 +133,8 @@ jobs:
           php ../../scripts/suites/adapters.php --check
           python3 -B ../../scripts/suites/verify-inbox.test.py
           python3 -B ../../scripts/suites/progress.py --check
+          python3 -B ../../scripts/suites/operations/matrix.py --check
+          python3 -B ../../scripts/suites/operations/test_operations.py
           php bin/suite-report.php --inventory
 
       - name: Tests (unit + DB integration)

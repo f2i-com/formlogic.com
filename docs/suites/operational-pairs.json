@@ -1,0 +1,854 @@
+{
+  "inputs": {
+    "release": {
+      "src/Services/Suites/SuiteBlueprint.php": "72aa123751e6cb78a1485ac94fbd14d7fdec276780ff2824ff9cbef198633df5",
+      "src/Services/Suites/SuiteCatalogue.php": "5020bf7614b44817dbb104b9acc0832c4e4b12d119ce0bcef9305b4cc518368e",
+      "src/Services/Suites/SuiteFailure.php": "b90c5add88e650e0c6709f0b0fe5d2258b49957c50baa53b81e7adb5d8f0846b",
+      "src/Services/Suites/SuiteFlags.php": "2470f206b63cf5eee91458bf231d516a49474139977b0af1c1df745fc4ee43d2",
+      "src/Services/Suites/SuiteHome.php": "09e721bd3579b617b239ee3c3c0cac325e1c297de119258fca7e642882c017fb",
+      "src/Services/Suites/SuiteImporter.php": "c360a662741839cc07291cf61e325f12f164b094b21a609c0d73ce12f1de6556",
+      "src/Services/Suites/SuiteJobs.php": "aaf130e51936bc855ed0e03953ade6887b642a42f201cde328e8d48a95de72d7",
+      "src/Services/Suites/SuiteMetrics.php": "730d6436e8f946d6bd475312044965a67326344ce415c1327cf9ccd8698b9bf1",
+      "src/Services/Suites/SuiteMigrations.php": "c34d1128fcec292274d74b297451b6195c1733b21d23a2a0cdb3f748a11ecbb8",
+      "src/Services/Suites/SuitePackage.php": "f447acf4682ec22cac8b1ea3bc12145c6e886eee8e4f87020ab15eb0ef20646e",
+      "src/Services/Suites/SuitePlanner.php": "d6999332837a90064d98bfe466c8f2e9053d766b20922c5d8f2f306785397bf4",
+      "src/Services/Suites/SuiteReadiness.php": "2a83ff5490dbcafb6cd83e028983efe52a9f94836d0bd4ac080f62bbe95f446d",
+      "src/Services/Suites/SuiteReport.php": "9bda97121275a24e2c430ff0d43ba50ba60130523571af69a49d0776e1892476",
+      "src/Services/Suites/SuiteRollout.php": "f6eceb5ddfb2cef38e2dd32b5055e7c1d835beb9bed351771bf0bf628896027c",
+      "src/Services/Suites/SuiteRoutes.php": "c7dd52afe1810dcef40fb42fcedfed881a3a649b5b92211a789018b9d52d652a",
+      "src/Services/Suites/SuiteSchedule.php": "ac8167ce99bad001f651fae1f3b5eb1f7eec51b8d48e74a91209bf9cd3102cff",
+      "src/Services/Suites/SuiteStore.php": "01e7f53a91e35d20b4ab0311da01c79410286a4b63fcb6f1a966ac448d047ae3",
+      "src/Services/Suites/SuiteWorker.php": "ecb28b9d7555a605bd2ace67964584c0b736a6e9240fb34d95c62ffeb6cbaabc",
+      "src/Services/Suites/SuiteWorkerHealth.php": "895f7b4efc26b816960b8be9cf40fe11fbb52ddf183f5b950286c1e21d961b33",
+      "src/Database/SuiteSchema.php": "e193589f9540366e497f6a678fd572640927824f8e91a42331e747a2ded53ec6",
+      "resources/suites/pack-pins.json": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+      "resources/suites/blueprints.v1.json": "a7a92b027d22e16b416c61ec651e88a921406503ccfef066ab2341bd2666d7d0",
+      "resources/suites/catalogue.v1.json": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8",
+      "resources/workspace/suite-adapters.v1.json": "9b7cd0a9fdea918a7993bdd5519bc14a859cbd657826a30cfc72aaf6dcdccde5",
+      "src/Services/Handoffs/SuiteHandoff.php": "193cdeaa59ffc6ce6058aa38bb7f2e520dfc60fbc0f4d0b4874ba882d74b0892",
+      "src/Services/SuiteSetup/OwnerSetup.php": "9daa408c1bf6d5c7c80bbf14bc4b4d6c88372c2d70a4bb30c8ee0be3a475c8b5",
+      "test": "6cc895c4dca5fc08e485001a16bd3d56cbf0f514fbbda4002b8188b516d5752d"
+    },
+    "tests": {
+      "AuthorityLookupTest.php": "e83ed142fa55267a4b076e5546fb74ac9a37212b29bd48e09e05e01a2d50b0f2",
+      "AvSessionTest.php": "610d300ebe7ddfbb511a9ccc919a9c29800d24591c5de78d2cb18457b2a93af7",
+      "DispatchRoutesTest.php": "ac094539b7932ed45c32bd2427d9da379ee98811ef93a5afe231cdf72b87b2c3",
+      "FactoryRoutesTest.php": "e31c4dbac272cfba03fdbcb8dfb22ccaa485ba6f933b6d70e94593e46045bf32",
+      "GateArrivalTest.php": "075699fff97f38fccd61b9617d625cdf05dfc3c954afb3d9e7fab77b0224ebb8",
+      "HallSessionTest.php": "87156ccdf9f6297fc2ebed79182734b727f381070f2f9713e87bcff51e9b3216",
+      "OperationsReaderTest.php": "7c6947a9e0a86e3516e4ed61836679cfaefc4ceedccade257c7e33b58394796a",
+      "RouteCardsTest.php": "3ff0b79408b61000e284b05270851c01c809992d50f4c337365e3f9a856b2499",
+      "ServiceProposalTest.php": "1acc5bee60766e5739ebeeed613e7c5c77da442045872d316d696f6f00c77e1d",
+      "SessionEvidenceTest.php": "e33327a5604feb16b772d8cc5eae526759292e8634d2c422cec325ed4f3521bf",
+      "SupportTest.php": "5afa3c614ddce1d14ab635d3d49f0a24593acbb152f2262b6b89b238555f22c7",
+      "TicketDeliveryTest.php": "ec4cb73b43658a1a5d1dd495b58639986ad23fe5758efdf54532e044a948816b",
+      "MiningWorkspaceTest.php": "117d6630a721c9f20dd22673f732d40d708acae57a7c6aa1dda51f96946297b2",
+      "SuiteRoutesTest.php": "f37dce6ac7cecf420c395a8385a162433aab3d53426c645f21300bd9ace8bd1e",
+      "OperationsTest.php": "1383fa6ba54e96fe90e657da8b23e2444fe6bb404415c093955ff069959e14a6",
+      "InstalledScenarioFixture.php": "d2d3cb63b63e707a62de931f42a41b05124b4528bafa60984b5028cf7836867b",
+      "pairs.py": "4c277d3e3b1e4c09f7ce37260864fb232ae76bff0a1c324574a1ce6602d9f6dd"
+    },
+    "engine": "736dc83d641226fbeb329ba29e634a02e777d108fd491fd16a744f8fda4cc787"
+  },
+  "contracts": {
+    "C001": [
+      "tests/Integration/MiningWorkspaceTest.php"
+    ],
+    "C028": [
+      "tests/Integration/RouteCardsTest.php"
+    ],
+    "C035": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ],
+    "C062": [
+      "tests/Integration/DispatchRoutesTest.php",
+      "tests/Integration/GateArrivalTest.php"
+    ],
+    "C071": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ],
+    "C078": [
+      "tests/Integration/RouteCardsTest.php"
+    ],
+    "C098": [
+      "tests/Integration/RouteCardsTest.php"
+    ],
+    "C101": [
+      "tests/Integration/RouteCardsTest.php"
+    ],
+    "C102": [
+      "tests/Integration/HallSessionTest.php",
+      "tests/Integration/SessionEvidenceTest.php"
+    ],
+    "C136": [
+      "tests/Integration/FactoryRoutesTest.php"
+    ],
+    "C137": [
+      "tests/Integration/FactoryRoutesTest.php"
+    ],
+    "C151": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ],
+    "C174": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ],
+    "C184": [
+      "tests/Integration/RouteCardsTest.php"
+    ],
+    "C187": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ],
+    "C202": [
+      "tests/Integration/RouteCardsTest.php"
+    ],
+    "C209": [
+      "tests/Integration/RouteCardsTest.php"
+    ],
+    "C210": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ],
+    "C223": [
+      "tests/Integration/HallSessionTest.php",
+      "tests/Integration/SessionEvidenceTest.php"
+    ],
+    "C239": [
+      "tests/Integration/AvSessionTest.php",
+      "tests/Integration/SupportTest.php"
+    ],
+    "C246": [
+      "tests/Integration/AvSessionTest.php",
+      "tests/Integration/ServiceProposalTest.php",
+      "tests/Integration/SuiteRoutesTest.php"
+    ],
+    "C250": [
+      "tests/Integration/AvSessionTest.php",
+      "tests/Integration/SupportTest.php"
+    ],
+    "C259": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ],
+    "C269": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ],
+    "C270": [
+      "tests/Integration/SupportTest.php",
+      "tests/Integration/TicketDeliveryTest.php"
+    ],
+    "C271": [
+      "tests/Integration/SupportTest.php",
+      "tests/Integration/TicketDeliveryTest.php"
+    ],
+    "C300": [
+      "tests/Integration/OperationsReaderTest.php",
+      "tests/Integration/TicketDeliveryTest.php"
+    ],
+    "C321": [
+      "tests/Integration/RouteCardsTest.php"
+    ],
+    "C333": [
+      "tests/Integration/HallSessionTest.php",
+      "tests/Integration/SessionEvidenceTest.php"
+    ],
+    "C342": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ],
+    "C362": [
+      "tests/Integration/RouteCardsTest.php"
+    ],
+    "C415": [
+      "tests/Integration/RouteCardsTest.php",
+      "tests/Integration/SuiteRoutesTest.php"
+    ],
+    "C432": [
+      "tests/Integration/AuthorityLookupTest.php"
+    ]
+  },
+  "runs": {
+    "projects0": [
+      {
+        "test": "testLookupLifecycle with data set \"C035\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 40
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C269\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 40
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C187\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 39
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C259\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 41
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C342\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 39
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C432\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 40
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C041\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 42
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C071\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 39
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C151\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 40
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C174\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 40
+      },
+      {
+        "test": "testLookupLifecycle with data set \"C210\"",
+        "file": "AuthorityLookupTest.php",
+        "assertions": 41
+      },
+      {
+        "test": "testNoAuthority with data set \"opt-out\"",
+        "file": "HallSessionTest.php",
+        "assertions": 30
+      },
+      {
+        "test": "testNoAuthority with data set \"rejected\"",
+        "file": "HallSessionTest.php",
+        "assertions": 32
+      },
+      {
+        "test": "testNoAuthority with data set \"paused\"",
+        "file": "HallSessionTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testNoAuthority with data set \"revoked\"",
+        "file": "HallSessionTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testNoAuthority with data set \"grant\"",
+        "file": "HallSessionTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testNoAuthority with data set \"stale\"",
+        "file": "HallSessionTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testApprovedOneOffBooking with data set \"C102\"",
+        "file": "HallSessionTest.php",
+        "assertions": 64
+      },
+      {
+        "test": "testApprovedOneOffBooking with data set \"C223\"",
+        "file": "HallSessionTest.php",
+        "assertions": 64
+      },
+      {
+        "test": "testApprovedOneOffBooking with data set \"C333\"",
+        "file": "HallSessionTest.php",
+        "assertions": 66
+      },
+      {
+        "test": "testC066UnresolvedDeliveryMiss",
+        "file": "SupportTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testC090CallbackRevocation",
+        "file": "SupportTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testC172OpenMissedStop",
+        "file": "SupportTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testC200ConfirmedRoomAndOneResource",
+        "file": "SupportTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testC239AVHallExcludesClosures",
+        "file": "SupportTest.php",
+        "assertions": 60
+      },
+      {
+        "test": "testC250ProjectionExcludesCleaning",
+        "file": "SupportTest.php",
+        "assertions": 60
+      },
+      {
+        "test": "testC265AcceptedContentRevisionOnly",
+        "file": "SupportTest.php",
+        "assertions": 58
+      },
+      {
+        "test": "testC266DeviceSeatNoAssignee",
+        "file": "SupportTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testC268OnlyVerifiedDecisionManifest",
+        "file": "SupportTest.php",
+        "assertions": 59
+      },
+      {
+        "test": "testC270NewMaintenanceRequest",
+        "file": "SupportTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testC271AVFaultSerialExcluded",
+        "file": "SupportTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testC272ThreadBodyNeverTransmitted",
+        "file": "SupportTest.php",
+        "assertions": 30
+      },
+      {
+        "test": "testC273MissingPeriodRequirementOnly",
+        "file": "SupportTest.php",
+        "assertions": 32
+      },
+      {
+        "test": "testC275CurrentSourceTranslation",
+        "file": "SupportTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testC277ActiveItemEvidenceOnly",
+        "file": "SupportTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testC281SubmissionDoesNotEstablishAward",
+        "file": "SupportTest.php",
+        "assertions": 19
+      },
+      {
+        "test": "testC282MentoringOutsideScheduleScope",
+        "file": "SupportTest.php",
+        "assertions": 19
+      },
+      {
+        "test": "testC287StarterHardwareNoPersonnelData",
+        "file": "SupportTest.php",
+        "assertions": 30
+      },
+      {
+        "test": "testC293OnlyUnchangedSharedRevision",
+        "file": "SupportTest.php",
+        "assertions": 32
+      },
+      {
+        "test": "testC448NoSentRenewalReminder",
+        "file": "SupportTest.php",
+        "assertions": 30
+      }
+    ],
+    "projects1": [
+      {
+        "test": "testOwnerChecklist with data set \"C239\"",
+        "file": "AvSessionTest.php",
+        "assertions": 49
+      },
+      {
+        "test": "testOwnerChecklist with data set \"C246\"",
+        "file": "AvSessionTest.php",
+        "assertions": 49
+      },
+      {
+        "test": "testOwnerChecklist with data set \"C250\"",
+        "file": "AvSessionTest.php",
+        "assertions": 49
+      },
+      {
+        "test": "testBakeryAdjustsOnlyAnExistingMappedOrder",
+        "file": "OperationsReaderTest.php",
+        "assertions": 69
+      },
+      {
+        "test": "testCupReturnContainsNoRefund",
+        "file": "OperationsReaderTest.php",
+        "assertions": 69
+      },
+      {
+        "test": "testReplacementRequiresFinalDecision",
+        "file": "OperationsReaderTest.php",
+        "assertions": 35
+      },
+      {
+        "test": "testOnlyExplicitlyClassifiedEquipmentCanReachSupport",
+        "file": "OperationsReaderTest.php",
+        "assertions": 34
+      },
+      {
+        "test": "testTraceableBatchOnly",
+        "file": "OperationsReaderTest.php",
+        "assertions": 34
+      },
+      {
+        "test": "testMembershipIsAnAliasOnly with data set #0",
+        "file": "OperationsReaderTest.php",
+        "assertions": 39
+      },
+      {
+        "test": "testMembershipIsAnAliasOnly with data set #1",
+        "file": "OperationsReaderTest.php",
+        "assertions": 39
+      },
+      {
+        "test": "testMembershipIsAnAliasOnly with data set #2",
+        "file": "OperationsReaderTest.php",
+        "assertions": 39
+      },
+      {
+        "test": "testMembershipIsAnAliasOnly with data set #3",
+        "file": "OperationsReaderTest.php",
+        "assertions": 39
+      },
+      {
+        "test": "testMembershipIsAnAliasOnly with data set #4",
+        "file": "OperationsReaderTest.php",
+        "assertions": 39
+      },
+      {
+        "test": "testInstalledTriage with data set \"C270\"",
+        "file": "TicketDeliveryTest.php",
+        "assertions": 50
+      },
+      {
+        "test": "testInstalledTriage with data set \"C271\"",
+        "file": "TicketDeliveryTest.php",
+        "assertions": 51
+      },
+      {
+        "test": "testInstalledTriage with data set \"C300\"",
+        "file": "TicketDeliveryTest.php",
+        "assertions": 55
+      }
+    ],
+    "projects2": [
+      {
+        "test": "testC002",
+        "file": "DispatchRoutesTest.php",
+        "assertions": 23
+      },
+      {
+        "test": "testC303",
+        "file": "DispatchRoutesTest.php",
+        "assertions": 22
+      },
+      {
+        "test": "testC058",
+        "file": "DispatchRoutesTest.php",
+        "assertions": 49
+      },
+      {
+        "test": "testC060",
+        "file": "DispatchRoutesTest.php",
+        "assertions": 19
+      },
+      {
+        "test": "testC061",
+        "file": "DispatchRoutesTest.php",
+        "assertions": 48
+      },
+      {
+        "test": "testC062",
+        "file": "DispatchRoutesTest.php",
+        "assertions": 22
+      },
+      {
+        "test": "testRoomReviewRequiresSpecificConsentAndNeverCreatesAnEventInTheGuest",
+        "file": "RouteCardsTest.php",
+        "assertions": 42
+      },
+      {
+        "test": "testProofWithoutSignaturesOrPhotos",
+        "file": "RouteCardsTest.php",
+        "assertions": 35
+      },
+      {
+        "test": "testCalibrationReturnsCurrentCodedResultOnly",
+        "file": "RouteCardsTest.php",
+        "assertions": 35
+      },
+      {
+        "test": "testBookingRejectsClockGapsAndFolds",
+        "file": "RouteCardsTest.php",
+        "assertions": 5
+      },
+      {
+        "test": "testRenewalReadsTheNextScheduledServiceOnly",
+        "file": "RouteCardsTest.php",
+        "assertions": 34
+      },
+      {
+        "test": "testOnlyAssignedHorseCommitment",
+        "file": "RouteCardsTest.php",
+        "assertions": 34
+      },
+      {
+        "test": "testChairUseMustFitTheRental",
+        "file": "RouteCardsTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testRebookingBlocksPreviousChairWindow",
+        "file": "RouteCardsTest.php",
+        "assertions": 34
+      },
+      {
+        "test": "testOnlyMatchingRoomClosuresOnConferenceDates",
+        "file": "RouteCardsTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testConfirmedTourRequiresTheSelectedItinerary",
+        "file": "RouteCardsTest.php",
+        "assertions": 34
+      },
+      {
+        "test": "testHeldSailingBecomesUnavailable",
+        "file": "RouteCardsTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testFittedSerialNeverLeaksOrMatchesByName",
+        "file": "RouteCardsTest.php",
+        "assertions": 34
+      }
+    ],
+    "projects3": [
+      {
+        "test": "testAcceptedBatchExcludesRejectsAndIntermediateOperations",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testReleasedBillRequiresUnambiguousDateRuleAndCurrentRelease",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 34
+      },
+      {
+        "test": "testApprovedMaintenanceDemandCannotRepickExistingIssues",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testShortageCountsIncomingSupplyOnceAndRejectsAmbiguity",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 35
+      },
+      {
+        "test": "testOfferRemainsExactAndCannotRewriteHistoricalCost",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 38
+      },
+      {
+        "test": "testFabricationStartsWithConvertedQuoteAndSelectedQuantityBreak",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testShippedQuantityIsNotRepeatedAcrossMixedLots",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 42
+      },
+      {
+        "test": "testProductionApprovalCannotPassToAnUnreviewedRevision",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 43
+      },
+      {
+        "test": "testReleaseRequiresCurrentApprovedLabelAndMatchingVariant",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 32
+      },
+      {
+        "test": "testWholesaleSharesAllocatedCartonsOnly",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testGaugeHoldDoesNotConveyReasonsOrReleaseAuthority",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testHireChargeRequiresSeparateApprovalForInternalUse",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testFleetReadingCannotResetAnExistingMachineMeter",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 32
+      },
+      {
+        "test": "testOnlyFinalAggregateGoesToDraftFutureQuote",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testShutdownRequiresSameMachineWorkOrderAndCalendar",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 32
+      },
+      {
+        "test": "testOnlyFinalCompletedPickCanTriggerAConsignmentWindow",
+        "file": "FactoryRoutesTest.php",
+        "assertions": 32
+      },
+      {
+        "test": "testC097CleaningChecklistIsNotMeasuredLinen",
+        "file": "ServiceProposalTest.php",
+        "assertions": 19
+      },
+      {
+        "test": "testC099SelectedSailingPreviewRespectsConfirmedSeats",
+        "file": "ServiceProposalTest.php",
+        "assertions": 48
+      },
+      {
+        "test": "testC131PrivateFittingStopsAtDateConflict",
+        "file": "ServiceProposalTest.php",
+        "assertions": 21
+      },
+      {
+        "test": "testC192ClinicOnlyReleasesOneFreeSlot",
+        "file": "ServiceProposalTest.php",
+        "assertions": 24
+      },
+      {
+        "test": "testC246PublishedSessionNeedsOperationalRoom",
+        "file": "ServiceProposalTest.php",
+        "assertions": 49
+      },
+      {
+        "test": "testC286NoCostFromRosterOrRejectedEntry",
+        "file": "ServiceProposalTest.php",
+        "assertions": 22
+      },
+      {
+        "test": "testC314ApprovedSelectionOnlyAndExactWholeUnits",
+        "file": "ServiceProposalTest.php",
+        "assertions": 49
+      }
+    ],
+    "projects4": [
+      {
+        "test": "testC062OutboundArrivalIsScopedToOneDeparture",
+        "file": "GateArrivalTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testSession with data set \"C102\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 91
+      },
+      {
+        "test": "testSession with data set \"C212\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 64
+      },
+      {
+        "test": "testSession with data set \"C216\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 61
+      },
+      {
+        "test": "testSession with data set \"C223\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 91
+      },
+      {
+        "test": "testSession with data set \"C333\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 93
+      },
+      {
+        "test": "testSession with data set \"C339\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 88
+      },
+      {
+        "test": "testSession with data set \"C026\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C083\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C189\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C195\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C213\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C224\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C227\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C230\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C236\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C237\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C383\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C388\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C389\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C402\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C405\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C406\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C409\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      },
+      {
+        "test": "testSession with data set \"C416\"",
+        "file": "SessionEvidenceTest.php",
+        "assertions": 18
+      }
+    ],
+    "register": [
+      {
+        "test": "testRegisterReferencesAtReceivingInstallations",
+        "file": "MiningWorkspaceTest.php",
+        "assertions": 112
+      }
+    ],
+    "suite": [
+      {
+        "test": "testHireReservationAndDamagedReturnThroughSuite",
+        "file": "SuiteRoutesTest.php",
+        "assertions": 35
+      },
+      {
+        "test": "testHireUsesExistingRegisterWithoutSerialOrAutomaticRepair",
+        "file": "SuiteRoutesTest.php",
+        "assertions": 31
+      },
+      {
+        "test": "testSalonCancellationCannotOverrideAnIndependentRental",
+        "file": "SuiteRoutesTest.php",
+        "assertions": 27
+      },
+      {
+        "test": "testConferenceSessionAndHallClosureUseActualGuestRecords",
+        "file": "SuiteRoutesTest.php",
+        "assertions": 33
+      },
+      {
+        "test": "testSmallBusinessEstimateIsImmutableAndFinanceStaysManual",
+        "file": "SuiteRoutesTest.php",
+        "assertions": 30
+      },
+      {
+        "test": "testOwnerReviewCurrentMappingsAndRecovery",
+        "file": "SuiteRoutesTest.php",
+        "assertions": 118
+      }
+    ],
+    "business": [
+      {
+        "test": "testS04OnePalletFromManifestThroughGateAndReviewedExchange",
+        "file": "OperationsTest.php",
+        "assertions": 52
+      },
+      {
+        "test": "testS05SoldVehicleGetsOneReviewedDetailingSlot",
+        "file": "OperationsTest.php",
+        "assertions": 39
+      },
+      {
+        "test": "testS06ReviewSafetyDefectBeforeOneCommonPropertyRequest",
+        "file": "OperationsTest.php",
+        "assertions": 43
+      },
+      {
+        "test": "testS07TransferIsUnconfirmedUntilTheOperatorAcceptsIt",
+        "file": "OperationsTest.php",
+        "assertions": 49
+      },
+      {
+        "test": "testS11ReceiveAndGradeOnceBeforeTracingThePackedLot",
+        "file": "OperationsTest.php",
+        "assertions": 43
+      }
+    ]
+  }
+}

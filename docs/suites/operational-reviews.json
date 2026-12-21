@@ -1,0 +1,984 @@
+{
+  "inputs": {
+    "formlogic/backend/resources/suites/pack-pins.json": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+    "formlogic/backend/resources/workspace/operations.v1.json": "d07ca747aca4b19f570c3bead455860997ce14b39e3ce1c0d1e860e18240f6f5",
+    "formlogic/backend/resources/workspace/request-pickers.v1.json": "6c78f298a9fe4bb4b0122929873222ec2d3cd4c136f1ad1169d5adf41e2eaf3b",
+    "formlogic/backend/resources/workspace/routes.v1.json": "aa0645d703f7f1381577bb8e5cf42b66f03cb0e64697cbcad788353da1910fb0",
+    "formlogic/backend/resources/workspace/suite-adapters.v1.json": "9b7cd0a9fdea918a7993bdd5519bc14a859cbd657826a30cfc72aaf6dcdccde5",
+    "formlogic/backend/src/Services/AppUserService.php": "d73e804cba9e98f399d226521500cfaad311949bd2b2bd954d2ddfb7c9a08661",
+    "formlogic/backend/src/Services/Suites/SuiteFlags.php": "2470f206b63cf5eee91458bf231d516a49474139977b0af1c1df745fc4ee43d2",
+    "formlogic/backend/src/Services/Suites/SuiteHome.php": "09e721bd3579b617b239ee3c3c0cac325e1c297de119258fca7e642882c017fb",
+    "formlogic/backend/src/Services/Suites/SuitePlanner.php": "d6999332837a90064d98bfe466c8f2e9053d766b20922c5d8f2f306785397bf4",
+    "formlogic/backend/src/Services/Suites/SuiteRoutes.php": "c7dd52afe1810dcef40fb42fcedfed881a3a649b5b92211a789018b9d52d652a",
+    "formlogic/backend/src/Services/Workspace/AcceptedAuthority.php": "54bbd983ed355c2974f14f232448a674b1ffc675c3439645f85c6a78646c4d82",
+    "formlogic/backend/src/Services/Workspace/AssessmentTransfer.php": "cd7be61e0b4ac12db619148fe5c0c35e327c6b2a40be34b59b60b1d50c879e22",
+    "formlogic/backend/src/Services/Workspace/AssetChoices.php": "16110c45888a13e263275203320a3ebdc1e02fc9830adcb12580f5b64fa935b1",
+    "formlogic/backend/src/Services/Workspace/AssetInbox.php": "e71c72b6be29fd552029a715db643a9ba632338b310f4717c886c11719dbbd70",
+    "formlogic/backend/src/Services/Workspace/AssetReference.php": "62a3c095e81f62a92400cc94649b6b620fd7912c8217ce48b571c9c101584735",
+    "formlogic/backend/src/Services/Workspace/AuthorityLookup.php": "bcd733d50e17419bbdf9e3804286384058e88c063b4f26f6c7ea128940b7dc7c",
+    "formlogic/backend/src/Services/Workspace/AvSession.php": "1af5dbb5eed9ab149bda3e40c94e9c6939398dd5ee8c59b8dd9b8d6103c74f9d",
+    "formlogic/backend/src/Services/Workspace/BusinessDirectory.php": "56d32d8591747e459bedacb53bac7f8156d5b181244c9c7f804c559eb5416b0e",
+    "formlogic/backend/src/Services/Workspace/CalendarLookup.php": "fd01b4ff080b7b9e7026141728d104f182dcef3aede1ee38041188b245fe804c",
+    "formlogic/backend/src/Services/Workspace/ChecklistReader.php": "84c22a4f4f6fac88231b4ec1bc090845f804340b3662be97f856a20bacc546bc",
+    "formlogic/backend/src/Services/Workspace/CollectionReader.php": "77200d0fffea1cf1271045ef7f480f048455a3a14c6ad55e1ad9efd36d947a09",
+    "formlogic/backend/src/Services/Workspace/ConnectionScope.php": "1d5c460fa1fc3e399de589e141291bbf5b1242b569a701f3ba77d8e4dfddbf54",
+    "formlogic/backend/src/Services/Workspace/CourierHandoff.php": "0410cd85e62031582a76c36fce7ce8a13b006439e4e44c2eb03356cea0125eab",
+    "formlogic/backend/src/Services/Workspace/CourierReader.php": "c16462318c120de623675ba846fbb239b17f4849a393fe0f8d027d7ee7f7da59",
+    "formlogic/backend/src/Services/Workspace/CustodyReader.php": "7c8d5eb3e83b3be4ea9880aa58ddd10fd4b620b0ca50a1451ee8610dc1870c15",
+    "formlogic/backend/src/Services/Workspace/DecisionLookups.php": "a80c4e7913bf3622a412d807ec8df369dbddaf34923dab8ca7d04f46ac54b5ac",
+    "formlogic/backend/src/Services/Workspace/Delivery.php": "015d5b712d16a5099828213bf0f82fbcb098f14bbdb8b27ba60c57b9e939a049",
+    "formlogic/backend/src/Services/Workspace/DispatchReader.php": "e11cb6c48b08c25e2a9bc80ab9c0c3f63f842155d1eb828698a04f2f5cdbbb88",
+    "formlogic/backend/src/Services/Workspace/DutyReview.php": "2a09ec4d965c8736d1a4bad8b0d4c2c034f3441ca351cf8893cb3351ab85b9ad",
+    "formlogic/backend/src/Services/Workspace/EvidenceReview.php": "6c7cc006be5a20f36d91d7a750c075f3d478add2fde9d26dc6e342673f034adc",
+    "formlogic/backend/src/Services/Workspace/ExtensionReview.php": "46aca49cd1fee80b18551d344bb474fb7620a7da59262ac226169f971a2f8af2",
+    "formlogic/backend/src/Services/Workspace/FactoryLookup.php": "ceefc2cf7165e2c2e80d38331152aa9714a0ce45b498d3f20e2dcc54266d3c60",
+    "formlogic/backend/src/Services/Workspace/FactoryReader.php": "50a00f59e9b3aa0dbcb5a79618a13f29badb844340f77f10895a55f7d60e6f6d",
+    "formlogic/backend/src/Services/Workspace/FieldContract.php": "50387c753a34f00bc1832c8ba001b1bcc21bfd8102ae14f40c2fee6aae483a2e",
+    "formlogic/backend/src/Services/Workspace/FieldServiceEvidence.php": "923560d4b6659b100122098d680ad69c439c83962eee5b5f62585fec18106bd4",
+    "formlogic/backend/src/Services/Workspace/FinanceChoices.php": "68b9d10ab5b0accc8d5313bfd3ae451da6cefa4eea3f44463a00eed2771e9d26",
+    "formlogic/backend/src/Services/Workspace/FinanceEvidence.php": "b47015c3f7f822a13e5f3ea8eee28e3f737ddea20d8a6c0cac5a723278598d72",
+    "formlogic/backend/src/Services/Workspace/FinanceInbox.php": "e47afa0ada407ca5dc1761b93343ac5efdb072b35aad2719ddc18faf1d6b321d",
+    "formlogic/backend/src/Services/Workspace/FinanceSupplement.php": "30861e9c6b9220604483f08929a533d4598196df6090e0bda630aebf81948d6a",
+    "formlogic/backend/src/Services/Workspace/HallSession.php": "1973a66f3430a639cd3440b7b206b9e637f2858bc76f1bf72f94df6b34171242",
+    "formlogic/backend/src/Services/Workspace/HallSessionReview.php": "a6a5e5aa4bae6f795b3e8acd5fd10d4c35e326094b3768f58263422a2a380ac9",
+    "formlogic/backend/src/Services/Workspace/HandoffChoices.php": "069f510ee30128d0b260c00e10be2af7be77861f586f7c8bf2ebdf94e61bd9a0",
+    "formlogic/backend/src/Services/Workspace/HandoffInbox.php": "b526cedcd559c0b8718fb4fce85927114f3d4db7a5a60bfe7ecccbee057db9f4",
+    "formlogic/backend/src/Services/Workspace/HireAdapter.php": "12c0dcf37b3e8adf860c64c6438619a821c3979331bbedada0c3d22f16d89a73",
+    "formlogic/backend/src/Services/Workspace/HireHost.php": "5dce50a942846a0b3397b4597328201cf75ff22a9afa6e49216bbdd8e1dd4696",
+    "formlogic/backend/src/Services/Workspace/HireInbox.php": "2182b5e4be2c28b28ded62deb2da77d1bcc21aa3651304baba4fb236bd3a7069",
+    "formlogic/backend/src/Services/Workspace/HireReview.php": "3e8e12ba722f48205ef24d007afaa70fbf40db1177df4f8ff65a662637aef9a3",
+    "formlogic/backend/src/Services/Workspace/IndependentReview.php": "adf576631d237386b6a53af916c847760c0af13fa2247b2f7131d339e4111c73",
+    "formlogic/backend/src/Services/Workspace/MatchedInbox.php": "5374994d78903393e00b3f05c1cc3c63277e1de983dc8daac86f043e2581f7f7",
+    "formlogic/backend/src/Services/Workspace/MaterialMapping.php": "dfe24255366a5af24d3349d64db0a70f25a02f3537d03669ec71228146ed47bb",
+    "formlogic/backend/src/Services/Workspace/MaterialsEvidence.php": "2c15e896c9aaa9a6a9226c1aa6078e1265dd034ba0cb9fa9df41b0f52661946f",
+    "formlogic/backend/src/Services/Workspace/MediaInbox.php": "7f01b7aeebe89c40203d24707e9652c4dba3d47aa6080d3db8397d155cc41bae",
+    "formlogic/backend/src/Services/Workspace/MediaPicker.php": "b72aff32f23e84411dd0bf633a93059cf1f95ef647c66ed6289c9f917d266d56",
+    "formlogic/backend/src/Services/Workspace/MediaQueries.php": "04d7063a60366907345ffb5607bbe871d1f297c2c263ada054da1e7e6a50c8d3",
+    "formlogic/backend/src/Services/Workspace/MediaReader.php": "88bb9a2bcd10a2bb3e539a51df800af368dc9e4b1c34704a052fea623fa692a7",
+    "formlogic/backend/src/Services/Workspace/MembershipInbox.php": "fff42358fabcff33ddfe5821ad09f17cd50b7a15ee84ab2167dd32bfcb96123f",
+    "formlogic/backend/src/Services/Workspace/MiningAdapter.php": "0e4c18e91e589cc7f11d3f8e115fb3c5f14a77d2c6111b0f4873c39b134e226c",
+    "formlogic/backend/src/Services/Workspace/MiningContract.php": "ed2555c54873c871ce21f66208a1d4c63d683a4830f3506ec91e99304bf16b11",
+    "formlogic/backend/src/Services/Workspace/MiningSupplyReader.php": "0fa1b56e88197d50064138b575d839d337c14afdb6815d8a79557000f002c806",
+    "formlogic/backend/src/Services/Workspace/OperationalLookup.php": "56485e2db5a550065031adec384c6081aad8952f36d08264789434f454bc909b",
+    "formlogic/backend/src/Services/Workspace/OperationsReader.php": "14c7308c0f641de7b571735b4337907b66b2e33bbd0c3fa7b2420407d881f6e8",
+    "formlogic/backend/src/Services/Workspace/OperationsReview.php": "0cf3ffef5ba1fac9abc244e9528c103f621644581c766478a50fc96a610b62f2",
+    "formlogic/backend/src/Services/Workspace/PickupReview.php": "52a48e7d54745e99e984cb00fe139ea422538b62b354508d417026d60047ae8e",
+    "formlogic/backend/src/Services/Workspace/PolicyFailure.php": "01a115cfd120a00a0d54cf8183c2648a3527e0c9546598b2cdb9d4783bc770bd",
+    "formlogic/backend/src/Services/Workspace/PrivateLookup.php": "111a078b91972d7d4b22cacd45e5dc4af68d6e946bdf3934ce60cf0bf152b5d7",
+    "formlogic/backend/src/Services/Workspace/PrivateSourcing.php": "1534fe42ace1566ea86979e971d2638467a2221c75d87efa81f26cfb9ae95a13",
+    "formlogic/backend/src/Services/Workspace/PrivateSupportInbox.php": "92f1b750ab35807529a4ee0a82f48b61e588b4c97f9679ab7754fd773509ae05",
+    "formlogic/backend/src/Services/Workspace/ProductionInbox.php": "fa33d84728cb2674a8e10a605d9d6f46658b0e4d2090c7bd74ee9428748bf06a",
+    "formlogic/backend/src/Services/Workspace/RebuildOperation.php": "ba743a2fa2cb26a10494819b3360b70e13c6d5376e44eb889a71ec6be7af6b8b",
+    "formlogic/backend/src/Services/Workspace/RegisterReview.php": "76297de6b6f29af2749ae5e39589d1bb8af7a8976ccd19f17c03c923682b5983",
+    "formlogic/backend/src/Services/Workspace/ReleaseInbox.php": "6b04a588816dc69cfca4d75f4f2961ab0ad9c604ea1a74553d87740ef973523c",
+    "formlogic/backend/src/Services/Workspace/RenewalReader.php": "730b819fb6ee59ba895d5ebc580ae817fda18e76ceb5f03f0d2310468600bac3",
+    "formlogic/backend/src/Services/Workspace/RequestBindings.php": "ab7f053287732474e6e4e1d25be7cc5940eb1778ec67cb426347631f9cfaf817",
+    "formlogic/backend/src/Services/Workspace/RequestCatalogue.php": "e28d74a1f798781234c72f0237c9e7ef6acb5ec0ddaa56fa6acad6f6647a1cd7",
+    "formlogic/backend/src/Services/Workspace/RequestEvidence.php": "d5693de9555e8ac8c77bea0a6ffc00e38f739b6cb0397f9207829a4383cdc35e",
+    "formlogic/backend/src/Services/Workspace/RequestInbox.php": "e7277b0c721f563e3d417e773f311008fd07c5174c9dabc82f94f2d11d2ffc8e",
+    "formlogic/backend/src/Services/Workspace/ReviewJournal.php": "0213a1eed5c53593d0f581768de535715461d5434b07f08960a9b2e6529395e8",
+    "formlogic/backend/src/Services/Workspace/ReviewedReader.php": "6c9125cc39cf226cf240271256f88b50199c6fd4545230120b1d46ed9f955ef3",
+    "formlogic/backend/src/Services/Workspace/RoadDelivery.php": "9c6d2ff1b77d76370317989d59f6a2711611fb39ff3294cec7aae24e809ccf2a",
+    "formlogic/backend/src/Services/Workspace/RoadRequest.php": "34ad4c2cdb89f0833a061edcded8f2c3d70b82478d77edd4a487221ac639a47e",
+    "formlogic/backend/src/Services/Workspace/RoomReview.php": "88ab973aa9fc04bce47934be03a3ad475aaaa7fc6d553d491849cd159ac0c15b",
+    "formlogic/backend/src/Services/Workspace/RosterEvidence.php": "a9a5ee1178946ece45e8960c211902652c3ed63a99f369db6d24991d094df738",
+    "formlogic/backend/src/Services/Workspace/RosterInbox.php": "cdb63b5a039439fab542d258c5489faf1b73fb88d73ee19765d4395ec37e211d",
+    "formlogic/backend/src/Services/Workspace/RosterShift.php": "c78a1ac3a782dc5d042d4d44e00c23c3732a1dc196de6bf3046200eeee068729",
+    "formlogic/backend/src/Services/Workspace/RouteCards.php": "ad4b5ed4501066d2794a6d04a7ac9e261d1056d320f95e7e774f354b9fbcca1b",
+    "formlogic/backend/src/Services/Workspace/RouteCatalogue.php": "a3184c58b6402a6c4fdb6c5123fcefc20e1606db225f75243dd931736c884289",
+    "formlogic/backend/src/Services/Workspace/RoutePolicy.php": "76e6a49b0aa0a77f657effae569f7fd4712458c0d1a50c88b6d81e6e2042c9b2",
+    "formlogic/backend/src/Services/Workspace/ScheduleReview.php": "9db581eaaa390d28e8315c0cbda19db789ab8d4cae6be36e292f8718ae358128",
+    "formlogic/backend/src/Services/Workspace/ScopedLookupReader.php": "30ce86dd71b77dbe1efa06b0dd36999f19a65cc8928d938d2b1c314710c00c4a",
+    "formlogic/backend/src/Services/Workspace/ServiceChoices.php": "78080235e034219a83c831ca17bbf08eacdd11825a38b45b8f7bbb8832114f02",
+    "formlogic/backend/src/Services/Workspace/ServiceInbox.php": "ecde23e0af2a35955b4b59924203a7ccf8acfb2f2da48f8c0071e69154951172",
+    "formlogic/backend/src/Services/Workspace/ServiceProposalReader.php": "9d38b9af305c83c9a30dea6dec75c57b5752f401bb355c925c36e3c267ea35c9",
+    "formlogic/backend/src/Services/Workspace/ServiceReminder.php": "b2c25797aa4510fa2aa595176361b71a32ed51f3d5891738c65765c4b69af9a9",
+    "formlogic/backend/src/Services/Workspace/SessionEvidence.php": "93a427212de47f3deb56887728dccc19e8c3bfda20d31006488fc827bb55db40",
+    "formlogic/backend/src/Services/Workspace/SettlementEvidence.php": "2684b4a1e25be76a3e35ec181456082d7c1b31083fe5f033ece4c3c0e8d7e26e",
+    "formlogic/backend/src/Services/Workspace/ShiftAssessment.php": "96fb68a86ef26b3300a70381896d39732067aa9905fbc4fb6ac2605861d7af50",
+    "formlogic/backend/src/Services/Workspace/SlotInbox.php": "506d4edbde5f6aa9ef65854d1ab7ae7628d7521f16c365d7bc9202d73120305a",
+    "formlogic/backend/src/Services/Workspace/SourcingInbox.php": "1bea674c6d87d2519be52478fc41c07c7cf31fcd39312e361e4b36dd5306912f",
+    "formlogic/backend/src/Services/Workspace/SourcingReader.php": "879403aef70ebc98cbe21b9e0ac7643264ca196cfe4bcfbbef6720354e2bcc01",
+    "formlogic/backend/src/Services/Workspace/SpecialistReader.php": "bad19c679ba25369e5ca8979c2ba2d3beee9762d19e94e977239106eb32864ee",
+    "formlogic/backend/src/Services/Workspace/StockLookup.php": "4c2c248c4bda4a833871cf4fbb0e07f329dd11e654716ca960a8e258d2c84f26",
+    "formlogic/backend/src/Services/Workspace/StockTransfer.php": "9f4f9ca12f688b5e0bdbb906730a55b7dab6fb72b2f66f0f5ff21e0412982e52",
+    "formlogic/backend/src/Services/Workspace/SupplementalChoices.php": "53018e3307c7c56492409d73c54acf19633bcd67605307e21884c6b0ac8b1b69",
+    "formlogic/backend/src/Services/Workspace/SupplementalInbox.php": "e3ad292dfbca874c73d3ed9b2e0303ac11b8bdf240a13ffba26e158fc44bb578",
+    "formlogic/backend/src/Services/Workspace/SupplementalLookups.php": "70e0d238b0498663640724def7347cc3ab3fe9e9215fe4bb46809a92300d9174",
+    "formlogic/backend/src/Services/Workspace/SupplyInbox.php": "985b1f5530d28d4c8b2fca39185d1ce20159d6a96efc95e2296a0b1c58f7680d",
+    "formlogic/backend/src/Services/Workspace/SupportReader.php": "2fc9924b60e7e6873c5a2b849dac98ed6864978fd97f092796b75d4b2375de81",
+    "formlogic/backend/src/Services/Workspace/SupportSources.php": "6941714b2d25f8d5c5f2c8b64fa5e6c7e8192d46a30b54d44981a6a6405b3bf0",
+    "formlogic/backend/src/Services/Workspace/TicketDelivery.php": "a12957323fc8ac65ec112faef0d1e4a34a5467a695ce2e34b46f1b0d29e9c8b7",
+    "formlogic/backend/src/Services/Workspace/TicketRequest.php": "e2dc8cf08121ed2a13c2ad392d60da4e6a8b487ff164466a51e787c6e78fb49b",
+    "formlogic/backend/src/Services/Workspace/TraceEvidence.php": "f409c1b3489f5b7b1872b9272ae10ca8650e7f4e2c86606bb449a2e10bcbcd6c",
+    "formlogic/backend/src/Services/Workspace/TraceInbox.php": "5d70e121d610fdf33cfc86640c97b11cf56ce489c79b7992415d9c85e8e002ac",
+    "formlogic/backend/src/Services/Workspace/TransportReview.php": "ac991f7ce533bdba63d9e8a43826b3f6a16df240323eb366c4be28efe66e7946",
+    "formlogic/backend/src/Services/Workspace/VacancyChoices.php": "4f0639162fa3d7a5cdfcf5b995b96f0be34669bbb78fa6a1d676a97f10c6157f",
+    "formlogic/backend/src/Services/Workspace/VacancyInbox.php": "ef8ff193f971c791d5d5fe99998c114632444fb2510b2de0e515bfe8e244197c",
+    "formlogic/backend/src/Services/Workspace/VacancyReader.php": "8f655b96f550bc0b73e20deaaefb0570ebc4f965a063bb0adf35f7a1ceb65bed",
+    "formlogic/backend/src/Services/Workspace/ValidationApproval.php": "77e584f1e275bbff145dea4cf8c062251c6af864bcaa532fa0b92793fca5a243",
+    "formlogic/backend/src/Services/Workspace/VisitorReader.php": "18d5fb9738278edc6d5a16ca4d2a07db7f69d73bbe82b24151e9f2a3ffe1e7e6",
+    "formlogic/backend/src/Services/Workspace/WorkspaceLifecycle.php": "1c6462ad4c4a113253de67aef24d18471e3f51bc6e43ceaaa727559446b73c4a",
+    "formlogic/backend/src/Services/Workspace/WorkspaceService.php": "1f92a709088dcf3d513b841e567ae8fb205dc50d636ce7932ef35d5c82634330",
+    "formlogic/backend/tests/Integration/AuthorityLookupTest.php": "e83ed142fa55267a4b076e5546fb74ac9a37212b29bd48e09e05e01a2d50b0f2",
+    "formlogic/backend/tests/Integration/ChecklistTest.php": "1cfad35f7fe209535a9523b43ed8b119d367088bd959646153d8251a7139fe14",
+    "formlogic/backend/tests/Integration/DispatchRoutesTest.php": "ac094539b7932ed45c32bd2427d9da379ee98811ef93a5afe231cdf72b87b2c3",
+    "formlogic/backend/tests/Integration/E2eeTestCase.php": "38a68129211b65fc2935ff283604815793303da4ad8655684e54cf8f12260ea4",
+    "formlogic/backend/tests/Integration/FieldServiceEvidenceTest.php": "57c47bc2c20793205a8c6ab791f448149602fe4c80a6547c3a317053ddab809d",
+    "formlogic/backend/tests/Integration/FinanceEvidenceTest.php": "105def152c7e6ae9d6c6d4726c73104e56642ab7a849fa74457b8f101d66a105",
+    "formlogic/backend/tests/Integration/HireConnectionsTest.php": "d7c48a3a9b7b46dcd444f0df49b39bb555ba21ac105a426656fb73447e8c03c4",
+    "formlogic/backend/tests/Integration/HireHostChecks.php": "a8cf335561c4933245936350149d131e866661e260dd2c3696f9f979c5e469a3",
+    "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php": "00a816bd94df8762e0b0a08d56837ecc9fab63944a411ac016f41d505bc383f6",
+    "formlogic/backend/tests/Integration/MediaFixture.php": "1fed750a2eaa9465e62a41145b3a98a2c788abdc6601c6b08b0d9214f73dff38",
+    "formlogic/backend/tests/Integration/MediaRoutesTest.php": "ca790d3c0b7ad2143d2b80eaeade062a50f9da13ae51e024387b5e297f1f56be",
+    "formlogic/backend/tests/Integration/OperationsReaderTest.php": "7c6947a9e0a86e3516e4ed61836679cfaefc4ceedccade257c7e33b58394796a",
+    "formlogic/backend/tests/Integration/RequestEvidenceTest.php": "6a5e14b9527c9b94c41a6b526aa4bd82253b569be85fa927090e8c80ee54da51",
+    "formlogic/backend/tests/Integration/RequestWizardChecks.php": "b9da9dd99988cf6dd14f6da41fb817bbe1cb188b101b785d25a4c8809ed5739e",
+    "formlogic/backend/tests/Integration/ReviewDecisions.php": "4e1cac6429b801d139ee2e601353a0ccfa2ce5f8d38fb702c2e4e679de96af86",
+    "formlogic/backend/tests/Integration/RosterEvidenceTest.php": "09d2b9b86577820b9a9b2419ee82ed4fd1636452ba559c9d6ab2b11ced05d0c2",
+    "formlogic/backend/tests/Integration/RouteCardsTest.php": "3ff0b79408b61000e284b05270851c01c809992d50f4c337365e3f9a856b2499",
+    "formlogic/backend/tests/Integration/ServiceProposalTest.php": "1acc5bee60766e5739ebeeed613e7c5c77da442045872d316d696f6f00c77e1d",
+    "formlogic/backend/tests/Integration/ServiceReminderTest.php": "0dc9401555fff52fd5caa141ab59416627289e9fe7e176a28965f35b5367cb62",
+    "formlogic/backend/tests/Integration/SessionEvidenceTest.php": "e33327a5604feb16b772d8cc5eae526759292e8634d2c422cec325ed4f3521bf",
+    "formlogic/backend/tests/Integration/SettlementEvidenceTest.php": "148635216519bc05a8c7b4b7030fa82390f9c42f584eb4bffb1411edde96e5aa",
+    "formlogic/backend/tests/Integration/SourcingRoutesTest.php": "bdfaf8a88f76d9c8d3f4520289fc8dc7f1d96a1f05737a699082765670fe4c21",
+    "formlogic/backend/tests/Integration/SpecialistFixture.php": "9e5cea0e1b5aa3cbb8547a74748c787297c63c8f91e9f64a6b3f3f3f69fabbd1",
+    "formlogic/backend/tests/Integration/SuiteAssetReviewTest.php": "685c45a38434f602724fa0100d8ca27ab5645e152f73caae672c79d40beee203",
+    "formlogic/backend/tests/Integration/SuiteCollectionHandoffTest.php": "545d5194525eb88d9681bc4df646b850c44c52462dbda092108b6c34aba2f09b",
+    "formlogic/backend/tests/Integration/SuiteCourierHandoffTest.php": "e8d8c28c7c55bfc73a9cc64b7b913f3d804d3a2701d7a07c25cb4cb01872db0c",
+    "formlogic/backend/tests/Integration/SuiteDecisionLookupTest.php": "045c4ff998b96aabbb81a28d52c3d8f52d7bc7e603566018dd9cd733d0c16942",
+    "formlogic/backend/tests/Integration/SuiteDutyTest.php": "ec75fbba4a605eaa66a196bfec51acb9592e1ba0af87771144a96941bf71b87b",
+    "formlogic/backend/tests/Integration/SuiteFinanceReviewTest.php": "442a324603a9e4048fa19ee616b48cd6db75db665d2fd3f0819f148fa36782be",
+    "formlogic/backend/tests/Integration/SuiteHandoffFixture.php": "967f18254c375b307b719de54716b75237163d0bdf2e20b8883bfcfc0e2a7157",
+    "formlogic/backend/tests/Integration/SuiteHireChecks.php": "910281a0bb125952a13f9ec99fb79d820a5fbc7fc787ba77d6df56d13ce74c6e",
+    "formlogic/backend/tests/Integration/SuiteLookupFixture.php": "1ee0491ff01c65275742bafddff9aa0beb7aec5a4b50ad324c36e0222cbd9c6a",
+    "formlogic/backend/tests/Integration/SuiteLookupTest.php": "3289be912cdc6c9816b6344c7bd6d4754038a0608506d6d1aa9927636b29fa38",
+    "formlogic/backend/tests/Integration/SuiteMediaReviewTest.php": "2fedb5f8847cff5c635ccb9f131b2a027d3e2f2b84d7eb93acb6bc0a7e7d4892",
+    "formlogic/backend/tests/Integration/SuiteMembershipTest.php": "3216590bce555690eba3c0654c53fba8a83fa151823b873f363b4a3b0e7d5a62",
+    "formlogic/backend/tests/Integration/SuitePeerFixture.php": "7867a13875c9e34d1c6d81edfd534787571b7637b1a77b576c4acb69b6b81148",
+    "formlogic/backend/tests/Integration/SuitePrivateLookupTest.php": "3568fda8c7bdd991341db6e0802e7839a3538881509d50c7843b247a6e4abf00",
+    "formlogic/backend/tests/Integration/SuitePrivateSupportTest.php": "2d14636790a376efc36c489b1a02dc5d555e87c26d6a6f7daf3c6a5523ff4637",
+    "formlogic/backend/tests/Integration/SuiteProductionTest.php": "58165f0fa718508285253054fad02df665ba2789bb516bbf35387eaabde4c8fa",
+    "formlogic/backend/tests/Integration/SuiteReleaseReviewTest.php": "c8c70bc97121a9c2fadb976f6e673f5b5f5cf80bfaab2041ed92c64407462c5d",
+    "formlogic/backend/tests/Integration/SuiteReviewerFixture.php": "626c18626e923f38b860a490bc15deccd3a1116efc1738099c45e2998b0f4b16",
+    "formlogic/backend/tests/Integration/SuiteRosterReviewTest.php": "4b3592ee1324cc58440b036d8ae9314676ef168bc426da9b3d577bdd8d2637c1",
+    "formlogic/backend/tests/Integration/SuiteScheduleReviewTest.php": "dc08d165a6824c16612d7213ec07e8a7c67391ff8af0ef82a972e9d61336cd5d",
+    "formlogic/backend/tests/Integration/SuiteServiceFixture.php": "52a40c23dd3d7e378b4be4a0a6d411cffab48c031b85a5fda7c0147923f4b6fd",
+    "formlogic/backend/tests/Integration/SuiteServiceReviewTest.php": "e45ec97112aee5b6691ed654937d444fd7889ae0f7871fd4cef6759d7406e327",
+    "formlogic/backend/tests/Integration/SuiteShiftReviewTest.php": "422c4809606e8f37693850d5eb4401ca8055aa9a26d97695c46ff32161c1fda2",
+    "formlogic/backend/tests/Integration/SuiteSlotTest.php": "3661612671adbdb3280e96b7aa65f6c61583fc0e695218f7884801f0fe64d1f7",
+    "formlogic/backend/tests/Integration/SuiteSourcingReviewTest.php": "69800007007df1c65b5cdb9ce698bd26755464390613e54205412b27ed3aba49",
+    "formlogic/backend/tests/Integration/SuiteSupplementalReviewTest.php": "25ed06d53114a6844d35ad3f88996d3cfc1e6566f9c60fe3583f86d3abfe1f28",
+    "formlogic/backend/tests/Integration/SuiteSupplyTest.php": "852600b37a4aaf05b1ed347323040aef846c749551a0f20b18ee2d42a6869705",
+    "formlogic/backend/tests/Integration/SuiteTraceTest.php": "51f03e3abfd2439369b8445b1d587fd3b3499397df33f701010faf1219e8418c",
+    "formlogic/backend/tests/Integration/SuiteTransportReviewTest.php": "a99a50698c9fb3a22525d05423986a83a02c849826dfd81f6556390c162d59f9",
+    "formlogic/backend/tests/Integration/SuiteVacancyTest.php": "ae594daa2e50a64e2b044ca623eecedc2d147f50f4774ae13cf175b226ef6ecd",
+    "formlogic/backend/tests/Integration/SuiteVisitorHandoffTest.php": "01bed5ae708294bbd4dcdbc54dbe96d4dae4ec059362c529fb0a8d04de7f867b",
+    "formlogic/backend/tests/Integration/SupportTest.php": "5afa3c614ddce1d14ab635d3d49f0a24593acbb152f2262b6b89b238555f22c7",
+    "formlogic/backend/tests/Integration/SyntheticGuestRows.php": "303cee31182a8eda7a64fa3527e395b16951ed2066b2a3072982a573825f4575",
+    "formlogic/backend/tests/Integration/TraceEvidenceTest.php": "f6f63f851e1d14bfa6c7260177b192c81827ee68ee58b1ed6ede4b4a08ba5839",
+    "formlogic/backend/tests/Suites/CombinedSuiteBuild.php": "cd7119171610b0d60b9000c582a9dcefb860eeec17866ee8b02e661085dcc70e",
+    "formlogic/backend/tests/Suites/SuiteConsentFixture.php": "61f25ff650843dfa5037fa0336e48fd04ee0fb07846598d0174561042a18cecb",
+    "formlogic/backend/tests/Suites/SuitePackFixture.php": "7a07a30fd08d52ae422b19bf93e5750d8b282d552bfa9a0710832e95701637a4",
+    "formlogic/backend/tests/Suites/SupplyReviewRecords.php": "66cb597ffd7db224aa65ab93270011703796b33129d4ae80d2a3004a8122a2e2",
+    "scripts/suites/trials.php": "432b1a4e88883f19b44834bb35f34f422ee5fa8a7d7f110f503247cf1fb1411a",
+    "scripts/suites/verify-inbox.py": "a24eab68bdd2b3ff8596663713d7dcc1af0ca1971919b4e326147cc710b7b014",
+    "scripts/test-workspace.py": "62d307faeae484ad2de1526526ea806fc1569c6b7cb1e9335229c58297ffc3d4",
+    "release": {
+      "src/Services/Suites/SuiteBlueprint.php": "72aa123751e6cb78a1485ac94fbd14d7fdec276780ff2824ff9cbef198633df5",
+      "src/Services/Suites/SuiteCatalogue.php": "5020bf7614b44817dbb104b9acc0832c4e4b12d119ce0bcef9305b4cc518368e",
+      "src/Services/Suites/SuiteFailure.php": "b90c5add88e650e0c6709f0b0fe5d2258b49957c50baa53b81e7adb5d8f0846b",
+      "src/Services/Suites/SuiteFlags.php": "2470f206b63cf5eee91458bf231d516a49474139977b0af1c1df745fc4ee43d2",
+      "src/Services/Suites/SuiteHome.php": "09e721bd3579b617b239ee3c3c0cac325e1c297de119258fca7e642882c017fb",
+      "src/Services/Suites/SuiteImporter.php": "c360a662741839cc07291cf61e325f12f164b094b21a609c0d73ce12f1de6556",
+      "src/Services/Suites/SuiteJobs.php": "aaf130e51936bc855ed0e03953ade6887b642a42f201cde328e8d48a95de72d7",
+      "src/Services/Suites/SuiteMetrics.php": "730d6436e8f946d6bd475312044965a67326344ce415c1327cf9ccd8698b9bf1",
+      "src/Services/Suites/SuiteMigrations.php": "c34d1128fcec292274d74b297451b6195c1733b21d23a2a0cdb3f748a11ecbb8",
+      "src/Services/Suites/SuitePackage.php": "f447acf4682ec22cac8b1ea3bc12145c6e886eee8e4f87020ab15eb0ef20646e",
+      "src/Services/Suites/SuitePlanner.php": "d6999332837a90064d98bfe466c8f2e9053d766b20922c5d8f2f306785397bf4",
+      "src/Services/Suites/SuiteReadiness.php": "2a83ff5490dbcafb6cd83e028983efe52a9f94836d0bd4ac080f62bbe95f446d",
+      "src/Services/Suites/SuiteReport.php": "9bda97121275a24e2c430ff0d43ba50ba60130523571af69a49d0776e1892476",
+      "src/Services/Suites/SuiteRollout.php": "f6eceb5ddfb2cef38e2dd32b5055e7c1d835beb9bed351771bf0bf628896027c",
+      "src/Services/Suites/SuiteRoutes.php": "c7dd52afe1810dcef40fb42fcedfed881a3a649b5b92211a789018b9d52d652a",
+      "src/Services/Suites/SuiteSchedule.php": "ac8167ce99bad001f651fae1f3b5eb1f7eec51b8d48e74a91209bf9cd3102cff",
+      "src/Services/Suites/SuiteStore.php": "01e7f53a91e35d20b4ab0311da01c79410286a4b63fcb6f1a966ac448d047ae3",
+      "src/Services/Suites/SuiteWorker.php": "ecb28b9d7555a605bd2ace67964584c0b736a6e9240fb34d95c62ffeb6cbaabc",
+      "src/Services/Suites/SuiteWorkerHealth.php": "895f7b4efc26b816960b8be9cf40fe11fbb52ddf183f5b950286c1e21d961b33",
+      "src/Database/SuiteSchema.php": "e193589f9540366e497f6a678fd572640927824f8e91a42331e747a2ded53ec6",
+      "resources/suites/pack-pins.json": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+      "resources/suites/blueprints.v1.json": "a7a92b027d22e16b416c61ec651e88a921406503ccfef066ab2341bd2666d7d0",
+      "resources/suites/catalogue.v1.json": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8",
+      "resources/workspace/suite-adapters.v1.json": "9b7cd0a9fdea918a7993bdd5519bc14a859cbd657826a30cfc72aaf6dcdccde5",
+      "src/Services/Handoffs/SuiteHandoff.php": "193cdeaa59ffc6ce6058aa38bb7f2e520dfc60fbc0f4d0b4874ba882d74b0892",
+      "src/Services/SuiteSetup/OwnerSetup.php": "9daa408c1bf6d5c7c80bbf14bc4b4d6c88372c2d70a4bb30c8ee0be3a475c8b5",
+      "test": "6cc895c4dca5fc08e485001a16bd3d56cbf0f514fbbda4002b8188b516d5752d"
+    },
+    "runner": "b0747f6dbe925f966bd0c3128d9321611bbaa28a0e3db5fbf4b06587683c8546"
+  },
+  "runs": [
+    {
+      "group": "requests",
+      "checks": 15,
+      "tests": 15,
+      "assertions": 1305,
+      "routes": [
+        "C002",
+        "C040",
+        "C058",
+        "C076",
+        "C108",
+        "C175",
+        "C228",
+        "C243",
+        "C251",
+        "C258",
+        "C280",
+        "C313",
+        "C339",
+        "C367",
+        "C428"
+      ]
+    },
+    {
+      "group": "requests",
+      "checks": 14,
+      "tests": 16,
+      "assertions": 1207,
+      "routes": [
+        "C023",
+        "C042",
+        "C059",
+        "C085",
+        "C117",
+        "C203",
+        "C230",
+        "C244",
+        "C254",
+        "C261",
+        "C303",
+        "C314",
+        "C340",
+        "C405"
+      ]
+    },
+    {
+      "group": "requests",
+      "checks": 14,
+      "tests": 17,
+      "assertions": 1164,
+      "routes": [
+        "C032",
+        "C047",
+        "C061",
+        "C099",
+        "C120",
+        "C224",
+        "C236",
+        "C247",
+        "C256",
+        "C265",
+        "C304",
+        "C317",
+        "C344",
+        "C409"
+      ]
+    },
+    {
+      "group": "requests",
+      "checks": 14,
+      "tests": 16,
+      "assertions": 1230,
+      "routes": [
+        "C039",
+        "C053",
+        "C063",
+        "C105",
+        "C148",
+        "C227",
+        "C237",
+        "C248",
+        "C257",
+        "C268",
+        "C308",
+        "C337",
+        "C346",
+        "C421"
+      ]
+    },
+    {
+      "group": "special",
+      "checks": 6,
+      "tests": 6,
+      "assertions": 472,
+      "routes": [
+        "C041",
+        "C089",
+        "C177",
+        "C312",
+        "C334",
+        "C385"
+      ]
+    },
+    {
+      "group": "hire",
+      "checks": 1,
+      "tests": 1,
+      "assertions": 80,
+      "routes": [
+        "C005"
+      ]
+    },
+    {
+      "group": "lookups",
+      "checks": 20,
+      "tests": 20,
+      "assertions": 748,
+      "routes": [
+        "C091",
+        "C121",
+        "C134",
+        "C138",
+        "C142",
+        "C167",
+        "C180",
+        "C186",
+        "C208",
+        "C229",
+        "C305",
+        "C315",
+        "C345",
+        "C358",
+        "C363",
+        "C370",
+        "C386",
+        "C401",
+        "C413",
+        "C435"
+      ]
+    },
+    {
+      "group": "finance",
+      "checks": 32,
+      "tests": 32,
+      "assertions": 2576,
+      "routes": [
+        "C003",
+        "C022",
+        "C044",
+        "C054",
+        "C069",
+        "C092",
+        "C125",
+        "C170",
+        "C276",
+        "C301",
+        "C319",
+        "C352",
+        "C361",
+        "C393",
+        "C426",
+        "C436"
+      ]
+    },
+    {
+      "group": "finance",
+      "checks": 32,
+      "tests": 32,
+      "assertions": 2604,
+      "routes": [
+        "C014",
+        "C029",
+        "C045",
+        "C055",
+        "C073",
+        "C100",
+        "C132",
+        "C235",
+        "C286",
+        "C302",
+        "C326",
+        "C354",
+        "C365",
+        "C394",
+        "C430",
+        "C439"
+      ]
+    },
+    {
+      "group": "finance",
+      "checks": 32,
+      "tests": 32,
+      "assertions": 2625,
+      "routes": [
+        "C018",
+        "C034",
+        "C048",
+        "C057",
+        "C077",
+        "C111",
+        "C163",
+        "C263",
+        "C294",
+        "C309",
+        "C335",
+        "C355",
+        "C376",
+        "C396",
+        "C431",
+        "C446"
+      ]
+    },
+    {
+      "group": "finance",
+      "checks": 32,
+      "tests": 32,
+      "assertions": 2574,
+      "routes": [
+        "C020",
+        "C038",
+        "C050",
+        "C067",
+        "C084",
+        "C119",
+        "C166",
+        "C264",
+        "C298",
+        "C316",
+        "C348",
+        "C357",
+        "C380",
+        "C422",
+        "C433",
+        "C450"
+      ]
+    },
+    {
+      "group": "assets",
+      "checks": 7,
+      "tests": 7,
+      "assertions": 323,
+      "routes": [
+        "C006",
+        "C113",
+        "C130",
+        "C234",
+        "C306",
+        "C372",
+        "C437"
+      ]
+    },
+    {
+      "group": "assets",
+      "checks": 6,
+      "tests": 6,
+      "assertions": 268,
+      "routes": [
+        "C031",
+        "C116",
+        "C152",
+        "C267",
+        "C311",
+        "C373"
+      ]
+    },
+    {
+      "group": "assets",
+      "checks": 6,
+      "tests": 6,
+      "assertions": 271,
+      "routes": [
+        "C070",
+        "C122",
+        "C181",
+        "C288",
+        "C336",
+        "C381"
+      ]
+    },
+    {
+      "group": "assets",
+      "checks": 6,
+      "tests": 6,
+      "assertions": 265,
+      "routes": [
+        "C109",
+        "C123",
+        "C231",
+        "C296",
+        "C353",
+        "C404"
+      ]
+    },
+    {
+      "group": "roster",
+      "checks": 10,
+      "tests": 10,
+      "assertions": 778,
+      "routes": [
+        "C024",
+        "C245",
+        "C318",
+        "C374",
+        "C420"
+      ]
+    },
+    {
+      "group": "roster",
+      "checks": 10,
+      "tests": 10,
+      "assertions": 764,
+      "routes": [
+        "C030",
+        "C283",
+        "C325",
+        "C379",
+        "C423"
+      ]
+    },
+    {
+      "group": "roster",
+      "checks": 10,
+      "tests": 10,
+      "assertions": 790,
+      "routes": [
+        "C204",
+        "C284",
+        "C329",
+        "C382",
+        "C438"
+      ]
+    },
+    {
+      "group": "roster",
+      "checks": 10,
+      "tests": 10,
+      "assertions": 786,
+      "routes": [
+        "C217",
+        "C292",
+        "C366",
+        "C387",
+        "C441"
+      ]
+    },
+    {
+      "group": "service",
+      "checks": 11,
+      "tests": 11,
+      "assertions": 517,
+      "routes": [
+        "C007",
+        "C017",
+        "C060",
+        "C082",
+        "C172",
+        "C193",
+        "C201",
+        "C233",
+        "C279",
+        "C322",
+        "C445"
+      ]
+    },
+    {
+      "group": "service",
+      "checks": 10,
+      "tests": 10,
+      "assertions": 475,
+      "routes": [
+        "C009",
+        "C033",
+        "C065",
+        "C083",
+        "C185",
+        "C195",
+        "C212",
+        "C242",
+        "C289",
+        "C330"
+      ]
+    },
+    {
+      "group": "service",
+      "checks": 10,
+      "tests": 10,
+      "assertions": 448,
+      "routes": [
+        "C012",
+        "C046",
+        "C066",
+        "C131",
+        "C188",
+        "C196",
+        "C213",
+        "C274",
+        "C290",
+        "C331"
+      ]
+    },
+    {
+      "group": "service",
+      "checks": 10,
+      "tests": 10,
+      "assertions": 475,
+      "routes": [
+        "C013",
+        "C056",
+        "C068",
+        "C169",
+        "C191",
+        "C197",
+        "C216",
+        "C278",
+        "C297",
+        "C360"
+      ]
+    },
+    {
+      "group": "media",
+      "checks": 4,
+      "tests": 4,
+      "assertions": 286,
+      "routes": [
+        "C214",
+        "C262"
+      ]
+    },
+    {
+      "group": "media",
+      "checks": 4,
+      "tests": 4,
+      "assertions": 294,
+      "routes": [
+        "C241",
+        "C419"
+      ]
+    },
+    {
+      "group": "media",
+      "checks": 4,
+      "tests": 4,
+      "assertions": 288,
+      "routes": [
+        "C252",
+        "C424"
+      ]
+    },
+    {
+      "group": "media",
+      "checks": 4,
+      "tests": 4,
+      "assertions": 286,
+      "routes": [
+        "C255",
+        "C429"
+      ]
+    },
+    {
+      "group": "sourcing",
+      "checks": 4,
+      "tests": 4,
+      "assertions": 284,
+      "routes": [
+        "C015",
+        "C403"
+      ]
+    },
+    {
+      "group": "sourcing",
+      "checks": 4,
+      "tests": 4,
+      "assertions": 284,
+      "routes": [
+        "C221",
+        "C443"
+      ]
+    },
+    {
+      "group": "sourcing",
+      "checks": 2,
+      "tests": 2,
+      "assertions": 142,
+      "routes": [
+        "C226"
+      ]
+    },
+    {
+      "group": "sourcing",
+      "checks": 2,
+      "tests": 2,
+      "assertions": 142,
+      "routes": [
+        "C390"
+      ]
+    },
+    {
+      "group": "supplemental",
+      "checks": 7,
+      "tests": 7,
+      "assertions": 479,
+      "routes": [
+        "C008",
+        "C087",
+        "C097",
+        "C143",
+        "C222",
+        "C341",
+        "C416"
+      ]
+    },
+    {
+      "group": "supplemental",
+      "checks": 6,
+      "tests": 6,
+      "assertions": 428,
+      "routes": [
+        "C019",
+        "C093",
+        "C103",
+        "C182",
+        "C320",
+        "C351"
+      ]
+    },
+    {
+      "group": "supplemental",
+      "checks": 6,
+      "tests": 6,
+      "assertions": 425,
+      "routes": [
+        "C027",
+        "C095",
+        "C106",
+        "C207",
+        "C332",
+        "C397"
+      ]
+    },
+    {
+      "group": "supplemental",
+      "checks": 6,
+      "tests": 6,
+      "assertions": 429,
+      "routes": [
+        "C051",
+        "C096",
+        "C118",
+        "C211",
+        "C338",
+        "C400"
+      ]
+    },
+    {
+      "group": "release",
+      "checks": 8,
+      "tests": 8,
+      "assertions": 632,
+      "routes": [
+        "C025",
+        "C086",
+        "C179",
+        "C368"
+      ]
+    },
+    {
+      "group": "release",
+      "checks": 8,
+      "tests": 8,
+      "assertions": 636,
+      "routes": [
+        "C043",
+        "C146",
+        "C199",
+        "C418"
+      ]
+    },
+    {
+      "group": "release",
+      "checks": 6,
+      "tests": 6,
+      "assertions": 466,
+      "routes": [
+        "C052",
+        "C164",
+        "C215"
+      ]
+    },
+    {
+      "group": "release",
+      "checks": 6,
+      "tests": 6,
+      "assertions": 476,
+      "routes": [
+        "C072",
+        "C178",
+        "C327"
+      ]
+    },
+    {
+      "group": "vacancies",
+      "checks": 13,
+      "tests": 13,
+      "assertions": 622,
+      "routes": [
+        "C183",
+        "C192",
+        "C205",
+        "C206",
+        "C225",
+        "C307",
+        "C350",
+        "C384",
+        "C391",
+        "C392",
+        "C399",
+        "C407",
+        "C412"
+      ]
+    },
+    {
+      "group": "support",
+      "checks": 20,
+      "tests": 20,
+      "assertions": 1198,
+      "routes": [
+        "C090",
+        "C200",
+        "C266",
+        "C272",
+        "C273",
+        "C275",
+        "C277",
+        "C287",
+        "C293",
+        "C448"
+      ]
+    },
+    {
+      "group": "members",
+      "checks": 10,
+      "tests": 10,
+      "assertions": 572,
+      "routes": [
+        "C232",
+        "C310",
+        "C410",
+        "C411",
+        "C414"
+      ]
+    },
+    {
+      "group": "handoffs",
+      "checks": 24,
+      "tests": 24,
+      "assertions": 1008,
+      "routes": [
+        "C016",
+        "C064",
+        "C081",
+        "C094",
+        "C104",
+        "C107",
+        "C112",
+        "C124",
+        "C128",
+        "C194",
+        "C198",
+        "C219",
+        "C238",
+        "C240",
+        "C249",
+        "C323",
+        "C347",
+        "C377",
+        "C395",
+        "C408",
+        "C417",
+        "C425",
+        "C427",
+        "C449"
+      ]
+    },
+    {
+      "group": "slots",
+      "checks": 14,
+      "tests": 14,
+      "assertions": 860,
+      "routes": [
+        "C010",
+        "C011",
+        "C079",
+        "C080",
+        "C189",
+        "C383",
+        "C406"
+      ]
+    },
+    {
+      "group": "supply",
+      "checks": 18,
+      "tests": 18,
+      "assertions": 1164,
+      "routes": [
+        "C021",
+        "C110",
+        "C129",
+        "C140",
+        "C149",
+        "C190",
+        "C324",
+        "C359",
+        "C378"
+      ]
+    },
+    {
+      "group": "supply",
+      "checks": 18,
+      "tests": 18,
+      "assertions": 1158,
+      "routes": [
+        "C037",
+        "C114",
+        "C133",
+        "C141",
+        "C150",
+        "C291",
+        "C328",
+        "C364",
+        "C398"
+      ]
+    },
+    {
+      "group": "supply",
+      "checks": 16,
+      "tests": 16,
+      "assertions": 1072,
+      "routes": [
+        "C049",
+        "C115",
+        "C135",
+        "C144",
+        "C171",
+        "C295",
+        "C343",
+        "C369"
+      ]
+    },
+    {
+      "group": "supply",
+      "checks": 16,
+      "tests": 16,
+      "assertions": 1005,
+      "routes": [
+        "C074",
+        "C126",
+        "C139",
+        "C147",
+        "C173",
+        "C299",
+        "C349",
+        "C375"
+      ]
+    }
+  ]
+}
