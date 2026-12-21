@@ -104,10 +104,11 @@ TRIALS = {
 
 def industry_report(data, proof, status):
     lines = ['# Industry scenarios and release limits', '',
+             'This table records the stock baseline. See the [combined candidate](OPERATIONAL-STATUS.md) for the latest installed scenarios.', '',
              'Each start below passed installation and home checks. A guide example identifies the intended outcome. '
              'Only the additional evidence column reports suite-level business tests. '
              'All other guide scenarios still need end-to-end qualification. Individual app and adapter tests are tracked separately.',
-             '', '[Machine-readable ledger](progress.json) Â· [Connection evidence](route-verification.md) Â· [Installation samples](verification.json)', '',
+             '', '[Machine-readable ledger](progress.json) · [Connection evidence](route-verification.md) · [Installation samples](verification.json)', '',
              '| Industry | Starts tested | Guide example | Additional evidence |',
              '| --- | ---: | --- | --- |']
     for s in sorted(data['suites'].values(), key=lambda s: s['id']):
@@ -115,12 +116,12 @@ def industry_report(data, proof, status):
         starts = [key] + [o['id'] for o in s['options']]
         require(all(i in proof['starts'] for i in starts), key)
         available = [r for r in s['core']['routes'] if r in status['publicVersionMatch']]
-        suffix = 'Core with matching version and local eligibility â€“ ' + ', '.join(available) + '.' if available else 'No eligible core route matches the public versions.'
+        suffix = 'Core with matching version and local eligibility – ' + ', '.join(available) + '.' if available else 'No eligible core route matches the public versions.'
         limited = [r for r in s['core']['routes'] if r in status['publicTrialMatch']]
         if limited:
             suffix += ' Limited reviews or lookups tested with the installed pair - ' + ', '.join(limited) + '.'
         example = s['acceptance'].replace('|', r'\|')
-        lines.append(f"| {key} Â· {s['name']} | {len(starts)} | {example} | {TRIALS.get(key, 'Installer only.')} {suffix} |")
+        lines.append(f"| {key} · {s['name']} | {len(starts)} | {example} | {TRIALS.get(key, 'Installer only.')} {suffix} |")
     return '\n'.join(lines) + '\n'
 
 
@@ -173,15 +174,15 @@ def remaining_report(pending, ledger, progress, private):
               'Five source upgrades use [private owner releases](authority-trials.md). '
               'The other 20 use [paired SoftN upgrades](paired-handoffs.md) with separate review permissions or a read-only lookup. '
               'These workflows still fail closed in the stock catalogue.', '',
-              '| ID | Source â†’ destination | Private versions | Missing from the released build |', '|---|---|---|---|']
+              '| ID | Source → destination | Private versions | Missing from the released build |', '|---|---|---|---|']
     for key, pair in sorted(private.items()):
         reason = ledger[key]['reason'].replace('|', r'\|').replace('\n', ' ')
-        versions = pair['sourceVersion'] + ' â†’ ' + pair['destinationVersion']
-        lines.append(f"| {key} | {pair['source']} â†’ {pair['destination']} | {versions} | {reason} |")
+        versions = pair['sourceVersion'] + ' → ' + pair['destinationVersion']
+        lines.append(f"| {key} | {pair['source']} → {pair['destination']} | {versions} | {reason} |")
     if pending:
         lines += ['', '## No installed workflow in any tested build', '']
     for mode, keys in sorted(pending.items()):
-        lines.extend([f'## {mode} ({len(keys)})', '', '| ID | Source â†’ destination | Required controls | Evidence or dependency |',
+        lines.extend([f'## {mode} ({len(keys)})', '', '| ID | Source → destination | Required controls | Evidence or dependency |',
                       '|---|---|---|---|'])
         for key in keys:
             item = progress[key]
@@ -189,7 +190,7 @@ def remaining_report(pending, ledger, progress, private):
             scope = ', '.join(item['policies'])
             reason = record['reason'].replace('|', r'\|').replace('\n', ' ')
             test = '../connections/' + record['checkpoint']
-            lines.append(f"| [{key}]({test}) | {item['source']} â†’ {item['destination']} | {scope} | {reason} |")
+            lines.append(f"| [{key}]({test}) | {item['source']} → {item['destination']} | {scope} | {reason} |")
         lines.append('')
     return '\n'.join(lines)
 

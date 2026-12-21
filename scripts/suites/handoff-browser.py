@@ -11,6 +11,7 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--catalogue',type=Path,required=True)
 p.add_argument('--out',type=Path,required=True)
 p.add_argument('--route',choices=[*DESIGNS,'all'],default='C168')
+p.add_argument('--dist',type=Path,help='Current private production build under .git/workspace')
 p.add_argument('--decline',action='store_true')
 args=p.parse_args()
 out=args.out.resolve()
@@ -64,7 +65,10 @@ change(test,[
     (marker,marker+seed),(review,seed+'\n'+review)])
 runner=out/'scripts/test-workspace.py'
 node=(ROOT/'formlogic/ui/scripts/handoff-browser.cjs').as_posix()
-dist=(ROOT/'formlogic/ui/dist').as_posix()
+build=(args.dist or ROOT/'formlogic/ui/dist').resolve(strict=True)
+check((not args.dist or (ROOT/'.git/workspace').resolve() in build.parents) and (build/'index.html').is_file()
+      and not (build/'api').exists() and '"' not in str(build),'Expected a private frontend build without backend files')
+dist=build.as_posix()
 change(runner,[
     ('suites=["--filter","testCreateBrowserFixture","tests/Integration/MiningWorkspaceTest.php"]',
      'suites=["--filter","-(reviewed|lookup)","--fail-on-skipped","tests/Integration/SuiteHandoffTest.php"]'),

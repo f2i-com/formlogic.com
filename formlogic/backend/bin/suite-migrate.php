@@ -5,10 +5,11 @@ use FormLogic\Database\MySQLConnection;
 use FormLogic\Services\Suites\{SuiteFailure,SuiteMigrations};
 use FormLogic\Support\Environment;
 
-if (isset($_SERVER['REQUEST_METHOD']) || PHP_SAPI!=='cli') {
+if (isset($_SERVER['REQUEST_METHOD'])) {
     http_response_code(404);
     exit(1);
 }
+if (PHP_SAPI !== 'cli') exit(1);
 if ($argc!==2 || !in_array($argv[1],['--check','--apply'],true)) {
     fwrite(STDERR,"Usage: php bin/suite-migrate.php --check | --apply\n");
     exit(2);

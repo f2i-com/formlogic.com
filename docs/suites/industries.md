@@ -1,5 +1,7 @@
 # Industry scenarios and release limits
 
+This table records the stock baseline. See the [combined candidate](OPERATIONAL-STATUS.md) for the latest installed scenarios.
+
 Each start below passed installation and home checks. A guide example identifies the intended outcome. Only the additional evidence column reports suite-level business tests. All other guide scenarios still need end-to-end qualification. Individual app and adapter tests are tracked separately.
 
 [Machine-readable ledger](progress.json) · [Connection evidence](route-verification.md) · [Installation samples](verification.json)
