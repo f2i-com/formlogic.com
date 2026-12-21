@@ -1,0 +1,1120 @@
+{
+  "schema": 1,
+  "scope": "Isolated loopback browser and synthetic data. No production sign-off.",
+  "runtime": {
+    "owner": {
+      "drivers": "f4d4396fea5beb8b70dabc22eacc64517e76ecdd49e1436bc83973db535a22ec",
+      "host": "1331bda6c41aeaf1940545df70d9e7aee755e5a7676ccbbcd54a09a18d06ee38",
+      "ui": "12355bf982f93728f54359667c29785cc8fdcc800fc71de2638c06bf14db5271",
+      "pins": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+      "catalogue": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8"
+    },
+    "legacy": {
+      "drivers": "acc63fe71ff1335bbe85bec5fa8c5d035aec843151bc66559afe87a2d1a4ad8e",
+      "host": "1331bda6c41aeaf1940545df70d9e7aee755e5a7676ccbbcd54a09a18d06ee38",
+      "ui": "12355bf982f93728f54359667c29785cc8fdcc800fc71de2638c06bf14db5271",
+      "pins": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+      "catalogue": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8"
+    },
+    "guest": {
+      "php": "736dc83d641226fbeb329ba29e634a02e777d108fd491fd16a744f8fda4cc787",
+      "runtime": "11d8a3edd7cdf7485a53c775663382c531c600f098e30140e04dee0cf6d4b28e",
+      "guard": "96669e13e349db7a46074156bfdc54b830af61c612323b6429f2e0878c664536"
+    }
+  },
+  "viewports": [
+    390,
+    1440
+  ],
+  "screenshots": 156,
+  "routes": {
+    "C004": {
+      "suite": "S01",
+      "suiteVersion": "1.0.0",
+      "selection": "S01-M01",
+      "source": {
+        "app": "FL-002",
+        "version": "1.0.0",
+        "archive": "87aeb84dc04ca32fca927f99dc7bbd95fb1d06d70a1c80589037e17c78cd77e2"
+      },
+      "destination": {
+        "app": "FL-001",
+        "version": "1.1.1",
+        "archive": "9f8f431e76cd0ff5e128de90af161e3309eadc9b709ffef6b28216ddb3a5f3d3"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "reserved kit and processed damage",
+        "available": 2
+      },
+      "screenshots": {
+        "mapping-mobile": "add9130eb2e95e744a95ed853cd9b4b0864397f4056808b8e8749c7655e05850",
+        "mapping-desktop": "c3aa34c1e4447e5a15e3eabbe703e2b8ccf66643b6bdf9ee72030f6924ab3886",
+        "recipient-mobile": "00a72f3847f654e804072338aeb8fce48e0d64c715ca1949c893ec8a924ddcb7",
+        "recipient-desktop": "8d6f52aeb46f744315e5d26d063267d683eca3449df6bf5d831e06951b22d145"
+      }
+    },
+    "C026": {
+      "suite": "S02",
+      "suiteVersion": "1.0.0",
+      "selection": "S02-M03",
+      "source": {
+        "app": "FL-013",
+        "version": "1.0.2",
+        "archive": "9651386f52140e5b2b97ee25cab815845a50b969878f7acba8a7531a2d1dfb7a"
+      },
+      "destination": {
+        "app": "FL-234",
+        "version": "1.0.2",
+        "archive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "b2a037c947e1c75c8f0ce5461c2b72e09c26b307f245f91b834c173b5ce45eac",
+        "owner-desktop": "bf93827df175efb2a46242db1f59fd96ee9118fb5552f60e78f82dabf2f46b42",
+        "recipient-mobile": "04d6f1ee82c0c0e950e0b9635a05a61acb3c2cf11397dcb5a77d748fe44ab3f2",
+        "recipient-desktop": "783a83155d666cfcff9ab0ddf5b18dd19e5f558a16bab5ded54549b01e30dd1a"
+      }
+    },
+    "C036": {
+      "suite": "S02",
+      "suiteVersion": "1.0.0",
+      "selection": "S02-M08",
+      "source": {
+        "app": "FL-019",
+        "version": "1.0.2",
+        "archive": "6499bc2c9896ccd441054feb55c9cc2805ea3ebdb3492a6c5ae5c4558c59f1bf"
+      },
+      "destination": {
+        "app": "FL-250",
+        "version": "1.0.2",
+        "archive": "81471c001af7537e1cff705897ebdc94965b5901bbc7e1fe4f7edffa492a8a4b"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "ef94195f7e60212e4facb1c164bb502bef5ad4013279173d4d98d02651c1ec7f",
+        "owner-desktop": "8d149150fd96a389d2912ab135f547e39361b184baee740b212883459f9003eb",
+        "recipient-mobile": "39c6b0b6993abcfe02534eb071e1633c98b339c87b46be74a686e55d43bfad1f",
+        "recipient-desktop": "74b0f960d607beef62fb92586f5ad60ae1a83e6f736fbd65646f1cf0e931d710"
+      }
+    },
+    "C075": {
+      "suite": "S05",
+      "suiteVersion": "1.0.0",
+      "selection": "S05-M03",
+      "source": {
+        "app": "FL-045",
+        "version": "1.0.1",
+        "archive": "5011b1169cdd93004489d8efa9baf82aa19cca970072ad66417d63bbd2d2c29a"
+      },
+      "destination": {
+        "app": "FL-098",
+        "version": "1.0.0",
+        "archive": "c6b0ea2f41a6f80bc7f692667b3f4f9f9ba7192774c5570928f7d4bf5d46f44a"
+      },
+      "test": "authorityJourney",
+      "outcome": {
+        "mapping": {
+          "fields": [
+            "job_ref",
+            "part_ref",
+            "quantity",
+            "route_ref",
+            "unit"
+          ],
+          "beforeSend": "withheld",
+          "sender": "denied",
+          "decision": "reviewed",
+          "persisted": true,
+          "operation": "independent review only"
+        },
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "35cb4badd63fb91c3671c223f58c33afefca79a464b68f8bafb1d9b06679c1ae",
+        "owner-desktop": "a54365d49147f5e8669d1303fd21e906d8515ed18b0e3614010ede40457c5133",
+        "mapping-mobile": "e180ec52767ce5d281c9d65fbfe94b07cd45adb01ab98b7f91e6c50509c56309",
+        "mapping-desktop": "6c33a6fa1997ce365f251e782888b4c83cdaad9a6eb2a2f1d9ed72461ec9cd19",
+        "recipient-mobile": "4e7e35586b4cdcacb59ad067b009a6366d90ea781e921c9f11c1b66f47d0ff67",
+        "recipient-desktop": "e8cb2b6d947fe1b268a9ab1fded5eb583cf42be21a7fc4d904ba677930fe3bfd"
+      }
+    },
+    "C088": {
+      "suite": "S06",
+      "suiteVersion": "1.0.0",
+      "selection": "S06-M02",
+      "source": {
+        "app": "FL-054",
+        "version": "1.0.2",
+        "archive": "47acf3365d9200a810d92b515c0a13f83ca0edba4be5ec3a3c9e49b1b530217b"
+      },
+      "destination": {
+        "app": "FL-236",
+        "version": "1.0.2",
+        "archive": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "46c8d3076177576f587d336132660fda7f07a9ad098f721195fe1c259b4e5364",
+        "owner-desktop": "5c679e4846604294bcbf89b27a8fa5c8eba1c6da53d452bdc1eed74a20b6bf66",
+        "recipient-mobile": "1a9acfc89792189bbb02ad07c37ea63a3035bd0da44c6235d5a770892f3c605b",
+        "recipient-desktop": "020bc6594f9b2622e9b19e2b155bcea41260e919417a6257002220e3a725f59d"
+      }
+    },
+    "C127": {
+      "suite": "S09",
+      "suiteVersion": "1.0.0",
+      "selection": "S09-M05",
+      "source": {
+        "app": "FL-085",
+        "version": "1.0.2",
+        "archive": "c446324f7f00dca861f900e407a6fc8358f958474137a35efeff4f83edf0f61b"
+      },
+      "destination": {
+        "app": "FL-242",
+        "version": "1.0.2",
+        "archive": "5c343e4eebedde77f880e77dac718e34149ebf8a5fa801d67ad377154824c28e"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "c57552264093fcb8eb5031f86ee22a1f28e0bac88f8010ef77a1f8e7f7427def",
+        "owner-desktop": "8469c52d1295e5abf6418828414a172e252d7da0117ae2fe00fd0394661a269c",
+        "recipient-mobile": "2d608e0b28fd417779d012f2e79cfcaaf98958a3e602fcd72059b0c8d93f47b6",
+        "recipient-desktop": "7ae201e87731a2ac18d9978d0ea612ea508588acf8add231b53164e0f62a0924"
+      }
+    },
+    "C145": {
+      "suite": "S11",
+      "suiteVersion": "1.0.0",
+      "selection": "S11-M02",
+      "source": {
+        "app": "FL-103",
+        "version": "1.0.2",
+        "archive": "b17599ffe9b088706e7d14ac21209085cd4b635a7cd6bbbbd290fa713a0a83ca"
+      },
+      "destination": {
+        "app": "FL-136",
+        "version": "1.0.2",
+        "archive": "a3004aa271416bd8a1dee2632a26d3c1cf664527095695ddb072bcac38151ea1"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "0205c30ec647e369662734d68c4034f7a2aca97e605b6de4494d6c6466e702f9",
+        "owner-desktop": "fd07422116d4d58259f20047d455452f3b9f794b62f2abc11e30a95083c91a47",
+        "recipient-mobile": "82d97b07a39a1c713f959a18d3c1dc8a783535533df1124f95a4615d30f5a545",
+        "recipient-desktop": "1d2891672c1f4dbcc8ef0099303b294e54b837d96cb11bd124c43d0c34313ebb"
+      }
+    },
+    "C153": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12",
+      "source": {
+        "app": "FL-243",
+        "version": "1.0.0",
+        "archive": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c"
+      },
+      "destination": {
+        "app": "FL-111",
+        "version": "1.0.1",
+        "archive": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "scoped lookup",
+        "fields": [
+          "asset_ref",
+          "plant_code",
+          "site_ref"
+        ]
+      },
+      "screenshots": {
+        "mapping-mobile": "a24ec4517bad5d613018136c410bf994bc658cd2ffe2eb2f266b05d39ffda6df",
+        "mapping-desktop": "9dd1ab6d5eb0611eee9a939f84e874773243537dd1d1fb330dd55b3750a3c543",
+        "recipient-mobile": "9d1bbe8af306de98829fc9370c8148f89d69073fa94f341ab9d1cb07312d89a2",
+        "recipient-desktop": "732fdf81d7afd254b919584baf67c4328554577a2e4014d998aae1e6fd3ff6ec"
+      }
+    },
+    "C154": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12",
+      "source": {
+        "app": "FL-243",
+        "version": "1.0.0",
+        "archive": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c"
+      },
+      "destination": {
+        "app": "FL-113",
+        "version": "1.0.2",
+        "archive": "c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "scoped lookup",
+        "fields": [
+          "asset_ref",
+          "plant_code",
+          "site_ref"
+        ]
+      },
+      "screenshots": {
+        "mapping-mobile": "22f8c3ddd47c66a70ef298d0122c2b68deb218246b603c82cf8d0a4f1e1ce079",
+        "mapping-desktop": "c85dbc563cf9d22df6d3bb888081510b8fd528fce2294550ebac8b4df5824a83",
+        "recipient-mobile": "d151bb520f8c9a7ba616997b7645a748919c8e5ac0f89037e769db31022956e4",
+        "recipient-desktop": "dd8cfd90ffe0a5b4222344cc1fcb2493f10f24aed5267a9f6eddd1ca13c099d6"
+      }
+    },
+    "C155": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12",
+      "source": {
+        "app": "FL-243",
+        "version": "1.0.0",
+        "archive": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c"
+      },
+      "destination": {
+        "app": "FL-117",
+        "version": "1.0.3",
+        "archive": "9c479193f081f84f9973c7c8b1445f6f0cd393a343a4b727ae0e165517f5feb0"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "scoped lookup",
+        "fields": [
+          "asset_ref",
+          "plant_code",
+          "site_ref"
+        ]
+      },
+      "screenshots": {
+        "mapping-mobile": "5f184c5865a5e68b8b3b1949b14b6eeae1e2f602795c8a315652aa1e6029ec7b",
+        "mapping-desktop": "e9983c1b1a3c9c8d3bf00914626925146742b76a73418911ce5675083874a452",
+        "recipient-mobile": "016759e4e19c9becaa20148fa5798f78c3861ed6667d7d6be8ff81204af24914",
+        "recipient-desktop": "50595aa31b3f35d505103c2722d27485b6e9cccd126874a5c39d3532eb1188a0"
+      }
+    },
+    "C156": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12",
+      "source": {
+        "app": "FL-111",
+        "version": "1.0.1",
+        "archive": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c"
+      },
+      "destination": {
+        "app": "FL-113",
+        "version": "1.0.2",
+        "archive": "c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "queued internal assessment delivered",
+        "rebuilds": 1
+      },
+      "screenshots": {
+        "mapping-mobile": "b7e696ac45f7d8a565940c9226f9fce54fb07eae447ed881809246f44a4a9d8f",
+        "mapping-desktop": "25c9e95cee59d718af68a67b6bef9c2e75cb4db867a8373261b12d5e3124fee9",
+        "recipient-mobile": "efe1002e06e1799608a6f366a50c52933a2d1d5911a201ebfb4834733beea1b9",
+        "recipient-desktop": "d21195f49bf0aeb528d840fd16871a95744104c3d760f67bc354c6ad52012eba"
+      }
+    },
+    "C157": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12",
+      "source": {
+        "app": "FL-113",
+        "version": "1.0.2",
+        "archive": "c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5"
+      },
+      "destination": {
+        "app": "FL-111",
+        "version": "1.0.1",
+        "archive": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "reviewed completion",
+        "closure": "manual mine owner",
+        "crossAppClose": "denied",
+        "outsider": "denied"
+      },
+      "screenshots": {
+        "mapping-mobile": "f4a3974f6d716f79998cc535fcde0f971e7574a83e1aabd89eecc175499c2b97",
+        "mapping-desktop": "7d09823d86b195ada06f67a83e2a57842cc3c1b04ee790495c74a1242aa11b1b",
+        "recipient-mobile": "685b55c7bd5dd1d7aa0ff9d4407252fe45b0be0348cf431f2b51089b43eab2d1",
+        "recipient-desktop": "b1f094da3215ffde9515c63f3c0a956c80ad1109f6159e562ff83a417bf355eb"
+      }
+    },
+    "C158": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12",
+      "source": {
+        "app": "FL-117",
+        "version": "1.0.3",
+        "archive": "9c479193f081f84f9973c7c8b1445f6f0cd393a343a4b727ae0e165517f5feb0"
+      },
+      "destination": {
+        "app": "FL-111",
+        "version": "1.0.1",
+        "archive": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "scoped lookup",
+        "fields": [
+          "asset_ref",
+          "shift_ref",
+          "start_at",
+          "end_at"
+        ]
+      },
+      "screenshots": {
+        "mapping-mobile": "a674e1fc028303e51254c267255c6a658ded53c2d59c9d1e629003e631751cc1",
+        "mapping-desktop": "fb189a7bd40182c941b631bb6b9621fc53641e5c9584c9c0f667ba9a6bcb27dd",
+        "recipient-mobile": "b46e8575dc76df2491f463e1cd16c0a637ac89f5dc3bb4a2f1a66a6de21c13d8",
+        "recipient-desktop": "bb00723a48f909bf4c3f3d44d1bf1bfb4e9232f625f03b17bc6f0e76abb225ed"
+      }
+    },
+    "C159": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12",
+      "source": {
+        "app": "FL-111",
+        "version": "1.0.1",
+        "archive": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c"
+      },
+      "destination": {
+        "app": "FL-116",
+        "version": "1.0.1",
+        "archive": "8a5d868d56a368dd31532f9fb942df6de0f72c207f69d9e9c18b07f0b7332be9"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "road defect request",
+        "workOrderAuthorised": false
+      },
+      "screenshots": {
+        "mapping-mobile": "95f9b0bc59a803a6c819243b9593d93c6e61b341ca42fd6a6b86cc3d87d37e77",
+        "mapping-desktop": "6aeacaa734ed8a66df6ec6895cd44f332e897d41b0dc58d475878fbd42b935dd",
+        "recipient-mobile": "5dc50f6fe656eb0a603c713290e6079dd657b8dd29b45c460b6f16eccf7a73a8",
+        "recipient-desktop": "87c2f4163232f4235a4d08c687e251659a9deb794f7e8cf87620f340372cd7b9"
+      }
+    },
+    "C160": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12",
+      "source": {
+        "app": "FL-116",
+        "version": "1.0.1",
+        "archive": "8a5d868d56a368dd31532f9fb942df6de0f72c207f69d9e9c18b07f0b7332be9"
+      },
+      "destination": {
+        "app": "FL-111",
+        "version": "1.0.1",
+        "archive": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "scoped lookup",
+        "fields": [
+          "section_ref",
+          "inspection_ref",
+          "status"
+        ]
+      },
+      "screenshots": {
+        "mapping-mobile": "1823105967cb837f63c4acd229efa92a9d8ac0285078dde38582e746106344f0",
+        "mapping-desktop": "cb0c9c97e07d2c7ef94844e6490e7ca940804f41bb67924638e406e5d0d3827e",
+        "recipient-mobile": "740452b0f06ed8295b188f81c451204874274910907c4e4eee87138301ce2408",
+        "recipient-desktop": "2d01d99c8bb596b6ae8f48eb7fd91d842c861b77d39e958bb042fd7702ef69d7"
+      }
+    },
+    "C161": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12-M01",
+      "source": {
+        "app": "FL-112",
+        "version": "1.0.1",
+        "archive": "03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9"
+      },
+      "destination": {
+        "app": "FL-115",
+        "version": "1.0.1",
+        "archive": "2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "stock transfer",
+        "netKg": 10000
+      },
+      "screenshots": {
+        "mapping-mobile": "63adb66415d59fd20fe65b0402d49918c6d433a267db2d40f951d529403c9ea7",
+        "mapping-desktop": "25bdf64b0a1a770a69ab14405bbf9ff1184aabfcc89467027242792087ce2f35",
+        "recipient-mobile": "f41e5148ba2e5c9f461ef16834542289e455447b9445905eb1561bc0c3195946",
+        "recipient-desktop": "a5eb355087f1739de3a300d910c0b1bb1917f009e9d1888c5711e9d3d51793fc"
+      }
+    },
+    "C162": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12-M01",
+      "source": {
+        "app": "FL-112",
+        "version": "1.0.1",
+        "archive": "03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9"
+      },
+      "destination": {
+        "app": "FL-115",
+        "version": "1.0.1",
+        "archive": "2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "compensating movement",
+        "netKg": 0
+      },
+      "screenshots": {
+        "recipient-mobile": "0864ce89bf342abbdca87608d5bedd77ce791bcf08f2fea914d2d3de6d3157f3",
+        "recipient-desktop": "cec67283b1b256f14e58fee8b26c17f186a8b1ab1266043d864ee47f34a70e29"
+      }
+    },
+    "C165": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12-M02",
+      "source": {
+        "app": "FL-114",
+        "version": "1.0.2",
+        "archive": "66c587f00c94bb1acd249a4038301fae9290ed6815cc111e0091da8e41447798"
+      },
+      "destination": {
+        "app": "FL-125",
+        "version": "1.0.3",
+        "archive": "3ca3191816a9b0f8d96f18aed6057a5bd3e34b538c0a355fee9c8535c6cbfab7"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "82c03538a94534602f2c7e6abda4e65f7751796c42e239baca4143c240c6991f",
+        "owner-desktop": "19d9e725f636483a236505264356e16b5326d71c998f797bacf12bb9735e36a8",
+        "recipient-mobile": "a26cba50bdb3fd8b6a4f53b95bbe1a735994eece91b9faa64035d6d305181bab",
+        "recipient-desktop": "5b222ae8eb61d3602414e9f18b2a26adffe1629135a9dd18a9f3b880f5ddfd4f"
+      }
+    },
+    "C168": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12-M05",
+      "source": {
+        "app": "FL-117",
+        "version": "1.0.3",
+        "archive": "9c479193f081f84f9973c7c8b1445f6f0cd393a343a4b727ae0e165517f5feb0"
+      },
+      "destination": {
+        "app": "FL-119",
+        "version": "1.0.2",
+        "archive": "92df6e7fe5dee3827ed04e0a7c7e614d7ab441a13ba774dd7f0aab6a8aec90b6"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "666e84420aeba6c3404f1a67fdc0e1849963ec35c8a1e60b56267def239b0480",
+        "owner-desktop": "b6287a606faf6123dade2fcae8953f18a6cf2c2136097700c6a87ed3af9c2349",
+        "recipient-mobile": "c81d9ada048a62e620fe05a0ae87a74474e76cd472a243de6187688885d3f21c",
+        "recipient-desktop": "acb0d7d7d423254f6060e30cfdcb0e49c5ad3dde57a7f5895f0e6dba191f924b"
+      }
+    },
+    "C176": {
+      "suite": "S13",
+      "suiteVersion": "1.0.0",
+      "selection": "S13-M05",
+      "source": {
+        "app": "FL-125",
+        "version": "1.0.3",
+        "archive": "3ca3191816a9b0f8d96f18aed6057a5bd3e34b538c0a355fee9c8535c6cbfab7"
+      },
+      "destination": {
+        "app": "FL-129",
+        "version": "1.0.0",
+        "archive": "22f121d6cf45f850a7a7c5daf44cc78437431d5128a8840e65f2fbea4912415c"
+      },
+      "test": "authorityJourney",
+      "outcome": {
+        "mapping": {
+          "fields": [
+            "plot_ref",
+            "receipt_ref",
+            "received_at",
+            "sample_ref"
+          ],
+          "beforeSend": "withheld",
+          "sender": "denied",
+          "decision": "reviewed",
+          "persisted": true,
+          "operation": "independent review only"
+        },
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "e84ff69f3d3902098c1d6bc8401d74592c4c58809bd03f117ccdcb65e0343306",
+        "owner-desktop": "4ecb42eb8b7c22f2c25194c3876e246984d6776f18cabbc17342f2dff29dbb5c",
+        "mapping-mobile": "55183ec5b8cd18e3308332eadbc61277effca3fd82438c600ce700c3efae1805",
+        "mapping-desktop": "25b9f7606dd89edf2c6f30e696f7e26c5226d951afb789b457a190dd39619229",
+        "recipient-mobile": "2f022f4eb7e88a4745b5cbbc005c9987b5aed7696ae98d511906333b369e45c3",
+        "recipient-desktop": "b564ef8bda1f94ce291d22423a3c27d9c1742e07b5d3a9a61818cec180e2efa1"
+      }
+    },
+    "C218": {
+      "suite": "S17",
+      "suiteVersion": "1.0.0",
+      "selection": "S17",
+      "source": {
+        "app": "FL-167",
+        "version": "1.0.2",
+        "archive": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9"
+      },
+      "destination": {
+        "app": "FL-164",
+        "version": "1.0.2",
+        "archive": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "c54d87442c9396e12ba8049775890d3d82545dc23bb8c8d0bf8d5e43b61ba0af",
+        "owner-desktop": "d2a880ebc5d31c8a7c070f72c84360eb45ad594059e9fe43cde394d40f23d823",
+        "recipient-mobile": "0f1674b47b96fc66684460e3cb5e14fbff499baaf06b64f624dfa0d472ad531b",
+        "recipient-desktop": "f8e0129ef1351f73cf1721b7a6d910522f17de68f25b1134c8395e22f1ed2181"
+      }
+    },
+    "C220": {
+      "suite": "S17",
+      "suiteVersion": "1.0.0",
+      "selection": "S17",
+      "source": {
+        "app": "FL-169",
+        "version": "1.0.2",
+        "archive": "123f6a04d21ac281602a67811ebbf4c553ceea372cc75560da57630cdff5282f"
+      },
+      "destination": {
+        "app": "FL-164",
+        "version": "1.0.2",
+        "archive": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "4095b840f8ca5fc2b960bca99d50161cc788b55ba5b265bf2b4b076dd2d089f2",
+        "owner-desktop": "0458c962e486665b649acd258428ec121c1dc481b9e4049f4efefae700482773",
+        "recipient-mobile": "8df81fc224cf1a0066f6176fd577dece1d941a00da5695007764233234bb6b4f",
+        "recipient-desktop": "eca9ae2d616c7c7962dd799e5c483e3b9d8f6c356554691082f8e7ac86dea4dc"
+      }
+    },
+    "C253": {
+      "suite": "S21",
+      "suiteVersion": "1.0.0",
+      "selection": "S21-M01",
+      "source": {
+        "app": "FL-202",
+        "version": "1.0.1",
+        "archive": "ec31bffea9dd78f662636337188b11ceabac365c91214ea21c53963509c650e3"
+      },
+      "destination": {
+        "app": "FL-201",
+        "version": "1.0.0",
+        "archive": "15ffe6a8e9c3511959fe5e5f4acba6f4fa3ab784286c0a14861e3cc2c3934ce7"
+      },
+      "test": "authorityJourney",
+      "outcome": {
+        "mapping": {
+          "fields": [
+            "print_size",
+            "quantity",
+            "release_ref",
+            "selection_ref",
+            "unit"
+          ],
+          "beforeSend": "withheld",
+          "sender": "denied",
+          "decision": "reviewed",
+          "persisted": true,
+          "operation": "independent review only"
+        },
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "99b867c75ef4c7a368555fc404c2f6c08f7935f6dbc928b1685f6476e9a8d4ba",
+        "owner-desktop": "15cc38ac0e598da44b277137b587ae73b2d96dee35049531a84bdda187d82e76",
+        "mapping-mobile": "423a0b6adfaf285997c5432ceaffc1521589cc7f61b9d576621334aa1141e603",
+        "mapping-desktop": "badadd950301d530824c1a7090eae6f166fb238f905501aaa1c812744f0f138a",
+        "recipient-mobile": "86365f1d79a862c6181cabea57f5ac28cca9e88c3849aec92fc26b36c4d47657",
+        "recipient-desktop": "813762987a5cb10a082de5f5b6683b39576f8651af4dc58bebeb40b34a0d2ee9"
+      }
+    },
+    "C260": {
+      "suite": "S21",
+      "suiteVersion": "1.0.0",
+      "selection": "S21-M04",
+      "source": {
+        "app": "FL-208",
+        "version": "1.0.1",
+        "archive": "1cc9b741a489629dfa04d9f9c96201499df3cd023aba32d31f4a8ed080404f76"
+      },
+      "destination": {
+        "app": "FL-201",
+        "version": "1.0.0",
+        "archive": "15ffe6a8e9c3511959fe5e5f4acba6f4fa3ab784286c0a14861e3cc2c3934ce7"
+      },
+      "test": "authorityJourney",
+      "outcome": {
+        "mapping": {
+          "fields": [
+            "book_ref",
+            "edition_ref",
+            "proof_ref",
+            "quantity",
+            "unit"
+          ],
+          "beforeSend": "withheld",
+          "sender": "denied",
+          "decision": "reviewed",
+          "persisted": true,
+          "operation": "independent review only"
+        },
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "fb915426f8b25becc395dc5906c88d64107015a365d416923041c17e4b902113",
+        "owner-desktop": "26a3c6db385e24800079a23a95b6550d3c08788ed106032d30988734bf30117d",
+        "mapping-mobile": "9d77237b105af9c38428dae8823c151834881981c4a4e9be283fd5b3006e8a28",
+        "mapping-desktop": "61969eaa04b49b6bdee7aafc917890c412aa3f17d7b65e485befd0ad21a89d22",
+        "recipient-mobile": "75cd322b388daa2e836a59c7d9b5cbf5a17a641370025d0336a54a028d4ab4f4",
+        "recipient-desktop": "2b2107946537cf4187f4413b367ec5de33a40f1aa30d97efbf066defc2ceab1a"
+      }
+    },
+    "C281": {
+      "suite": "S23",
+      "suiteVersion": "1.0.0",
+      "selection": "S23",
+      "source": {
+        "app": "FL-229",
+        "version": "1.0.1",
+        "archive": "9fc7297d6f38eb0dadb1c3cf223c364b37aaca8ad2f94c26e7eedf5ea6bb07ef"
+      },
+      "destination": {
+        "app": "FL-224",
+        "version": "1.0.0",
+        "archive": "cfc2b08004861e2921fbcd0608cb42f9bc446c0bc0f527585deb10cc9b09a2af"
+      },
+      "test": "authorityJourney",
+      "outcome": {
+        "mapping": {
+          "fields": [
+            "due_date",
+            "requirement_ref",
+            "tender_ref"
+          ],
+          "beforeSend": "withheld",
+          "sender": "denied",
+          "decision": "reviewed",
+          "persisted": true,
+          "operation": "independent review only"
+        },
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "5bb52dc5564da988e461cdefd684be4257e4b49693cf126ca6c185b5eec0c0cd",
+        "owner-desktop": "62719e22d300a4c6217677bebad2c0e7004f804b158b4a399985b3e3fc0528f7",
+        "mapping-mobile": "6e6b15bd6f802e81f3abcd1759e9eb3208ba6d0b6bfa9236eb69874c17f69e01",
+        "mapping-desktop": "4a0ff26904eb7e3af3b250bfba3663838a6f257d101448f8ead6b64bbc9e12fb",
+        "recipient-mobile": "4850b161ea2715e75cd2d24b2c611c111187efa35bf58fb27eacce25f33b67a7",
+        "recipient-desktop": "160a6d4a704ba132e4a93962a40bc306e1cb921c1e9f7e14a051588a70adfac5"
+      }
+    },
+    "C282": {
+      "suite": "S23",
+      "suiteVersion": "1.0.0",
+      "selection": "S23-M08",
+      "source": {
+        "app": "FL-230",
+        "version": "1.0.2",
+        "archive": "41bcca9fbe1816b168c54a0ba365a1016ec859845ae84d8153d03c830146f394"
+      },
+      "destination": {
+        "app": "FL-235",
+        "version": "1.0.2",
+        "archive": "de9aedfaf4c5c5940cc50c49e90c051ba36138a94d47491bfeeeef557aa327ee"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "fec6102d00be7acceae40fc5de96ebc70b323be4b3dbea2ba4fcfcfcb7f49b13",
+        "owner-desktop": "dd9a18d307ba6cdd66a3443d540365c37adff434d2f3561ed7e7db581b30165d",
+        "recipient-mobile": "d408117439ee8314c31d9c85a0c5c761662d4bcaf5394ee0dead274cdf3e3ca2",
+        "recipient-desktop": "5b289edbb987ca9d10c50fc49d699a0f0143e69c5c79c440861631b1ed89096b"
+      }
+    },
+    "C285": {
+      "suite": "S24",
+      "suiteVersion": "1.0.0",
+      "selection": "S24-M01",
+      "source": {
+        "app": "FL-233",
+        "version": "1.0.2",
+        "archive": "4184351d69b095b7ed3ac9b0941095290b6927f8051d553c9ec7165f14c3822b"
+      },
+      "destination": {
+        "app": "FL-236",
+        "version": "1.0.2",
+        "archive": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "04a89a8c9e72c5afb8a2c917420fa93eb03887b83e6569f50fc88cb1d5ca3809",
+        "owner-desktop": "c508b1aa842338e04136a01b627e5d89cb248f43a647b08eb5e1d9ca63b5791b",
+        "recipient-mobile": "fa7160ca49d53baa7e21080870ff4d8faa859b774a33a03f880a18ecd264b658",
+        "recipient-desktop": "e2db7907ad015c525aec7737424bc58af3fb2e142359be33bc2fa3dedaf9ae29"
+      }
+    },
+    "C356": {
+      "suite": "S10",
+      "suiteVersion": "1.0.0",
+      "selection": "S10-M07",
+      "source": {
+        "app": "FL-091",
+        "version": "1.0.2",
+        "archive": "42ec2ea38f824089075f82ee8af09164330d6bfc4b149df6784220c3d9df6eaa"
+      },
+      "destination": {
+        "app": "FL-234",
+        "version": "1.0.2",
+        "archive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "2fd1668e8d79fd3813d3e8b1ab08b7f07685bdecb4a6d731a937ea716ca250e5",
+        "owner-desktop": "386de11898ef27f3e6949912f7de38a6822e89ef48a4855233d3856373a80533",
+        "recipient-mobile": "ea21deb953c147bcdb4b61b01b71ddcd0ad189e1770ade1a6d670ae00df91c45",
+        "recipient-desktop": "2c1e23664f029c6903c09f534fe529e3584017033bcbf2c0589b6bfbf0a4c642"
+      }
+    },
+    "C371": {
+      "suite": "S12",
+      "suiteVersion": "1.0.0",
+      "selection": "S12",
+      "source": {
+        "app": "FL-113",
+        "version": "1.0.2",
+        "archive": "c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5"
+      },
+      "destination": {
+        "app": "FL-117",
+        "version": "1.0.3",
+        "archive": "9c479193f081f84f9973c7c8b1445f6f0cd393a343a4b727ae0e165517f5feb0"
+      },
+      "test": "legacyJourney",
+      "outcome": {
+        "operation": "scoped lookup",
+        "fields": [
+          "asset_ref",
+          "component_ref"
+        ]
+      },
+      "screenshots": {
+        "mapping-mobile": "7c3e72edfe1195c8696036730008168a026224d660bb96419b731243823c156c",
+        "mapping-desktop": "47b91b2323f4a16749e0bc5ac3dd78ebfe66adeede219581ced23e390a4031ed",
+        "recipient-mobile": "c30402e2c3d7e05612dcf6b03adc5bef7b6737ddf4a46e296a386ed69c1a1d3e",
+        "recipient-desktop": "e55bbf7be0143ee000097305cfb0c8ab810843afb08256c3a2b492ebf50e8db8"
+      }
+    },
+    "C388": {
+      "suite": "S15",
+      "suiteVersion": "1.0.0",
+      "selection": "S15-M03",
+      "source": {
+        "app": "FL-145",
+        "version": "1.0.2",
+        "archive": "0cf9cb6a243d6ba41ca9b422090df0ab3530f27393cac345d38a73219305cf8b"
+      },
+      "destination": {
+        "app": "FL-234",
+        "version": "1.0.2",
+        "archive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "8377af26aa5f1db9cbbc1197ab046c6b8c9ee1d364d718b7eaa5666e8905250b",
+        "owner-desktop": "b300a23c9c3678944f4f22d0c0f259c904565de064d4735527e43775a12d9d88",
+        "recipient-mobile": "61733baf783f6e369fff7e1b83a0f6e6c6c9187f2ad1354cd15982de8ee4f96d",
+        "recipient-desktop": "a23516915246d43df0f639b79ea49f4166a51c7d9a5df3460ed97f9463964973"
+      }
+    },
+    "C389": {
+      "suite": "S15",
+      "suiteVersion": "1.0.0",
+      "selection": "S15-M04",
+      "source": {
+        "app": "FL-146",
+        "version": "1.0.2",
+        "archive": "162e24a98f0a18ccb15596cbd8e88a05914295d6f0da69b8707ddbfa1b7f09d3"
+      },
+      "destination": {
+        "app": "FL-234",
+        "version": "1.0.2",
+        "archive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "f2a6bb47964739399cbd55d347a6a92cf04ee63dc3ecf193c38d2122fbdd7887",
+        "owner-desktop": "db4eccf0f6f2e2b8166536f68dc35bc3881cd5d599324c434109fdc87d22bc95",
+        "recipient-mobile": "bef089fb1ee8613298fb82f6f27d9ae5e4989ff10c34ca1e821f2855d4ef420b",
+        "recipient-desktop": "0c2b7d72c02c933b215af7aa2923f29d60fa0ffd98c8748a2478a076ca60a76a"
+      }
+    },
+    "C402": {
+      "suite": "S17",
+      "suiteVersion": "1.0.0",
+      "selection": "S17",
+      "source": {
+        "app": "FL-167",
+        "version": "1.0.2",
+        "archive": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9"
+      },
+      "destination": {
+        "app": "FL-234",
+        "version": "1.0.2",
+        "archive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "4b11985ee80bbe0cca89434afeeb17463d6e675ddd113a29c9c401fbca0eca32",
+        "owner-desktop": "538aa0993bf84643d08784ed24a96bec91f1a3ff9825818ffeb874ce9f4b99e9",
+        "recipient-mobile": "0f21616c13ab992d05edb893c1f2300fe09e88c570f30e8f1c88789fca0af85a",
+        "recipient-desktop": "c34e7eb43594503008434dff39a9b170a2c73908380d685d33db8fa6eaec776c"
+      }
+    },
+    "C434": {
+      "suite": "S24",
+      "suiteVersion": "1.0.0",
+      "selection": "S24-M02",
+      "source": {
+        "app": "FL-215",
+        "version": "1.0.2",
+        "archive": "58ecb42c8cb196c2a375f5b957bc557f175ebb2f587768e086ba667f9be510bd"
+      },
+      "destination": {
+        "app": "FL-236",
+        "version": "1.0.2",
+        "archive": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "6f588856d1d439dd6d08eb9dbf0395d9375bc7ee3f3653c1285fa0afd70f5360",
+        "owner-desktop": "03a8f0c07828ca953d5343a33f45782e33459a56154cf01cc2d27a3fc8235382",
+        "recipient-mobile": "4431738cd25106c5dfba5253a08dbe9b3ecf2e4c0c23aaa0b6932066d098d6a8",
+        "recipient-desktop": "ec1e826ed108c2719d16457f9fa90b7c0a815a4b663cc197f4d4974fc2fb113d"
+      }
+    },
+    "C440": {
+      "suite": "S23",
+      "suiteVersion": "1.0.0",
+      "selection": "S23-M07",
+      "source": {
+        "app": "FL-228",
+        "version": "1.0.2",
+        "archive": "92272553898695de5aaa49e3e278d00605f59a3bfd3d276f97494a5ecb6d8b89"
+      },
+      "destination": {
+        "app": "FL-250",
+        "version": "1.0.2",
+        "archive": "81471c001af7537e1cff705897ebdc94965b5901bbc7e1fe4f7edffa492a8a4b"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "7eead0b0b8c4d1a2ca1e19bbb639e99ed2d1a257bf07adb81b15c5988f07e8c7",
+        "owner-desktop": "4fe290f9742d8b047a31558b22db18bc035ebbe23f0d0cd4bc5a2e7843049f18",
+        "recipient-mobile": "8334670712982586dc2058a2a285070ee999bb48eb4d5d0f272e0b476054e13c",
+        "recipient-desktop": "667b9e83697eec6e6e11a294490c8cfd0d71eac3127f4404d0416a839810c1d3"
+      }
+    },
+    "C442": {
+      "suite": "S24",
+      "suiteVersion": "1.0.0",
+      "selection": "S24",
+      "source": {
+        "app": "FL-232",
+        "version": "1.0.2",
+        "archive": "74f220186f7105e1097effbd1c7859cf3ff1f974bf2e0fc0791c052d359acf65"
+      },
+      "destination": {
+        "app": "FL-164",
+        "version": "1.0.2",
+        "archive": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "granted",
+        "recipient": "lookup",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "a50b9b6be92bc4280f999a2d10a7e1571951df7de860b34f2b83c33054bd19d3",
+        "owner-desktop": "72d6fa59e79e22d8ed9ad2c7b81f3c629717417361b16f6877ede896fa7ea746",
+        "recipient-mobile": "7bf408aab9f57117c6bed6b07aae719e6f3ad20627c1e81504220c6b543804ec",
+        "recipient-desktop": "9d0ea70a8a05c9ea2f3c1cea7ad5138800c883849d45f57118938f6dd827383d"
+      }
+    },
+    "C444": {
+      "suite": "S24",
+      "suiteVersion": "1.0.0",
+      "selection": "S24-M02",
+      "source": {
+        "app": "FL-235",
+        "version": "1.0.2",
+        "archive": "de9aedfaf4c5c5940cc50c49e90c051ba36138a94d47491bfeeeef557aa327ee"
+      },
+      "destination": {
+        "app": "FL-236",
+        "version": "1.0.2",
+        "archive": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "1ac722a7cb9e6d0f3f26c50204849024a236da6cd51cf00391269f8c99c16bd7",
+        "owner-desktop": "c31f31826f3fdf226a60abab456ba0dc57a05e731daccd49391a8c46d8d496b8",
+        "recipient-mobile": "d61b2731fb3a013edc7fb10b14b624185da5e6f7f39a1272c5032307bf6a44ef",
+        "recipient-desktop": "1906b8cf4a04d1655d757d9451a08073b5a3f77f7f8debeed4cae7d3a24b7fb5"
+      }
+    },
+    "C447": {
+      "suite": "S24",
+      "suiteVersion": "1.0.0",
+      "selection": "S24",
+      "source": {
+        "app": "FL-240",
+        "version": "1.0.2",
+        "archive": "e3609a68ce9c40c48ca52768e2d7c2366c46fba378d68ccb834b327b05c944ed"
+      },
+      "destination": {
+        "app": "FL-232",
+        "version": "1.0.2",
+        "archive": "74f220186f7105e1097effbd1c7859cf3ff1f974bf2e0fc0791c052d359acf65"
+      },
+      "test": "prepare + receive",
+      "outcome": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened"
+      },
+      "screenshots": {
+        "owner-mobile": "78ae457f5ce3561b6c0e83a99adb3d055e40d2b8e13bf7c20ea68c91f1d995d3",
+        "owner-desktop": "fd1250c0f7e126b4703871523f9323be6e5ddbecc4d64366677a4ba747abc9b7",
+        "recipient-mobile": "4ae5b1f8db83e0e37aa8cc0b554c7d16e877c30fd58d47f9afcef62e515cea2a",
+        "recipient-desktop": "1b0d145f9221fcbcb849dfeb79f3d3933284ffd7d21dfc1f3054b2385e1cf33d"
+      }
+    }
+  }
+}
