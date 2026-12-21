@@ -1,0 +1,24 @@
+{
+  "archive": "a4e250f9bd54b73384089dc1ee5f7635344ae1405a05e9654479abeac481d322",
+  "backend": "04ba47556e0d038a7e4f884f81205e2486749a26177f59a5d11ce47bbbd84410",
+  "version": "1.0.2",
+  "schema": 3,
+  "scope": "Isolated FL-111 trial only. Existing suite pins intentionally reject this package.",
+  "original": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c",
+  "runtime": "736dc83d641226fbeb329ba29e634a02e777d108fd491fd16a744f8fda4cc787",
+  "hostBridge": "77b893e6d09a9e0a890b1be82b6bd9672dff4d64822a08666a1a0f86007b23be",
+  "tests": [
+    {
+      "name": "testPopulatedUpgrade",
+      "assertions": 20,
+      "seconds": 5.051385,
+      "result": "passed"
+    },
+    {
+      "name": "testCriticalSupervisorClosure",
+      "assertions": 102,
+      "seconds": 20.195215,
+      "result": "passed"
+    }
+  ]
+}
