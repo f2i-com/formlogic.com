@@ -10,7 +10,7 @@ const tasks: Record<string, [string, string]> = {
   'fl-117-heavy-equipment-standby': ['Check overlapping stoppages', 'Compare the sample stoppages starting at 08:00 and 08:10. Together they should account for 40 minutes of downtime.'],
 };
 
-export function SandboxTask({ slug, onDismiss }: { slug: string; onDismiss: () => void }) {
+export function SandboxTask({ slug, onDismiss, onInstall }: { slug: string; onDismiss: () => void; onInstall?: () => void }) {
   const [step, setStep] = useState<'offered' | 'started' | 'dismissed'>('offered');
   const task = tasks[slug];
   if (!task || step === 'dismissed') return null;
@@ -25,7 +25,7 @@ export function SandboxTask({ slug, onDismiss }: { slug: string; onDismiss: () =
             measurePilot('sample', slug);
           }
         }}>{step === 'started' ? 'Hide task' : 'Try a task'} · {task[0]}</button>
-        <a className="underline underline-offset-4" href={(window.location.pathname === path ? '' : path) + '#install-app'}>Install your own copy</a>
+        <a className="underline underline-offset-4" onClick={onInstall} href={(window.location.pathname === path ? '' : path) + '#install-app'}>Install your own copy</a>
         <button type="button" className="ml-auto underline underline-offset-4" onClick={() => { setStep('dismissed'); onDismiss(); }}>Dismiss task</button>
       </div>
       {step === 'started' && <p role="status">{task[1]}</p>}

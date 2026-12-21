@@ -165,9 +165,11 @@ test('the hosted example starts near the viewport and supports retry and reset',
     resets++;
     return route.fulfill({ json: { reset: true } });
   });
-  await page.route('**/api/test-pottery-frame', route => route.fulfill({
-    contentType: 'text/html', body: '<p>Bookings ' + resets + '</p>',
-  }));
+  let loads = 0;
+  await page.route('**/api/test-pottery-frame', route => {
+    loads++;
+    return route.fulfill({ contentType: 'text/html', body: '<p>Bookings ' + resets + '</p><input aria-label="Class name">' });
+  });
   await page.goto('/');
   const explore = page.getByRole('link', { name: 'Explore SoftN apps' });
   await expect(explore).toBeVisible();
@@ -178,10 +180,32 @@ test('the hosted example starts near the viewport and supports retry and reset',
   await expect(page.getByRole('link', { name: 'Browse the marketplace' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Try Field Ops in this tab' })).toBeInViewport();
   await page.getByRole('button', { name: 'Try again', exact: true }).click();
-  const bookings = page.frameLocator('iframe[title^="Kiln"]').locator('p');
+  const frame = page.locator('iframe[title^="Kiln"]');
+  const example = page.locator('figure').filter({ has: frame });
+  const bookings = frame.contentFrame().locator('p');
   await expect(bookings).toHaveText('Bookings 0');
-  await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  const expand = example.getByRole('button', { name: 'Full screen', exact: true });
+  const exit = example.getByRole('button', { name: 'Exit full screen' });
+  await expect(exit).toHaveCount(0);
+  const draft = frame.contentFrame().getByLabel('Class name');
+  await draft.fill('Wheel throwing');
+  await expand.click();
+  for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(size);
+    await expect.poll(() => frame.boundingBox()).toEqual({ x: 0, y: 0, ...size });
+    await expect(exit).toBeInViewport({ ratio: 1 });
+  }
+  await exit.click();
+  await expect(expand).toBeFocused();
+  await expect.poll(async () => (await frame.boundingBox())!.width).toBeLessThan(844);
+  await expand.click();
+  await page.keyboard.press('Escape');
+  await expect(expand).toBeFocused();
+  await expect(draft).toHaveValue('Wheel throwing');
+  expect([attempts, loads, resets]).toEqual([2, 1, 0]);
+  await example.getByRole('button', { name: 'Reset', exact: true }).click();
   await expect(bookings).toHaveText('Bookings 1');
+  expect([loads, resets]).toEqual([2, 1]);
 });
 
 test('landing bookmarks open their section and respect reduced motion', async ({ page }) => {

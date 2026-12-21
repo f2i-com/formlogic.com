@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CalendarDays, Database, Loader2, RefreshCw } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Database, Loader2, Maximize2, Minimize2, RefreshCw } from 'lucide-react';
 import { api, resolveFileUrl, type MarketplaceDemoSession } from '../../lib/api';
+import { PreviewViewport } from '../marketplace/PreviewViewport';
 
 const LANDING_DEMO_SLUG = 'landing-pottery-studio';
 
@@ -15,6 +16,7 @@ export function HostedAppPreview() {
   const [loading, setLoading] = useState(true);
   const [resetting, setResetting] = useState(false);
   const [frameKey, setFrameKey] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   const preview = useRef<HTMLElement>(null);
   const startedRef = useRef(false);
 
@@ -71,30 +73,56 @@ export function HostedAppPreview() {
 
   return (
     <figure ref={preview} className="lv2-hosted-example">
-      <div className="lv2-hosted-example__bar">
+      <div className="lv2-hosted-example__bar @container">
         <div className="lv2-hosted-example__badges">
           <span className="lv2-hosted-live-pill">
             <CalendarDays size={14} aria-hidden="true" />
             Pottery Studio
           </span>
-          <span className="lv2-hosted-db-pill">
-            <Database size={12} aria-hidden="true" />
-            SQLite
+          <span className="hidden @min-[27rem]:contents">
+            <span className="lv2-hosted-db-pill">
+              <Database size={12} aria-hidden="true" />
+              SQLite
+            </span>
           </span>
         </div>
-        {session && <button
-          type="button"
-          className="lv2-hosted-reset-btn"
-          onClick={() => void handleReset()}
-          disabled={loading || resetting}
-          title="Reset this visitor sandbox back to the initial SQLite seed"
-        >
-          <RefreshCw size={13} className={resetting ? 'animate-spin' : undefined} aria-hidden="true" />
-          {resetting ? 'Resetting…' : 'Reset'}
-        </button>}
+        {session && <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="lv2-hosted-reset-btn min-h-11 min-w-11 justify-center"
+            onClick={() => void handleReset()}
+            disabled={loading || resetting}
+            title="Reset this visitor sandbox back to the initial SQLite seed"
+          >
+            <RefreshCw size={15} className={resetting ? 'animate-spin' : undefined} aria-hidden="true" />
+            <span className="sr-only @min-[22rem]:not-sr-only">{resetting ? 'Resetting…' : 'Reset'}</span>
+          </button>
+          <button
+            type="button"
+            className="lv2-hosted-reset-btn min-h-11 min-w-11 justify-center"
+            onClick={() => setExpanded(true)}
+            disabled={resetting}
+            aria-haspopup="dialog"
+            title="Full screen"
+          >
+            <Maximize2 size={15} aria-hidden="true" />
+            <span className="sr-only @min-[19rem]:not-sr-only">Full screen</span>
+          </button>
+        </div>}
       </div>
 
-      <div className="lv2-hosted-example__stage">
+      <PreviewViewport active={expanded} onExit={() => setExpanded(false)}
+        name="Pottery Studio" className="lv2-hosted-example__stage">
+        {/* Focus the exit first. Keystrokes inside the opaque guest stay in the guest. */}
+        {expanded && <button
+          type="button"
+          className="absolute right-[max(0.5rem,env(safe-area-inset-right))] top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-lg hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+          aria-label="Exit full screen"
+          title="Exit full screen"
+          onClick={() => setExpanded(false)}
+        >
+          <Minimize2 size={18} aria-hidden="true" />
+        </button>}
         {session ? (
           <iframe
             key={`${session.token}:${frameKey}`}
@@ -120,7 +148,7 @@ export function HostedAppPreview() {
             <a href="#sample" className="lv2-guide-link">Try Field Ops in this tab</a>
           </div>
         )}
-      </div>
+      </PreviewViewport>
 
       <figcaption>
         <div>

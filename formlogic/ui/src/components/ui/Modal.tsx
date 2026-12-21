@@ -16,7 +16,7 @@ type ModalProps = {
   description?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
-  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full' | 'window' | 'preview';
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full' | 'window';
   showCloseButton?: boolean;
 } & (
   | { title: React.ReactNode; ariaLabel?: string }
@@ -162,15 +162,12 @@ export function Modal({
     full: 'max-w-[calc(100%-2rem)] sm:max-w-4xl',
     // As wide as the window allows, for a table of data: 'full' is 56rem and '2xl' 64rem.
     window: 'max-w-[calc(100%-2rem)] sm:max-w-[min(96rem,calc(100%-2rem))]',
-    // An app preview is its own scrollable viewport. Give phones the entire
-    // screen, including in landscape, and leave a small gutter on desktop.
-    preview: 'h-dvh max-h-dvh max-w-full rounded-none border-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] sm:[@media(min-height:32rem)]:h-[min(72rem,calc(100dvh-2rem))] sm:[@media(min-height:32rem)]:max-w-[min(108rem,calc(100%-2rem))] sm:[@media(min-height:32rem)]:rounded-2xl',
   };
 
   const content = (
     <AnimatePresence>
       {isOpen && (
-        <div className={cn('fixed inset-0 z-50 flex items-center justify-center', size !== 'preview' && 'p-4 max-sm:items-end max-sm:p-0')}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 max-sm:items-end max-sm:p-0">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -202,7 +199,7 @@ export function Modal({
               // under it, so its confirm button lands in the home-indicator swipe zone —
               // and the studio's dialogs (Add a data type, Add a role, Invite people,
               // Publish) all end in a confirm button.
-              size !== 'preview' && 'max-sm:max-h-[85dvh] max-sm:w-full max-sm:rounded-b-none max-sm:pb-[env(safe-area-inset-bottom)]',
+              'max-sm:max-h-[85dvh] max-sm:w-full max-sm:rounded-b-none max-sm:pb-[env(safe-area-inset-bottom)]',
               'ring-1 ring-black/5 dark:ring-white/[0.06] border border-gray-200/50 dark:border-slate-800',
               sizes[size]
             )}

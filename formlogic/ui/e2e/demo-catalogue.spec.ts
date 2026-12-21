@@ -114,9 +114,12 @@ for (const width of [320, 390, 1440]) {
     const toggle = dialog.getByRole('button', { name: 'Try colours and logo' });
     await expect(toggle).toBeVisible();
     const frame = dialog.locator('iframe');
-    await expect.poll(async () => (await frame.boundingBox())?.width).toBeGreaterThanOrEqual(width < 640 ? width - 1 : width - 40);
-    await expect.poll(async () => (await frame.boundingBox())?.height).toBeGreaterThan(680);
-    await expect(frame).toBeInViewport({ ratio: 0.99 });
+    const assertSize = async (w: number, h: number) => {
+      await page.setViewportSize({ width: w, height: h });
+      await expect.poll(() => frame.boundingBox()).toEqual({ x: 0, y: 0, width: w, height: h });
+      await expect.poll(() => sandbox.locator('body').evaluate(() => [innerWidth, innerHeight])).toEqual([w, h]);
+    };
+    await assertSize(width, 844);
     await toggle.click();
     await dialog.getByRole('button', { name: 'Coastal' }).click();
     await dialog.getByRole('button', { name: 'Store', exact: true }).click();
@@ -130,6 +133,18 @@ for (const width of [320, 390, 1440]) {
     await expect(sandbox.locator('body')).toHaveAttribute('data-colour', '#076582');
     await expect(sandbox.locator('body')).toHaveAttribute('data-logo', 'custom');
     await expect(toggle).toBeFocused();
+    await assertSize(844, 390);
+    await assertSize(2560, 1440);
+    await assertSize(width, 844);
+    await expect(sandbox.locator('body')).toHaveAttribute('data-logo', 'custom');
+    const options = dialog.getByRole('button', { name: 'Preview options', exact: true });
+    await options.click();
+    await dialog.getByRole('button', { name: 'Move controls to the left' }).click();
+    await expect.poll(async () => (await options.boundingBox())!.x).toBeLessThan(width / 2);
+    await options.click();
+    await dialog.getByRole('button', { name: 'Hide preview controls' }).click();
+    await dialog.getByRole('button', { name: 'Show preview controls' }).click();
+    await expect(options).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);
     await expect(launch).toBeFocused();

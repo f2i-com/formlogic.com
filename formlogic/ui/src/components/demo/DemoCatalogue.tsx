@@ -8,7 +8,6 @@ import { api, type CatalogPack, type PackFacet, type PackFacets } from '../../li
 import { useAppStore } from '../../stores/appStore';
 import { cn } from '../../lib/utils';
 import { MarketplaceDemoFrame } from '../marketplace/MarketplaceDemoFrame';
-import { Modal } from '../ui/Modal';
 import { PackIcon } from '../ui/PackIcon';
 
 const pageSize = 12;
@@ -214,29 +213,11 @@ export function DemoCatalogue() {
           Next <ChevronRight className="size-4" aria-hidden="true" />
         </button>
       </nav>}
-      <Modal isOpen={!!preview} ariaLabel={preview?.name ?? 'App preview'} onClose={() => setPreview(undefined)} size="preview" showCloseButton={false}>
-        {preview && <div className="grid h-full grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)] items-center gap-x-1">
-          <button type="button" aria-label="Close modal" onClick={() => setPreview(undefined)}
-            className="ml-1 inline-flex size-11 cursor-pointer items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 focus-visible:outline-2 dark:text-slate-300 dark:hover:bg-slate-800">
-            <X className="size-5" aria-hidden="true" />
-          </button>
-          <div className="py-2">
-            <h2 className="line-clamp-2 text-sm leading-tight font-semibold break-words text-slate-900 sm:text-base dark:text-white">{preview.name}</h2>
-            <p className={cn('mt-0.5 text-xs [@media(max-height:31rem)]:hidden', secondary)}>Temporary copy · Use sample data</p>
-          </div>
-          <div className="col-span-full row-start-2 h-full min-h-0 border-t border-slate-200 dark:border-slate-800">
-            <MarketplaceDemoFrame slug={preview.slug} name={preview.name} sourceProtected={preview.sourceVisibility === 'private'}
-              hasBackend={preview.pluginMeta?.hasBackend} backendRuntime={preview.pluginMeta?.backendRuntime}
-              renderMode={preview.pluginMeta?.renderMode} compact fullHeight autoLaunch />
-          </div>
-          {/* Keep a focusable control after the sandbox so Tab reaches the frame before the dialog wraps. */}
-          <Link aria-label="App details" to={'/packs/' + encodeURIComponent(preview.slug)}
-            className="col-start-3 row-start-1 mr-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs font-medium text-primary-700 hover:underline focus-visible:outline-2 sm:mr-2 sm:text-sm dark:text-primary-300">
-            <span className="hidden sm:inline">App details</span><span className="sm:hidden">Details</span>
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>}
-      </Modal>
+      {preview && (
+        <MarketplaceDemoFrame slug={preview.slug} name={preview.name} sourceProtected={preview.sourceVisibility === 'private'}
+          hasBackend={preview.pluginMeta?.hasBackend} backendRuntime={preview.pluginMeta?.backendRuntime}
+          renderMode={preview.pluginMeta?.renderMode} compact fullHeight autoLaunch onClosePreview={() => setPreview(undefined)} />
+      )}
     </section>
   );
 }

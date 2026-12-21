@@ -153,16 +153,13 @@ async function run(browser, port) {
       // A text-heavy loading screen can meet the initial readiness condition.
       // Wait for the app shell before measuring, including the real logo slot.
       await frame.locator('header, .fl-topbar, .tk-topbar, .tk-door, .tk-brand, .tk-rail').filter({visible:true}).first().waitFor({timeout:20000});
-      if (dashboard) {
-        // The viewer can finish loading the document before the window
-        // animation and stylesheet finish sizing the iframe.
-        await frame.waitForFunction(w => innerHeight > 200 && innerWidth >= Math.min(w * 0.9, 1680), width);
-        const bounds = await el.boundingBox();
-        assert(bounds && bounds.x >= -1 && bounds.x + bounds.width <= width + 1, 'Viewer extends beyond screen');
-        if (width <= 600) assert(bounds.width >= width - 1, 'Phone viewer should use the full width');
-        row.frameHeight = Math.round(bounds.height);
-        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Dashboard overflow');
-      }
+      // Measure the app's layout viewport as well as the frame. A scaled
+      // smaller preview can have correct-looking outer dimensions.
+      const viewport = page.viewportSize();
+      await expect.poll(() => el.boundingBox()).toEqual({x:0,y:0,...viewport});
+      await expect.poll(() => frame.evaluate(() => ({width:innerWidth,height:innerHeight}))).toEqual(viewport);
+      row.frameHeight = viewport.height;
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Host page overflow');
       await frame.waitForFunction(() => !document.querySelector('.k-skeleton'));
       assert.equal(await page.getByText('The sample could not be fully loaded.', {exact:false}).count(), 0,
         'The sandbox reported incomplete sample data');

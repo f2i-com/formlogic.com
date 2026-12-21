@@ -1,5 +1,5 @@
 // This runs in the guest. Count only rendered type and painted marks.
-// The public marketplace deliberately constrains the desktop iframe.
+// The host checks the frame against the browser viewport separately.
 module.exports = function inspectLayout() {
   const logos = new Set(), serif = new Set(), clipped = new Set();
   const label = el => el.localName+(el.id ? '#'+el.id : '.'+String(el.className).split(' ')[0]);

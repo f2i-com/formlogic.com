@@ -16,7 +16,10 @@ for (const width of [360, 390, 768, 1440]) {
   test(`Sample task and slow sandbox reset at ${width}px`, async ({ page }, testInfo) => {
     const theme = width === 390 || width === 1440 ? 'dark' : 'light';
     await page.setViewportSize({ width, height: 870 });
-    await page.addInitScript(value => localStorage.setItem('formlogic-ui-storage', JSON.stringify({ state: { theme: value }, version: 0 })), theme);
+    await page.addInitScript(value => {
+      if (window.top !== window) return;
+      localStorage.setItem('formlogic-ui-storage', JSON.stringify({ state: { theme: value }, version: 0 }));
+    }, theme);
     let starts = 0;
     let resets = 0;
     let proceed!: () => void;
@@ -55,7 +58,11 @@ for (const width of [360, 390, 768, 1440]) {
     await expect(sandbox.getByRole('button', { name: 'Starting Sandbox…' })).toBeDisabled();
     proceed();
     const reset = sandbox.getByRole('button', { name: 'Reset sandbox' });
-    await expect(reset).toBeFocused();
+    const options = sandbox.getByRole('button', { name: 'Preview options', exact: true });
+    const frame = sandbox.locator('iframe');
+    await expect.poll(() => frame.boundingBox()).toEqual({ x: 0, y: 0, width, height: 870 });
+    await options.click();
+    await expect(reset).toBeVisible();
     const task = sandbox.getByRole('button', { name: /Try a task/ });
     await task.focus();
     await page.keyboard.press('Space');
@@ -70,13 +77,25 @@ for (const width of [360, 390, 768, 1440]) {
     await expect(reset).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(sandbox.locator('iframe')).toHaveAttribute('src', /fixture-2/);
+    await options.click();
     await expect(reset).toBeEnabled();
+    await page.keyboard.press('Escape');
+    await expect(options).toBeFocused();
     expect([starts, resets]).toEqual([2, 1]);
     const inner = sandbox.frameLocator('iframe').getByRole('button', { name: 'Review' });
     await inner.focus();
     await expect(inner).toBeFocused();
     await expect.poll(() => inner.evaluate(el => el.ownerDocument.defaultView!.scrollY)).toBeGreaterThan(0);
+    const content = sandbox.frameLocator('iframe').locator('body');
+    await content.evaluate(body => { body.dataset.draft = 'still here'; });
+    await sandbox.getByRole('button', { name: 'Exit full screen' }).click();
+    await expect(content).toHaveAttribute('data-draft', 'still here');
+    await sandbox.getByRole('button', { name: 'Full screen', exact: true }).click();
+    await expect.poll(() => frame.boundingBox()).toEqual({ x: 0, y: 0, width, height: 870 });
+    await expect(content).toHaveAttribute('data-draft', 'still here');
+    expect([starts, resets]).toEqual([2, 1]);
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     await expect.poll(() => sandbox.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    expect(await page.pageErrors()).toEqual([]);
   });
 }

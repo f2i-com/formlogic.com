@@ -65,7 +65,7 @@ With either entry point, `--screenshots` saves three JPEGs per screen size along
 
 ## What the checks cover
 
-* Open the public listing in Chromium at 1440 × 960 and 390 × 844 with mobile touch emulation. The listing controls the width of the embedded app.
+* Open the public listing in Chromium at 1440 × 960 and 390 × 844 with mobile touch emulation. The app and its frame must both match the browser viewport in the listing and dashboard.
 * Choose a preset, set both custom colours and apply a Store icon or SVG upload. Verify the PNG reaches the app, appears in a rendered element and stays out of network submissions.
 * Execute the included scenarios for the bundled apps, Dog Walking and Food Orders. Adapt the numbered apps' shipped browser tests to the demo's completed setup and sample records. The tests retain their business assertions. They include reads, saves, reports and intentional validation errors.
 * Restore the original design without reloading the frame. Check the returned session, page errors, unexpected HTTP errors, horizontal overflow and rendered font families. Record potential clipping for review. Only explicit negative steps in `rules.cjs` permit a matching error response.
