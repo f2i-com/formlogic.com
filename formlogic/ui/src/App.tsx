@@ -104,6 +104,7 @@ const suiteWorkspaces = <>
   <Route path="/suite-handoffs/:id" element={<SuiteHandoff />} />
   <Route path="/apps/:appId/review/:linkId" element={<IndependentReview />} />
   <Route path="/suite-jobs/:jobId" element={<Suites />} />
+  <Route path="/suite-installations" element={<Suites />} />
   <Route path="/suite-installations/:installationId" element={<Suites />} />
 </>;
 const Industries = lazyWithRetry(() => import('./pages/Industries'));

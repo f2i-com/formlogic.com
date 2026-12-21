@@ -48,7 +48,7 @@ export interface Evidence extends Pair {
   confirmNoDuplicate?: true;
 }
 type Command = { route: string } & (
-  | { operation: 'describe' }
+  | { operation: 'describe' | 'history' }
   | ({ operation: 'form' } & Pair)
   | ({ operation: 'preview' } & Evidence)
   | ({ operation: 'grant'; confirm: string; manual: true } & Evidence)
@@ -56,6 +56,7 @@ type Command = { route: string } & (
 );
 type Results = {
   describe: Description;
+  history: { history: History[] };
   form: FormInfo;
   preview: Preview;
   grant: History;
@@ -67,6 +68,7 @@ interface Problem { error: string; data?: never }
 interface Success<T> { error?: never; data: T }
 
 function explanation(status?: number, code?: string) {
+  if (code === 'suite_rollout_restricted') return 'Ask the administrator to check pilot access before setting up this connection.';
   if (status === 401 || status === 403) return 'Sign in with the suite owner account and check that both apps are available at this site.';
   if (code === 'setup_required') return 'Complete setup in both apps before choosing records.';
   if (code === 'membership_changed') return 'Refresh the list and choose a member with current permissions in both apps.';

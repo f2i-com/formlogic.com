@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronRight, CircleCheck, Link2 } from 'lucide-react';
+import { nextStep } from './health';
 import { human, planError, type PlannedRoute, type SuiteApp, type SuiteRoute } from '../../lib/suites';
 
 type Response<T> = { data?: T; error?: string; status?: number; code?: string };
@@ -45,8 +46,8 @@ export function Title({ children, eyebrow, text }: { children: ReactNode; eyebro
 }
 
 export function Tag({ value }: { value: string }) {
-  const good = ['succeeded', 'active', 'connected', 'reuse', 'healthy', 'completed'].includes(value);
-  const warn = ['blocked', 'unavailable', 'failed', 'setup_required', 'needs_attention', 'revoked', 'paused'].includes(value);
+  const good = ['Operational', 'Installed', 'succeeded', 'active', 'connected', 'reuse', 'healthy', 'completed'].includes(value);
+  const warn = ['Requires repair', 'Sharing paused', 'Paused', 'Setup required', 'blocked', 'unavailable', 'failed', 'setup_required', 'needs_attention', 'revoked', 'paused'].includes(value);
   return <span className={'su-tag' + (good ? ' su-good' : warn ? ' su-warn' : '')}>
     {good && <CircleCheck size={14} aria-hidden="true" />}
     {value === 'setup_required' ? 'Setup remaining' : value === 'read' ? 'Read only' : human(value)}
@@ -60,13 +61,22 @@ export function Note({ children }: { children: ReactNode }) {
 export function Scope({ route, apps, children }: {
   route: SuiteRoute | PlannedRoute; apps: SuiteApp[]; children?: ReactNode;
 }) {
+  const [params] = useSearchParams();
+  const root = useRef<HTMLDetailsElement>(null);
+  const focused = params.get('view') === 'review' && params.get('focus') === route.id;
+  useEffect(() => {
+    if (focused && root.current) {
+      root.current.open = true;
+      if (!root.current.contains(document.activeElement)) root.current.querySelector('summary')?.focus();
+    }
+  }, [focused]);
   const name = (id: string) => apps.find(item => item.id === id || item.slug === id)?.name || id;
   const from = name(route.source);
   const to = name(route.destination);
   const active = 'state' in route ? route.state : undefined;
   const inbox = route.workflow === 'review' || route.id === 'X002';
   const partial = 'partial' in route && route.partial;
-  return <details className="su-scope">
+  return <details ref={root} className="su-scope">
     <summary>
       <span className="su-scope-row">
         <span><strong>{route.purpose}</strong>
@@ -83,8 +93,18 @@ export function Scope({ route, apps, children }: {
         ? 'Courier handoff only. Match a packed delivery to an existing courier stop. Acknowledgment cannot dispatch a load or change a run.'
         : 'Only the selected references can be proposed for review. The recipient decides separately. This link cannot perform the underlying operation.'}</Note>}
       <p>{route.limit || 'The host must check compatibility before this connection can be reviewed.'}</p>
-      {'reason' in route && route.reason && <p className="su-note">{human(route.reason)}</p>}
+      {'state' in route && (route.reason || nextStep(route)) && <Note>
+        {route.reason && <strong>{human(route.reason)}</strong>}
+        {nextStep(route) && <p>{nextStep(route)}</p>}
+      </Note>}
       <dl className="su-facts">
+        {'operation' in route && route.operation && <><dt>Operation</dt><dd>{route.operation}</dd></>}
+        {'reviewer' in route && route.reviewer && <><dt>Reviewer</dt><dd>{route.reviewer}</dd></>}
+        {'grantStatus' in route && route.grantStatus && <><dt>Permission</dt><dd>{human(route.grantStatus)}</dd></>}
+        {'installedVersions' in route && route.installedVersions && <>
+          <dt>Installed versions</dt><dd>{from} {route.installedVersions.source ?? 'Unavailable'} → {to} {route.installedVersions.destination ?? 'Unavailable'}</dd>
+          {route.releaseMatch !== undefined && <><dt>Compatibility</dt><dd>{route.releaseMatch ? 'Matches release' : 'Check versions before sharing'}</dd></>}
+        </>}
         <dt>Record owner</dt><dd>{from}</dd>
         <dt>When</dt><dd>{route.trigger || 'The owner must review the mapping before use.'}</dd>
         <dt>At {to}</dt><dd>{inbox ? 'Review a request in the inbox' : route.purpose + ' · ' + (route.workflow ? human(route.workflow) : 'No installed operation')}</dd>

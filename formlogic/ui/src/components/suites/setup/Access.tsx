@@ -14,6 +14,7 @@ export interface Owner {
   info: Description;
   refresh: () => void;
   withdrawOnly?: boolean;
+  memberships?: string[];
 }
 
 function ShareLink({ address }: { address: string }) {
@@ -40,7 +41,11 @@ function ShareLink({ address }: { address: string }) {
   </div>;
 }
 
-export function Access({ owner, initial }: { owner: Owner; initial: History }) {
+type AccessOwner = Pick<Owner, 'suite' | 'session' | 'refresh' | 'withdrawOnly' | 'back'> & {
+  info: Pick<Description, 'kind' | 'route'>;
+};
+
+export function Access({ owner, initial }: { owner: AccessOwner; initial: History }) {
   const [item, setItem] = useState(initial);
   const [revoking, setRevoking] = useState(false);
   const [pending, setPending] = useState(false);

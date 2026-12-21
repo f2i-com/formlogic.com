@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { softnWorkspacePath } from '../../../lib/hostedAppPaths';
 import { ArrowRight, ChevronDown, RefreshCw } from 'lucide-react';
 import { currentSessionGeneration } from '../../../lib/sessionGeneration';
 import { human } from '../../../lib/suites';
@@ -127,7 +129,12 @@ export function Wizard({ owner }: { owner: Owner }) {
             {!info.sources.length && <p>No eligible records in {info.sourceApp}. Check setup and the required approval there.</p>}
             {!authority && !info.targets.length && <p>No receiving records in {info.destinationApp}. Check setup and the current record status.</p>}
             {!authority && !info.reviewers.length && <p>No eligible members. Check active membership and permissions in both apps.
-              The owner cannot review their own handoff. App-wide permissions affect all responses in that app.</p>}
+              The owner cannot review their own handoff. App-wide permissions affect all responses in that app.
+              Use Members to invite a trusted colleague to both apps and check the scope of their role.</p>}
+            {!authority && !info.reviewers.length && !!owner.memberships?.length && <div className="su-row">
+              {owner.memberships.map((id, i) => <Link key={id} className="su-link"
+                to={softnWorkspacePath(id, 'members')}>Members · {i === 0 ? info.sourceApp : info.destinationApp}</Link>)}
+            </div>}
             <button type="button" className="su-link" onClick={refresh}>Refresh available records</button>
           </Note>}
           <fieldset className="su-stack min-w-0" disabled={pending}>

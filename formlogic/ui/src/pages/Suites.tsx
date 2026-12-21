@@ -1,13 +1,11 @@
 import { useState, useSyncExternalStore } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-  ArrowRight, BriefcaseBusiness, CalendarDays, Camera, CarFront, Dumbbell, Factory, GraduationCap,
-  Hammer, HandHeart, HardHat, HeartPulse, House, Layers3, Leaf, type LucideIcon, Monitor,
-  Package, PawPrint, Pickaxe, Plane, Scissors, Search, ShoppingBag, Sprout, Store, Truck, Users, Utensils,
-} from 'lucide-react';
+import { Link, useMatch, useNavigate, useParams } from 'react-router-dom';
+import { ArrowRight, Layers3, Search } from 'lucide-react';
+import { IndustrySymbol } from '../components/suites/IndustrySymbol';
 import { api } from '../lib/api';
 import { currentSessionGeneration, subscribeSessionGeneration } from '../lib/sessionGeneration';
-import type { SuiteContext, SuiteDirectory } from '../lib/suites';
+import { human, type SuiteContext, type SuiteDirectory } from '../lib/suites';
+import { complete, pendingConfirmation } from '../components/suites/installation';
 import { useAuthStore } from '../stores/authStore';
 import { useFormStore } from '../stores/formStore';
 import { MarketplaceLayout } from '../components/layout/MarketplaceLayout';
@@ -17,26 +15,18 @@ import { SuiteBuilder } from '../components/suites/SuiteBuilder';
 import { SuiteHome, SuiteProgress } from '../components/suites/SuiteWorkspace';
 import '../styles/suites.css';
 
-const symbols: Record<string, LucideIcon> = {
-  'equipment-hire': Package, trades: Hammer, construction: HardHat, freight: Truck, automotive: CarFront,
-  property: House, travel: Plane, hospitality: Utensils, retail: ShoppingBag, manufacturing: Factory,
-  agriculture: Sprout, mining: Pickaxe, environment: Leaf, 'animal-care': PawPrint, health: HeartPulse,
-  'personal-care': Scissors, education: GraduationCap, sport: Dumbbell, community: HandHeart, events: CalendarDays,
-  creative: Camera, technology: Monitor, 'professional-services': BriefcaseBusiness, staffing: Users, 'small-business': Store,
-};
-
-function IndustrySymbol({ slug }: { slug: string }) {
-  const Symbol = symbols[slug] ?? Layers3;
-  return <span className="su-icon"><Symbol size={19} aria-hidden="true"/></span>;
-}
-
-function MySuites({ context }: { context: SuiteContext }) {
-  const recent = context.jobs.filter(job => !['setup_required', 'succeeded', 'cancelled'].includes(job.state));
-  if (!recent.length && !context.installations.length) return null;
+function MySuites({ context, history = false }: { context: SuiteContext; history?: boolean }) {
+  const recent = context.jobs.filter(job => !complete(job) && job.state !== 'cancelled');
+  const lastPlan = pendingConfirmation();
+  if (!context.jobs.length && !context.installations.length) return history
+    ? <Note>No installations yet. <Link to="/suites" className="su-link">Choose a business suite</Link></Note> : null;
   return <section className="su-panel su-stack">
-    <h2>In your workspace</h2>
+    <div className="su-row su-spread">
+      <h2>In your workspace</h2>
+      {!history && <Link className="su-link" to="/suite-installations">Installation history <ArrowRight size={16}/></Link>}
+    </div>
     <div className="su-list">
-      {recent.map(job => <Link key={job.jobId} to={'/suite-jobs/' + encodeURIComponent(job.jobId)} className="su-item">
+      {!history && recent.map(job => <Link key={job.jobId} to={'/suite-jobs/' + encodeURIComponent(job.jobId)} className="su-item">
         <strong>Installation · {job.name}</strong><Tag value={job.state} />
       </Link>)}
       {context.installations.map(item => <Link key={item.installationId} to={'/suite-installations/' + encodeURIComponent(item.installationId)} className="su-item">
@@ -45,6 +35,18 @@ function MySuites({ context }: { context: SuiteContext }) {
         </span><Tag value={item.state === 'active' ? 'Installed' : item.state} />
       </Link>)}
     </div>
+    {history && !!context.jobs.length && <>
+      <h2>Latest installation activity</h2>
+      <div className="su-list">{context.jobs.map(job => <Link className="su-item" key={job.jobId}
+        to={'/suite-jobs/' + encodeURIComponent(job.jobId) + '?history=1'}>
+        <span><strong>{human(job.action ?? 'install')} · {job.name}</strong>
+          <span className="su-sub">{job.updatedAt && new Date(job.updatedAt * 1000).toLocaleString() + ' · '}
+            {job.completed} of {job.total} steps</span>
+          {lastPlan && job.planId === lastPlan && <span>Confirmation received</span>}
+        </span>
+        <Tag value={job.state}/>
+      </Link>)}</div>
+    </>}
   </section>;
 }
 
@@ -95,18 +97,25 @@ export default function Suites() {
   const member = signedIn && storage === 'api';
   const navigate = useNavigate();
   useLandingFonts();
-  const target = slug || jobId || installationId;
+  const history = !!useMatch('/suite-installations');
+  const target = slug || jobId || installationId || history;
   return <MarketplaceLayout title="Business suites" back={{ onClick: () => navigate(target ? '/suites' : '/packs'), label: target ? 'All suites' : 'Marketplace' }}>
-    <div className="su" key={[slug, jobId, installationId, generation, member].join(':')}>
+    <div className="su" key={[slug, jobId, installationId, history, generation, member].join(':')}>
       {target && <nav className="su-row" aria-label="Suite navigation">
         <Link className="su-link" to="/packs">Marketplace</Link>
         <Link className="su-link" to="/suites">All suites</Link>
+        {member && !history && <Link className="su-link" to="/suite-installations">Installation history</Link>}
       </nav>}
       {signedIn && !member && <Note>Switch to server storage to install or manage suites. Your local workspace stays separate.</Note>}
-      {jobId ? member && <SuiteProgress id={jobId} />
+      {history ? member && <>
+        <Title eyebrow="Business suites" text="Reopen an installation, check progress or review previous changes.">Installation history</Title>
+        <Load label="your workspace" fetch={() => api.suiteContext()}>
+          {context => <MySuites context={context} history/>}
+        </Load>
+      </> : jobId ? member && <SuiteProgress id={jobId} />
         : installationId ? member && <SuiteHome id={installationId} />
         : slug ? <Load fetch={() => api.suiteDetail(slug)}>{detail =>
-          <SuiteBuilder detail={detail} member={member} signedIn={signedIn}/>}
+          <SuiteBuilder detail={detail} member={member} signedIn={signedIn} demo={!!user?.isDemo}/>}
         </Load> : <Load label="suites" fetch={() => api.suiteDirectory()}>{directory =>
           <Directory directory={directory} member={member} />}
         </Load>}

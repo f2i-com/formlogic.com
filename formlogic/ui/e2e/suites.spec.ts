@@ -1094,3 +1094,85 @@ test('disabled discovery and installation preserve owner jobs, hide unavailable 
   expect(log.plans).toBe(0);
   expect(log.actions).toEqual([]);
 });
+for (const width of [390, 1440]) {
+  test('customisation survives login but requires a new acknowledgement at ' + width, async ({ page }) => {
+    const guest = await fixtures(page, 'guest');
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/suites/mining');
+    await expect(page.getByRole('checkbox', { name: /Include Business Asset Register/ })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Customise', exact: true }).click();
+    await page.getByRole('checkbox', { name: /Include Business Asset Register/ }).uncheck();
+    const login = await page.getByRole('link', { name: 'Sign in to review installation' }).getAttribute('href');
+    const signup = await page.getByRole('link', { name: 'Create an account', exact: true }).getAttribute('href');
+    const redirect = (url: string) => new URL(url, page.url()).searchParams.get('redirect');
+    expect(redirect(login!)).toBe('/suites/mining?exclude=FL-243');
+    expect(redirect(signup!)).toBe(redirect(login!));
+    expect(guest.actions).toEqual([]);
+    const owner = await fixtures(page, 'owner');
+    await page.goto(redirect(login!)! + '&acknowledgeCustom=true');
+    const agree = page.getByRole('checkbox', { name: /checked the missing apps/ });
+    await expect(agree).not.toBeChecked();
+    await expect(page.getByRole('button', { name: 'Install suite' })).toHaveCount(0);
+    expect(owner.plans).toBe(0);
+    const request = page.waitForRequest(req => req.url().endsWith('/suite-plans'));
+    await agree.check();
+    expect((await request).postDataJSON()).toMatchObject({
+      selections: ['S12'], exclude: ['FL-243'], acknowledgeCustom: true,
+    });
+    await fits(page);
+    expect(owner.actions).toEqual([]);
+  });
+
+  test('interrupted acknowledgement recovers the same job and history without resubmitting at ' + width, async ({ page }) => {
+    const log = await fixtures(page, 'owner');
+    await page.setViewportSize({ width, height: 900 });
+    let posts = 0;
+    const accepted = { ...job, planId: 'plan-1', action: 'install', createdAt: now(), updatedAt: now(),
+      steps: [{ ...job.steps[0], name: applications[0].name }] };
+    await page.route('**/api/suite-context', route => route.fulfill({ json: {
+      businesses: [{ id: 'biz', name: 'Example Mine', sites: ['North'] }], installations: [],
+      jobs: posts ? [accepted] : [], folders: [], installEnabled: true,
+    } }));
+    await page.route('**/api/suite-plans/*/install', route => {
+      expect(route.request().headers()['idempotency-key']).toBe('suite-plan-1');
+      posts++;
+      return route.abort('failed');
+    });
+    await page.goto('/suites/mining');
+    await page.getByRole('button', { name: 'Install suite', exact: true }).click();
+    await expect(page).toHaveURL(/\/suite-jobs\/job$/);
+    await page.goto('/suite-installations');
+    await page.getByRole('link', { name: /Install · Mine operations/ }).click();
+    await expect(page.getByRole('progressbar')).toHaveAttribute('value', '3');
+    await fits(page);
+    expect(posts).toBe(1);
+    expect(log.plans).toBe(1);
+  });
+
+  test('restore uses only the previous job from the current installation at ' + width, async ({ page }) => {
+    const log = await fixtures(page, 'owner');
+    await page.setViewportSize({ width, height: 900 });
+    const previous = { ...job, revision: 1, action: 'install', state: 'setup_required' };
+    await page.route('**/api/suite-context', route => route.fulfill({ json: {
+      businesses: [], installations: [home], installEnabled: true,
+      jobs: [previous, { ...previous, jobId: 'other', installationId: 'other' }, { ...previous, jobId: 'new', revision: 2 }],
+    } }));
+    await page.route('**/api/suite-installations/home', route => route.fulfill({ json: { ...home, state: 'active' } }));
+    const requests: unknown[] = [];
+    await page.route('**/api/suite-installations/home/change-plan', route => {
+      requests.push(route.request().postDataJSON());
+      return route.fulfill({ json: { ...plan, expiresAt: now() + 900, planId: 'restore', digest: 'digest' } });
+    });
+    await page.goto('/suite-installations/home?restore=other');
+    await expect(page.getByText(/This selection is unavailable/)).toBeVisible();
+    await page.goto('/suite-installations/home?history=1');
+    await page.getByRole('link', { name: 'Preview restore' }).click();
+    const action = page.getByRole('button', { name: 'Restore selection' });
+    await expect(action).toBeDisabled();
+    await page.getByRole('checkbox', { name: /Restore this earlier/ }).check();
+    await expect(action).toBeEnabled();
+    await fits(page);
+    expect(requests).toEqual([{ action: 'rollback', revision: 2, restoreJobId: 'job' }]);
+    expect(log.actions).toEqual([]);
+  });
+}

@@ -63,9 +63,10 @@ export interface SuiteContext {
   installations: SuiteSummary[];
   installEnabled: boolean;
 }
-export type Change = 'update' | 'repair' | 'detach' | 'pause' | 'resume';
+export type Change = 'update' | 'repair' | 'detach' | 'pause' | 'resume' | 'upgrade' | 'rollback';
+// For a restore, the server retrieves the exact selection from the chosen job.
 export interface PlanInput {
-  selections: string[];
+  selections?: string[];
   businessId?: string;
   businessName?: string;
   siteId?: string;
@@ -77,11 +78,13 @@ export interface PlanInput {
   acknowledgeCustom?: boolean;
   action?: Change;
   revision?: number;
+  restoreJobId?: string;
 }
 export interface PlannedApp extends SuiteApp {
   action: 'create' | 'reuse' | 'choose' | 'blocked';
   version: string;
   appId?: string;
+  launchSlug?: string;
   matches?: { appId: string; name: string; version: string; compatible: boolean }[];
   reason?: string;
 }
@@ -95,7 +98,15 @@ export interface PlannedRoute extends SuiteRoute {
   reviewOnly?: boolean;
   supportedFields?: string[];
   grantedFields?: string[];
-  requiredVersions?: { source: string; destination: string };
+  requiredVersions?: { source: string | null; destination: string | null };
+  installedVersions?: { source: string | null; destination: string | null };
+  releaseMatch?: boolean;
+  operation?: string;
+  reviewer?: string;
+  grantStatus?: string;
+  remedy?: string;
+  setupEnabled?: boolean;
+  withdrawEnabled?: boolean;
   pending?: number;
   failed?: number;
   expiresAt?: number;
@@ -136,7 +147,12 @@ export interface SuiteJob {
   name: string;
   completed: number;
   total: number;
-  steps?: { key: string; state: string; reason?: string; appId?: string; created?: boolean; version?: string }[];
+  planId?: string;
+  action?: Change | 'install';
+  createdAt?: number;
+  updatedAt?: number;
+  cancelRequested?: boolean;
+  steps?: { key: string; name?: string; state: string; reason?: string; appId?: string; created?: boolean; version?: string }[];
   reason?: string | null;
   revision?: number;
 }
@@ -158,7 +174,12 @@ export interface SuiteHome extends SuiteSummary {
   home?: string;
   recent?: { id: string; time: number }[];
   installEnabled?: boolean;
+  bindings?: Record<string, string>;
   fullyConnected: boolean;
+  upcoming?: { appId: string; label: string; date: string }[];
+  deliveryEnabled?: boolean;
+  rolloutAllowed?: boolean;
+  needsRepair?: boolean;
 }
 export interface SuiteDecision extends Record<string, unknown> {
   routeId: string;
@@ -189,10 +210,21 @@ export function selection(suite: Suite, query: string | null) {
     ? ids : [suite.id];
 }
 
-export function suiteUrl(suite: Suite, ids: string[]) {
+// Public selections may survive sign-in. Never trust a binding, acknowledgement
+// or an exclusion that isn't in the current selection's app set.
+export function exclusions(detail: SuiteDetail, ids: string[], query: string | null) {
+  const projected = project(detail, ids, []);
+  if (!projected || !query) return [];
+  const values = unique(query.split(','));
+  return values.every(id => projected.apps.some(app => app.id === id)) ? values : [];
+}
+
+export function suiteUrl(suite: Suite, ids: string[], exclude: string[] = []) {
   const presets = selection(suite, ids.join(','));
-  return '/suites/' + encodeURIComponent(suite.slug) +
-    (presets.join() === suite.id ? '' : '?presets=' + encodeURIComponent(presets.join(',')));
+  const query = new URLSearchParams();
+  if (presets.join() !== suite.id) query.set('presets', presets.join(','));
+  if (exclude.length) query.set('exclude', unique(exclude).join(','));
+  return '/suites/' + encodeURIComponent(suite.slug) + (query.size ? '?' + query : '');
 }
 
 // Preview only. The server resolves installs, policies, versions and costs.
@@ -224,6 +256,9 @@ export function human(value: string) {
 }
 
 export function planError(status?: number, code?: string) {
+  if (code === 'suite_rollout_restricted') return 'This selection is outside the current pilot. Check the business and site with your administrator.';
+  if (code === 'job_in_progress') return 'An installation is already running for this site. Check installation history before trying again.';
+  if (code === 'root_folder_only') return 'Choose the main workspace. Suite apps cannot be placed in a folder yet.';
   if (code === 'suite_not_found') return 'This suite is no longer listed. Browse individual apps or check with the workspace owner.';
   if (code === 'suite_install_paused') return 'Installation is paused on this server. Your existing apps remain available.';
   if (code === 'suite_delivery_paused') return 'The host has paused connections. No new access was granted.';

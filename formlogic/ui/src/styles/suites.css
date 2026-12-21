@@ -206,3 +206,40 @@
   .su-facts dt { overflow-wrap: anywhere; }
   .su .su-check { font-size: .9rem; }
 }
+
+/* Signed-in owners can review the business and install without first
+   scrolling through the public examples and connection descriptions. */
+.su .su-check[hidden] { display: none; }
+.su-builder aside[data-eligible="true"] { align-self: start; }
+.su-builder .su-action { text-align: center; }
+.su-builder .su-action .su-link { margin-top: .35rem; }
+.su .su-business {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  background: linear-gradient(120deg, var(--su-panel) 45%, var(--su-tint));
+}
+.su .su-business h1 { font-size: clamp(1.75rem, 4.5cqi, 2.65rem); }
+.su .su-business .su-eyebrow { gap: .65rem; }
+.su .su-health {
+  padding-top: 1rem;
+  border-top: 1px solid var(--su-edge);
+  grid-column: 1 / -1;
+}
+.su .su-health > :last-child { flex: 1 1 17rem; font-size: .9rem; }
+.su .su-task { background: var(--su-tint); }
+.su .su-task .su-eyebrow { margin-bottom: .25rem; }
+.su .su-shortcuts .su-item { padding-block: .95rem; }
+.su .su-item svg { flex-shrink: 0; }
+.su .su-item .su-tag { max-width: 100%; }
+.su .su-tiles .su-panel { display: grid; align-content: start; gap: .3rem; }
+.su .su-tiles h2 { margin: 0; font-size: clamp(1.15rem, 3.2cqi, 1.7rem); font-weight: 700; }
+.su .su-tiles .su-panel > .su-sub:first-child { font-weight: 640; color: var(--su-accent); }
+.su .su-tiles .su-panel > .su-sub:first-child::first-letter { text-transform: uppercase; }
+@container suites (min-width: 49rem) {
+  .su .su-business { grid-template-columns: minmax(0,1fr) auto; }
+}
+@container suites (max-width: 48.99rem) {
+  .su-builder aside[data-eligible="true"] { grid-row: 1; }
+}

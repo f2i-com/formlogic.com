@@ -9,7 +9,7 @@ import { ReviewerAddress } from '../apps/ReviewAssignment';
 import { Wizard } from '../apps/WorkspaceConnections';
 import type { Overview } from '../apps/workspaceModel';
 import { Load, Note, Scope, Title } from './Shared';
-import { setupKind } from './setup/entry';
+import { homeSetup } from './setup/entry';
 
 function SetupLink({ route, kind }: { route: string; kind: 'authority' | 'lookup' | 'review' | 'withdraw' }) {
   const [params] = useSearchParams();
@@ -24,7 +24,7 @@ function SetupLink({ route, kind }: { route: string; kind: 'authority' | 'lookup
   return <div className="su-stack">
     {kind === 'authority' && <p>Record the original evidence before selecting a new mapping below.</p>}
     <div><Link ref={link} className="su-btn" data-testid={'suite-setup-' + route} to={'?setup=' + route}>
-      {kind === 'withdraw' ? 'Review or withdraw stale evidence' : kind === 'authority' ? 'Manage supporting evidence'
+      {kind === 'withdraw' ? 'Manage previous approvals' : kind === 'authority' ? 'Manage supporting evidence'
         : kind === 'lookup' ? 'Set up private lookup' : 'Set up private handoff'}
     </Link></div>
   </div>;
@@ -78,7 +78,15 @@ function Review({ home, route, refresh, stage }: {
   const individual = independent || route.requires === 'confirmedAsset' || ownerDecision(route.id, emptyDecision).active;
   const match = individual ? undefined : route.candidates?.find(item => item.id === candidate);
   const { sourceId, destinationId, recipe, linkId } = route;
-  if (route.ready === false || route.state === 'blocked') return null;
+  if (route.ready === false || route.state === 'blocked' || home.state !== 'active' ||
+      home.deliveryEnabled === false || home.rolloutAllowed === false) {
+    if (sourceId && linkId && home.apps.some(app => app.appId === sourceId)) {
+      return <Link className="su-link" to={softnWorkspacePath(sourceId) + '?connection=' + encodeURIComponent(linkId)}>
+        Manage existing permissions in the source app <ArrowUpRight size={16}/>
+      </Link>;
+    }
+    return null;
+  }
   if (route.id === 'X002' && route.requires === 'setupPickup') {
     return home.state === 'active' && route.ready && route.reason === 'pickup_setup_required'
       ? <PickupSetup home={home} refresh={refresh}/> : null;
@@ -211,7 +219,7 @@ export function ConnectionReview({ home, refresh }: { home: SuiteHome; refresh: 
       <section key={index} className="su-panel su-stack">
         <h2>{index ? 'Setup dependencies' : 'Permissions and mappings'} · {rows.length}</h2>
         <div className="su-list">{rows.map(route => <Scope key={route.id} route={route} apps={home.apps}>
-          {setupKind(home.state, route) && <SetupLink route={route.id} kind={setupKind(home.state, route)!}/>}
+          {homeSetup(home, route) && <SetupLink route={route.id} kind={homeSetup(home, route)!}/>}
           {batch.some(item => item.decision.routeId === route.id)
             ? <p role="status">Added to the review group above. No new access yet.</p>
             : <Review home={home} route={route} refresh={refresh} stage={item => setBatch(old => [...old, item])}/>}
