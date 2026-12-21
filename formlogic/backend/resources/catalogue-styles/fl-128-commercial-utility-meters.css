@@ -21,3 +21,4 @@ html {
 .um-toolbar { padding: 10px; background: #eff5fc; border-radius: 12px }
 .um-mono { color: #184975 }
 .um-kpi-grid { gap: 11px }
+.um-tree-branch { color: var(--fl-text-muted) }

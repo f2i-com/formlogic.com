@@ -19,6 +19,6 @@ html {
 .fl-nav-btn { font-family: var(--fl-font-mono) }
 .fl-topbar { border-bottom: 3px solid #fbb740 }
 .fl-main .spk-kpi:where(:not([class*=" is-"])) { border-radius: var(--round); border-top: 3px solid #9c4016; box-shadow: none }
-.spk-search-bar { border-radius: 4px; border: 1px solid #c8ced7; background: white }
+.spk-search-bar { border-radius: 4px; border: 0; background: #233248; box-shadow: inset 4px 0 #fbb740 }
 .spk-search-input { font-family: var(--fl-font-mono) }
 .spk-site-group { border-left: 3px solid #ba5d20; padding-left: 8px }

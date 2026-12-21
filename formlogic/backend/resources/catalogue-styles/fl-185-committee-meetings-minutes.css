@@ -1,9 +1,9 @@
 /* fl-185-committee-meetings-minutes */
 @media screen {
   html[data-fl-app="fl-185-committee-meetings-minutes"] :is(body,#root,.gov-shell) { background-color:#eff5f6; color-scheme:light }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-shell { --catalogue-accent:#174f51; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header { background:repeating-linear-gradient(90deg,transparent 0 34px,#ffffff10 34px 35px,#ffffff10 35px 44px,transparent 44px 47px),#153638; border:0; border-bottom:1px solid #15363827; color:#fff; box-shadow:0 4px 12px #1536380b; min-width:0; height:auto; border-radius:9px }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header h1 { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-shell { --catalogue-accent:#174f51; font-variant-numeric:tabular-nums --work-radius: 10px; }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header { background: #153638; border:0; border-bottom: 2px solid #174f51; color: white; box-shadow: none; min-width:0; height:auto; border-radius:9px }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header h1 { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header .gov-brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header .gov-mark { border-radius:50%; background-color:#174f51; color:#fff; box-shadow:0 0 0 3px #fff24; flex-shrink:0 }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #15363820; border-radius:9px; padding-inline:6px; box-shadow:none; counter-reset:tab }
@@ -11,14 +11,13 @@
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-tabs .gov-tab:hover { background:#174f5112; color:#153638 }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-tabs .gov-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#153638; color:#fff }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-tabs .gov-tab::before { content:counter(tab,decimal-leading-zero); font:600 11px Consolas,monospace; opacity:.8; margin-right:4px }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpis { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi { min-width:0; border-radius:9px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi-val { font-family:Georgia,serif; font-weight:600; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#153638; overflow-wrap:anywhere }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpis { padding:6px; gap:4px; background:#153638; border-radius:9px }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi { border-radius:4px; border:0 }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpis { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 10px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpis > .gov-kpi { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #153638; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi-val { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpis > .gov-kpi:first-child { box-shadow: inset 3px 0 var(--work-colour); }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-card { border-radius:9px; border-color:#15363824; box-shadow:0 2px 3px #15363805,0 8px 22px #15363806; min-width:0 }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-card-title { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:18px; line-height:1.35; color:#153638; overflow-wrap:anywhere }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-card-title { font-family: var(--work-display); font-weight:600; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#153638; overflow-wrap:anywhere }
   html[data-fl-app="fl-185-committee-meetings-minutes"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-185-committee-meetings-minutes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#174f51; border-color:#174f51; color:#fff; border-radius:5px; font-weight:650 }
   html[data-fl-app="fl-185-committee-meetings-minutes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#153638; border-color:#153638 }
@@ -40,7 +39,7 @@
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-tabs .gov-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi { padding:12px }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi:last-child:nth-child(7) { grid-column:1/-1 }
@@ -49,10 +48,10 @@
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header { padding:12px }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-header h1 { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi { padding:11px 10px; height:auto }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-185-committee-meetings-minutes"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-185-committee-meetings-minutes"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
@@ -60,3 +59,18 @@
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-card-title { font-size:16px }
   html[data-fl-app="fl-185-committee-meetings-minutes"] .gov-item-row { padding:11px }
 }
+
+/* Keep section changes beside the work area, clear of its controls. */
+@media (min-width: 1240px) {
+  .gov-shell:has(> .gov-tabs) { display: grid; grid-template-columns: 190px minmax(0,1fr); column-gap: 18px; align-content: start; align-items: start; }
+  .gov-shell:has(> .gov-tabs) > * { grid-column: 2; min-width: 0; }
+  .gov-shell:has(> .gov-tabs) > .gov-header { grid-column: 1 / -1; }
+  .gov-shell:has(> .gov-tabs) > .gov-tabs { grid-column: 1; grid-row: 2 / span 6; margin: 4px 0 0 0px; position: static; width: auto; min-width: 0; align-self: start; height: auto; border: 1px solid var(--work-rule); border-radius: 10px; background: white; box-shadow: none; }
+  .gov-shell:has(> .gov-tabs) .gov-tabs { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; max-width: 100%; }
+  .gov-shell:has(> .gov-tabs) .gov-tabs .gov-tab { width: 100%; margin: 0; padding: 11px; text-align: start; white-space: normal; overflow-wrap: anywhere; line-height: 1.42; min-height: 40px; justify-content: flex-start; }
+}
+html:not([data-fl-brand]) .gov-tabs { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .gov-tabs::before { color: #153638; }
+html:not([data-fl-brand]) .gov-tabs .gov-tab { background: white; color: #153638; font-weight: 550; border-radius: 7px; box-shadow: none; }
+html:not([data-fl-brand]) .gov-tabs .gov-tab:hover { background: var(--work-wash); color: #153638; }
+html:not([data-fl-brand]) .gov-tabs .gov-tab:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #174f51; color: white; font-weight: 650; }

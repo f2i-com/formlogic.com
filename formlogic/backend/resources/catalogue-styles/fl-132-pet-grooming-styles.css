@@ -8,8 +8,8 @@ html {
   --heading: #432b3c;
   --round: 13px;
   --button: 9px;
-  --display: Georgia, serif;
-  --display-weight: 500;
+  --display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 50%;
   --tab: 22px;
   --tab-tray: #ffffffb8;

@@ -8,8 +8,8 @@ html {
   --heading: #fff;
   --round: 18px;
   --button: 20px;
-  --display: Georgia, serif;
-  --display-weight: 560;
+  --display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 13px 13px 4px 13px;
   --tab: 24px;
   --active: var(--paper);
@@ -22,3 +22,7 @@ html {
 .ch-toolbar { background: #f4e4e6; padding: 10px; border-radius: 12px }
 .ch-card-list { gap: 14px }
 .ch-main-split .fl-card-header { border-bottom: 1px dashed #b78b9c; padding-bottom: 11px }
+@media (max-width: 410px) {
+  .fl-topbar-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto auto }
+  .fl-topbar-actions .fl-btn { height: 100%; line-height: 1.2; font-size: .8rem; text-wrap: balance }
+}

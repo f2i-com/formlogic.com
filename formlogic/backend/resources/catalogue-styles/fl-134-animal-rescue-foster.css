@@ -8,8 +8,8 @@ html {
   --heading: #372c39;
   --round: 14px;
   --button: 10px;
-  --display: Georgia, serif;
-  --display-weight: 500;
+  --display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 24px 4px 24px 4px;
   --tab-gap: 2px;
   --tab: 4px 15px 4px 15px;
@@ -21,4 +21,4 @@ html {
 .fl-main .ar-kpi:where(:not([class*=" is-"])) { border-radius: 18px; box-shadow: 0 5px 18px #372c3910; border-color: transparent }
 .ar-toolbar { background: #f4e8df; padding: 14px; border-radius: 16px }
 .ar-select-trigger { min-height: 42px }
-.ar-kpi-value { font-family: Georgia,serif }
+.ar-kpi-value { font-family: var(--display) }

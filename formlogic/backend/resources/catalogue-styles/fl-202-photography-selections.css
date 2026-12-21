@@ -8,8 +8,8 @@ html {
   --heading: #fff;
   --round: 11px;
   --button: 7px;
-  --display: Georgia, serif;
-  --display-weight: 530;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 650;
   --stamp: 40% 40% 4px 4px;
   --tab-gap: 6px 0 0;
   --tab: 0;
@@ -22,4 +22,4 @@ html {
 .fl-main .ps-kpi:where(:not([class*=" is-"])) { border-block: none; border-right: none; border-radius: 0; border-left: 2px solid #524442; box-shadow: none; background: transparent }
 .ps-frame-card { border-radius: 4px; box-shadow: 0 3px 13px #372e2410; padding: 7px }
 .ps-contact-grid { gap: 16px }
-.ps-frame-title { font-family: Georgia,serif }
+.ps-frame-title { font-family: var(--display) }

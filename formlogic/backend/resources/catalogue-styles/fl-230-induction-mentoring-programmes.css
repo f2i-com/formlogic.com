@@ -1,22 +1,22 @@
 /* fl-230-induction-mentoring-programmes */
 @media screen {
   html[data-fl-app="fl-230-induction-mentoring-programmes"] :is(body,#root,.mn-shell) { background-color:#f7f3fc; color-scheme:light }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-shell { --catalogue-accent:#6a3f86; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header { background:radial-gradient(ellipse 170px 115px at 82% 100%,#3729560b 0 65%,transparent 66%),radial-gradient(ellipse 100px 165px at 72% 5%,#3729560b 0 68%,transparent 69%),#fff; border:0; border-bottom:1px solid #37295627; color:#372956; box-shadow:0 4px 12px #3729560b; min-width:0; height:auto; border-radius:17px }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header h1 { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#372956 }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-shell { --catalogue-accent:#6a3f86; font-variant-numeric:tabular-nums --work-radius: 13px; }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header { background: linear-gradient(115deg,#6a3f860d,transparent 64%), white; border:0; border-bottom: 1px solid #37295622; color: #372956; box-shadow: none; min-width:0; height:auto; border-radius:17px }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header h1 { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#372956 }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header .mn-brand-sub { font-size:12px; line-height:1.45; color:#372956; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header .mn-brand-mark { border-radius:15px; background-color:#6a3f86; color:#fff; box-shadow:0 0 0 3px #37295624; flex-shrink:0 }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f7f3fc; border:1px solid #37295620; border-radius:17px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-tabs .mn-tab { background:transparent; border:0; border-radius:24px; color:#372956; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-tabs .mn-tab:hover { background:#6a3f8612; color:#372956 }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-tabs .mn-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#6a3f86; color:#fff; box-shadow:0 2px 3px #3729561c }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi { min-width:0; border-radius:17px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-val { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#372956; overflow-wrap:anywhere }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi { border-radius:30px 30px 6px 6px; text-align:center; padding-top:20px; box-shadow:0 5px 12px #3729560a }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-grid > .mn-kpi { min-width: 0; height: auto; padding: 12px 12px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #372956; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-val { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-grid > .mn-kpi:first-child { background: var(--work-wash); }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-card { border-radius:17px; border-color:#37295624; box-shadow:0 2px 3px #37295605,0 8px 22px #37295606; min-width:0 }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-card-title { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:18px; line-height:1.35; color:#372956; overflow-wrap:anywhere }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-card-title { font-family: var(--work-display); font-weight:700; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#372956; overflow-wrap:anywhere }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#6a3f86; border-color:#6a3f86; color:#fff; border-radius:24px; font-weight:650 }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#372956; border-color:#372956 }
@@ -36,7 +36,7 @@
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-tabs .mn-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi { padding:12px }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi:last-child:nth-child(7) { grid-column:1/-1 }
@@ -45,10 +45,10 @@
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header { padding:12px }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-header h1 { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi { padding:11px 10px; height:auto }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
@@ -56,3 +56,18 @@
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-card-title { font-size:16px }
   html[data-fl-app="fl-230-induction-mentoring-programmes"] .mn-list-item { padding:11px }
 }
+
+/* Keep section changes beside the work area, clear of its controls. */
+@media (min-width: 1240px) {
+  .mn-shell:has(> .mn-tabs) { display: grid; grid-template-columns: 204px minmax(0,1fr); column-gap: 18px; align-content: start; align-items: start; }
+  .mn-shell:has(> .mn-tabs) > * { grid-column: 2; min-width: 0; }
+  .mn-shell:has(> .mn-tabs) > .mn-header { grid-column: 1 / -1; }
+  .mn-shell:has(> .mn-tabs) > .mn-tabs { grid-column: 1; grid-row: 2 / span 6; margin: 4px 0 0 0px; position: static; width: auto; min-width: 0; align-self: start; height: auto; border: 1px solid var(--work-rule); border-radius: 13px; background: white; box-shadow: none; }
+  .mn-shell:has(> .mn-tabs) .mn-tabs { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; max-width: 100%; }
+  .mn-shell:has(> .mn-tabs) .mn-tabs .mn-tab { width: 100%; margin: 0; padding: 11px; text-align: start; white-space: normal; overflow-wrap: anywhere; line-height: 1.42; min-height: 40px; justify-content: flex-start; }
+}
+html:not([data-fl-brand]) .mn-tabs { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .mn-tabs::before { color: #372956; }
+html:not([data-fl-brand]) .mn-tabs .mn-tab { background: white; color: #372956; font-weight: 550; border-radius: 10px; box-shadow: none; }
+html:not([data-fl-brand]) .mn-tabs .mn-tab:hover { background: var(--work-wash); color: #372956; }
+html:not([data-fl-brand]) .mn-tabs .mn-tab:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #6a3f86; color: white; font-weight: 650; }

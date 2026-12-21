@@ -12,10 +12,16 @@
     --guest-ink: color-mix(in srgb, var(--k-accent) 64%, var(--k-text));
     --guest-line: color-mix(in srgb, var(--k-text) 13%, transparent);
     --guest-focus: color-mix(in srgb, var(--k-accent) 76%, var(--k-text));
-    --guest-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --guest-font: Inter, "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     scroll-padding-block: 70px 20px;
 
     & body {
+      /* The kit selects display, body and code faces separately, including
+         in dialogs mounted outside the dashboard. Keep one sans family
+         and use tabular figures for prices, IDs and times. */
+      --k-font: var(--guest-font);
+      --k-font-display: var(--guest-font);
+      --k-font-mono: var(--guest-font);
       font: 14px/1.48 var(--guest-font);
       font-variant-numeric: tabular-nums;
     }
@@ -66,7 +72,13 @@
     }
     & .tk-brand__sub { font-size: 12px; line-height: 1.42; }
     & .tk-nav { gap: 4px; }
-    & .tk-nav__group { padding: 14px 12px 6px; font-size: 10.5px; letter-spacing: .12em; }
+    & .tk-nav__group {
+      padding: 15px 11px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
     & .tk-nav__item {
       padding: 8px 11px;
       gap: 10px;
@@ -81,7 +93,11 @@
       box-shadow: inset 3px 0 color-mix(in srgb, var(--k-accent) 35%, white);
       font-weight: 650;
     }
-    & .tk-nav__count { min-width: 22px; line-height: 18px; font-size: 11px; box-shadow: none; }
+    & .tk-nav__count { min-width: 22px; line-height: 18px; font-size: 11.5px; font-weight: 650; box-shadow: none; }
+    & .tk-nav__item:not(.is-on) .tk-nav__count:not(.tk-nav__count--alert) {
+      background: none;
+      color: inherit;
+    }
     & .tk-nav__count--alert { background: #bd2345; }
     & .tk-rail__foot { padding-top: 8px; }
     & .tk-user-chip { gap: 11px; padding: 10px; }
@@ -110,6 +126,7 @@
       border: 0;
       border-radius: 0;
       box-shadow: none;
+      color: var(--k-muted);
       font-size: 12.5px;
       font-weight: 450;
     }
@@ -238,13 +255,14 @@
     & [class*="-masthead__pods"] [class*="-pod__lbl"] {
       display: flex;
       align-items: center;
-      font-size: 10.5px;
-      font-weight: 650;
-      letter-spacing: .055em;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
     }
     & [class*="-masthead__pods"] [class*="-pod__val"] {
       display: block;
-      font: 680 clamp(17px, 2.4cqi, 24px)/1.18 var(--guest-font);
+      font: 660 clamp(17px, 2.25cqi, 23px)/1.22 var(--guest-font);
       letter-spacing: -.025em;
       font-variant-numeric: tabular-nums;
     }
@@ -270,7 +288,7 @@
     & .k-btn--sm { min-height: 33px; font-size: 12.5px; }
     & :is(.tk-search, .tk-topbar__search) { border-radius: 9px; min-height: 38px; }
     & .tk-sheet { border-radius: 12px; }
-    & .tk-sheet__title { font-size: 16px; letter-spacing: -.012em; }
+    & .tk-sheet__title { font-size: 17px; font-weight: 660; letter-spacing: -.015em; }
     & .tk-row__meta { font-size: 12.5px; line-height: 1.45; }
     & .tk-segmented {
       background: color-mix(in srgb, var(--k-surface-2) 73%, var(--k-bg));
@@ -293,17 +311,14 @@
       color: var(--guest-ink);
       box-shadow: 0 1px 3px rgb(15 23 42 / .12);
     }
-    & .tk-table th { font-size: 11.5px; letter-spacing: .045em; }
-    & .tk-table td { font-size: 13px; }
+    & .tk-table th { font-size: 12.5px; font-weight: 600; text-transform: none; letter-spacing: normal; }
+    & .tk-table td { font-size: 13.5px; }
     & .tk-table-wrap { overscroll-behavior-x: contain; }
     & .tk-tag { font-size: 11.5px; letter-spacing: normal; }
     & .tk-sheet__actions { flex-wrap: wrap; }
 
     /* The chair book combines two date controls, view tabs and a second
        filter strip. Let the date and actions align without fixed widths. */
-    & .sl-masthead__title, & .sl-chair__name {
-      font-family: Georgia, Cambria, var(--k-font-display);
-    }
     & .sl-daybar__row > input[type="date"] { min-width: 0; color-scheme: light; }
     & .sl-chair { border-radius: 13px; }
     & .sl-chair__head {
@@ -321,7 +336,6 @@
     & .sl-rebook-pill { min-height: 31px; min-width: 42px; border-radius: 7px; }
     & .sl-mini-formula { font-size: 12.5px; background: var(--sl-blush); }
     & .sl-rail-card__head { background: var(--k-surface); padding-block: 14px; }
-    & .sl-rail-card__title { font-size: 11.5px; letter-spacing: .07em; }
     & .sl-rail-item__name { font-size: 14px; }
     & .sl-rail-item__sub { font-size: 12.5px; }
   }
@@ -372,7 +386,7 @@
       & [class*="-masthead__pods"] > [class*="-pod"]:nth-child(odd):not(:has(~ [class*="-pod"])) {
         grid-column: 1 / -1;
       }
-      & [class*="-masthead__pods"] [class*="-pod__lbl"] { font-size: 10px; letter-spacing: .03em; }
+      & [class*="-masthead__pods"] [class*="-pod__lbl"] { font-size: 11.5px; }
       & [class*="-masthead__pods"] [class*="-pod__val"] { font-size: 17px; }
       & [class*="-masthead__pods"] [class*="-pod__sub"] { font-size: 11.5px; }
     }
@@ -399,7 +413,7 @@
     & .tk-main .tk-segmented .tk-pill {
       flex: 1 1 auto;
       padding: 5px 7px;
-      min-height: 34px;
+      min-height: 38px;
       white-space: normal;
       text-align: center;
     }
@@ -504,9 +518,6 @@
     --desk-muted: color-mix(in srgb, var(--desk-ink) 82%, transparent);
     --desk-rule: color-mix(in srgb, var(--desk-ink) 16%, transparent);
     --desk-brand: color-mix(in srgb, var(--k-accent) 72%, var(--k-text));
-    --desk-serif: Georgia, "Times New Roman", serif;
-    --desk-mono: "SFMono-Regular", Consolas, monospace;
-    --desk-rounded: "Trebuchet MS", var(--guest-font);
 
     & .tk-main { background: var(--desk-page, var(--k-bg)); }
     & .tk-rail {
@@ -523,14 +534,21 @@
       background: var(--desk-section, var(--k-surface));
       border-color: var(--guest-line);
     }
-    & .tk-sheet__title { font-family: var(--desk-face, var(--k-font-display)); }
     & [class$="-rail-card"] { border-radius: var(--desk-radius); box-shadow: var(--t-card-shadow); }
     & [class$="-rail-card__head"] { background: var(--desk-section, var(--k-surface)); }
-    & [class$="-rail-card__title"] { font-size: 11.5px; letter-spacing: .05em; }
+    & [class$="-rail-card__title"] {
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -.01em;
+      text-transform: none;
+      text-wrap: balance;
+    }
     & [class$="-rail-item__name"] { font-size: 13.5px; line-height: 1.35; }
     & [class$="-rail-item__sub"] { font-size: 12.5px; line-height: 1.4; }
 
     & .tk-main :is([class$="-masthead"], [class*="-masthead "]):has(> [class*="-masthead__pods"]) {
+      --desk-indent: clamp(64px, 8cqi, 88px);
       background: var(--desk-banner);
       color: var(--desk-ink);
       border: var(--desk-frame, 1px solid var(--desk-rule));
@@ -541,8 +559,8 @@
     }
     & [class*="-masthead__copy"] {
       position: relative;
-      padding-inline-start: clamp(70px, 9cqi, 104px);
-      min-height: clamp(68px, 8cqi, 94px);
+      padding-inline-start: var(--desk-indent);
+      min-height: 68px;
       align-content: center;
       gap: 4px;
     }
@@ -550,18 +568,19 @@
       content: "";
       position: absolute;
       inset: 0 auto 0 0;
-      width: clamp(60px, 8cqi, 90px);
+      width: clamp(50px, 6.5cqi, 70px);
       background: var(--desk-art) no-repeat center / contain;
       pointer-events: none;
     }
     & [class*="-masthead__copy"] [class$="-masthead__eyebrow"] {
       color: var(--desk-detail);
-      font-weight: 750;
-      letter-spacing: .09em;
+      font-weight: 650;
+      letter-spacing: .055em;
       text-shadow: none;
     }
     & [class*="-masthead__copy"] [class$="-masthead__title"] {
-      font: var(--desk-weight, 730) clamp(25px, 3.5cqi, 37px)/1.1 var(--desk-face, var(--k-font-display));
+      font: var(--desk-weight, 670) clamp(24px, 3cqi, 31px)/1.18 var(--guest-font);
+      text-transform: none;
       letter-spacing: var(--desk-tracking, -.025em);
       color: var(--desk-ink);
       text-shadow: none;
@@ -575,18 +594,18 @@
       border: var(--desk-outline, 1px solid var(--desk-rule));
       border-radius: var(--desk-corner, max(4px, var(--desk-radius) - 5px));
       box-shadow: var(--desk-divide, none);
-      padding-block: var(--desk-pad, 10px);
+      padding-block: var(--desk-pad, 8px);
     }
     & [class*="-masthead__pods"] :is([class*="-pod__lbl"], [class*="-pod__sub"]) { color: var(--desk-muted); }
     & [class*="-masthead__pods"] [class*="-pod--wide-sm"] > span { order: 0; }
     & [class*="-masthead__pods"] [class*="-pod__val"] {
       color: var(--desk-ink);
-      font-family: var(--desk-figures, var(--guest-font));
       text-shadow: none;
     }
     & [class*="-masthead__pods"] > [class*="-pod--alert"] {
-      background: color-mix(in srgb, #f43f5e 12%, var(--desk-stat, transparent));
+      background: color-mix(in srgb, #f43f5e 8%, var(--desk-stat, transparent));
       border-color: color-mix(in srgb, #be123c 38%, transparent);
+      box-shadow: inset 2px 0 #df5367;
     }
     & [class*="-masthead__pods"] .tk-ring { --ring-track: var(--desk-rule); }
     & [class*="-masthead__pods"] .tk-ring::before { background: var(--t-rail); }
@@ -638,7 +657,7 @@
     html[data-fl-guest="bundled"][data-fl-app] .tk-page
       :is(.bd-masthead, .gs-masthead, .pm-masthead):has(> [class*="-masthead__pods"] > [class*="-pod"]:nth-child(4):last-child) {
       & [class*="-masthead__copy"] { grid-column: 1 / 5; }
-      & [class*="-masthead__copy"] [class*="-masthead__title"] { font-size: clamp(25px, 2.5cqi, 32px); }
+      & [class*="-masthead__copy"] [class*="-masthead__title"] { font-size: clamp(23px, 2.5cqi, 29px); }
       & [class*="-masthead__pods"] > [class*="-pod"] { grid-column: span 2; padding-inline: 10px; }
       & [class*="-masthead__pods"] [class*="-pod__val"] { font-size: clamp(17px, 1.9cqi, 22px); }
       & [class*="-masthead__pods"] .tk-ring { width: 33px; height: 33px; }
@@ -662,6 +681,8 @@
         justify-content: start;
         justify-self: start;
         align-self: center;
+        margin-inline-start: var(--desk-indent);
+        max-width: calc(100% - var(--desk-indent));
       }
       & [class*="-masthead__pods"] > [class*="-pod"]:nth-child(odd) { grid-column: 7 / 10; }
       & [class*="-masthead__pods"] > [class*="-pod"]:nth-child(even) { grid-column: 10 / 13; }
@@ -759,6 +780,8 @@
       background: var(--brand-secondary);
       box-shadow: none;
       border-color: var(--guest-line);
+      /* Remove the kit's decorative stripes when the owner chooses a palette. */
+      &::before, &::after { content: none; }
     }
     /* Retain the artist's contrast behind each original line drawing. */
     & [class*="-masthead__copy"]::before {

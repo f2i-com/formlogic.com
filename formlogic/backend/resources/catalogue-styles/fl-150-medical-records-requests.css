@@ -1,9 +1,9 @@
 /* fl-150-medical-records-requests */
 @media screen {
   html[data-fl-app="fl-150-medical-records-requests"] :is(body,#root,.rec-app) { background-color:#f1f5fb; color-scheme:light }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-app { --catalogue-accent:#26599d; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-header { background:linear-gradient(105deg,transparent 62%,#ffffff10 62% 77%,transparent 77%),repeating-linear-gradient(0deg,transparent 0 16px,#ffffff10 16px 17px),#182f4c; border:0; border-bottom:4px solid #26599d; color:#fff; box-shadow:0 4px 12px #182f4c0b; min-width:0; height:auto; border-radius:0 }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-header .rec-brand-title { font-family:Consolas,"Courier New",monospace; font-weight:700; font-style:normal; letter-spacing:-.04em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-app { --catalogue-accent:#26599d; font-variant-numeric:tabular-nums --work-radius: 13px; }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-header { background: #182f4c; border:0; border-bottom: 2px solid #26599d; color: white; box-shadow: none; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-header .rec-brand-title { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-header .rec-brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-header .rec-brand-mark { border-radius:5px; background-color:#26599d; color:#fff; box-shadow:0 0 0 3px #fff24; flex-shrink:0 }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-nav-inner { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #182f4c20; border-radius:5px; padding-inline:6px; box-shadow:none; counter-reset:tab }
@@ -11,14 +11,13 @@
   html[data-fl-app="fl-150-medical-records-requests"] .rec-nav-inner .rec-tab-btn:hover { background:#26599d12; color:#182f4c }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-nav-inner .rec-tab-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { box-shadow:inset 0 -3px 0 #26599d; background:#f1f5fb; color:#26599d }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-nav-inner .rec-tab-btn .rec-tab-count { background:#f1f5fb; color:#182f4c; border:1px solid #182f4c28; min-width:1.45em }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-card { min-width:0; border-radius:5px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-val { font-family:Consolas,"Courier New",monospace; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#182f4c; overflow-wrap:anywhere }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-grid { border:1px solid #182f4c26; gap:0; background:#fff; border-radius:5px }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-card { border-radius:0; border-width:0 0 0 3px; padding:12px 14px }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-grid > .rec-kpi-card { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #182f4c; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-val { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-grid > .rec-kpi-card:first-child { background: var(--work-wash); }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-card { border-radius:5px; border-color:#182f4c24; box-shadow:0 2px 3px #182f4c05,0 8px 22px #182f4c06; min-width:0 }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-card-title { font-family:Consolas,"Courier New",monospace; font-weight:700; font-style:normal; letter-spacing:-.04em; font-size:18px; line-height:1.35; color:#182f4c; overflow-wrap:anywhere }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-card-title { font-family: var(--work-display); font-weight:700; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#182f4c; overflow-wrap:anywhere }
   html[data-fl-app="fl-150-medical-records-requests"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-150-medical-records-requests"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#26599d; border-color:#26599d; color:#fff; border-radius:0; font-weight:650 }
   html[data-fl-app="fl-150-medical-records-requests"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#182f4c; border-color:#182f4c }
@@ -40,7 +39,7 @@
   html[data-fl-app="fl-150-medical-records-requests"] .rec-header .rec-header-inner { padding:0; min-width:0; flex-wrap:wrap; gap:10px; max-width:100% }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-nav-inner { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-nav-inner .rec-tab-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-card { padding:12px }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
@@ -49,10 +48,10 @@
   html[data-fl-app="fl-150-medical-records-requests"] .rec-header { padding:12px }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-header > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-header .rec-brand-title { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-card { padding:11px 10px; height:auto }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-150-medical-records-requests"] .rec-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-150-medical-records-requests"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-150-medical-records-requests"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }

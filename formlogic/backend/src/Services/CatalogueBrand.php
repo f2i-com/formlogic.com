@@ -130,6 +130,33 @@ final class CatalogueBrand
         $bridge = <<<'HTML'
 <script>
 (function () {
+  // Kit forms depend on the lists loading behind their first skeleton.
+  // Prevent early pointer and keyboard activation from reporting empty data.
+  if (document.documentElement.dataset.flGuest === 'bundled') {
+    document.addEventListener('DOMContentLoaded', () => {
+      const app = document.getElementById('app');
+      if (!app) return;
+      const sync = () => {
+        for (const page of app.querySelectorAll('.tk-page')) {
+          if (page.querySelector('.k-skeleton')) {
+            for (const button of page.querySelectorAll('button[data-action$="-new"]:enabled, button[data-action="quick-intake"]:enabled')) {
+              button.dataset.flWaiting = '';
+              button.disabled = true;
+              button.setAttribute('aria-busy', 'true');
+            }
+          } else {
+            for (const button of page.querySelectorAll('button[data-fl-waiting]')) {
+              delete button.dataset.flWaiting;
+              button.disabled = false;
+              button.removeAttribute('aria-busy');
+            }
+          }
+        }
+      };
+      new MutationObserver(sync).observe(app, { childList: true, subtree: true });
+      sync();
+    }, { once: true });
+  }
   if (window.parent === window || typeof MessageChannel !== 'function') return;
   const root = document.documentElement;
   const channel = new MessageChannel();

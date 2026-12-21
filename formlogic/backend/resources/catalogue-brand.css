@@ -76,6 +76,14 @@ html[data-fl-logo] :is(.walking header h1,.food header > .row:first-child)::befo
   border-radius: 12px;
   box-shadow: 0 0 0 1px #151d2e19;
 }
+/* Fit a replacement logo into the same footprint as the mobile dog illustration. */
+@container (max-width: 550px) {
+  html[data-fl-logo] .walking .page header h1.line::before { width: 36px; height: 36px; border-radius: 9px }
+}
+@container (max-width: 378px) {
+  html[data-fl-logo] .walking .page header h1.line::before { width: 30px; height: 30px; border-radius: 7px }
+  html[data-fl-logo] .walking .page > header { gap: 6px }
+}
 html[data-fl-brand] :is(.walking,.food) {
   --forest: var(--brand-ink);
   --pine: var(--brand-ink);
@@ -90,12 +98,14 @@ html[data-fl-brand] .food header::before {
   background: repeating-linear-gradient(90deg,var(--brand-primary) 0 21px,var(--brand-secondary) 21px 42px);
 }
 html[data-fl-brand] :is(.food header nav .current,.food .filters .active,.walking .week button[aria-pressed="true"],
-.walking .week button[aria-current="date"],.food button.primary,.walking button.primary) {
+.food button.primary,.walking button.primary) {
   background: var(--brand-primary);
   color: var(--brand-on);
   border-color: var(--brand-ink);
 }
 html[data-fl-brand] :is(.walking .walk.confirmed,.walking .panel,.food header) { border-color: var(--brand-ink) }
+/* The calendar outlines today. Only the selected date gets a solid fill. */
+html[data-fl-brand] .walking .week [aria-pressed="true"] .booked { background: currentColor }
 html[data-fl-brand] .walking button.mint { background: var(--brand-secondary); color: var(--brand-on-secondary) }
 html[data-fl-brand] .food header nav button:not(.current) { color: var(--brand-ink) }
 html[data-fl-brand] :is(.walking,.food) button.primary:hover:enabled { box-shadow: inset 0 0 0 2px currentColor }

@@ -8,8 +8,8 @@ html {
   --heading: #213829;
   --round: 14px;
   --button: 10px;
-  --display: Georgia, serif;
-  --display-weight: 500;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 24px 4px 24px 4px;
   --tab-gap: 2px;
   --tab: 4px 15px 4px 15px;
@@ -21,4 +21,4 @@ html {
 .fl-main .cg-kpi:where(:not([class*=" is-"])) { border-radius: 12px; border-color: #21382929; box-shadow: none }
 .cg-callout { border-radius: 18px; border-left: 6px solid #987144 }
 .cg-card { border-radius: 16px }
-.cg-card-title { font: 600 1.28rem Georgia,serif }
+.cg-card-title { font: 600 1.28rem var(--display) }

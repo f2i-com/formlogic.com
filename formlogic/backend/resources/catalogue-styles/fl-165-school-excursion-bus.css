@@ -23,3 +23,6 @@ html {
 .ex-card { border-radius: 20px; box-shadow: 0 4px 12px #1938550e }
 .ex-label { letter-spacing: .02em }
 .ex-grid-2 { gap: 17px }
+.fl-topbar .fl-nav-btn:not(.is-active) { color: var(--nav-ink); background: transparent; border-color: transparent }
+.fl-topbar .fl-nav-btn:not(.is-active) .fl-badge { color: var(--ink); background: var(--canvas) }
+.fl-topbar .fl-nav-btn.is-active { color: white; background: var(--ink-accent) }

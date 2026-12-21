@@ -1,9 +1,9 @@
 /* fl-177-indoor-climbing-routes */
 @media screen {
   html[data-fl-app="fl-177-indoor-climbing-routes"] :is(body,#root,.cg-shell) { background-color:#f7f3ed; color-scheme:light }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-shell { --catalogue-accent:#76334e; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-topbar { background:linear-gradient(124deg,transparent 68%,#33273f0b 68% 78%,transparent 78%),linear-gradient(50deg,transparent 51%,#33273f0b 51% 64%,transparent 64%),#fff; border:0; border-bottom:4px solid #76334e; color:#33273f; box-shadow:0 4px 12px #33273f0b; min-width:0; height:auto; border-radius:0 }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-topbar h1 { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#33273f }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-shell { --catalogue-accent:#76334e; font-variant-numeric:tabular-nums --work-radius: 13px; }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-topbar { background: linear-gradient(115deg,#76334e0d,transparent 64%), white; border:0; border-bottom: 1px solid #33273f22; color: #33273f; box-shadow: none; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-topbar h1 { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#33273f }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-topbar .cg-brand-mark { border-radius:5px; background-color:#76334e; color:#fff; box-shadow:0 0 0 3px #33273f24; flex-shrink:0 }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #33273f20; border-radius:6px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-tabs .cg-tab { background:transparent; border:0; border-radius:5px; color:#33273f; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
@@ -11,14 +11,13 @@
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-tabs .cg-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#33273f; color:#fff }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-tabs .cg-tab::before { content:counter(tab,decimal-leading-zero); font:600 11px Consolas,monospace; opacity:.8; margin-right:4px }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-tabs .cg-tab .cg-tab-count { background:#f7f3ed; color:#33273f; border:1px solid #33273f28; min-width:1.45em }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-strip { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-card { min-width:0; border-radius:6px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-value { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#33273f; overflow-wrap:anywhere }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-strip { padding:6px; gap:4px; background:#33273f; border-radius:6px }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-card { border-radius:4px; border:0 }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-strip { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-strip > .cg-kpi-card { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #33273f; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-strip > .cg-kpi-card:first-child { background: var(--work-wash); }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-panel { border-radius:6px; border-color:#33273f24; box-shadow:0 2px 3px #33273f05,0 8px 22px #33273f06; min-width:0 }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-panel-title { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#33273f; overflow-wrap:anywhere }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-panel-title { font-family: var(--work-display); font-weight:700; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#33273f; overflow-wrap:anywhere }
   html[data-fl-app="fl-177-indoor-climbing-routes"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-177-indoor-climbing-routes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#76334e; border-color:#76334e; color:#fff; border-radius:5px; font-weight:650 }
   html[data-fl-app="fl-177-indoor-climbing-routes"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#33273f; border-color:#33273f }
@@ -49,7 +48,7 @@
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-tabs .cg-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-strip { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-strip { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-card { padding:12px }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
@@ -60,10 +59,10 @@
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-topbar { padding:12px }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-topbar > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-topbar h1 { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-strip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-card { padding:11px 10px; height:auto }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-177-indoor-climbing-routes"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-177-indoor-climbing-routes"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
@@ -71,3 +70,8 @@
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-panel-title { font-size:16px }
   html[data-fl-app="fl-177-indoor-climbing-routes"] .cg-bay-card { padding:11px }
 }
+html:not([data-fl-brand]) .cg-tabs { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .cg-tabs::before { color: #33273f; }
+html:not([data-fl-brand]) .cg-tabs .cg-tab { background: white; color: #33273f; font-weight: 550; border-radius: 10px; box-shadow: none; }
+html:not([data-fl-brand]) .cg-tabs .cg-tab:hover { background: var(--work-wash); color: #33273f; }
+html:not([data-fl-brand]) .cg-tabs .cg-tab:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #76334e; color: white; font-weight: 650; }

@@ -2,15 +2,15 @@
 :root {
   --desk-ink: #202959;
   --desk-detail: #3645b2;
-  --desk-banner: #fdfdff;
-  --desk-radius: 12px;
-  --desk-face: var(--guest-font);
-  --desk-stat: #eff2ff;
+  --desk-banner: linear-gradient(105deg, #fff, #f7f8ff);
+  --desk-radius: 14px;
+  --desk-stat: #eef1fd;
   --desk-outline: 0;
   --desk-section: #f8f9ff;
-  --desk-pad: 7px;
+  --desk-pad: 8px;
   --desk-nav-radius: 6px;
   --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23263584' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23ffc174' d='M10 28L45 8Q48 7 52 9L86 28V78H10Z'/%3E%3Cpath fill='%23fff' d='M22 16H75V65H22ZM32 29H62M32 38H52'/%3E%3Cpath fill='%239084ef' d='M10 28L48 57L86 28V78H10ZM10 78L39 51M86 78L57 51'/%3E%3Cpath fill='%23ffc174' d='M67 8A11 11 0 1 1 66.9 8Z'/%3E%3C/svg%3E");
+  --desk-corner: 10px;
 }
 
 .cs-ticket-deck { gap: 9px; }

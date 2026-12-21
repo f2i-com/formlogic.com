@@ -2,16 +2,16 @@
 :root {
   --desk-ink: #0b3d43;
   --desk-detail: #0b6869;
-  --desk-banner: #fff;
+  --desk-banner: #fbfefe;
   --desk-radius: 12px;
-  --desk-face: var(--guest-font);
-  --desk-stat: #f0f8f7;
+  --desk-stat: #edf7f6;
   --desk-outline: 0;
-  --desk-corner: 6px;
-  --desk-pad: 7px;
-  --desk-section: #f7fbfb;
+  --desk-corner: 9px;
+  --desk-pad: 8px;
+  --desk-section: #f4faf9;
   --desk-nav-radius: 5px;
   --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%2318545e' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%2374d9cc' d='M17 11H68Q74 11 74 17V82H17Z'/%3E%3Cpath fill='%23fff' d='M24 18H80V84H24Z'/%3E%3Cpath fill='%23d8f7ec' d='M40 8H64V24H40Z'/%3E%3Cpath d='M34 58H44L50 42 57 67 62 56H72M34 74H63'/%3E%3Cpath fill='%2374d9cc' d='M66 13H78V21H86V33H78V40H66V33H58V21H66Z'/%3E%3C/svg%3E");
+  --desk-button: 9px;
 }
 
 .wr-strip { background: #fff; border: 1px solid #d4e4e5; border-radius: 11px; padding: 5px; gap: 5px; }

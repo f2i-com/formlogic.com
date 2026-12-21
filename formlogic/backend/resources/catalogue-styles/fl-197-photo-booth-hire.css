@@ -1,23 +1,22 @@
 /* fl-197-photo-booth-hire */
 @media screen {
   html[data-fl-app="fl-197-photo-booth-hire"] :is(body,#root,.pb-shell) { background-color:#f5f3f0; color-scheme:light }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-shell { --catalogue-accent:#274db7; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar { background:repeating-linear-gradient(90deg,#1827460b 0 13px,transparent 13px 24px) center 5px/100% 6px no-repeat,repeating-linear-gradient(90deg,#1827460b 0 13px,transparent 13px 24px) center calc(100% - 5px)/100% 6px no-repeat,#fff; border:0; border-bottom:1px solid #18274627; color:#182746; box-shadow:0 4px 12px #1827460b; min-width:0; height:auto; border-radius:0 }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar .pb-brand-title { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#182746 }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-shell { --catalogue-accent:#274db7; font-variant-numeric:tabular-nums --work-radius: 16px; }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar { background: linear-gradient(115deg,#274db70d,transparent 64%), white; border:0; border-bottom: 1px solid #18274622; color: #182746; box-shadow: none; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar .pb-brand-title { font-family: var(--work-display); font-weight: 650; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 25px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#182746 }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar .pb-brand-sub { font-size:12px; line-height:1.45; color:#182746; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar .pb-brand-mark { border-radius:16px 5px 16px 5px; background-color:#274db7; color:#fff; box-shadow:0 0 0 3px #18274624; flex-shrink:0 }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-nav { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f5f3f0; border:1px solid #18274620; border-radius:18px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-nav .pb-nav-btn { background:transparent; border:0; border-radius:18px; color:#182746; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-nav .pb-nav-btn:hover { background:#274db712; color:#182746 }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-nav .pb-nav-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#182746; color:#fff }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-card { min-width:0; border-radius:18px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-value { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#182746; overflow-wrap:anywhere }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-card { border:1px dashed #18274655; border-left:5px solid #274db7; border-radius:5px }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-label { font-family:Consolas,monospace }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 16px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-grid > .pb-kpi-card { min-width: 0; height: auto; padding: 14px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #182746; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-grid > .pb-kpi-card:first-child { background: linear-gradient(112deg, var(--work-wash), white 74%); }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-card { border-radius:18px; border-color:#18274624; box-shadow:0 2px 3px #18274605,0 8px 22px #18274606; min-width:0 }
-  html[data-fl-app="fl-197-photo-booth-hire"] h2 { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#182746; overflow-wrap:anywhere }
+  html[data-fl-app="fl-197-photo-booth-hire"] h2 { font-family: var(--work-display); font-weight:760; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#182746; overflow-wrap:anywhere }
   html[data-fl-app="fl-197-photo-booth-hire"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-197-photo-booth-hire"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#274db7; border-color:#274db7; color:#fff; border-radius:18px; font-weight:650 }
   html[data-fl-app="fl-197-photo-booth-hire"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#182746; border-color:#182746 }
@@ -25,7 +24,7 @@
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-card.pb-empty { min-width:0; border-radius:18px; border:1px dashed #274db788; padding:clamp(22px,5vw,75px) 16px; background:linear-gradient(120deg,#fff,#f5f3f0); text-align:center }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-demo-bar { min-width:0; background-color:#274db708; border:1px solid #18274620; padding:12px; border-radius:18px }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-empty { border-radius:5px; box-shadow:0 6px 14px #18274614; border:7px solid #fff }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-empty h2 { font-size:24px; letter-spacing:-.03em }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-empty h2 { font-size:24px; letter-spacing: -.022em }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-empty button { padding:13px 19px }
 }
 @media screen and (min-width: 901px) {
@@ -43,7 +42,7 @@
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-nav { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-nav .pb-nav-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-card { padding:12px }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
@@ -53,10 +52,10 @@
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar { padding:12px }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-topbar .pb-brand-title { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-card { padding:11px 10px; height:auto }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-197-photo-booth-hire"] .pb-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-197-photo-booth-hire"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-197-photo-booth-hire"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }

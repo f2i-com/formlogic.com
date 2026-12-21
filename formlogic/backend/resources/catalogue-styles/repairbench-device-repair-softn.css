@@ -2,22 +2,21 @@
 :root {
   --desk-ink: #e6fcff;
   --desk-detail: #64efea;
-  --desk-banner: radial-gradient(circle, #72e4fb24 1px, transparent 1px) 0 0 / 15px 15px, #0b2435;
-  --desk-radius: 9px;
-  --desk-face: var(--guest-font);
-  --desk-stat: #0e3649;
-  --desk-corner: 3px;
-  --desk-button: 5px;
+  --desk-banner: linear-gradient(108deg, #0b2435, #143c4b);
+  --desk-radius: 12px;
+  --desk-stat: #b8efff0e;
+  --desk-corner: 8px;
+  --desk-button: 8px;
   --desk-nav-radius: 5px;
   --desk-cta: #81ebef;
   --desk-cta-text: #112d36;
-  --desk-figures: var(--desk-mono);
   --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%238af4fa' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23184558' d='M26 24H70V70H26Z'/%3E%3Cpath fill='%2338a7bb' d='M36 34H60V60H36Z'/%3E%3Cpath d='M36 24V11M48 24V6M60 24V11M36 70V84M48 70V89M60 70V84M26 35H10M26 47H5M26 59H10M70 35H85M70 47H90M70 59H85M41 48L46 53L55 42'/%3E%3C/svg%3E");
+  --desk-outline: 0;
 }
 
 .rb-ticket { border-radius: 8px; }
 .rb-ticket .rb-ticket__header { padding-block: 12px; }
-.rb-ticket .rb-code, .rb-ticket .rb-serial-chip { font-family: var(--desk-mono); letter-spacing: .01em; }
+.rb-ticket .rb-code, .rb-ticket .rb-serial-chip { letter-spacing: .01em; }
 .rb-ticket .rb-stepper { border-radius: 6px; padding: 12px; background: #eff8fa; }
 .rb-stepper .rb-stepper__bars { gap: 4px; }
 .rb-stepper .rb-stepper__labels { font-weight: 600; }

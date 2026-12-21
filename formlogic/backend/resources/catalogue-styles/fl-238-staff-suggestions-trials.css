@@ -1,22 +1,22 @@
 /* fl-238-staff-suggestions-trials */
 @media screen {
   html[data-fl-app="fl-238-staff-suggestions-trials"] :is(body,#root,.fl-shell) { background-color:#f6f6ed; color-scheme:light }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-shell { --catalogue-accent:#235a3c; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header { background:radial-gradient(ellipse 170px 115px at 82% 100%,#ffffff10 0 65%,transparent 66%),radial-gradient(ellipse 100px 165px at 72% 5%,#ffffff10 0 68%,transparent 69%),#143929; border:0; border-bottom:1px solid #14392927; color:#fff; box-shadow:0 4px 12px #1439290b; min-width:0; height:auto; border-radius:18px }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header h1 { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-shell { --catalogue-accent:#235a3c; font-variant-numeric:tabular-nums --work-radius: 13px; }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header { background: #143929; border:0; border-bottom: 2px solid #235a3c; color: white; box-shadow: none; min-width:0; height:auto; border-radius:18px }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header h1 { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header .fl-brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header .fl-brand-icon { border-radius:16px 5px 16px 5px; background-color:#235a3c; color:#fff; box-shadow:0 0 0 3px #fff24; flex-shrink:0 }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-nav { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f6f6ed; border:1px solid #14392920; border-radius:18px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-nav .fl-tab-btn { background:transparent; border:0; border-radius:18px; color:#143929; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-nav .fl-tab-btn:hover { background:#235a3c12; color:#143929 }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-nav .fl-tab-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#143929; color:#fff }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi { min-width:0; border-radius:18px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-val { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#143929; overflow-wrap:anywhere }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi { border-radius:30px 30px 6px 6px; text-align:center; padding-top:20px; box-shadow:0 5px 12px #1439290a }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-grid > .fl-kpi { min-width: 0; height: auto; padding: 12px 12px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #143929; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-val { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-grid > .fl-kpi:first-child { background: var(--work-wash); }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-card { border-radius:18px; border-color:#14392924; box-shadow:0 2px 3px #14392905,0 8px 22px #14392906; min-width:0 }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] h2 { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#143929; overflow-wrap:anywhere }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] h2 { font-family: var(--work-display); font-weight:760; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#143929; overflow-wrap:anywhere }
   html[data-fl-app="fl-238-staff-suggestions-trials"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-238-staff-suggestions-trials"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#235a3c; border-color:#235a3c; color:#fff; border-radius:18px; font-weight:650 }
   html[data-fl-app="fl-238-staff-suggestions-trials"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#143929; border-color:#143929 }
@@ -25,9 +25,9 @@
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-prov-box { min-width:0; background-color:#235a3c08; border:1px solid #14392920; padding:12px; border-radius:18px }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .ss-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .ss-trigger .ss-trigger-label { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-sug-title { font-size:18px; line-height:1.4; letter-spacing:-.02em }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-sug-title { font-size:18px; line-height:1.4; letter-spacing: -.022em }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-sug-body { line-height:1.6 }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-prov-quote { border-left:2px solid #235a3c60; padding-left:12px; font:italic 15px/1.5 Georgia,serif }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-prov-quote { border-left:2px solid #235a3c60; padding-left:12px; font:600 15px/1.5 var(--work-display) }
 }
 @media screen and (min-width: 901px) {
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header { padding-block:22px }
@@ -38,7 +38,7 @@
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-nav { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-nav .fl-tab-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi { padding:12px }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi:last-child:nth-child(7) { grid-column:1/-1 }
@@ -47,10 +47,10 @@
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header { padding:12px }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-header h1 { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi { padding:11px 10px; height:auto }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-238-staff-suggestions-trials"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-238-staff-suggestions-trials"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
@@ -58,3 +58,18 @@
   html[data-fl-app="fl-238-staff-suggestions-trials"] h2 { font-size:16px }
   html[data-fl-app="fl-238-staff-suggestions-trials"] .fl-sug-card { padding:11px }
 }
+
+/* Keep section changes beside the work area, clear of its controls. */
+@media (min-width: 1240px) {
+  .fl-shell:has(> .fl-nav) { display: grid; grid-template-columns: 190px minmax(0,1fr); column-gap: 18px; align-content: start; align-items: start; }
+  .fl-shell:has(> .fl-nav) > * { grid-column: 2; min-width: 0; }
+  .fl-shell:has(> .fl-nav) > .fl-header { grid-column: 1 / -1; }
+  .fl-shell:has(> .fl-nav) > .fl-nav { grid-column: 1; grid-row: 2 / span 6; margin: 4px 0 0 0px; position: static; width: auto; min-width: 0; align-self: start; height: auto; border: 1px solid var(--work-rule); border-radius: 13px; background: white; box-shadow: none; }
+  .fl-shell:has(> .fl-nav) .fl-nav { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; max-width: 100%; }
+  .fl-shell:has(> .fl-nav) .fl-nav .fl-tab-btn { width: 100%; margin: 0; padding: 11px; text-align: start; white-space: normal; overflow-wrap: anywhere; line-height: 1.42; min-height: 40px; justify-content: flex-start; }
+}
+html:not([data-fl-brand]) .fl-nav { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .fl-nav::before { color: #143929; }
+html:not([data-fl-brand]) .fl-nav .fl-tab-btn { background: white; color: #143929; font-weight: 550; border-radius: 10px; box-shadow: none; }
+html:not([data-fl-brand]) .fl-nav .fl-tab-btn:hover { background: var(--work-wash); color: #143929; }
+html:not([data-fl-brand]) .fl-nav .fl-tab-btn:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #235a3c; color: white; font-weight: 650; }

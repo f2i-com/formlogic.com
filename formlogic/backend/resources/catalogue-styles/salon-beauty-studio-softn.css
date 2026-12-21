@@ -2,16 +2,14 @@
 :root {
   --desk-ink: #482333;
   --desk-detail: #8f3f59;
-  --desk-banner: radial-gradient(ellipse at 90% -20%, #f2c8c8 0%, transparent 63%), #fff6ef;
+  --desk-banner: radial-gradient(ellipse at 90% -20%, #f6d6d7 0%, transparent 70%), #fff8f3;
   --desk-radius: 15px;
-  --desk-face: var(--desk-serif);
-  --desk-figures: var(--desk-serif);
   --desk-outline: 0;
-  --desk-divide: inset 1px 0 #d6b3b6;
+  --desk-divide: inset 1px 0 #e3c5c7;
   --desk-corner: 0px;
   --desk-pad: 4px;
-  --desk-weight: 600;
-  --desk-tracking: -.04em;
+  --desk-weight: 640;
+  --desk-tracking: -.03em;
   --desk-nav-radius: 22px;
   --desk-button: 24px;
   --desk-paper: #fffcf9;

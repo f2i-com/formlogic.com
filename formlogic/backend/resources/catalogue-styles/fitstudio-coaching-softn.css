@@ -2,24 +2,23 @@
 :root {
   --desk-ink: #f7fbff;
   --desk-detail: #d8ff6e;
-  --desk-banner: linear-gradient(112deg, #0a1729 0 66%, #162e52 66% 73%, #1a396a 73% 75%, #1047aa 75%);
-  --desk-radius: 10px;
-  --desk-face: var(--guest-font);
-  --desk-weight: 850;
-  --desk-tracking: -.04em;
-  --desk-stat: #08193688;
-  --desk-corner: 5px;
+  --desk-banner: linear-gradient(112deg, #101d32, #163059 75%, #193972);
+  --desk-radius: 12px;
+  --desk-weight: 710;
+  --desk-tracking: -.025em;
+  --desk-stat: #ffffff0d;
+  --desk-corner: 8px;
   --desk-nav-radius: 5px;
   --desk-cta: #d6ff58;
   --desk-cta-text: #08131f;
   --desk-button: 6px;
   --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23d9ff86' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%231a3869' d='M49 20A32 32 0 1 1 48.9 20Z'/%3E%3Cpath d='M48 20V10M41 10H55M69 26L76 18M23 31L18 26M48 28V32M72 52H68M48 76V72M24 52H28'/%3E%3Cpath fill='%23d9ff86' d='M36 62L59 38L50 56Z'/%3E%3C/svg%3E");
+  --desk-outline: 0;
 }
 
-.fs-masthead__title { font-style: italic; text-transform: uppercase; }
 .fs-filter-bar .tk-pill.is-on { border-bottom: 2px solid var(--k-accent); }
 .session-card .session-slot { border-radius: 4px 13px 4px 13px; padding-block: 15px; }
-.session-slot .session-slot__time { font: 850 17px/1.15 var(--guest-font); }
+.session-slot .session-slot__time { font: 700 17px/1.15 var(--guest-font); }
 .session-caution-strip { line-height: 1.45; border-radius: 6px; }
 .session-card .session-client-btn { font-size: 16px; }
 .fs-rail-item { border-bottom: 1px dashed #d0d9e4; }

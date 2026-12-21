@@ -7,8 +7,8 @@ html {
   --round: 13px;
   --button: 8px;
   --mast: #f3eadc;
-  --display: Georgia, "Times New Roman", serif;
-  --display-weight: 500;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 650;
   --stamp: 50% 50% 8px 8px;
   --tab: 7px;
   --art-size: 305px;
@@ -22,12 +22,16 @@ html {
   box-shadow: none;
 }
 .fl-brand { padding-top: 7px }
-.fl-brand-title { font-size: clamp(1.72rem, 3vw, 2.4rem); letter-spacing: -.045em }
+.fl-brand-title { font-size: clamp(1.65rem, 2.75vw, 2.25rem); letter-spacing: -.038em }
 .fl-brand-sub { font-size: .82rem; letter-spacing: .04em }
 .fl-brand::before { width: 45px; height: 53px; background-position: 50% 60% }
 .fl-nav { border-top: 1px solid #d8cbb9; border-radius: 0; padding: 9px 0 0 }
 .fl-nav-btn:is([aria-current=page], .is-active) { background: #415342 }
-.fl-shell .id-demo-strip { background: #faf7f1; padding-inline: var(--page-gutter) }
+.fl-shell .id-demo-strip {
+  background: #faf7f1;
+  padding-inline: max(var(--page-gutter), calc((100% - 1360px) / 2 + var(--page-gutter)));
+  line-height: 1.4;
+}
 .id-kpi-grid {
   gap: 0;
   border-block: 1px solid #d8cfc1;
@@ -46,7 +50,7 @@ html {
 .id-kpi-card:first-child { border-left: 0 }
 .id-kpi-card.is-clickable:hover { background: #ede4d5 }
 .id-kpi-label { font-size: .69rem; font-weight: 660; letter-spacing: .103em }
-.id-kpi-value { font: 500 1.68rem/1.14 Georgia, serif }
+.id-kpi-value { font: 650 1.68rem/1.14 var(--display) }
 .id-kpi-card.is-alert :is(.id-kpi-label,.id-kpi-value) { color: #8b432a }
 .id-followup-banner {
   border: 1px solid #c4cbb9;
@@ -54,14 +58,14 @@ html {
   background: #dfe6d9;
   box-shadow: none;
 }
-.id-followup-title, .id-room-title { font: 500 1.45rem/1.23 Georgia, serif; color: #2e412e; letter-spacing: -.02em }
+.id-followup-title, .id-room-title { font: 650 1.45rem/1.23 var(--display); color: #2e412e; letter-spacing: -.02em }
 .id-followup-item {
   border-color: #cdd5c3;
   border-radius: 10px;
   background: #fffef9;
   padding: 17px;
 }
-.id-followup-item strong { font: 600 1.08rem/1.4 Georgia, serif }
+.id-followup-item strong { font: 650 1.08rem/1.4 var(--display); text-wrap: balance }
 .id-swatch-chip .id-swatch-dot { width: 22px; height: 22px; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #bcb4a6; margin: 3px }
 .id-room-card { border-color: #d8cbb9; box-shadow: 0 4px 14px #51361e08 }
 .id-room-head { border-left: 5px solid #956144; background: #efe5d6 }
@@ -69,7 +73,22 @@ html {
 .id-room-card:nth-child(3n) .id-room-head { border-color: #716165; background: #ede5e4 }
 .id-progress-fill { background: #49614c }
 .id-item-row { padding-block: 19px }
-.id-toolbar { border: 0; box-shadow: none; padding-inline: 0; background: transparent }
+.id-toolbar { border: 0; box-shadow: none; padding: 4px 0; background: transparent }
+@media screen and (min-width: 1100px) {
+  .id-followup-banner:has(.id-followup-list) {
+    display: grid;
+    grid-template-columns: minmax(225px, .65fr) 2fr;
+    align-items: center;
+    gap: 22px;
+    padding: 15px 15px 15px 22px;
+  }
+  .id-followup-head { display: grid; gap: 13px; margin-bottom: 0 }
+  .id-followup-title { font-size: 1.27rem; text-wrap: balance }
+  .id-followup-head .id-btn-row { justify-content: start }
+  .id-followup-head .fl-btn { padding: 6px 9px; font-size: .81rem; min-height: 36px }
+  .id-followup-item { padding: 15px 17px }
+  .id-followup-item > :last-child { margin-top: auto }
+}
 @media (max-width: 960px) {
   .fl-topbar { padding-block: 12px 7px; gap: 9px }
   .fl-brand { padding: 0 }
@@ -78,14 +97,16 @@ html {
   .fl-nav { padding-top: 8px }
 }
 @media (max-width: 620px) {
-  .id-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; margin-bottom: 12px }
+  .fl-main .id-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; margin-bottom: 12px; padding-block: 0 }
+  .fl-shell .id-demo-strip { flex-wrap: nowrap; align-items: center; gap: 12px }
+  .id-demo-strip button { flex: 0 0 95px; font-size: .8rem; padding: 7px 10px; min-height: 46px }
   .id-kpi-grid .id-kpi-card { padding: 10px }
   .id-kpi-grid .id-kpi-card:nth-child(odd) { border-left: 0 }
   .id-kpi-grid .id-kpi-card:nth-child(n+3) { border-top: 1px solid #e1dbd0 }
   .id-kpi-label { font-size: .675rem; letter-spacing: .04em }
   .id-kpi-value { font-size: 1.36rem }
   .id-followup-banner, .id-followup-item { padding: 12px }
-  .id-followup-title, .id-room-title { font-size: 1.24rem }
+  .id-followup-title, .id-room-title { font-size: 1.15rem; text-wrap: balance }
   .id-followup-head .id-btn-row { width: 100% }
   .id-followup-head .fl-btn { flex: 1 1 40%; min-height: 45px; font-size: .8rem; padding-inline: 6px }
 }

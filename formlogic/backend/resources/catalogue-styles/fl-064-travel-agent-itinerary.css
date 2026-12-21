@@ -1,32 +1,31 @@
 /* Travel agent itinerary */
-html[data-fl-app="fl-064-travel-agent-itinerary"] { --catalogue-accent: #1d579c; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f1f6fc; --fl-primary: #1d579c; --fl-primary-hover: #1c3761; --fl-primary-soft: #edf2f7; --fl-primary-border: #dbdfe6; }
-:is(body, .ta-app) { background-color: #f1f6fc; font-family: system-ui,"Segoe UI",sans-serif; }
-.ta-header { background: repeating-linear-gradient(-12deg,#ffffff09 0 1px,transparent 2px 12px), #1c3761; color: white; border-bottom: 2px solid #f8da8b; box-shadow: none; }
+html[data-fl-app="fl-064-travel-agent-itinerary"] { --catalogue-accent: #1d579c; --fl-font-sans: var(--work-face); --fl-bg: #f1f6fc; --fl-primary: #1d579c; --fl-primary-hover: #1c3761; --fl-primary-soft: #edf2f7; --fl-primary-border: #dbdfe6; --work-radius: 16px; }
+:is(body, .ta-app) { background-color: #f1f6fc; font-family: var(--work-face); }
+.ta-header { background: linear-gradient(104deg,#1c3761, #1d579ca0), #1c3761; color: white; border-bottom: 2px solid #f8da8b; box-shadow: none; }
 .ta-header-inner { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
 .ta-brand { min-width: 0; max-width: 100%; }
-.ta-header .ta-brand-title { font-family: Georgia,"Times New Roman",serif; font-size: clamp(18px,1.68vw,24px); letter-spacing: -.028em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.ta-header .ta-brand-title { font-family: var(--work-display); font-size: clamp(20px, 1.76vw, 25px); letter-spacing: -.022em; font-weight: 650; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
 .ta-header .ta-brand-sub { color: #fceec8; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
 html[data-fl-app] .ta-header .ta-brand-mark { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231c3761%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M17.8%2019.2%2016%2011l3.5-3.5C21%206%2021.5%204%2021%203c-1-.5-3%200-4.5%201.5L13%208%204.8%206.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1%201%20.3%201.3L9%2012l-2%203H4l-1%201%203%202%202%203%201-1v-3l3-2%203.5%205.3c.3.4.8.5%201.3.3l.5-.2c.4-.3.6-.7.5-1.2%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #f8da8b; border: 0; border-radius: 50% 50% 8px 8px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
 .ta-main { min-width: 0; max-width: 100%; }
 
 /* Navigation */
 .ta-nav { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
-.ta-nav .ta-tab-btn { border: 0; border-radius: 5px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.ta-nav .ta-tab-btn { border: 0; border-radius: 5px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 600; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
 .ta-nav .ta-tab-btn:hover { background: #ffffff22; }
 .ta-nav .ta-tab-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.ta-tab-btn-active) { background: #f8da8b; color: #1c3761; font-weight: 750; box-shadow: none; }
 
 /* Summary */
-.ta-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; gap: 10px; }
-.ta-kpi-grid > .ta-kpi { min-width: 0; padding: 14px; border-radius: 8px; overflow-wrap: anywhere; box-shadow: none; }
-.ta-kpi .ta-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
-.ta-kpi .ta-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: Georgia,"Times New Roman",serif; font-weight: 700; letter-spacing: -.028em; font-variant-numeric: tabular-nums; white-space: normal; }
-.ta-kpi-grid { gap: 0; background: white; border-radius: 8px; border: 1px solid #dbdfe6; border-top: 4px solid #1d579c; }
-.ta-kpi-grid > .ta-kpi { border-radius: 0; border-width: 0 0 0 1px; border-left-color: #dbdfe6; box-shadow: inset 0 -1px #dbdfe6; }
+.ta-kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 16px; background: var(--work-rule); box-shadow: none; }
+.ta-kpi-grid > .ta-kpi { min-width: 0; height: auto; padding: 14px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+.ta-kpi .ta-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #1c3761; white-space: normal; overflow-wrap: anywhere; }
+.ta-kpi .ta-kpi-val { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+.ta-kpi-grid > .ta-kpi:first-child { background: linear-gradient(112deg, var(--work-wash), white 74%); }
 
 /* Work surface */
 .ta-card { border-radius: 8px; border-color: #dbdfe6; box-shadow: 0 2px 6px #1c37610c; min-width: 0; }
 .ta-card-header { border-color: #dbdfe6; align-items: center; }
-.ta-card-title { font-family: Georgia,"Times New Roman",serif; font-size: 19px; letter-spacing: -.028em; font-style: normal; }
+.ta-card-title { font-family: var(--work-display); font-size: 19px; letter-spacing: -.022em; font-style: normal; }
 body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
 body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
 body table thead th { background-color: #edf2f7; color: #1c3761; font-weight: 700; }
@@ -34,7 +33,7 @@ body table thead th { background-color: #edf2f7; color: #1c3761; font-weight: 70
 .ta-trip-chip:is(:focus-visible,:hover) { outline: 2px solid #1d579c; outline-offset: -2px; }
 .ta-option-card { border-block-width: 1px; border-inline-start: 2px dashed #7c9ec6; border-radius: 5px; padding: 13px 14px; box-shadow: 0 2px 5px #1c37610c; }
 .ta-option-card:is(:focus-visible,:hover) { outline: 2px solid #1d579c; outline-offset: -2px; }
-.ta-option-price { font-family: Georgia,"Times New Roman",serif; font-size: clamp(16px,1.5vw,22px); line-height: 1.25; letter-spacing: -.02em; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ta-option-price { font-family: var(--work-display); font-size: clamp(16px,1.5vw,22px); line-height: 1.25; letter-spacing: -.022em; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ta-day-card { padding: 12px; border-radius: 6px 18px 6px 6px; box-shadow: inset 0 -3px #1c376113; border-bottom-width: 1px; }
 .ta-day-card:is(:focus-visible,:hover) { outline: 2px solid #1d579c; outline-offset: -2px; }
 .ta-timeline { border-inline-start: 3px solid #dbdfe6; padding: 12px 14px; border-radius: 0 5px 5px 0; margin-block-end: 8px; }
@@ -52,8 +51,12 @@ body table thead th { background-color: #edf2f7; color: #1c3761; font-weight: 70
   .ta-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
   .ta-nav .ta-tab-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
   .ta-nav .ta-tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .ta-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .ta-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; }
   .ta-kpi-grid > .ta-kpi { padding: 10px; }
   .ta-kpi-grid > .ta-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ta-kpi .ta-kpi-val { font-size: 17px; }
+}
+@media (max-width: 600px) {
+  html[data-fl-app] .ta-nav { display: flex; flex-flow: row nowrap; justify-content: flex-start; overflow-x: auto; gap: 5px; scroll-padding-inline: 8px; overscroll-behavior-x: contain; }
+  html[data-fl-app] .ta-nav .ta-tab-btn { flex: 0 0 auto; min-width: 0; min-height: 44px; max-width: 84%; white-space: normal; padding-inline: 12px; font-size: 13px; }
 }

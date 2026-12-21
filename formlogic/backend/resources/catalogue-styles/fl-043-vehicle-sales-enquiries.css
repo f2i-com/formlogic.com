@@ -1,10 +1,10 @@
 /* Vehicle sales enquiries */
-html[data-fl-app="fl-043-vehicle-sales-enquiries"] { --catalogue-accent: #1555ae; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f4f7fc; --fl-primary: #1555ae; --fl-primary-hover: #123555; --fl-primary-soft: #edf2f9; --fl-primary-border: #d9dfe4; }
-:is(body, .dl-app) { background-color: #f4f7fc; font-family: system-ui,"Segoe UI",sans-serif; }
-.dl-header { background: linear-gradient(110deg,transparent 50%,#ffffff10 50% 54%,transparent 54% 55%,#ffffff16 55% 57%,transparent 57% 58%,#ffffff16 58% 59%,transparent 59%), #123555; color: white; border-bottom: 2px solid #95d7ff; box-shadow: none; }
+html[data-fl-app="fl-043-vehicle-sales-enquiries"] { --catalogue-accent: #1555ae; --fl-font-sans: var(--work-face); --fl-bg: #f4f7fc; --fl-primary: #1555ae; --fl-primary-hover: #123555; --fl-primary-soft: #edf2f9; --fl-primary-border: #d9dfe4; --work-radius: 13px; }
+:is(body, .dl-app) { background-color: #f4f7fc; font-family: var(--work-face); }
+.dl-header { background: #123555; color: white; border-bottom: 2px solid #95d7ff; box-shadow: none; }
 .dl-header-inner { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
 .dl-brand { min-width: 0; max-width: 100%; }
-.dl-header .dl-brand-title { font-family: system-ui,"Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,21px); letter-spacing: -.04em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
+.dl-header .dl-brand-title { font-family: var(--work-face); font-size: clamp(20px, 1.76vw, 23px); letter-spacing: -.022em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
 .dl-header .dl-brand-sub { color: #cdecff; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
 html[data-fl-app] .dl-header .dl-brand-mark { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23123555%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M19%2017h2c.6%200%201-.4%201-1v-3c0-.9-.7-1.7-1.5-1.9C18.7%2010.6%2016%2010%2016%2010s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6%200-1.1.4-1.4.9l-1.4%202.9A3.7%203.7%200%200%200%202%2012v4c0%20.6.4%201%201%201h2%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2217%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22M9%2017h6%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #95d7ff; border: 0; border-radius: 12px; box-shadow: 0 0 0 3px #ffffff15; width: 42px; height: 42px; flex: 0 0 42px; font-size: 0; }
 .dl-main { min-width: 0; max-width: 100%; }
@@ -13,7 +13,7 @@ html[data-fl-app] .dl-header .dl-brand-mark { background: url("data:image/svg+xm
 .dl-tabs { height: auto; max-width: 100%; min-width: 0; background: transparent; border: none; box-shadow: none; }
 .dl-tabs { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
 .dl-tabs { padding: 8px; background: #123555; border-radius: 12px; }
-.dl-tabs .dl-tab { border: 0; border-radius: 7px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.dl-tabs .dl-tab { border: 0; border-radius: 7px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 600; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
 .dl-tabs .dl-tab:hover { background: #ffffff22; }
 .dl-tabs .dl-tab:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.dl-tab-active) { background: #95d7ff; color: #123555; font-weight: 750; box-shadow: none; }
 
@@ -26,11 +26,11 @@ html[data-fl-app] .dl-header .dl-brand-mark { background: url("data:image/svg+xm
 }
 
 /* Summary */
-.dl-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; gap: 10px; }
-.dl-kpi-grid > .dl-kpi { min-width: 0; padding: 14px; border-radius: 12px; overflow-wrap: anywhere; box-shadow: none; }
-.dl-kpi .dl-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
-.dl-kpi .dl-kpi-val { font-size: clamp(17px,1.57vw,24px); font-family: system-ui,"Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: normal; }
-.dl-kpi-grid > .dl-kpi { border-color: transparent; box-shadow: 0 4px 12px #12355512; padding-block: 17px; }
+.dl-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+.dl-kpi-grid > .dl-kpi { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+.dl-kpi .dl-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #123555; white-space: normal; overflow-wrap: anywhere; }
+.dl-kpi .dl-kpi-val { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+.dl-kpi-grid > .dl-kpi:first-child { background: var(--work-wash); }
 
 /* Work surface */
 .dl-card { border-radius: 12px; border-color: #d9dfe4; box-shadow: 0 2px 6px #1235550c; min-width: 0; }
@@ -43,7 +43,7 @@ body table thead th { background-color: #edf2f9; color: #123555; font-weight: 70
 }
 .dl-veh-card { padding: 16px; box-shadow: 0 4px 12px #12355510; border-radius: 12px; border-top-width: 3px; }
 .dl-veh-card:is(:focus-visible,:hover) { outline: 2px solid #1555ae; outline-offset: -2px; }
-.dl-veh-price { font-family: system-ui,"Segoe UI",sans-serif; font-size: clamp(16px,1.5vw,22px); line-height: 1.25; letter-spacing: -.02em; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dl-veh-price { font-family: var(--work-face); font-size: clamp(16px,1.5vw,22px); line-height: 1.25; letter-spacing: -.022em; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .dl-diary-row { border-inline-start: 3px solid #d9dfe4; padding: 12px 14px; border-radius: 0 7px 7px 0; margin-block-end: 8px; }
 
 @media (max-width: 960px) {
@@ -58,8 +58,17 @@ body table thead th { background-color: #edf2f9; color: #123555; font-weight: 70
   .dl-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
   .dl-tabs .dl-tab { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
   .dl-tabs .dl-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .dl-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .dl-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; }
   .dl-kpi-grid > .dl-kpi { padding: 10px; }
   .dl-kpi-grid > .dl-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .dl-kpi .dl-kpi-val { font-size: 17px; }
+}
+html:not([data-fl-brand]) .dl-tabs { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .dl-tabs::before { color: #123555; }
+html:not([data-fl-brand]) .dl-tabs .dl-tab { background: white; color: #123555; font-weight: 550; border-radius: 10px; box-shadow: none; }
+html:not([data-fl-brand]) .dl-tabs .dl-tab:hover { background: var(--work-wash); color: #123555; }
+html:not([data-fl-brand]) .dl-tabs .dl-tab:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #1555ae; color: white; font-weight: 650; }
+@media (max-width: 600px) {
+  html[data-fl-app] .dl-tabs { display: flex; flex-flow: row nowrap; justify-content: flex-start; overflow-x: auto; gap: 5px; scroll-padding-inline: 8px; overscroll-behavior-x: contain; }
+  html[data-fl-app] .dl-tabs .dl-tab { flex: 0 0 auto; min-width: 0; min-height: 44px; max-width: 84%; white-space: normal; padding-inline: 12px; font-size: 13px; }
 }

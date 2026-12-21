@@ -225,3 +225,77 @@ SOFTWARE.
   html[data-fl-mark] :is(.brand,[class$="-brand"]) { flex-wrap: nowrap; align-items: center }
   html[data-fl-mark] :is(.brand,[class$="-brand"]) > :last-child { min-width: 0; overflow-wrap: anywhere }
 }
+
+/* The screen layer leaves each app's printed forms and exports alone. */
+html[data-fl-guest="custom"] {
+  --work-face: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --work-display: "Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[data-fl-guest="custom"] #root > * {
+  --work-colour: var(--brand-ink, var(--catalogue-accent));
+  --work-rule: color-mix(in srgb, var(--work-colour) 14%, white);
+  --work-wash: color-mix(in srgb, var(--work-colour) 6%, white);
+}
+/* Bundled base styles include local heading and table faces and some inline
+   font stacks. Use the system sans face throughout the interactive workspace. */
+html[data-fl-guest="custom"] body,
+html[data-fl-guest="custom"] #root :where(*:not(svg, svg *)) {
+  font-family: var(--work-face) !important;
+}
+html[data-fl-guest="custom"] #root :is(h1,h2,h3,h4,[class$="-title"],[class$="-kpi-value"],[class$="-kpi-val"]) {
+  font-family: var(--work-display) !important;
+  font-style: normal;
+  text-wrap: pretty;
+  letter-spacing: -.022em;
+}
+html[data-fl-guest="custom"] #root :is(h2,h3,[class$="-card-title"],[class$="-panel-title"]) {
+  line-height: 1.32;
+  font-weight: 650;
+}
+html[data-fl-guest="custom"] #root :where(.card,.panel,[class$="-card"],[class$="-panel"]):has(> :is(h2,.card-head,.card-header,[class$="-card-head"],[class$="-panel-head"],[class$="-card-header"],[class$="-panel-header"])) {
+  box-shadow: 0 1px 3px rgb(24 38 57 / 5%);
+  border-radius: var(--work-radius, 13px);
+}
+html[data-fl-guest="custom"] #root :is(.demo-banner,[class$="-demo-banner"],[class*="-demo-banner "],.demo-bar,[class$="-demo-bar"],[class*="-demo-bar "]):not(button) {
+  color: var(--work-colour);
+  background: var(--work-wash);
+  border-color: var(--work-rule);
+  box-shadow: none;
+  padding-block: 7px;
+  line-height: 1.45;
+}
+html[data-fl-guest="custom"] #root :is(.demo-banner,[class$="-demo-banner"],[class*="-demo-banner "],.demo-bar,[class$="-demo-bar"],[class*="-demo-bar "]) button {
+  box-shadow: none;
+  border-radius: 8px;
+  background: white;
+  color: var(--work-colour);
+  border: 1px solid var(--work-rule);
+}
+html[data-fl-guest="custom"] #root :is(.demo-banner,[class$="-demo-banner"],[class*="-demo-banner "],.demo-bar,[class$="-demo-bar"],[class*="-demo-bar "]) button:hover {
+  background: var(--work-colour);
+  color: white;
+}
+html[data-fl-guest="custom"] #root button:not(:disabled):focus-visible {
+  outline: 3px solid var(--work-colour);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+html[data-fl-guest="custom"] #root :is(.btn,[class$="-btn"],[class*="-btn "]) {
+  font-weight: 600;
+  letter-spacing: normal;
+}
+html[data-fl-guest="custom"] #root :is(.field,[class$="-field"]) > label {
+  line-height: 1.4;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  html[data-fl-guest="custom"] #root :is(.demo-banner,[class$="-demo-banner"],[class*="-demo-banner "],.demo-bar,[class$="-demo-bar"],[class*="-demo-bar "]) {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  html[data-fl-guest="custom"] #root button:where(.btn,[class*="-btn"]) { min-height: 40px }
+  html[data-fl-guest="custom"] #root :is(input:not([type=radio],[type=checkbox],[type=range]),select,textarea) {
+    font-size: 16px;
+  }
+}

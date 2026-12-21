@@ -2,12 +2,11 @@
 :root {
   --desk-ink: #073e50;
   --desk-detail: #00607e;
-  --desk-banner: linear-gradient(120deg, #e3f8fc, #d8f1fa 55%, #e4f9f5);
-  --desk-radius: 20px;
-  --desk-face: var(--desk-rounded);
-  --desk-stat: #ffffffbe;
+  --desk-banner: linear-gradient(117deg, #edfaff, #daf6f5);
+  --desk-radius: 18px;
+  --desk-stat: #ffffffc7;
   --desk-outline: 0;
-  --desk-corner: 12px;
+  --desk-corner: 10px;
   --desk-button: 24px;
   --desk-nav-radius: 23px;
   --desk-section: #edf9fb;

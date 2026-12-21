@@ -332,6 +332,10 @@ HTML;
         };
         try {
             $setup = $send($plan->setupPath, $plan->setup($businessName));
+            if ($plan->wizardSample || $plan->setupPath === '/api/demo/load') {
+                $this->checkSeedReply($setup, 'sample', true);
+                return 'ready';
+            }
             $setupMissing = in_array($setup['status'] ?? 0, [404,405], true);
             if (!$setupMissing || $required) $this->checkSeedReply($setup, 'setup', $required);
             $sample = $send('/api/sample/load');
@@ -1111,7 +1115,7 @@ async function sandboxFetch(path, options = {}) {
       method,
       path: apiPath,
       query,
-      headers: options.headers || {},
+      headers: Object.fromEntries(new Headers(options.headers)),
       body: options.body !== undefined ? options.body : null
     })
   });
@@ -1155,8 +1159,12 @@ JS;
                 . 'var api=extractApi(url);'
                 . 'if(!api)return origFetch(input,init);'
                 . 'var opts=init||{};var method=String(opts.method||(input&&input.method)||"GET").toUpperCase();'
+                // Keep stale-edit and duplicate-submit protection on the app request.
+                // Never forward browser cookies or credentials to the demo container.
+                . 'var src=new Headers(opts.headers!==undefined?opts.headers:input&&input.headers||{});var headers={};'
+                . 'for(var name of ["if-match","idempotency-key"]){if(src.has(name))headers[name]=src.get(name);}'
                 . 'var body=opts.body!==undefined?opts.body:null;'
-                . 'return origFetch(REQ,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({token:TOK,method:method,path:api.path,query:api.query,body:body})});'
+                . 'return origFetch(REQ,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({token:TOK,method:method,path:api.path,query:api.query,headers:headers,body:body})});'
                 . '};'
                 . '})();</script>';
 

@@ -8,8 +8,8 @@ html {
   --heading: #273342;
   --round: 4px;
   --button: 4px;
-  --display: Georgia, serif;
-  --display-weight: 560;
+  --display: system-ui, "Segoe UI", sans-serif;
+  --display-weight: 700;
   --stamp: 4px;
   --tab-gap: 5px 0 0;
   --tab: 4px;

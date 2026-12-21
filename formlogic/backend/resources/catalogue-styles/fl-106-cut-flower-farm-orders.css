@@ -8,8 +8,8 @@ html {
   --heading: #402c34;
   --round: 14px;
   --button: 10px;
-  --display: Georgia, serif;
-  --display-weight: 500;
+  --display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 24px 4px 24px 4px;
   --tab-gap: 2px;
   --tab: 4px 15px 4px 15px;
@@ -20,5 +20,5 @@ html {
 .fl-demo-banner { background: transparent; border: none }
 .fl-main .fl-kpi-card:where(:not([class*=" is-"])) { border-radius: 18px; box-shadow: 0 5px 18px #402c3410; border-color: transparent }
 .fl-card-head { border-bottom: 1px solid #e8c6d4; padding-bottom: 12px }
-.fl-kpi-value { font-family: Georgia,serif }
+.fl-kpi-value { font-family: var(--display) }
 .fl-toolbar-right { gap: 11px }

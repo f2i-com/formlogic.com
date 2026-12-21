@@ -8,8 +8,8 @@ html {
   --heading: #fff;
   --round: 18px;
   --button: 20px;
-  --display: Georgia, serif;
-  --display-weight: 560;
+  --display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 13px 13px 4px 13px;
   --tab: 24px;
   --active: var(--paper);
@@ -22,3 +22,4 @@ html {
 .orders-sidebar { border-radius: 16px; background: #f4e6ed; padding: 14px }
 .order-card-btn { border-radius: 12px; border-left: 4px solid #9f6385 }
 .order-card-top { gap: 7px }
+.fl-topbar .fl-btn-primary { color: #fff; background: #9d470b; border-color: #9d470b }

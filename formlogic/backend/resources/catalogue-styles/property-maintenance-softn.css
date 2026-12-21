@@ -2,23 +2,22 @@
 :root {
   --desk-ink: #253f36;
   --desk-detail: #95371c;
-  --desk-banner: linear-gradient(113deg, #fcf5eb, #f8e8d6);
-  --desk-radius: 9px;
-  --desk-face: var(--desk-serif);
-  --desk-stat: #fffaf2;
-  --desk-outline: 1px solid #decebd;
+  --desk-banner: linear-gradient(111deg, #fffaf1, #fbf0e3);
+  --desk-radius: 12px;
+  --desk-outline: 0;
   --desk-section: #f5f6ef;
-  --desk-corner: 5px;
+  --desk-corner: 0px;
   --desk-paper: #fffefa;
-  --desk-button: 5px;
+  --desk-button: 7px;
   --desk-nav-radius: 6px;
   --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23354e44' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23d3774b' d='M14 29L54 9V82H14ZM54 34L84 45V82H54Z'/%3E%3Cpath fill='%23fff6e2' d='M25 36H33V45H25ZM41 29H47V38H41ZM25 54H33V63H25ZM41 47H47V56H41ZM63 50H74V59H63ZM63 69H74V82H63ZM34 68H45V82H34Z'/%3E%3Cpath d='M6 82H91'/%3E%3C/svg%3E");
+  --desk-divide: inset 1px 0 #ddc9af;
 }
 
 .pm-control-bar { padding-block: 13px; border-radius: 10px; }
 .pm-deck-grid .triage-card { border-radius: 8px; box-shadow: 0 2px 4px #4936140a; }
 .triage-card .pm-sev-band { padding-block: 10px; letter-spacing: .06em; }
-.triage-card .req-code { font: 650 12.5px var(--desk-mono); border-radius: 4px; }
+.triage-card .req-code { font: 650 12.5px var(--guest-font); border-radius: 4px; }
 .pm-rail-item__top { line-height: 1.45; }
 .pm-rail-item__foot .k-btn { padding-inline: 13px; }
 @media (min-width: 1350px) { .pm-split { grid-template-columns: minmax(0, 1fr) 298px; } }

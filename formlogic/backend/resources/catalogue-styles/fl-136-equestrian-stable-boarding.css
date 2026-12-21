@@ -8,8 +8,8 @@ html {
   --heading: #fff;
   --round: 4px;
   --button: 4px;
-  --display: Georgia, serif;
-  --display-weight: 560;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 4px;
   --tab-gap: 5px 0 0;
   --tab: 4px;
@@ -19,5 +19,5 @@ html {
 .fl-table { font-variant-numeric: lining-nums tabular-nums }
 .fl-main .fl-kpi-card:where(:not([class*=" is-"])) { border-radius: 0; border: 0; border-block: 1px solid #342b2146; box-shadow: none }
 .fl-section-card { border-radius: 7px; border-top: 4px solid #8f5d39 }
-.fl-section-title { font-family: Georgia,serif }
-.fl-kpi-value { font-family: Georgia,serif }
+.fl-section-title { font-family: var(--display) }
+.fl-kpi-value { font-family: var(--display) }

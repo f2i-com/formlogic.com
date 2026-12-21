@@ -8,8 +8,8 @@ html {
   --heading: #1f393c;
   --round: 13px;
   --button: 9px;
-  --display: Georgia, serif;
-  --display-weight: 500;
+  --display: system-ui, "Segoe UI", sans-serif;
+  --display-weight: 700;
   --stamp: 50%;
   --tab: 22px;
   --tab-tray: #ffffffb8;
@@ -20,4 +20,4 @@ html {
 .fl-nav { box-shadow: 0 1px 3px #19273114 }
 .hh-desk-bar { background: #184d4f; border-radius: 16px }
 .hh-owner-pill { min-height: 45px }
-.hh-pill-bal { font: 600 .97rem Georgia,serif }
+.hh-pill-bal { font: 600 .97rem var(--display) }

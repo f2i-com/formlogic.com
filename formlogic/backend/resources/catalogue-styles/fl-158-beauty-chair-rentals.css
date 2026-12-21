@@ -1,23 +1,22 @@
 /* fl-158-beauty-chair-rentals */
 @media screen {
   html[data-fl-app="fl-158-beauty-chair-rentals"] :is(body,#root,.sl-shell) { background-color:#f8f1ef; color-scheme:light }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-shell { --catalogue-accent:#783a4c; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header { background:repeating-radial-gradient(ellipse 45px 85px at 75% 60%,transparent 0 11px,#41302d0b 12px 14px,transparent 15px 22px),#fff; border:0; border-bottom:1px solid #41302d27; color:#41302d; box-shadow:0 4px 12px #41302d0b; min-width:0; height:auto; border-radius:18px }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header .sl-brand-title { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#41302d }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-shell { --catalogue-accent:#783a4c; font-variant-numeric:tabular-nums --work-radius: 16px; }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header { background: linear-gradient(115deg,#783a4c0d,transparent 64%), white; border:0; border-bottom: 1px solid #41302d22; color: #41302d; box-shadow: none; min-width:0; height:auto; border-radius:18px }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header .sl-brand-title { font-family: var(--work-display); font-weight: 650; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 25px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#41302d }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header .sl-brand-sub { font-size:12px; line-height:1.45; color:#41302d; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header .sl-brand-title::before { content:"◉" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:18px; background:#41302d18; color:#41302d; border:1px solid #41302d48; margin-inline-end:.45em }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f8f1ef; border:1px solid #41302d20; border-radius:18px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-tabs .sl-tab { background:transparent; border:0; border-radius:18px; color:#41302d; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-tabs .sl-tab:hover { background:#783a4c12; color:#41302d }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-tabs .sl-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#41302d; color:#fff }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi { min-width:0; border-radius:18px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-value { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#41302d; overflow-wrap:anywhere }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-grid { gap:0; border-block:2px solid #41302d; padding-block:6px }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi { border-radius:0; border-width:0 1px 0 0 }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 16px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-grid > .sl-kpi { min-width: 0; height: auto; padding: 14px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #41302d; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-grid > .sl-kpi:first-child { background: linear-gradient(112deg, var(--work-wash), white 74%); }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-card { border-radius:18px; border-color:#41302d24; box-shadow:0 2px 3px #41302d05,0 8px 22px #41302d06; min-width:0 }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-card-title { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#41302d; overflow-wrap:anywhere }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-card-title { font-family: var(--work-display); font-weight:760; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#41302d; overflow-wrap:anywhere }
   html[data-fl-app="fl-158-beauty-chair-rentals"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-158-beauty-chair-rentals"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#783a4c; border-color:#783a4c; color:#fff; border-radius:18px; font-weight:650 }
   html[data-fl-app="fl-158-beauty-chair-rentals"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#41302d; border-color:#41302d }
@@ -26,7 +25,7 @@
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-card-head { min-width:0; border-bottom:1px solid #41302d26; padding-bottom:12px; margin-bottom:12px; row-gap:8px }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-select-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-select-trigger .sl-select-value { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-space-name { font-size:17px; letter-spacing:-.03em }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-space-name { font-size:17px; letter-spacing: -.022em }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-space-rate { font-size:16px; font-weight:700 }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-statement-box { border-radius:0; border-block:3px double #41302d50; padding-block:14px }
 }
@@ -39,7 +38,7 @@
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-tabs .sl-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi { padding:12px }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi:last-child:nth-child(7) { grid-column:1/-1 }
@@ -48,10 +47,10 @@
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header { padding:12px }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-header .sl-brand-title { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi { padding:11px 10px; height:auto }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-158-beauty-chair-rentals"] .sl-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-158-beauty-chair-rentals"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-158-beauty-chair-rentals"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }

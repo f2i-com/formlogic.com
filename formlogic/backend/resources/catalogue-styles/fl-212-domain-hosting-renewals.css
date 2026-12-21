@@ -22,3 +22,4 @@ html {
 .asset-card { border-left: 4px solid #2983a4; border-radius: 7px }
 .asset-title { font-family: var(--fl-font-mono) }
 .meta-row { padding-block: 7px }
+.btn.btn-amber { background: #9c440d; border-color: #9c440d }

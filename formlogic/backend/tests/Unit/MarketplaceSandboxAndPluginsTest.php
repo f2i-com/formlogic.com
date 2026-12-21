@@ -167,12 +167,15 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         self::assertSame(1, $session['frameSignal']);
         self::assertStringContainsString('fl-demo:failed', $html['body']);
         self::assertStringContainsString('"softn:api"', $html['body']);
+        self::assertStringContainsString('["if-match","idempotency-key"]', $html['body']);
+        self::assertStringContainsString('query:api.query,headers:headers,body:body', $html['body']);
         self::assertStringContainsString('__fl_softn_api.mjs', $html['body']);
 
         // Virtual softn:api bridge module works
         $shim = $this->sandbox->renderFrame($catalog, $session['token'], '__fl_softn_api.mjs', 'http://localhost:5173');
         self::assertSame(200, $shim['status']);
         self::assertStringContainsString('/api/packs/catalog/web-inventory/demo/request', $shim['body']);
+        self::assertStringContainsString('Object.fromEntries(new Headers(options.headers))', $shim['body']);
 
         // sourceMappingURL is stripped from served JS
         $js = $this->sandbox->renderFrame($catalog, $session['token'], 'app.js', 'http://localhost:5173');

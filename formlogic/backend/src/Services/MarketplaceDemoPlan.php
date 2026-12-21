@@ -46,6 +46,18 @@ final class MarketplaceDemoPlan
         'fl-235-new-starter-desk-access' => 1,
         'fl-245-appointment-cancellation-waitlist' => 1,
     ];
+    // These seeders populate operational settings (bin sizes, service zones,
+    // carrier lists, dock and berth dimensions) only on an empty workspace.
+    private const SELF_CONFIGURING = [
+        'fl-032-skip-bin-hire', 'fl-036-loading-dock-appointments',
+        'fl-040-freight-damage-claims', 'fl-047-marina-berth-allocation',
+    ];
+    // Creating live resources before their samples are loaded can leave the
+    // first screen on an empty live schedule. Use the apps' wizard option.
+    private const WIZARD_SAMPLE = [
+        'fl-130-appliance-reuse-donation', 'fl-219-meeting-room-av-checks',
+        'fl-231-staff-rostering-swaps', 'fl-239-work-vehicle-pool',
+    ];
     private const QUARRY_DEFAULTS = [
         'currency' => 'AUD', 'locale' => 'en-AU', 'timezone' => 'Australia/Sydney',
         'units' => 't', 'dateFormat' => 'DD/MM/YYYY',
@@ -59,6 +71,8 @@ final class MarketplaceDemoPlan
         private readonly ?string $nameField,
         private readonly ?int $setupVersion,
         public readonly string $setupPath,
+        public readonly bool $wizardSample,
+        private readonly bool $seedApplianceCategories,
     ) {}
 
     public static function fromPack(string $slug, ?string $archive): self
@@ -108,16 +122,22 @@ final class MarketplaceDemoPlan
                 throw new MarketplaceDemoFailure('configuration');
             }
         }
+        $sampleFirst = $seed === 'optional' && !$operator && !$declared && in_array($slug, self::SELF_CONFIGURING, true);
+        $wizardSample = $seed === 'optional' && in_array($slug, self::WIZARD_SAMPLE, true);
         ksort($defaults);
         ksort($expectedRows);
         return new self(
             $defaults, $seed, $expectedRows, self::NAME_FIELDS[$slug] ?? null, self::FIRST_VERSION[$slug] ?? null,
-            $slug === 'fl-248-branch-opening-checklists' ? '/api/setup/complete' : '/api/setup',
+            $sampleFirst ? '/api/demo/load' : ($slug === 'fl-248-branch-opening-checklists' ? '/api/setup/complete' : '/api/setup'),
+            $wizardSample, $wizardSample && $slug === 'fl-130-appliance-reuse-donation',
         );
     }
 
     public function revision(): string
     {
+        if ($this->wizardSample) {
+            return ($this->seedApplianceCategories ? ':workshop-sample-v2:' : ':wizard-sample-v1:') . hash('sha256', json_encode($this->defaults, JSON_THROW_ON_ERROR));
+        }
         // Preserve the old cache for unchanged legacy apps. New settings must never update the previous template.
         if (($this->nameField !== null || $this->setupVersion !== null || $this->setupPath !== '/api/setup') && $this->seed !== 'empty') {
             return ':setup-demo-v1:' . hash('sha256', json_encode([
@@ -131,12 +151,28 @@ final class MarketplaceDemoPlan
     /** @return array<string, mixed> */
     public function setup(string $businessName): array
     {
+        if ($this->setupPath === '/api/demo/load') return [];
         $payload = [
             'business_name' => $businessName !== '' ? $businessName : 'Demo Workspace',
             'owner_name' => 'Demo Owner',
             // A declared pack gets a separate, checked sample request.
             'load_sample' => $this->seed === 'optional',
         ];
+        if ($this->wizardSample) $payload['load_demo'] = true;
+        if ($this->seedApplianceCategories) {
+            // Mirror the workshop's three setup categories. Without these the
+            // intake selector has no standard options for a new donation.
+            foreach ([
+                ['CAT-WHITE', 'Whitegoods & Laundry', 'whitegoods_fixed', 58000],
+                ['CAT-KITCH', 'Small Kitchen Appliances', 'portable_class_1', 4500],
+                ['CAT-FLOOR', 'Floor Care & Vacuums', 'double_insulated_class_2', 5500],
+            ] as [$code, $name, $class, $grams]) {
+                $payload['initial_categories'][] = [
+                    'category_code' => $code, 'name' => $name, 'appliance_class' => $class,
+                    'requires_electrical_test' => true, 'default_weight_grams' => $grams,
+                ];
+            }
+        }
         if ($this->nameField !== null) $payload[$this->nameField] = $payload['business_name'];
         if ($this->setupVersion !== null) $payload['version'] = $this->setupVersion;
         foreach ($this->defaults as $k => $v) {

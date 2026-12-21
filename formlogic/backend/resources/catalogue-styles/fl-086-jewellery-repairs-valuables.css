@@ -8,8 +8,8 @@ html {
   --heading: #fff;
   --round: 18px;
   --button: 20px;
-  --display: Georgia, serif;
-  --display-weight: 560;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 650;
   --stamp: 13px 13px 4px 13px;
   --tab: 24px;
   --active: var(--paper);
@@ -20,4 +20,6 @@ html {
 .fl-nav-btn:not(.is-active) { border: 1px solid #ffffff47 }
 .atelier-panel { border-radius: 12px; border: 1px solid #cfb899 }
 .atelier-panel-header { background: #f2e7d9; padding: 15px }
-.atelier-panel-title { font: 500 1.3rem Georgia,serif }
+.atelier-panel-title { font: 650 1.3rem var(--display) }
+.spec-box { --fl-gold: #85611d }
+.fl-topbar-actions .fl-btn-primary { background: #e6bd72; border-color: #e6bd72 }

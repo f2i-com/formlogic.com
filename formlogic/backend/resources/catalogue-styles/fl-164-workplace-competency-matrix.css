@@ -1,22 +1,21 @@
 /* fl-164-workplace-competency-matrix */
 @media screen {
   html[data-fl-app="fl-164-workplace-competency-matrix"] :is(body,#root,.cm-app) { background-color:#f1f5fa; color-scheme:light }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-app { --catalogue-accent:#22557b; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-header { background:linear-gradient(90deg,#ffffff10 1px,transparent 1px) 0 0/23px 23px,linear-gradient(#ffffff10 1px,transparent 1px) 0 0/23px 23px,#0f3244; border:0; border-bottom:4px solid #22557b; color:#fff; box-shadow:0 4px 12px #0f32440b; min-width:0; height:auto; border-radius:0 }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-header h1 { font-family:Consolas,"Courier New",monospace; font-weight:700; font-style:normal; letter-spacing:-.04em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-app { --catalogue-accent:#22557b; font-variant-numeric:tabular-nums --work-radius: 10px; }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-header { background: #0f3244; border:0; border-bottom: 2px solid #22557b; color: white; box-shadow: none; min-width:0; height:auto; border-radius:0 }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-header h1 { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-header h1::before { content:"▦" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:5px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f1f5fa; border:1px solid #0f324420; border-radius:5px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-tabs .cm-tab { background:transparent; border:0; border-radius:5px; color:#0f3244; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-tabs .cm-tab:hover { background:#22557b12; color:#0f3244 }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-tabs .cm-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#0f3244; color:#fff }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi { min-width:0; border-radius:5px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-val { font-family:Consolas,"Courier New",monospace; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#0f3244; overflow-wrap:anywhere }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-grid { padding:6px; gap:4px; background:#0f3244; border-radius:5px }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi { border-radius:4px; border:0 }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 10px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-grid > .cm-kpi { min-width: 0; height: auto; padding: 12px 12px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #0f3244; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-val { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-grid > .cm-kpi:first-child { box-shadow: inset 3px 0 var(--work-colour); }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-card { border-radius:5px; border-color:#0f324424; box-shadow:0 2px 3px #0f324405,0 8px 22px #0f324406; min-width:0 }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] h2 { font-family:Consolas,"Courier New",monospace; font-weight:700; font-style:normal; letter-spacing:-.04em; font-size:18px; line-height:1.35; color:#0f3244; overflow-wrap:anywhere }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] h2 { font-family: var(--work-display); font-weight:700; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#0f3244; overflow-wrap:anywhere }
   html[data-fl-app="fl-164-workplace-competency-matrix"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-164-workplace-competency-matrix"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#22557b; border-color:#22557b; color:#fff; border-radius:5px; font-weight:650 }
   html[data-fl-app="fl-164-workplace-competency-matrix"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#0f3244; border-color:#0f3244 }
@@ -49,7 +48,7 @@
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-header .cm-header-inner { padding:0; min-width:0; flex-wrap:wrap; gap:10px; max-width:100% }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-tabs .cm-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi { padding:12px }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi:last-child:nth-child(7) { grid-column:1/-1 }
@@ -58,14 +57,29 @@
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-header { padding:12px }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-header > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-header h1 { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi { padding:11px 10px; height:auto }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-kpi-val { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-164-workplace-competency-matrix"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-164-workplace-competency-matrix"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-card { min-width:0; max-width:100%; padding-inline:12px }
   html[data-fl-app="fl-164-workplace-competency-matrix"] h2 { font-size:16px }
   html[data-fl-app="fl-164-workplace-competency-matrix"] .cm-rule-banner { padding:11px }
+}
+html:not([data-fl-brand]) .cm-tabs { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .cm-tabs::before { color: #0f3244; }
+html:not([data-fl-brand]) .cm-tabs .cm-tab { background: white; color: #0f3244; font-weight: 550; border-radius: 7px; box-shadow: none; }
+html:not([data-fl-brand]) .cm-tabs .cm-tab:hover { background: var(--work-wash); color: #0f3244; }
+html:not([data-fl-brand]) .cm-tabs .cm-tab:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #22557b; color: white; font-weight: 650; }
+
+html:not([data-fl-brand]) #root button.cm-btn-amber:not(:disabled) { background: #97530a; border-color: #97530a; color: white; }
+html:not([data-fl-brand]) #root button.cm-btn-amber:not(:disabled):hover { background: #743d07; }
+
+.cm-demo-pill { background: #935008; color: white; }
+
+@media (max-width: 600px) {
+  html[data-fl-app] .cm-header-actions { display: flex; flex-flow: row nowrap; justify-content: flex-start; gap: 6px; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-block: 3px; }
+  html[data-fl-app] .cm-header-actions button { flex: 0 0 auto; min-height: 42px; padding-inline: 12px; }
 }

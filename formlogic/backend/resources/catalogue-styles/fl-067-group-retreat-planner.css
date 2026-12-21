@@ -8,8 +8,8 @@ html {
   --heading: #293b2b;
   --round: 14px;
   --button: 10px;
-  --display: Georgia, serif;
-  --display-weight: 500;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 24px 4px 24px 4px;
   --tab-gap: 2px;
   --tab: 4px 15px 4px 15px;
@@ -19,5 +19,5 @@ html {
 .fl-topbar { margin: 15px var(--page-gutter) 0; border-radius: 19px 19px 19px 4px; position: relative }
 .fl-demo-banner { background: transparent; border: none }
 .rt-hero { background: linear-gradient(120deg,#314e40,#55623e); border-radius: 20px 20px 5px 20px }
-.rt-hero-title { font-family: Georgia,serif }
+.rt-hero-title { font-family: var(--display) }
 .rt-pill { min-height: 42px }

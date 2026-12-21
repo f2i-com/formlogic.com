@@ -1,11 +1,13 @@
 /* Market stall sales */
-html[data-fl-app="fl-076-market-stall-sales"] { --catalogue-accent: #28623f; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #f7f6ed; --fl-primary: #28623f; --fl-primary-hover: #193b32; --fl-primary-soft: #eef3f0; --fl-primary-border: #dae0de; }
-:is(body, .mk-shell) { background-color: #f7f6ed; font-family: system-ui,"Segoe UI",sans-serif; }
-.mk-header { background: repeating-linear-gradient(90deg,transparent 0 46px,#ffffff0d 46px 92px), #193b32; color: white; border-bottom: 4px solid #fcc66e; box-shadow: none; }
+html[data-fl-app="fl-076-market-stall-sales"] { --catalogue-accent: #28623f; --fl-font-sans: var(--work-face); --fl-bg: #f7f6ed; --fl-primary: #28623f; --fl-primary-hover: #193b32; --fl-primary-soft: #eef3f0; --fl-primary-border: #dae0de; --work-radius: 16px; }
+:is(body, .mk-shell) { background-color: #f7f6ed; font-family: var(--work-face); }
+.mk-header { background: linear-gradient(115deg,#28623f0d,transparent 64%), white; color: #193b32; border-bottom: 1px solid #193b3222; box-shadow: none; }
+html:not([data-fl-brand]) .mk-header button:not(:disabled) { color: #193b32; background: white; border: 1px solid #193b3230; border-radius: 9px; }
+html:not([data-fl-brand]) .mk-header button:not(:disabled):is(:hover, [class*="primary"], [class*="gold"], [class*="accent"]) { color: white; background: #28623f; border-color: #28623f; }
 .mk-header { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
 .mk-header > div:first-child { min-width: 0; max-width: 100%; }
-.mk-header .mk-brand-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: clamp(18px,1.68vw,20px); letter-spacing: -.045em; font-weight: 800; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
-.mk-header .mk-eyebrow { color: #fee4bb; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.mk-header .mk-brand-title { font-family: var(--work-display); font-size: clamp(20px, 1.76vw, 25px); letter-spacing: -.022em; font-weight: 650; font-style: normal; line-height: 1.18; color: #193b32; white-space: normal; overflow-wrap: anywhere; }
+.mk-header .mk-eyebrow { color: #193b32; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
 .mk-header > div:first-child { position: relative; padding-left: 56px; min-height: 42px; }
 .mk-header > div:first-child::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23193b32%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M15%2021v-5a1%201%200%200%200-1-1h-4a1%201%200%200%200-1%201v5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M17.774%2010.31a1.12%201.12%200%200%200-1.549%200%202.5%202.5%200%200%201-3.451%200%201.12%201.12%200%200%200-1.548%200%202.5%202.5%200%200%201-3.452%200%201.12%201.12%200%200%200-1.549%200%202.5%202.5%200%200%201-3.77-3.248l2.889-4.184A2%202%200%200%201%207%202h10a2%202%200%200%201%201.653.873l2.895%204.192a2.5%202.5%200%200%201-3.774%203.244%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M4%2010.95V19a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-8.05%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #fcc66e; border: 0; border-radius: 6px 14px 6px 6px; box-shadow: 0 0 0 3px #ffffff15; }
 .mk-main { min-width: 0; max-width: 100%; }
@@ -14,21 +16,21 @@ html[data-fl-app="fl-076-market-stall-sales"] { --catalogue-accent: #28623f; --f
 .mk-tabs-bar { height: auto; max-width: 100%; min-width: 0; background: transparent; border: none; box-shadow: none; }
 .mk-tabs-bar { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
 .mk-tabs-bar { padding: 9px clamp(10px,2.2vw,32px); background-color: #fff; border-bottom: 1px solid #dae0de; }
-.mk-tabs-bar .mk-tab-btn { border: 0; border-radius: 0; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: transparent; color: #17322e; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.mk-tabs-bar .mk-tab-btn { border: 0; border-radius: 0; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: transparent; color: #17322e; font-size: 13px; font-weight: 600; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
 .mk-tabs-bar .mk-tab-btn:hover { background: #eef3f0; }
 .mk-tabs-bar .mk-tab-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.mk-tab-btn-active) { background: #eef3f0; color: #28623f; font-weight: 750; box-shadow: inset 0 -3px #28623f; }
 
 /* Summary */
-.mk-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; gap: 10px; }
-.mk-kpi-grid > .mk-kpi-card { min-width: 0; padding: 14px; border-radius: 6px; overflow-wrap: anywhere; box-shadow: none; }
-.mk-kpi-card .mk-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
-.mk-kpi-card .mk-kpi-value { font-size: clamp(17px,1.57vw,24px); font-family: "Arial Black","Segoe UI",sans-serif; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: normal; }
-.mk-kpi-grid > .mk-kpi-card { box-shadow: 3px 3px 0 #dae0de; border-width: 1px; border-color: #b5c0bd; }
+.mk-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 16px; background: var(--work-rule); box-shadow: none; }
+.mk-kpi-grid > .mk-kpi-card { min-width: 0; height: auto; padding: 14px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+.mk-kpi-card .mk-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #193b32; white-space: normal; overflow-wrap: anywhere; }
+.mk-kpi-card .mk-kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+.mk-kpi-grid > .mk-kpi-card:first-child { background: linear-gradient(112deg, var(--work-wash), white 74%); }
 
 /* Work surface */
 .mk-panel { border-radius: 6px; border-color: #dae0de; box-shadow: 0 2px 6px #193b320c; min-width: 0; }
 .mk-panel-head { border-color: #dae0de; align-items: center; }
-.mk-panel-title { font-family: "Arial Black","Segoe UI",sans-serif; font-size: 17px; letter-spacing: -.045em; font-style: normal; }
+.mk-panel-title { font-family: var(--work-display); font-size: 17px; letter-spacing: -.022em; font-style: normal; }
 body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 5px; min-width: 0; }
 body :is(button.btn,button[class*="-btn"]) { border-radius: 5px; }
 body table thead th { background-color: #eef3f0; color: #193b32; font-weight: 700; }
@@ -51,8 +53,12 @@ body table thead th { background-color: #eef3f0; color: #193b32; font-weight: 70
   .mk-tabs-bar { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
   .mk-tabs-bar .mk-tab-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
   .mk-tabs-bar .mk-tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .mk-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .mk-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; }
   .mk-kpi-grid > .mk-kpi-card { padding: 10px; }
   .mk-kpi-grid > .mk-kpi-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .mk-kpi-card .mk-kpi-value { font-size: 17px; }
+}
+@media (max-width: 600px) {
+  html[data-fl-app] .mk-tabs-bar { display: flex; flex-flow: row nowrap; justify-content: flex-start; overflow-x: auto; gap: 5px; scroll-padding-inline: 8px; overscroll-behavior-x: contain; }
+  html[data-fl-app] .mk-tabs-bar .mk-tab-btn { flex: 0 0 auto; min-width: 0; min-height: 44px; max-width: 84%; white-space: normal; padding-inline: 12px; font-size: 13px; }
 }

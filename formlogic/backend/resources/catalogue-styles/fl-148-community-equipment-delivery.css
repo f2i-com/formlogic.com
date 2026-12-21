@@ -1,22 +1,21 @@
 /* fl-148-community-equipment-delivery */
 @media screen {
   html[data-fl-app="fl-148-community-equipment-delivery"] :is(body,#root,.ce-shell) { background-color:#f5f3ee; color-scheme:light }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-shell { --catalogue-accent:#87511a; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-topbar { background:linear-gradient(121deg,transparent 58%,#ffffff10 58% 66%,transparent 66% 67%,#ffffff10 67% 69%,transparent 69%),#203247; border:0; border-bottom:4px solid #87511a; color:#fff; box-shadow:0 4px 12px #2032470b; min-width:0; height:auto; border-radius:6px }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-topbar h1 { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-shell { --catalogue-accent:#87511a; font-variant-numeric:tabular-nums --work-radius: 13px; }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-topbar { background: #203247; border:0; border-bottom: 2px solid #87511a; color: white; box-shadow: none; min-width:0; height:auto; border-radius:6px }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-topbar h1 { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-topbar h1::before { content:"➜" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:6px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #20324720; border-radius:6px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-tabs .ce-tab { background:transparent; border:0; border-radius:4px; color:#203247; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-tabs .ce-tab:hover { background:#87511a12; color:#203247 }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-tabs .ce-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#87511a16; color:#203247; box-shadow:inset 4px 0 0 #87511a }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-card { min-width:0; border-radius:6px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-value { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#203247; overflow-wrap:anywhere }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-grid { gap:1px; background:#20324720; border:1px solid #20324720; border-radius:4px; padding:0 }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-card { border-radius:0; border-width:0 0 3px; padding:13px 16px }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-grid > .ce-kpi-card { min-width: 0; height: auto; padding: 12px 12px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #203247; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-grid > .ce-kpi-card:first-child { background: var(--work-wash); }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-panel { border-radius:6px; border-color:#20324724; box-shadow:0 2px 3px #20324705,0 8px 22px #20324706; min-width:0 }
-  html[data-fl-app="fl-148-community-equipment-delivery"] h2 { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#203247; overflow-wrap:anywhere }
+  html[data-fl-app="fl-148-community-equipment-delivery"] h2 { font-family: var(--work-display); font-weight:700; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#203247; overflow-wrap:anywhere }
   html[data-fl-app="fl-148-community-equipment-delivery"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-148-community-equipment-delivery"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#87511a; border-color:#87511a; color:#fff; border-radius:4px; font-weight:650 }
   html[data-fl-app="fl-148-community-equipment-delivery"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#203247; border-color:#203247 }
@@ -38,7 +37,7 @@
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-tabs .ce-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-card { padding:12px }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
@@ -47,14 +46,19 @@
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-topbar { padding:12px }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-topbar > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-topbar h1 { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-card { padding:11px 10px; height:auto }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-148-community-equipment-delivery"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-148-community-equipment-delivery"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-panel { min-width:0; max-width:100%; padding-inline:12px }
   html[data-fl-app="fl-148-community-equipment-delivery"] h2 { font-size:16px }
   html[data-fl-app="fl-148-community-equipment-delivery"] .ce-filter-bar { padding:11px }
+}
+
+@media (max-width: 600px) {
+  html[data-fl-app] .ce-top-actions { display: flex; flex-flow: row nowrap; justify-content: flex-start; gap: 6px; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-block: 3px; }
+  html[data-fl-app] .ce-top-actions button { flex: 0 0 auto; min-height: 42px; padding-inline: 12px; }
 }

@@ -697,8 +697,13 @@ $container->set(PackRatingController::class, function (Container $c) {
 });
 
 $container->set(\FormLogic\Services\MarketplaceSandboxService::class, function (Container $c) use ($settings) {
+    // A separately provisioned demo runtime must never change the engine
+    // used by existing customer installations. The default is the shipped one.
+    $demoRuntime = \FormLogic\Support\Environment::nonEmpty('MARKETPLACE_DEMO_RUNTIME_DIR');
     return new \FormLogic\Services\MarketplaceSandboxService(
-        $c->get(\FormLogic\Services\NativeAppService::class),
+        $demoRuntime === null
+            ? $c->get(\FormLogic\Services\NativeAppService::class)
+            : new \FormLogic\Services\NativeAppService(runtimePath: $demoRuntime),
         null,
         (string) ($settings['settings']['jwt']['secret'] ?? '')
     );

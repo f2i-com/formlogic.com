@@ -1,23 +1,22 @@
 /* fl-241-client-document-portal */
 @media screen {
   html[data-fl-app="fl-241-client-document-portal"] :is(body,#root,.app-shell) { background-color:#eff5fa; color-scheme:light }
-  html[data-fl-app="fl-241-client-document-portal"] .app-shell { --catalogue-accent:#1b597d; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-241-client-document-portal"] .topbar { background:linear-gradient(105deg,transparent 62%,#1239530b 62% 77%,transparent 77%),repeating-linear-gradient(0deg,transparent 0 16px,#1239530b 16px 17px),#fff; border:0; border-bottom:4px solid #1b597d; color:#123953; box-shadow:0 4px 12px #1239530b; min-width:0; height:auto; border-radius:6px }
-  html[data-fl-app="fl-241-client-document-portal"] .topbar .brand-title { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#123953 }
+  html[data-fl-app="fl-241-client-document-portal"] .app-shell { --catalogue-accent:#1b597d; font-variant-numeric:tabular-nums --work-radius: 16px; }
+  html[data-fl-app="fl-241-client-document-portal"] .topbar { background: linear-gradient(115deg,#1b597d0d,transparent 64%), white; border:0; border-bottom: 1px solid #12395322; color: #123953; box-shadow: none; min-width:0; height:auto; border-radius:6px }
+  html[data-fl-app="fl-241-client-document-portal"] .topbar .brand-title { font-family: var(--work-display); font-weight: 650; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 25px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#123953 }
   html[data-fl-app="fl-241-client-document-portal"] .topbar .brand-sub { font-size:12px; line-height:1.45; color:#123953; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-241-client-document-portal"] .topbar .brand-mark { border-radius:5px; background-color:#1b597d; color:#fff; box-shadow:0 0 0 3px #12395324; flex-shrink:0 }
   html[data-fl-app="fl-241-client-document-portal"] .tabs-row { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#eff5fa; border:1px solid #12395320; border-radius:6px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-241-client-document-portal"] .tabs-row .tab-btn { background:transparent; border:0; border-radius:6px; color:#123953; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-241-client-document-portal"] .tabs-row .tab-btn:hover { background:#1b597d12; color:#123953 }
   html[data-fl-app="fl-241-client-document-portal"] .tabs-row .tab-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#123953; color:#fff }
-  html[data-fl-app="fl-241-client-document-portal"] .kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-241-client-document-portal"] .kpi-card { min-width:0; border-radius:6px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-241-client-document-portal"] .kpi-value { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-241-client-document-portal"] .kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#123953; overflow-wrap:anywhere }
-  html[data-fl-app="fl-241-client-document-portal"] .kpi-grid { padding:6px; gap:4px; background:#123953; border-radius:6px }
-  html[data-fl-app="fl-241-client-document-portal"] .kpi-card { border-radius:4px; border:0 }
+  html[data-fl-app="fl-241-client-document-portal"] .kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 16px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-241-client-document-portal"] .kpi-grid > .kpi-card { min-width: 0; height: auto; padding: 14px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-241-client-document-portal"] .kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #123953; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-241-client-document-portal"] .kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-241-client-document-portal"] .kpi-grid > .kpi-card:first-child { background: linear-gradient(112deg, var(--work-wash), white 74%); }
   html[data-fl-app="fl-241-client-document-portal"] .panel { border-radius:6px; border-color:#12395324; box-shadow:0 2px 3px #12395305,0 8px 22px #12395306; min-width:0 }
-  html[data-fl-app="fl-241-client-document-portal"] .panel-title { font-family:Arial,Helvetica,sans-serif; font-weight:800; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#123953; overflow-wrap:anywhere }
+  html[data-fl-app="fl-241-client-document-portal"] .panel-title { font-family: var(--work-display); font-weight:700; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#123953; overflow-wrap:anywhere }
   html[data-fl-app="fl-241-client-document-portal"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-241-client-document-portal"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#1b597d; border-color:#1b597d; color:#fff; border-radius:6px; font-weight:650 }
   html[data-fl-app="fl-241-client-document-portal"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#123953; border-color:#123953 }
@@ -37,7 +36,7 @@
   html[data-fl-app="fl-241-client-document-portal"] .topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-241-client-document-portal"] .tabs-row { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-241-client-document-portal"] .tabs-row .tab-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-241-client-document-portal"] .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-241-client-document-portal"] .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-241-client-document-portal"] .kpi-card { padding:12px }
   html[data-fl-app="fl-241-client-document-portal"] .kpi-card:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-241-client-document-portal"] .kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
@@ -46,10 +45,10 @@
   html[data-fl-app="fl-241-client-document-portal"] .topbar { padding:12px }
   html[data-fl-app="fl-241-client-document-portal"] .topbar > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-241-client-document-portal"] .topbar .brand-title { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-241-client-document-portal"] .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-241-client-document-portal"] .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-241-client-document-portal"] .kpi-card { padding:11px 10px; height:auto }
   html[data-fl-app="fl-241-client-document-portal"] .kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-241-client-document-portal"] .kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-241-client-document-portal"] .kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-241-client-document-portal"] .kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-241-client-document-portal"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-241-client-document-portal"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
@@ -57,3 +56,18 @@
   html[data-fl-app="fl-241-client-document-portal"] .panel-title { font-size:16px }
   html[data-fl-app="fl-241-client-document-portal"] .item-card { padding:11px }
 }
+
+/* Keep section changes beside the work area, clear of its controls. */
+@media (min-width: 1240px) {
+  .app-shell:has(> .tabs-row) { display: grid; grid-template-columns: 204px minmax(0,1fr); column-gap: 18px; align-content: start; align-items: start; }
+  .app-shell:has(> .tabs-row) > * { grid-column: 2; min-width: 0; }
+  .app-shell:has(> .tabs-row) > .topbar { grid-column: 1 / -1; }
+  .app-shell:has(> .tabs-row) > .tabs-row { grid-column: 1; grid-row: 2 / span 6; margin: 4px 0 0 0px; position: static; width: auto; min-width: 0; align-self: start; height: auto; border: 1px solid var(--work-rule); border-radius: 16px; background: white; box-shadow: none; }
+  .app-shell:has(> .tabs-row) .tabs-row { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; max-width: 100%; }
+  .app-shell:has(> .tabs-row) .tabs-row .tab-btn { width: 100%; margin: 0; padding: 11px; text-align: start; white-space: normal; overflow-wrap: anywhere; line-height: 1.42; min-height: 40px; justify-content: flex-start; }
+}
+html:not([data-fl-brand]) .tabs-row { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .tabs-row::before { color: #123953; }
+html:not([data-fl-brand]) .tabs-row .tab-btn { background: white; color: #123953; font-weight: 550; border-radius: 22px; box-shadow: none; }
+html:not([data-fl-brand]) .tabs-row .tab-btn:hover { background: var(--work-wash); color: #123953; }
+html:not([data-fl-brand]) .tabs-row .tab-btn:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #1b597d; color: white; font-weight: 650; }

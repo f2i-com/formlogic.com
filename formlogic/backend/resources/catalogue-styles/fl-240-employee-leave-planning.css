@@ -1,23 +1,22 @@
 /* fl-240-employee-leave-planning */
 @media screen {
   html[data-fl-app="fl-240-employee-leave-planning"] :is(body,#root,.app-shell) { background-color:#f0f6f3; color-scheme:light }
-  html[data-fl-app="fl-240-employee-leave-planning"] .app-shell { --catalogue-accent:#195d50; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-240-employee-leave-planning"] .topbar { background:radial-gradient(ellipse 170px 115px at 82% 100%,#ffffff10 0 65%,transparent 66%),radial-gradient(ellipse 100px 165px at 72% 5%,#ffffff10 0 68%,transparent 69%),#13342f; border:0; border-bottom:1px solid #13342f27; color:#fff; box-shadow:0 4px 12px #13342f0b; min-width:0; height:auto; border-radius:17px }
-  html[data-fl-app="fl-240-employee-leave-planning"] .topbar .brand-title { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-240-employee-leave-planning"] .app-shell { --catalogue-accent:#195d50; font-variant-numeric:tabular-nums --work-radius: 10px; }
+  html[data-fl-app="fl-240-employee-leave-planning"] .topbar { background: #13342f; border:0; border-bottom: 2px solid #195d50; color: white; box-shadow: none; min-width:0; height:auto; border-radius:17px }
+  html[data-fl-app="fl-240-employee-leave-planning"] .topbar .brand-title { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
   html[data-fl-app="fl-240-employee-leave-planning"] .topbar .brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-240-employee-leave-planning"] .topbar .brand-mark { border-radius:15px; background-color:#195d50; color:#fff; box-shadow:0 0 0 3px #fff24; flex-shrink:0 }
   html[data-fl-app="fl-240-employee-leave-planning"] .nav-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #13342f20; border-radius:17px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-240-employee-leave-planning"] .nav-tabs .nav-tab { background:transparent; border:0; border-radius:0; color:#13342f; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-240-employee-leave-planning"] .nav-tabs .nav-tab:hover { background:#195d5012; color:#13342f }
   html[data-fl-app="fl-240-employee-leave-planning"] .nav-tabs .nav-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { box-shadow:inset 0 -3px 0 #195d50; background:#f0f6f3; color:#195d50 }
-  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-card { min-width:0; border-radius:17px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-value { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#13342f; overflow-wrap:anywhere }
-  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-grid { border:1px solid #13342f26; gap:0; background:#fff; border-radius:17px }
-  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-card { border-radius:0; border-width:0 0 0 3px; padding:12px 14px }
+  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 10px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-grid > .kpi-card { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #13342f; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-grid > .kpi-card:first-child { box-shadow: inset 3px 0 var(--work-colour); }
   html[data-fl-app="fl-240-employee-leave-planning"] .panel-card { border-radius:17px; border-color:#13342f24; box-shadow:0 2px 3px #13342f05,0 8px 22px #13342f06; min-width:0 }
-  html[data-fl-app="fl-240-employee-leave-planning"] h2 { font-family:"Trebuchet MS",system-ui,sans-serif; font-weight:700; font-style:normal; letter-spacing:-.025em; font-size:18px; line-height:1.35; color:#13342f; overflow-wrap:anywhere }
+  html[data-fl-app="fl-240-employee-leave-planning"] h2 { font-family: var(--work-display); font-weight:700; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#13342f; overflow-wrap:anywhere }
   html[data-fl-app="fl-240-employee-leave-planning"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-240-employee-leave-planning"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#195d50; border-color:#195d50; color:#fff; border-radius:0; font-weight:650 }
   html[data-fl-app="fl-240-employee-leave-planning"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#13342f; border-color:#13342f }
@@ -39,7 +38,7 @@
   html[data-fl-app="fl-240-employee-leave-planning"] .topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-240-employee-leave-planning"] .nav-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-240-employee-leave-planning"] .nav-tabs .nav-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-240-employee-leave-planning"] .kpi-card { padding:12px }
   html[data-fl-app="fl-240-employee-leave-planning"] .kpi-card:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-240-employee-leave-planning"] .kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
@@ -48,10 +47,10 @@
   html[data-fl-app="fl-240-employee-leave-planning"] .topbar { padding:12px }
   html[data-fl-app="fl-240-employee-leave-planning"] .topbar > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-240-employee-leave-planning"] .topbar .brand-title { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-240-employee-leave-planning"] .kpi-card { padding:11px 10px; height:auto }
   html[data-fl-app="fl-240-employee-leave-planning"] .kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-240-employee-leave-planning"] .kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-240-employee-leave-planning"] .kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-240-employee-leave-planning"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-240-employee-leave-planning"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }

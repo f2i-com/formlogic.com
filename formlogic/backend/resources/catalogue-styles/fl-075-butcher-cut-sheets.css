@@ -8,8 +8,8 @@ html {
   --heading: #fff;
   --round: 4px;
   --button: 4px;
-  --display: Georgia, serif;
-  --display-weight: 560;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 4px;
   --tab-gap: 5px 0 0;
   --tab: 4px;
@@ -19,4 +19,4 @@ html {
 .fl-table { font-variant-numeric: lining-nums tabular-nums }
 .bt-hero { background: #552627; border-top: 5px solid #c29872; border-radius: 6px }
 .bt-order-pills { border-bottom: 1px dashed #e6caaa; padding-bottom: 9px }
-.bt-hero-title { font-family: Georgia,serif }
+.bt-hero-title { font-family: var(--display) }

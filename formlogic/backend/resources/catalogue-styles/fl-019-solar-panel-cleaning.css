@@ -18,6 +18,6 @@ html {
 .fl-nav { border-top: 1px solid #ffffff38; border-radius: 0; padding-top: 8px }
 .fl-nav-btn.is-active { box-shadow: inset 0 -3px #ffc552 }
 .fl-main .sol-kpi:where(:not([class*=" is-"])) { box-shadow: none; border-radius: 3px; border: 1px solid #16384c4d }
-.sol-bar { background: #fff; border-bottom: 3px solid #d7aa42 }
+.sol-bar { background: #173453; border-bottom: 3px solid #d7aa42 }
 .sol-group { padding: 10px; border-radius: 8px; background: #f2f6f9 }
 .sol-kpi-val { letter-spacing: -.04em }

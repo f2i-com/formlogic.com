@@ -23,3 +23,5 @@ html {
 .wire-card { border: 1px dashed #7f6c95; border-radius: 6px }
 .req-card { border-radius: 5px 13px 13px 5px; border-inline-start: 4px solid #8058b4 }
 .compare-grid { gap: 15px }
+.wire-footer { color: #485b73 }
+.pin-dot.is-resolved { background: #04734f }

@@ -8,8 +8,8 @@ html {
   --heading: #292641;
   --round: 14px;
   --button: 10px;
-  --display: Georgia, serif;
-  --display-weight: 500;
+  --display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --stamp: 24px 4px 24px 4px;
   --tab-gap: 2px;
   --tab: 4px 15px 4px 15px;
@@ -21,4 +21,4 @@ html {
 .fl-main .mi-kpi-card:where(:not([class*=" is-"])) { border-block: none; border-right: none; border-radius: 0; border-left: 2px solid #58418b; box-shadow: none; background: transparent }
 .mi-toolbar { background: #fff; padding: 14px; border-bottom: 2px solid #ad92cd; border-radius: 14px 14px 0 0 }
 .mi-actions .fl-btn { border-radius: 25px }
-.mi-kpi-val { font: 600 1.55rem Georgia,serif }
+.mi-kpi-val { font: 600 1.55rem var(--display) }

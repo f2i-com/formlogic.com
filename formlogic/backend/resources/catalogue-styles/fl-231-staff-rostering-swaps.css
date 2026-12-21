@@ -1,23 +1,22 @@
 /* fl-231-staff-rostering-swaps */
 @media screen {
   html[data-fl-app="fl-231-staff-rostering-swaps"] :is(body,#root,.rs-app) { background-color:#f0f4fb; color-scheme:light }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-app { --catalogue-accent:#2950a1; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar { background:linear-gradient(105deg,transparent 62%,#ffffff10 62% 77%,transparent 77%),repeating-linear-gradient(0deg,transparent 0 16px,#ffffff10 16px 17px),#192e4c; border:0; border-bottom:1px solid #192e4c27; color:#fff; box-shadow:0 4px 12px #192e4c0b; min-width:0; height:auto; border-radius:18px }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar h1 { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-app { --catalogue-accent:#2950a1; font-variant-numeric:tabular-nums --work-radius: 13px; }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar { background: #192e4c; border:0; border-bottom: 2px solid #2950a1; color: white; box-shadow: none; min-width:0; height:auto; border-radius:18px }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar h1 { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar .rs-brand-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar h1::before { content:"◷" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:18px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f0f4fb; border:1px solid #192e4c20; border-radius:18px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-tabs .rs-tab { background:transparent; border:0; border-radius:18px; color:#192e4c; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-tabs .rs-tab:hover { background:#2950a112; color:#192e4c }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-tabs .rs-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#192e4c; color:#fff }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-card { min-width:0; border-radius:18px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-value { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#192e4c; overflow-wrap:anywhere }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-grid { padding:6px; gap:4px; background:#192e4c; border-radius:18px }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-card { border-radius:4px; border:0 }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-grid > .rs-kpi-card { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #192e4c; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-grid > .rs-kpi-card:first-child { background: var(--work-wash); }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-panel { border-radius:18px; border-color:#192e4c24; box-shadow:0 2px 3px #192e4c05,0 8px 22px #192e4c06; min-width:0 }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] h2 { font-family:"Segoe UI",system-ui,sans-serif; font-weight:760; font-style:normal; letter-spacing:-.045em; font-size:18px; line-height:1.35; color:#192e4c; overflow-wrap:anywhere }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] h2 { font-family: var(--work-display); font-weight:760; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#192e4c; overflow-wrap:anywhere }
   html[data-fl-app="fl-231-staff-rostering-swaps"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-231-staff-rostering-swaps"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#2950a1; border-color:#2950a1; color:#fff; border-radius:18px; font-weight:650 }
   html[data-fl-app="fl-231-staff-rostering-swaps"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#192e4c; border-color:#192e4c }
@@ -45,7 +44,7 @@
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-tabs .rs-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-card { padding:12px }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-card:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
@@ -54,13 +53,18 @@
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar { padding:12px }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-topbar h1 { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-card { padding:11px 10px; height:auto }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-231-staff-rostering-swaps"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-231-staff-rostering-swaps"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
   html[data-fl-app="fl-231-staff-rostering-swaps"] .rs-panel { min-width:0; max-width:100%; padding-inline:12px }
   html[data-fl-app="fl-231-staff-rostering-swaps"] h2 { font-size:16px }
 }
+html:not([data-fl-brand]) .rs-tabs { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .rs-tabs::before { color: #192e4c; }
+html:not([data-fl-brand]) .rs-tabs .rs-tab { background: white; color: #192e4c; font-weight: 550; border-radius: 10px; box-shadow: none; }
+html:not([data-fl-brand]) .rs-tabs .rs-tab:hover { background: var(--work-wash); color: #192e4c; }
+html:not([data-fl-brand]) .rs-tabs .rs-tab:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #2950a1; color: white; font-weight: 650; }

@@ -1,11 +1,13 @@
 /* Reusable cup deposit */
-html[data-fl-app="fl-080-reusable-cup-deposit"] { --catalogue-accent: #09634c; --fl-font-sans: system-ui,"Segoe UI",sans-serif; --fl-bg: #edf8f3; --fl-primary: #09634c; --fl-primary-hover: #084238; --fl-primary-soft: #ecf3f1; --fl-primary-border: #d7e1df; }
-:is(body, .cup-app) { background-color: #edf8f3; font-family: system-ui,"Segoe UI",sans-serif; }
-.cup-header { background: repeating-linear-gradient(-12deg,#ffffff09 0 1px,transparent 2px 12px), #084238; color: white; border-bottom: 4px solid #94ecc2; box-shadow: none; }
+html[data-fl-app="fl-080-reusable-cup-deposit"] { --catalogue-accent: #09634c; --fl-font-sans: var(--work-face); --fl-bg: #edf8f3; --fl-primary: #09634c; --fl-primary-hover: #084238; --fl-primary-soft: #ecf3f1; --fl-primary-border: #d7e1df; --work-radius: 13px; }
+:is(body, .cup-app) { background-color: #edf8f3; font-family: var(--work-face); }
+.cup-header { background: linear-gradient(115deg,#09634c0d,transparent 64%), white; color: #084238; border-bottom: 1px solid #08423822; box-shadow: none; }
+html:not([data-fl-brand]) .cup-header button:not(:disabled) { color: #084238; background: white; border: 1px solid #08423830; border-radius: 9px; }
+html:not([data-fl-brand]) .cup-header button:not(:disabled):is(:hover, [class*="primary"], [class*="gold"], [class*="accent"]) { color: white; background: #09634c; border-color: #09634c; }
 .cup-header { min-width: 0; height: auto; flex-wrap: wrap; row-gap: 12px; }
 .cup-brand { min-width: 0; max-width: 100%; }
-.cup-header .cup-brand-title { font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif; font-size: clamp(18px,1.68vw,22px); letter-spacing: -.035em; font-weight: 700; font-style: normal; line-height: 1.18; color: #fff; white-space: normal; overflow-wrap: anywhere; }
-.cup-header .cup-brand-sub { color: #cdf6e2; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+.cup-header .cup-brand-title { font-family: var(--work-display); font-size: clamp(20px, 1.76vw, 23px); letter-spacing: -.022em; font-weight: 700; font-style: normal; line-height: 1.18; color: #084238; white-space: normal; overflow-wrap: anywhere; }
+.cup-header .cup-brand-sub { color: #084238; opacity: 1; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
 .cup-brand { position: relative; padding-left: 56px; min-height: 42px; }
 .cup-brand::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23084238%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m6%208%201.75%2012.28a2%202%200%200%200%202%201.72h4.54a2%202%200%200%200%202-1.72L18%208%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M5%208h14%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M7%2015a6.47%206.47%200%200%201%205%200%206.47%206.47%200%200%200%205%200%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m12%208%201-6h2%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E") center / 24px 24px no-repeat, #94ecc2; border: 0; border-radius: 50%; box-shadow: 0 0 0 3px #ffffff15; }
 .cup-main { min-width: 0; max-width: 100%; }
@@ -14,21 +16,21 @@ html[data-fl-app="fl-080-reusable-cup-deposit"] { --catalogue-accent: #09634c; -
 .cup-tabs { height: auto; max-width: 100%; min-width: 0; background: transparent; border: none; box-shadow: none; }
 .cup-tabs { display: flex; align-items: stretch; flex-wrap: wrap; gap: 5px; min-width: 0; max-width: 100%; }
 .cup-tabs { background-color: #084238; border-radius: 20px; padding: 7px; }
-.cup-tabs .cup-tab-btn { border: 0; border-radius: 15px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 610; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.cup-tabs .cup-tab-btn { border: 0; border-radius: 15px; padding: 9px 13px; min-height: 38px; height: auto; min-width: 0; max-width: 100%; background: #ffffff0d; color: #f8fafc; font-size: 13px; font-weight: 600; line-height: 1.35; white-space: normal; text-align: left; overflow-wrap: anywhere; }
 .cup-tabs .cup-tab-btn:hover { background: #ffffff22; }
 .cup-tabs .cup-tab-btn:is(.active,.is-active,[aria-selected="true"],[aria-current="page"],.cup-tab-btn-active) { background: #94ecc2; color: #084238; font-weight: 750; box-shadow: none; }
 
 /* Summary */
-.cup-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; gap: 10px; }
-.cup-kpi-grid > .cup-kpi { min-width: 0; padding: 14px; border-radius: 20px; overflow-wrap: anywhere; box-shadow: none; }
-.cup-kpi .cup-kpi-label { font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .04em; white-space: normal; }
-.cup-kpi .cup-kpi-value { font-size: clamp(17px,1.57vw,24px); font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: normal; }
-.cup-kpi-grid > .cup-kpi { border-inline-start: 5px solid #09634c; }
+.cup-kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+.cup-kpi-grid > .cup-kpi { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+.cup-kpi .cup-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #084238; white-space: normal; overflow-wrap: anywhere; }
+.cup-kpi .cup-kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+.cup-kpi-grid > .cup-kpi:first-child { background: var(--work-wash); }
 
 /* Work surface */
 .cup-card { border-radius: 20px; border-color: #d7e1df; box-shadow: 0 2px 6px #0842380c; min-width: 0; }
 .cup-card-header { border-color: #d7e1df; align-items: center; }
-.cup-card-title { font-family: ui-rounded,"Trebuchet MS",system-ui,sans-serif; font-size: 17px; letter-spacing: -.035em; font-style: normal; }
+.cup-card-title { font-family: var(--work-display); font-size: 17px; letter-spacing: -.022em; font-style: normal; }
 body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) { border-radius: 15px; min-width: 0; }
 body :is(button.btn,button[class*="-btn"]) { border-radius: 15px; }
 body table thead th { background-color: #ecf3f1; color: #084238; font-weight: 700; }
@@ -55,8 +57,27 @@ body table thead th { background-color: #ecf3f1; color: #084238; font-weight: 70
   .cup-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding-inline: 0; }
   .cup-tabs .cup-tab-btn { padding: 8px; min-height: 44px; font-size: 12px; align-items: center; justify-content: flex-start; }
   .cup-tabs .cup-tab-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .cup-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .cup-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; }
   .cup-kpi-grid > .cup-kpi { padding: 10px; }
   .cup-kpi-grid > .cup-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cup-kpi .cup-kpi-value { font-size: 17px; }
+}
+
+/* Keep section changes beside the work area, clear of its controls. */
+@media (min-width: 1240px) {
+  .cup-app:has(> .cup-tabs) { display: grid; grid-template-columns: 190px minmax(0,1fr); column-gap: 18px; align-content: start; align-items: start; }
+  .cup-app:has(> .cup-tabs) > * { grid-column: 2; min-width: 0; }
+  .cup-app:has(> .cup-tabs) > .cup-header { grid-column: 1 / -1; }
+  .cup-app:has(> .cup-tabs) > .cup-tabs { grid-column: 1; grid-row: 2 / span 6; margin: 15px 0 0 14px; position: static; width: auto; min-width: 0; align-self: start; height: auto; border: 1px solid var(--work-rule); border-radius: 13px; background: white; box-shadow: none; }
+  .cup-app:has(> .cup-tabs) .cup-tabs { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; max-width: 100%; }
+  .cup-app:has(> .cup-tabs) .cup-tabs .cup-tab-btn { width: 100%; margin: 0; padding: 11px; text-align: start; white-space: normal; overflow-wrap: anywhere; line-height: 1.42; min-height: 40px; justify-content: flex-start; }
+}
+html:not([data-fl-brand]) .cup-tabs { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .cup-tabs::before { color: #084238; }
+html:not([data-fl-brand]) .cup-tabs .cup-tab-btn { background: white; color: #084238; font-weight: 550; border-radius: 10px; box-shadow: none; }
+html:not([data-fl-brand]) .cup-tabs .cup-tab-btn:hover { background: var(--work-wash); color: #084238; }
+html:not([data-fl-brand]) .cup-tabs .cup-tab-btn:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #09634c; color: white; font-weight: 650; }
+@media (max-width: 600px) {
+  html[data-fl-app] .cup-tabs { display: flex; flex-flow: row nowrap; justify-content: flex-start; overflow-x: auto; gap: 5px; scroll-padding-inline: 8px; overscroll-behavior-x: contain; }
+  html[data-fl-app] .cup-tabs .cup-tab-btn { flex: 0 0 auto; min-width: 0; min-height: 44px; max-width: 84%; white-space: normal; padding-inline: 12px; font-size: 13px; }
 }

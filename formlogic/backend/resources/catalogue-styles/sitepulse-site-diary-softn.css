@@ -2,17 +2,16 @@
 :root {
   --desk-ink: #132d46;
   --desk-detail: #933b0e;
-  --desk-banner: linear-gradient(#1c51800b 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(90deg, #1c51800b 1px, transparent 1px) 0 0 / 18px 18px, #f9fcff;
-  --desk-radius: 5px;
-  --desk-face: var(--guest-font);
-  --desk-shadow: inset 4px 0 #ea8724;
-  --desk-corner: 3px;
-  --desk-stat: #fff;
+  --desk-banner: linear-gradient(110deg, #fff, #edf5fc);
+  --desk-radius: 10px;
+  --desk-shadow: inset 3px 0 #dc8024;
+  --desk-corner: 0px;
   --desk-cta: #9d410a;
   --desk-nav-radius: 3px;
-  --desk-button: 4px;
-  --desk-figures: var(--desk-mono);
+  --desk-button: 7px;
   --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%2314334d' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23f49a35' d='M13 25H87V34H13ZM24 34H34V84H24ZM24 25L30 7L34 25Z'/%3E%3Cpath d='M30 8L80 25M30 8L14 25M24 37L34 48L24 59L34 70L24 82M18 85H39M71 35V54M77 35V54'/%3E%3Cpath fill='%23a9c7da' d='M64 54H84L79 65H69Z'/%3E%3Cpath d='M74 66V71Q67 82 79 76'/%3E%3C/svg%3E");
+  --desk-outline: 0;
+  --desk-divide: inset 1px 0 #bed2e3;
 }
 
 .sp-split .proj-card { border-radius: 6px; box-shadow: none; }
@@ -20,5 +19,5 @@
 .proj-card__body { line-height: 1.5; }
 .proj-stats .proj-stat { border-radius: 4px; }
 .proj-card__foot { border-top: 1px dashed #c6d0dc; }
-.sp-rail-item__sub { font-family: var(--desk-mono); }
+.sp-rail-item__sub { line-height: 1.45; }
 @media (min-width: 1320px) { .sp-split { grid-template-columns: minmax(0, 1fr) 295px; } }

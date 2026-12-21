@@ -76,9 +76,6 @@ final class MarketplaceDemoPlanTest extends TestCase
         foreach ([
             'fl-001-equipment-hire' => 'depot_name',
             'fl-024-concrete-pour-bookings' => 'company_name',
-            'fl-032-skip-bin-hire' => 'company_name',
-            'fl-040-freight-damage-claims' => 'company_name',
-            'fl-047-marina-berth-allocation' => 'marina_name',
             'fl-054-physical-key-register' => 'office_name',
             'fl-125-environmental-sample-custody' => 'org_name',
             'fl-153-mobile-wedding-beauty' => 'organisation_name',
@@ -94,6 +91,43 @@ final class MarketplaceDemoPlanTest extends TestCase
             self::assertArrayNotHasKey($field, MarketplaceDemoPlan::resolve('other')->setup('Demo'));
         }
         self::assertSame('', MarketplaceDemoPlan::resolve('other')->revision());
+    }
+
+    public function testNativeSampleSettingsAndExplicitOverrides(): void
+    {
+        foreach ([
+            'fl-032-skip-bin-hire' => 'company_name',
+            'fl-036-loading-dock-appointments' => 'business_name',
+            'fl-040-freight-damage-claims' => 'company_name',
+            'fl-047-marina-berth-allocation' => 'marina_name',
+        ] as $slug => $field) {
+            $plan = MarketplaceDemoPlan::resolve($slug);
+            self::assertSame('/api/demo/load', $plan->setupPath);
+            self::assertSame([], $plan->setup('Sample'));
+            $override = MarketplaceDemoPlan::resolve($slug, [], ['currency' => 'AUD']);
+            self::assertNotSame($plan->revision(), $override->revision());
+            self::assertSame('/api/setup', $override->setupPath);
+            self::assertSame('Sample', $override->setup('Sample')[$field]);
+            self::assertSame('AUD', $override->setup('Sample')['currency']);
+            self::assertSame('/api/setup', MarketplaceDemoPlan::resolve($slug, ['seed' => 'empty'])->setupPath);
+        }
+    }
+
+    public function testWizardOnlyCreatesRequestedSampleData(): void
+    {
+        foreach ([
+            'fl-130-appliance-reuse-donation', 'fl-219-meeting-room-av-checks',
+            'fl-231-staff-rostering-swaps', 'fl-239-work-vehicle-pool',
+        ] as $slug) {
+            $plan = MarketplaceDemoPlan::resolve($slug);
+            self::assertTrue($plan->setup('Sample')['load_demo']);
+            $empty = MarketplaceDemoPlan::resolve($slug, ['seed' => 'empty']);
+            self::assertNotSame($plan->revision(), $empty->revision());
+            self::assertArrayNotHasKey('load_demo', $empty->setup('Sample'));
+            self::assertArrayNotHasKey('initial_categories', $empty->setup('Sample'));
+        }
+        $appliances = MarketplaceDemoPlan::resolve('fl-130-appliance-reuse-donation')->setup('Sample');
+        self::assertSame(['CAT-WHITE', 'CAT-KITCH', 'CAT-FLOOR'], array_column($appliances['initial_categories'], 'category_code'));
     }
 
     public function testBranchChecklistUsesItsOwnCompletionRoute(): void

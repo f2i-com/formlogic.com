@@ -23,3 +23,5 @@ html {
 .kb-card { border-radius: 20px; border-color: #d7dfd3 }
 .kb-card-title { font-size: 1.15rem }
 .kb-filters { padding: 12px; background: #edf2e7; border-radius: 14px }
+.fl-topbar .kb-btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--fl-border) }
+.fl-shell { --kb-coral: #ac4929 }

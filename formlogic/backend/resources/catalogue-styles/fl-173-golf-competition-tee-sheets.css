@@ -1,9 +1,9 @@
 /* fl-173-golf-competition-tee-sheets */
 @media screen {
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] :is(body,#root,.gf-shell) { background-color:#f3f5ed; color-scheme:light }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-shell { --catalogue-accent:#225944; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header { background:radial-gradient(ellipse 170px 115px at 82% 100%,#123f340b 0 65%,transparent 66%),radial-gradient(ellipse 100px 165px at 72% 5%,#123f340b 0 68%,transparent 69%),#fff; border:0; border-bottom:1px solid #123f3427; color:#123f34; box-shadow:0 4px 12px #123f340b; min-width:0; height:auto; border-radius:9px }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header .gf-brand-title { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#123f34 }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-shell { --catalogue-accent:#225944; font-variant-numeric:tabular-nums --work-radius: 13px; }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header { background: linear-gradient(115deg,#2259440d,transparent 64%), white; border:0; border-bottom: 1px solid #123f3422; color: #123f34; box-shadow: none; min-width:0; height:auto; border-radius:9px }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header .gf-brand-title { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#123f34 }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header .gf-brand-sub { font-size:12px; line-height:1.45; color:#123f34; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header .gf-brand-title::before { content:"⚑" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:9px; background:#123f3418; color:#123f34; border:1px solid #123f3448; margin-inline-end:.45em }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-tabs { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#fff; border:1px solid #123f3420; border-radius:9px; padding-inline:6px; box-shadow:none; counter-reset:tab }
@@ -11,14 +11,13 @@
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-tabs .gf-tab:hover { background:#22594412; color:#123f34 }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-tabs .gf-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { box-shadow:inset 0 -3px 0 #225944; background:#f3f5ed; color:#225944 }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-tabs .gf-tab .gf-tab-badge { background:#f3f5ed; color:#123f34; border:1px solid #123f3428; min-width:1.45em }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi { min-width:0; border-radius:9px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-value { font-family:Georgia,serif; font-weight:600; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#123f34; overflow-wrap:anywhere }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-grid { border:1px solid #123f3426; gap:0; background:#fff; border-radius:9px }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi { border-radius:0; border-width:0 0 0 3px; padding:12px 14px }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-grid > .gf-kpi { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #123f34; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-grid > .gf-kpi:first-child { background: var(--work-wash); }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-card { border-radius:9px; border-color:#123f3424; box-shadow:0 2px 3px #123f3405,0 8px 22px #123f3406; min-width:0 }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-card-title { font-family:Georgia,serif; font-weight:600; font-style:normal; letter-spacing:-.022em; font-size:18px; line-height:1.35; color:#123f34; overflow-wrap:anywhere }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-card-title { font-family: var(--work-display); font-weight:600; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#123f34; overflow-wrap:anywhere }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#225944; border-color:#225944; color:#fff; border-radius:0; font-weight:650 }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#123f34; border-color:#123f34 }
@@ -28,7 +27,7 @@
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-select-trigger { height:auto; min-height:40px; max-width:100%; padding-block:9px }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-select-trigger .gf-select-value { white-space:normal; overflow-wrap:anywhere; line-height:1.35; text-align:left }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-player-slot { padding:11px; border-radius:8px; line-height:1.5 }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-group-head { font-family:Georgia,serif; padding-bottom:9px; border-bottom:1px solid #123f3433 }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-group-head { font-family: var(--work-display); padding-bottom:9px; border-bottom:1px solid #123f3433 }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-subtext { line-height:1.6 }
 }
 @media screen and (min-width: 901px) {
@@ -48,7 +47,7 @@
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-tabs { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-tabs .gf-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi { padding:12px }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi:last-child:nth-child(7) { grid-column:1/-1 }
@@ -57,10 +56,10 @@
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header { padding:12px }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-header .gf-brand-title { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi { padding:11px 10px; height:auto }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
@@ -68,3 +67,8 @@
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-card-title { font-size:16px }
   html[data-fl-app="fl-173-golf-competition-tee-sheets"] .gf-group-card { padding:11px }
 }
+html:not([data-fl-brand]) .gf-tabs { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .gf-tabs::before { color: #123f34; }
+html:not([data-fl-brand]) .gf-tabs .gf-tab { background: white; color: #123f34; font-weight: 550; border-radius: 10px; box-shadow: none; }
+html:not([data-fl-brand]) .gf-tabs .gf-tab:hover { background: var(--work-wash); color: #123f34; }
+html:not([data-fl-brand]) .gf-tabs .gf-tab:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #225944; color: white; font-weight: 650; }

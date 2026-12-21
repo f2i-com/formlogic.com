@@ -2,15 +2,13 @@
 :root {
   --desk-ink: #412919;
   --desk-detail: #8d371a;
-  --desk-banner: linear-gradient(#fcf3e2, #fffaf1);
-  --desk-radius: 9px;
-  --desk-face: var(--desk-serif);
-  --desk-frame: 1px solid #dac2a4;
+  --desk-banner: linear-gradient(95deg, #fffaf1, #fff5e5);
+  --desk-radius: 13px;
+  --desk-frame: 1px solid #ead9bf;
   --desk-outline: 0;
-  --desk-divide: inset 2px 0 #d9b894;
+  --desk-divide: inset 1px 0 #ddc7ae;
   --desk-corner: 0px;
   --desk-pad: 4px;
-  --desk-figures: var(--desk-serif);
   --desk-button: 999px;
   --desk-paper: #fffdfa;
   --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23632916' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%2393b3a4' d='M5 70Q48 60 91 70Q83 86 42 84Q10 81 5 70Z'/%3E%3Cpath fill='%23fff' d='M70 39Q91 30 88 45T66 58'/%3E%3Cpath fill='%23e1a456' d='M15 35H73Q73 74 44 74T15 35Z'/%3E%3Cpath fill='%23fff' d='M14 34Q45 19 74 34Q45 48 14 34Z'/%3E%3Cpath fill='%23632916' d='M25 35Q44 26 64 35Q50 42 25 35Z'/%3E%3Cpath d='M32 25Q37 21 33 15T33 6M45 24Q50 19 45 14T46 4M58 24Q62 19 57 12'/%3E%3C/svg%3E");
@@ -19,7 +17,7 @@
 .pos-menu-bar { background: #fffdf7; border-bottom: 1px solid #ede0cc; }
 .pos-grid .bd-tile { border-radius: 16px 4px 16px 4px; box-shadow: none; padding: 12px; }
 .bd-tile__foot { border-top: 1px dotted #ddcab3; padding-top: 9px; }
-.bd-docket__head .bd-docket__stub, .bd-receipt-row { font-family: var(--desk-mono); }
+.bd-docket__head .bd-docket__stub, .bd-receipt-row { font-variant-numeric: tabular-nums; }
 .bd-receipt-totals { border-top: 2px dashed #c7b59f; background: #fffaf2; }
 .bd-docket__empty { background: #f9f4ed; border: 1px dashed #cabca4; }
 @media (min-width: 1230px) {

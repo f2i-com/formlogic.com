@@ -2,23 +2,22 @@
 :root {
   --desk-ink: #182638;
   --desk-detail: #8b430a;
-  --desk-banner: linear-gradient(135deg, #fefaf2 0 75%, #fff1cf 75%);
-  --desk-radius: 6px;
-  --desk-face: var(--guest-font);
-  --desk-stat: #fff;
-  --desk-corner: 4px;
-  --desk-shadow: inset 0 4px #f5a524;
-  --desk-figures: var(--desk-mono);
+  --desk-banner: linear-gradient(125deg, #fffdf8, #fff7e3);
+  --desk-radius: 10px;
+  --desk-corner: 0px;
+  --desk-shadow: inset 0 2px #e6a32e;
   --desk-nav-radius: 4px;
   --desk-section: #fffaf2;
   --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23382814' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23f4ba5e' d='M10 23L48 6L86 23V69L48 89L10 69Z'/%3E%3Cpath fill='%23ffe7a7' d='M10 23L48 41L86 23L48 6Z'/%3E%3Cpath d='M48 42V88'/%3E%3Cpath fill='%23fff' d='M26 16L40 10L77 28V45L64 52V34ZM17 46L38 56V72L17 62ZM22 52V59M27 54V62M33 57V64'/%3E%3C/svg%3E");
+  --desk-outline: 0;
+  --desk-divide: inset 1px 0 #e3d4b8;
 }
 
 .radar-shell { border-radius: 7px; }
 .radar-head { padding-block: 15px; border-bottom: 1px solid #ead6af; }
 .radar-grid .radar-card { border-radius: 6px; box-shadow: none; }
 .radar-card .radar-card__head { border-bottom: 1px dashed #a5bbcf; background: #f4f7fa; }
-.radar-card__est { font: 700 15px var(--desk-mono); }
+.radar-card__est { font: 700 15px var(--guest-font); }
 .radar-item + .radar-item { border-top: 1px dashed #e0ddd8; }
 .po-stepper__item { line-height: 1.4; }
 @media (min-width: 1410px) { .ip-split { grid-template-columns: minmax(0, 1fr) 310px; } }

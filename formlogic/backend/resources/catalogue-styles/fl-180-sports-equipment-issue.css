@@ -1,23 +1,22 @@
 /* fl-180-sports-equipment-issue */
 @media screen {
   html[data-fl-app="fl-180-sports-equipment-issue"] :is(body,#root,.kit-app) { background-color:#f1f4fa; color-scheme:light }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-app { --catalogue-accent:#294884; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header { background:linear-gradient(120deg,transparent 50%,#ffffff10 50% 54%,transparent 54% 55%,#ffffff10 55% 59%,transparent 59% 60%,#ffffff10 60% 64%,transparent 64%),#151f46; border:0; border-bottom:4px solid #294884; color:#fff; box-shadow:0 4px 12px #151f460b; min-width:0; height:auto; border-radius:5px }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header h1 { font-family:"Arial Black",Impact,system-ui,sans-serif; font-weight:800; font-style:italic; letter-spacing:-.04em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff; text-transform:uppercase }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-app { --catalogue-accent:#294884; font-variant-numeric:tabular-nums --work-radius: 13px; }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header { background: #151f46; border:0; border-bottom: 2px solid #294884; color: white; box-shadow: none; min-width:0; height:auto; border-radius:5px }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header h1 { font-family: var(--work-display); font-weight: 700; font-style: normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#fff; text-transform:uppercase }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header .kit-header-sub { font-size:12px; line-height:1.45; color:#f1f5f9; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header h1::before { content:"◆" / ""; display:inline-grid; place-items:center; vertical-align:.09em; inline-size:1.55em; block-size:1.55em; font:700 .74em/1 "Segoe UI Symbol","Segoe UI",sans-serif; border-radius:5px; background:#fff18; color:#fff; border:1px solid #fff48; margin-inline-end:.45em }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-nav { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#f1f4fa; border:1px solid #151f4620; border-radius:5px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-nav .kit-tab { background:transparent; border:0; border-radius:5px; color:#151f46; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-nav .kit-tab:hover { background:#29488412; color:#151f46 }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-nav .kit-tab:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#151f46; color:#fff }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi { min-width:0; border-radius:5px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-value { font-family:"Arial Black",Impact,system-ui,sans-serif; font-weight:800; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#151f46; overflow-wrap:anywhere }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-grid { gap:1px; background:#151f4620; border:1px solid #151f4620; border-radius:4px; padding:0 }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi { border-radius:0; border-width:0 0 3px; padding:13px 16px }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 13px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-grid > .kit-kpi { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #151f46; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-grid > .kit-kpi:first-child { background: var(--work-wash); }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-panel { border-radius:5px; border-color:#151f4624; box-shadow:0 2px 3px #151f4605,0 8px 22px #151f4606; min-width:0 }
-  html[data-fl-app="fl-180-sports-equipment-issue"] h2 { font-family:"Arial Black",Impact,system-ui,sans-serif; font-weight:800; font-style:italic; letter-spacing:-.04em; font-size:18px; line-height:1.35; color:#151f46; overflow-wrap:anywhere }
+  html[data-fl-app="fl-180-sports-equipment-issue"] h2 { font-family: var(--work-display); font-weight:700; font-style: normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#151f46; overflow-wrap:anywhere }
   html[data-fl-app="fl-180-sports-equipment-issue"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-180-sports-equipment-issue"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#294884; border-color:#294884; color:#fff; border-radius:5px; font-weight:650 }
   html[data-fl-app="fl-180-sports-equipment-issue"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#151f46; border-color:#151f46 }
@@ -39,7 +38,7 @@
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-nav { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-nav .kit-tab { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi { padding:12px }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi:last-child:nth-child(7) { grid-column:1/-1 }
@@ -48,10 +47,10 @@
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header { padding:12px }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-header h1 { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi { padding:11px 10px; height:auto }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-180-sports-equipment-issue"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-180-sports-equipment-issue"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
@@ -59,3 +58,18 @@
   html[data-fl-app="fl-180-sports-equipment-issue"] h2 { font-size:16px }
   html[data-fl-app="fl-180-sports-equipment-issue"] .kit-item-card { padding:11px }
 }
+
+/* Keep section changes beside the work area, clear of its controls. */
+@media (min-width: 1240px) {
+  .kit-app:has(> .kit-nav) { display: grid; grid-template-columns: 190px minmax(0,1fr); column-gap: 18px; align-content: start; align-items: start; }
+  .kit-app:has(> .kit-nav) > * { grid-column: 2; min-width: 0; }
+  .kit-app:has(> .kit-nav) > .kit-header { grid-column: 1 / -1; }
+  .kit-app:has(> .kit-nav) > .kit-nav { grid-column: 1; grid-row: 2 / span 6; margin: 4px 0 0 0px; position: static; width: auto; min-width: 0; align-self: start; height: auto; border: 1px solid var(--work-rule); border-radius: 13px; background: white; box-shadow: none; }
+  .kit-app:has(> .kit-nav) .kit-nav { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; max-width: 100%; }
+  .kit-app:has(> .kit-nav) .kit-nav .kit-tab { width: 100%; margin: 0; padding: 11px; text-align: start; white-space: normal; overflow-wrap: anywhere; line-height: 1.42; min-height: 40px; justify-content: flex-start; }
+}
+html:not([data-fl-brand]) .kit-nav { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .kit-nav::before { color: #151f46; }
+html:not([data-fl-brand]) .kit-nav .kit-tab { background: white; color: #151f46; font-weight: 550; border-radius: 10px; box-shadow: none; }
+html:not([data-fl-brand]) .kit-nav .kit-tab:hover { background: var(--work-wash); color: #151f46; }
+html:not([data-fl-brand]) .kit-nav .kit-tab:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #294884; color: white; font-weight: 650; }

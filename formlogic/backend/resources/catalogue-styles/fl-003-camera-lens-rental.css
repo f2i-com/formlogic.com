@@ -19,5 +19,5 @@ html {
 .fl-nav-btn { font-family: var(--fl-font-mono) }
 .fl-topbar { border-bottom: 3px solid #fcb450 }
 .fl-main .cine-kpi:where(:not([class*=" is-"])) { box-shadow: none; border-radius: 3px; border: 1px solid #1723364d }
-.cine-scanner-card { background: #e0e9fa; border-color: #93aeda; box-shadow: inset 5px 0 #2554a0 }
+.cine-scanner-card { background: #182d4c; border-color: #182d4c; box-shadow: inset 4px 0 #fcb450 }
 .cine-scanner-input { font-family: var(--fl-font-mono); letter-spacing: .05em }

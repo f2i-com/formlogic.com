@@ -2,17 +2,17 @@
 :root {
   --desk-ink: #f6f9ff;
   --desk-detail: #ffdeaa;
-  --desk-banner: linear-gradient(108deg, #101c34, #1c3659);
-  --desk-radius: 4px;
-  --desk-face: var(--guest-font);
-  --desk-stat: #ffffff0d;
-  --desk-section: #eef2f8;
-  --desk-corner: 2px;
+  --desk-banner: linear-gradient(110deg, #17243a, #223e5d);
+  --desk-radius: 9px;
+  --desk-section: #f5f7fa;
+  --desk-corner: 0px;
   --desk-nav-radius: 2px;
-  --desk-button: 3px;
+  --desk-button: 6px;
   --desk-cta: #f8d69d;
   --desk-cta-text: #12233b;
   --desk-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' stroke='%23f6dcaa' stroke-width='2.7' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23375c88' d='M10 30L48 9L86 30Z'/%3E%3Cpath fill='%23b78a54' d='M15 36H80V41H15ZM13 72H83V78H13ZM8 82H88V87H8Z'/%3E%3Cpath d='M21 46V67M29 46V67M44 46V67M52 46V67M67 46V67M75 46V67M47 20A2 2 0 1 1 46.9 20Z'/%3E%3C/svg%3E");
+  --desk-divide: inset 1px 0 #99abc555;
+  --desk-outline: 0;
 }
 
 .us-pipeline .us-stage-col { border-radius: 0; background: #f6f8fb; padding-inline: 9px; }

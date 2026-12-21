@@ -21,3 +21,4 @@ html {
 .eng-panel { border-radius: 5px; box-shadow: 0 3px 0 #d9d5e5 }
 .eng-panel-header { border-bottom: 2px solid #695486; padding: 14px }
 .spec-card { border-left: 4px solid #9284b0 }
+.fl-topbar-actions .fl-btn-primary { background: #2256a0; border-color: #2256a0 }

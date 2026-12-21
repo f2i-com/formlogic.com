@@ -23,3 +23,4 @@ html {
 .dt-card { border-radius: 18px; border-bottom: 3px solid #bbdaeb }
 .dt-card-title { font-size: 1.16rem }
 .dt-actions { gap: 10px }
+.fl-topbar .dt-header-btn { background: var(--paper); color: var(--ink); border-color: var(--fl-border) }

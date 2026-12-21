@@ -22,3 +22,7 @@ html {
 .fl-spec-strip { border-block: 1px dashed #747787; background: #fff; padding-block: 10px }
 .fl-ver-btn { border-radius: 3px; font-family: var(--fl-font-mono) }
 .fl-topbar { border-image: linear-gradient(90deg,#0695ab 25%,#c92b65 25% 50%,#f3c531 50% 75%,#242333 75%) 1 }
+.fl-pin-marker.is-open { background: #a34808 }
+.fl-pin-marker.is-resolved { background: #086847 }
+/* Proof state colours are inline. Preserve the amber and improve its text contrast. */
+.fl-pill[style*="background: rgb(245, 158, 11)"], .fl-pin-badge[style*="background: rgb(217, 119, 6)"] { color: #231506 !important }

@@ -1,23 +1,22 @@
 /* fl-225-insurance-claim-evidence */
 @media screen {
   html[data-fl-app="fl-225-insurance-claim-evidence"] :is(body,#root,.app-shell) { background-color:#eff4f8; color-scheme:light }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .app-shell { --catalogue-accent:#125374; font-variant-numeric:tabular-nums }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header { background:linear-gradient(105deg,transparent 62%,#153b550b 62% 77%,transparent 77%),repeating-linear-gradient(0deg,transparent 0 16px,#153b550b 16px 17px),#fff; border:0; border-bottom:4px solid #125374; color:#153b55; box-shadow:0 4px 12px #153b550b; min-width:0; height:auto; border-radius:5px }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header .brand-title { font-family:Consolas,"Courier New",monospace; font-weight:700; font-style:normal; letter-spacing:-.04em; font-size:clamp(21px,2.12vw,31px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#153b55 }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .app-shell { --catalogue-accent:#125374; font-variant-numeric:tabular-nums --work-radius: 10px; }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header { background: linear-gradient(115deg,#1253740d,transparent 64%), white; border:0; border-bottom: 1px solid #153b5522; color: #153b55; box-shadow: none; min-width:0; height:auto; border-radius:5px }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header .brand-title { font-family: var(--work-display); font-weight: 700; font-style:normal; letter-spacing: -.022em; font-size: clamp(20px, 1.76vw, 23px); line-height:1.15; text-wrap:balance; overflow-wrap:anywhere; color:#153b55 }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header .brand-subtitle { font-size:12px; line-height:1.45; color:#153b55; opacity:.91; margin-top:4px; overflow-wrap:anywhere }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header .brand-mark { border-radius:5px; background-color:#125374; color:#fff; box-shadow:0 0 0 3px #153b5524; flex-shrink:0 }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .tab-bar { min-width:0; max-width:100%; gap:5px; scroll-padding-inline:10px; scrollbar-width:thin; padding-block:5px; background:#eff4f8; border:1px solid #153b5520; border-radius:5px; padding-inline:6px; box-shadow:none; counter-reset:tab }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .tab-bar .tab-btn { background:transparent; border:0; border-radius:5px; color:#153b55; font-weight:600; min-height:38px; line-height:1.28; box-shadow:none; counter-increment:tab }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .tab-bar .tab-btn:hover { background:#12537412; color:#153b55 }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .tab-bar .tab-btn:is(.is-active,.active,.wr-tab-active,[aria-selected="true"]) { background:#153b55; color:#fff }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-grid { min-width:0; align-items:stretch; gap:10px }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-card { min-width:0; border-radius:5px; box-shadow:none; overflow-wrap:anywhere; padding:15px }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-value { font-family:Consolas,"Courier New",monospace; font-weight:700; font-size:clamp(19px,1.7vw,25px); line-height:1.18; letter-spacing:-.035em; margin-block:4px }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-label { font-size:11px; letter-spacing:.045em; line-height:1.35; font-weight:700; color:#153b55; overflow-wrap:anywhere }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-grid { gap:1px; background:#153b5520; border:1px solid #153b5520; border-radius:4px; padding:0 }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-card { border-radius:0; border-width:0 0 3px; padding:13px 16px }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-grid { min-width: 0; align-items: stretch; gap: 1px; padding: 0; overflow: clip; border: 1px solid var(--work-rule); border-radius: 10px; background: var(--work-rule); box-shadow: none; }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-grid > .kpi-card { min-width: 0; height: auto; padding: 12px 16px; border: 0; border-radius: 0; overflow-wrap: anywhere; background: white; box-shadow: none; }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-label { font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .005em; text-transform: none; color: #153b55; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-value { font-size: clamp(19px, 1.68vw, 24px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-grid > .kpi-card:first-child { box-shadow: inset 3px 0 var(--work-colour); }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .panel { border-radius:5px; border-color:#153b5524; box-shadow:0 2px 3px #153b5505,0 8px 22px #153b5506; min-width:0 }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .panel-title { font-family:Consolas,"Courier New",monospace; font-weight:700; font-style:normal; letter-spacing:-.04em; font-size:18px; line-height:1.35; color:#153b55; overflow-wrap:anywhere }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .panel-title { font-family: var(--work-display); font-weight:700; font-style:normal; letter-spacing: -.022em; font-size:18px; line-height:1.35; color:#153b55; overflow-wrap:anywhere }
   html[data-fl-app="fl-225-insurance-claim-evidence"] :is(button,input,textarea,select) { font-variant-numeric:tabular-nums }
   html[data-fl-app="fl-225-insurance-claim-evidence"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled) { background-color:#125374; border-color:#125374; color:#fff; border-radius:5px; font-weight:650 }
   html[data-fl-app="fl-225-insurance-claim-evidence"] button:is([class*="btn-primary"],[class~="primary"],[class~="is-primary"]):not(:disabled):hover { background-color:#153b55; border-color:#153b55 }
@@ -39,7 +38,7 @@
   html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:15px 14px; max-height:none; min-height:0 }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .tab-bar { flex:1 1 auto; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; gap:5px; scrollbar-width:thin; overscroll-behavior-x:contain }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .tab-bar .tab-btn { min-height:42px; flex:none; max-width:85%; white-space:normal; height:auto; overflow-wrap:anywhere; font-size:13px; padding:9px 12px }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-card { padding:12px }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-card:last-child:nth-child(5) { grid-column:span 2 }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-card:last-child:nth-child(7) { grid-column:1/-1 }
@@ -48,10 +47,10 @@
   html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header { padding:12px }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header > * { min-width:0; max-width:100% }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .top-header .brand-title { font-size:20px; line-height:1.2 }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-card { padding:11px 10px; height:auto }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-card:last-child:nth-child(odd) { grid-column:1/-1 }
-  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-label { font-size:10.5px; line-height:1.35; letter-spacing:.02em }
+  html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-label { font-size:11.5px; line-height:1.35; letter-spacing:.02em }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .kpi-value { font-size:18px; overflow-wrap:anywhere; white-space:normal }
   html[data-fl-app="fl-225-insurance-claim-evidence"] :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range]) { font-size:16px; min-width:0 }
   html[data-fl-app="fl-225-insurance-claim-evidence"] button:not([class*="icon"],[class*="seat"],[class*="dot"]) { max-width:100%; overflow-wrap:anywhere }
@@ -59,3 +58,18 @@
   html[data-fl-app="fl-225-insurance-claim-evidence"] .panel-title { font-size:16px }
   html[data-fl-app="fl-225-insurance-claim-evidence"] .case-row { padding:11px }
 }
+
+/* Keep section changes beside the work area, clear of its controls. */
+@media (min-width: 1240px) {
+  .app-shell:has(> .tab-bar) { display: grid; grid-template-columns: 204px minmax(0,1fr); column-gap: 18px; align-content: start; align-items: start; }
+  .app-shell:has(> .tab-bar) > * { grid-column: 2; min-width: 0; }
+  .app-shell:has(> .tab-bar) > .top-header { grid-column: 1 / -1; }
+  .app-shell:has(> .tab-bar) > .tab-bar { grid-column: 1; grid-row: 2 / span 6; margin: 4px 0 0 0px; position: static; width: auto; min-width: 0; align-self: start; height: auto; border: 1px solid var(--work-rule); border-radius: 10px; background: white; box-shadow: none; }
+  .app-shell:has(> .tab-bar) .tab-bar { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; max-width: 100%; }
+  .app-shell:has(> .tab-bar) .tab-bar .tab-btn { width: 100%; margin: 0; padding: 11px; text-align: start; white-space: normal; overflow-wrap: anywhere; line-height: 1.42; min-height: 40px; justify-content: flex-start; }
+}
+html:not([data-fl-brand]) .tab-bar { background: white; border-color: var(--work-rule); box-shadow: none; }
+html:not([data-fl-brand]) .tab-bar::before { color: #153b55; }
+html:not([data-fl-brand]) .tab-bar .tab-btn { background: white; color: #153b55; font-weight: 550; border-radius: 7px; box-shadow: none; }
+html:not([data-fl-brand]) .tab-bar .tab-btn:hover { background: var(--work-wash); color: #153b55; }
+html:not([data-fl-brand]) .tab-bar .tab-btn:is(.active,.is-active,.wr-tab-active,[aria-selected="true"],[aria-current="page"],.fl-tab-active) { background: #125374; color: white; font-weight: 650; }
