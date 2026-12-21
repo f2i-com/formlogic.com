@@ -820,14 +820,14 @@ async function run() {
     await page.reload();
     await expect(page.locator('.su progress')).toBeVisible();
     const result = execFileSync('php', ['-d', 'memory_limit=512M', 'bin/suite-worker.php', '--once'],
-      { cwd: backend, windowsHide: true, timeout: 60000, encoding: 'utf8' });
+      { cwd: backend, windowsHide: true, timeout: mode === 'homes' ? 240000 : 60000, encoding: 'utf8' });
     assert(JSON.parse(result).steps > 0);
     await page.waitForURL(/\/suite-installations\/[a-f0-9]+$/);
     await expect(page.locator('.su-title')).toContainText(name);
   };
   try {
     if (mode === 'public') return await checkPublic(page, errors, screenshot);
-    assert(['owner', 'lookup', 'schema', 'window', ...Object.keys(inboxCases)].includes(mode));
+    assert(['owner', 'homes', 'lookup', 'schema', 'window', ...Object.keys(inboxCases)].includes(mode));
     const email = 'suite-' + randomUUID() + '@example.test';
     const password = randomUUID() + 'Az8!';
     const signup = await page.request.post(origin + '/api/auth/register', {
@@ -835,6 +835,9 @@ async function run() {
       headers: { Origin: origin }, maxRedirects: 0,
     });
     assert(signup.ok(), 'Disposable account registration failed ' + signup.status());
+    if (mode === 'homes') return await require('./suite-homes.cjs')({
+      page, origin, backend, errors, screenshot, screenshots, consume, button,
+    });
     if (mode === 'schema' || mode === 'window') {
       await checkDecision(page, button, consume, screenshot, errors);
       return;

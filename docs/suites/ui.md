@@ -4,12 +4,32 @@
 
 Open **Marketplace → Suites** or **Dashboard → Add apps → Suites**. The directory at `/suites` searches industry names, tasks, app slugs and workflow names. An industry or pack page links to its recommended start. Hosts with discovery turned off hide these entry points. Hosts that allow browsing while installation is paused display the workflow without an install action.
 
-1. Start at `/suites/mining` or choose another industry. Explore the included apps and inspect the purpose, direction, permitted fields and limits of each proposed connection. **Start here** replaces the selection. **Keep both** combines workflows. Extensions and alternative starts can be selected individually. Removing an app lists affected connections and requires acknowledgment. The practice review uses in-memory example state and sends no request.
-2. Sign in to review installation. Only validated preset IDs survive the sign-in redirect. Re-select any exclusions. An owner using server storage can confirm the business, site and workspace root. Pick exact installations when matches are ambiguous. A different instance key allows a separate installation. Planning shows versions, charges, usage limits, blocked routes and outstanding choices. The install action requires a current, eligible zero-charge plan.
-3. **Install suite** submits the reviewed digest with an idempotency key. Check progress at `/suite-jobs/:jobId` or return from **Business suites**. The local worker must consume queued steps. A retry uses the existing job. A stale plan must be refreshed and reviewed again.
-4. The home at `/suite-installations/:installationId` shows the first task, scoped tiles, permitted app shortcuts and connection health. **Apps installed · setup remaining** means further setup or approvals are needed. **Fully connected** depends on the server's checks for every selected route. **Change workflows**, **Repair suite**, **Pause suite**, **Detach suite** and **Resume suite** each require a fresh plan. Detaching keeps applications and records.
+1. Choose a suite and check the included apps. The standard selection is ready to review. Use **Customise** to add an extension, try an alternative workflow or leave out an app. **Start here** replaces the selection. **Keep both** combines workflows. Leaving out an app lists the affected connections. Guests can try the practice review without sending a request.
+2. Sign in or create an account. The return link preserves validated selections and exclusions. Check any missing apps again after signing in. An owner using server storage with a single business and site can review the plan immediately. Otherwise select a business and site or enter new names and choose **Check workspace**. **Change target** lets you select another site or name a separate installation. Compatible apps may be shared across workflows at the same site.
+3. Review the business, site, versions, permissions, limits and cost. When several apps could match, choose the exact copy to reuse or install a separate one. A separate copy starts empty. **Install suite** is the single confirmation for an eligible standard plan. Installation requires a current, zero-charge plan. It grants no access to app records.
+4. You can close the progress page while the worker runs. Return through **Business suites → Installation history**. The suite home shows the first task, available apps, scoped metrics, upcoming work when available and connection health. Choose an app name to open it or **Manage** for administration. Select a connection to see its direction, scope, required review, version checks and next steps.
 5. Open **Review connections** to inspect existing mappings or select specific records and fields. Compatible read-only decisions can be grouped after separate previews with matching expiry and explicit approval. Individual results are shown. The review exposes approved fields separately from the maximum scope and flags partial access. Sensitive and write scopes have separate decisions. Follow the source-app link to manage permissions and delivery. Any review of an actual business transaction remains separate.
 6. **Check receptionist readiness** reads account routing and eligible desktop connections. A uniquely matched suite app can check its own approved mobile companions. A paired phone alone does not establish call service. The suite never assigns a device, places a call or enables automation.
+
+### Checking status and recovering a suite
+
+| Status | What to do |
+| --- | --- |
+| Installing | Check the active job in **Installation history**. Use **Check progress** if your connection drops. |
+| Installed | Open an app. This choice of apps has no connections. |
+| Setup required or Awaiting permission | Check the connection requirements and approve only the intended records, fields and duration. |
+| Waiting for reviewer | Check the pending requests. The designated reviewer makes the decision. |
+| Partially operational | Check each active connection’s supported operations and any missing setup. |
+| Operational | All selected connections are active with their full declared scope. Business approvals still apply. |
+| Sharing paused or Paused | Use the apps separately. Check pilot access or delivery with your administrator, or use **Resume suite** for a suite you paused. |
+| Requires repair | Review the affected apps and failures. Preview **Repair suite** before confirming. |
+| Detached | **Resume suite** can reconnect compatible retained apps. Review permissions again. |
+
+**Installation history** shows the latest 25 jobs in this workspace. An interrupted confirmation checks for the original job. If the result is uncertain, check history or use **Retry same confirmation**. The same confirmation carries the same request key. Use **Refresh plan** when a plan expires. Recheck any changed costs or app choices. **Retry incomplete steps** continues a recoverable job. **Stop after current step** asks the worker to stop and retain existing apps and records.
+
+Under **Manage suite**, choose **Change workflows** to adjust the selection or **Upgrade suite** to review the current compatible catalogue. A separate copy leaves earlier records in the original app. **Previous changes → Preview restore** opens a reviewed plan for an eligible earlier selection. It keeps today's records and requires new approvals where necessary. A data restore from backup is a separate operation.
+
+**Pause suite** and **Detach suite** both require confirmation. Detaching retains the underlying apps and their records. Shared connections may still serve other consumers. Where previous approvals exist and the host supports withdrawal, open **Review connections → Manage previous approvals** to withdraw supporting evidence or revoke access during a pause. This view cannot approve new sharing.
 
 **Inbox review only** means the recipient can consider a proposal but cannot use that connection to carry out the underlying operation. The host must explicitly qualify each route. Review-only decisions require their own checkbox, confirmed record pair, expiring access and separate final approval. They never enter a read group. Attaching an existing mapping requires its own review-only acknowledgment. Open the source connection to enable requests separately, then open the receiving inbox to respond. A courier acknowledgment leaves collection and dispatch unchanged. A damaged return can be paired with a machine of the same serial number for assessment after confirming an open maintenance period. A volunteer request pairs a specific event with a proposed duty and times. Acceptance leaves work orders and volunteer assignments untouched.
 
@@ -56,8 +76,8 @@ Run from `formlogic/ui` with dependencies installed. The Playwright configuratio
 npx tsc -b
 npx vite build
 php ../../scripts/connections/workspace-manifests.php --check
-npx vitest run src/lib/suites.test.ts src/components/apps/WorkspaceConnections.test.tsx src/components/apps/workspaceCandidate.test.ts src/components/apps/ownerDecisions.test.ts src/pages/PackDetailPage.test.tsx src/components/demo/DemoCatalogue.test.tsx src/components/apps/AokieRouting.test.tsx src/types/appPermissions.test.ts src/pages/apps/AppRoleEditor.test.tsx src/pages/apps/AppUserManager.test.tsx src/components/studio/steps/AccessStep.test.tsx
-npm run test:ui -- suites.spec.ts
+npx vitest run src/components/suites/health.test.ts src/lib/suites.test.ts src/components/apps/WorkspaceConnections.test.tsx src/components/apps/workspaceCandidate.test.ts src/components/apps/ownerDecisions.test.ts src/pages/PackDetailPage.test.tsx src/components/demo/DemoCatalogue.test.tsx src/components/apps/AokieRouting.test.tsx src/types/appPermissions.test.ts src/pages/apps/AppRoleEditor.test.tsx src/pages/apps/AppUserManager.test.tsx src/components/studio/steps/AccessStep.test.tsx
+npm run test:ui -- suites.spec.ts suite-recovery.spec.ts
 ```
 
 For local PHP, MySQL and real worker coverage, install backend Composer dependencies and provide the MySQL installation root and the staged published catalogue containing `<project>/pack/pack.json`. Use a writable temporary directory with enough space for an isolated database and a temporary backend copy. On Windows, use the installed MySQL root containing `bin/mysqld.exe`. The script does not accept an existing database or remote host.
@@ -65,6 +85,8 @@ For local PHP, MySQL and real worker coverage, install backend Composer dependen
 ```sh
 python -B scripts/suite-browser.py --mysql /path/to/mysql --staged /path/to/staged/catalogue --dist dist --screenshots /path/to/temporary/evidence
 ```
+
+For combined-catalogue checks with real worker jobs, follow [Installed business homes](../../formlogic/ui/scripts/suite-homes.md). The checks open installed apps in Chromium on desktop and phone layouts. The optional lifecycle run also changes and restores a selection, tests cancellation, upgrades the compatible selection, pauses and detaches, then verifies retained apps. Sharing stays off throughout these checks.
 
 Append `--public-only` for the read-only scan with installation switched off. It compares the live local directory, every detail response and both viewport layouts against the compiled catalogue using the production SPA and PHP routes. It writes `public-browser.json`, skips account creation and never imports an app.
 
@@ -89,7 +111,11 @@ Guest HTTP endpoints create the records, with one documented exception. The dist
 
 The default harness creates a loopback-only database, account and HTTP server. It blocks external browser requests, reloads progress before each CLI worker run and checks retained app counts. A successful run writes `suite-browser.json` and screenshots when the output option is supplied. The temporary host is removed on exit.
 
-## Verified locally
+## Current UI regression checks
+
+The production UI build passed 98 Chromium checks in the suite and recovery specs with HTTP fixtures. The targeted Vitest run passed 217 tests across 15 files. These checks cover browsing, planning, receipt recovery, permissions, history and desktop and phone layouts. They do not establish live data sharing. Use the [operational status](OPERATIONAL-STATUS.md) for release decisions.
+
+## Earlier local checks
 
 - TypeScript build, Vite production compilation and lint of the changed TypeScript files passed. The selected Vitest run passed 156 tests across 11 files, including standalone connection, role management and routing regressions. Projection tests loaded all 200 starts and validated coverage of 450 unique C routes across 25 industries. The manifest check covered 258 package versions across 256 families. With all opt-in gates enabled, a separate comparison of the app picker against the host’s recipe and suite checks matched 100 standalone recipes and 326 suite-only recipes. Tests also checked visibility for both ends of supported and opt-in routes and disabled-trial behavior.
 - Seventy-four Playwright tests passed against a production bundle with mocked API responses. Two subsequent production builds each passed a focused set of 16 checks after adding shift windows, transport, service instructions and independent release approvals. Six focused desktop and phone cases included C006, C095, C118 and C341. After explicit count controls were added, four browser cases passed again, including checks for the C118 amp limit and C341 minimum group size. Across those runs 88 distinct browser cases passed. A later 10-case run checked the role editor, independent reviews, C103 and the expanded release checks. The four mobile and desktop role and reviewer cases passed again with explicit pre-proposal privacy checks. These runs used overlapping test groups. Chromium exercised every public core at 360 and 1440 pixels, dark and light themes, reduced motion, keyboard selection, demo practice, stale plan recovery, job retry, grouped approvals, guarded pickup setup and read-only device checks.

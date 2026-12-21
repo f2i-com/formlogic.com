@@ -4,6 +4,7 @@ Run from formlogic/ui. Requires a built UI, staged catalogue, MySQL, PHP
 and the Playwright Chromium browser. No external host or database argument.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from contextlib import ExitStack
@@ -32,6 +33,15 @@ def main():
     parser.add_argument('--mysql', type=Path, required=True)
     parser.add_argument('--staged', type=Path, required=True)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--business-homes', action='store_true',
+                      help='Install the core suites and open their apps on desktop and phone with sharing disabled.')
+    parser.add_argument('--lifecycle', action='store_true',
+                        help='Also cancel and retry a change, upgrade, change apps, restore, pause, detach and resume.')
+    parser.add_argument('--two-workers', action='store_true',
+                        help='Split the explicit list across two disposable schemas, owners and PHP hosts.')
+    parser.add_argument('--industries', help='Comma-separated business-home IDs for an isolated shard, e.g. S16,S12.')
+    parser.add_argument('--combined', action='store_true',
+                        help='Use the guarded combined backend beside --staged, only for business-home tests.')
     mode.add_argument('--asset-only', action='store_true',
                       help='Review available studio gear without registering a new asset.')
     mode.add_argument('--finance-only', action='store_true',
@@ -66,6 +76,25 @@ def main():
     args.dist, args.staged = args.dist.resolve(), args.staged.resolve()
     if not (args.dist / 'index.html').is_file() or not list(args.staged.glob('*/pack/pack.json')):
         parser.error('Provide a compiled UI and a staged catalogue')
+    if (args.industries or args.combined or args.lifecycle) and not args.business_homes:
+        parser.error('These options require --business-homes')
+    if args.two_workers:
+        ids = args.industries.split(',') if args.industries else []
+        if (not args.business_homes or args.private_php or len(ids) < 2 or len(set(ids)) != len(ids)
+                or not all(item.startswith('S') and item[1:].isdigit() for item in ids)):
+            parser.error('Use two workers with --business-homes, distinct --industries and the reviewed default engine')
+    if args.combined:
+        target = args.staged.parent
+        candidate = target / 'formlogic/backend'
+        receipt = json.loads((target / 'candidate-build.json').read_text(encoding='utf8'))
+        reviewed = json.loads((UI.parents[1] / 'docs/suites/site-14.json').read_text(encoding='utf8'))
+        pins = (candidate / 'resources/suites/pack-pins.json').read_bytes()
+        if (args.staged.name != 'catalogue' or (candidate / '.env').exists()
+                or not (candidate / 'config/suite-candidate-guard.php').is_file()
+                or receipt['scope'] != 'Loopback release qualification only'
+                or receipt['pins'] != reviewed['packagePins'] or hashlib.sha256(pins).hexdigest() != receipt['pins']):
+            parser.error('Use a guarded loopback candidate with the reviewed combined pins')
+        host.BACKEND = candidate
     # Run both the HTTP server and worker with the same throwaway configuration.
     # Never pick up a developer's .env, real email provider or external database.
     safe = {k: v for k, v in os.environ.items() if k.upper() in {
@@ -77,7 +106,28 @@ def main():
     with tempfile.TemporaryDirectory(prefix='fl-suite-ui-') as folder, ExitStack() as stack:
         tmp = Path(folder)
         create = stack.enter_context(host.database(tmp, args.mysql.resolve()))
-        config = create()
+        if not args.two_workers:
+            return run_tests(args, safe, tmp, create())
+        # Only link the disposable copy. Never link test storage or files to
+        # the developer's checkout. Start both processes after cloning.
+        first, second = create(), create()
+        backend = tmp / first['DB_DATABASE'] / 'backend'
+        host.prepare(backend, None)
+        shutil.copytree(backend, tmp / second['DB_DATABASE'] / 'backend', copy_function=os.link)
+        jobs = []
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            for index, config in enumerate((first, second)):
+                options = argparse.Namespace(**vars(args))
+                options.industries = ','.join(ids[index::2])
+                if args.screenshots:
+                    options.screenshots = args.screenshots / f'worker-{index + 1}'
+                jobs.append(executor.submit(run_tests, options, safe, tmp, config))
+            statuses = [job.result() for job in jobs]
+        return 1 if any(statuses) else 0
+
+
+def run_tests(args, safe, tmp, config):
+    with ExitStack() as stack:
         config.update(SUITES_DISCOVERY='1', SUITES_INSTALL='1', SUITES_DELIVERY='1',
                       WORKSPACE_READ='1', WORKSPACE_WRITE='1', WORKSPACE_EVENTS='1',
                       WORKSPACE_CONNECTION_EPOCH=secrets.token_hex(16))
@@ -94,9 +144,13 @@ def main():
             config.update(SUITES_EXTRA_LOOKUPS='1')
         if args.public_only:
             config.update(SUITES_INSTALL='0', SUITES_DELIVERY='0', WORKSPACE_WRITE='0', WORKSPACE_EVENTS='0')
+        if args.business_homes:
+            config.update(SUITES_DELIVERY='0', WORKSPACE_WRITE='0', WORKSPACE_EVENTS='0',
+                          FORMLOGIC_TEST_INDUSTRIES=args.industries or '', FORMLOGIC_TEST_LIFECYCLE=int(args.lifecycle))
         folder = tmp / config['DB_DATABASE']
         backend = folder / 'backend'
-        host.prepare(backend, None)
+        if not args.two_workers:
+            host.prepare(backend, None)
         if args.private_php:
             # Only the newly copied backend receives test runtime files. No
             # in-place replacements in this repo, pack sources or a live host.
@@ -138,6 +192,7 @@ def main():
         else:
             raise RuntimeError('Temporary host did not initialise')
         cmd = ['node', Path(__file__).with_name('suite-browser.cjs'), port, backend,
+               'homes' if args.business_homes else
                'asset' if args.asset_only else
                'finance' if args.finance_only else 'public' if args.public_only else 'duty' if args.duty_only else 'repair' if args.repair_only else
                'member' if args.member_only else 'visit' if args.visit_only else 'window' if args.window_only else 'supply' if args.supply_only else 'issued' if args.issued_only else 'schema' if args.schema_only else
@@ -145,7 +200,7 @@ def main():
         if args.screenshots:
             cmd.append(args.screenshots.resolve())
         result = subprocess.run(cmd, env=env,
-                                creationflags=host.HIDDEN, cwd=UI, timeout=600 if args.public_only else 330,
+                                creationflags=host.HIDDEN, cwd=UI, timeout=7200 if args.business_homes else 600 if args.public_only else 330,
                                 capture_output=True, text=True, encoding='utf-8', errors='replace')
         print(result.stdout[-600:])
         if result.returncode:
