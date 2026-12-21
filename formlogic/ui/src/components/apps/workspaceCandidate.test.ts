@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { workspaceCandidate } from './workspaceCandidate';
 import { workspaceManifests } from './workspaceManifests.generated';
+import { workspaceRelease } from './workspaceRelease.generated';
 
 const visible=(data:unknown)=>workspaceCandidate(JSON.stringify(data),'host-instance');
 const backend={runtime:'php'};
 
 describe('connection panel visibility',()=>{
   it('recognizes each approved package in both full and public manifest form',()=>{
-    for (const [slug,version,schemaVersion,kind,mining] of workspaceManifests) {
+    for (const [slug,version,schemaVersion,kind,mining] of [...workspaceManifests,...workspaceRelease]) {
       const client={backend,version,[kind]:slug};
       expect(visible(client),slug).toBe(true);
       expect(visible({...client,databases:[{schemaVersion}],backend:{...backend,entry:'backend/index.php'}}),slug).toBe(true);

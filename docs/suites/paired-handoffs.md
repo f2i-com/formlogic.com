@@ -72,4 +72,4 @@ For the additional browser cases, choose a fresh output path and use `--route C0
 
 ## Release dependencies
 
-The new host and both guest versions need qualification together. Owner setup and evidence entry currently use the APIs. A customer-facing owner editor, external evidence checks, end-user upgrade and rollback rehearsal, and formal review of the new scopes and release pins remain outstanding. A withdrawn claim cannot automatically be reused. No automatic posting or recovery of a business transaction was tested.
+The [combined candidate](release-37.md) adds owner controls and qualifies both guest versions together, including the merged versions of FL-117 and FL-125. The separate API trials above remain reproducible. External evidence must still be checked by the owner. A withdrawn claim cannot automatically be reused. No automatic posting or recovery of a business transaction was tested.

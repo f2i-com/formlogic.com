@@ -30,4 +30,4 @@ Use `--only 045`, `--only 125`, `--only 202`, `--only 208` or `--only 229` in pl
 
 ## Still required before release
 
-The private path uses PHP fixtures for the owner action. It has no customer-facing release editor and no supported production registration. Qualify the native guest interface and the hosted runtime, migrate populated installations through the product upgrade path, review external evidence and business permissions and verify the final release pins before offering these workflows to users. Never install the generated host or copy its pins to a public catalogue.
+This earlier trial uses PHP fixtures. The [combined candidate](release-37.md) adds the customer-facing editor, native issue and withdrawal, and a separate reviewer in the installed suite. It also merges both FL-125 workflows. Use the new ledger for its current versions and deployment dependencies. Never install the generated test host or copy its pins to a public catalogue.

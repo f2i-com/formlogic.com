@@ -4202,6 +4202,10 @@ $app->post('/api/suite-jobs/{id}/cancel', $suiteAction('cancel'))->add($hostingL
 
 // A paired candidate build carries a trusted host rule bundle. A stock guest cannot opt itself in.
 if (is_file(__DIR__.'/../src/Services/Handoffs/private/Guest.php')) {
+    $app->post('/api/suite-installations/{id}/setup', function ($request, $response) use ($container, $getArgs) {
+        return $container->get(\FormLogic\Controllers\SuiteSetupController::class)
+            ->handle($request, $response, $getArgs($request)['id']);
+    })->add($cloudWriteGate)->add($hostingLimiter)->add($authRequired);
     $app->post('/api/suite-handoffs', function ($request, $response) use ($container) {
         return $container->get(\FormLogic\Controllers\SuiteHandoffController::class)->handle($request,$response);
     })->add($cloudWriteGate)->add($hostingLimiter)->add($authRequired);

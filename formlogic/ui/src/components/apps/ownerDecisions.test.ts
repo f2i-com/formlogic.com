@@ -34,12 +34,21 @@ describe('route-specific owner decisions', () => {
     expect(check('C341', group).data).not.toHaveProperty('confirmedGroupMapping');
   });
 
-  it('requires an open period for meter and fabrication checks only on the matching release routes', () => {
-    for (const id of ['C146','C327','C164']) {
+  it('requires an open period only on the matching release routes', () => {
+    for (const id of ['C075','C146','C327','C164']) {
       expect(ownerDecision(id, confirmed, { release:true }).blocked).toBe(true);
       expect(ownerDecision(id, { ...confirmed, checkPeriodConfirmed:true }, { release:true }).blocked).toBe(false);
     }
     expect(ownerDecision('C418', confirmed, { release:true }).data).not.toHaveProperty('checkPeriodConfirmed');
+  });
+
+  it('scopes private receipt and print confirmations to the matching release', () => {
+    for (const id of ['C176','C253','C260']) {
+      expect(ownerDecision(id, { ...confirmed, confirmedPrivate:false }, { release:true }).blocked).toBe(true);
+      expect(ownerDecision(id, confirmed, { release:true }).blocked).toBe(false);
+      expect(check(id).data).not.toHaveProperty('confirmedPrivate');
+    }
+    expect(ownerDecision('C281', confirmed, { release:true }).data).not.toHaveProperty('confirmedPrivate');
   });
 
   it('only releases period and code fields on the exact asset routes', () => {

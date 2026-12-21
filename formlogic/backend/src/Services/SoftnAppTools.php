@@ -538,7 +538,7 @@ class SoftnAppTools
             throw $e;
         }
         if ($done['databaseAhead'] !== []) {
-            $done['note'] = 'The database changes made since version ' . $number . ' stay applied, and the app now lists them (' . implode(', ', $done['databaseAhead']) . '): a database does not go back. Check that the app works with the tables as they are.';
+            $done['note'] = 'The database changes made since version ' . $number . ' stay applied (' . implode(', ', $done['databaseAhead']) . '). Check that the restored app works with the current tables.';
         }
         return $done;
     }

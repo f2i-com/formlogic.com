@@ -6,6 +6,8 @@ import { softnWorkspacePath } from '../../lib/hostedAppPaths';
 import { human, planError, type Change, type SuiteHome as Installation, type SuiteJob } from '../../lib/suites';
 import { useAppStore } from '../../stores/appStore';
 import { Load, Note, Tag, Title } from './Shared';
+import { setupKind } from './setup/entry';
+import SuiteSetup from '../../pages/apps/SuiteSetup';
 import { SuiteBuilder } from './SuiteBuilder';
 import { ReceptionistReadiness } from './ReceptionistReadiness';
 import { ConnectionReview } from './ConnectionReview';
@@ -93,6 +95,16 @@ function Home({ home, refresh }: { home: Installation; refresh: () => void }) {
   if (canChange) return <Load fetch={() => api.suiteDetail(home.slug)}>
     {detail => <SuiteBuilder detail={detail} signedIn member home={home} action={canChange}/>}
   </Load>;
+  const setupId = params.get('setup');
+  if (setupId !== null) {
+    const review = '/suite-installations/' + encodeURIComponent(home.installationId) + '?view=review';
+    const route = home.connections.find(item => item.id === setupId);
+    const kind = route && setupKind(home.state, route);
+    if (!kind) return <Note>
+      This setup is unavailable. <Link className="su-link" to={review}>Back to suite</Link>
+    </Note>;
+    return <SuiteSetup suite={home.installationId} route={setupId} back={review + '&focus=' + setupId} withdrawOnly={kind === 'withdraw'}/>;
+  }
   if (showReview) return <ConnectionReview home={home} refresh={refresh} />;
   const status = installing ? 'Installation in progress' : detached ? 'Suite detached' : paused ? 'Suite paused'
     : home.fullyConnected ? 'Fully connected' : 'Apps installed · setup remaining';

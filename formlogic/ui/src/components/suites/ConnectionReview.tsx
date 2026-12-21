@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import { api } from '../../lib/api';
 import { softnWorkspacePath } from '../../lib/hostedAppPaths';
@@ -9,6 +9,26 @@ import { ReviewerAddress } from '../apps/ReviewAssignment';
 import { Wizard } from '../apps/WorkspaceConnections';
 import type { Overview } from '../apps/workspaceModel';
 import { Load, Note, Scope, Title } from './Shared';
+import { setupKind } from './setup/entry';
+
+function SetupLink({ route, kind }: { route: string; kind: 'authority' | 'lookup' | 'review' | 'withdraw' }) {
+  const [params] = useSearchParams();
+  const link = useRef<HTMLAnchorElement>(null);
+  const focused = params.get('focus') === route;
+  useEffect(() => {
+    if (!focused) return;
+    const details = link.current?.closest('details');
+    if (details) details.open = true;
+    link.current?.focus();
+  }, [focused]);
+  return <div className="su-stack">
+    {kind === 'authority' && <p>Record the original evidence before selecting a new mapping below.</p>}
+    <div><Link ref={link} className="su-btn" data-testid={'suite-setup-' + route} to={'?setup=' + route}>
+      {kind === 'withdraw' ? 'Review or withdraw stale evidence' : kind === 'authority' ? 'Manage supporting evidence'
+        : kind === 'lookup' ? 'Set up private lookup' : 'Set up private handoff'}
+    </Link></div>
+  </div>;
+}
 
 interface Staged {
   decision: SuiteDecision;
@@ -191,6 +211,7 @@ export function ConnectionReview({ home, refresh }: { home: SuiteHome; refresh: 
       <section key={index} className="su-panel su-stack">
         <h2>{index ? 'Setup dependencies' : 'Permissions and mappings'} · {rows.length}</h2>
         <div className="su-list">{rows.map(route => <Scope key={route.id} route={route} apps={home.apps}>
+          {setupKind(home.state, route) && <SetupLink route={route.id} kind={setupKind(home.state, route)!}/>}
           {batch.some(item => item.decision.routeId === route.id)
             ? <p role="status">Added to the review group above. No new access yet.</p>
             : <Review home={home} route={route} refresh={refresh} stage={item => setBatch(old => [...old, item])}/>}

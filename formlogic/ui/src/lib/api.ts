@@ -5352,6 +5352,12 @@ class ApiClient {
     return this.request<SuiteHome>('/suite-installations/' + seg(id));
   }
 
+  suiteSetup<T>(suite: string, body: object) {
+    return this.request<T>('/suite-installations/' + seg(suite) + '/setup', {
+      method: 'POST', body: JSON.stringify(body), cache: 'no-store', referrerPolicy: 'no-referrer',
+    });
+  }
+
   suiteHandoff(input: HandoffRequest) {
     return this.request<HandoffReceipt>('/suite-handoffs', {
       method: 'POST', body: JSON.stringify(input), cache: 'no-store', referrerPolicy: 'no-referrer',

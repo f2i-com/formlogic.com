@@ -218,8 +218,8 @@ export function ownerDecision(id: string, value: Draft, recipe?: Pick<Recipe,'fi
   if (release) {
     Object.assign(data, { evidenceRef, confirmedRelease:confirmed });
     valid = code.test(evidenceRef);
-    if (['C072','C199','C215'].includes(id)) data.confirmedPrivate = value.confirmedPrivate;
-    if (['C164','C146','C327'].includes(id)) data.checkPeriodConfirmed = value.checkPeriodConfirmed;
+    if (['C072','C176','C199','C215','C253','C260'].includes(id)) data.confirmedPrivate = value.confirmedPrivate;
+    if (['C075','C164','C146','C327'].includes(id)) data.checkPeriodConfirmed = value.checkPeriodConfirmed;
     if (releaseTime) {
       data.scheduledFor = value.scheduledFor;
       valid &&= localMinute(value.scheduledFor);

@@ -519,6 +519,46 @@ fwrite(STDOUT, "completed");
         $this->assertSame([], NativeAppVersions::databaseAhead(['manifest.json' => 'not json'], ['manifest.json' => $manifest(null)]));
     }
 
+    public function testPhpRollbackWarningsListNewPrimaryDatabaseScriptsInOrder(): void
+    {
+        $manifest = static fn (int $schema, array $steps): string => json_encode([
+            'backend' => ['runtime'=>'php','entry'=>'backend/index.php'],
+            'databases' => [['engine'=>'sqlite','schemaVersion'=>$schema,'migrations'=>$steps]],
+        ], JSON_THROW_ON_ERROR);
+        $first = 'backend/migrations/002_claims.sql';
+        $next = 'backend/migrations/003_handoff.sql';
+        $last = 'backend/migrations/004_authority.sql';
+        $steps = [['version'=>2,'file'=>$first]];
+        $old = ['manifest.json'=>$manifest(2, $steps), $first=>'SELECT 2;'];
+        $steps[] = ['version'=>4,'file'=>$last];
+        $steps[] = ['version'=>3,'file'=>$next];
+        $current = ['manifest.json'=>$manifest(4, $steps), $next=>'SELECT 3;', $last=>'SELECT 4;'] + $old;
+        $this->assertSame([$next,$last], NativeAppVersions::databaseAhead($old, $current));
+        $this->assertSame([], NativeAppVersions::databaseAhead($current, $old));
+        $this->assertSame([], NativeAppVersions::databaseAhead($current, $current));
+        $this->assertSame([], NativeAppVersions::databaseAhead(['manifest.json'=>$manifest(4, [])], $current));
+        unset($current[$next]);
+        $this->assertSame([$last], NativeAppVersions::databaseAhead($old, $current));
+    }
+
+    public function testPhpRollbackWarningsIgnoreOtherGuestsAndInvalidMigrationEntries(): void
+    {
+        $path = 'backend/migrations/003_handoff.sql';
+        $meta = ['backend'=>['runtime'=>'php'], 'databases'=>[
+            ['schemaVersion'=>2,'migrations'=>[
+                ['version'=>3,'file'=>$path], ['version'=>2,'file'=>'../hidden.sql'],
+                ['version'=>2,'file'=>'backend/index.php'], ['version'=>1,'file'=>'backend/migrations/missing.sql'],
+                ['version'=>0,'file'=>$path], ['version'=>2,'file'=>[]], false,
+            ]],
+            ['schemaVersion'=>3,'migrations'=>[['version'=>3,'file'=>$path]]],
+        ]];
+        $files = [$path=>'SELECT 3;', '../hidden.sql'=>'SELECT 2;', 'backend/index.php'=>'<?php'];
+        $this->assertSame([], NativeAppVersions::databaseAhead([], ['manifest.json'=>json_encode($meta)] + $files));
+        $meta['databases'][0]['schemaVersion'] = 3;
+        $meta['backend']['runtime'] = 'node';
+        $this->assertSame([], NativeAppVersions::databaseAhead([], ['manifest.json'=>json_encode($meta)] + $files));
+    }
+
     public function testGoingBackLeavesTheDatabaseAndTheChangesAppliedToIt(): void
     {
         $runtime = dirname(__DIR__, 2) . '/resources/softn-native';

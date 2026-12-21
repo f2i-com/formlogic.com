@@ -11,6 +11,7 @@ import sys
 from authorities.stage import installed_report
 from handoffs.matrix import verify_report
 from handoff_evidence import verify as verify_handoff_browser
+from release.evidence import validate as verify_combined_release
 
 BASE = Path(__file__).resolve().parents[2]
 DOC = BASE / 'docs/suites'
@@ -140,6 +141,8 @@ def remaining_report(pending, ledger, progress, private):
              'Use `python -B scripts/connections/recheck.py ID` to list the existing installed tests. '
              'Re-run them in isolated databases using [the verification instructions](route-verification.md).', '']
     lines += ['## Private guest builds only', '',
+              'For current combined versions, owner controls, migration checks and per-route qualification, see the '
+              '[37-route release candidate](release-37.md). The tables below retain the original separate trial versions.', '',
               'Five source upgrades use [private owner releases](authority-trials.md). '
               'The other 20 use [paired SoftN upgrades](paired-handoffs.md) with separate review permissions or a read-only lookup. '
               'These workflows still fail closed in the stock catalogue.', '',
@@ -371,6 +374,16 @@ def main():
         if key in ledger:
             progress[key]['mode'] = ledger[key]['mode']
             progress[key]['policies'] = ledger[key]['policies']
+    candidate = verify_combined_release(read(DOC / 'release-37.json'))
+    require(set(candidate['routes']) == set(lists['privateVersionRequired'] + lists['privateAuthority']),
+            'Combined package exceptions changed')
+    for key, row in candidate['routes'].items():
+        item = progress[key]
+        require(all(row[k] == item[k] for k in ('source', 'destination')), 'Changed endpoints ' + key)
+        item['candidate'] = dict(path=row['path'], evidence='docs/suites/release-37.json#'+key,
+                                 sourceVersion=row['sourceVersion'], destinationVersion=row['destinationVersion'],
+                                 ownerBrowser='browser' in row, deployed=False)
+        item['next'] = 'Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.'
     denied = lists['noInstalledPath'] + lists['privateAuthority']
     unavailable_proof(denied, args, inbox)
     pending = {}
@@ -397,7 +410,7 @@ def main():
     result = dict(schema=2, denialEvidence='unavailable.json', pendingByMode=pending, trialEvidence='inbox.json', release=hashes, verifiedBaseCommit=proof['baseCommit'], source=proof['source'],
                   test=proof['test'], installationEvidence='verification.json', p95AcrossStarts=p95, counts=counts,
                   guestEvidence='guest.json', browserEvidence='public-browser.json', guestViewports=guests['viewports'],
-                  pairedGuestEvidence='handoffs.json',
+                  pairedGuestEvidence='handoffs.json', combinedEvidence='release-37.json',
                   scope='No full contract asserted. Version matches do not measure grants, availability or delivery.',
                   routeLists=lists, suites=suites, apps=apps, presets=presets, routes=progress)
     industries = DOC / 'industries.md'
@@ -421,6 +434,7 @@ def main():
             print(json.dumps({key: progress[key]}, indent=2, ensure_ascii=False))
             return
         print('Read docs/suites/README.md and route-verification.md. Verify pins before editing.')
+        print('37 local candidate routes. Review docs/suites/release-37.md before enabling any customer access.')
         for mode, keys in sorted(pending.items()):
             print(mode, len(keys), 'remaining.', keys[0], progress[keys[0]]['next'])
         for group in ['privateAuthority', 'installedIneligible', 'privateReviewTrial', 'proposalOnly']:

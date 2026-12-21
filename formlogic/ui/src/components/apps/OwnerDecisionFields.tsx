@@ -99,6 +99,11 @@ function decisionTitle(decision: ReturnType<typeof ownerDecision>) {
 function consentText(id: string, decision: ReturnType<typeof ownerDecision>) {
   if (decision.release) return <>I checked the original release documentation against this exact record and version.{' '}
     {id === 'C072' && 'I matched the VIN and year locally. Only the vehicle reference is shared. '}
+    {id === 'C075' && 'I matched the pane quantity, SKU, route and service date to the open order. '}
+    {id === 'C176' && 'I verified the plot and local date of receipt against the field observation. '}
+    {id === 'C253' && 'I matched the licensed A4 selection and quantity to a draft print job within the licence period. '}
+    {id === 'C260' && 'I checked the approved edition and copy count against the draft job and delivery deadline. '}
+    {id === 'C281' && 'I verified the signed award and contractual date against the planned milestone. '}
     {id === 'C327' && 'I matched the approved repair part and its specification to the existing internal fabrication order. '}
     {id === 'C146' && 'I compared the logged work with the existing local meter and maintenance plan. No reading is calculated or service schedule updated. '}
     {id === 'C418' && 'I verified the rights to use this approved poster revision for this exact show. No print job or file transfer is authorised. '}

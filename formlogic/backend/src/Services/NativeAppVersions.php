@@ -59,8 +59,8 @@ use RuntimeException;
  * an earlier version out too (remove()): its content goes where no other kept version names it.
  *
  * Going back is a new version whose content is the old one's, installed like any other. The
- * database is not touched: its migrations only go forward, so the ones already applied stay
- * listed in the version that comes back (databaseAhead).
+ * database keeps its applied changes. Server migrations are carried into the restored
+ * project. PHP guest migrations are reported without changing the archived project.
  *
  * Reads take the shared management lock (NativeAppService::withHistory), as every other read of
  * an installation does. An install holds it exclusively throughout, so a pin or a removal, which
@@ -463,10 +463,8 @@ final class NativeAppVersions
      * and recorded as a going back. Who may enter the app and where it opens stay as they are now:
      * they are the app's settings, not a version's content. What the app's own files say comes
      * back with them: its manifest, and so what it asks this server for and the other sites its
-     * pages may reach (get() says where those differ). The database is not touched. Where the
-     * version predates database changes that are applied, those stay listed in what is installed
-     * (the app's backend would not start on a database that has run a change it does not list),
-     * and the answer names them.
+     * pages may reach (get() says where those differ). Server migrations already applied stay
+     * listed in the restored project. PHP guest migrations only affect the warning.
      *
      * $check is given the project about to be installed and throws to refuse it (the engine's
      * rules, as a publish from the page is held to them).
@@ -490,7 +488,8 @@ final class NativeAppVersions
             foreach ($map as $path => [$hash, $size]) $assets[$path] = base64_encode(self::blob($dir, $hash, $size));
             $currentFiles = self::sourceOf($installed);
             $ahead = self::databaseAhead($files, $currentFiles);
-            if ($ahead !== []) $files = self::carrying($files, $currentFiles, $ahead);
+            $serverAhead = self::serverAhead($files, $currentFiles);
+            if ($serverAhead !== []) $files = self::carrying($files, $currentFiles, $serverAhead);
             return [['files' => $files, 'assets' => $assets, 'access' => ($installed['access'] ?? '') === 'members' ? 'members' : 'application', 'home' => ($installed['home'] ?? false) === true], $ahead];
         });
         if ($check !== null) $check($project);
@@ -500,10 +499,9 @@ final class NativeAppVersions
     }
 
     /**
-     * The database changes (migrations) the current app lists that a version does not: applied to
-     * the database since that version was written, and staying applied when it comes back. The
-     * current app's list is what has run: an install starts the backend on its database before it
-     * is kept, and no later version may drop or change one that has run.
+     * Changes to display when going back. The PHP guest's schema version determines
+     * which of its declared migrations are newer than the archived database schema.
+     * No guest code or SQL is read from disk or executed to generate this warning.
      *
      * @param array<string, mixed> $versionFiles
      * @param array<string, mixed> $currentFiles
@@ -511,7 +509,40 @@ final class NativeAppVersions
      */
     public static function databaseAhead(array $versionFiles, array $currentFiles): array
     {
+        $ahead = self::serverAhead($versionFiles, $currentFiles);
+        $current = self::guestMigrations($currentFiles);
+        if (!$current) return $ahead;
+        $schema = self::manifest($versionFiles)['databases'][0]['schemaVersion'] ?? 0;
+        foreach ($current as $number => $path) {
+            if ($number > (is_int($schema) ? $schema : 0)) $ahead[] = $path;
+        }
+        return array_values(array_unique($ahead));
+    }
+
+    /** Only server migrations may be copied into a restored project. */
+    private static function serverAhead(array $versionFiles, array $currentFiles): array
+    {
         return array_values(array_diff(self::migrations($currentFiles), self::migrations($versionFiles)));
+    }
+
+    /** @return array<int, string> PHP primary database migrations, in schema order. */
+    private static function guestMigrations(array $files): array
+    {
+        $manifest = self::manifest($files);
+        $db = $manifest['databases'][0] ?? null;
+        if (($manifest['backend']['runtime'] ?? null) !== 'php' || !is_array($db)
+            || !is_int($db['schemaVersion'] ?? null) || !is_array($db['migrations'] ?? null)) return [];
+        $paths = [];
+        foreach ($db['migrations'] as $step) {
+            $version = $step['version'] ?? null;
+            $file = $step['file'] ?? null;
+            if (!is_int($version) || $version < 1 || $version > $db['schemaVersion']
+                || !is_string($file) || !is_string($files[$file] ?? null)
+                || !preg_match('~^backend/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.sql$~iD', $file)) continue;
+            $paths[$version] = $file;
+        }
+        ksort($paths, SORT_NUMERIC);
+        return $paths;
     }
 
     /**
@@ -1398,7 +1429,8 @@ final class NativeAppVersions
         return [
             'added' => count($added), 'removed' => count($removed), 'changed' => count($changed),
             'routes' => json_encode(self::server($oldFiles)['routes'] ?? null) !== json_encode(self::server($newFiles)['routes'] ?? null),
-            'database' => self::migrations($oldFiles) !== self::migrations($newFiles) || preg_grep('~^server/migrations/~', $moved) !== [],
+            'database' => self::migrations($oldFiles) !== self::migrations($newFiles) || preg_grep('~^server/migrations/~', $moved) !== []
+                || (!$sameManifest && self::guestMigrations($oldFiles) !== self::guestMigrations($newFiles)),
             'outside' => !$sameManifest && self::outsideSites($oldFiles) !== self::outsideSites($newFiles),
             'asks' => !$sameManifest && json_encode(self::asksFor($oldFiles)) !== json_encode(self::asksFor($newFiles)),
             'access' => $oldSettings !== null && $newSettings !== null && $oldSettings['access'] !== $newSettings['access'],

@@ -1,0 +1,37 @@
+.su-setup {
+  inline-size: min(100%, 52rem);
+  margin-inline: auto;
+}
+.su-setup :is(h2, fieldset, .su-field) { min-inline-size: 0; }
+.su-setup .su-field { max-inline-size: 100%; }
+.su-setup input[type="date"], .su-setup input[type="datetime-local"] { appearance: none; }
+.su-setup input[type="checkbox"] { flex: none; }
+.su-setup .su-check { align-items: start; padding-block: .55rem; }
+.su-setup .su-check input { margin-top: .18rem; }
+.su-setup h2 { scroll-margin-block-start: 5rem; }
+.su-setup h2:focus { outline: none; }
+.su-setup .su-sub { line-height: 1.5; }
+.su-setup .su-note { gap: .5rem; }
+.su-setup-grid, .su-setup-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.su-setup-progress {
+  list-style: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .4rem;
+  color: var(--su-sub);
+  font-size: clamp(.74rem, 2.5cqi, .88rem);
+}
+.su-setup-progress li {
+  padding-top: .4rem;
+  border-top: .25rem solid var(--su-edge);
+}
+.su-setup-progress li[data-complete="true"] { border-top-color: var(--su-accent); }
+.su-setup-progress li[aria-current] { border-top-color: currentColor; color: var(--su-accent); font-weight: 700; }
+.su-setup-history > summary { font-weight: 650; list-style: none; }
+.su-setup-history[open] > summary svg { transform: rotate(180deg); }
+@container suites (min-width: 42rem) {
+  .su-setup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

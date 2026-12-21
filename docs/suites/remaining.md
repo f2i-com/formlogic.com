@@ -6,6 +6,8 @@ Run `python -B scripts/suites/progress.py --check --resume C442` with any ID bel
 
 ## Private guest builds only
 
+For current combined versions, owner controls, migration checks and per-route qualification, see the [37-route release candidate](release-37.md). The tables below retain the original separate trial versions.
+
 Five source upgrades use [private owner releases](authority-trials.md). The other 20 use [paired SoftN upgrades](paired-handoffs.md) with separate review permissions or a read-only lookup. These workflows still fail closed in the stock catalogue.
 
 | ID | Source → destination | Private versions | Missing from the released build |

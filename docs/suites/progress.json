@@ -60,6 +60,7 @@
     }
   },
   "pairedGuestEvidence": "handoffs.json",
+  "combinedEvidence": "release-37.json",
   "scope": "No full contract asserted. Version matches do not measure grants, availability or delivery.",
   "routeLists": {
     "privateAuthority": [
@@ -7094,7 +7095,7 @@
       ],
       "revision": "d1620fa0f962c214f00be5e1080029ae36254a4251f64e4874ba20a203be46ed",
       "limitation": "Private FL-001 1.1.1 candidate only. Single owner and exact site. One confirmed kit contribution in each units. Internal bulk assets only, no charge or deposit. No automated backfill, redirection or production deployment.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/hire.json",
       "tests": [
         "HireConnectionsTest",
@@ -7112,7 +7113,15 @@
       "mode": "Propose",
       "policies": [
         "standard"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C004",
+        "sourceVersion": "1.0.0",
+        "destinationVersion": "1.1.1",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C005": {
       "status": "limitedReview",
@@ -8610,7 +8619,7 @@
       "eligibleFields": [],
       "revision": "3829a0e2a992aa4711234c45247a691c7586e50bca0345dc17567403e03dd4c2",
       "limitation": "A locked board snapshot supplies neither approved minutes nor an approved job. Require signed work time.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C026",
       "tests": [
         "SessionEvidenceTest::testSession#C026",
@@ -8660,6 +8669,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C026",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C027": {
@@ -9260,7 +9277,7 @@
       "eligibleFields": [],
       "revision": "c89399174c9f385755948b893119aea5f75668a34bf0d08c614b28335d39b868",
       "limitation": "Access delay is not working time. Require an approved duration from the timesheet authority.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C036",
       "tests": [
         "FinanceEvidenceTest::testInstalledPair#C036",
@@ -9310,6 +9327,14 @@
       "policies": [
         "finance"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C036",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C037": {
@@ -11943,7 +11968,7 @@
       "eligibleFields": [],
       "revision": "257ecda7b4fd401297692b57f9b6fb79db53b8347e6e3e3d03f9e07aa121a2c9",
       "limitation": "Neither the source reservation nor the warehouse order records a route. Van identity and service zone cannot establish route_ref. Require an approved route source and pane unit before any proposal.",
-      "next": "Private guest and CLI host only. Verify a supported owner UI, upgraded installations and reviewed package versions.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/authority-trials.json#C075",
       "tests": [
         "TraceEvidenceTest::testTrace#C075"
@@ -11985,6 +12010,14 @@
       "policies": [
         "ledger"
       ],
+      "candidate": {
+        "path": "Owner release then suite wizard",
+        "evidence": "docs/suites/release-37.json#C075",
+        "sourceVersion": "1.0.1",
+        "destinationVersion": "1.0.0",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C076": {
@@ -12808,7 +12841,7 @@
       "eligibleFields": [],
       "revision": "c73a8c8f1fa908ccd7a510897fd8281d000cc29edae83017a08503ccf3918e35",
       "limitation": "Key return time is not a schedule window. Reconcile receipts locally, retaining security details in FL-054. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C088",
       "tests": [
         "CustodyTest::testC088KeysCannotUseSchedulePermission",
@@ -12858,6 +12891,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C088",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C089": {
@@ -15486,7 +15527,7 @@
       "eligibleFields": [],
       "revision": "f6727d7c35d6f2e7731216b93484a780a33dfa2ea4fbe814cce161d5c6d22019",
       "limitation": "Build approval does not attest one option version. Require an immutable approved option list.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C127",
       "tests": [
         "FinanceEvidenceTest::testQuoteReference#C127",
@@ -15538,6 +15579,14 @@
       "policies": [
         "finance"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C127",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C128": {
@@ -16705,7 +16754,7 @@
       "eligibleFields": [],
       "revision": "be465f0ea13a693dbed1f17852fba5b906cc8f6e5a626ae8fbcff360ba0330e0",
       "limitation": "Grazing herd movement is aggregated. Require an individual horse transfer and verified origin and destination.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C145",
       "tests": [
         "RequestEvidenceTest::testRequest#C145",
@@ -16756,6 +16805,14 @@
       "policies": [
         "private"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C145",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C146": {
@@ -17245,7 +17302,7 @@
       ],
       "revision": "82b221525e03afc5ae7d2763baddbaaf24f8d644af1c9c5dc096a3e30873944a",
       "limitation": "Live reference on the shift entry. Location is opt-in.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/mining.json",
       "tests": [
         "MiningWorkspaceTest::testRegisterReferencesAtReceivingInstallations"
@@ -17254,7 +17311,15 @@
       "mode": "Lookup",
       "policies": [
         "read-only"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C153",
+        "sourceVersion": "1.0.0",
+        "destinationVersion": "1.0.1",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C154": {
       "status": "eligibleSubset",
@@ -17284,7 +17349,7 @@
       ],
       "revision": "f5e7471299bcacae61409f4ae7e1ec76e7ed3e34bc821bd12e83836a16cf7aa1",
       "limitation": "Live machine reference. Free-form make_model is excluded from model_code.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/mining.json",
       "tests": [
         "MiningWorkspaceTest::testRegisterReferencesAtReceivingInstallations"
@@ -17293,7 +17358,15 @@
       "mode": "Lookup",
       "policies": [
         "read-only"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C154",
+        "sourceVersion": "1.0.0",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C155": {
       "status": "eligibleSubset",
@@ -17323,7 +17396,7 @@
       ],
       "revision": "49fdf91865f99a81fa4f7458a140af8b8df3fe6c1b8c873ff2e2d821ecb3d7bd",
       "limitation": "Live reference on the mapped standby asset.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/mining.json",
       "tests": [
         "MiningWorkspaceTest::testRegisterReferencesAtReceivingInstallations"
@@ -17332,7 +17405,15 @@
       "mode": "Lookup",
       "policies": [
         "read-only"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C155",
+        "sourceVersion": "1.0.0",
+        "destinationVersion": "1.0.3",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C156": {
       "status": "eligibleSubset",
@@ -17366,7 +17447,7 @@
       ],
       "revision": "1d98eb649131f061b1b2bc638da0b10bdb8293043f1dbca09f40dff6f67c59a9",
       "limitation": "Private FL-113 1.0.2 only. Owner chooses a removed core from the exact machine. No replacement, costing, plant release or safety closure.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/mining.json",
       "tests": [
         "RebuildOperationTest",
@@ -17376,7 +17457,15 @@
       "mode": "Propose",
       "policies": [
         "standard"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C156",
+        "sourceVersion": "1.0.1",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C157": {
       "status": "eligibleSubset",
@@ -17408,7 +17497,7 @@
       ],
       "revision": "c48038db58eeeb0055f6332457b03f0f5046001df7871ec720278fc82ed6b276",
       "limitation": "Separate reverse grant. No safety closure or automatic edits to the shift. A date alone cannot supply a completion time.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/mining.json",
       "tests": [
         "RebuildOperationTest",
@@ -17418,7 +17507,15 @@
       "mode": "Propose",
       "policies": [
         "standard"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C157",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.1",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C158": {
       "status": "eligibleSubset",
@@ -17450,7 +17547,7 @@
       ],
       "revision": "cd6f2fd7e12ea45f305321ed48b0ee3d16bc5f88e79bdf757fe20d982205e8fe",
       "limitation": "Read events for the shift. Union overlapping intervals and clip to the source calendar. No private reasons.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/mining.json",
       "tests": [
         "MiningWorkspaceTest::testRegisterReferencesAtReceivingInstallations"
@@ -17459,7 +17556,15 @@
       "mode": "Lookup",
       "policies": [
         "read-only"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C158",
+        "sourceVersion": "1.0.3",
+        "destinationVersion": "1.0.1",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C159": {
       "status": "eligibleSubset",
@@ -17489,7 +17594,7 @@
       ],
       "revision": "e9762732c7c29e48f3e875d0d6103da2920fd839dd7b2c74b996ce290886341d",
       "limitation": "Omit priority_code. Local severity is explicit. No road grading, safety clearance or closure.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/mining.json",
       "tests": [
         "RoadRequestTest",
@@ -17499,7 +17604,15 @@
       "mode": "Propose",
       "policies": [
         "standard"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C159",
+        "sourceVersion": "1.0.1",
+        "destinationVersion": "1.0.1",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C160": {
       "status": "eligibleSubset",
@@ -17529,7 +17642,7 @@
       ],
       "revision": "a4b4457b4a94f44583af80555fad6d5cfdcfec51d9ba53315d5e20591ba9f577",
       "limitation": "Read up to 50 recorded outcomes. Calendar dates cannot supply inspected_at. No safety clearance.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/mining.json",
       "tests": [
         "MiningWorkspaceTest::testRegisterReferencesAtReceivingInstallations",
@@ -17539,7 +17652,15 @@
       "mode": "Lookup",
       "policies": [
         "read-only"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C160",
+        "sourceVersion": "1.0.1",
+        "destinationVersion": "1.0.1",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C161": {
       "status": "eligibleSubset",
@@ -17575,7 +17696,7 @@
       ],
       "revision": "5cd7b586da03e6c24468f87baee7aec1aa50d69517bd07138fd3de626b014759",
       "limitation": "Exact FL-112 and FL-115 1.0.1 pairing only. The host verifies the six-field design projection against the exact docket and mapped product before queueing. The existing scoped approval remains required. No sales, write-offs or new grants. Mixed package versions and unattended sweeps remain disabled.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/specialist.json",
       "tests": [
         "MiningWorkspaceTest::testReopenedPeriodAndLostReceiptsAcrossPauseAndVoid",
@@ -17587,7 +17708,15 @@
       "mode": "Propose",
       "policies": [
         "ledger"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C161",
+        "sourceVersion": "1.0.1",
+        "destinationVersion": "1.0.1",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C162": {
       "status": "eligibleSubset",
@@ -17623,7 +17752,7 @@
       ],
       "revision": "dd3918b3ace540ae34dc0d1b9b328736232dd8f64f08c4103ec5af57bc2adb32",
       "limitation": "Exact FL-112 and FL-115 1.0.1 pairing only. Unposted dispatches cancel when the void is observed during proposal, approval or delivery. A lost acknowledgement requires receipt recovery first. An unmatched void is held as a conflict. No automatic inbound reversal.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/specialist.json",
       "tests": [
         "MiningWorkspaceTest::testReopenedPeriodAndLostReceiptsAcrossPauseAndVoid",
@@ -17635,7 +17764,15 @@
       "mode": "Propose",
       "policies": [
         "ledger"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C162",
+        "sourceVersion": "1.0.1",
+        "destinationVersion": "1.0.1",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C163": {
       "status": "limitedReview",
@@ -17809,7 +17946,7 @@
       "eligibleFields": [],
       "revision": "9ae47940ada9a2d815a434be3f83fc3a146f8774d761d64a95c3d57773e15b9e",
       "limitation": "A dispatch date cannot prove an individual sample seal. Require container-level seal event and sample manifest.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C165",
       "tests": [
         "RequestEvidenceTest::testRequest#C165",
@@ -17860,6 +17997,14 @@
       "policies": [
         "private"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C165",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.3",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C166": {
@@ -18031,7 +18176,7 @@
       "eligibleFields": [],
       "revision": "0e58b83917466ed7131f11c409a28cca248e8afdc446e03509413c774b26d7d7",
       "limitation": "Requires a versioned event-level finance decision, contract and rule to allocate payable non-overlapping minutes, plus decision timestamp. Paired-pack denial only.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C168",
       "tests": [
         "MiningSupplyTest::testC168NoEventPaymentFromShiftReview",
@@ -18084,6 +18229,14 @@
         "finance",
         "ledger"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C168",
+        "sourceVersion": "1.0.3",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C169": {
@@ -18578,7 +18731,7 @@
       "eligibleFields": [],
       "revision": "32dc3354874936d8e90cf76096e6fc3ad2de7e6dca58706612deb2ec5abd8ec2",
       "limitation": "Receipt code lists and dates cannot prove a plot-level receipt instant. Require a scoped sample receipt without lab results.",
-      "next": "Private guest and CLI host only. Verify a supported owner UI, upgraded installations and reviewed package versions.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/authority-trials.json#C176",
       "tests": [
         "RequestEvidenceTest::testRequest#C176"
@@ -18619,6 +18772,14 @@
       "policies": [
         "private"
       ],
+      "candidate": {
+        "path": "Owner release then suite wizard",
+        "evidence": "docs/suites/release-37.json#C176",
+        "sourceVersion": "1.0.3",
+        "destinationVersion": "1.0.0",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C177": {
@@ -21395,7 +21556,7 @@
       "eligibleFields": [],
       "revision": "c33ec2d15f938c34ccf824bdfc634de293fdef7199fe6448ec5502f72d2a7116",
       "limitation": "Decision references alone cannot satisfy workforce scope. Obtain explicitly published eligibility with a limited period.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C218",
       "tests": [
         "RequestEvidenceTest::testRequest#C218",
@@ -21447,6 +21608,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C218",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C219": {
@@ -21541,7 +21710,7 @@
       "eligibleFields": [],
       "revision": "e0cdcfed26a1e2a1d24b6ea08ff96237f0a192813f260a8f969e049654b14ef7",
       "limitation": "A certificate date lacks a precise issue instant. Require an explicit eligibility release. Never grant competence from a certificate alone.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C220",
       "tests": [
         "RequestEvidenceTest::testRequest#C220",
@@ -21593,6 +21762,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C220",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C221": {
@@ -23790,7 +23967,7 @@
       "eligibleFields": [],
       "revision": "e4830fd33062e0907277f3cfc6b01a210d6b86775b40d6cd13ce0d0b226b89d4",
       "limitation": "FL-202 selections have no release_ref or print licence. Pixel dimensions cannot establish print_size. No authorized quantity or unit.",
-      "next": "Private guest and CLI host only. Verify a supported owner UI, upgraded installations and reviewed package versions.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/authority-trials.json#C253",
       "tests": [
         "A locked selection approved as an extra still fails with print_licence_required.",
@@ -23833,6 +24010,14 @@
       "policies": [
         "private"
       ],
+      "candidate": {
+        "path": "Owner release then suite wizard",
+        "evidence": "docs/suites/release-37.json#C253",
+        "sourceVersion": "1.0.1",
+        "destinationVersion": "1.0.0",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C254": {
@@ -24265,7 +24450,7 @@
       "eligibleFields": [],
       "revision": "9ee01a5f41824e607267e9b89a442150cf6f76639857575afba46d50bb3b2cc6",
       "limitation": "FL-208 deliveries describe chapter files. There is no approved print edition, proof-run authorization, quantity or unit.",
-      "next": "Private guest and CLI host only. Verify a supported owner UI, upgraded installations and reviewed package versions.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/authority-trials.json#C260",
       "tests": [
         "Delivered chapter fails with edition_authority_required.",
@@ -24308,6 +24493,14 @@
       "policies": [
         "private"
       ],
+      "candidate": {
+        "path": "Owner release then suite wizard",
+        "evidence": "docs/suites/release-37.json#C260",
+        "sourceVersion": "1.0.1",
+        "destinationVersion": "1.0.0",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C261": {
@@ -25654,7 +25847,7 @@
       "eligibleFields": [],
       "revision": "9e8a4a0085392d7279af82e049ab4cd2752549fbd6009c48668d08c9f3333d05",
       "limitation": "A submission is not an award. Require verified award evidence and a contractual delivery date. Paired denial only.",
-      "next": "Private guest and CLI host only. Verify a supported owner UI, upgraded installations and reviewed package versions.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/authority-trials.json#C281",
       "tests": [
         "SupportTest::testC281SubmissionDoesNotEstablishAward"
@@ -25694,6 +25887,14 @@
       "policies": [
         "standard"
       ],
+      "candidate": {
+        "path": "Owner release then suite wizard",
+        "evidence": "docs/suites/release-37.json#C281",
+        "sourceVersion": "1.0.1",
+        "destinationVersion": "1.0.0",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C282": {
@@ -25720,7 +25921,7 @@
       "eligibleFields": [],
       "revision": "ce1680f806e63305f048f0cfb0fe375c96c255de6edca07c3100a8dcdc4313b0",
       "limitation": "A mentoring action is outside workforce scheduling scope. Keep induction tasks local pending separately reviewed permission. Paired denial only.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C282",
       "tests": [
         "SupportTest::testC282MentoringOutsideScheduleScope",
@@ -25770,6 +25971,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C282",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C283": {
@@ -25954,7 +26163,7 @@
       "eligibleFields": [],
       "revision": "a56e411afa89a662b6b75f9ce10d74dbc6a9df5101b0689c2584b82cabe42698",
       "limitation": "A uniform loan is neither availability nor eligibility. Reconcile unreturned quantities in FL-233. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C285",
       "tests": [
         "CustodyTest::testC285UniformsCannotUseSchedulePermission",
@@ -26008,6 +26217,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C285",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C286": {
@@ -30809,7 +31026,7 @@
       "eligibleFields": [],
       "revision": "576e2ed7d908950542211a84c33142aec0bd3485a0d212d713f44966897afbad",
       "limitation": "Use a separately approved published schedule from C283 and ask an authorised person to enter actual time. Only C286 may convey approved labour cost.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C356",
       "tests": [
         "UnmappedConnectionTest::testC356ElapsedLogsCannotIssuePayrollTime",
@@ -30860,6 +31077,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C356",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C357": {
@@ -31839,7 +32064,7 @@
       ],
       "revision": "5e129b908d6771985a07ddbcd35f04ca519a5d6f764eeb1ec3e40064913da539",
       "limitation": "Read the first 50 fitted components. A date cannot supply installed_at. Re-preview after machine edits.",
-      "next": "Qualify required versions against released packages before review.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/connections/reviews/mining.json",
       "tests": [
         "MiningWorkspaceTest::testRegisterReferencesAtReceivingInstallations"
@@ -31848,7 +32073,15 @@
       "mode": "Lookup",
       "policies": [
         "read-only"
-      ]
+      ],
+      "candidate": {
+        "path": "Existing suite wizard",
+        "evidence": "docs/suites/release-37.json#C371",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.3",
+        "ownerBrowser": false,
+        "deployed": false
+      }
     },
     "C372": {
       "status": "limitedReview",
@@ -32966,7 +33199,7 @@
       "eligibleFields": [],
       "revision": "b77c11f64f37d1c675c7a0f7867869edf365247232e90dacb6cc3d6fcd007e20",
       "limitation": "The workforce field list has no approved day or window. Require a dated time release and explicit job mapping.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C388",
       "tests": [
         "SessionEvidenceTest::testSession#C388",
@@ -33016,6 +33249,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C388",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C389": {
@@ -33040,7 +33281,7 @@
       "eligibleFields": [],
       "revision": "c0004926eacf7e483705e23bcec4ef392a43355f1760b9dfc854e8e9a39b745c",
       "limitation": "A workforce release needs an authorised day or window. Keep actual, billable and paid time separate.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C389",
       "tests": [
         "SessionEvidenceTest::testSession#C389",
@@ -33090,6 +33331,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C389",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C390": {
@@ -33947,7 +34196,7 @@
       "eligibleFields": [],
       "revision": "593be1f60e87cf849a827219eea9935df088a5866cbd64aa4fa92a2601d8a3ad",
       "limitation": "The workforce contract omits the approved work date. Require the latest signed revision and a mapped job.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C402",
       "tests": [
         "SessionEvidenceTest::testSession#C402",
@@ -33997,6 +34246,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C402",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C403": {
@@ -36122,7 +36379,7 @@
       "eligibleFields": [],
       "revision": "d0f7b8a776430e61e9e6c3f552aee2947fb60fbd586aa778166a54b02e6c8092",
       "limitation": "Issued accessory history is outside schedule permissions. Resolve remaining quantities in FL-215. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C434",
       "tests": [
         "CustodyTest::testC434AccessoriesCannotUseSchedulePermission",
@@ -36174,6 +36431,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C434",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C435": {
@@ -36544,7 +36809,7 @@
       "eligibleFields": [],
       "revision": "f11277122f365ec23832d91f5315801691ab9231ad66c2af50ec45e80e2eda22",
       "limitation": "Physical receipt lacks an approved line expense. Require a reconciled supplier invoice.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C440",
       "tests": [
         "FinanceEvidenceTest::testInstalledPair#C440",
@@ -36596,6 +36861,14 @@
       "policies": [
         "finance"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C440",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C441": {
@@ -36693,7 +36966,7 @@
       "eligibleFields": [],
       "revision": "9a15997e108055b429843c0fb8094281ead2b91ed1ab8ec13928b4ebcdbbcc4f",
       "limitation": "FL-232 requests.role_title is optional free text. Neither a canonical skill nor a published role-to-skill relationship is available. C442 contains only role_ref and skill_ref, which cannot satisfy workforce scheduling restrictions. Requires a verified published source and an approved change to the design or policy.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C442",
       "tests": [
         "The two installed packs deny a partially filled request with valid grants. No positive projection exists.",
@@ -36739,6 +37012,14 @@
         "workforce",
         "read-only"
       ],
+      "candidate": {
+        "path": "Scoped lookup",
+        "evidence": "docs/suites/release-37.json#C442",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C443": {
@@ -36840,7 +37121,7 @@
       "eligibleFields": [],
       "revision": "f5765ba934ebe6570b8720295ce558774636f0d19d0b09f1e396006ca13dedaa",
       "limitation": "A desk or asset confirmation lacks an unambiguous physical obligation and row version. Keep manual reconciliation in FL-235. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C444",
       "tests": [
         "CustodyTest::testC444OnboardingCannotUseSchedulePermission",
@@ -36890,6 +37171,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C444",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C445": {
@@ -37053,7 +37342,7 @@
       "eligibleFields": [],
       "revision": "7d0a1319cc372b057cee5405e6ff296efa16459015c6385be0d261bc41fa0038",
       "limitation": "Team minimums cannot prove role, site or uncovered count. Require a published gap after reconciling roster capacity.",
-      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "next": "Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.",
       "evidence": "docs/suites/handoffs.json#C447",
       "tests": [
         "RequestEvidenceTest::testRequest#C447",
@@ -37107,6 +37396,14 @@
         "private",
         "workforce"
       ],
+      "candidate": {
+        "path": "Owner release and independent review",
+        "evidence": "docs/suites/release-37.json#C447",
+        "sourceVersion": "1.0.2",
+        "destinationVersion": "1.0.2",
+        "ownerBrowser": true,
+        "deployed": false
+      },
       "installedDenialEvidence": "unavailable.json"
     },
     "C448": {
