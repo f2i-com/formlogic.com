@@ -1,5 +1,7 @@
 # One-click business suites
 
+**FormLogic.com build 2026-12-22.16** serves application commit 1526518d with the existing combined catalogue and SoftN v0.0.62. See the [site receipt](site-16.json). Discovery remains on. Customer installation, owner setup and delivery remain paused.
+
 Start with the [current operational status](OPERATIONAL-STATUS.md), [connection matrix](operational-matrix.json), [implementation log](IMPLEMENTATION-CHANGELOG.md) and [release prerequisites](PRODUCTION-READINESS.md). The following deployment notes describe an earlier build.
 
 **FormLogic.com build `2026-12-21.14`, 21 December 2026.** The [deployment receipt](site-14.json) covers the application at `c0d1c5de` with the verified release overlay, both additive migrations and the 37 published package upgrades. Suite discovery is on. Customer installation, owner setup and delivery remain paused. No existing customer project was replaced and the deployment issued no grants.

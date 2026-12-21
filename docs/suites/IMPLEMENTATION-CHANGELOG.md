@@ -1,5 +1,9 @@
 # Suite implementation changelog
 
+## Website update after qualification
+
+On 22 December 2026 the owner authorised a push to GitHub and a website update. [Build 2026-12-22.16](site-16.json) preserves the existing access settings, all 37 upgraded apps and SoftN 0.0.62. The qualification history below predates that update.
+
 ## 22 December 2026
 
 Local work since 4f6a40f8 on main. All data written during testing was synthetic. No live activation, production migration, publication or push. The [Google acceptance document](https://docs.google.com/document/d/1LUqg0ws4A1a8__ND-jM_Bedt_pNTcHZqcxUJKlplEmU/edit) and the individual industry cases are the release criteria.
