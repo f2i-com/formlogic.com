@@ -26,6 +26,16 @@ node ../../scripts/fetch-softn-release.mjs
 npm run build
 ```
 
+For incremental uploads from Windows to Linux, compare the exact asset paths as
+case-sensitive strings before comparing their contents. A previous build can have
+the same bytes under a different capitalisation. Both spellings must be served
+while the old and new entry points are in use. Before switching the entry point,
+check that every file under `dist/assets` exists at the exact path on the server.
+For example, run `python -B ../../scripts/check-site-assets.py dist/assets server-assets.txt`
+with a listing produced by `find public/assets -type f -printf '%P\n'` from the site
+root. Repeat the check through a browser after publication, including lazy-loaded
+pages such as `/suites`.
+
 The first command takes the latest Softn release's `softn-formlogic-runtime-<tag>.zip`,
 verifies it and installs the hosted runtime, the embedded editors and the native backend
 runtime (`SOFTN_RELEASE=<tag>` picks one release). Deploy the generated `hosted-runtime/`

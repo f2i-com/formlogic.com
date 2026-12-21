@@ -3,6 +3,10 @@
 # burn-down, raised deliberately, never by weakening this file.
 parameters:
     level: 3
+    # The private guest bundle is assembled from these two trusted sources.
+    scanFiles:
+        - ../../scripts/suites/handoffs/Rule.php
+        - ../../scripts/suites/handoffs/Guest.php
     paths:
         - src
         - public/index.php

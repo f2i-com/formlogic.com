@@ -13,7 +13,7 @@ The combined run passed 555 tests with 37,381 assertions across 380 routes. It r
 
 ## Progress since the published discovery build
 
-This round adds 203 limited reviews across 189 apps in all 25 industries. Those additions passed 315 tests with 22,516 assertions. There are 91 owner decisions and 112 reviews that require a different member. Altogether, 380 limited connections cover 244 apps. A further five designs require a private host and new guest versions. The [dependency report](remaining.md) separates those trials from the 20 designs with no working pair. The [UI report](ui.md) separates installed browser cases from controlled test responses. These checks never grant live access.
+This round adds 203 limited reviews across 189 apps in all 25 industries. Those additions passed 315 tests with 22,516 assertions. There are 91 owner decisions and 112 reviews that require a different member. Altogether, 380 limited connections cover 244 apps. The [dependency report](remaining.md) covers a further five private source releases and 20 [paired private builds](paired-handoffs.md). The [UI report](ui.md) separates installed browser cases from controlled test responses. These checks never grant live access.
 
 ## Business cases
 

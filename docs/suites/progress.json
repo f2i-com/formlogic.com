@@ -1,36 +1,7 @@
 {
   "schema": 2,
   "denialEvidence": "unavailable.json",
-  "pendingByMode": {
-    "Propose": [
-      "C026",
-      "C356",
-      "C447"
-    ],
-    "Finance": [
-      "C036",
-      "C127",
-      "C168",
-      "C440"
-    ],
-    "Restricted": [
-      "C088",
-      "C145",
-      "C165",
-      "C218",
-      "C220",
-      "C282",
-      "C285",
-      "C388",
-      "C389",
-      "C402",
-      "C434",
-      "C444"
-    ],
-    "Lookup": [
-      "C442"
-    ]
-  },
+  "pendingByMode": {},
   "trialEvidence": "inbox.json",
   "release": {
     "catalogue.v1.json": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8",
@@ -53,11 +24,11 @@
     "packages": 281,
     "designs": 481,
     "usages": 479,
-    "privateAuthority": 5,
+    "privateAuthority": 25,
     "fullyVerified": 0,
     "eligibleSubset": 45,
     "installedIneligible": 0,
-    "noInstalledPath": 20,
+    "noInstalledPath": 0,
     "proposalOnly": 29,
     "privateReviewTrial": 2,
     "publicVersionMatch": 33,
@@ -68,8 +39,11 @@
     "namedReviewer": 112,
     "ownerDecision": 247,
     "deniedOnReleasedPair": 25,
-    "installedSubsetOrTrial": 430,
-    "matchingSubsetOrTrial": 413
+    "installedSubsetOrTrial": 450,
+    "matchingSubsetOrTrial": 413,
+    "privateBuildOnly": 37,
+    "pairedGuestReviews": 19,
+    "pairedGuestLookups": 1
   },
   "guestEvidence": "guest.json",
   "browserEvidence": "public-browser.json",
@@ -85,14 +59,35 @@
       "clippingFlags": []
     }
   },
+  "pairedGuestEvidence": "handoffs.json",
   "scope": "No full contract asserted. Version matches do not measure grants, availability or delivery.",
   "routeLists": {
     "privateAuthority": [
+      "C026",
+      "C036",
       "C075",
+      "C088",
+      "C127",
+      "C145",
+      "C165",
+      "C168",
       "C176",
+      "C218",
+      "C220",
       "C253",
       "C260",
-      "C281"
+      "C281",
+      "C282",
+      "C285",
+      "C356",
+      "C388",
+      "C389",
+      "C402",
+      "C434",
+      "C440",
+      "C442",
+      "C444",
+      "C447"
     ],
     "fullyVerified": [],
     "eligibleSubset": [
@@ -143,28 +138,7 @@
       "C432"
     ],
     "installedIneligible": [],
-    "noInstalledPath": [
-      "C026",
-      "C036",
-      "C088",
-      "C127",
-      "C145",
-      "C165",
-      "C168",
-      "C218",
-      "C220",
-      "C282",
-      "C285",
-      "C356",
-      "C388",
-      "C389",
-      "C402",
-      "C434",
-      "C440",
-      "C442",
-      "C444",
-      "C447"
-    ],
+    "noInstalledPath": [],
     "proposalOnly": [
       "X003",
       "X004",
@@ -8615,16 +8589,16 @@
       ]
     },
     "C026": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S02-M03"
       ],
       "source": "FL-013",
       "destination": "FL-234",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -8636,12 +8610,51 @@
       "eligibleFields": [],
       "revision": "3829a0e2a992aa4711234c45247a691c7586e50bca0345dc17567403e03dd4c2",
       "limitation": "A locked board snapshot supplies neither approved minutes nor an approved job. Require signed work time.",
-      "next": "A locked board snapshot supplies neither approved minutes nor an approved job. Require signed work time. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/session.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C026",
       "tests": [
-        "SessionEvidenceTest::testSession#C026"
+        "SessionEvidenceTest::testSession#C026",
+        "SuiteHandoffTest::testInstalled#C026"
       ],
-      "check": "python -B scripts/connections/recheck.py C026",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "job_ref",
+          "work_date",
+          "duration_min"
+        ],
+        "scope": "Time",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-013",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "9651386f52140e5b2b97ee25cab815845a50b969878f7acba8a7531a2d1dfb7a",
+        "destination": "FL-234",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "job_ref",
+        "work_date",
+        "duration_min"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C026",
       "mode": "Propose",
       "policies": [
         "private",
@@ -9226,16 +9239,16 @@
       ]
     },
     "C036": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S02-M08"
       ],
       "source": "FL-019",
       "destination": "FL-250",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -9247,12 +9260,52 @@
       "eligibleFields": [],
       "revision": "c89399174c9f385755948b893119aea5f75668a34bf0d08c614b28335d39b868",
       "limitation": "Access delay is not working time. Require an approved duration from the timesheet authority.",
-      "next": "Access delay is not working time. Require an approved duration from the timesheet authority. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/finance.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C036",
       "tests": [
-        "FinanceEvidenceTest::testInstalledPair#C036"
+        "FinanceEvidenceTest::testInstalledPair#C036",
+        "SuiteHandoffTest::testInstalled#C036"
       ],
-      "check": "python -B scripts/connections/recheck.py C036",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "job_ref",
+          "visit_ref",
+          "duration_min"
+        ],
+        "scope": "Finance",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-019",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "6499bc2c9896ccd441054feb55c9cc2805ea3ebdb3492a6c5ae5c4558c59f1bf",
+        "destination": "FL-250",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "81471c001af7537e1cff705897ebdc94965b5901bbc7e1fe4f7edffa492a8a4b"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "job_ref",
+        "visit_ref",
+        "duration_min"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS",
+        "SUITES_FINANCE_REVIEW"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C036",
       "mode": "Finance",
       "policies": [
         "finance"
@@ -12732,16 +12785,16 @@
       ]
     },
     "C088": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S06-M02"
       ],
       "source": "FL-054",
       "destination": "FL-236",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -12755,12 +12808,51 @@
       "eligibleFields": [],
       "revision": "c73a8c8f1fa908ccd7a510897fd8281d000cc29edae83017a08503ccf3918e35",
       "limitation": "Key return time is not a schedule window. Reconcile receipts locally, retaining security details in FL-054. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
-      "next": "Key return time is not a schedule window. Reconcile receipts locally, retaining security details in FL-054. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/custody.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C088",
       "tests": [
-        "CustodyTest::testC088KeysCannotUseSchedulePermission"
+        "CustodyTest::testC088KeysCannotUseSchedulePermission",
+        "SuiteHandoffTest::testInstalled#C088"
       ],
-      "check": "python -B scripts/connections/recheck.py C088",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "key_ref",
+          "return_ref",
+          "returned_at"
+        ],
+        "scope": "Custody",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-054",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "47acf3365d9200a810d92b515c0a13f83ca0edba4be5ec3a3c9e49b1b530217b",
+        "destination": "FL-236",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "key_ref",
+        "return_ref",
+        "returned_at"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C088",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -15373,16 +15465,16 @@
       ]
     },
     "C127": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S09-M05"
       ],
       "source": "FL-085",
       "destination": "FL-242",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -15394,12 +15486,54 @@
       "eligibleFields": [],
       "revision": "f6727d7c35d6f2e7731216b93484a780a33dfa2ea4fbe814cce161d5c6d22019",
       "limitation": "Build approval does not attest one option version. Require an immutable approved option list.",
-      "next": "Build approval does not attest one option version. Require an immutable approved option list. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/finance.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C127",
       "tests": [
-        "FinanceEvidenceTest::testQuoteReference#C127"
+        "FinanceEvidenceTest::testQuoteReference#C127",
+        "SuiteHandoffTest::testInstalled#C127"
       ],
-      "check": "python -B scripts/connections/recheck.py C127",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "build_ref",
+          "option_ref",
+          "amount_minor",
+          "currency"
+        ],
+        "scope": "Finance",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-085",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "c446324f7f00dca861f900e407a6fc8358f958474137a35efeff4f83edf0f61b",
+        "destination": "FL-242",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "5c343e4eebedde77f880e77dac718e34149ebf8a5fa801d67ad377154824c28e"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "build_ref",
+        "option_ref",
+        "amount_minor",
+        "currency"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS",
+        "SUITES_FINANCE_REVIEW"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C127",
       "mode": "Finance",
       "policies": [
         "finance"
@@ -16550,16 +16684,16 @@
       ]
     },
     "C145": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S11-M02"
       ],
       "source": "FL-103",
       "destination": "FL-136",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -16571,12 +16705,53 @@
       "eligibleFields": [],
       "revision": "be465f0ea13a693dbed1f17852fba5b906cc8f6e5a626ae8fbcff360ba0330e0",
       "limitation": "Grazing herd movement is aggregated. Require an individual horse transfer and verified origin and destination.",
-      "next": "Grazing herd movement is aggregated. Require an individual horse transfer and verified origin and destination. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/request.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C145",
       "tests": [
-        "RequestEvidenceTest::testRequest#C145"
+        "RequestEvidenceTest::testRequest#C145",
+        "SuiteHandoffTest::testInstalled#C145"
       ],
-      "check": "python -B scripts/connections/recheck.py C145",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "animal_ref",
+          "origin_ref",
+          "destination_ref",
+          "move_date"
+        ],
+        "scope": "Transfers",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-103",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "b17599ffe9b088706e7d14ac21209085cd4b635a7cd6bbbbd290fa713a0a83ca",
+        "destination": "FL-136",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "a3004aa271416bd8a1dee2632a26d3c1cf664527095695ddb072bcac38151ea1"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "animal_ref",
+        "origin_ref",
+        "destination_ref",
+        "move_date"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C145",
       "mode": "Restricted",
       "policies": [
         "private"
@@ -17613,16 +17788,16 @@
       ]
     },
     "C165": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S12-M02"
       ],
       "source": "FL-114",
       "destination": "FL-125",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -17634,12 +17809,53 @@
       "eligibleFields": [],
       "revision": "9ae47940ada9a2d815a434be3f83fc3a146f8774d761d64a95c3d57773e15b9e",
       "limitation": "A dispatch date cannot prove an individual sample seal. Require container-level seal event and sample manifest.",
-      "next": "A dispatch date cannot prove an individual sample seal. Require container-level seal event and sample manifest. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/request.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C165",
       "tests": [
-        "RequestEvidenceTest::testRequest#C165"
+        "RequestEvidenceTest::testRequest#C165",
+        "SuiteHandoffTest::testInstalled#C165"
       ],
-      "check": "python -B scripts/connections/recheck.py C165",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "dispatch_ref",
+          "sample_ref",
+          "container_ref",
+          "sealed_at"
+        ],
+        "scope": "Transfers",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-114",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "66c587f00c94bb1acd249a4038301fae9290ed6815cc111e0091da8e41447798",
+        "destination": "FL-125",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "4e38dbb6657aa8d68b9560fc6348ed8a5840332b25c499107bcba239c84fb628"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "dispatch_ref",
+        "sample_ref",
+        "container_ref",
+        "sealed_at"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C165",
       "mode": "Restricted",
       "policies": [
         "private"
@@ -17791,16 +18007,16 @@
       ]
     },
     "C168": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S12-M05"
       ],
       "source": "FL-117",
       "destination": "FL-119",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -17815,12 +18031,54 @@
       "eligibleFields": [],
       "revision": "0e58b83917466ed7131f11c409a28cca248e8afdc446e03509413c774b26d7d7",
       "limitation": "Requires a versioned event-level finance decision, contract and rule to allocate payable non-overlapping minutes, plus decision timestamp. Paired-pack denial only.",
-      "next": "Requires a versioned event-level finance decision, contract and rule to allocate payable non-overlapping minutes, plus decision timestamp. Paired-pack denial only. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/specialist.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C168",
       "tests": [
-        "MiningSupplyTest::testC168NoEventPaymentFromShiftReview"
+        "MiningSupplyTest::testC168NoEventPaymentFromShiftReview",
+        "SuiteHandoffTest::testInstalled#C168"
       ],
-      "check": "python -B scripts/connections/recheck.py C168",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "event_ref",
+          "contract_ref",
+          "duration_min",
+          "approved_at"
+        ],
+        "scope": "Finance",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-117",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "d81d9daf4fd0755d38c5fca7530bc8cf739b38b2572e4258feffae0b8b1ec6a6",
+        "destination": "FL-119",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "92df6e7fe5dee3827ed04e0a7c7e614d7ab441a13ba774dd7f0aab6a8aec90b6"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "event_ref",
+        "contract_ref",
+        "duration_min",
+        "approved_at"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS",
+        "SUITES_FINANCE_REVIEW"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C168",
       "mode": "Finance",
       "policies": [
         "finance",
@@ -21116,16 +21374,16 @@
       ]
     },
     "C218": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S17"
       ],
       "source": "FL-167",
       "destination": "FL-164",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -21137,12 +21395,53 @@
       "eligibleFields": [],
       "revision": "c33ec2d15f938c34ccf824bdfc634de293fdef7199fe6448ec5502f72d2a7116",
       "limitation": "Decision references alone cannot satisfy workforce scope. Obtain explicitly published eligibility with a limited period.",
-      "next": "Decision references alone cannot satisfy workforce scope. Obtain explicitly published eligibility with a limited period. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/request.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C218",
       "tests": [
-        "RequestEvidenceTest::testRequest#C218"
+        "RequestEvidenceTest::testRequest#C218",
+        "SuiteHandoffTest::testInstalled#C218"
       ],
-      "check": "python -B scripts/connections/recheck.py C218",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "apprentice_ref",
+          "category_ref",
+          "decision_ref",
+          "verified_at"
+        ],
+        "scope": "Learning",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-167",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9",
+        "destination": "FL-164",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "apprentice_ref",
+        "category_ref",
+        "decision_ref",
+        "verified_at"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C218",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -21221,16 +21520,16 @@
       ]
     },
     "C220": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S17"
       ],
       "source": "FL-169",
       "destination": "FL-164",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -21242,12 +21541,53 @@
       "eligibleFields": [],
       "revision": "e0cdcfed26a1e2a1d24b6ea08ff96237f0a192813f260a8f969e049654b14ef7",
       "limitation": "A certificate date lacks a precise issue instant. Require an explicit eligibility release. Never grant competence from a certificate alone.",
-      "next": "A certificate date lacks a precise issue instant. Require an explicit eligibility release. Never grant competence from a certificate alone. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/request.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C220",
       "tests": [
-        "RequestEvidenceTest::testRequest#C220"
+        "RequestEvidenceTest::testRequest#C220",
+        "SuiteHandoffTest::testInstalled#C220"
       ],
-      "check": "python -B scripts/connections/recheck.py C220",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "worker_ref",
+          "skill_ref",
+          "certificate_ref",
+          "issued_at"
+        ],
+        "scope": "Learning",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-169",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "123f6a04d21ac281602a67811ebbf4c553ceea372cc75560da57630cdff5282f",
+        "destination": "FL-164",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "worker_ref",
+        "skill_ref",
+        "certificate_ref",
+        "issued_at"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C220",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -25357,16 +25697,16 @@
       "installedDenialEvidence": "unavailable.json"
     },
     "C282": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S23-M08"
       ],
       "source": "FL-230",
       "destination": "FL-235",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -25380,12 +25720,51 @@
       "eligibleFields": [],
       "revision": "ce1680f806e63305f048f0cfb0fe375c96c255de6edca07c3100a8dcdc4313b0",
       "limitation": "A mentoring action is outside workforce scheduling scope. Keep induction tasks local pending separately reviewed permission. Paired denial only.",
-      "next": "A mentoring action is outside workforce scheduling scope. Keep induction tasks local pending separately reviewed permission. Paired denial only. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/support.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C282",
       "tests": [
-        "SupportTest::testC282MentoringOutsideScheduleScope"
+        "SupportTest::testC282MentoringOutsideScheduleScope",
+        "SuiteHandoffTest::testInstalled#C282"
       ],
-      "check": "python -B scripts/connections/recheck.py C282",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "starter_ref",
+          "action_ref",
+          "due_date"
+        ],
+        "scope": "Staffing",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-230",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "41bcca9fbe1816b168c54a0ba365a1016ec859845ae84d8153d03c830146f394",
+        "destination": "FL-235",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "de9aedfaf4c5c5940cc50c49e90c051ba36138a94d47491bfeeeef557aa327ee"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "starter_ref",
+        "action_ref",
+        "due_date"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C282",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -25550,16 +25929,16 @@
       ]
     },
     "C285": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S24-M01"
       ],
       "source": "FL-233",
       "destination": "FL-236",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -25575,12 +25954,55 @@
       "eligibleFields": [],
       "revision": "a56e411afa89a662b6b75f9ce10d74dbc6a9df5101b0689c2584b82cabe42698",
       "limitation": "A uniform loan is neither availability nor eligibility. Reconcile unreturned quantities in FL-233. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
-      "next": "A uniform loan is neither availability nor eligibility. Reconcile unreturned quantities in FL-233. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/custody.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C285",
       "tests": [
-        "CustodyTest::testC285UniformsCannotUseSchedulePermission"
+        "CustodyTest::testC285UniformsCannotUseSchedulePermission",
+        "SuiteHandoffTest::testInstalled#C285"
       ],
-      "check": "python -B scripts/connections/recheck.py C285",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "worker_ref",
+          "issue_ref",
+          "item_ref",
+          "quantity",
+          "unit"
+        ],
+        "scope": "Custody",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-233",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "4184351d69b095b7ed3ac9b0941095290b6927f8051d553c9ec7165f14c3822b",
+        "destination": "FL-236",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "worker_ref",
+        "issue_ref",
+        "item_ref",
+        "quantity",
+        "unit"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C285",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -30364,16 +30786,16 @@
       ]
     },
     "C356": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S10-M07"
       ],
       "source": "FL-091",
       "destination": "FL-234",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -30387,13 +30809,52 @@
       "eligibleFields": [],
       "revision": "576e2ed7d908950542211a84c33142aec0bd3485a0d212d713f44966897afbad",
       "limitation": "Use a separately approved published schedule from C283 and ask an authorised person to enter actual time. Only C286 may convey approved labour cost.",
-      "next": "Use a separately approved published schedule from C283 and ask an authorised person to enter actual time. Only C286 may convey approved labour cost. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/factory.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C356",
       "tests": [
         "UnmappedConnectionTest::testC356ElapsedLogsCannotIssuePayrollTime",
-        "Installed denial only. No grant."
+        "Installed denial only. No grant.",
+        "SuiteHandoffTest::testInstalled#C356"
       ],
-      "check": "python -B scripts/connections/recheck.py C356",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "job_ref",
+          "operation_ref",
+          "duration_min"
+        ],
+        "scope": "Time",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-091",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "42ec2ea38f824089075f82ee8af09164330d6bfc4b149df6784220c3d9df6eaa",
+        "destination": "FL-234",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "job_ref",
+        "operation_ref",
+        "duration_min"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C356",
       "mode": "Propose",
       "policies": [
         "private",
@@ -32484,16 +32945,16 @@
       ]
     },
     "C388": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S15-M03"
       ],
       "source": "FL-145",
       "destination": "FL-234",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -32505,12 +32966,51 @@
       "eligibleFields": [],
       "revision": "b77c11f64f37d1c675c7a0f7867869edf365247232e90dacb6cc3d6fcd007e20",
       "limitation": "The workforce field list has no approved day or window. Require a dated time release and explicit job mapping.",
-      "next": "The workforce field list has no approved day or window. Require a dated time release and explicit job mapping. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/session.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C388",
       "tests": [
-        "SessionEvidenceTest::testSession#C388"
+        "SessionEvidenceTest::testSession#C388",
+        "SuiteHandoffTest::testInstalled#C388"
       ],
-      "check": "python -B scripts/connections/recheck.py C388",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "worker_ref",
+          "job_ref",
+          "duration_min"
+        ],
+        "scope": "Time",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-145",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "0cf9cb6a243d6ba41ca9b422090df0ab3530f27393cac345d38a73219305cf8b",
+        "destination": "FL-234",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "worker_ref",
+        "job_ref",
+        "duration_min"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C388",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -32519,16 +33019,16 @@
       "installedDenialEvidence": "unavailable.json"
     },
     "C389": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S15-M04"
       ],
       "source": "FL-146",
       "destination": "FL-234",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -32540,12 +33040,51 @@
       "eligibleFields": [],
       "revision": "c0004926eacf7e483705e23bcec4ef392a43355f1760b9dfc854e8e9a39b745c",
       "limitation": "A workforce release needs an authorised day or window. Keep actual, billable and paid time separate.",
-      "next": "A workforce release needs an authorised day or window. Keep actual, billable and paid time separate. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/session.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C389",
       "tests": [
-        "SessionEvidenceTest::testSession#C389"
+        "SessionEvidenceTest::testSession#C389",
+        "SuiteHandoffTest::testInstalled#C389"
       ],
-      "check": "python -B scripts/connections/recheck.py C389",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "worker_ref",
+          "job_ref",
+          "duration_min"
+        ],
+        "scope": "Time",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-146",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "162e24a98f0a18ccb15596cbd8e88a05914295d6f0da69b8707ddbfa1b7f09d3",
+        "destination": "FL-234",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "worker_ref",
+        "job_ref",
+        "duration_min"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C389",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -33387,16 +33926,16 @@
       ]
     },
     "C402": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S17"
       ],
       "source": "FL-167",
       "destination": "FL-234",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -33408,12 +33947,51 @@
       "eligibleFields": [],
       "revision": "593be1f60e87cf849a827219eea9935df088a5866cbd64aa4fa92a2601d8a3ad",
       "limitation": "The workforce contract omits the approved work date. Require the latest signed revision and a mapped job.",
-      "next": "The workforce contract omits the approved work date. Require the latest signed revision and a mapped job. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/session.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C402",
       "tests": [
-        "SessionEvidenceTest::testSession#C402"
+        "SessionEvidenceTest::testSession#C402",
+        "SuiteHandoffTest::testInstalled#C402"
       ],
-      "check": "python -B scripts/connections/recheck.py C402",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "worker_ref",
+          "job_ref",
+          "duration_min"
+        ],
+        "scope": "Time",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-167",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9",
+        "destination": "FL-234",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "worker_ref",
+        "job_ref",
+        "duration_min"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C402",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -35520,16 +36098,16 @@
       ]
     },
     "C434": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S24-M02"
       ],
       "source": "FL-215",
       "destination": "FL-236",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -35544,12 +36122,53 @@
       "eligibleFields": [],
       "revision": "d0f7b8a776430e61e9e6c3f552aee2947fb60fbd586aa778166a54b02e6c8092",
       "limitation": "Issued accessory history is outside schedule permissions. Resolve remaining quantities in FL-215. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
-      "next": "Issued accessory history is outside schedule permissions. Resolve remaining quantities in FL-215. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/custody.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C434",
       "tests": [
-        "CustodyTest::testC434AccessoriesCannotUseSchedulePermission"
+        "CustodyTest::testC434AccessoriesCannotUseSchedulePermission",
+        "SuiteHandoffTest::testInstalled#C434"
       ],
-      "check": "python -B scripts/connections/recheck.py C434",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "worker_ref",
+          "accessory_ref",
+          "quantity",
+          "unit"
+        ],
+        "scope": "Custody",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-215",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "58ecb42c8cb196c2a375f5b957bc557f175ebb2f587768e086ba667f9be510bd",
+        "destination": "FL-236",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "worker_ref",
+        "accessory_ref",
+        "quantity",
+        "unit"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C434",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -35904,16 +36523,16 @@
       ]
     },
     "C440": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S23-M07"
       ],
       "source": "FL-228",
       "destination": "FL-250",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -35925,12 +36544,54 @@
       "eligibleFields": [],
       "revision": "f11277122f365ec23832d91f5315801691ab9231ad66c2af50ec45e80e2eda22",
       "limitation": "Physical receipt lacks an approved line expense. Require a reconciled supplier invoice.",
-      "next": "Physical receipt lacks an approved line expense. Require a reconciled supplier invoice. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/finance.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C440",
       "tests": [
-        "FinanceEvidenceTest::testInstalledPair#C440"
+        "FinanceEvidenceTest::testInstalledPair#C440",
+        "SuiteHandoffTest::testInstalled#C440"
       ],
-      "check": "python -B scripts/connections/recheck.py C440",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "job_ref",
+          "receipt_ref",
+          "amount_minor",
+          "currency"
+        ],
+        "scope": "Finance",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-228",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "92272553898695de5aaa49e3e278d00605f59a3bfd3d276f97494a5ecb6d8b89",
+        "destination": "FL-250",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "81471c001af7537e1cff705897ebdc94965b5901bbc7e1fe4f7edffa492a8a4b"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "job_ref",
+        "receipt_ref",
+        "amount_minor",
+        "currency"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS",
+        "SUITES_FINANCE_REVIEW"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C440",
       "mode": "Finance",
       "policies": [
         "finance"
@@ -36010,16 +36671,16 @@
       ]
     },
     "C442": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S24"
       ],
       "source": "FL-232",
       "destination": "FL-164",
-      "installedPath": null,
+      "installedPath": "private lookup",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -36032,13 +36693,46 @@
       "eligibleFields": [],
       "revision": "9a15997e108055b429843c0fb8094281ead2b91ed1ab8ec13928b4ebcdbbcc4f",
       "limitation": "FL-232 requests.role_title is optional free text. Neither a canonical skill nor a published role-to-skill relationship is available. C442 contains only role_ref and skill_ref, which cannot satisfy workforce scheduling restrictions. Requires a verified published source and an approved change to the design or policy.",
-      "next": "FL-232 requests.role_title is optional free text. Neither a canonical skill nor a published role-to-skill relationship is available. C442 contains only role_ref and skill_ref, which cannot satisfy workforce scheduling restrictions. Requires a verified published source and an approved change to the design or policy. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/lookups.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C442",
       "tests": [
         "The two installed packs deny a partially filled request with valid grants. No positive projection exists.",
-        "testRecipientLookup checks real installed pair, grants, isolation, recipient scope and an unchanged receiver database."
+        "testRecipientLookup checks real installed pair, grants, isolation, recipient scope and an unchanged receiver database.",
+        "SuiteHandoffTest::testInstalled#C442"
       ],
-      "check": "python -B scripts/connections/recheck.py C442",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "role_ref",
+          "skill_ref"
+        ],
+        "scope": "Staffing",
+        "decisions": [
+          "lookup"
+        ],
+        "source": "FL-232",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "74f220186f7105e1097effbd1c7859cf3ff1f974bf2e0fc0791c052d359acf65",
+        "destination": "FL-164",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "role_ref",
+        "skill_ref"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "read-only",
+      "installedBrowserEvidence": "paired-browser.json#C442",
       "mode": "Lookup",
       "policies": [
         "private",
@@ -36123,16 +36817,16 @@
       ]
     },
     "C444": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S24-M02"
       ],
       "source": "FL-235",
       "destination": "FL-236",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -36146,12 +36840,51 @@
       "eligibleFields": [],
       "revision": "f5765ba934ebe6570b8720295ce558774636f0d19d0b09f1e396006ca13dedaa",
       "limitation": "A desk or asset confirmation lacks an unambiguous physical obligation and row version. Keep manual reconciliation in FL-235. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only.",
-      "next": "A desk or asset confirmation lacks an unambiguous physical obligation and row version. Keep manual reconciliation in FL-235. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/custody.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C444",
       "tests": [
-        "CustodyTest::testC444OnboardingCannotUseSchedulePermission"
+        "CustodyTest::testC444OnboardingCannotUseSchedulePermission",
+        "SuiteHandoffTest::testInstalled#C444"
       ],
-      "check": "python -B scripts/connections/recheck.py C444",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "worker_ref",
+          "asset_ref",
+          "confirmed_at"
+        ],
+        "scope": "Custody",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-235",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "de9aedfaf4c5c5940cc50c49e90c051ba36138a94d47491bfeeeef557aa327ee",
+        "destination": "FL-236",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "worker_ref",
+        "asset_ref",
+        "confirmed_at"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C444",
       "mode": "Restricted",
       "policies": [
         "private",
@@ -36299,16 +37032,16 @@
       ]
     },
     "C447": {
-      "status": "noInstalledPath",
+      "status": "privateAuthority",
       "starts": [
         "S24"
       ],
       "source": "FL-240",
       "destination": "FL-232",
-      "installedPath": null,
+      "installedPath": "private guest review",
       "evidenceVersions": {
-        "source": "1.0.0",
-        "destination": "1.0.0"
+        "source": "1.0.2",
+        "destination": "1.0.2"
       },
       "publicVersions": {
         "source": "1.0.0",
@@ -36320,12 +37053,55 @@
       "eligibleFields": [],
       "revision": "7d0a1319cc372b057cee5405e6ff296efa16459015c6385be0d261bc41fa0038",
       "limitation": "Team minimums cannot prove role, site or uncovered count. Require a published gap after reconciling roster capacity.",
-      "next": "Team minimums cannot prove role, site or uncovered count. Require a published gap after reconciling roster capacity. Recheck the installed pair before adding an owner workflow.",
-      "evidence": "docs/connections/reviews/request.json",
+      "next": "Private paired builds only. Qualify the host permission and user interface, external evidence, populated upgrades and release pins before adoption.",
+      "evidence": "docs/suites/handoffs.json#C447",
       "tests": [
-        "RequestEvidenceTest::testRequest#C447"
+        "RequestEvidenceTest::testRequest#C447",
+        "SuiteHandoffTest::testInstalled#C447"
       ],
-      "check": "python -B scripts/connections/recheck.py C447",
+      "check": "python -B scripts/suites/handoffs/matrix.py --check",
+      "privateTrial": {
+        "fields": [
+          "role_ref",
+          "site_ref",
+          "start_at",
+          "end_at",
+          "shortage_count"
+        ],
+        "scope": "Staffing",
+        "decisions": [
+          "reviewed",
+          "rejected"
+        ],
+        "source": "FL-240",
+        "sourceVersion": "1.0.2",
+        "sourceArchive": "e3609a68ce9c40c48ca52768e2d7c2366c46fba378d68ccb834b327b05c944ed",
+        "destination": "FL-232",
+        "destinationVersion": "1.0.2",
+        "destinationArchive": "74f220186f7105e1097effbd1c7859cf3ff1f974bf2e0fc0791c052d359acf65"
+      },
+      "testGroup": "privateHandoff",
+      "trialFields": [
+        "role_ref",
+        "site_ref",
+        "start_at",
+        "end_at",
+        "shortage_count"
+      ],
+      "fieldsOutsideTrial": [],
+      "requiredGates": [
+        "SUITES_HANDOFF_REVIEW",
+        "SUITES_DELIVERY",
+        "SUITES_EXTRA_LOOKUPS",
+        "SUITES_PRIVATE_LOOKUPS",
+        "WORKSPACE_READ",
+        "SUITES_REVIEW_INBOX",
+        "WORKSPACE_WRITE",
+        "WORKSPACE_EVENTS"
+      ],
+      "requiresPrivateBuild": true,
+      "decision": "independent",
+      "installedBrowserEvidence": "paired-browser.json#C447",
       "mode": "Propose",
       "policies": [
         "private",

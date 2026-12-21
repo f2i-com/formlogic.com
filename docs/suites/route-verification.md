@@ -21,7 +21,7 @@ Checked on 21 December 2026 with isolated databases, private build directories a
 | 25 | Additional instructions and privately released group totals | [Owner instructions](finance-and-instructions.md) |
 | 112 | Independently decided proposals | [64 finance, 20 roster, eight media, six sourcing and 14 other releases](independent-reviews.md) |
 | 5 | Private source app migrations with a CLI host | [Local authority trials](authority-trials.md). The released apps still deny these paths. |
-| 20 | No eligible pair on any tested version | [Remaining dependencies by ID](remaining.md) |
+| 20 | Separate permissions on 27 private guest versions | [19 independently decided handoffs and a read-only role requirement](paired-handoffs.md). Released versions stay blocked. |
 | 31 | Original X source and receiver schema checks plus synthetic typed policy and journal tests | No released X recipe |
 | 2 | X001 in an isolated CLI workflow and X002 in a separate kitchen build | [Private trials](candidates.md) with individual owner review |
 

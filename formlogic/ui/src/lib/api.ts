@@ -140,6 +140,7 @@ import type {
   VaultWire,
 } from '../types/e2ee';
 
+import type { HandoffRequest, HandoffReceipt } from './suiteHandoffs';
 import type { DecisionResult, PlanInput, SuiteContext, SuiteDecision, SuiteDetail, SuiteDirectory, SuiteHome, SuiteJob, SuitePlan } from './suites';
 
 interface ApiResponse<T> {
@@ -5349,6 +5350,12 @@ class ApiClient {
 
   suiteHome(id: string) {
     return this.request<SuiteHome>('/suite-installations/' + seg(id));
+  }
+
+  suiteHandoff(input: HandoffRequest) {
+    return this.request<HandoffReceipt>('/suite-handoffs', {
+      method: 'POST', body: JSON.stringify(input), cache: 'no-store', referrerPolicy: 'no-referrer',
+    });
   }
 
   suiteReview(id: string, decisions: SuiteDecision[]) {

@@ -174,7 +174,8 @@ final class Pass7SecurityRegressionTest extends TestCase
             $svc->updateAppUser('au-target', ['roleId' => 'role-reviewer'], 'mgr-1', 'app-1');
             $this->fail('Expected delegated manager to be blocked from assigning view_all_responses role');
         } catch (\RuntimeException $e) {
-            $this->assertStringContainsString('record permissions you do not hold', $e->getMessage());
+            $this->assertSame('Only the app owner can assign roles with app-level permissions', $e->getMessage());
+            $this->assertSame('role-clerk', $pdo->query("SELECT role_id FROM app_users WHERE id='au-target'")->fetchColumn());
         }
 
         // 2. Delegated MANAGE_USERS holder CAN assign basic Clerk role (submit_responses + view_own_responses).
@@ -187,9 +188,12 @@ final class Pass7SecurityRegressionTest extends TestCase
             try {
                 $svc->updateAppUser('au-target', ['roleId' => $forbiddenRole], 'mgr-a', 'app-1');
             } catch (\RuntimeException $e) {
-                $refused = str_contains($e->getMessage(), 'record permissions you do not hold');
+                $refused = $e->getMessage() === ($forbiddenRole === 'role-reviewer'
+                    ? 'Only the app owner can assign roles with app-level permissions'
+                    : 'You cannot assign a role with record permissions you do not hold');
             }
             $this->assertTrue($refused, "Expected {$forbiddenRole} to be rejected for form-a manager");
+            $this->assertSame('role-reviewer-a', $pdo->query("SELECT role_id FROM app_users WHERE id='au-target'")->fetchColumn());
         }
 
         // 4. App owner CAN assign any non-Owner role, including app-wide Reviewer.

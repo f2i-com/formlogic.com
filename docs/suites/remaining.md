@@ -6,54 +6,32 @@ Run `python -B scripts/suites/progress.py --check --resume C442` with any ID bel
 
 ## Private guest builds only
 
-These additional pairs passed both decisions in an isolated CLI host with a versioned SoftN migration. They still fail closed in the stock catalogue. [Build and test instructions](authority-trials.md).
+Five source upgrades use [private owner releases](authority-trials.md). The other 20 use [paired SoftN upgrades](paired-handoffs.md) with separate review permissions or a read-only lookup. These workflows still fail closed in the stock catalogue.
 
-| ID | Candidate → stock app | Missing from the released build |
-|---|---|---|
-| C075 | FL-045 → FL-098 | Neither the source reservation nor the warehouse order records a route. Van identity and service zone cannot establish route_ref. Require an approved route source and pane unit before any proposal. |
-| C176 | FL-125 → FL-129 | Receipt code lists and dates cannot prove a plot-level receipt instant. Require a scoped sample receipt without lab results. |
-| C253 | FL-202 → FL-201 | FL-202 selections have no release_ref or print licence. Pixel dimensions cannot establish print_size. No authorized quantity or unit. |
-| C260 | FL-208 → FL-201 | FL-208 deliveries describe chapter files. There is no approved print edition, proof-run authorization, quantity or unit. |
-| C281 | FL-229 → FL-224 | A submission is not an award. Require verified award evidence and a contractual delivery date. Paired denial only. |
-
-## No installed workflow in any tested build
-
-## Finance (4)
-
-| ID | Source → destination | Required controls | Evidence or dependency |
+| ID | Source → destination | Private versions | Missing from the released build |
 |---|---|---|---|
-| [C036](../connections/reviews/finance.json) | FL-019 → FL-250 | finance | Access delay is not working time. Require an approved duration from the timesheet authority. |
-| [C127](../connections/reviews/finance.json) | FL-085 → FL-242 | finance | Build approval does not attest one option version. Require an immutable approved option list. |
-| [C168](../connections/reviews/specialist.json) | FL-117 → FL-119 | finance, ledger | Requires a versioned event-level finance decision, contract and rule to allocate payable non-overlapping minutes, plus decision timestamp. Paired-pack denial only. |
-| [C440](../connections/reviews/finance.json) | FL-228 → FL-250 | finance | Physical receipt lacks an approved line expense. Require a reconciled supplier invoice. |
-
-## Lookup (1)
-
-| ID | Source → destination | Required controls | Evidence or dependency |
-|---|---|---|---|
-| [C442](../connections/reviews/lookups.json) | FL-232 → FL-164 | private, workforce, read-only | FL-232 requests.role_title is optional free text. Neither a canonical skill nor a published role-to-skill relationship is available. C442 contains only role_ref and skill_ref, which cannot satisfy workforce scheduling restrictions. Requires a verified published source and an approved change to the design or policy. |
-
-## Propose (3)
-
-| ID | Source → destination | Required controls | Evidence or dependency |
-|---|---|---|---|
-| [C026](../connections/reviews/session.json) | FL-013 → FL-234 | private, workforce | A locked board snapshot supplies neither approved minutes nor an approved job. Require signed work time. |
-| [C356](../connections/reviews/factory.json) | FL-091 → FL-234 | private, workforce | Use a separately approved published schedule from C283 and ask an authorised person to enter actual time. Only C286 may convey approved labour cost. |
-| [C447](../connections/reviews/request.json) | FL-240 → FL-232 | private, workforce | Team minimums cannot prove role, site or uncovered count. Require a published gap after reconciling roster capacity. |
-
-## Restricted (12)
-
-| ID | Source → destination | Required controls | Evidence or dependency |
-|---|---|---|---|
-| [C088](../connections/reviews/custody.json) | FL-054 → FL-236 | private, workforce | Key return time is not a schedule window. Reconcile receipts locally, retaining security details in FL-054. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. |
-| [C145](../connections/reviews/request.json) | FL-103 → FL-136 | private | Grazing herd movement is aggregated. Require an individual horse transfer and verified origin and destination. |
-| [C165](../connections/reviews/request.json) | FL-114 → FL-125 | private | A dispatch date cannot prove an individual sample seal. Require container-level seal event and sample manifest. |
-| [C218](../connections/reviews/request.json) | FL-167 → FL-164 | private, workforce | Decision references alone cannot satisfy workforce scope. Obtain explicitly published eligibility with a limited period. |
-| [C220](../connections/reviews/request.json) | FL-169 → FL-164 | private, workforce | A certificate date lacks a precise issue instant. Require an explicit eligibility release. Never grant competence from a certificate alone. |
-| [C282](../connections/reviews/support.json) | FL-230 → FL-235 | private, workforce | A mentoring action is outside workforce scheduling scope. Keep induction tasks local pending separately reviewed permission. Paired denial only. |
-| [C285](../connections/reviews/custody.json) | FL-233 → FL-236 | private, workforce | A uniform loan is neither availability nor eligibility. Reconcile unreturned quantities in FL-233. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. |
-| [C388](../connections/reviews/session.json) | FL-145 → FL-234 | private, workforce | The workforce field list has no approved day or window. Require a dated time release and explicit job mapping. |
-| [C389](../connections/reviews/session.json) | FL-146 → FL-234 | private, workforce | A workforce release needs an authorised day or window. Keep actual, billable and paid time separate. |
-| [C402](../connections/reviews/session.json) | FL-167 → FL-234 | private, workforce | The workforce contract omits the approved work date. Require the latest signed revision and a mapped job. |
-| [C434](../connections/reviews/custody.json) | FL-215 → FL-236 | private, workforce | Issued accessory history is outside schedule permissions. Resolve remaining quantities in FL-215. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. |
-| [C444](../connections/reviews/custody.json) | FL-235 → FL-236 | private, workforce | A desk or asset confirmation lacks an unambiguous physical obligation and row version. Keep manual reconciliation in FL-235. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. |
+| C026 | FL-013 → FL-234 | 1.0.2 → 1.0.2 | A locked board snapshot supplies neither approved minutes nor an approved job. Require signed work time. |
+| C036 | FL-019 → FL-250 | 1.0.2 → 1.0.2 | Access delay is not working time. Require an approved duration from the timesheet authority. |
+| C075 | FL-045 → FL-098 | 1.0.1 → 1.0.0 | Neither the source reservation nor the warehouse order records a route. Van identity and service zone cannot establish route_ref. Require an approved route source and pane unit before any proposal. |
+| C088 | FL-054 → FL-236 | 1.0.2 → 1.0.2 | Key return time is not a schedule window. Reconcile receipts locally, retaining security details in FL-054. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. |
+| C127 | FL-085 → FL-242 | 1.0.2 → 1.0.2 | Build approval does not attest one option version. Require an immutable approved option list. |
+| C145 | FL-103 → FL-136 | 1.0.2 → 1.0.2 | Grazing herd movement is aggregated. Require an individual horse transfer and verified origin and destination. |
+| C165 | FL-114 → FL-125 | 1.0.2 → 1.0.2 | A dispatch date cannot prove an individual sample seal. Require container-level seal event and sample manifest. |
+| C168 | FL-117 → FL-119 | 1.0.2 → 1.0.2 | Requires a versioned event-level finance decision, contract and rule to allocate payable non-overlapping minutes, plus decision timestamp. Paired-pack denial only. |
+| C176 | FL-125 → FL-129 | 1.0.1 → 1.0.0 | Receipt code lists and dates cannot prove a plot-level receipt instant. Require a scoped sample receipt without lab results. |
+| C218 | FL-167 → FL-164 | 1.0.2 → 1.0.2 | Decision references alone cannot satisfy workforce scope. Obtain explicitly published eligibility with a limited period. |
+| C220 | FL-169 → FL-164 | 1.0.2 → 1.0.2 | A certificate date lacks a precise issue instant. Require an explicit eligibility release. Never grant competence from a certificate alone. |
+| C253 | FL-202 → FL-201 | 1.0.1 → 1.0.0 | FL-202 selections have no release_ref or print licence. Pixel dimensions cannot establish print_size. No authorized quantity or unit. |
+| C260 | FL-208 → FL-201 | 1.0.1 → 1.0.0 | FL-208 deliveries describe chapter files. There is no approved print edition, proof-run authorization, quantity or unit. |
+| C281 | FL-229 → FL-224 | 1.0.1 → 1.0.0 | A submission is not an award. Require verified award evidence and a contractual delivery date. Paired denial only. |
+| C282 | FL-230 → FL-235 | 1.0.2 → 1.0.2 | A mentoring action is outside workforce scheduling scope. Keep induction tasks local pending separately reviewed permission. Paired denial only. |
+| C285 | FL-233 → FL-236 | 1.0.2 → 1.0.2 | A uniform loan is neither availability nor eligibility. Reconcile unreturned quantities in FL-233. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. |
+| C356 | FL-091 → FL-234 | 1.0.2 → 1.0.2 | Use a separately approved published schedule from C283 and ask an authorised person to enter actual time. Only C286 may convey approved labour cost. |
+| C388 | FL-145 → FL-234 | 1.0.2 → 1.0.2 | The workforce field list has no approved day or window. Require a dated time release and explicit job mapping. |
+| C389 | FL-146 → FL-234 | 1.0.2 → 1.0.2 | A workforce release needs an authorised day or window. Keep actual, billable and paid time separate. |
+| C402 | FL-167 → FL-234 | 1.0.2 → 1.0.2 | The workforce contract omits the approved work date. Require the latest signed revision and a mapped job. |
+| C434 | FL-215 → FL-236 | 1.0.2 → 1.0.2 | Issued accessory history is outside schedule permissions. Resolve remaining quantities in FL-215. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. |
+| C440 | FL-228 → FL-250 | 1.0.2 → 1.0.2 | Physical receipt lacks an approved line expense. Require a reconciled supplier invoice. |
+| C442 | FL-232 → FL-164 | 1.0.2 → 1.0.2 | FL-232 requests.role_title is optional free text. Neither a canonical skill nor a published role-to-skill relationship is available. C442 contains only role_ref and skill_ref, which cannot satisfy workforce scheduling restrictions. Requires a verified published source and an approved change to the design or policy. |
+| C444 | FL-235 → FL-236 | 1.0.2 → 1.0.2 | A desk or asset confirmation lacks an unambiguous physical obligation and row version. Keep manual reconciliation in FL-235. Requires a separately reviewed custody permission and minimal contract before exchange. Paired denial only. |
+| C447 | FL-240 → FL-232 | 1.0.2 → 1.0.2 | Team minimums cannot prove role, site or uncovered count. Require a published gap after reconciling roster capacity. |

@@ -1,6 +1,6 @@
-# Why 20 connections still refuse a request
+# Why 20 connections need paired app upgrades
 
-These designs need a different permission, an approved source record, or both. This page proposes changes for review. None is active. [The installed refusal tests](../../formlogic/backend/tests/Integration/SuiteUnavailableTest.php) check the current source and receiver tables, including relevant absent fields, with all review gates set. A missing field cannot be filled by copying an unrelated date, total or identity.
+These designs need a different permission, an approved source record, or both. The [local paired handoffs](paired-handoffs.md) exercise these changes with synthetic evidence. The released versions still refuse them. [The installed refusal tests](../../formlogic/backend/tests/Integration/SuiteUnavailableTest.php) check the current source and receiver tables, including relevant absent fields, with all review gates set. A missing field cannot be filled by copying an unrelated date, total or identity.
 
 ## Time, custody and staff scope
 
@@ -30,4 +30,4 @@ The existing [workforce policy](../../formlogic/backend/src/Services/Workspace/R
 - **C145** needs an individual horse's verified movement with origin and destination. A one-head change in herd numbers cannot identify the animal. Require an individual transfer record and reject ambiguous identities or a move from a different location.
 - **C165** needs an original container-level sealing event and a verified dispatch manifest. A dispatch date and a later intact-seal check cannot establish the sealing instant. Confirm that the receiving sample type is compatible, reject broken or resealed containers and keep lab results private.
 
-The remaining designs retain the original [field and app inventory](../connections/ledger.json). See [the generated queue](remaining.md) for exact IDs and [the five separate guest trials](authority-trials.md) for versioned evidence already tested outside the public packages.
+The remaining designs retain the original [field and app inventory](../connections/ledger.json). See [the generated queue](remaining.md) for exact IDs and [the five source-only trials](authority-trials.md) for earlier private evidence.

@@ -9,6 +9,8 @@ import subprocess
 import sys
 
 from authorities.stage import installed_report
+from handoffs.matrix import verify_report
+from handoff_evidence import verify as verify_handoff_browser
 
 BASE = Path(__file__).resolve().parents[2]
 DOC = BASE / 'docs/suites'
@@ -138,13 +140,16 @@ def remaining_report(pending, ledger, progress, private):
              'Use `python -B scripts/connections/recheck.py ID` to list the existing installed tests. '
              'Re-run them in isolated databases using [the verification instructions](route-verification.md).', '']
     lines += ['## Private guest builds only', '',
-              'These additional pairs passed both decisions in an isolated CLI host with a versioned SoftN migration. '
-              'They still fail closed in the stock catalogue. [Build and test instructions](authority-trials.md).', '',
-              '| ID | Candidate → stock app | Missing from the released build |', '|---|---|---|']
+              'Five source upgrades use [private owner releases](authority-trials.md). '
+              'The other 20 use [paired SoftN upgrades](paired-handoffs.md) with separate review permissions or a read-only lookup. '
+              'These workflows still fail closed in the stock catalogue.', '',
+              '| ID | Source → destination | Private versions | Missing from the released build |', '|---|---|---|---|']
     for key, pair in sorted(private.items()):
         reason = ledger[key]['reason'].replace('|', r'\|').replace('\n', ' ')
-        lines.append(f"| {key} | {pair['source']} → {pair['destination']} | {reason} |")
-    lines += ['', '## No installed workflow in any tested build', '']
+        versions = pair['sourceVersion'] + ' → ' + pair['destinationVersion']
+        lines.append(f"| {key} | {pair['source']} → {pair['destination']} | {versions} | {reason} |")
+    if pending:
+        lines += ['', '## No installed workflow in any tested build', '']
     for mode, keys in sorted(pending.items()):
         lines.extend([f'## {mode} ({len(keys)})', '', '| ID | Source → destination | Required controls | Evidence or dependency |',
                       '|---|---|---|---|'])
@@ -245,6 +250,10 @@ def main():
     require(set(live) == set(ledger), 'Missing adapter version checks')
     progress = {}
     private = installed_report(read(DOC / 'authority-trials.json'), ledger)
+    handoffs = verify_report(read(DOC / 'handoffs.json'), ledger)
+    verify_handoff_browser(read(DOC / 'paired-browser.json'))
+    require(not set(private).intersection(handoffs), 'Duplicate guest authority')
+    private = {**private, **handoffs}
     lists = {name: [] for name in ['privateAuthority', 'fullyVerified', 'eligibleSubset', 'installedIneligible', 'noInstalledPath',
                                    'proposalOnly', 'privateReviewTrial', 'publicVersionMatch', 'limitedReview',
                                    'limitedLookup', 'privateVersionRequired', 'publicTrialMatch']}
@@ -294,6 +303,11 @@ def main():
                 command = 'python -B scripts/suites/authorities/stage.py --check'
                 evidence = 'docs/suites/authority-trials.json#' + key
                 todo = 'Private guest and CLI host only. Verify a supported owner UI, upgraded installations and reviewed package versions.'
+                if key in handoffs:
+                    command = 'python -B scripts/suites/handoffs/matrix.py --check'
+                    evidence = 'docs/suites/handoffs.json#' + key
+                    todo = ('Private paired builds only. Qualify the host permission and user interface, external evidence, '
+                            'populated upgrades and release pins before adoption.')
             elif bucket == 'noInstalledPath':
                 todo = original['reason'] + ' Recheck the installed pair before adding an owner workflow.'
         else:
@@ -342,6 +356,18 @@ def main():
             progress[key]['decision'] = 'independent'
             progress[key]['installedPath'] = 'private review'
             progress[key]['evidenceVersions'] = {side: private[key][side+'Version'] for side in ('source','destination')}
+            if key in handoffs:
+                lookup = key == 'C442'
+                gates = ['SUITES_HANDOFF_REVIEW','SUITES_DELIVERY','SUITES_EXTRA_LOOKUPS','SUITES_PRIVATE_LOOKUPS','WORKSPACE_READ']
+                if not lookup:
+                    gates += ['SUITES_REVIEW_INBOX','WORKSPACE_WRITE','WORKSPACE_EVENTS']
+                if 'finance' in ledger[key]['policies']:
+                    gates.append('SUITES_FINANCE_REVIEW')
+                progress[key].update(testGroup='privateHandoff', requiredGates=gates,
+                    installedBrowserEvidence='paired-browser.json#'+key,
+                    installedPath='private lookup' if lookup else 'private guest review',
+                    decision='read-only' if lookup else 'independent',
+                    tests=[*progress[key]['tests'], 'SuiteHandoffTest::testInstalled#'+key])
         if key in ledger:
             progress[key]['mode'] = ledger[key]['mode']
             progress[key]['policies'] = ledger[key]['policies']
@@ -362,12 +388,16 @@ def main():
     counts['deniedOnReleasedPair'] = len(denied)
     counts['installedSubsetOrTrial'] = len(trials) + counts['eligibleSubset'] + len(private)
     counts['matchingSubsetOrTrial'] = counts['publicVersionMatch'] + counts['publicTrialMatch']
+    counts['privateBuildOnly'] = counts['installedSubsetOrTrial'] - counts['matchingSubsetOrTrial']
+    counts['pairedGuestReviews'] = sum(item['decisions'] == ['reviewed','rejected'] for item in handoffs.values())
+    counts['pairedGuestLookups'] = sum(item['decisions'] == ['lookup'] for item in handoffs.values())
     require(counts['usages'] == 479 and len(ledger) == 450 and len(extensions) == 31, 'Incomplete release')
     p95 = {k: sorted(r[k] for r in proof['starts'].values())[math.ceil(.95 * len(presets))-1]
            for k in ['planMs', 'enqueueWithReplayMs', 'workerAndHomeMs']}
     result = dict(schema=2, denialEvidence='unavailable.json', pendingByMode=pending, trialEvidence='inbox.json', release=hashes, verifiedBaseCommit=proof['baseCommit'], source=proof['source'],
                   test=proof['test'], installationEvidence='verification.json', p95AcrossStarts=p95, counts=counts,
                   guestEvidence='guest.json', browserEvidence='public-browser.json', guestViewports=guests['viewports'],
+                  pairedGuestEvidence='handoffs.json',
                   scope='No full contract asserted. Version matches do not measure grants, availability or delivery.',
                   routeLists=lists, suites=suites, apps=apps, presets=presets, routes=progress)
     industries = DOC / 'industries.md'

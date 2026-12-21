@@ -3,7 +3,11 @@ declare(strict_types=1);
 
 use FormLogic\Services\Suites\{SuiteCatalogue,SuiteFlags,SuiteWorker};
 
-if (PHP_SAPI!=='cli' || isset($_SERVER['REQUEST_METHOD'])) exit(1);
+if (isset($_SERVER['REQUEST_METHOD'])) {
+    http_response_code(404);
+    exit;
+}
+if (PHP_SAPI !== 'cli') exit(1);
 require dirname(__DIR__).'/vendor/autoload.php';
 if ($argc!==2 || !in_array($argv[1],['--once','--dry-run'],true)) {
     fwrite(STDERR,"Usage: php bin/suite-worker.php --dry-run | --once\n");

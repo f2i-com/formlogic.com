@@ -1,12 +1,12 @@
 # One-click business suites
 
-**Local candidate based on `a5b4e272`, 21 December 2026.** Discovery, installation, delivery and the private pickup trial default to off. The installer covers every declared start. Additional owner and independent reviews and lookups also default to off. The complete set of cross-app operations remains unfinished. No live accounts, provider credentials, grant imports or production changes are part of these checks.
+**Local candidate based on `10cb1b4c`, 21 December 2026.** Discovery, installation, delivery and the private pickup trial default to off. The installer covers every declared start. Additional owner and independent reviews and lookups also default to off. The complete set of cross-app operations remains unfinished. No live accounts, provider credentials, grant imports or production changes are part of these checks.
 
 [Progress by ID](progress.json) · [Remaining dependencies](remaining.md) · [Run results by preset](verification.json) · [Package proof](imports.md) · [Connection checks](route-verification.md) · [Browser results and screenshots](ui.md) · [Industry scenarios](industries.md)
 
 ## Latest checkpoint
 
-Of the 228 designs previously lacking an installed path, 203 now support opt-in review with the released versions. Five more require separate guest migrations and the isolated CLI host. [Twenty still lack a supported workflow](authority-gaps.md). Across the full 450 designs, 413 have a limited path matching the public versions, 17 have only private version evidence, and 20 remain unavailable. Version compatibility is separate from site activation. No broader contract has been certified in full.
+All 450 C designs have at least one tested, limited workflow. Of these, 413 match the public versions and 37 need private versions. The last 20 use [paired SoftN upgrades](paired-handoffs.md) and separately granted access. Nineteen support independent review with an in-app receipt. C442 is a read-only role requirement lookup. These local checks grant no live access and do not certify wider business operations.
 
 ## What the checks establish
 
@@ -14,7 +14,7 @@ Of the 228 designs previously lacking an installed path, 203 now support opt-in 
 | --- | --- | --- |
 | 25 industries, 25 core starts, 91 extensions and 84 alternatives | All 200 selections installed through the planner, queue, importer and home on disposable MySQL and SQLite. Four shards passed 6,161 assertions, including the actual app IDs, directional endpoints, selection provenance and lack of automatic grants. All 19,900 distinct pairs have deterministic union checks. | A working home does not certify the business process across every app. |
 | 281 packages | All 250 numbered packs and 31 additional listings installed and replayed under the same operation token. All currently use first-party, zero-price, open SoftN v1 packages. | Future paid, protected or V2 dependencies need their own approval paths. Apps currently have no folder column. The installer supports the root only. |
-| 450 C designs and 479 preset uses | 45 approved subsets include 33 that match released versions and 12 tested on separate private builds. [Additional limited tests](inbox.md) cover 247 owner reviews, 112 [independent reviews](independent-reviews.md) and 21 lookups on matching versions. Five more [private authority trials](authority-trials.md) require a new guest version and a private CLI host. | 20 designs lack an installed workflow on any tested build. 25 lack one on the released guests. Local trials confer no native command rights or customer approvals. |
+| 450 C designs and 479 preset uses | 45 approved subsets include 33 that match released versions and 12 tested on separate private builds. [Additional limited tests](inbox.md) cover 247 owner reviews, 112 [independent reviews](independent-reviews.md) and 21 lookups on matching versions. Five [private authority trials](authority-trials.md) upgrade one guest, and [20 paired trials](paired-handoffs.md) upgrade both. | The 37 private cases need version and scope qualification before release. All 25 authority cases still refuse the published versions. No authority to post a financial or workforce transaction is implied. |
 | 31 optional X designs | All 31 have inspected tables and synthetic review, denial and replay coverage. X001 exercises a private site diary review. X002 hands an owner-reviewed order to the pickup inbox. | 29 remain proposals only. X001 needs a supported SitePulse binding. X002 needs the Food Orders candidate. No X design is released. |
 | Rehearsal | Upgrade, rollback, and reapply passed against populated baselines `27888658` and `1607b9ea`. Existing customisations, permissions, responses and the new paused release survived. The v1 test also checked membership and retained import receipts. | Hosted and self-hosted settings were tested on disposable servers. Independent deployment on a separate host remains outstanding. |
 
@@ -31,6 +31,8 @@ php scripts/suites/adapters.php --check
 python -B scripts/suites/verify-inbox.test.py
 python -B scripts/suites/verify-inbox.py --check
 python -B scripts/suites/authorities/stage.py --check
+python -B scripts/suites/handoffs/matrix.py --check
+python -B scripts/suites/handoff_evidence.py --check
 python -B scripts/suites/progress.py --check --resume
 python -B scripts/connections/ledger.py --check --resume
 php formlogic/backend/bin/suite-report.php --inventory
@@ -110,7 +112,7 @@ python -B scripts/suites/progress.py --check --resume
 
 ## Verification boundaries
 
-The backend unit selection above passed 1,396 tests and 89,314 assertions. PHPStan passed for the entire backend and separately for the CLI tools. The four integration files passed 16 lifecycle, business and host-policy tests with 676 assertions. The 380 opt-in routes passed 555 installed tests and 37,381 assertions, including related denials. On stock packages, all 25 unsupported pairs rejected access in 25 tests with 1,481 assertions. The five private guest pairs passed a separate 10 tests and 838 assertions. In hosted mode a subscription expiring between steps blocked further writes. Cancelling retained one import and resuming after renewal reused it. In self-hosted mode installation worked without a subscription and with workspace delivery disabled. Both modes used local test infrastructure. The isolated X002 rerun passed 59 assertions. The workflow checks the catalogue, adapter and progress files on CI without needing the private candidate builds.
+The backend unit selection above passed 1,396 tests and 89,314 assertions. PHPStan passed for the entire backend and separately for the CLI tools. The four integration files passed 16 lifecycle, business and host-policy tests with 676 assertions. The 380 opt-in routes passed 555 installed tests and 37,381 assertions, including related denials. On stock packages, all 25 unsupported pairs rejected access in 25 tests with 1,481 assertions. The first five private guest pairs passed 10 tests and 838 assertions. The paired handoffs passed 39 installed tests with 3,364 assertions. All 40 populated guest migrations preserved their 195 synthetic business rows after reopening. In hosted mode a subscription expiring between steps blocked further writes. Cancelling retained one import and resuming after renewal reused it. In self-hosted mode installation worked without a subscription and with workspace delivery disabled. Both modes used local test infrastructure. The isolated X002 rerun passed 59 assertions. The workflow checks the catalogue, adapter and progress files on CI without needing the private candidate builds.
 
 A two-session worker test contends for the same owner's advisory lock and simulates process loss at each claim. It also drops every mining import acknowledgement after commit, reclaims expired leases and verifies one business, one installation and five receipts. These interruptions are injected in a disposable host. They do not measure operating-system crash resilience. Separate checks cover simultaneous starts with a shared route, changed tokens, a stale digest, revoked package access, expiration, cancellation between validation and home publication, and a new selection after resuming.
 

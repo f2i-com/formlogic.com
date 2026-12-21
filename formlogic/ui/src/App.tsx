@@ -99,7 +99,9 @@ const suiteCatalogue = <>
   <Route path="/suites/:slug" element={<Suites />} />
 </>;
 const IndependentReview = lazyWithRetry(() => import('./pages/apps/IndependentReview'));
+const SuiteHandoff = lazyWithRetry(() => import('./pages/apps/SuiteHandoff'));
 const suiteWorkspaces = <>
+  <Route path="/suite-handoffs/:id" element={<SuiteHandoff />} />
   <Route path="/apps/:appId/review/:linkId" element={<IndependentReview />} />
   <Route path="/suite-jobs/:jobId" element={<Suites />} />
   <Route path="/suite-installations/:installationId" element={<Suites />} />
@@ -461,6 +463,8 @@ function AppRoutes() {
         <Route path="/softn-directory/approve/:draftId" element={<LegacyAppAddress />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+
+        <Route path="/suite-handoffs/:id" element={<SignInFirst />} />
 
         {/* The FormLogic platform — Dashboard at /dashboard because "/" is the landing */}
         <Route element={<AppShell />}>

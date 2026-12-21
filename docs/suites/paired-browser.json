@@ -1,0 +1,216 @@
+{
+  "inputs": {
+    "formlogic/ui/src/App.tsx": "35b9e750907f144e4ff52375e3cd4a7816ceed871816c02f6f61bba55c30a4ba",
+    "formlogic/ui/src/lib/api.ts": "f6396a1cef1ba76211251e9699c45660422da5873ba79fd0e18b7e271a76fb83",
+    "formlogic/ui/src/lib/suiteHandoffs.ts": "68eb387493bd953e8c3f0286187c245cb9f9494d4600b9e9cbfa953c1d6f3e1a",
+    "formlogic/ui/src/pages/apps/SuiteHandoff.tsx": "b26f6b9613ccae715b7c75337473fde0e4820a2c607af7f36970801c977e2966",
+    "formlogic/ui/scripts/handoff-browser.cjs": "d0c6c2b42655a6f8453b68fee6d2336f5f78e45cc5552460de49de0325aea29f",
+    "formlogic/backend/public/index.php": "5589d9d5066722adaf02c3a982ee655fa683c39206590a306956f09189ecc20d",
+    "scripts/suites/handoff-browser.py": "146d0b5ba4d089fbd787957ad56987c9f7317910e440202eaf4581ae98eb058a",
+    "scripts/suites/handoff_evidence.py": "5e4b6d588c42042966bac56b18722d763ddbe2c13fd00fa8077edc0a0258a517",
+    "docs/suites/handoffs.json": "c106c24e9116a60bdd919425dd68c833d7b81e90009c38e5cfecefcf4ae4b833"
+  },
+  "scope": "Isolated login. 390 px review or lookup and 1440 px reload.",
+  "errors": [],
+  "routes": {
+    "C026": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "db2afafbde531ddb68dc13b81c8911f6261bc64adf5ba7afdabb4bfc9fbdd612",
+      "desktop": "808c6fc896264689d7fc5b22784f119490c0d56350b69f8e841f7b6f1812c79e"
+    },
+    "C036": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "1e37edfde4cea5d5615c784435f0761f4270ffe47f270f332a1e68408164c2d2",
+      "desktop": "d4f1dfb6b197ebe6c49577e2f91871ffc4bbd206f1a956bdd9adf0f278935501"
+    },
+    "C088": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "9b9922c2d0de7e1a69f5a3a60ba7d8480602c7e37ac948188cb2a84121a5d885",
+      "desktop": "7c3b24edaac49cbcc329a917138e1895ba8703eaeff07ee12fea031cba576164"
+    },
+    "C127": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "3dbb15982821bf12a5b1ba63d0422ed8ed248df7117b3eaef2529f28e06a0577",
+      "desktop": "b66eb7e6d665fa9db36d780373a3de0c55cb3ea52c9f3403c7ecb9254219bb56"
+    },
+    "C145": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "e84b67f409e4b73d815d05ca19cc45f8b2090be99d2701606f82a0a325233ddb",
+      "desktop": "1ef714e719b6e21ec6d9753ddc0ca9f0544a57b111cd845b28935146c8b70e45"
+    },
+    "C165": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "4eaaacf668299f5043d0140e5d54dd194af754042d020a897087a66ed0c3892e",
+      "desktop": "137b6f497fcca449f99b87d52f83c3e474bac04e3103f3de5bca0763106afbb3"
+    },
+    "C168": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "79500f03772de15669adb7af3a89b6b879f8b90f588f8d11c9c12fab65a65a5a",
+      "desktop": "a389f9965fe29a90370148eb23ed880c842f7f188c4294a6bfba96d9cf4e6af6"
+    },
+    "C218": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "015d3799e270015a02e1b048ffc5e6c49154bbd7e318c1c70fbd84e2c1aeb73a",
+      "desktop": "22bd75d0c942c2e76417a9439799546a450b71edb81974e818ca7c64dcfa9fa4"
+    },
+    "C220": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "165947435689e3e5544ac7b04469bf68cd6d8faf5f4098604451de66a1d10629",
+      "desktop": "d5585f263c1bcd1f1bfd8896e73c81a64c4e71381f41c1bd3ebf532a726b025e"
+    },
+    "C282": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "7cde840d8cc877b79bfe16b13c394f7f08d9a35e92144e1211e2a62a24dcf52a",
+      "desktop": "9306c59f63c620b645099182e6b64b9d423f35a60dfa6971c04e9ea02b132d22"
+    },
+    "C285": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "4baf917c6fd31e3936e57630324f74c56f32e7a5b4cbfc0d2fa6462922c18e86",
+      "desktop": "ec90404066d8cc8ecaf2608b8890e8cf3d4893e16617b7856d314d14cb4560f6"
+    },
+    "C356": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "7af79f148a62cf8a199ac90f69a4c14f2f9c18ae7d4542ba2f0d4e88aaef2a74",
+      "desktop": "c46f6f8f3f7b4208d2541121c3072d28244392eac3b7c95fd386bc2efb8247b2"
+    },
+    "C388": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "2033719814688bd234427e1ce922b8cdbd98a5c0d5310339fc2ee2df2b5e4055",
+      "desktop": "c266581787e475e416107bd908ac50398df129b2fe99a19c0ab23a816fa87150"
+    },
+    "C389": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "4fdfd15353499e8216c8441065814ee8e2aef55f5af517cb2c48e1dbeefcf162",
+      "desktop": "8f5c72f65b57dc9c5dcc2059afa7c6ef56c2019a068785e602d5c240a9315fed"
+    },
+    "C402": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "11411c2cce78c482d07599135c35fa1d2e387249416c32f2fc5c52b1ac0e0f43",
+      "desktop": "cffd0b74e418426f34bd584cc4341e93dd5d4e3369b065b5f6c1f7374184a389"
+    },
+    "C434": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "ad107c2527f2453b0918cad1ee05659e977cbe894aab231b419032539a2014c0",
+      "desktop": "1481f3a576021d315d22b4c573f3f65152058600dd84f9e542d1e89eb1faa144"
+    },
+    "C440": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "96ccf2e70e3fe40e55f37325dccd035d87e16e856226b98d64ec5e553703eb39",
+      "desktop": "438f377026d55bd676e218b2acdcc8a34032a90264f00b8231f43cfbcd72ba94"
+    },
+    "C442": {
+      "result": "Read only",
+      "requests": [
+        200,
+        200
+      ],
+      "mobile": "2408a92e0668e1fca9ecc78cfabc9534c60896081e52a9583409f3a1965829d2",
+      "desktop": "505c62f0223645a7430de80fc5d026c2a03f0f87bf018221d1281d0e019eb7a5"
+    },
+    "C444": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "de53ee919cbb20947cca52e878b2116b9bf2148bb994718795e754c375b305d6",
+      "desktop": "8bd0265c5841be12422328446ca4c2e582f9344dca2e611f64357d243884bd9a"
+    },
+    "C447": {
+      "result": "Review recorded",
+      "requests": [
+        200,
+        200,
+        200
+      ],
+      "mobile": "703201760b8b85736e34b66a00e9c2b4c998f0cb71a2b14c4722514e36484210",
+      "desktop": "91113f4806749fa230e6f7dfb144c45d27606d973fadd3a85c2757df52677be0"
+    }
+  }
+}

@@ -3,7 +3,11 @@ declare(strict_types=1);
 
 use FormLogic\Services\Suites\SuiteReport;
 
-if (PHP_SAPI!=='cli' || isset($_SERVER['REQUEST_METHOD'])) exit(1);
+if (isset($_SERVER['REQUEST_METHOD'])) {
+    http_response_code(404);
+    exit;
+}
+if (PHP_SAPI !== 'cli') exit(1);
 require dirname(__DIR__).'/vendor/autoload.php';
 if ($argc!==2 || !in_array($argv[1],['--inventory','--status'],true)) {
     fwrite(STDERR,"Usage: php bin/suite-report.php --inventory | --status\n");
