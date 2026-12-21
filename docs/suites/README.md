@@ -1,5 +1,7 @@
 # One-click business suites
 
+Start with the [current operational status](OPERATIONAL-STATUS.md), [connection matrix](operational-matrix.json), [implementation log](IMPLEMENTATION-CHANGELOG.md) and [release prerequisites](PRODUCTION-READINESS.md). The following deployment notes describe an earlier build.
+
 **FormLogic.com build `2026-12-21.14`, 21 December 2026.** The [deployment receipt](site-14.json) covers the application at `c0d1c5de` with the verified release overlay, both additive migrations and the 37 published package upgrades. Suite discovery is on. Customer installation, owner setup and delivery remain paused. No existing customer project was replaced and the deployment issued no grants.
 
 The [original qualification report](release-37.md) describes the scope of each workflow. The combined inventory was tested on a Linux staging copy with isolated MySQL databases, no access to the live database and synthetic records. All 96 tests and 5,016 assertions passed. Browser tests used the production frontend build in an isolated local session. On the live site, all 37 public version and presentation checks passed. Two demo logins and six full-screen sessions verified three representative apps at both desktop and mobile widths.
