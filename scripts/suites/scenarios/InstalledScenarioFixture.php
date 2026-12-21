@@ -94,8 +94,11 @@ trait InstalledScenarioFixture
             ['operation'=>$op,'routeId'=>$id,'revision'=>1]+$body,
         ]])['results'][0];
         $factory = ($recipe['factoryLookup'] ?? false) === true;
-        $lookup = $id==='C041' || $factory;
-        if ($factory) {
+        $plain = !$factory && $id!=='C041' && SuiteRoutes::descriptor($id)['workflow']==='lookup';
+        $lookup = $id==='C041' || $factory || $plain;
+        if ($plain) {
+            self::assertFalse($decide('preview',['confirmedSite'=>false]+$scope)['success']);
+        } elseif ($factory) {
             self::assertFalse($decide('preview',['factoryMatch'=>false]+$scope)['success']);
             self::assertTrue($scope['factoryMatch'] ?? false);
         } else {
