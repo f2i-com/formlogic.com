@@ -159,7 +159,18 @@ final class OperationsTest extends TestCase
 
     public function testS11ReceiveAndGradeOnceBeforeTracingThePackedLot(): void
     {
-        ['FL-102'=>$orchard,'FL-094'=>$trace]=$this->provision('S11');
+        $this->traceHarvest(false);
+    }
+
+    public function testS11OneReviewedBinThroughPickedOrderAndBookedDispatch(): void
+    {
+        $this->traceHarvest(true);
+    }
+
+    private function traceHarvest(bool $dispatch): void
+    {
+        if ($dispatch) $_ENV['SUITES_SERVICE_REVIEW']='1';
+        ['FL-033'=>$courier,'FL-098'=>$store,'FL-102'=>$orchard,'FL-094'=>$trace]=$this->provision('S11');
         $cfg=$this->api($orchard,'/api/setup',['orchard_name'=>'Studio','bin_prefix'=>'BIN','pick_prefix'=>'PICK',
             'receipt_prefix'=>'RCP','weight_unit'=>'kg','currency'=>'AUD','seed_default_grades'=>true,'version'=>1]);
         $block=$this->api($orchard,'/api/blocks',['block_code'=>'N-11','name'=>'North','variety'=>'Apple'])['block']['id'];
@@ -167,6 +178,22 @@ final class OperationsTest extends TestCase
         $bin=$this->api($orchard,'/api/bins',['bin_code'=>'BIN-11','tare_weight_g'=>40000,'capacity_kg'=>450])['bin']['id'];
         $pick=$this->api($orchard,'/api/picks',['docket_code'=>'PICK-11','bin_id'=>$bin,'block_id'=>$block,'crew_id'=>$crew,
             'pick_date'=>'2026-10-15'])['pick']['id'];
+        if ($dispatch) {
+            $this->api($store,'/api/setup',['warehouse_name'=>'Studio','location_name'=>'Studio','currency'=>'AUD',
+                'quantity_unit'=>'units','version'=>1,'auto_create_replenishment'=>false]);
+            $addBin=fn($code,$zone)=>$this->api($store,'/api/bins',['bin_code'=>$code,'zone'=>$zone,'aisle'=>'N'])['bin']['id'];
+            $reserve=$addBin('Harvest','reserve');
+            $face=$addBin('Packing','pick_face');
+            $box=$this->api($store,'/api/skus',['sku_code'=>'BIN-11','name'=>'Harvest bin','uom'=>'bin','default_pick_bin_id'=>$face])['sku']['id'];
+            $this->api($store,'/api/balances/adjust',['bin_id'=>$reserve,'sku_id'=>$box,'delta_qty'=>1,'reason'=>'Counted before transfer']);
+            $day='2026-10-15';
+            $pending=$this->api($store,'/api/transfers',['sku_id'=>$box,'from_bin_id'=>$reserve,'to_bin_id'=>$face,
+                'requested_qty'=>1,'transfer_date'=>$day,'due_date'=>$day])['transfer'];
+            $this->api($orchard,"/api/picks/$pick/mark-picked",[]);
+            $this->review('C364',$orchard,$store,['confirmedTrace'=>true]);
+            self::assertSame(1,$this->scalar($store,"SELECT count(*) FROM transfers WHERE status='pending' AND transferred_qty=0"));
+            $this->api($store,"/api/transfers/{$pending['id']}/complete",['completed_date'=>$day]);
+        }
         $data=['receipt_code'=>'RCP-11','pick_id'=>$pick,'received_date'=>'2026-10-15','gross_weight_g'=>440000,
             'tare_weight_g'=>40000,'weighbridge_ticket_ref'=>'WB-011'];
         $receipt=$this->submit($orchard,'/api/receipts',$data,'harvest-ST11-001',201)['receipt'];
@@ -181,5 +208,29 @@ final class OperationsTest extends TestCase
             'supplier_lot_ref'=>'RCP-11','received_date'=>'2026-10-15','qty_received_mu'=>400000000,'unit'=>'g']);
         $this->review('C144',$orchard,$trace,['confirmedTrace'=>true]);
         self::assertSame(400000000,$this->scalar($trace,"SELECT sum(qty_received_mu) FROM lots WHERE status='active' AND unit='g'"));
+        if (!$dispatch) return;
+        $sku=$this->api($store,'/api/skus',['sku_code'=>'APPLES-11','name'=>'Packed apples','uom'=>'g','default_pick_bin_id'=>$face])['sku']['id'];
+        $this->api($store,'/api/balances/adjust',['bin_id'=>$face,'sku_id'=>$sku,'delta_qty'=>400000,'reason'=>'Weighed RCP-11']);
+        $balance=$this->scalar($store,"SELECT id FROM balances WHERE sku_id=(SELECT id FROM skus WHERE sku_code='APPLES-11')");
+        $facts=$this->lookup('C358',$trace,$store,['target'=>$balance,'factoryMatch'=>true,'zone'=>'UTC','checkPeriodConfirmed'=>true]);
+        self::assertStringContainsString('400000.000',json_encode($facts));
+        $order=$this->api($store,'/api/orders',['customer_name'=>'Market','order_date'=>$day,'due_date'=>$day,
+            'lines'=>[['sku_id'=>$sku,'ordered_qty'=>400000]]])['order'];
+        $wave=$this->api($store,'/api/waves',['title'=>'Harvest','wave_date'=>$day,'order_ids'=>[$order['id']]])['wave']['id'];
+        $line=['line_id'=>$order['lines'][0]['id'],'bin_id'=>$face,'qty_taken'=>400000,'picked_date'=>$day];
+        $path="/api/waves/$wave/picks";
+        $done=$this->submit($store,$path,$line,'dispatch-apple-01',201);
+        self::assertSame($done['pick']['id'],$this->submit($store,$path,$line,'dispatch-apple-01',201)['pick']['id']);
+        self::assertSame(0,$done['pick']['stock_after_qty']);
+        $this->api($store,"/api/waves/$wave/complete",[]);
+        $this->api($courier,'/api/setup',['depot_name'=>'Studio','currency'=>'AUD','weight_unit'=>'kg','version'=>1,
+            'service_areas'=>['North']]);
+        $this->api($courier,'/api/consignments',['external_ref_id'=>(string)$order['id'],'sender_name'=>'Studio','recipient_name'=>'Market',
+            'pickup_address'=>'Packing shed','delivery_address'=>'North Market','service_area'=>'North','booked_on'=>$day,
+            'delivery_fee_cents'=>7000,'parcels'=>[['parcel_barcode'=>'PAL-11','description'=>'Pallet of 20 cartons','weight_grams'=>400000]]]);
+        $this->review('C360',$store,$courier,['confirmedHandoff'=>true,'confirmedPrivate'=>true,'confirmedServiceReview'=>true,
+            'evidenceRef'=>'PAL-11']);
+        self::assertSame(1,$this->scalar($courier,"SELECT count(*) FROM consignments WHERE status='booked'"));
+        self::assertSame(1,$this->scalar($store,"SELECT count(*) FROM orders WHERE status='picked'"));
     }
 }

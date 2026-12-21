@@ -44,7 +44,7 @@
       "TicketDeliveryTest.php": "ec4cb73b43658a1a5d1dd495b58639986ad23fe5758efdf54532e044a948816b",
       "MiningWorkspaceTest.php": "117d6630a721c9f20dd22673f732d40d708acae57a7c6aa1dda51f96946297b2",
       "SuiteRoutesTest.php": "f37dce6ac7cecf420c395a8385a162433aab3d53426c645f21300bd9ace8bd1e",
-      "OperationsTest.php": "1383fa6ba54e96fe90e657da8b23e2444fe6bb404415c093955ff069959e14a6",
+      "OperationsTest.php": "648b5a3108605e84475c2af4ef8124c2e93427f614129e31555a7455875a64a1",
       "InstalledScenarioFixture.php": "d2d3cb63b63e707a62de931f42a41b05124b4528bafa60984b5028cf7836867b",
       "pairs.py": "4c277d3e3b1e4c09f7ce37260864fb232ae76bff0a1c324574a1ce6602d9f6dd"
     },
@@ -848,6 +848,11 @@
         "test": "testS11ReceiveAndGradeOnceBeforeTracingThePackedLot",
         "file": "OperationsTest.php",
         "assertions": 43
+      },
+      {
+        "test": "testS11OneReviewedBinThroughPickedOrderAndBookedDispatch",
+        "file": "OperationsTest.php",
+        "assertions": 114
       }
     ]
   }

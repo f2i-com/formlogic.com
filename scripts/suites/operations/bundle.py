@@ -193,13 +193,13 @@ def build(out,host,overlay,dist):
         data['operations/'+name]=(ROOT/'docs/suites'/name).read_bytes()
     for name in ('formlogic-suite-worker.timer','formlogic-suite-worker.service'):
         data['operations/'+name]=(HERE.parent/'worker'/name).read_bytes()
-    for name in ('owner-journeys.json','installed-scenarios.json','operational-installations.json',
+    for name in ('rc-homes.json','owner-journeys.json','installed-scenarios.json','operational-installations.json',
                  'operational-pairs.json','operational-guests.json','operational-imports.json','operational-reviews.json'):
         data['evidence/'+name]=(ROOT/'docs/suites'/name).read_bytes()
     require(all(b'suite-candidate-guard' not in raw for k,raw in data.items() if k.endswith('.php')),
             'Found a test bootstrap')
     require('api/bin/suite-migrate.php' in data and 'api/src/Services/Suites/SuiteRollout.php' in data,'Untracked lifecycle sources')
-    data['manifest.json']=encode(dict(schema=1,version='2026-12-22.rc1',stage='qualification',promote=False,
+    data['manifest.json']=encode(dict(schema=1,version='2026-12-22.rc2',stage='qualification',promote=False,
         source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         prior=SITE['applicationCommit'],originalOverlay=SITE['overlay'],pins=REVIEWED_PINS,index=SITE['catalogueIndex'],
         migrations=SITE['migrations'],files={k:sha(v) for k,v in data.items()}))

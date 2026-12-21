@@ -12,7 +12,8 @@ SCHEDULE = HERE/'schedules/business-scenarios.json'
 INDUSTRY = DOC/'installed-scenarios.json'
 BROWSER = DOC/'owner-journeys.json'
 HOMES = ROOT/'formlogic/ui/scripts/suite-homes-evidence.json'
-PROOF = [PAIRS, REVIEWS, SCHEDULE, INDUSTRY, BROWSER, HOMES, GUESTS, HERE/'OperationsTest.php',
+RC_HOMES = DOC/'rc-homes.json'
+PROOF = [RC_HOMES, PAIRS, REVIEWS, SCHEDULE, INDUSTRY, BROWSER, HOMES, GUESTS, HERE/'OperationsTest.php',
          HERE/'pairs.py', HERE/'reviews.py', HERE/'profile.py', HERE/'collect.py', HERE/'proof.py',
          DOC/'suites.env.example']
 
@@ -30,6 +31,14 @@ def evidence(matrix, inputs, limited, upgraded):
     release = matrix['release']
     engine = release['phpEngine']['zipp-php.wasm']
     pins = matrix['pins']
+    browser = read(RC_HOMES)
+    files = browser['files']
+    require(files['formlogic/backend/resources/suites/pack-pins.json']==pins
+            and files['formlogic/backend/resources/softn-native/wasm/container/zipp-php.wasm']==engine
+            and files['formlogic/backend/resources/suites/catalogue.v1.json']==inputs['resources/suites/catalogue.v1.json']
+            and browser['widths']==[390,1440] and len(browser['verified'])==25
+            and browser['counts']['installedAppLaunches']==browser['counts']['ungrantedConnectionUses']==126,
+            'Repeat all dashboard checks')
     samples = read(HOMES)
     require(samples['pins']==pins and samples['widths']==[390,1440] and len(samples['verified'])==25
             and len(samples['transitions'])==8,'Incomplete dashboard run')
@@ -93,13 +102,20 @@ def evidence(matrix, inputs, limited, upgraded):
              'testOwnerReviewCurrentMappingsAndRecovery':'S12'}.get(name,name[4:7] if name.startswith('testS0') or name.startswith('testS11') else '')
         if not sid: continue
         routes=matrix['selections'][sid]['routes'] if sid=='S12' else ROUTES[sid]
+        if name=='testS11OneReviewedBinThroughPickedOrderAndBookedDispatch':
+            routes=['C364','C144','C358','C360']
         by_suite[sid].append(dict(test=name,assertions=test['assertions'],file=PAIRS.name,routes=routes))
-    require(set(by_suite)==set(matrix['suites']), 'Missing industry probe')
+    require(len(by_suite['S11'])==2 and set(by_suite)==set(matrix['suites']), 'Missing industry probe')
     for sid,suite in matrix['suites'].items():
         require(sorted(matrix['selections'][sid]['apps'])==sorted(samples['verified'][sid]['opened']),
                 'Dashboard package list drift '+sid)
         suite['installedTests']=by_suite[sid]
-        suite['dashboard']='desktop and mobile, original engine'
+        result=browser['verified'][sid]
+        require(sorted(result['opened'])==sorted(matrix['selections'][sid]['apps'])
+                and sorted(result['connections'])==sorted(matrix['selections'][sid]['routes']),
+                'Dashboard routes or app list drifted')
+        suite['dashboard']='desktop and mobile on corrected engine. Selection restore covered on previous engine.'
+        suite['browserMs']=dict(zip(browser['timingColumnsMs'],result['timingMs']))
         suite['status']='partial business evidence'
         tested={route for test in by_suite[sid] for route in test['routes']}
         core=set(matrix['selections'][sid]['routes'])

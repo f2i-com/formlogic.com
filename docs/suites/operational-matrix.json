@@ -3,19 +3,20 @@
   "pins": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
   "blueprints": "a7a92b027d22e16b416c61ec651e88a921406503ccfef066ab2341bd2666d7d0",
   "inputs": {
-    "docs/suites/operational-pairs.json": "ac90552118f55a5b89b7d64f6ab1849653b8140c4b90b31d7c9bad0e6538bda1",
+    "docs/suites/rc-homes.json": "b226608b4a76ec2759c4b254bbd8d7029fd468e30c5e2afdee76c90d43a4a55d",
+    "docs/suites/operational-pairs.json": "25a997228cc9c56d5c2cf0038e30fca6f6abfb1c85d2bf113532ab9211eebbf4",
     "docs/suites/operational-reviews.json": "a3d858918712cd86d14169cd3f07c2ace9347006dc286e6afc46bf2514611fa5",
     "scripts/suites/operations/schedules/business-scenarios.json": "c798af0fbfac5e5e614be0caa54059f5c433a5807b37b4644262fe9c42eecc24",
     "docs/suites/installed-scenarios.json": "7191678b5e15c234d62471892631759ffff347a4303340e792c646c6e882b922",
     "docs/suites/owner-journeys.json": "58bab8475a0ef545be85f2687d112c336509bd51ebb262fb300a0e7efa3f1a5c",
     "formlogic/ui/scripts/suite-homes-evidence.json": "f2eedaeabd7bf3465f463407d274a3a69de1573124fdf29aeea583ccfdbe6e7a",
     "docs/suites/operational-guests.json": "5ca4f4b9ad64dddb320fc7cd70962dfa9ae3ff6b59fab3a1298b43df5e8abf56",
-    "scripts/suites/operations/OperationsTest.php": "1383fa6ba54e96fe90e657da8b23e2444fe6bb404415c093955ff069959e14a6",
+    "scripts/suites/operations/OperationsTest.php": "648b5a3108605e84475c2af4ef8124c2e93427f614129e31555a7455875a64a1",
     "scripts/suites/operations/pairs.py": "4c277d3e3b1e4c09f7ce37260864fb232ae76bff0a1c324574a1ce6602d9f6dd",
     "scripts/suites/operations/reviews.py": "b0747f6dbe925f966bd0c3128d9321611bbaa28a0e3db5fbf4b06587683c8546",
     "scripts/suites/operations/profile.py": "42023b2ba7b52658e1f18e509b381d56a67d0bdeabbebfb83103c7f9f4e8cac4",
     "scripts/suites/operations/collect.py": "7bc20225b58b23343268d2e79666836e7c266104aaf9fc03ea0ecdba48466231",
-    "scripts/suites/operations/proof.py": "bfd5eb005a537d5eea010fbeaf0fabde3502357686a0c97c435ffc3c43de77c3",
+    "scripts/suites/operations/proof.py": "28074a8ad1ec822b0573424ad119ae1905acfc2e3454b3d935f1aa11e854816d",
     "docs/suites/suites.env.example": "ed15e7e7b95f2a1fbee8e5614fe76421014cb3d1894619d26f3dbf2acb2f9e65",
     "docs/suites/release-37.json": "acfa96f07022dd63063e2343dfa3a7bc657ebfe3c526c28acd82dd4ba44eb076",
     "docs/suites/progress.json": "ae41fd8414eff96a1be11afd21b7d9ba59b00b373f78b106f756947a4ccc141b",
@@ -24852,7 +24853,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1185,
+        "confirmationToHome": 6563,
+        "totalIncludingLaunchesAndRepair": 30460
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C002",
@@ -24884,7 +24890,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1168,
+        "confirmationToHome": 7139,
+        "totalIncludingLaunchesAndRepair": 29269
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": []
     },
@@ -24908,7 +24919,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1163,
+        "confirmationToHome": 20243,
+        "totalIncludingLaunchesAndRepair": 49959
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C040",
@@ -24937,7 +24953,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1092,
+        "confirmationToHome": 5910,
+        "totalIncludingLaunchesAndRepair": 27309
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C058",
@@ -24967,7 +24988,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 2165,
+        "confirmationToHome": 7256,
+        "totalIncludingLaunchesAndRepair": 26951
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C069",
@@ -24996,7 +25022,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1572,
+        "confirmationToHome": 14127,
+        "totalIncludingLaunchesAndRepair": 38497
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C086",
@@ -25025,7 +25056,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1100,
+        "confirmationToHome": 13147,
+        "totalIncludingLaunchesAndRepair": 35655
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C096",
@@ -25056,7 +25092,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1214,
+        "confirmationToHome": 6096,
+        "totalIncludingLaunchesAndRepair": 28850
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C107",
@@ -25084,7 +25125,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1060,
+        "confirmationToHome": 4328,
+        "totalIncludingLaunchesAndRepair": 26344
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C129",
@@ -25114,7 +25160,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 3092,
+        "confirmationToHome": 10494,
+        "totalIncludingLaunchesAndRepair": 43013
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C135",
@@ -25140,15 +25191,27 @@
           "routes": [
             "C144"
           ]
+        },
+        {
+          "test": "testS11OneReviewedBinThroughPickedOrderAndBookedDispatch",
+          "assertions": 114,
+          "file": "operational-pairs.json",
+          "routes": [
+            "C364",
+            "C144",
+            "C358",
+            "C360"
+          ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1041,
+        "confirmationToHome": 13761,
+        "totalIncludingLaunchesAndRepair": 33352
+      },
       "status": "partial business evidence",
-      "additionalCoreJourneys": [
-        "C358",
-        "C360",
-        "C364"
-      ]
+      "additionalCoreJourneys": []
     },
     "S12": {
       "name": "Mine operations",
@@ -25184,7 +25247,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 4753,
+        "confirmationToHome": 7521,
+        "totalIncludingLaunchesAndRepair": 33585
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [],
       "cautions": {
@@ -25215,7 +25283,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1074,
+        "confirmationToHome": 6851,
+        "totalIncludingLaunchesAndRepair": 27983
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": []
     },
@@ -25243,7 +25316,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1197,
+        "confirmationToHome": 6220,
+        "totalIncludingLaunchesAndRepair": 27921
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": []
     },
@@ -25269,7 +25347,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 980,
+        "confirmationToHome": 11222,
+        "totalIncludingLaunchesAndRepair": 28212
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": []
     },
@@ -25293,7 +25376,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 4750,
+        "confirmationToHome": 7635,
+        "totalIncludingLaunchesAndRepair": 33608
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C202",
@@ -25323,7 +25411,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1176,
+        "confirmationToHome": 3685,
+        "totalIncludingLaunchesAndRepair": 32494
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C215",
@@ -25357,7 +25450,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1081,
+        "confirmationToHome": 12856,
+        "totalIncludingLaunchesAndRepair": 34670
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": []
     },
@@ -25381,7 +25479,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1011,
+        "confirmationToHome": 4612,
+        "totalIncludingLaunchesAndRepair": 21392
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C237",
@@ -25408,7 +25511,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1218,
+        "confirmationToHome": 7162,
+        "totalIncludingLaunchesAndRepair": 32512
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C244",
@@ -25438,7 +25546,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1071,
+        "confirmationToHome": 14628,
+        "totalIncludingLaunchesAndRepair": 42712
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C257",
@@ -25472,7 +25585,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 2431,
+        "confirmationToHome": 9865,
+        "totalIncludingLaunchesAndRepair": 37766
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": []
     },
@@ -25497,7 +25615,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1071,
+        "confirmationToHome": 7426,
+        "totalIncludingLaunchesAndRepair": 28588
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C276",
@@ -25537,7 +25660,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 3089,
+        "confirmationToHome": 8190,
+        "totalIncludingLaunchesAndRepair": 34003
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": []
     },
@@ -25562,7 +25690,12 @@
           ]
         }
       ],
-      "dashboard": "desktop and mobile, original engine",
+      "dashboard": "desktop and mobile on corrected engine. Selection restore covered on previous engine.",
+      "browserMs": {
+        "navigationToPlan": 1161,
+        "confirmationToHome": 5112,
+        "totalIncludingLaunchesAndRepair": 27334
+      },
       "status": "partial business evidence",
       "additionalCoreJourneys": [
         "C276",
@@ -69610,7 +69743,7 @@
       "installation": "passed",
       "businessSignoff": false,
       "ownerBrowser": false,
-      "inInstalledScenario": false
+      "inInstalledScenario": true
     },
     {
       "suiteId": "S11",
@@ -69619,7 +69752,7 @@
       "installation": "passed",
       "businessSignoff": false,
       "ownerBrowser": false,
-      "inInstalledScenario": false
+      "inInstalledScenario": true
     },
     {
       "suiteId": "S11",
@@ -69628,7 +69761,7 @@
       "installation": "passed",
       "businessSignoff": false,
       "ownerBrowser": false,
-      "inInstalledScenario": false
+      "inInstalledScenario": true
     },
     {
       "suiteId": "S11",
