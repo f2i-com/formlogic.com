@@ -1,7 +1,9 @@
 """Run the owner setup and independent review in a guarded local candidate.
 
-Use --only C026 to select one workflow. Repeat --only for a batch. Each run uses
-temporary MySQL, synthetic identities, actual guest handlers and the local UI build.
+Use --only C026 to select one workflow. Repeat --only for a batch. Use
+--legacy all for the separate 12 equipment and mine operations journeys.
+Each run uses temporary MySQL, synthetic identities, actual guest handlers
+and the local UI build.
 """
 import argparse
 import hashlib
@@ -9,6 +11,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+
 import re
 import secrets
 import shutil
@@ -16,6 +19,11 @@ import socket
 import subprocess
 import tempfile
 import time
+
+if __package__:
+    from .browser_runtime import stamp
+else:
+    from browser_runtime import stamp
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -25,6 +33,8 @@ ROUTES = (
     'C036', 'C127', 'C168', 'C440', 'C145', 'C165', 'C088', 'C285',
     'C434', 'C444', 'C282', 'C442', 'C447', 'C075', 'C176', 'C253', 'C260', 'C281',
 )
+LEGACY = {'mining': ('C153', 'C154', 'C155', 'C158', 'C371', 'C160', 'C159', 'C156', 'C157'),
+          'quarry': ('C161', 'C162'), 'hire': ('C004',)}
 FLAGS = ('DISCOVERY', 'INSTALL', 'DELIVERY', 'REVIEW_INBOX', 'EXTRA_LOOKUPS', 'PRIVATE_LOOKUPS',
          'FINANCE_REVIEW', 'HANDOFF_REVIEW', 'RELEASE_REVIEW', 'OWNER_SETUP')
 ALLOWED = {'PATH', 'HOME', 'SYSTEMROOT', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA',
@@ -49,7 +59,7 @@ def guarded(host):
     return backend
 
 
-def workspace_runner(tmp, backend):
+def workspace_runner(tmp, backend, legacy=False):
     # Reuse the existing isolated MySQL setup and shutdown logic. Replace only
     # its browser fixture selector and its developer-oriented web server hook.
     source = (ROOT / 'scripts/test-workspace.py').read_text(encoding='utf8')
@@ -58,7 +68,8 @@ def workspace_runner(tmp, backend):
     source = source[:start] + source[end:]
     old = 'suites=["--filter","testCreateBrowserFixture","tests/Integration/MiningWorkspaceTest.php"]'
     check(source.count(old) == 1, 'Recheck the browser fixture selector')
-    source = source.replace(old, 'suites=["--fail-on-skipped","tests/Integration/SuiteSetupTest.php"]')
+    fixture = 'LegacyBrowserTest' if legacy else 'SuiteSetupTest'
+    source = source.replace(old, f'suites=["--fail-on-skipped","tests/Integration/{fixture}.php"]')
     driver = tmp / 'workspace_runner.py'
     driver.write_text(source, encoding='utf8')
     spec = importlib.util.spec_from_file_location('workspace_runner', driver)
@@ -81,8 +92,7 @@ def browser(tmp, env, args):
     api = home / 'backend'
     dist = home / 'ui/dist'
     check(not (api / '.env').exists(), 'The browser copy must not contain a dotenv file')
-    for case in seed['cases']:
-        native = Path(case['files']).resolve(strict=True)
+    for native in {Path(case['files']).resolve(strict=True) for case in seed['cases']}:
         check(tmp in native.parents and home not in native.parents, 'Expected a separate disposable guest folder')
         shutil.copytree(native, api / 'storage/native-apps', dirs_exist_ok=True)
     for folder in ('storage/forms', 'storage/packs', 'storage/uploads', 'logs'):
@@ -99,7 +109,7 @@ def browser(tmp, env, args):
     # directly via getenv(). Keep the per-run secrets in the child process only.
     settings = {key: value for key, value in env.items() if key.upper() in ALLOWED}
     settings.update({key: env[key] for key in ['DB_HOST', 'DB_PORT', 'DB_USERNAME', 'DB_PASSWORD', 'DB_DATABASE']})
-    settings.update({'SUITES_' + flag: '1' for flag in FLAGS})
+    settings.update({'SUITES_' + flag: '1' for flag in args.flags})
     settings.update(APP_ENV='development', APP_URL=base, CORS_ALLOWED_ORIGINS=base,
                     FORMLOGIC_WEB_ROOT=dist.as_posix(), JWT_SECRET=secrets.token_hex(32),
                     AUDIT_HMAC_KEY=secrets.token_hex(32), DATA_ENCRYPTION_KEY=secrets.token_hex(32),
@@ -139,14 +149,20 @@ def main():
     parser.add_argument('--host', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--stage', type=Path, default=WORKSPACE / 'authoritiesFinal13')
-    parser.add_argument('--only', choices=ROUTES, action='append')
+    groups = parser.add_mutually_exclusive_group()
+    groups.add_argument('--only', choices=ROUTES, action='append')
+    groups.add_argument('--legacy', choices=['all', *LEGACY])
     parser.add_argument('--dist', type=Path, default=ROOT / 'formlogic/ui/dist')
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--decline', dest='action', action='store_const', const='decline')
     action.add_argument('--revoke', dest='action', action='store_const', const='revoke')
     parser.set_defaults(action='send')
     args = parser.parse_args()
-    args.only = args.only or list(ROUTES)
+    if args.legacy:
+        check(args.action == 'send', 'Legacy operations have route-specific decisions')
+        args.only = [route for group in LEGACY.values() for route in group] if args.legacy == 'all' else LEGACY[args.legacy]
+    else:
+        args.only = args.only or list(ROUTES)
     check(len(set(args.only)) == len(args.only), 'Duplicate route')
     args.host = args.host.resolve(strict=True)
     args.stage = args.stage.resolve(strict=True)
@@ -157,6 +173,7 @@ def main():
           'Use a fresh output directory inside .git/workspace, separate from the host')
     check((args.dist / 'index.html').is_file(), 'Build the UI or use --dist')
     api = guarded(args.host)
+    runtime = stamp(args.host, args.dist, args.legacy)
     args.out.mkdir(parents=True)
     catalogue = args.host / 'catalogue'
     clean = {key: value for key, value in os.environ.items() if key.upper() in ALLOWED}
@@ -164,7 +181,8 @@ def main():
                  FORMLOGIC_HANDOFF_ROOT=str(HERE.parent / 'handoffs'), FORMLOGIC_RELEASE_ROOT=str(HERE),
                  FORMLOGIC_AUTHORITY_STAGE=str(args.stage),
                  FORMLOGIC_HANDOFF_IDS=','.join(args.only))
-    clean.update({'SUITES_' + flag: '1' for flag in FLAGS})
+    args.flags = ('DISCOVERY', 'INSTALL', 'DELIVERY') if args.legacy else FLAGS
+    clean.update({'SUITES_' + flag: '1' for flag in args.flags})
     os.environ.clear()
     os.environ.update(clean)
     with tempfile.TemporaryDirectory(prefix='fl-workspace-') as directory:
@@ -174,16 +192,23 @@ def main():
         isolated = tmp / 'formlogic/backend'
         for folder in ('resources', 'vendor', 'public', 'src', 'database', 'config', 'bin', 'tests'):
             shutil.copytree(api / folder, isolated / folder, ignore=shutil.ignore_patterns('.env*', '*.log'))
-        shutil.copy2(HERE / 'SuiteSetupTest.php', isolated / 'tests/Integration/SuiteSetupTest.php')
+        fixture = 'LegacyBrowserTest.php' if args.legacy else 'SuiteSetupTest.php'
+        shutil.copy2(HERE / fixture, isolated / 'tests/Integration' / fixture)
         for name in ('composer.json', 'composer.lock', 'phpunit.xml'):
             shutil.copy2(api / name, isolated / name)
         for directory in ('storage/forms', 'storage/hosted-apps', 'storage/native-apps',
                           'storage/packs', 'storage/pack-screenshots', 'storage/uploads', 'logs'):
             (isolated / directory).mkdir(parents=True, exist_ok=True)
         shutil.copytree(args.host / 'docs/connections', tmp / 'docs/connections')
-        runner = workspace_runner(tmp, isolated)
+        runner = workspace_runner(tmp, isolated, args.legacy)
         runner.browser_check = lambda root, env: browser(root, env, args)
-        return runner.run_tests(tmp, catalogue, [], False, True)
+        status = runner.run_tests(tmp, catalogue, [], False, True)
+        if not status:
+            check(runtime == stamp(args.host, args.dist, args.legacy), 'Browser runtime changed during the run')
+            (args.out / 'runtime.json').write_text(json.dumps({
+                'runtime': runtime, 'action': args.action, 'legacy': args.legacy, 'routes': args.only,
+            }, indent=2) + '\n', encoding='utf8')
+        return status
 
 
 if __name__ == '__main__':

@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
+const { authorityJourney } = require('./mapping-browser.cjs');
 const { chromium, expect: baseExpect } = createRequire(path.resolve(__dirname, '../../../formlogic/ui/package.json'))('@playwright/test');
 const expect = baseExpect.configure({ timeout: 30000 });
 const [base, file, out, action = 'send'] = process.argv.slice(2);
@@ -20,7 +21,17 @@ async function session(browser) {
   page.setDefaultTimeout(30000);
   const errors = [];
   page.on('pageerror', err => errors.push(err.name));
-  return { page, errors, authenticated: false, seen: [] };
+  const seen = [];
+  page.on('request', req => {
+    if (req.method() === 'POST' &&
+        /^\/api\/(?:apps\/[^/]+\/workspace|suite-installations\/[^/]+\/(?:review|setup)|suite-handoffs)$/.test(new URL(req.url()).pathname)) {
+      seen.push(Date.now());
+    }
+  });
+  page.on('response', res => {
+    if (res.status() === 429) errors.push('rate-limited');
+  });
+  return { page, errors, authenticated: false, seen };
 }
 
 async function enter(actor, address, email, password) {
@@ -233,6 +244,10 @@ async function receive(reviewer, fixture, setup, seed) {
 
 // Both HTTP routes use the host's 30-per-minute, per-authenticated-user limiter.
 async function reserve(actor, calls) {
+  while (actor.seen.length && actor.seen[0] <= Date.now() - 61000) actor.seen.shift();
+  // An idle workspace periodically refreshes its grants. Leave it while the
+  // test is waiting to avoid consuming another user's turn at the limiter.
+  if (actor.seen.length + calls > 29) await actor.page.goto('about:blank');
   while (actor.seen.length + calls > 29) {
     const delay = actor.seen[0] + 61000 - Date.now();
     if (delay > 0) await actor.page.waitForTimeout(delay);
@@ -251,6 +266,25 @@ async function run() {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   try {
+    if (fixture.legacy) {
+      assert.equal(action, 'send');
+      const owner = await session(browser);
+      const { legacyJourney } = require('./legacy-browser.cjs');
+      const receipts = {};
+      const outsider = fixture.reviewerEmail ? await session(browser) : null;
+      for (const row of fixture.cases) {
+        route = row.route;
+        console.log('Checking installed wizard', route);
+        await reserve(owner, ['C153', 'C154', 'C155', 'C158', 'C160', 'C371'].includes(route) ? 6 : 18);
+        const result = await legacyJourney({ owner, outsider, fixture, row, route, base, receipts, enter, layout,
+          mobile, desktop, expect, step: value => { stage = value; } });
+        assert.deepEqual(owner.errors, []);
+        results.push({ route, ...result, viewports: [390, 1440] });
+        fs.writeFileSync(path.join(out, 'owner-results.json'), JSON.stringify(results, null, 2) + '\n');
+        console.log('Verified', route, result.operation);
+      }
+      return;
+    }
     let owner, ownerEmail;
     const reviewer = await session(browser);
     const account = row => row.ownerEmail || fixture.ownerEmail;
@@ -266,13 +300,14 @@ async function run() {
       route = data.route;
       assert.match(route, /^C\d{3}$/);
       assert(!Object.hasOwn(ids, route));
-      const ownerCalls = action === 'revoke' ? 7 : 6;
-      const reviewerCalls = action === 'revoke' ? 4 : 3;
+      const mappingJourney = ['C075','C176','C253','C260','C281'].includes(route) && action !== 'revoke';
+      const ownerCalls = mappingJourney ? 20 : action === 'revoke' ? 7 : 6;
+      const reviewerCalls = mappingJourney ? 7 : action === 'revoke' ? 4 : 3;
       await reserve(owner, ownerCalls);
+      await reserve(reviewer, reviewerCalls);
       console.log('Checking owner and assigned member', route);
       const setup = await prepare(owner, { ...fixture, ownerEmail }, data);
       const authority = setup.info.kind === 'authority';
-      if (!authority) await reserve(reviewer, reviewerCalls);
       const recipient = authority ? 'standard-wizard' : await receive(reviewer, fixture, setup, data);
       if (action === 'revoke') {
         await setup.input('revoke').click();
@@ -285,18 +320,19 @@ async function run() {
           await expect(reviewer.page.getByRole('alert').filter({ hasText: 'unavailable' })).toBeVisible();
         }
       }
+      let mapping;
       if (authority && action !== 'revoke') {
         await setup.input('link').click();
         await expect(owner.page.getByTestId('suite-setup-' + route)).toBeVisible();
         await expect(owner.page.getByRole('button', { name: 'Review a new mapping', exact: true }).first()).toBeVisible();
+        mapping = await authorityJourney({ owner, reviewer, fixture, row, action, route, base,
+          enter, layout, mobile, desktop, expect, step: value => { stage = value; } });
       }
       assert.deepEqual(owner.errors, []);
       assert.deepEqual(reviewer.errors, []);
       const result = { route, owner: setup.info.kind === 'review' ? 'sent' : 'granted', recipient,
-        history: 'reopened', revoked: action === 'revoke', viewports: [390, 1440] };
+        history: 'reopened', revoked: action === 'revoke', viewports: [390, 1440], ...(mapping && { mapping }) };
       results.push(result);
-      owner.seen.push(...Array(ownerCalls).fill(Date.now()));
-      if (!authority) reviewer.seen.push(...Array(reviewerCalls).fill(Date.now()));
       fs.writeFileSync(path.join(out, 'owner-receipts.json'), JSON.stringify(ids));
       fs.writeFileSync(path.join(out, 'owner-results.json'), JSON.stringify(results, null, 2) + '\n');
       console.log('Verified', route, result.owner, result.recipient, '390 and 1440 px');
@@ -307,6 +343,6 @@ async function run() {
 }
 run().catch(error => {
   // Avoid printing login parameters, DOM fragments, grant tokens or authorised record data.
-  console.error('Owner browser failure', route, stage, error.name, error.stack?.match(/owner-browser\.cjs:\d+/)?.[0] || '');
+  console.error('Owner browser failure', route, stage, error.name, error.stack?.match(/(?:owner|mapping|legacy)-browser\.cjs:\d+/)?.[0] || '');
   process.exitCode = 1;
 });
