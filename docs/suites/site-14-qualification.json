@@ -1,0 +1,1690 @@
+{
+  "schema": 1,
+  "deployed": false,
+  "publicPins": "e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212",
+  "pins": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+  "inputs": {
+    "docs/suites/authority-trials.json": "1a81d642b917060cc276a7dd719abe4ec1d50dc4d125b7f3b7ab34ec4bc13f27",
+    "docs/suites/handoffs.json": "c106c24e9116a60bdd919425dd68c833d7b81e90009c38e5cfecefcf4ae4b833",
+    "docs/suites/paired-browser.json": "0bdaa2e03ce0688ab03505c8eec67ba32d479fd59e2a0283ed0ac0a844eb3d6a",
+    "formlogic/backend/public/index.php": "f7b489b615863bf9d172f4e84cc7a49e382643e548169976c701276c4c9d5b80",
+    "formlogic/backend/resources/suites/catalogue.v1.json": "09c5e12d4aa4e255d5c60187bd363dd2bf1e011f2e6024e0a18b093317dae9e8",
+    "formlogic/backend/resources/suites/pack-pins.json": "e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212",
+    "formlogic/backend/src/Controllers/SuiteSetupController.php": "de017927b96c806cae57bda241e05a07b31e92237c7ded5abc2530ca26aad3cb",
+    "formlogic/backend/src/Services/NativeAppVersions.php": "70a180bb3bf3891beb3b619d14a25e76feae8f1f48b01b9dc4d817f186edd23c",
+    "formlogic/backend/src/Services/SoftnAppTools.php": "7e3d4a30c8729be35f32dcf1d132c2510b1f841fdd52e586b634764adb33e65f",
+    "formlogic/backend/src/Services/SuiteSetup/AuthorityForms.php": "30121b9cd24fb1c3ffdda4d97d731aa84f9d393f098da4cf302effe8c73b431a",
+    "formlogic/backend/src/Services/SuiteSetup/OwnerSetup.php": "293531a224537e3486f3980a0aa13b24d7d8938beb08f56f9aede71d359aa58a",
+    "formlogic/backend/src/Services/SuiteSetup/PairForms.php": "82f30cdb8400c36c25f39d34fa50d3c5e00f8028ac4917b00b1cfb8448237032",
+    "formlogic/backend/tests/fixtures/suites/candidates.json": "8370d2078277e7c755e1751ea21ffbd41bef1232831ff70a8b2cd8353b528002",
+    "formlogic/backend/tests/Unit/NativeAppVersionsTest.php": "5224cc41a0fc3f27bff4599e9f60a7594fc17baeb5cd4cc36d544388efd2f0bd",
+    "formlogic/ui/src/components/apps/OwnerDecisionFields.tsx": "8ccd8dce73904e0324fb1e4ac41e5a2ab48491d9a52c98fbce5a8fd99362a87f",
+    "formlogic/ui/src/components/apps/ownerDecisions.ts": "2b80342f41c56a707da0ca88610eafacf0dbc7e4569cd9363c33540c4fb3c6fa",
+    "formlogic/ui/src/components/apps/workspaceCandidate.ts": "b454220187ff6457df324452212558abd661acfc150cc1a10f81fc7b258e6f97",
+    "formlogic/ui/src/components/apps/workspaceRelease.generated.ts": "f7a8915a675bf256c213c8c8d38551e5fc21a5ecf8975253f6ddc05a9820e32b",
+    "formlogic/ui/src/components/suites/ConnectionReview.tsx": "d6168d0b54f8144ab7063ce4702ac59d8c6d58c81b86a9c895e85980b2d27e6e",
+    "formlogic/ui/src/components/suites/setup/Access.tsx": "636fdb76f7b34745947f7df5d88d453f15e98150f9aa70a3f3a94486502657e6",
+    "formlogic/ui/src/components/suites/setup/client.ts": "ab4a6f97c6de3c41e63092115355c72801cd68b222f02f02ac6ef509c71d701f",
+    "formlogic/ui/src/components/suites/setup/entry.ts": "51cbee7683aa2b2a4b26144fe5a45fb3b0ad923d2c1e5ff3bccab2f2559cb8b1",
+    "formlogic/ui/src/components/suites/setup/EvidenceForm.tsx": "42cbc7f930b8d0855c73c634e702f7169df1d6d2d672a6b5c2e128135fa27def",
+    "formlogic/ui/src/components/suites/setup/Fields.tsx": "48bdba5d114e99432e154547645f5dac9e9691c5cdb466f48f22c5ff6d31ea7e",
+    "formlogic/ui/src/components/suites/setup/guidance.ts": "9382be2eb7b12003cad8e17ecd2bf4eef5e1ca3957ff778697b8f91d9143d2cd",
+    "formlogic/ui/src/components/suites/setup/model.test.ts": "2980de28dfc5b74f1a72de7324ef977128bce2d68ebb07646990d578092db209",
+    "formlogic/ui/src/components/suites/setup/model.ts": "3246737cfc552c880c008ed7eee2eb708586b38c325e448081323d25dc6d725b",
+    "formlogic/ui/src/components/suites/setup/Review.tsx": "1f06fe733f994967a0c064f9f526598d676cb40877c72f130a951e60dd2c0a5e",
+    "formlogic/ui/src/components/suites/setup/setup.css": "e9aa2ed33746ae35c949afeffd8f5f9dc2fc975d438cf751546177e34f9c031a",
+    "formlogic/ui/src/components/suites/setup/SuiteSetup.test.tsx": "7d9e7e58339cadd513837a2c88a5af61d32d9f1a105cc5a91ef8c6b243024a9f",
+    "formlogic/ui/src/components/suites/setup/useExpired.ts": "32cc17dc394a6dbe1aebab3bf3b1522d9b9a1d465f5b9d433c156ddea94c6a97",
+    "formlogic/ui/src/components/suites/setup/Wizard.tsx": "7784b4f9be33279fc01a4ab661a5ef2a77d7142869eeae55613fbf23944ce11b",
+    "formlogic/ui/src/components/suites/SuiteWorkspace.tsx": "1731e80072eb7f2b3477f6298617d7abcba5f34578382419324218d73b42570f",
+    "formlogic/ui/src/lib/api.ts": "2c474e68e031e6b2e0362ae9ce2100121c3767c2008aef04e02f2c6fb9a59d17",
+    "formlogic/ui/src/pages/apps/SuiteSetup.tsx": "9d2f6e246b6ca74665e6660fc038f9b24b31d6811c20f056fd0bc8220f250689",
+    "scripts/suites/authorities/AcceptedAuthority.php": "dd7397eca20cf78a092a78dc9844d80a8decb0a5e52c0e8638a17790d5fb33a7",
+    "scripts/suites/candidate-guard.php": "b0bd77976bdf9e5aa413a8367f51cbf751d7a868a22b94d151d87343a621947d",
+    "scripts/suites/release/002_setup.sql": "8db3779eecae0d769aa5998c5480fe4e1397a9a9dff55f1c01efa56ac1175994",
+    "scripts/suites/release/authority-chain.php": "d51d2557876b25efb26860567807bebeb5e66af7efc8d8a1612bb311fe77a13e",
+    "scripts/suites/release/authority-fixtures.php": "9d87ecc6258124c9e76e792e8270c9981839ac65dc14537832df87c928cba990",
+    "scripts/suites/release/authority-native.php": "1fb7cb50b00c2fe33f90b58c574f6e47bc17475e553a38cdfe75b070a24b2409",
+    "scripts/suites/release/authority-wizard.php": "3bee174a5f700ff6058273bacdb5bffe41d00c18d085df8be02f1fe62a591712",
+    "scripts/suites/release/authority-wizard.py": "9cc7c28a6ec92e4fc4bdcf9ec7b7170b9563345db2eb1cbfc1e725c898a73ec4",
+    "scripts/suites/release/authority_expiry.py": "8d2e554990cb517fabe6a2556f48b57978e7451e37d7c1b7c7084d61c58ea8ef",
+    "scripts/suites/release/browser.py": "c3559520c6802de11dffa645cb92c07e196ec6bc778038887b6a639d09784d83",
+    "scripts/suites/release/build.py": "9706336dacdfa001be20538c1933dd94810c947bdd65c0e91e18953144c43d98",
+    "scripts/suites/release/catalogue.php": "209c287eb5065d696fc0a80c65e30c13fa3eaeb24d14d121d64329ee1c964687",
+    "scripts/suites/release/evidence.py": "62319479f34e43f645e0d8424de0649a974370d2a3f3229a9d4035e69c5b4db5",
+    "scripts/suites/release/families.py": "195e152e5872dd0a0e9d3a0efea832f93b971f627705fb2f25ead9dfa15816e4",
+    "scripts/suites/release/legacy.py": "e52f519aec3bbaa31cb3a8ffce8408d004732bfa537141b3b207ae3d7a704b2b",
+    "scripts/suites/release/legacy_merge.py": "460bc44ff2dd696c836df17452eb969fa00ebaab10d6de95c68b1a8a1ed25c4e",
+    "scripts/suites/release/legacyQualificationTest.php": "e9ff0eb8048328326e22fd5fce2eac653c9299a3ccad4b0c953576ff3e1d5914",
+    "scripts/suites/release/native-upgrade.php": "907a21d094039f35bd3cf562082a9669d8bf7c6f841f9d470354b7261c4966a6",
+    "scripts/suites/release/native-upgrade.py": "998c8665390bec4d0f551ff4b718506a50d99357c4ed92eaa08dd446d8947256",
+    "scripts/suites/release/owner-browser.cjs": "c185333cdd91b96cac4ebaf5e6c65879ed9f8ef50379f6ecc780e3de24cf4cc9",
+    "scripts/suites/release/package.py": "c1ee88c7a56b67b31ce21de00e06bfa43b45b2c7d7cdac73eb429c795361dc76",
+    "scripts/suites/release/qualify.py": "a30a2540ef75db70e69d45bcc56255991f844bbd0ca76d785eb99bc54c3acee0",
+    "scripts/suites/release/retained.py": "00858a01d2cb0f197fa3344d89b09b6afce73fc202a8a494293fa5aa98b3d2d3",
+    "scripts/suites/release/selectors.php": "934dfec3d5d272c18ed3e6774a01f1fcba4832e08779222522f56d2e3afed8fa",
+    "scripts/suites/release/SuiteSetupTest.php": "df8716f843be7341ba7c99de60751ecdb83d85d01afe1c2f4d276328c697eb20",
+    "scripts/suites/release/upgrade.php": "795e7ffb5938c35684829f1abb8ccf423a96279040770e761d11df03c1549540",
+    "scripts/suites/release/upgrade.py": "59ec98da6d6916c8abc9b98342358be38779fb9f3e52cca835df7a6fd01b631b",
+    "scripts/suites/stage-candidates.py": "1621305e666c357dacc10cfe05d16ef01fbf54263430ab8b902e335f91360acc"
+  },
+  "files": {
+    "catalogue/FL-001/pack/fl-001-equipment-hire.softn": "9f8f431e76cd0ff5e128de90af161e3309eadc9b709ffef6b28216ddb3a5f3d3",
+    "catalogue/FL-001/pack/install.json": "ed60bc9ad98b1e9783ac79eefa52b1a48c341530d11cdeb52d2f2671700eeb03",
+    "catalogue/FL-001/pack/pack.json": "91f57b64f11e972a7d2c52d07fbf155f0eb7d66b97c5377a58c1eac238e96b62",
+    "catalogue/FL-013/pack/fl-013-electrical-contractor.softn": "9651386f52140e5b2b97ee25cab815845a50b969878f7acba8a7531a2d1dfb7a",
+    "catalogue/FL-013/pack/install.json": "3baa41026f4da1971f0a8a68225ce126a21d84c44cc00951affe247da31bca37",
+    "catalogue/FL-013/pack/pack.json": "221f57b77b479574a1fe527251ed1249f879a7ad83d40630449c1e9a80f243e2",
+    "catalogue/FL-019/pack/fl-019-solar-panel-cleaning.softn": "6499bc2c9896ccd441054feb55c9cc2805ea3ebdb3492a6c5ae5c4558c59f1bf",
+    "catalogue/FL-019/pack/install.json": "739e8126898ebe30cc470c36b545bf5cb6a0f7fd38eee3938b84bb43ac24f84f",
+    "catalogue/FL-019/pack/pack.json": "251d4a468ed6849da6d66a9535980c5628b4e73397816d1249fed4f631c066d6",
+    "catalogue/FL-045/pack/fl-045-windscreen-replacement.softn": "5011b1169cdd93004489d8efa9baf82aa19cca970072ad66417d63bbd2d2c29a",
+    "catalogue/FL-045/pack/install.json": "c837b9c2278fdc106c9e9ba14d7c431e4dc620af97d722822c9227d12184d990",
+    "catalogue/FL-045/pack/pack.json": "fe201bf0bd78e28df41056dcfc6666f9ab9611eabc1ec797851daeeec1d44cdc",
+    "catalogue/FL-054/pack/fl-054-physical-key-register.softn": "47acf3365d9200a810d92b515c0a13f83ca0edba4be5ec3a3c9e49b1b530217b",
+    "catalogue/FL-054/pack/install.json": "459d206dc1cedeaff1916481fce08db8102d5f308d71838ad4fbee2e4b23fc1e",
+    "catalogue/FL-054/pack/pack.json": "bc09c9eb56a3cdcf513b00bd54503e4b966e59cf4de2fd7ca0ef814724179872",
+    "catalogue/FL-085/pack/fl-085-bicycle-custom-builds.softn": "c446324f7f00dca861f900e407a6fc8358f958474137a35efeff4f83edf0f61b",
+    "catalogue/FL-085/pack/install.json": "c6001cc96d033256ef8bc36500b92c98e6868e45ccb00f8353c17c0aad17e60e",
+    "catalogue/FL-085/pack/pack.json": "2f81afb1ccbd0a07ba0f6d18bcf9dac385c7ec728264ad9d2e5e2fde2619e9a7",
+    "catalogue/FL-091/pack/fl-091-factory-work-orders-routing.softn": "42ec2ea38f824089075f82ee8af09164330d6bfc4b149df6784220c3d9df6eaa",
+    "catalogue/FL-091/pack/install.json": "bd3ccd00268b3c1c5a091b8f85d8ac8305e00d3d14fcd774dcdd885ad27e134b",
+    "catalogue/FL-091/pack/pack.json": "9329a78a0cf1d220f776d6cd2d18b81dbfa32a27a21f63202c43345648e897ed",
+    "catalogue/FL-103/pack/fl-103-livestock-agistment-billing.softn": "b17599ffe9b088706e7d14ac21209085cd4b635a7cd6bbbbd290fa713a0a83ca",
+    "catalogue/FL-103/pack/install.json": "a5a308ad37dd54940f7dcefdb1adb0fd96ba106667b6fba386a3a22f996a6f01",
+    "catalogue/FL-103/pack/pack.json": "f3bd51916863424f4fa82be7be82e679ff7ae2f62ab0a1c0584315b6635f56cf",
+    "catalogue/FL-111/pack/fl-111-mine-shift-handover.softn": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c",
+    "catalogue/FL-111/pack/install.json": "c61179af3a52e907f2f932776c4778e194b8ee7ed93e1b40adff41d624ca92c8",
+    "catalogue/FL-111/pack/pack.json": "0be5891e710deceabef180bf6457ff64c98a198c280475ac14ee3814468b8885",
+    "catalogue/FL-112/pack/fl-112-quarry-weighbridge-dockets.softn": "03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9",
+    "catalogue/FL-112/pack/install.json": "a64058bde6a68b4e7b4f654ed14d136ee08d8f16016af5a555d3a9220c1f3d61",
+    "catalogue/FL-112/pack/pack.json": "518ce6978453ba2a2f76e06816b8b4a7e4d2f94de62c941536bfc504b4d4e361",
+    "catalogue/FL-113/pack/fl-113-mining-component-rebuilds.softn": "c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5",
+    "catalogue/FL-113/pack/install.json": "695d5ad07943b04fb59e1bde875bdd2074de925e036e87410d1378237cdb1b2a",
+    "catalogue/FL-113/pack/pack.json": "ff53799fc80f77b5b726a10e7ce22adbbc8dd5e2d192642f7233c003767ef5af",
+    "catalogue/FL-114/pack/fl-114-drill-core-sample-register.softn": "66c587f00c94bb1acd249a4038301fae9290ed6815cc111e0091da8e41447798",
+    "catalogue/FL-114/pack/install.json": "8f3f2cbfb9a824a2fff49fad6a649235787651cd11fd5bdbe33b02754cbc4a78",
+    "catalogue/FL-114/pack/pack.json": "40859abe236018fdbe609eb6e2a0ac159d4860fd134d4dd8884abbdf9c6995f4",
+    "catalogue/FL-115/pack/fl-115-ore-stockpile-reconciliation.softn": "2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d",
+    "catalogue/FL-115/pack/install.json": "14845f0fecaf0d06e932fec7c4bc66e745ec20f6565e498778ab13e9c1e48661",
+    "catalogue/FL-115/pack/pack.json": "1950ad98f0bb3edae1fce0e7cab32b34334821b2046979a924b925c364bc6242",
+    "catalogue/FL-116/pack/fl-116-haul-road-maintenance.softn": "8a5d868d56a368dd31532f9fb942df6de0f72c207f69d9e9c18b07f0b7332be9",
+    "catalogue/FL-116/pack/install.json": "b4702db707b5b88b42e7a8c68f10977e256ed6d45e0f5b9a237c7b4af9a8eb20",
+    "catalogue/FL-116/pack/pack.json": "b47cdc00038af40b223e0ea8088a2076eddace401285fd6f9dcb55332083dcc5",
+    "catalogue/FL-117/pack/fl-117-heavy-equipment-standby.softn": "9c479193f081f84f9973c7c8b1445f6f0cd393a343a4b727ae0e165517f5feb0",
+    "catalogue/FL-117/pack/install.json": "468aa8a5f957ff97d09702fa0203f1d58255f478d692031439c9beaca7c330fd",
+    "catalogue/FL-117/pack/pack.json": "0b2cc0a8de223f7c8b92ffdb8c5959788127fe6e0d0a6e52ab89ea9152a1ae98",
+    "catalogue/FL-119/pack/fl-119-contract-mining-claims.softn": "92df6e7fe5dee3827ed04e0a7c7e614d7ab441a13ba774dd7f0aab6a8aec90b6",
+    "catalogue/FL-119/pack/install.json": "5bc897a7934f493498e6dd33134f8c1ca265b31128f42ad623ceb3887dc7d68f",
+    "catalogue/FL-119/pack/pack.json": "e1af90be869c9e218cd165580d282bcaa7abd2a9f9a2c282f24912f052ec794a",
+    "catalogue/FL-125/pack/fl-125-environmental-sample-custody.softn": "3ca3191816a9b0f8d96f18aed6057a5bd3e34b538c0a355fee9c8535c6cbfab7",
+    "catalogue/FL-125/pack/install.json": "88df507316fd684d1aea1ab58991944f1314d9ba1dc195ab2c84f33984c436b3",
+    "catalogue/FL-125/pack/pack.json": "64812012b140a3f4225a439bf4a689971f8ee662343c0b4fefcc48c48187e99d",
+    "catalogue/FL-136/pack/fl-136-equestrian-stable-boarding.softn": "a3004aa271416bd8a1dee2632a26d3c1cf664527095695ddb072bcac38151ea1",
+    "catalogue/FL-136/pack/install.json": "abdea24b3eafde44691f85f3b716aaf40891883bd9c2bedae1b848c6df329308",
+    "catalogue/FL-136/pack/pack.json": "0208f6a53aded7b7c59c51a6bb1e770da27d499267bef757177e96d7ec5f6e7a",
+    "catalogue/FL-145/pack/fl-145-home-support-visits.softn": "0cf9cb6a243d6ba41ca9b422090df0ab3530f27393cac345d38a73219305cf8b",
+    "catalogue/FL-145/pack/install.json": "473b2623660dab0c422be1984b86439e40e030169bd01c9d2e1f97438d4e8543",
+    "catalogue/FL-145/pack/pack.json": "338b23ef6f2a7eb0b85730e9d0ac8070bc1d2ad1894f3bbee65384c78508eb52",
+    "catalogue/FL-146/pack/fl-146-interpreter-health-bookings.softn": "162e24a98f0a18ccb15596cbd8e88a05914295d6f0da69b8707ddbfa1b7f09d3",
+    "catalogue/FL-146/pack/install.json": "dd29207d46b5c136eadbe3584ed887c1411f67dea054e160f553537c9f37c73e",
+    "catalogue/FL-146/pack/pack.json": "f2e9afeabf35628aa3e4c256fa6e4aaea3ae7963684ae49d7fd121681ce90a50",
+    "catalogue/FL-164/pack/fl-164-workplace-competency-matrix.softn": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86",
+    "catalogue/FL-164/pack/install.json": "55a735063695936175e44d117c9a6768548bc5f5cae7c84b8cf3727373135157",
+    "catalogue/FL-164/pack/pack.json": "a4382eb3a3273c78d7479e22f571e9eba80cbca03a8011dad83879fb12a47eda",
+    "catalogue/FL-167/pack/fl-167-apprenticeship-work-log.softn": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9",
+    "catalogue/FL-167/pack/install.json": "3db6cc3aec9919906d9815022d1e3247f60375c38e56c0d22ad6c1a8289c0c8b",
+    "catalogue/FL-167/pack/pack.json": "593bba35d187107e35bc93aea6e4e3ff0f6a41a279de96eb68c1496cdb1eddcb",
+    "catalogue/FL-169/pack/fl-169-short-course-waitlists.softn": "123f6a04d21ac281602a67811ebbf4c553ceea372cc75560da57630cdff5282f",
+    "catalogue/FL-169/pack/install.json": "263df6433772b58d8a93247dc79bbe749043dcd1f259b80d8346d9e5c641a81f",
+    "catalogue/FL-169/pack/pack.json": "f50b7b42d6176552d3d55423526e3392c02df5f4d469fecf9d4acde3ab8d1046",
+    "catalogue/FL-202/pack/fl-202-photography-selections.softn": "ec31bffea9dd78f662636337188b11ceabac365c91214ea21c53963509c650e3",
+    "catalogue/FL-202/pack/install.json": "82dda68ce43a2f2cbf2bb1abb165a19bf560070ba7960fa66480bf56264aad7b",
+    "catalogue/FL-202/pack/pack.json": "931474dad247962c3fb0f2b84bd45836124dd2e12d8ecfa1182e6db10c6c82ad",
+    "catalogue/FL-208/pack/fl-208-book-editing-manuscript.softn": "1cc9b741a489629dfa04d9f9c96201499df3cd023aba32d31f4a8ed080404f76",
+    "catalogue/FL-208/pack/install.json": "1b1a2066dca2ba2fe0d79aea74c65819732e52b3c091d5d49d3f72c3ecf93102",
+    "catalogue/FL-208/pack/pack.json": "41983834c5037fd9643c4fd3060d968f8ba02ab281912af9b4015c09f1c35e60",
+    "catalogue/FL-215/pack/fl-215-computer-deployment-handover.softn": "58ecb42c8cb196c2a375f5b957bc557f175ebb2f587768e086ba667f9be510bd",
+    "catalogue/FL-215/pack/install.json": "822811c46a9c782a2449b53567d03497df698e3571de78ae309a2637ec31d87d",
+    "catalogue/FL-215/pack/pack.json": "ca761f50c1a6914bf82f499e7acbeaf88e18c0183e7fea9142daaf533db61f54",
+    "catalogue/FL-228/pack/fl-228-interior-furniture-procurement.softn": "92272553898695de5aaa49e3e278d00605f59a3bfd3d276f97494a5ecb6d8b89",
+    "catalogue/FL-228/pack/install.json": "04c2baf59dc178f4c0cca480aec8fda729ff50b2a51c389ef4dd62c9e981ee54",
+    "catalogue/FL-228/pack/pack.json": "f8fe9c2666051a83acc60174934fbb0837ef24af94528ea0bf4d880bc7948b0a",
+    "catalogue/FL-229/pack/fl-229-tender-response-coordination.softn": "9fc7297d6f38eb0dadb1c3cf223c364b37aaca8ad2f94c26e7eedf5ea6bb07ef",
+    "catalogue/FL-229/pack/install.json": "cf3274215caf371b49047413cb43b358f6f74222107336f8b39563637381d709",
+    "catalogue/FL-229/pack/pack.json": "c13d540daed61c5735b0e53233b869d72449d8950b9dc5d88eb6cf23b6c77dac",
+    "catalogue/FL-230/pack/fl-230-induction-mentoring-programmes.softn": "41bcca9fbe1816b168c54a0ba365a1016ec859845ae84d8153d03c830146f394",
+    "catalogue/FL-230/pack/install.json": "050120458303c5b5e32afecc5808ab8f633fd5ea7d72fa169f9a70971d503642",
+    "catalogue/FL-230/pack/pack.json": "0acf51f57923c8c300e0ef34583f767579c2b612fbca69d76cfe9426334672f7",
+    "catalogue/FL-232/pack/fl-232-casual-labour-placements.softn": "74f220186f7105e1097effbd1c7859cf3ff1f974bf2e0fc0791c052d359acf65",
+    "catalogue/FL-232/pack/install.json": "260ba19eba260317a6654dbd35c210b39d153023ac436ac16cfc1a8fe4b56e62",
+    "catalogue/FL-232/pack/pack.json": "ec49bbeab2e861dacc65de5bd3587dd7a26759ccb9717398887aa2734da20c1c",
+    "catalogue/FL-233/pack/fl-233-employee-uniform-entitlements.softn": "4184351d69b095b7ed3ac9b0941095290b6927f8051d553c9ec7165f14c3822b",
+    "catalogue/FL-233/pack/install.json": "790283d83a5a40b4c94195d981b2b839c9e95d92c1e2a74f5eecd33dc30bc52e",
+    "catalogue/FL-233/pack/pack.json": "8492a76c3c7361f01f5d32a17f74089a0e791d671ad36c9f370bdcf89c4f6cb8",
+    "catalogue/FL-234/pack/fl-234-timesheet-project-allocation.softn": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6",
+    "catalogue/FL-234/pack/install.json": "95b922966f8ce7e8711f4507f4cebe106cd248f6cb03d259c0e324553e007ac1",
+    "catalogue/FL-234/pack/pack.json": "396f0a3a22d4ec24f2edd363aa3b60cfb014aa667e61bad176188a4a01a61f94",
+    "catalogue/FL-235/pack/fl-235-new-starter-desk-access.softn": "de9aedfaf4c5c5940cc50c49e90c051ba36138a94d47491bfeeeef557aa327ee",
+    "catalogue/FL-235/pack/install.json": "8b2c47093d63f8b680bdb5a510f6694274bfdabb057a771fea0bb57e0af20c31",
+    "catalogue/FL-235/pack/pack.json": "ebce632cf2fc9c5003f8da69fd22a793cd3e3a1422c7407fb27fd17da10b4bd8",
+    "catalogue/FL-236/pack/fl-236-employee-departure-returns.softn": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06",
+    "catalogue/FL-236/pack/install.json": "889a2cb385938a5fd210877eaddfe4514c2930a72bc70bfe65b59af4ebe9d50c",
+    "catalogue/FL-236/pack/pack.json": "6632ecdd66692e93654c335262bbc940cfb688974e8fa39bf45f20d4796ce6cc",
+    "catalogue/FL-240/pack/fl-240-employee-leave-planning.softn": "e3609a68ce9c40c48ca52768e2d7c2366c46fba378d68ccb834b327b05c944ed",
+    "catalogue/FL-240/pack/install.json": "dae126d97cec900f647108d40cf50bbe6e7270ee73e331088debc27381ece26e",
+    "catalogue/FL-240/pack/pack.json": "03095b3353f702ed9a9f65b37799566a23eefc867225fb98a57fb2bc1add4ee9",
+    "catalogue/FL-242/pack/fl-242-online-quotes-options.softn": "5c343e4eebedde77f880e77dac718e34149ebf8a5fa801d67ad377154824c28e",
+    "catalogue/FL-242/pack/install.json": "1eb4cb5d15d9b0ed79b399ef1127a7620ca07b41f48bdd53e19d08aeaec42c1a",
+    "catalogue/FL-242/pack/pack.json": "9a3564752f6807b1c7727fa3f14b06229c504ecf86d442ed06707e06b3b08394",
+    "catalogue/FL-250/pack/fl-250-job-profitability-review.softn": "81471c001af7537e1cff705897ebdc94965b5901bbc7e1fe4f7edffa492a8a4b",
+    "catalogue/FL-250/pack/install.json": "1d9fa100b4a09fd754345cc040891b4a2b5cff3f7473b7a745d8d80ccd7056f6",
+    "catalogue/FL-250/pack/pack.json": "dce2de7a954150f30b98c7b52416159be8fde99b93d91a93a910f3d735ebec36",
+    "formlogic/backend/public/index.php": "f7b489b615863bf9d172f4e84cc7a49e382643e548169976c701276c4c9d5b80",
+    "formlogic/backend/resources/suites/pack-pins.json": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+    "formlogic/backend/src/Controllers/SuiteSetupController.php": "de017927b96c806cae57bda241e05a07b31e92237c7ded5abc2530ca26aad3cb",
+    "formlogic/backend/src/Services/Handoffs/SuiteHandoff.php": "2a84ad22ebde3e84f26a20a073399560254faf2abdc3dbd9b06d3f82b343dad1",
+    "formlogic/backend/src/Services/Handoffs/private/Guest.php": "eef49034c3331d94fcfc28f848ee1e8cf623b48f310add761252071df021af36",
+    "formlogic/backend/src/Services/Handoffs/private/Rule.php": "4f92cf322f1ec00b2e722e69e328dea5e5abebc114ca698846a83da3f0c5cfbf",
+    "formlogic/backend/src/Services/Handoffs/private/rules/Custody.php": "d31270c1aede4ebd5cc000210bf474fc6871df96e94e512aa21103f76b0ea113",
+    "formlogic/backend/src/Services/Handoffs/private/rules/Finance.php": "b0df72211d05fe5841b526bb774b4dc78907e1e3d4513559535f41245d618730",
+    "formlogic/backend/src/Services/Handoffs/private/rules/Learning.php": "70141d2544681270289068bbfbee81bc3fa31bec5da8678aec152c79da62c5a1",
+    "formlogic/backend/src/Services/Handoffs/private/rules/Staffing.php": "42198b366e95cb393cf6138a6ceb7d343d9fe228847b46ea4322ca3a0e75ac31",
+    "formlogic/backend/src/Services/Handoffs/private/rules/Time.php": "e48b53a81eb355f999bf2eb7fa5de87d03d357bb07100676ee9d80a2f0a06e6c",
+    "formlogic/backend/src/Services/Handoffs/private/rules/Transfers.php": "6ee847d5f6a794002ad94bbc22d30908cc6ce0d01f6742e2cf3c8faf3eaf4e4e",
+    "formlogic/backend/src/Services/NativeAppVersions.php": "70a180bb3bf3891beb3b619d14a25e76feae8f1f48b01b9dc4d817f186edd23c",
+    "formlogic/backend/src/Services/SoftnAppTools.php": "7e3d4a30c8729be35f32dcf1d132c2510b1f841fdd52e586b634764adb33e65f",
+    "formlogic/backend/src/Services/SuiteSetup/AuthorityForms.php": "30121b9cd24fb1c3ffdda4d97d731aa84f9d393f098da4cf302effe8c73b431a",
+    "formlogic/backend/src/Services/SuiteSetup/OwnerSetup.php": "293531a224537e3486f3980a0aa13b24d7d8938beb08f56f9aede71d359aa58a",
+    "formlogic/backend/src/Services/SuiteSetup/PairForms.php": "82f30cdb8400c36c25f39d34fa50d3c5e00f8028ac4917b00b1cfb8448237032",
+    "formlogic/backend/src/Services/Suites/SuitePackage.php": "4b6c43a4af7e72fa730e7b35e1ee1818f5b10c3ba6c2f03e40f01e3b6dd229f7",
+    "formlogic/backend/src/Services/Suites/SuiteRoutes.php": "f86885be5faddc751c1c79a6eff6724dd89ca5340f31822d5164832127e1eaaf",
+    "formlogic/backend/src/Services/Workspace/AcceptedAuthority.php": "54bbd983ed355c2974f14f232448a674b1ffc675c3439645f85c6a78646c4d82",
+    "formlogic/backend/src/Services/Workspace/AuthorityLookup.php": "bcd733d50e17419bbdf9e3804286384058e88c063b4f26f6c7ea128940b7dc7c",
+    "formlogic/backend/src/Services/Workspace/FactoryReader.php": "50a00f59e9b3aa0dbcb5a79618a13f29badb844340f77f10895a55f7d60e6f6d",
+    "formlogic/backend/src/Services/Workspace/IndependentReview.php": "adf576631d237386b6a53af916c847760c0af13fa2247b2f7131d339e4111c73",
+    "formlogic/backend/src/Services/Workspace/MiningAdapter.php": "0e4c18e91e589cc7f11d3f8e115fb3c5f14a77d2c6111b0f4873c39b134e226c",
+    "formlogic/backend/src/Services/Workspace/MiningContract.php": "ed2555c54873c871ce21f66208a1d4c63d683a4830f3506ec91e99304bf16b11",
+    "formlogic/backend/src/Services/Workspace/ReleaseInbox.php": "6b04a588816dc69cfca4d75f4f2961ab0ad9c604ea1a74553d87740ef973523c",
+    "formlogic/backend/src/Services/Workspace/RequestCatalogue.php": "e28d74a1f798781234c72f0237c9e7ef6acb5ec0ddaa56fa6acad6f6647a1cd7",
+    "formlogic/backend/src/Services/Workspace/ReviewedReader.php": "6c9125cc39cf226cf240271256f88b50199c6fd4545230120b1d46ed9f955ef3",
+    "formlogic/backend/src/Services/Workspace/WorkspaceService.php": "1f92a709088dcf3d513b841e567ae8fb205dc50d636ce7932ef35d5c82634330",
+    "formlogic/backend/src/Services/Workspace/authority.json": "7b449940bc924697dcb0519c28a73aee7d2551047fcc8e30c4dc6a58c0aa0cca",
+    "formlogic/ui/src/components/apps/OwnerDecisionFields.tsx": "8ccd8dce73904e0324fb1e4ac41e5a2ab48491d9a52c98fbce5a8fd99362a87f",
+    "formlogic/ui/src/components/apps/ownerDecisions.ts": "2b80342f41c56a707da0ca88610eafacf0dbc7e4569cd9363c33540c4fb3c6fa",
+    "formlogic/ui/src/components/apps/workspaceCandidate.ts": "b454220187ff6457df324452212558abd661acfc150cc1a10f81fc7b258e6f97",
+    "formlogic/ui/src/components/apps/workspaceRelease.generated.ts": "f7a8915a675bf256c213c8c8d38551e5fc21a5ecf8975253f6ddc05a9820e32b",
+    "formlogic/ui/src/components/suites/ConnectionReview.tsx": "d6168d0b54f8144ab7063ce4702ac59d8c6d58c81b86a9c895e85980b2d27e6e",
+    "formlogic/ui/src/components/suites/SuiteWorkspace.tsx": "1731e80072eb7f2b3477f6298617d7abcba5f34578382419324218d73b42570f",
+    "formlogic/ui/src/components/suites/setup/Access.tsx": "636fdb76f7b34745947f7df5d88d453f15e98150f9aa70a3f3a94486502657e6",
+    "formlogic/ui/src/components/suites/setup/EvidenceForm.tsx": "42cbc7f930b8d0855c73c634e702f7169df1d6d2d672a6b5c2e128135fa27def",
+    "formlogic/ui/src/components/suites/setup/Fields.tsx": "48bdba5d114e99432e154547645f5dac9e9691c5cdb466f48f22c5ff6d31ea7e",
+    "formlogic/ui/src/components/suites/setup/Review.tsx": "1f06fe733f994967a0c064f9f526598d676cb40877c72f130a951e60dd2c0a5e",
+    "formlogic/ui/src/components/suites/setup/Wizard.tsx": "7784b4f9be33279fc01a4ab661a5ef2a77d7142869eeae55613fbf23944ce11b",
+    "formlogic/ui/src/components/suites/setup/client.ts": "ab4a6f97c6de3c41e63092115355c72801cd68b222f02f02ac6ef509c71d701f",
+    "formlogic/ui/src/components/suites/setup/entry.ts": "51cbee7683aa2b2a4b26144fe5a45fb3b0ad923d2c1e5ff3bccab2f2559cb8b1",
+    "formlogic/ui/src/components/suites/setup/guidance.ts": "9382be2eb7b12003cad8e17ecd2bf4eef5e1ca3957ff778697b8f91d9143d2cd",
+    "formlogic/ui/src/components/suites/setup/model.ts": "3246737cfc552c880c008ed7eee2eb708586b38c325e448081323d25dc6d725b",
+    "formlogic/ui/src/components/suites/setup/setup.css": "e9aa2ed33746ae35c949afeffd8f5f9dc2fc975d438cf751546177e34f9c031a",
+    "formlogic/ui/src/components/suites/setup/useExpired.ts": "32cc17dc394a6dbe1aebab3bf3b1522d9b9a1d465f5b9d433c156ddea94c6a97",
+    "formlogic/ui/src/lib/api.ts": "2c474e68e031e6b2e0362ae9ce2100121c3767c2008aef04e02f2c6fb9a59d17",
+    "formlogic/ui/src/pages/apps/SuiteSetup.tsx": "9d2f6e246b6ca74665e6660fc038f9b24b31d6811c20f056fd0bc8220f250689",
+    "migrations/001_grants.sql": "8a6293e4748da739ecfc8e397d14539d2b4d0dc18c356c5d11cf8aec65e3aac2",
+    "migrations/002_setup.sql": "8db3779eecae0d769aa5998c5480fe4e1397a9a9dff55f1c01efa56ac1175994"
+  },
+  "scope": "Isolated installation, owner consent and defined operations only. No live grants or automated posting.",
+  "tests": {
+    "legacyAndRelated": {
+      "count": 57,
+      "assertions": 2115
+    },
+    "ownerSetup": {
+      "count": 25,
+      "assertions": 1995
+    },
+    "otherAffected": {
+      "count": 8,
+      "assertions": 575
+    },
+    "namedFamilies": {
+      "count": 6,
+      "assertions": 331
+    }
+  },
+  "matchingDeclarations": 450,
+  "affectedWizardRecipes": 108,
+  "populatedStores": 51,
+  "apps": {
+    "FL-001": {
+      "version": "1.1.1",
+      "schema": 3,
+      "archive": "9f8f431e76cd0ff5e128de90af161e3309eadc9b709ffef6b28216ddb3a5f3d3",
+      "project": "39b52fb0907a2b33b1442252482e9079fdd7a2648f35f23b65f0b2864906c82e",
+      "recovery": {
+        "oldSchema": 3,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored",
+        "verifiedMigrations": []
+      }
+    },
+    "FL-013": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "9651386f52140e5b2b97ee25cab815845a50b969878f7acba8a7531a2d1dfb7a",
+      "project": "58d81385221c5e44e36c7373eee2bd3f3de3d14616717097fc8e96a80d45ba7e",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-019": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "6499bc2c9896ccd441054feb55c9cc2805ea3ebdb3492a6c5ae5c4558c59f1bf",
+      "project": "4898e15bfd9d6d0d370dcc53ef99d6e0073a2ab6943a120d05b2b2493319672b",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-045": {
+      "version": "1.0.1",
+      "schema": 3,
+      "archive": "5011b1169cdd93004489d8efa9baf82aa19cca970072ad66417d63bbd2d2c29a",
+      "project": "59880086610b11cd82c52fabb8c879c64cd7bace032a9273c8cfdf9382956c0d",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-054": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "47acf3365d9200a810d92b515c0a13f83ca0edba4be5ec3a3c9e49b1b530217b",
+      "project": "f4f49806840c16dfd34d61dad3e52dbc73d1740d184828d6eaa9f527ab55883d",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-085": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "c446324f7f00dca861f900e407a6fc8358f958474137a35efeff4f83edf0f61b",
+      "project": "356943abb2b0a9aeb703f971b6c9388e04ff81a678a5174b731fa210e538316e",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-091": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "42ec2ea38f824089075f82ee8af09164330d6bfc4b149df6784220c3d9df6eaa",
+      "project": "6cd6f1b22eaf7a8c7c85714d27034724f7f1e90629b5e2cad72457bf35c6c858",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-103": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "b17599ffe9b088706e7d14ac21209085cd4b635a7cd6bbbbd290fa713a0a83ca",
+      "project": "d64bf66caabd261630eb90f41737df18da028351ecb66ee021701f16a550907c",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-111": {
+      "version": "1.0.1",
+      "schema": 2,
+      "archive": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c",
+      "project": "d75c4690d75936b41d688dee190ba9dc5a06c9d636c8e7dd1f83c20abb0b2af8",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 2,
+        "snapshot": "restored",
+        "history": "restored",
+        "verifiedMigrations": []
+      }
+    },
+    "FL-112": {
+      "version": "1.0.1",
+      "schema": 2,
+      "archive": "03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9",
+      "project": "d531117756230673d98d0265ad317d81e7c9f4a87e423466068c6defcd9dc281",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 2,
+        "snapshot": "restored",
+        "history": "restored",
+        "verifiedMigrations": []
+      }
+    },
+    "FL-113": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5",
+      "project": "ebe5521ab0b682d57d1a07bfdd49c71d1348b53a388b89e2d66c2a2d13ee6959",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-114": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "66c587f00c94bb1acd249a4038301fae9290ed6815cc111e0091da8e41447798",
+      "project": "9378666f3e3ec51037d281283cb8a0d621a79366e2dd79a235dd05f5d35c1f4b",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-115": {
+      "version": "1.0.1",
+      "schema": 2,
+      "archive": "2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d",
+      "project": "3f93598156ca9723d5bf2ffbe7a2529f3348f09f9c039888bda248999ea19c60",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 2,
+        "snapshot": "restored",
+        "history": "restored",
+        "verifiedMigrations": []
+      }
+    },
+    "FL-116": {
+      "version": "1.0.1",
+      "schema": 2,
+      "archive": "8a5d868d56a368dd31532f9fb942df6de0f72c207f69d9e9c18b07f0b7332be9",
+      "project": "f55eac87ea9b13c690eeb2426e8cedb83e2f235a659cd25a2644f557058ad927",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 2,
+        "snapshot": "restored",
+        "history": "restored",
+        "verifiedMigrations": []
+      }
+    },
+    "FL-117": {
+      "version": "1.0.3",
+      "schema": 3,
+      "archive": "9c479193f081f84f9973c7c8b1445f6f0cd393a343a4b727ae0e165517f5feb0",
+      "project": "4e3bcee17a75283d0b9b131105a288735331167204b6f30e8426beede3419aeb",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-119": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "92df6e7fe5dee3827ed04e0a7c7e614d7ab441a13ba774dd7f0aab6a8aec90b6",
+      "project": "d207643fda76a299143aaada61c572139b5e126350b9136b495c3673c5589613",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-125": {
+      "version": "1.0.3",
+      "schema": 4,
+      "archive": "3ca3191816a9b0f8d96f18aed6057a5bd3e34b538c0a355fee9c8535c6cbfab7",
+      "project": "b6a069065911e6b3b82d295fb112befe64837365b41ca3c8e864226880eaa1d3",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 4,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3,
+          4
+        ]
+      }
+    },
+    "FL-136": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "a3004aa271416bd8a1dee2632a26d3c1cf664527095695ddb072bcac38151ea1",
+      "project": "83ccd8d882267ae4116f2628722256bb700198ee28cf9674cfd46d3e584d240d",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-145": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "0cf9cb6a243d6ba41ca9b422090df0ab3530f27393cac345d38a73219305cf8b",
+      "project": "228abe7ae88c59ed0a5c1fd9252cea2d961e44ae4c0f51045e2a291d34c3021c",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-146": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "162e24a98f0a18ccb15596cbd8e88a05914295d6f0da69b8707ddbfa1b7f09d3",
+      "project": "7d7916e6924ff20c6bdd2887462063a1f38a1f28b4c18ba978f63966064bfbd6",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-164": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "84c470ffd3714093d9518120f253ca1ce0154d3c32fbfef139fdfde7168f6a86",
+      "project": "92fed6eafcc55968515e8436b5de8e6361a6e66603e221c14aad86b62f329ea2",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-167": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9",
+      "project": "e5a90f541e6b4d1961005870d3c61edcf67ab5c27e64da51c5572090baee3083",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-169": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "123f6a04d21ac281602a67811ebbf4c553ceea372cc75560da57630cdff5282f",
+      "project": "f135f1c7570613cd84ee567d9d1e114cc3d873a3851fc525b16c457cd948636b",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-202": {
+      "version": "1.0.1",
+      "schema": 3,
+      "archive": "ec31bffea9dd78f662636337188b11ceabac365c91214ea21c53963509c650e3",
+      "project": "1d3643fb42a622a95c1220eb0305bed2027ec3a587d586cee23c74c819328ee2",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-208": {
+      "version": "1.0.1",
+      "schema": 3,
+      "archive": "1cc9b741a489629dfa04d9f9c96201499df3cd023aba32d31f4a8ed080404f76",
+      "project": "4bbce6c1771eceac8f07e95bcd27346db23d56b1dfe0637e51faf906d7965cc0",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-215": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "58ecb42c8cb196c2a375f5b957bc557f175ebb2f587768e086ba667f9be510bd",
+      "project": "b333fef7b31db24016647d67aea5b23e75b58eb3c88370f62ddbaa329147f8d2",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-228": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "92272553898695de5aaa49e3e278d00605f59a3bfd3d276f97494a5ecb6d8b89",
+      "project": "b44a202243f6a005441ed763e8114fb21fdf75b6c365e43225c4fc05ee5c3bba",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-229": {
+      "version": "1.0.1",
+      "schema": 3,
+      "archive": "9fc7297d6f38eb0dadb1c3cf223c364b37aaca8ad2f94c26e7eedf5ea6bb07ef",
+      "project": "1b6cf9259206e7d5f79831f22874278d1dfd3bcbf757212a12890792d617749c",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-230": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "41bcca9fbe1816b168c54a0ba365a1016ec859845ae84d8153d03c830146f394",
+      "project": "6627ab5c9e141cb19612195ab3ac182d03564c1eeba104efe9fcd3401980e8bb",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-232": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "74f220186f7105e1097effbd1c7859cf3ff1f974bf2e0fc0791c052d359acf65",
+      "project": "d7997bf2b82faa581ed5d36f76a924d6c3b6b9706d01e86f7af7bd4448064c9b",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-233": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "4184351d69b095b7ed3ac9b0941095290b6927f8051d553c9ec7165f14c3822b",
+      "project": "8ad859b64ef90b95818e5fc5b450fa4f294d17b6de45c51e0414a49a72fc0d78",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-234": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6",
+      "project": "755ab23debbb8bc166d9b67e523e2369193e2e3f3075644b051279f02698f937",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-235": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "de9aedfaf4c5c5940cc50c49e90c051ba36138a94d47491bfeeeef557aa327ee",
+      "project": "8f7ae5aaca638d2d10fdfd9db3e4afad2f39390c9e35ce074900efab88f1b620",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-236": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "6836754da13f821df19aea9e643636d500b950e5df9f560af22b821f0a130a06",
+      "project": "f43265848543f863bf2747fea24b8448b8749ded0b1c4bbc1905b8c3badb50f9",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-240": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "e3609a68ce9c40c48ca52768e2d7c2366c46fba378d68ccb834b327b05c944ed",
+      "project": "ecb072f3e012f94217d2e56b3d2fc1be08ff22bc472e7d4b1969b27956c62ef2",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-242": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "5c343e4eebedde77f880e77dac718e34149ebf8a5fa801d67ad377154824c28e",
+      "project": "cb32144c3dd17d99201ba01aa34cf15e55790858e4266b322d3e53a16c4f3c6c",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    },
+    "FL-250": {
+      "version": "1.0.2",
+      "schema": 3,
+      "archive": "81471c001af7537e1cff705897ebdc94965b5901bbc7e1fe4f7edffa492a8a4b",
+      "project": "b5670b245e9e4dbad604864091fef3816608bc14451e801fb5e6dbc19efe0201",
+      "recovery": {
+        "oldSchema": 2,
+        "newSchema": 3,
+        "snapshot": "restored",
+        "history": "restored on newer schema",
+        "verifiedMigrations": [
+          3
+        ]
+      }
+    }
+  },
+  "routes": {
+    "C004": {
+      "enabled": false,
+      "purpose": "Request stock for kit reservation",
+      "source": "FL-002",
+      "sourceVersion": "1.0.0",
+      "destination": "FL-001",
+      "destinationVersion": "1.1.1",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C004\"",
+        "testHireReservationAndDamagedReturnThroughSuite"
+      ],
+      "assertions": 46
+    },
+    "C026": {
+      "enabled": false,
+      "purpose": "Draft site timesheet",
+      "source": "FL-013",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-234",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C026\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "6d72e5fb93139c317740972a6b3366cc79b6bcb96832c77cef913446290c84ff",
+        "owner-mobile": "cf4958b56cc0909cceaf02ed2922760173caa6ac612d56f6aae4aab8f29befa3",
+        "recipient-desktop": "27c70b622ea127458939a45f2553db3b96fdc26835342f44a92de5edc4d1771e",
+        "recipient-mobile": "9e211814c1983c61966fa527097e2ef0cd8e7ee15795a842961ed12382b22b1e"
+      }
+    },
+    "C036": {
+      "enabled": false,
+      "purpose": "Allocate cleaning time",
+      "source": "FL-019",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-250",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C036\""
+      ],
+      "assertions": 81,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "6309c5937aad42bac5bf36941ab8319df22120be4a7648668b291b874df62f42",
+        "owner-mobile": "77d5fec2feaf06c887776c519a858d5ed5dac66d4512be8651cf44729f9ac661",
+        "recipient-desktop": "47814f8b74622ce648b8838b92a6b4791df8295dbfbb51c6310afa978c4b3648",
+        "recipient-mobile": "cf94816e634744c0166fc6affe3fdf5c438bcca9beb9e6f551ff6863afb3accc"
+      }
+    },
+    "C075": {
+      "enabled": false,
+      "purpose": "Pick van parts",
+      "source": "FL-045",
+      "sourceVersion": "1.0.1",
+      "destination": "FL-098",
+      "destinationVersion": "1.0.0",
+      "path": "Owner release then suite wizard",
+      "checks": [
+        "testOwner with data set \"C075\""
+      ],
+      "assertions": 83,
+      "browser": {
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "afb991e6f4f21ad64f9d7c54947483a44474524d4aa51eac9f3664002d18f45d",
+        "owner-mobile": "d14f386309677c68f0176f40907b0763d54447497e7ad7c2176b5de1abea5e48"
+      }
+    },
+    "C088": {
+      "enabled": false,
+      "purpose": "Reconcile returned staff key",
+      "source": "FL-054",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-236",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C088\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "df9fdc63438e948c883ac07adcebd70c3d580155e135c07fa9cd6703c2d0e473",
+        "owner-mobile": "9f404fdc23d2d91777c50fea6c58b65d5acc1527b1b0488c227e79baac7863d9",
+        "recipient-desktop": "3af785f5e0d8fe8d977552407009936255aa088f70599910608575c7a8e9eb1e",
+        "recipient-mobile": "9399404847885d4668d5382c5572b3429b7d739b0e07017c2939fe88c73e8400"
+      }
+    },
+    "C127": {
+      "enabled": false,
+      "purpose": "Offer build choices",
+      "source": "FL-085",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-242",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C127\""
+      ],
+      "assertions": 81,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "13cef42d04ad36288319e781cdf122ab0dae82192845791f853e478c96c2997c",
+        "owner-mobile": "0d9423f5a9898ddd317e3aa0da3d0713a2bd7a21eb5a548c2674a8a07892dd57",
+        "recipient-desktop": "0915b7ae830006a8b36c842c6e531057523d6b7f6297c7eaba40e7edda33186c",
+        "recipient-mobile": "5be19d7fa531404522c9f4566ccca02962cba6cb108d7eb2bf5e8b2eed45ba77"
+      }
+    },
+    "C145": {
+      "enabled": false,
+      "purpose": "Review horse arrival only",
+      "source": "FL-103",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-136",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C145\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "fa4ba5592719e6122149e72f86bf79671e6129fa1d5211e60d1ccf1e52f42220",
+        "owner-mobile": "a07044a1663e6bbf2ea7b82f25df1bb8e24a521531f58f2b406ed2cf579e719f",
+        "recipient-desktop": "3466ceb1a7c5e1a684cd9d45bda88665324f661c7d6576164cba0e9d0cd65813",
+        "recipient-mobile": "070fd11e34b3c1369d917351312d9e3a965e8d6c16157e54fae87ef7daa184d2"
+      }
+    },
+    "C153": {
+      "enabled": false,
+      "purpose": "Identify shift plant",
+      "source": "FL-243",
+      "sourceVersion": "1.0.0",
+      "destination": "FL-111",
+      "destinationVersion": "1.0.1",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C153\"",
+        "testOwnerReviewCurrentMappingsAndRecovery"
+      ],
+      "assertions": 126
+    },
+    "C154": {
+      "enabled": false,
+      "purpose": "Identify rebuild machine",
+      "source": "FL-243",
+      "sourceVersion": "1.0.0",
+      "destination": "FL-113",
+      "destinationVersion": "1.0.2",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C154\"",
+        "testOwnerReviewCurrentMappingsAndRecovery"
+      ],
+      "assertions": 126
+    },
+    "C155": {
+      "enabled": false,
+      "purpose": "Identify downtime asset",
+      "source": "FL-243",
+      "sourceVersion": "1.0.0",
+      "destination": "FL-117",
+      "destinationVersion": "1.0.3",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C155\"",
+        "testOwnerReviewCurrentMappingsAndRecovery"
+      ],
+      "assertions": 126
+    },
+    "C156": {
+      "enabled": false,
+      "purpose": "Request component assessment",
+      "source": "FL-111",
+      "sourceVersion": "1.0.1",
+      "destination": "FL-113",
+      "destinationVersion": "1.0.2",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C156\"",
+        "testOwnerReviewCurrentMappingsAndRecovery"
+      ],
+      "assertions": 126
+    },
+    "C157": {
+      "enabled": false,
+      "purpose": "Review completion against original action",
+      "source": "FL-113",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-111",
+      "destinationVersion": "1.0.1",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C157\"",
+        "testOwnerReviewCurrentMappingsAndRecovery"
+      ],
+      "assertions": 126
+    },
+    "C158": {
+      "enabled": false,
+      "purpose": "Show recorded downtime",
+      "source": "FL-117",
+      "sourceVersion": "1.0.3",
+      "destination": "FL-111",
+      "destinationVersion": "1.0.1",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C158\"",
+        "testOwnerReviewCurrentMappingsAndRecovery"
+      ],
+      "assertions": 126
+    },
+    "C159": {
+      "enabled": false,
+      "purpose": "Propose road repair",
+      "source": "FL-111",
+      "sourceVersion": "1.0.1",
+      "destination": "FL-116",
+      "destinationVersion": "1.0.1",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C159\"",
+        "testOwnerReviewCurrentMappingsAndRecovery"
+      ],
+      "assertions": 126
+    },
+    "C160": {
+      "enabled": false,
+      "purpose": "Show inspection outcome",
+      "source": "FL-116",
+      "sourceVersion": "1.0.1",
+      "destination": "FL-111",
+      "destinationVersion": "1.0.1",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C160\"",
+        "testOwnerReviewCurrentMappingsAndRecovery"
+      ],
+      "assertions": 126
+    },
+    "C161": {
+      "enabled": false,
+      "purpose": "Review outbound stock movement",
+      "source": "FL-112",
+      "sourceVersion": "1.0.1",
+      "destination": "FL-115",
+      "destinationVersion": "1.0.1",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C161\"",
+        "testApproveTransferAndCompensationAsOneExplicitPair"
+      ],
+      "assertions": 47
+    },
+    "C162": {
+      "enabled": false,
+      "purpose": "Reverse original approved movement",
+      "source": "FL-112",
+      "sourceVersion": "1.0.1",
+      "destination": "FL-115",
+      "destinationVersion": "1.0.1",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C162\"",
+        "testApproveTransferAndCompensationAsOneExplicitPair"
+      ],
+      "assertions": 47
+    },
+    "C165": {
+      "enabled": false,
+      "purpose": "Record sealed sample transfer",
+      "source": "FL-114",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-125",
+      "destinationVersion": "1.0.3",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C165\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "f5ef1f3d5ffcd24b8394dbfab214e5f098bc71e97588e8f0d591fe0d7e9ddb7a",
+        "owner-mobile": "a0218f204cdaac71e7ca088219c3eb44f96562cd4a0820f4fc9058f0a75126b1",
+        "recipient-desktop": "c7e4034c66ee86b22460ffba8b95f06d26852655f86566e2aa2f5d8fe45fb099",
+        "recipient-mobile": "da5439e5cfd5187ff4d32a37e93ac7e46617356ee0efc3a87f54f38d9525def7"
+      }
+    },
+    "C168": {
+      "enabled": false,
+      "purpose": "Review eligible standby time",
+      "source": "FL-117",
+      "sourceVersion": "1.0.3",
+      "destination": "FL-119",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C168\""
+      ],
+      "assertions": 81,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "389eba37322c290285c560f530a75714b0ce540e79fde80843ce87b2e508cb40",
+        "owner-mobile": "83c1af1361dfaf9e07cb6e4213286e146a955887fcc8f782797d25259f0306b7",
+        "recipient-desktop": "e33ae351f8113754175441ef3218c9f22b86f33202a4fe0430250ea8776a5b68",
+        "recipient-mobile": "2a3524558865a48f57b34f82f968ade2f323e06ca77a4f195630fb67aeef5396"
+      }
+    },
+    "C176": {
+      "enabled": false,
+      "purpose": "Show receipt without lab results",
+      "source": "FL-125",
+      "sourceVersion": "1.0.3",
+      "destination": "FL-129",
+      "destinationVersion": "1.0.0",
+      "path": "Owner release then suite wizard",
+      "checks": [
+        "testOwner with data set \"C176\""
+      ],
+      "assertions": 83,
+      "browser": {
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "91769aad5588c60f517d78221c7d6c25b6b9ec54cfa7f776fbcf8965bf6cdbe8",
+        "owner-mobile": "a9660e5024f28c922770ebf2faf40bb9ae4ce79aed6c8f5f80eee222ade418f5"
+      }
+    },
+    "C218": {
+      "enabled": false,
+      "purpose": "Review approved learning evidence",
+      "source": "FL-167",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-164",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C218\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "7a3f68edfdae85a15cccbf7b114a87f6d53c9b9ec14680d234a1d6f4ddfe0163",
+        "owner-mobile": "1a7870830629b317ff09b59937b362f159429a0fac01387f7a32abe430cc7a5a",
+        "recipient-desktop": "4e893280d7c2b4727f5706339153230f17cd6085fed689fb7079cc2eecd4f04c",
+        "recipient-mobile": "853ffa37e64476bc9b1ca1cf8407e325d460bbe7535c7484e350a2ae4ee6bc43"
+      }
+    },
+    "C220": {
+      "enabled": false,
+      "purpose": "Review course completion",
+      "source": "FL-169",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-164",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C220\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "d6431e15c84258e6b43ca28adcb74b4098b102886a6eb6d95751e5dcdbe19d2c",
+        "owner-mobile": "59ddd330762eb77f455c7b95d4b6f9fcaf1df651322dc6f5df77ff9758f8550e",
+        "recipient-desktop": "4abc1f28dd5b08208a79c2be24baa234b06745afa1dbd816574413d3ca3efc45",
+        "recipient-mobile": "a27b1b93f4f5852f69de96ae7e4c6b1b5cb8beb4f8c7315fb82b4c38c1ecfefd"
+      }
+    },
+    "C253": {
+      "enabled": false,
+      "purpose": "Stage licensed print",
+      "source": "FL-202",
+      "sourceVersion": "1.0.1",
+      "destination": "FL-201",
+      "destinationVersion": "1.0.0",
+      "path": "Owner release then suite wizard",
+      "checks": [
+        "testOwner with data set \"C253\""
+      ],
+      "assertions": 83,
+      "browser": {
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "6b74d668ac6a3252851cef96d02505c35e80ddbeb670da8fe83fd5cdd12384d7",
+        "owner-mobile": "50c48d8c94d00e638aac60aa4198d86fa2b425d8f675b08b59b8ad7836188ae4"
+      }
+    },
+    "C260": {
+      "enabled": false,
+      "purpose": "Request approved proof run",
+      "source": "FL-208",
+      "sourceVersion": "1.0.1",
+      "destination": "FL-201",
+      "destinationVersion": "1.0.0",
+      "path": "Owner release then suite wizard",
+      "checks": [
+        "testOwner with data set \"C260\""
+      ],
+      "assertions": 83,
+      "browser": {
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "e2ae568379aeb059971b6056fb4b25e9a4ae03b67ff56a45be01181587d2fcbe",
+        "owner-mobile": "7d6906a48f3ca6552d34ca5119ee83413f50d1f460ac83213c499d29002e5297"
+      }
+    },
+    "C281": {
+      "enabled": false,
+      "purpose": "Stage awarded obligations",
+      "source": "FL-229",
+      "sourceVersion": "1.0.1",
+      "destination": "FL-224",
+      "destinationVersion": "1.0.0",
+      "path": "Owner release then suite wizard",
+      "checks": [
+        "testOwner with data set \"C281\""
+      ],
+      "assertions": 83,
+      "browser": {
+        "owner": "granted",
+        "recipient": "standard-wizard",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "4175f1a527e9d618da5348d717f59108f59c330fb845e577fa8b2a0532da7b31",
+        "owner-mobile": "a62029985c6496957c93281cc34199033caa796e61ef1b2c7f7b9aab4cd7287f"
+      }
+    },
+    "C282": {
+      "enabled": false,
+      "purpose": "Add induction follow-up",
+      "source": "FL-230",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-235",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C282\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "e83d05dffbed67c437f674fc13eaecae062ade842a3ddbba2f068f799f54d58c",
+        "owner-mobile": "06d1da6c66fd0b7e49ca225fbe08c3789b7633ccdec39365d76827b252b0c49c",
+        "recipient-desktop": "d1141ecbc5dcc3cfae63d9ba26b20562c7b0be7c2b987b487ad237363b167309",
+        "recipient-mobile": "ffe4655754b2cd805486a7f28082830f461c3e942610de37d701bb672e45807a"
+      }
+    },
+    "C285": {
+      "enabled": false,
+      "purpose": "Reconcile uniform returns",
+      "source": "FL-233",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-236",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C285\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "4a65d8c5c586adc956d227d3b58dfb648ff7dcde632410512e075ee82adbceff",
+        "owner-mobile": "396357ae859667b79cf2e1391aa6415f6d2c9effdcbdf1a5e51a8e1568600bdb",
+        "recipient-desktop": "701832b1c3f6a204a050952de51e89c746caee6a0f052a616c847e5b5f3b8ac8",
+        "recipient-mobile": "c71b2c19e0a24bf54ed18fe4175536d906467b481eaccf4897fc85d6b8a0e52a"
+      }
+    },
+    "C356": {
+      "enabled": false,
+      "purpose": "Draft factory timesheet",
+      "source": "FL-091",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-234",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C356\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "c2d9288fc49c46fc63f6e22694f25a15f95da7590c5cd80cc6e8bcb755ee61c7",
+        "owner-mobile": "8f513ab09e482dca3ffb663e06e921cfcee20c9240580fbb28311506458cd714",
+        "recipient-desktop": "1af94d74856fe2f61d40cfaf0b6d35a0f4b57f418054e964b7ded529a6b54bbd",
+        "recipient-mobile": "a4d022da2fc4f031d4f3c10904ee79f85d859174f860e1a31deb7b9c5f5b9252"
+      }
+    },
+    "C371": {
+      "enabled": false,
+      "purpose": "Show fitted component",
+      "source": "FL-113",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-117",
+      "destinationVersion": "1.0.3",
+      "path": "Existing suite wizard",
+      "checks": [
+        "testExactRelease with data set \"C371\"",
+        "testOwnerReviewCurrentMappingsAndRecovery"
+      ],
+      "assertions": 126
+    },
+    "C388": {
+      "enabled": false,
+      "purpose": "Draft approved visit time",
+      "source": "FL-145",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-234",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C388\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "9826b5a8092e261ae90277b4db6aea726097b2809a1bf2ac77bbda1c66ee15e0",
+        "owner-mobile": "26b242b080e3ddb08a8ed7194eab8879a752a705e3a10d1692720d03bdc60fc3",
+        "recipient-desktop": "a39a7f70b6eecb69afe1e41b1bb9f975d5d5cc61e4738b4e228c1c4675e68fb0",
+        "recipient-mobile": "0185d3cbaf54c0ee588814711a096b0593952bb83f8676177e16278a77a8415b"
+      }
+    },
+    "C389": {
+      "enabled": false,
+      "purpose": "Draft interpreter time",
+      "source": "FL-146",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-234",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C389\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "ca4a40567613a38752b41bd293c4ecf7504e554037dcd799599f721a02806b6b",
+        "owner-mobile": "2c3982331b3176c987c3ae2a635162b8b51eec35ef8d8efee8f858d937e25ec1",
+        "recipient-desktop": "8f66bb8513ec108530f1598f43952f50a6261ea86b2e46ba94b717d7308bcd6e",
+        "recipient-mobile": "3f5c6301594351d93aabf7c95d04555e0f3675bc8ad6412d6a080cc59384e875"
+      }
+    },
+    "C402": {
+      "enabled": false,
+      "purpose": "Draft approved apprentice time",
+      "source": "FL-167",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-234",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C402\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "a73e175f909f270a6672e07a0a522954b3e98e0fb12d419b3cfe50c5aa4319fd",
+        "owner-mobile": "0393d0cef383427ec38327facc66f3b97f3ec149826db48cc0a02e8e2ebba8c7",
+        "recipient-desktop": "535005ef036d05743e43e58f1af79d0aa53bcb89ab43f562667797b9d00a93d8",
+        "recipient-mobile": "5caf8300c07e1085938b6e867414c073768f5b9a1942992ea20f2ba852b924f4"
+      }
+    },
+    "C434": {
+      "enabled": false,
+      "purpose": "Reconcile issued accessories",
+      "source": "FL-215",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-236",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C434\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "6cee66e5be09d62f667ab800321c3fb3dc0ca8ac9ba62d0b24fbbc590db89995",
+        "owner-mobile": "c657073ddd8aef64db9cb3a42969e3df9abaa0f1123f26470c69ad45e02f1981",
+        "recipient-desktop": "26cea023fbb564803eb351769b3f409eff71214f7b9a424921df5e84e8476ce9",
+        "recipient-mobile": "a494b12868ef7d0dbef3a7e72574bd5203db922e898a78b709cfb5c8c50521fa"
+      }
+    },
+    "C440": {
+      "enabled": false,
+      "purpose": "Allocate furniture expense",
+      "source": "FL-228",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-250",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C440\""
+      ],
+      "assertions": 81,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "c126bd929e65592285c0fc6c4c947f1e1096d025114fcabb4b6f68f1b5a4e998",
+        "owner-mobile": "e97a77d873f4402ae75c48f717fbad6a7cb3e82cc29e4689b684708a02f4ca0a",
+        "recipient-desktop": "970e040902b738ee0a350078c1ead1d6cb1f8a453e4feedcabfb41aee2610e4c",
+        "recipient-mobile": "68d3605fecc815956e67902fce9b3379657d6909769ab24a3b218e1986d0e78c"
+      }
+    },
+    "C442": {
+      "enabled": false,
+      "purpose": "Show role requirements",
+      "source": "FL-232",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-164",
+      "destinationVersion": "1.0.2",
+      "path": "Scoped lookup",
+      "checks": [
+        "testOwner with data set \"C442\""
+      ],
+      "assertions": 71,
+      "browser": {
+        "owner": "granted",
+        "recipient": "lookup",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "bbb805e35134cb69871801bf24ec65ea4b38b503860f765606e85ded3aa128cd",
+        "owner-mobile": "767bbb404e277b472f6c67832e61650479bd981a5942db09b27c135bf1922bc0",
+        "recipient-desktop": "b08724de3990325735a4cf2e1758d1a65640cc7bc97486c6622e1661af12e385",
+        "recipient-mobile": "fb69fa4ba9e8ba526129f659477e3afbed587c28ff4bcf9dc563826337868b21"
+      }
+    },
+    "C444": {
+      "enabled": false,
+      "purpose": "Seed confirmed return obligations",
+      "source": "FL-235",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-236",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C444\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "a5ffd9b62b586e10197ab017c4d24049fd17a5f3b68950c31f171db188ef7fe1",
+        "owner-mobile": "a24d5a1917fbb068ce4a259b730024c8183b9cecbdd1c0b09ecccf5495407806",
+        "recipient-desktop": "1f9f00d205f3378fda0a80889b8a9e0929f04b9f758fda0fdc2d47830774e0a2",
+        "recipient-mobile": "9b2b33538f78a4f2fcc97277be835701b1414fe0a6311c383412d86950bd1e35"
+      }
+    },
+    "C447": {
+      "enabled": false,
+      "purpose": "Request uncovered shift capacity",
+      "source": "FL-240",
+      "sourceVersion": "1.0.2",
+      "destination": "FL-232",
+      "destinationVersion": "1.0.2",
+      "path": "Owner release and independent review",
+      "checks": [
+        "testOwner with data set \"C447\""
+      ],
+      "assertions": 79,
+      "browser": {
+        "owner": "sent",
+        "recipient": "reviewed",
+        "history": "reopened",
+        "viewports": [
+          390,
+          1440
+        ],
+        "revoked": false
+      },
+      "screenshots": {
+        "owner-desktop": "1613be32add6c356f79e2501dec5eae6c357fca5282f257e7aa7ff21b5643e20",
+        "owner-mobile": "5b0bd94f19a7e2106fd791f0435cceb2e7baed364fede0fe6309376a9100cda4",
+        "recipient-desktop": "178c566b1340eb73d5db9b9b3a596442ff0931c2d5a1e7d2c41aac237556ef3f",
+        "recipient-mobile": "d9e7e5b651f1c03eece72d2dbcd68b22265a7c9007c06f04790dc750e0051abd"
+      }
+    }
+  }
+}

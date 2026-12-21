@@ -1,0 +1,152 @@
+{
+  "S01": [
+    "Depot manager",
+    "FL-001",
+    "Two available units and one held for inspection",
+    "Check the damaged unit in the register and create the inspection in the maintenance app."
+  ],
+  "S02": [
+    "Crew supervisor",
+    "FL-234",
+    "One approved entry counted once against the quoted job",
+    "Match the quote to the job and reconcile approved entries with job cost before posting."
+  ],
+  "S03": [
+    "Project approver",
+    "FL-022",
+    "New drawing review with prior cabinet decision intact",
+    "Hold cutting until the approver reviews the changed drawing revision."
+  ],
+  "S04": [
+    "Bay controller",
+    "FL-036",
+    "One check-in per departure and custody receipt",
+    "Check the consignment reference and reconcile pallet custody before another receipt."
+  ],
+  "S05": [
+    "Delivery coordinator",
+    "FL-041",
+    "A single detailing appointment per vehicle and delivery",
+    "Review duplicate lot requests before scheduling."
+  ],
+  "S06": [
+    "Strata manager",
+    "FL-028",
+    "One retained defect reference on referral",
+    "Check that the property and original defect match before raising the request."
+  ],
+  "S07": [
+    "Vessel operator",
+    "FL-063",
+    "A transfer remains provisional until the operator accepts the seats",
+    "Record the operator decision and only then confirm the sailing."
+  ],
+  "S08": [
+    "Bakery production lead",
+    "FL-071",
+    "One batch and a staged pickup with no delivery",
+    "Match the order and batch. Exclude pickup from the courier run."
+  ],
+  "S09": [
+    "Collection desk",
+    "FL-244",
+    "One handover entry with warranty undecided",
+    "Record the collection and refer the warranty decision separately."
+  ],
+  "S10": [
+    "Quality lead",
+    "FL-091",
+    "Approved bill and label, cleared gauge, only good units released",
+    "Check holds and reconcile rejected quantities before traceability release."
+  ],
+  "S11": [
+    "Packhouse lead",
+    "FL-102",
+    "One receipt, graded lot trace and a dispatch reference",
+    "Compare bin references before receiving or changing stock."
+  ],
+  "S12": [
+    "Shift supervisor",
+    "FL-111",
+    "A single rebuild across two shifts, original action owner retained and supervisor review before closure",
+    "Keep the fault open until a supervisor checks the rebuild and signs off in the shift app."
+  ],
+  "S13": [
+    "Release approver",
+    "FL-130",
+    "Repair inspected and release signed before allocation",
+    "Quarantine rejected items and check release evidence before dispatch."
+  ],
+  "S14": [
+    "Grooming coordinator",
+    "FL-131",
+    "Grooming within the stay and one refill per released station",
+    "Check the stay, handover, station calendar and acceptance before filling the opening."
+  ],
+  "S15": [
+    "Loan coordinator",
+    "FL-142",
+    "Visit receipt awaiting review with the loan still open",
+    "Check the device and accessories at return. Keep visit sign-off separate."
+  ],
+  "S16": [
+    "Salon owner",
+    "FL-158",
+    "Cancellation leaves the rental blocked, release permits reading and reopening withdraws availability",
+    "Confirm the released chair in Rentals before booking. A cancelled appointment alone cannot clear it."
+  ],
+  "S17": [
+    "Competency assessor",
+    "FL-164",
+    "Assessor decision on the role requirement with certificate held as evidence",
+    "Check course completion and record an independent competence decision."
+  ],
+  "S18": [
+    "Equipment manager",
+    "FL-180",
+    "Eligibility checked and one gear allocation survives the fixture revision",
+    "Check membership then amend the existing reservation."
+  ],
+  "S19": [
+    "Volunteer coordinator",
+    "FL-182",
+    "Open coverage request separated from confirmed assignment",
+    "Confirm acceptance with the volunteer before assigning cover."
+  ],
+  "S20": [
+    "Roster manager",
+    "FL-231",
+    "A changed show call goes to review without moving accepted shifts",
+    "Review the call change and obtain crew consent to any new assignment."
+  ],
+  "S21": [
+    "Producer",
+    "FL-207",
+    "Selected replacement take linked to the exact script revision",
+    "Match revision and take manually. Preserve earlier approval history."
+  ],
+  "S22": [
+    "Service desk lead",
+    "FL-211",
+    "One support ticket and one billable time entry, renewal handled separately",
+    "Check ticket origin and prior time entries before approving charges."
+  ],
+  "S23": [
+    "Delivery manager",
+    "FL-224",
+    "Award mapped to milestones and a portal decision queued for internal review",
+    "Review the award evidence and approve any payment in a separate authorised operation."
+  ],
+  "S24": [
+    "Workforce coordinator",
+    "FL-231",
+    "One accepted replacement, approved hours only, leave reason excluded",
+    "Check acceptance and duplicate shift coverage before reconciling costs."
+  ],
+  "S25": [
+    "Business owner",
+    "FL-242",
+    "Original accepted quote intact after an actual cost comparison",
+    "Reconcile the actual job cost and use the comparison on a new estimate only."
+  ]
+}

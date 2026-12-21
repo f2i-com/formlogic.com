@@ -183,6 +183,23 @@ def refresh(out,schemas):
     authority_expiry.host(api)
     compatible(services,schemas)
     families.host(api,schemas)
+    # The handoff revision covers the actual PHP bytes used in production.
+    # Compile on LF even under a Windows checkout so guarded and packaged code agree.
+    for f in [handoff/'SuiteHandoff.php', *private.rglob('*.php')]:
+        f.write_bytes(normal(f))
+    shutil.copytree(BACKEND/'resources/suites/migrations',api/'resources/suites/migrations',dirs_exist_ok=True)
+    for f in [BACKEND/'bin/suite-worker.php',BACKEND/'bin/suite-report.php',BACKEND/'bin/suite-migrate.php',
+              BACKEND/'src/Controllers/SuiteController.php',
+              BACKEND/'src/Database/SuiteSchema.php']:
+        shutil.copyfile(f,api/f.relative_to(BACKEND))
+        if f.parent==BACKEND/'bin':
+            change(api/f.relative_to(BACKEND),[(header,header+"\nrequire_once dirname(__DIR__).'/config/suite-candidate-guard.php';")])
+    compiled=json.loads(subprocess.check_output(['php','-d','display_errors=stderr','-d','xdebug.mode=off',
+                                                  HERE.parent/'operations/blueprints.php',out]))
+    data=encoded(compiled['manifest'])
+    (api/'resources/suites/blueprints.v1.json').write_bytes(data)
+    change(suites/'SuiteBlueprint.php',[("const HASH = 'uncompiled'", "const HASH = '"+sha(data)+"'")])
+    (out/'capabilities.json').write_bytes(encoded(compiled))
     for f in [*w.glob('*.php'),suites/'SuiteRoutes.php',handoff/'SuiteHandoff.php']:
         if f.name in ('AcceptedAuthority.php','ReviewedReader.php','RequestCatalogue.php','ReleaseInbox.php','SuiteRoutes.php','SuiteHandoff.php'):
             subprocess.run(['php','-l',f],check=True,stdout=subprocess.DEVNULL)
@@ -227,7 +244,7 @@ def compatible(services,schemas):
     change(routes,[(marker,"        if (in_array([$id,$sourceVersion,$destinationVersion], [\n"+''.join(pairs)+
         "        ],true)) $additional=$versions;\n"+marker),
         ("            } elseif ($cap['ready']) {","""            } elseif ($cap['ready'] && $cap['recipe']===null) {
-                if ($suite['state']!=='active' || $r['state']!=='draft' || $r['link_id']!==null
+                if ($suite['state']!=='active' || !in_array($r['state'],['draft','blocked'],true) || $r['link_id']!==null
                     || !hash_equals($r['adapter_revision'],$cap['adapterRevision']))
                     $health=['state'=>'blocked','reason'=>'adapter_revision_changed','ready'=>false];
             } elseif ($cap['ready']) {"""),

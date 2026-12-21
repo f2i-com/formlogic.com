@@ -1,0 +1,1473 @@
+{
+  "scope": "SoftN-only install and same-token replay in disposable MySQL, one owner per shard. No business transactions or connection approvals.",
+  "inputs": {
+    "resources/suites/pack-pins.json": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+    "tests/Integration/SuiteImporterTest.php": "6da2f8c31d10f1e7fe24180aa752b8bc41434b3941646f1df29b77a8bfd0f5b5",
+    "tests/Suites/SuitePackFixture.php": "7a07a30fd08d52ae422b19bf93e5750d8b282d552bfa9a0710832e95701637a4",
+    "src/Services/Suites/SuiteImporter.php": "c360a662741839cc07291cf61e325f12f164b094b21a609c0d73ce12f1de6556",
+    "src/Services/Suites/SuitePackage.php": "f447acf4682ec22cac8b1ea3bc12145c6e886eee8e4f87020ab15eb0ef20646e",
+    "src/Services/PackService.php": "599e47e58ab30c42a1eaedb0fd87c2a2f9dcef0f0a12b183cf997050f10efeae",
+    "src/Services/PlanService.php": "f416e597cb31c627349f796d354dd7eef118cf062a9386d568988ae15bc6945b",
+    "src/Services/SoftnPackCatalog.php": "3928ede84c2251f4c184a13af550d70cf3088a9a667c259bcc4fa82690ed6a24",
+    "src/Services/SoftnInstallContract.php": "a541183eaf124854c09478c1459216cbd3a58d9dfe082129c373c4a83beb55af",
+    "src/Services/NativeAppService.php": "4c7b2d71f5355c9c1b4f13cdd5af85f1066736adb16b27a634ddf39089d4342e"
+  },
+  "assertions": 947,
+  "shards": [
+    {
+      "shard": 1,
+      "status": "verified",
+      "verifiedAt": "2026-12-21T20:20:39+00:00",
+      "assertions": 121
+    },
+    {
+      "shard": 2,
+      "status": "verified",
+      "verifiedAt": "2026-12-21T20:20:39+00:00",
+      "assertions": 121
+    },
+    {
+      "shard": 3,
+      "status": "verified",
+      "verifiedAt": "2026-12-21T20:20:52+00:00",
+      "assertions": 121
+    },
+    {
+      "shard": 4,
+      "status": "verified",
+      "verifiedAt": "2026-12-21T20:20:54+00:00",
+      "assertions": 121
+    },
+    {
+      "shard": 5,
+      "status": "verified",
+      "verifiedAt": "2026-12-21T20:21:07+00:00",
+      "assertions": 121
+    },
+    {
+      "shard": 6,
+      "status": "verified",
+      "verifiedAt": "2026-12-21T20:21:09+00:00",
+      "assertions": 121
+    },
+    {
+      "shard": 7,
+      "status": "verified",
+      "verifiedAt": "2026-12-21T20:21:21+00:00",
+      "assertions": 121
+    },
+    {
+      "shard": 8,
+      "status": "verified",
+      "verifiedAt": "2026-12-21T20:21:21+00:00",
+      "assertions": 100
+    }
+  ],
+  "apps": {
+    "FL-001": {
+      "slug": "fl-001-equipment-hire",
+      "version": "1.1.1",
+      "shard": 1
+    },
+    "FL-002": {
+      "slug": "fl-002-party-hire-packages",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-003": {
+      "slug": "fl-003-camera-lens-rental",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-004": {
+      "slug": "fl-004-costume-hire",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-005": {
+      "slug": "fl-005-trailer-hire",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-006": {
+      "slug": "fl-006-portable-toilet-hire",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-007": {
+      "slug": "fl-007-scaffolding-hire",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-008": {
+      "slug": "fl-008-community-toy-library",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-009": {
+      "slug": "fl-009-portable-building-hire",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-010": {
+      "slug": "fl-010-musical-instrument-rental",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-011": {
+      "slug": "fl-011-pool-service-rounds",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-012": {
+      "slug": "fl-012-lawn-mowing",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-013": {
+      "slug": "fl-013-electrical-contractor",
+      "version": "1.0.2",
+      "shard": 1
+    },
+    "FL-014": {
+      "slug": "fl-014-pest-control-visits",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-015": {
+      "slug": "fl-015-window-cleaning-quotes",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-016": {
+      "slug": "fl-016-air-conditioning-service",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-017": {
+      "slug": "fl-017-locksmith-key-register",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-018": {
+      "slug": "fl-018-house-painting-estimates",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-019": {
+      "slug": "fl-019-solar-panel-cleaning",
+      "version": "1.0.2",
+      "shard": 1
+    },
+    "FL-020": {
+      "slug": "fl-020-fence-installation-quotes",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-021": {
+      "slug": "fl-021-builder-selections",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-022": {
+      "slug": "fl-022-architectural-drawing-register",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-023": {
+      "slug": "fl-023-subcontractor-tenders",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-024": {
+      "slug": "fl-024-concrete-pour-bookings",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-025": {
+      "slug": "fl-025-cabinetmaking-cut-lists",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-026": {
+      "slug": "fl-026-flooring-roll-allocation",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-027": {
+      "slug": "fl-027-roofing-quotes",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-028": {
+      "slug": "fl-028-construction-handover",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-029": {
+      "slug": "fl-029-survey-field-records",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-030": {
+      "slug": "fl-030-progress-claims-retention",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-031": {
+      "slug": "fl-031-removalist-quotes",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-032": {
+      "slug": "fl-032-skip-bin-hire",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-033": {
+      "slug": "fl-033-courier-dispatch-pod",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-034": {
+      "slug": "fl-034-furniture-delivery-assembly",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-035": {
+      "slug": "fl-035-freight-consolidation",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-036": {
+      "slug": "fl-036-loading-dock-appointments",
+      "version": "1.0.0",
+      "shard": 1
+    },
+    "FL-037": {
+      "slug": "fl-037-pallet-crate-exchange",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-038": {
+      "slug": "fl-038-mobile-storage-containers",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-039": {
+      "slug": "fl-039-newspaper-delivery-rounds",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-040": {
+      "slug": "fl-040-freight-damage-claims",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-041": {
+      "slug": "fl-041-car-detailing-bookings",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-042": {
+      "slug": "fl-042-tyre-storage-changeovers",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-043": {
+      "slug": "fl-043-vehicle-sales-enquiries",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-044": {
+      "slug": "fl-044-panel-beating-estimates-parts",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-045": {
+      "slug": "fl-045-windscreen-replacement",
+      "version": "1.0.1",
+      "shard": 2
+    },
+    "FL-046": {
+      "slug": "fl-046-caravan-service-accessories",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-047": {
+      "slug": "fl-047-marina-berth-allocation",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-048": {
+      "slug": "fl-048-boat-yard-haul-out",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-049": {
+      "slug": "fl-049-vehicle-auction-intake",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-050": {
+      "slug": "fl-050-motorcycle-group-ride",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-051": {
+      "slug": "fl-051-self-storage-unit-management",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-052": {
+      "slug": "fl-052-strata-requests-committee",
+      "version": "1.0.1",
+      "shard": 2
+    },
+    "FL-053": {
+      "slug": "fl-053-rental-property-inspections",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-054": {
+      "slug": "fl-054-physical-key-register",
+      "version": "1.0.2",
+      "shard": 2
+    },
+    "FL-055": {
+      "slug": "fl-055-coworking-desks-credits",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-056": {
+      "slug": "fl-056-open-home-follow-up",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-057": {
+      "slug": "fl-057-commercial-lease-milestones",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-058": {
+      "slug": "fl-058-holiday-home-owner-statements",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-059": {
+      "slug": "fl-059-parking-permits-visitor-bookings",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-060": {
+      "slug": "fl-060-property-styling-staging",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-061": {
+      "slug": "fl-061-caravan-park-reservations",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-062": {
+      "slug": "fl-062-hostel-bed-allocation",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-063": {
+      "slug": "fl-063-guided-tour-departures",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-064": {
+      "slug": "fl-064-travel-agent-itinerary",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-065": {
+      "slug": "fl-065-holiday-house-linen-exchange",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-066": {
+      "slug": "fl-066-charter-boat-seat-sales",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-067": {
+      "slug": "fl-067-group-retreat-planner",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-068": {
+      "slug": "fl-068-hotel-lost-property",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-069": {
+      "slug": "fl-069-visitor-centre-referrals",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-070": {
+      "slug": "fl-070-luggage-storage-tickets",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-071": {
+      "slug": "fl-071-bakery-wholesale-orders",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-072": {
+      "slug": "fl-072-custom-cake-orders",
+      "version": "1.0.0",
+      "shard": 2
+    },
+    "FL-073": {
+      "slug": "fl-073-coffee-roastery-batches",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-074": {
+      "slug": "fl-074-meal-prep-subscriptions",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-075": {
+      "slug": "fl-075-butcher-cut-sheets",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-076": {
+      "slug": "fl-076-market-stall-sales",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-077": {
+      "slug": "fl-077-csa-box-orders",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-078": {
+      "slug": "fl-078-restaurant-set-menu-preorders",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-079": {
+      "slug": "fl-079-food-truck-pitch-prep",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-080": {
+      "slug": "fl-080-reusable-cup-deposit",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-081": {
+      "slug": "fl-081-clothing-alterations-orders",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-082": {
+      "slug": "fl-082-laundry-dry-cleaning",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-083": {
+      "slug": "fl-083-florist-orders-deliveries",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-084": {
+      "slug": "fl-084-consignment-store-payouts",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-085": {
+      "slug": "fl-085-bicycle-custom-builds",
+      "version": "1.0.2",
+      "shard": 3
+    },
+    "FL-086": {
+      "slug": "fl-086-jewellery-repairs-valuables",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-087": {
+      "slug": "fl-087-bookshop-special-orders",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-088": {
+      "slug": "fl-088-picture-framing-workshop",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-089": {
+      "slug": "fl-089-bridal-boutique-fittings",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-090": {
+      "slug": "fl-090-local-shop-layby",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-091": {
+      "slug": "fl-091-factory-work-orders-routing",
+      "version": "1.0.2",
+      "shard": 3
+    },
+    "FL-092": {
+      "slug": "fl-092-bill-of-materials-costing",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-093": {
+      "slug": "fl-093-metal-fabrication-quoting",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-094": {
+      "slug": "fl-094-product-batch-traceability",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-095": {
+      "slug": "fl-095-supplier-sample-spec-approval",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-096": {
+      "slug": "fl-096-packaging-label-version-control",
+      "version": "1.0.1",
+      "shard": 3
+    },
+    "FL-097": {
+      "slug": "fl-097-machine-maintenance-spares",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-098": {
+      "slug": "fl-098-warehouse-picking-replenishment",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-099": {
+      "slug": "fl-099-wholesale-price-lists-portal",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-100": {
+      "slug": "fl-100-factory-tooling-calibration",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-101": {
+      "slug": "fl-101-plant-nursery-propagation",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-102": {
+      "slug": "fl-102-orchard-picking-bin-traceability",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-103": {
+      "slug": "fl-103-livestock-agistment-billing",
+      "version": "1.0.2",
+      "shard": 3
+    },
+    "FL-104": {
+      "slug": "fl-104-farm-machinery-scheduling",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-105": {
+      "slug": "fl-105-beekeeping-apiary-honey",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-106": {
+      "slug": "fl-106-cut-flower-farm-orders",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-107": {
+      "slug": "fl-107-farm-gate-egg-sales",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-108": {
+      "slug": "fl-108-vineyard-harvest-winery",
+      "version": "1.0.0",
+      "shard": 3
+    },
+    "FL-109": {
+      "slug": "fl-109-irrigation-water-usage",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-110": {
+      "slug": "fl-110-shearing-shed-bales",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-111": {
+      "slug": "fl-111-mine-shift-handover",
+      "version": "1.0.1",
+      "shard": 4
+    },
+    "FL-112": {
+      "slug": "fl-112-quarry-weighbridge-dockets",
+      "version": "1.0.1",
+      "shard": 4
+    },
+    "FL-113": {
+      "slug": "fl-113-mining-component-rebuilds",
+      "version": "1.0.2",
+      "shard": 4
+    },
+    "FL-114": {
+      "slug": "fl-114-drill-core-sample-register",
+      "version": "1.0.2",
+      "shard": 4
+    },
+    "FL-115": {
+      "slug": "fl-115-ore-stockpile-reconciliation",
+      "version": "1.0.1",
+      "shard": 4
+    },
+    "FL-116": {
+      "slug": "fl-116-haul-road-maintenance",
+      "version": "1.0.1",
+      "shard": 4
+    },
+    "FL-117": {
+      "slug": "fl-117-heavy-equipment-standby",
+      "version": "1.0.3",
+      "shard": 4
+    },
+    "FL-118": {
+      "slug": "fl-118-remote-work-camp-rooms",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-119": {
+      "slug": "fl-119-contract-mining-claims",
+      "version": "1.0.2",
+      "shard": 4
+    },
+    "FL-120": {
+      "slug": "fl-120-industrial-shutdown-kitting",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-121": {
+      "slug": "fl-121-commercial-waste-exceptions",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-122": {
+      "slug": "fl-122-scrap-metal-purchasing",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-123": {
+      "slug": "fl-123-reusable-building-salvage",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-124": {
+      "slug": "fl-124-community-compost-tracking",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-125": {
+      "slug": "fl-125-environmental-sample-custody",
+      "version": "1.0.3",
+      "shard": 4
+    },
+    "FL-126": {
+      "slug": "fl-126-tree-inventory-arborist",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-127": {
+      "slug": "fl-127-solar-installation-enquiries",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-128": {
+      "slug": "fl-128-commercial-utility-meters",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-129": {
+      "slug": "fl-129-habitat-restoration-monitoring",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-130": {
+      "slug": "fl-130-appliance-reuse-donation",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-131": {
+      "slug": "fl-131-pet-boarding-kennel",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-132": {
+      "slug": "fl-132-pet-grooming-styles",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-133": {
+      "slug": "fl-133-horse-riding-lessons",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-134": {
+      "slug": "fl-134-animal-rescue-foster",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-135": {
+      "slug": "fl-135-mobile-dog-wash-routes",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-136": {
+      "slug": "fl-136-equestrian-stable-boarding",
+      "version": "1.0.2",
+      "shard": 4
+    },
+    "FL-137": {
+      "slug": "fl-137-pet-transport-handover",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-138": {
+      "slug": "fl-138-dog-training-progress",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-139": {
+      "slug": "fl-139-aquarium-maintenance-tanks",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-140": {
+      "slug": "fl-140-livestock-show-judging",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-141": {
+      "slug": "fl-141-allied-health-waitlist",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-142": {
+      "slug": "fl-142-mobility-equipment-loans",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-143": {
+      "slug": "fl-143-dental-lab-case-tracking",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-144": {
+      "slug": "fl-144-community-transport-bookings",
+      "version": "1.0.0",
+      "shard": 4
+    },
+    "FL-145": {
+      "slug": "fl-145-home-support-visits",
+      "version": "1.0.2",
+      "shard": 5
+    },
+    "FL-146": {
+      "slug": "fl-146-interpreter-health-bookings",
+      "version": "1.0.2",
+      "shard": 5
+    },
+    "FL-147": {
+      "slug": "fl-147-optical-frame-orders",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-148": {
+      "slug": "fl-148-community-equipment-delivery",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-149": {
+      "slug": "fl-149-practice-room-bookings",
+      "version": "1.1.0",
+      "shard": 5
+    },
+    "FL-150": {
+      "slug": "fl-150-medical-records-requests",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-151": {
+      "slug": "fl-151-barber-walk-in-queue",
+      "version": "1.1.1",
+      "shard": 5
+    },
+    "FL-152": {
+      "slug": "fl-152-nail-art-design-quotes",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-153": {
+      "slug": "fl-153-mobile-wedding-beauty",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-154": {
+      "slug": "fl-154-tattoo-enquiries-deposits",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-155": {
+      "slug": "fl-155-wig-hairpiece-orders",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-156": {
+      "slug": "fl-156-personal-styling-wardrobe",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-157": {
+      "slug": "fl-157-spa-packages-vouchers",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-158": {
+      "slug": "fl-158-beauty-chair-rentals",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-159": {
+      "slug": "fl-159-fashion-sample-loans",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-160": {
+      "slug": "fl-160-made-to-measure-suits",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-161": {
+      "slug": "fl-161-dance-school-costumes",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-162": {
+      "slug": "fl-162-driving-lesson-packages",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-163": {
+      "slug": "fl-163-music-recital-planner",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-164": {
+      "slug": "fl-164-workplace-competency-matrix",
+      "version": "1.0.2",
+      "shard": 5
+    },
+    "FL-165": {
+      "slug": "fl-165-school-excursion-bus",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-166": {
+      "slug": "fl-166-exam-invigilation-seating",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-167": {
+      "slug": "fl-167-apprenticeship-work-log",
+      "version": "1.0.2",
+      "shard": 5
+    },
+    "FL-168": {
+      "slug": "fl-168-school-uniform-orders",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-169": {
+      "slug": "fl-169-short-course-waitlists",
+      "version": "1.0.2",
+      "shard": 5
+    },
+    "FL-170": {
+      "slug": "fl-170-school-resource-kits",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-171": {
+      "slug": "fl-171-sports-team-fixtures",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-172": {
+      "slug": "fl-172-tennis-social-rotation",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-173": {
+      "slug": "fl-173-golf-competition-tee-sheets",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-174": {
+      "slug": "fl-174-swimming-school-progression",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-175": {
+      "slug": "fl-175-martial-arts-grading",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-176": {
+      "slug": "fl-176-community-race-timing",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-177": {
+      "slug": "fl-177-indoor-climbing-routes",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-178": {
+      "slug": "fl-178-bowling-league-standings",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-179": {
+      "slug": "fl-179-fishing-club-catch-log",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-180": {
+      "slug": "fl-180-sports-equipment-issue",
+      "version": "1.0.0",
+      "shard": 5
+    },
+    "FL-181": {
+      "slug": "fl-181-club-membership-renewals",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-182": {
+      "slug": "fl-182-volunteer-shift-coordination",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-183": {
+      "slug": "fl-183-food-pantry-parcels",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-184": {
+      "slug": "fl-184-community-grant-review",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-185": {
+      "slug": "fl-185-committee-meetings-minutes",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-186": {
+      "slug": "fl-186-community-garden-plots",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-187": {
+      "slug": "fl-187-charity-donation-sorting",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-188": {
+      "slug": "fl-188-community-hall-bookings",
+      "version": "1.1.0",
+      "shard": 6
+    },
+    "FL-189": {
+      "slug": "fl-189-fundraising-pledges-benefits",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-190": {
+      "slug": "fl-190-community-radio-roster",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-191": {
+      "slug": "fl-191-wedding-seating-guests",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-192": {
+      "slug": "fl-192-festival-stallholders",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-193": {
+      "slug": "fl-193-live-music-bookings",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-194": {
+      "slug": "fl-194-stage-crew-cues",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-195": {
+      "slug": "fl-195-conference-programme",
+      "version": "1.0.1",
+      "shard": 6
+    },
+    "FL-196": {
+      "slug": "fl-196-party-entertainment",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-197": {
+      "slug": "fl-197-photo-booth-hire",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-198": {
+      "slug": "fl-198-exhibition-stand-orders",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-199": {
+      "slug": "fl-199-independent-cinema-seats",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-200": {
+      "slug": "fl-200-escape-room-sessions",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-201": {
+      "slug": "fl-201-printing-signage-proofs",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-202": {
+      "slug": "fl-202-photography-selections",
+      "version": "1.0.1",
+      "shard": 6
+    },
+    "FL-203": {
+      "slug": "fl-203-video-editing-review",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-204": {
+      "slug": "fl-204-podcast-production",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-205": {
+      "slug": "fl-205-design-agency-briefs",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-206": {
+      "slug": "fl-206-art-gallery-consignments",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-207": {
+      "slug": "fl-207-voiceover-script-pickups",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-208": {
+      "slug": "fl-208-book-editing-manuscript",
+      "version": "1.0.1",
+      "shard": 6
+    },
+    "FL-209": {
+      "slug": "fl-209-advertising-insertion-orders",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-210": {
+      "slug": "fl-210-recording-studio-mixes",
+      "version": "1.1.0",
+      "shard": 6
+    },
+    "FL-211": {
+      "slug": "fl-211-it-support-retainers",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-212": {
+      "slug": "fl-212-domain-hosting-renewals",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-213": {
+      "slug": "fl-213-website-content-portal",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-214": {
+      "slug": "fl-214-software-licence-seats",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-215": {
+      "slug": "fl-215-computer-deployment-handover",
+      "version": "1.0.2",
+      "shard": 6
+    },
+    "FL-216": {
+      "slug": "fl-216-uat-release-decisions",
+      "version": "1.0.0",
+      "shard": 6
+    },
+    "FL-217": {
+      "slug": "fl-217-data-import-reconciliation",
+      "version": "2.0.0",
+      "shard": 7
+    },
+    "FL-218": {
+      "slug": "fl-218-agency-maintenance-portal",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-219": {
+      "slug": "fl-219-meeting-room-av-checks",
+      "version": "1.1.0",
+      "shard": 7
+    },
+    "FL-220": {
+      "slug": "fl-220-shared-inbox-response-review",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-221": {
+      "slug": "fl-221-bookkeeping-client-docs",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-222": {
+      "slug": "fl-222-legal-intake-conflict-review",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-223": {
+      "slug": "fl-223-translation-bilingual-delivery",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-224": {
+      "slug": "fl-224-consulting-scope-milestones",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-225": {
+      "slug": "fl-225-insurance-claim-evidence",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-226": {
+      "slug": "fl-226-research-interview-management",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-227": {
+      "slug": "fl-227-brokerage-enquiry-access",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-228": {
+      "slug": "fl-228-interior-furniture-procurement",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "FL-229": {
+      "slug": "fl-229-tender-response-coordination",
+      "version": "1.0.1",
+      "shard": 7
+    },
+    "FL-230": {
+      "slug": "fl-230-induction-mentoring-programmes",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "FL-231": {
+      "slug": "fl-231-staff-rostering-swaps",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-232": {
+      "slug": "fl-232-casual-labour-placements",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "FL-233": {
+      "slug": "fl-233-employee-uniform-entitlements",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "FL-234": {
+      "slug": "fl-234-timesheet-project-allocation",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "FL-235": {
+      "slug": "fl-235-new-starter-desk-access",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "FL-236": {
+      "slug": "fl-236-employee-departure-returns",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "FL-237": {
+      "slug": "fl-237-workplace-visitor-signin",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-238": {
+      "slug": "fl-238-staff-suggestions-trials",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-239": {
+      "slug": "fl-239-work-vehicle-pool",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-240": {
+      "slug": "fl-240-employee-leave-planning",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "FL-241": {
+      "slug": "fl-241-client-document-portal",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-242": {
+      "slug": "fl-242-online-quotes-options",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "FL-243": {
+      "slug": "fl-243-business-asset-register",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-244": {
+      "slug": "fl-244-order-pickup-queue",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-245": {
+      "slug": "fl-245-appointment-cancellation-waitlist",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-246": {
+      "slug": "fl-246-service-contract-renewals",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-247": {
+      "slug": "fl-247-customer-warranty-returns",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-248": {
+      "slug": "fl-248-branch-opening-checklists",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-249": {
+      "slug": "fl-249-supplier-reorder-comparison",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "FL-250": {
+      "slug": "fl-250-job-profitability-review",
+      "version": "1.0.2",
+      "shard": 7
+    },
+    "agrilog-farm-softn": {
+      "slug": "agrilog-farm-softn",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "aokie-receptionist-softn": {
+      "slug": "aokie-receptionist-softn",
+      "version": "1.0.0",
+      "shard": 7
+    },
+    "brewdesk-cafe-ops-softn": {
+      "slug": "brewdesk-cafe-ops-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "catercraft-catering-softn": {
+      "slug": "catercraft-catering-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "cleanshift-cleaning-softn": {
+      "slug": "cleanshift-cleaning-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "clinic-appointment-intake-softn": {
+      "slug": "clinic-appointment-intake-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "counterflow-retail-ops-softn": {
+      "slug": "counterflow-retail-ops-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "customer-service-softn": {
+      "slug": "customer-service-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "dog-walking": {
+      "slug": "dog-walking",
+      "version": "1.2.0",
+      "shard": 8
+    },
+    "event-management-softn": {
+      "slug": "event-management-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "finance-os-au-softn": {
+      "slug": "finance-os-au-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "finance-os-us-softn": {
+      "slug": "finance-os-us-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "fitstudio-coaching-softn": {
+      "slug": "fitstudio-coaching-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "fleetflow-fleet-softn": {
+      "slug": "fleetflow-fleet-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "food-orders": {
+      "slug": "food-orders",
+      "version": "1.2.1",
+      "shard": 8
+    },
+    "grillstack-burger-ops-softn": {
+      "slug": "grillstack-burger-ops-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "hr-people-softn": {
+      "slug": "hr-people-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "inventory-purchase-orders-softn": {
+      "slug": "inventory-purchase-orders-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "job-invoice-management-softn": {
+      "slug": "job-invoice-management-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "mechanic-workshop-softn": {
+      "slug": "mechanic-workshop-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "ohs-qms-softn": {
+      "slug": "ohs-qms-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "passmaster-restaurant-softn": {
+      "slug": "passmaster-restaurant-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "pawroute-pet-care-softn": {
+      "slug": "pawroute-pet-care-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "plumbing-field-service-softn": {
+      "slug": "plumbing-field-service-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "property-maintenance-softn": {
+      "slug": "property-maintenance-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "repairbench-device-repair-softn": {
+      "slug": "repairbench-device-repair-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "salon-beauty-studio-softn": {
+      "slug": "salon-beauty-studio-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "sitepulse-site-diary-softn": {
+      "slug": "sitepulse-site-diary-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "stayready-short-stay-softn": {
+      "slug": "stayready-short-stay-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "tutortrack-tutoring-softn": {
+      "slug": "tutortrack-tutoring-softn",
+      "version": "1.0.0",
+      "shard": 8
+    },
+    "venueops-venue-hire-softn": {
+      "slug": "venueops-venue-hire-softn",
+      "version": "1.0.0",
+      "shard": 8
+    }
+  }
+}

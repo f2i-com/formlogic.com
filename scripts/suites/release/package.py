@@ -19,6 +19,8 @@ def sources(host):
     # test bootstrap, guard, test roots, database and test settings stay together.
     pins='resources/suites/pack-pins.json'
     data['formlogic/backend/'+pins]=normal(api/pins)
+    for part in ['resources/suites/blueprints.v1.json','src/Services/Suites/SuiteBlueprint.php']:
+        data['formlogic/backend/'+part]=normal(api/part)
     check(marker['pins']==sha(data['formlogic/backend/'+pins])==REVIEWED_PINS
           and marker['public']==sha(normal(BACKEND/pins)),'Unexpected package identity')
     package='src/Services/Suites/SuitePackage.php'
