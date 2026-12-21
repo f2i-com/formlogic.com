@@ -1,0 +1,125 @@
+--- a/crates/zipp-wasm/Cargo.lock
++++ b/crates/zipp-wasm/Cargo.lock
+@@ -73,6 +73,20 @@
+ ]
+ 
+ [[package]]
++name = "getrandom"
++version = "0.3.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
++dependencies = [
++ "cfg-if",
++ "js-sys",
++ "libc",
++ "r-efi",
++ "wasip2",
++ "wasm-bindgen",
++]
++
++[[package]]
+ name = "hashbrown"
+ version = "0.17.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -95,6 +109,12 @@
+ ]
+ 
+ [[package]]
++name = "libc"
++version = "0.2.191"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
++
++[[package]]
+ name = "memchr"
+ version = "2.8.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -157,6 +177,12 @@
+ dependencies = [
+  "proc-macro2",
+ ]
++
++[[package]]
++name = "r-efi"
++version = "5.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
+ 
+ [[package]]
+ name = "rustc-hash"
+@@ -204,6 +230,15 @@
+ version = "0.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "993ad287eb20e8ba755312801cfe1413e0f25d604075863acaddca10b04c1833"
++
++[[package]]
++name = "wasip2"
++version = "1.0.4+wasi-0.2.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487"
++dependencies = [
++ "wit-bindgen",
++]
+ 
+ [[package]]
+ name = "wasm-bindgen"
+@@ -251,6 +286,12 @@
+ ]
+ 
+ [[package]]
++name = "wit-bindgen"
++version = "0.57.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
++
++[[package]]
+ name = "zipp-bytecode"
+ version = "0.0.50"
+ dependencies = [
+@@ -307,6 +348,7 @@
+ name = "zipp-vm"
+ version = "0.0.50"
+ dependencies = [
++ "getrandom",
+  "memchr",
+  "num-bigint",
+  "num-traits",
+--- a/crates/zipp-vm/Cargo.toml
++++ b/crates/zipp-vm/Cargo.toml
+@@ -4,6 +4,9 @@
+ edition.workspace = true
+ license.workspace = true
+ description = "ZIPP dynamic JavaScript engine v2 — explicit-frame register VM with a NaN-boxed value model, designed from the ground up so a JIT can keep unboxed values in registers across call boundaries (the property V8 wins on)."
++
++[target.'cfg(target_arch = "wasm32")'.dependencies]
++getrandom = { version = "=0.3.4", features = ["wasm_js"] }
+ 
+ [dependencies]
+ # ZIPP's own Python front end (lexer, parser, and the tree the emitter walks).
+--- a/crates/zipp-vm/src/lang/php/vm/php_natives.rs
++++ b/crates/zipp-vm/src/lang/php/vm/php_natives.rs
+@@ -779,7 +779,16 @@
+             }
+             "random_bytes" => {
+                 let n = (self.to_number_coerce(a_v)? as usize).min(1 << 20);
++                #[cfg(not(target_arch = "wasm32"))]
+                 let bytes = csprng_bytes(n);
++                #[cfg(target_arch = "wasm32")]
++                let bytes = {
++                    let mut bytes = vec![0u8; n];
++                    getrandom::fill(&mut bytes).map_err(|_| {
++                        Thrown::from_static("Error: host randomness unavailable")
++                    })?;
++                    bytes
++                };
+                 Ok(self.alloc_str(bytes_to_js_bstr(&bytes)))
+             }
+             "aes_encrypt" | "aes_decrypt" => {
+@@ -2052,6 +2061,7 @@
+ /// draws 256 bits from `std::collections::hash_map::RandomState` (which invokes
+ /// BCryptGenRandom on Windows and getrandom/urandom on Unix) + monotonic counter,
+ /// expanded via SHA-256 CTR.
++#[cfg(not(target_arch = "wasm32"))]
+ fn csprng_bytes(len: usize) -> Vec<u8> {
+     use std::collections::hash_map::RandomState;
+     use std::hash::{BuildHasher, Hasher};

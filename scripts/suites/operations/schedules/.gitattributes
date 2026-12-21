@@ -1,0 +1,2 @@
+# Unified diff context lines carry a mandatory leading space, including blank context lines.
+guest-php.patch text eol=lf whitespace=-blank-at-eol
