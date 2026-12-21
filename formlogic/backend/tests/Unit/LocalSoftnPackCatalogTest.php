@@ -89,6 +89,55 @@ final class LocalSoftnPackCatalogTest extends TestCase
         self::assertNull((new SoftnPackCatalog())->localPreview('dog-walking', 'desktop'));
     }
 
+    public function testPublishedPilotPresentationSurvivesIndexingWithoutChangingInstallerMetadata(): void
+    {
+        $slug = 'fl-001-equipment-hire';
+        $title = 'Equipment Hire & Rental Management';
+        $generated = 'FL-001 · ' . $title;
+        $archive = $this->project('FL-001', $slug, [
+            'shortName' => $generated, 'version' => '1.1.1',
+            'softnArchiveSha256' => '9f8f431e76cd0ff5e128de90af161e3309eadc9b709ffef6b28216ddb3a5f3d3',
+            'tags' => ['fl-001', 'FL-001', 'tool rental', 'plant hire', 'softn', 'sqlite', 'shared-database'],
+        ]);
+        $local = new SoftnPackCatalog();
+        self::assertSame($generated, SoftnPackCatalog::listing($local->getMeta($slug))['name']);
+        $_ENV['APP_ENV'] = 'production';
+        $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = $this->root;
+        $_ENV['PUBLISHED_SOFTN_PACKS_REVISION'] = SoftnPackCatalog::indexRevision($this->root);
+        try {
+            $catalog = new SoftnPackCatalog();
+            $indexed = $catalog->loadMeta()[$slug];
+            self::assertTrue($indexed['_indexed']);
+            self::assertSame($generated, $indexed['shortName']);
+            $row = SoftnPackCatalog::listing($indexed);
+            self::assertTrue($row['featured']);
+            self::assertSame($title, $row['name']);
+            self::assertContains('tool rental', $row['tags']);
+            self::assertContains('plant hire', $row['tags']);
+            self::assertSame([], array_intersect(['fl-001','FL-001','sqlite','softn','shared-database'], $row['tags']));
+            $raw = $catalog->getMeta($slug, true);
+            self::assertSame($generated, $raw['shortName']);
+            self::assertContains('sqlite', $raw['tags']);
+            self::assertArrayNotHasKey('featured', $raw);
+            $detail = SoftnPackCatalog::summary($raw, true);
+            self::assertSame($title, $detail['name']);
+            self::assertSame($title, $detail['appNames'][0]);
+            self::assertSame($row['tags'], $detail['tags']);
+            self::assertSame($title, $catalog->asDemoCatalogRecord($slug)['name']);
+            self::assertSame('first revision', file_get_contents($archive));
+            foreach ([['slug'=>'fl-001-alternate'], ['version'=>'1.1.2'], ['softnArchiveSha256'=>str_repeat('0',64)],
+                       ['shortName'=>'Custom hire']] as $override) {
+                $other = SoftnPackCatalog::listing($override + $raw);
+                self::assertSame($override['shortName'] ?? $generated, $other['name']);
+                self::assertContains('sqlite', $other['tags']);
+                self::assertFalse($other['featured']);
+            }
+            self::assertFalse(SoftnPackCatalog::listing(['featured'=>false] + $raw)['featured']);
+        } finally {
+            unlink($this->root . '/.formlogic-index.json');
+        }
+    }
+
     public function testLocalCacheIsExcludedForProductionMissingConfigurationAndRemoteRequests(): void
     {
         $this->project('FL-001', 'fl-001-hire');

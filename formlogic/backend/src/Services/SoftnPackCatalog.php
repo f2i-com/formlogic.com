@@ -220,6 +220,17 @@ final class SoftnPackCatalog
         return $meta;
     }
 
+    // These pilot archives ship generated catalogue labels. Restrict the display
+    // correction to the published builds, leaving index and install metadata intact.
+    private const PILOT_LABELS = [
+        'fl-001-equipment-hire' => ['1.1.1', '9f8f431e76cd0ff5e128de90af161e3309eadc9b709ffef6b28216ddb3a5f3d3'],
+        'fl-111-mine-shift-handover' => ['1.0.1', '9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c'],
+        'fl-112-quarry-weighbridge-dockets' => ['1.0.1', '03eb91968a81be46813c52bc331173b276f3daf18dd2fb094f5c11a7cb763cd9'],
+        'fl-113-mining-component-rebuilds' => ['1.0.2', 'c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5'],
+        'fl-115-ore-stockpile-reconciliation' => ['1.0.1', '2e23bc24ba77b6e6ac8ca76685f0d80a1c903cb529b143e60602792bf7e50d0d'],
+        'fl-116-haul-road-maintenance' => ['1.0.1', '8a5d868d56a368dd31532f9fb942df6de0f72c207f69d9e9c18b07f0b7332be9'],
+    ];
+
     /** Browse and sort without probing preview files for hundreds of unseen cards. */
     public static function listing(array $meta): array
     {
@@ -236,6 +247,15 @@ final class SoftnPackCatalog
         }
         $tags = is_array($meta['tags'] ?? null) ? array_filter($meta['tags'], 'is_string') : [];
         $name = trim((string) ($meta['shortName'] ?? ''));
+        if ($published && (self::PILOT_LABELS[$slug] ?? null) === [$meta['version'] ?? null, $meta['softnArchiveSha256'] ?? null]) {
+            $code = substr($slug, 0, 6);
+            $prefix = strtoupper($code) . ' · ';
+            if (str_starts_with($name, $prefix)) {
+                $name = substr($name, strlen($prefix));
+                $tags = array_diff($tags, [$code, strtoupper($code), 'softn', 'sqlite', 'shared-database']);
+                if ($code === 'fl-001') $meta['featured'] ??= true;
+            }
+        }
         return [
             'id' => 'softn-pack-' . $slug, 'slug' => $slug, 'name' => $name !== '' ? $name : (string) ($meta['name'] ?? $slug),
             'description' => (string) ($meta['description'] ?? ''),
@@ -313,6 +333,7 @@ final class SoftnPackCatalog
      */
     public static function summary(array $meta, bool $includeInstallInfo = false): array
     {
+        $listing = self::listing($meta);
         $slug = (string) ($meta['slug'] ?? $meta['id'] ?? '');
         $tables = is_array($meta['tables'] ?? null) ? array_values(array_map('strval', $meta['tables'])) : [];
         $formTitles = [];
@@ -328,7 +349,7 @@ final class SoftnPackCatalog
             $formTitles = array_map(static fn(string $t): string => ucwords(str_replace('_', ' ', (string) preg_replace('/^(?:ak|au|us|ohs)_/', '', $t))), $tables);
         }
         if ($appNames === []) {
-            $short = (string) ($meta['shortName'] ?? $meta['name'] ?? $slug);
+            $short = $listing['name'];
             $appNames = [$short, $short . ' Forms & Charts'];
         }
         $shots = is_array($meta['screenshots'] ?? null) ? $meta['screenshots'] : [];
@@ -342,7 +363,7 @@ final class SoftnPackCatalog
             }
         }
 
-        return self::listing($meta) + [
+        return $listing + [
             'icon' => $meta['icon'] ?? 'Layers',
             'official' => !$local,
             'folderSource' => true,
@@ -389,7 +410,7 @@ final class SoftnPackCatalog
         return [
             'id' => 'softn-pack-' . $slug,
             'slug' => $slug,
-            'name' => (string) ($meta['shortName'] ?? $meta['name'] ?? $slug),
+            'name' => self::listing($meta)['name'],
             'item_type' => 'softn_app',
             'source_visibility' => 'open',
             'price_cents' => 0,
