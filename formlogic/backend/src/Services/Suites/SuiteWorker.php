@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace FormLogic\Services\Suites;
 
+use FormLogic\Services\NativeAppService;
 use FormLogic\Services\Workspace\PolicyFailure;
 
 /** One bounded step per lease. The actor lock spans independent importer transactions. */
@@ -12,15 +13,28 @@ final class SuiteWorker
     public function run(int $limit = 20): int
     {
         SuiteFlags::requireInstall();
+        return $this->drain($limit,false);
+    }
+
+    /** Drain explicit withdrawals even when all new installations are switched off. */
+    public function runCancellations(): int
+    {
+        SuiteFailure::check(!NativeAppService::hasSandboxRootOverrides(),'workspace_required',403);
+        return $this->drain(20,true);
+    }
+
+    private function drain(int $limit, bool $cancellationsOnly): int
+    {
+        $filter = $cancellationsOnly ? 'cancel_requested=1 AND' : '';
         $done = 0;
         while ($done < max(1,min($limit,100))) {
-            $due = $this->store->rows("SELECT id,owner_id FROM suite_jobs WHERE
-                (state IN ('queued','retry_wait') AND retry_at<=?) OR (state='running' AND lease_until<=?)
+            $due = $this->store->rows("SELECT id,owner_id FROM suite_jobs WHERE $filter
+                ((state IN ('queued','retry_wait') AND retry_at<=?) OR (state='running' AND lease_until<=?))
                 ORDER BY cancel_requested DESC,updated_at,created_at,id LIMIT 32",[time(),time()]);
             $progress = false;
             foreach ($due as $row) {
                 try {
-                    $progress = $this->store->exclusive($row['owner_id'],fn()=>$this->execute($row['id']));
+                    $progress = $this->store->exclusive($row['owner_id'],fn()=>$this->execute($row['id'],$cancellationsOnly));
                     if ($progress) break;
                 } catch (SuiteFailure $e) {
                     if ($e->getMessage() !== 'suite_busy') throw $e;
@@ -32,12 +46,12 @@ final class SuiteWorker
         return $done;
     }
 
-    private function execute(string $id): bool
+    private function execute(string $id, bool $cancellationsOnly): bool
     {
         $s = $this->store;
-        [$job,$step] = $s->transaction(function () use ($s,$id) {
+        [$job,$step] = $s->transaction(function () use ($s,$id,$cancellationsOnly) {
             $job = $s->one('SELECT * FROM suite_jobs WHERE id=? FOR UPDATE',[$id]);
-            if (in_array($job['state'],SuiteJobs::TERMINAL,true) || (int)$job['lease_until']>time()
+            if (($cancellationsOnly && !$job['cancel_requested']) || in_array($job['state'],SuiteJobs::TERMINAL,true) || (int)$job['lease_until']>time()
                 || (int)$job['retry_at']>time()) return [null,null];
             $step = $s->one("SELECT * FROM suite_steps WHERE job_id=? AND state<>'done' ORDER BY position LIMIT 1",[$id]);
             SuiteFailure::check($step,'missing_step',409);
@@ -61,6 +75,7 @@ final class SuiteWorker
                 $this->cancel($job);
                 return true;
             }
+            SuiteRollout::requirePlan($p);
             $s->release();
             SuiteFailure::check($p['release'] === SuiteCatalogue::DIGEST && $s->actor($owner)===$p['tokenVersion'] &&
                 $p['accessSnapshot']===SuitePlanner::accessSnapshot(),'replan_required',409);
@@ -68,6 +83,7 @@ final class SuiteWorker
             if ($key !== 'business') {
                 $suite = $s->suite($owner,$job['suite_id']);
                 SuiteFailure::check((int)$suite['revision']===$p['revision'] && $suite['state']==='installing'
+                    && ($p['businessId']===null || $suite['business_id']===$p['businessId'])
                     && $suite['site']===$p['siteId'] && $suite['label']===$p['businessName'], 'stale_installation',409);
                 if (str_starts_with($key,'app:')) {
                     $app = $p['rawApps'][substr($key,4)];
@@ -77,7 +93,12 @@ final class SuiteWorker
                 }
             }
             $s->transaction(function () use ($s,&$job,$owner,$p,$key,$result,$start) {
-                $this->fence($job);
+                if ($this->fence($job)) {
+                    // A cancellation that won the row lock before publication must
+                    // take effect. Keep any imported app and its durable receipt.
+                    $this->cancelLocked($job);
+                    return;
+                }
                 if ($key==='business') $this->reserve($job,$p);
                 elseif (str_starts_with($key,'app:')) $this->enrol($job,$p,substr($key,4),$result);
                 elseif ($key==='suspend') $this->routes->stop($job['suite_id'],$owner,$p['suspend'],$p['action']!=='pause');
@@ -98,10 +119,11 @@ final class SuiteWorker
         return true;
     }
 
-    private function fence(array $job): void
+    private function fence(array $job): bool
     {
-        $current = $this->store->one('SELECT state,epoch FROM suite_jobs WHERE id=? FOR UPDATE',[$job['id']]);
+        $current = $this->store->one('SELECT state,epoch,cancel_requested FROM suite_jobs WHERE id=? FOR UPDATE',[$job['id']]);
         SuiteFailure::check($current['state']==='running' && (int)$current['epoch']===$job['epoch'], 'lease_lost',409);
+        return (bool)$current['cancel_requested'];
     }
 
     private function failed(array $job, array $step, \Throwable $error): void
@@ -114,7 +136,10 @@ final class SuiteWorker
         $wait = $retry && (int)$step['attempts']<4;
         $state = $wait ? 'retry_wait' : ($retry ? 'failed' : 'needs_attention');
         $s->transaction(function () use ($s,$job,$step,$reason,$state,$wait) {
-            $this->fence($job);
+            if ($this->fence($job) && !$job['cancel_requested']) {
+                $this->cancelLocked($job);
+                return;
+            }
             $s->sql('UPDATE suite_steps SET state=?,reason=? WHERE job_id=? AND step_key=?',
                 [$state,$reason,$job['id'],$step['step_key']]);
             $s->sql('UPDATE suite_jobs SET state=?,reason=?,lease_until=0,retry_at=?,updated_at=? WHERE id=?',
@@ -162,8 +187,8 @@ final class SuiteWorker
         $id = $result['appId'];
         SuiteFailure::check($result['version']===$p['rawApps'][$key]['version'] && $s->one(
             "SELECT a.id FROM apps a JOIN pack_installations i ON i.user_id=a.owner_id
-             AND JSON_CONTAINS(i.app_ids,JSON_QUOTE(a.id)) WHERE a.id=? AND i.id=? AND a.owner_id=? AND a.status<>'archived' FOR UPDATE",
-            [$id,$result['installationId'],$owner]), 'installation_changed',409);
+             AND JSON_CONTAINS(i.app_ids,JSON_QUOTE(a.id)) WHERE a.id=? AND i.id=? AND i.pack_version=? AND a.owner_id=? AND a.status<>'archived' FOR UPDATE",
+            [$id,$result['installationId'],$result['version'],$owner]), 'installation_changed',409);
         $existing = $s->one('SELECT * FROM workspace_instances WHERE app_id=? FOR UPDATE',[$id]);
         if ($existing) {
             SuiteFailure::check($existing['business_id']===$suite['business_id'] && $existing['site']===$p['siteId']
@@ -202,7 +227,10 @@ final class SuiteWorker
         $s = $this->store;
         $suite = $s->suite($job['owner_id'],$job['suite_id'],true);
         $iid = $suite['id'];
+        SuiteRollout::requirePlan($p);
+        SuiteFailure::check($p['businessId']===null || $suite['business_id']===$p['businessId'],'stale_installation',409);
         $results = $this->validateDrafts($job,$p);
+        $this->importer->verifyBindings($suite,$p['rawApps'],$results);
         $previous = array_column($s->rows('SELECT * FROM suite_app_refs WHERE suite_id=? FOR UPDATE',[$iid]),null,'logical_id');
         $s->sql('DELETE FROM suite_app_refs WHERE suite_id=?',[$iid]);
         foreach ($p['apps'] as $app) {
@@ -267,20 +295,26 @@ final class SuiteWorker
     private function cancel(array $job): void
     {
         $s = $this->store;
-        $s->transaction(function () use ($job,$s) {
+        $s->transaction(function () use ($job) {
             $this->fence($job);
-            if ($job['suite_id']) {
-                $suite = $s->suite($job['owner_id'],$job['suite_id'],true);
-                if ($suite['state']==='installing') {
-                    // Retain imported apps, receipts and any stopped links. Never restore authority by cancelling.
-                    $ids = $s->sql('SELECT route_id FROM suite_route_refs WHERE suite_id=?',[$suite['id']])->fetchAll(\PDO::FETCH_COLUMN);
-                    if ($ids) $this->routes->stop($suite['id'],$job['owner_id'],$ids,false);
-                    $s->sql("UPDATE suite_installations SET state='paused',revision=revision+1,updated_at=? WHERE id=?",
-                        [time(),$suite['id']]);
-                }
-            }
-            $s->sql("UPDATE suite_steps SET state='cancelled' WHERE job_id=? AND state<>'done'",[$job['id']]);
-            $this->close($job,'cancelled');
+            $this->cancelLocked($job);
         });
+    }
+
+    private function cancelLocked(array $job): void
+    {
+        $s = $this->store;
+        if ($job['suite_id']) {
+            $suite = $s->suite($job['owner_id'],$job['suite_id'],true);
+            if ($suite['state']==='installing') {
+                // Retain imported apps, receipts and any stopped links. Never restore authority by cancelling.
+                $ids = $s->sql('SELECT route_id FROM suite_route_refs WHERE suite_id=?',[$suite['id']])->fetchAll(\PDO::FETCH_COLUMN);
+                if ($ids) $this->routes->stop($suite['id'],$job['owner_id'],$ids,false);
+                $s->sql("UPDATE suite_installations SET state='paused',revision=revision+1,updated_at=? WHERE id=?",
+                    [time(),$suite['id']]);
+            }
+        }
+        $s->sql("UPDATE suite_steps SET state='cancelled' WHERE job_id=? AND state<>'done'",[$job['id']]);
+        $this->close($job,'cancelled');
     }
 }

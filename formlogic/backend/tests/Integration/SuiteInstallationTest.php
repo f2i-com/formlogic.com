@@ -5,6 +5,7 @@ namespace FormLogic\Tests\Integration;
 use FormLogic\Database\{MySQLConnection, SQLiteConnection};
 use FormLogic\Services\{AppService, AppUserService, FileStorageService, FormService, HostedAppService, NativeAppService, PackService, PlanService, SandboxRunner};
 use FormLogic\Services\Suites\{SuiteCatalogue,SuiteFailure,SuiteJobs,SuiteStore,SuitePlanner,SuiteRoutes,SuiteWorker,SuiteHome};
+use FormLogic\Services\Suites\{SuitePackage,SuiteRollout,SuiteWorkerHealth};
 use FormLogic\Services\Workspace\WorkspaceService;
 use FormLogic\Tests\Suites\SuitePackFixture;
 use PHPUnit\Framework\TestCase;
@@ -86,6 +87,150 @@ final class SuiteInstallationTest extends TestCase
     {
         try { $fn(); self::fail('Expected '.$reason); }
         catch (SuiteFailure $e) { self::assertSame($reason,$e->getMessage()); }
+    }
+
+    public function testSalonRolloutChecksConfirmationWorkerHomeReviewAndHistory(): void
+    {
+        $this->start();
+        $s=$this->store;
+        $owner=$this->actor;
+        $biz=SuiteStore::id();
+        $s->sql("INSERT INTO workspace_businesses VALUES(?,?,'Salon',?)",[$biz,$owner,time()]);
+        $input=['businessId'=>$biz,'siteId'=>'Main','selections'=>['S16']];
+        $rule=$input+['ownerId'=>$owner,'release'=>SuiteCatalogue::DIGEST,'pins'=>SuitePackage::DIGEST];
+        $allow=SuiteStore::json([$rule]);
+        $_ENV['SUITES_ROLLOUT']=$allow;
+        self::assertSame('pilot',SuiteRollout::mode());
+        $plan=$this->planner->plan($owner,$input);
+        self::assertCount(5,$plan['apps']);
+        self::assertCount(5,$plan['connections']);
+        $this->deny('invalid_scope',fn()=>$this->planner->plan($owner,['siteName'=>'Second']+$input));
+        $this->deny('suite_rollout_restricted',fn()=>$this->planner->plan($owner,['siteId'=>'Second']+$input));
+        $this->deny('suite_rollout_restricted',fn()=>$this->planner->plan($owner,['selections'=>['S16','S12']]+$input));
+        $this->deny('suite_rollout_restricted',fn()=>$this->planner->plan($owner,
+            ['exclude'=>[$plan['apps'][0]['id']],'acknowledgeCustom'=>true]+$input));
+        foreach (['','paused','bad','[]',SuiteStore::json([['ownerId'=>'someone-else']+$rule]),
+            SuiteStore::json([['businessId'=>'other']+$rule]),SuiteStore::json([['release'=>'old']+$rule]),
+            SuiteStore::json([['pins'=>'stock']+$rule]),SuiteStore::json([$rule,['junk'=>true]])] as $invalid) {
+            $_ENV['SUITES_ROLLOUT']=$invalid;
+            $this->deny('suite_rollout_restricted',fn()=>$this->begin($plan));
+        }
+        self::assertFalse((bool)$s->one('SELECT id FROM suite_jobs WHERE owner_id=?',[$owner]));
+        $_ENV['SUITES_ROLLOUT']=$allow;
+        $job=$this->begin($plan);
+        $health=new SuiteWorkerHealth($s,$this->storage);
+        self::assertContains('stale_heartbeat',$health->status()['alerts']);
+        self::assertGreaterThanOrEqual(1,$health->status()['queue']['queued']);
+        self::assertSame(7,$this->worker->run(7));
+        $_ENV['SUITES_ROLLOUT']='paused';
+        self::assertSame(1,$this->worker->run());
+        $status=$this->jobs->status($owner,$job);
+        $suite=$status['installationId'];
+        self::assertSame('needs_attention',$status['state']);
+        self::assertSame('suite_rollout_restricted',$status['reason']);
+        self::assertSame('install',$status['action']);
+        self::assertSame($plan['planId'],$status['planId']);
+        self::assertSame(array_column($plan['apps'],'name'),array_values(array_filter(array_column($status['steps'],'name'))));
+        self::assertFalse((bool)$s->one('SELECT app_id FROM suite_app_refs WHERE suite_id=?',[$suite]));
+        self::assertContains('publication_failed',$health->status()['alerts']);
+        $this->deny('suite_rollout_restricted',fn()=>$this->jobs->change($owner,$job,'retry'));
+        $_ENV['SUITES_INSTALL']='0';
+        self::assertSame($job,$this->begin($plan));
+        $_ENV['SUITES_INSTALL']='1';
+        $_ENV['SUITES_ROLLOUT']=$allow;
+        $this->jobs->change($owner,$job,'retry');
+        self::assertSame($suite,$this->finish($job));
+        $health->heartbeat(1);
+        self::assertLessThan(10,$health->status()['heartbeatAgeSeconds']);
+        self::assertStringNotContainsString($biz,json_encode($health->status()));
+        self::assertStringNotContainsString($owner,file_get_contents($this->storage.'/suite-worker.json'));
+        $home=$this->home->show($owner,$suite);
+        self::assertCount(5,$home['apps']);
+        self::assertSame(5,(int)$s->sql('SELECT COUNT(*) FROM suite_import_receipts WHERE actor=?',[$owner])->fetchColumn());
+        self::assertFalse((bool)$s->one('SELECT id FROM workspace_links WHERE approved_by=?',[$owner]));
+        $_ENV['SUITES_ROLLOUT']='paused';
+        self::assertContains('worker_configuration_changed',$health->status()['alerts']);
+        $this->deny('suite_rollout_restricted',fn()=>$this->routes->review($suite,$owner,
+            ['decisions'=>[['routeId'=>'C202','revision'=>1,'operation'=>'preview']]]));
+        $this->deny('suite_not_found',fn()=>$this->routes->review($suite,'other',[]));
+        self::assertSame(['suite_rollout_restricted'],array_unique(array_column($this->routes->routes($suite,$owner),'reason')));
+        $pause=$this->begin($this->planner->plan($owner,['action'=>'pause','revision'=>1],$suite));
+        self::assertSame($suite,$this->finish($pause));
+        self::assertSame('paused',$s->suite($owner,$suite)['state']);
+        $this->deny('suite_rollout_restricted',fn()=>$this->planner->plan($owner,['action'=>'resume','revision'=>2],$suite));
+        $_ENV['SUITES_ROLLOUT']=$allow;
+        $resume=$this->begin($this->planner->plan($owner,['action'=>'resume','revision'=>2],$suite));
+        self::assertSame($suite,$this->finish($resume));
+        $history=array_column($this->home->context($owner)['jobs'],null,'jobId');
+        self::assertSame([1,2,3],[$history[$job]['revision'],$history[$pause]['revision'],$history[$resume]['revision']]);
+    }
+
+    public function testSalonRefreshAndRestoreRetainBothCopiesAndRequireCompatibleBindings(): void
+    {
+        $this->start();
+        $s=$this->store;
+        $owner=$this->actor;
+        $plan=$this->planner->plan($owner,['businessName'=>'Studio','siteName'=>'A','selections'=>['S16']]);
+        $job=$this->begin($plan);
+        $suite=$this->finish($job);
+        $home=$this->home->show($owner,$suite);
+        $first=$plan['apps'][0]['id'];
+        $original=$home['bindings'][$first];
+        $prior=$s->one('SELECT status FROM apps WHERE id=?',[$original])['status'];
+        $s->sql('UPDATE apps SET name=? WHERE id=?',['Our studio',$original]);
+        $refresh=$this->planner->plan($owner,['revision'=>1,'action'=>'upgrade','bindings'=>[$first=>'new']],$suite);
+        self::assertSame(4,count(array_filter($refresh['apps'],fn($app)=>$app['action']==='reuse')));
+        self::assertNotEmpty(preg_grep('/Records stay in/', $refresh['warnings']));
+        $next=$this->begin($refresh);
+        self::assertSame($suite,$this->finish($next));
+        $changed=$this->home->show($owner,$suite);
+        $replacement=$changed['bindings'][$first];
+        self::assertNotSame($original,$replacement);
+        $back=['revision'=>2,'action'=>'rollback','restoreJobId'=>$job];
+        $this->deny('restore_job_not_found',fn()=>$this->planner->plan($owner,['restoreJobId'=>'missing']+$back,$suite));
+        $this->deny('restore_unavailable',fn()=>$this->planner->plan($owner,['restoreJobId'=>$next]+$back,$suite));
+        $this->deny('invalid_restore_request',fn()=>$this->planner->plan($owner,['bindings'=>[$first=>'new']]+$back,$suite));
+        $s->sql("UPDATE apps SET status='archived' WHERE id=?",[$original]);
+        $blocked=$this->planner->plan($owner,$back,$suite);
+        self::assertFalse($blocked['canInstallApps']);
+        $this->deny('setup_required',fn()=>$this->jobs->enqueue($owner,$blocked['planId'],$blocked['digest'],'stale'));
+        $s->sql("UPDATE apps SET status=? WHERE id=?",[$prior,$original]);
+        $restore=$this->planner->plan($owner,$back,$suite);
+        self::assertContains($original,array_column($restore['apps'],'appId'));
+        $restored=$this->finish($this->begin($restore));
+        self::assertSame($suite,$restored);
+        self::assertSame($home['bindings'],$this->home->show($owner,$suite)['bindings']);
+        self::assertSame('Our studio',$s->one('SELECT name FROM apps WHERE id=?',[$original])['name']);
+        self::assertSame(6,(int)$s->sql('SELECT COUNT(*) FROM apps WHERE owner_id=?',[$owner])->fetchColumn());
+        self::assertFalse((bool)$s->one('SELECT id FROM workspace_links WHERE approved_by=?',[$owner]));
+    }
+
+    public function testWithdrawalsDuringHostPauseAndVersionChangeBeforePublish(): void
+    {
+        $this->start();
+        $s=$this->store;
+        $owner=$this->actor;
+        $plan=$this->planner->plan($owner,['businessName'=>'Studio','siteName'=>'A','selections'=>['S16']]);
+        $job=$this->begin($plan);
+        self::assertSame(7,$this->worker->run(7));
+        $status=$this->jobs->status($owner,$job);
+        $app=$status['steps'][1]['appId'];
+        $pack=$s->one('SELECT installation_id FROM workspace_instances WHERE app_id=?',[$app])['installation_id'];
+        $s->sql("UPDATE pack_installations SET pack_version='9.9.9' WHERE id=?",[$pack]);
+        self::assertSame(1,$this->worker->run());
+        self::assertSame('installation_changed',$this->jobs->status($owner,$job)['reason']);
+        self::assertFalse((bool)$s->one('SELECT app_id FROM suite_app_refs WHERE suite_id=?',[$status['installationId']]));
+        $second=$this->begin($this->planner->plan($owner,['businessName'=>'Mine','siteName'=>'A','selections'=>['S12']]));
+        $_ENV['SUITES_INSTALL']='0';
+        $this->jobs->change($owner,$job,'cancel');
+        self::assertSame(1,$this->worker->runCancellations());
+        self::assertSame('cancelled',$this->jobs->status($owner,$job)['state']);
+        self::assertSame('queued',$this->jobs->status($owner,$second)['state']);
+        self::assertSame(0,$this->worker->runCancellations());
+        $this->jobs->change($owner,$second,'cancel');
+        self::assertSame(1,$this->worker->runCancellations());
+        self::assertSame(5,(int)$s->sql('SELECT COUNT(*) FROM apps WHERE owner_id=?',[$owner])->fetchColumn());
+        self::assertSame(5,(int)$s->sql('SELECT COUNT(*) FROM suite_import_receipts WHERE actor=?',[$owner])->fetchColumn());
     }
 
     public function testMiningRestartQuarryAndRemoval(): void

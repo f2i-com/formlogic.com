@@ -414,6 +414,12 @@ final class SuiteRoutesTest extends TestCase
         self::assertSame(['asset_ref','plant_code','site_ref'],array_keys($view));
         $health=fn()=>array_column($this->routes->routes($this->suite,$this->user),null,'id');
         self::assertSame(array_keys($view),$health()['C153']['grantedFields']);
+        $this->previous['SUITES_ROLLOUT']=$_ENV['SUITES_ROLLOUT']??null;
+        $_ENV['SUITES_ROLLOUT']='paused';
+        $this->denied('suite_rollout_restricted',fn()=>$this->view($shift,$link));
+        self::assertSame('suite_rollout_restricted',$health()['C153']['reason']);
+        unset($_ENV['SUITES_ROLLOUT']);
+        self::assertSame($view,$this->view($shift,$link)['state']['reference']);
         $switch=$this->db->prepare('UPDATE suite_releases SET state=? WHERE id=?');
         $switch->execute(['suspended',SuiteCatalogue::DIGEST]);
         $this->denied('release_not_reviewed',fn()=>$this->view($shift,$link));

@@ -19,7 +19,8 @@ final class SuitePlanner
     {
         $s = $this->store;
         SuiteFailure::check(!array_diff(array_keys($request), ['selections','businessId','businessName','siteId','siteName',
-            'bindings','exclude','acknowledgeCustom','instanceKey','folderId','revision','action']), 'invalid_plan_input');
+            'bindings','exclude','acknowledgeCustom','instanceKey','folderId','revision','action','restoreJobId']), 'invalid_plan_input');
+        SuiteFailure::check(!isset($request['siteId'],$request['siteName']),'invalid_scope');
         $created = time();
         $id = SuiteStore::id();
         $plan = $this->resolve($actor,$request,$installation,$created+900);
@@ -54,7 +55,7 @@ final class SuitePlanner
         $revision = (int)($row['revision'] ?? 0);
         $saved = $row ? SuiteStore::decode($row['selection_json']) : [];
         if ($row) {
-            SuiteFailure::check(in_array($action,['update','repair','detach','resume','pause'],true),'invalid_action');
+            SuiteFailure::check(in_array($action,['update','repair','detach','resume','pause','upgrade','rollback'],true),'invalid_action');
             SuiteFailure::check(($input['revision'] ?? null) === $revision, 'stale_revision',409);
             SuiteFailure::check($row['state'] !== 'installing' && ($row['state']!=='detached' || $action==='resume')
                 && ($row['state']!=='paused' || in_array($action,['detach','resume'],true))
@@ -64,6 +65,13 @@ final class SuitePlanner
             }
         } else {
             SuiteFailure::check($action==='install','invalid_action');
+        }
+        if ($action==='rollback') {
+            SuiteFailure::check(!array_diff(array_keys($input),['action','revision','restoreJobId'])
+                && is_string($input['restoreJobId'] ?? null), 'invalid_restore_request');
+            [$saved,$input['bindings']] = $this->restore($row,$input['restoreJobId']);
+        } else {
+            SuiteFailure::check(!array_key_exists('restoreJobId',$input), 'invalid_restore_request');
         }
         $change = in_array($action,['install','update'],true);
         $keys = SuiteCatalogue::ids($change ? ($input['selections'] ?? $saved['selections'] ?? []) : $saved['selections']);
@@ -78,12 +86,16 @@ final class SuitePlanner
             $company = $s->one('SELECT label FROM workspace_businesses WHERE id=? AND owner_id=?',[$business,$actor]);
             SuiteFailure::check($company, 'business_not_found',404);
             $businessName = $company['label'];
+            SuiteFailure::check(($input['businessName'] ?? $businessName)===$businessName,'invalid_scope');
         } else {
             $businessName = self::text($input['businessName'] ?? '',100);
             SuiteFailure::check(!$s->one('SELECT id FROM workspace_businesses WHERE owner_id=? AND label=?',[$actor,$businessName]),
                 'select_existing_business',409);
         }
         $site = self::text($row['site'] ?? $input['siteId'] ?? $input['siteName'] ?? '',100);
+        if ($row && isset($input['siteName'])) SuiteFailure::check($input['siteName']===$site,'target_changed',409);
+        $stopOnly = in_array($action,['pause','detach'],true);
+        if (!$stopOnly) SuiteRollout::requireSelection($actor,$business,$site,$keys,$exclude);
         $instance = self::text($row['instance_key'] ?? $input['instanceKey'] ?? $keys[0],64);
         SuiteFailure::check(preg_match('/^[a-zA-Z0-9_.-]+$/D',$instance),'invalid_instance');
         if (!$row && $business) {
@@ -103,7 +115,6 @@ final class SuitePlanner
             $slugs[$key] = $app['slug'];
             if (isset($refs[$key])) $bindings[$key] ??= $refs[$key]['app_id'];
         }
-        $stopOnly = in_array($action,['pause','detach'],true);
         $check = $stopOnly ? ['apps'=>[],'limits'=>[],'blockers'=>[]] :
             $this->importer->preflight($actor,$business,$site,$slugs,$bindings,null);
         $blockers = $warnings = $apps = $connections = [];
@@ -117,6 +128,10 @@ final class SuitePlanner
                 $blockers[] = $item['reason'] ?? 'required_app_unavailable';
             }
             if (($item['cost'] ?? 0) !== 0 || ($item['priceCents'] ?? 0) !== 0) $blockers[]='paid_dependency';
+            if (isset($refs[$key]) && !$stopOnly && $refs[$key]['app_id']!==($item['appId'] ?? null)
+                && in_array($item['action'] ?? '',['create','reuse'],true)) {
+                $warnings[] = $app['name'].' will use a different copy. Records stay in the previous app.';
+            }
             $apps[$key] = [
                 'action'=>($item['reason'] ?? null)==='choose_instance' ? 'choose' : $item['action'] ?? ($stopOnly ? 'reuse' : 'blocked'),
                 'appId'=>$item['appId'] ?? $refs[$key]['app_id'] ?? null,
@@ -141,11 +156,12 @@ final class SuitePlanner
         if ($drop) $warnings[] = 'Connections requiring suspension or detachment — '.implode(', ',$drop);
         $removed = $action==='detach' ? array_keys($refs) : array_keys(array_diff_key($refs,$apps));
         if ($removed) $warnings[] = 'Apps kept separately — '.implode(', ',$removed);
+        if ($action==='rollback') $warnings[] = 'This restores app choices only. Records and permissions keep their current values.';
         if ($pick['removed']) $warnings[] = 'Excluded connections — '.implode(', ',$pick['removed']);
         if (count($pick['groups'])>1) $warnings[] = count($pick['groups']).' separate workflows. No additional links will be created.';
         if (!$stopOnly && $connections) $warnings[] = 'Connections require separate setup and consent. No historical records will be sent.';
         $request = ['selections'=>$keys,'exclude'=>$exclude];
-        return [
+        return ($action==='rollback' ? ['restoreJobId'=>$input['restoreJobId']] : []) + [
             'actor'=>$actor,'tokenVersion'=>$tokenVersion,'target'=>$target,'action'=>$action,'revision'=>$revision,
             'installationId'=>$id,'expiresAt'=>$expires,'release'=>SuiteCatalogue::DIGEST,
             'accessSnapshot'=>self::accessSnapshot(),'businessId'=>$business,'businessName'=>$businessName,
@@ -157,6 +173,33 @@ final class SuitePlanner
             'blockers'=>array_values(array_unique($blockers)),'warnings'=>$warnings,
             'canInstallApps'=>!$blockers,'requiresSetup'=>!$stopOnly && (bool)$connections,
         ];
+    }
+
+    /** Restore references from one completed job. Never replay its old grants, code or writes. */
+    private function restore(array $suite, string $job): array
+    {
+        $s = $this->store;
+        $source = $s->one("SELECT j.plan_id,j.digest,p.plan_json FROM suite_jobs j JOIN suite_plans p ON p.id=j.plan_id
+            AND p.owner_id=j.owner_id AND p.digest=j.digest WHERE j.id=? AND j.suite_id=? AND j.owner_id=?
+            AND j.state IN ('succeeded','setup_required')",[$job,$suite['id'],$suite['owner_id']]);
+        SuiteFailure::check($source,'restore_job_not_found',404);
+        $plan = SuiteStore::decode($source['plan_json']);
+        SuiteFailure::check(hash_equals($source['digest'],SuiteStore::digest([$source['plan_id'],$plan]))
+            && $plan['actor']===$suite['owner_id'] && $plan['siteId']===$suite['site']
+            && ($plan['businessId'] ?? $suite['business_id'])===$suite['business_id']
+            && $plan['instanceKey']===$suite['instance_key'] && $plan['revision']+1 < (int)$suite['revision']
+            && !in_array($plan['action'],['pause','detach'],true),'restore_unavailable',409);
+        $bindings = [];
+        foreach ($s->rows("SELECT step_key,result_json FROM suite_steps
+            WHERE job_id=? AND state='done' AND step_key LIKE 'app:%'",[$job]) as $step) {
+            $key = substr($step['step_key'],4);
+            $result = SuiteStore::decode($step['result_json']);
+            SuiteFailure::check(isset($plan['rawApps'][$key]) && is_string($result['appId'] ?? null)
+                && $result['appId']!=='new','restore_unavailable',409);
+            $bindings[$key] = $result['appId'];
+        }
+        SuiteFailure::check($bindings && !array_diff_key($plan['rawApps'],$bindings),'restore_unavailable',409);
+        return [$plan['selection'],$bindings];
     }
 
     private static function limits(array $limits): array
@@ -172,6 +215,8 @@ final class SuitePlanner
         $snapshot=[MiningContract::flags(),MiningContract::epoch(),SuiteFlags::delivery(),SuiteFlags::reviewInbox(),SuiteFlags::extraLookups(),SuiteFlags::privateLookups()];
         $reviews=[SuiteFlags::financeReview(),SuiteFlags::assetReview(),SuiteFlags::releaseReview(),SuiteFlags::supplementalReview(),SuiteFlags::sourcingReview(),SuiteFlags::mediaReview(),SuiteFlags::serviceReview(),SuiteFlags::rosterReview()];
         if (in_array(true,$reviews,true)) $snapshot[]=$reviews;
+        $policy = SuiteRollout::fingerprint();
+        if ($policy!==null) $snapshot[]=$policy;
         return SuiteStore::digest([...$snapshot,SuitePackage::DIGEST,SuiteRoutes::releaseDigest()]);
     }
 }

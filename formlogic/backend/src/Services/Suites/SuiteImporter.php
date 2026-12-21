@@ -113,6 +113,21 @@ class SuiteImporter
         return $result;
     }
 
+    /** Check actual installed versions, ownership, membership and code again at publication. */
+    public function verifyBindings(array $suite, array $expected, array $results): void
+    {
+        $matches = $this->candidates($suite['owner_id'],$suite['business_id'],$suite['site'],
+            array_column($expected,'slug'),$this->pins());
+        foreach ($expected as $key=>$app) {
+            $receipt = $results[$key] ?? throw new SuiteFailure('missing_endpoint',409);
+            foreach ($matches[$app['slug']] ?? [] as $item) {
+                if ($item['appId']===$receipt['appId'] && $item['installationId']===$receipt['installationId']
+                    && $item['version']===$app['version'] && $item['compatible'] && $item['enrolled']) continue 2;
+            }
+            throw new SuiteFailure('installation_changed',409);
+        }
+    }
+
     /** @param array<string,string> $slugs Logical application IDs mapped to the release slugs. */
     public function preflight(string $actor, ?string $businessId, string $site, array $slugs,
         array $bindings = [], ?string $folderId = null): array

@@ -71,6 +71,12 @@ final class SuiteRoutes
 
     public static function capability(string $id, string $sourceVersion, string $destinationVersion): array
     {
+        return SuiteBlueprint::describe($id, $sourceVersion, $destinationVersion,
+            self::runtimeCapability($id, $sourceVersion, $destinationVersion));
+    }
+
+    public static function runtimeCapability(string $id, string $sourceVersion, string $destinationVersion): array
+    {
         $d = self::localDescriptor($id);
         $review = $d['workflow']==='review';
         $limited = ($review && SuiteFlags::reviewInbox())
@@ -127,7 +133,8 @@ final class SuiteRoutes
     {
         PolicyFailure::check(SuiteFlags::delivery(), 'suite_delivery_paused');
         PolicyFailure::check(SuiteStore::reviewedRelease($db,true),'release_not_reviewed',409);
-        $sql = "SELECT r.suite_id,r.route_id,r.adapter_revision FROM suite_route_refs r
+        $sql = "SELECT r.suite_id,r.route_id,r.adapter_revision,s.release_id,s.owner_id,s.business_id,s.site,s.selection_json
+            FROM suite_route_refs r
             JOIN suite_installations s ON s.id=r.suite_id
             JOIN suite_app_refs a ON a.suite_id=s.id AND a.app_id=r.source_id
             JOIN suite_app_refs b ON b.suite_id=s.id AND b.app_id=r.destination_id
@@ -140,13 +147,19 @@ final class SuiteRoutes
             $link['source_id'], $link['destination_id'], $binding['sourceInstallation'], $binding['destinationInstallation'],
             $binding['sourceVersion'], $binding['destinationVersion']]);
         $sets = [];
+        $restricted = false;
         foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            if (!SuiteRollout::allowsInstallation($row)) {
+                $restricted = true;
+                continue;
+            }
             $sets[$row['suite_id']][$row['route_id']] = $row['adapter_revision'];
         }
         $live = false;
         foreach ($sets as $set) {
             if (!array_diff_assoc($binding['adapters'], $set)) $live = true;
         }
+        PolicyFailure::check($live || !$restricted, 'suite_rollout_restricted', 403);
         PolicyFailure::check($live && !empty($binding['adapters']), 'suite_not_active', 409);
         foreach ($binding['adapters'] as $id=>$revision) {
             $cap = self::capability($id,$binding['sourceVersion'],$binding['destinationVersion']);
@@ -307,12 +320,15 @@ final class SuiteRoutes
         $suite = $this->installation($installationId,$actor);
         $refs = $this->refs($installationId);
         $reviewed = $suite['release_id']===SuiteCatalogue::DIGEST && SuiteStore::reviewedRelease($this->db);
+        $permitted = SuiteRollout::allowsInstallation($suite);
         $out = [];
         foreach ($refs as $id=>$r) {
             $cap = self::capability($id, (string)$r['src_ver'], (string)$r['dst_ver']);
             $health = [];
             if (!$reviewed) {
                 $health=['state'=>'blocked','reason'=>'release_not_reviewed','ready'=>false];
+            } elseif (!$permitted) {
+                $health=['state'=>'blocked','reason'=>'suite_rollout_restricted','ready'=>false];
             } elseif ($cap['ready']) {
                 try {
                     $health = $this->transaction(fn() => $this->health($suite,$refs,$id));
@@ -330,6 +346,7 @@ final class SuiteRoutes
     private function decide(string $id, string $actor, array $input): array
     {
         $suite = $this->installation($id,$actor,true);
+        SuiteRollout::requireInstallation($suite);
         SuiteFailure::check($suite['release_id']===SuiteCatalogue::DIGEST && SuiteStore::reviewedRelease($this->db,true),
             'release_not_reviewed',409);
         SuiteFailure::check(($input['revision'] ?? null)===(int)$suite['revision'],'stale_revision',409);
@@ -406,7 +423,7 @@ final class SuiteRoutes
 
     public function review(string $installationId, string $actor, array $input): array
     {
-        $this->installation($installationId,$actor);
+        SuiteRollout::requireInstallation($this->installation($installationId,$actor));
         $decisions=$input['decisions']??null;
         SuiteFailure::check(is_array($decisions) && array_is_list($decisions) && count($decisions)>0 && count($decisions)<=25,
             'decisions_required');

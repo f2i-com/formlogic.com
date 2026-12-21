@@ -12,9 +12,14 @@ final class SuiteJobs
     public function enqueue(string $owner, string $id, string $digest, string $key): array
     {
         $s = $this->store;
-        $s->actor($owner);
+        // Lost responses may be recovered during a pause. A fresh queue entry
+        // still requires the full write and rollout checks in revalidate().
+        $s->actor($owner,false);
         SuiteFailure::check(preg_match('/^[A-Za-z0-9:._-]{1,128}$/D',$key) && preg_match('/^[a-f0-9]{64}$/D',$digest),'invalid_confirmation');
         $key = hash('sha256',$key);
+        $match = $s->one('SELECT id FROM suite_jobs WHERE owner_id=? AND plan_id=? AND request_key=? AND digest=?',
+            [$owner,$id,$key,$digest]);
+        if ($match) return $this->status($owner,$match['id']);
         return $s->exclusive($owner, function () use ($s,$owner,$id,$digest,$key) {
             $row = $s->one('SELECT * FROM suite_plans WHERE owner_id=? AND id=?',[$owner,$id]);
             SuiteFailure::check($row,'plan_not_found',404);
@@ -68,18 +73,23 @@ final class SuiteJobs
         $steps = $this->store->rows('SELECT step_key,state,reason,attempts,result_json,duration_ms FROM suite_steps
             WHERE job_id=? ORDER BY position',[$id]);
         $done = 0;
+        $names = array_column($plan['apps'],'name','id');
         foreach ($steps as &$step) {
             if ($step['state']==='done') ++$done;
+            $name = str_starts_with($step['step_key'],'app:') ? $names[substr($step['step_key'],4)] ?? null : null;
             $result = SuiteStore::decode($step['result_json'] ?? '{}');
             // Keep historical completion without exposing a link to an archived or transferred app.
             if (isset($result['appId']) && !isset($accessible[$result['appId']])) unset($result['appId']);
-            $step = ['key'=>$step['step_key'],'state'=>$step['state'],'reason'=>$step['reason'],'attempts'=>(int)$step['attempts'],
+            $step = ['key'=>$step['step_key'],'state'=>$step['state'],'reason'=>$step['reason'],'attempts'=>(int)$step['attempts'],'name'=>$name,
                 'durationMs'=>$step['duration_ms']] + array_intersect_key($result,array_flip(['appId','created','version']));
         }
         unset($step);
-        return ['jobId'=>$id,'installationId'=>$row['suite_id'],'state'=>$row['state'],'name'=>$row['name'],
+        $completed = in_array($row['state'],['succeeded','setup_required'],true);
+        return ['jobId'=>$id,'planId'=>$row['plan_id'],'action'=>$plan['action'],
+            'createdAt'=>(int)$row['created_at'],'updatedAt'=>(int)$row['updated_at'],
+            'retryAt'=>(int)$row['retry_at'],'installationId'=>$row['suite_id'],'state'=>$row['state'],'name'=>$row['name'],
             'reason'=>$row['reason'],'slug'=>$plan['slug'],'completed'=>$done,'total'=>count($steps),'steps'=>$steps,
-            'revision'=>(int)($suite['revision'] ?? $plan['revision']),'statusUrl'=>'/api/suite-jobs/'.$id,
+            'revision'=>$completed ? $plan['revision']+1 : (int)($suite['revision'] ?? $plan['revision']),'statusUrl'=>'/api/suite-jobs/'.$id,
             'cancelRequested'=>(bool)$row['cancel_requested']];
     }
 
@@ -98,6 +108,9 @@ final class SuiteJobs
             } else {
                 SuiteFailure::check($action==='retry' && in_array($row['state'],['needs_attention','retry_wait','failed'],true)
                     && !$row['cancel_requested'],'job_not_retryable',409);
+                $plan = SuiteStore::decode($s->one('SELECT plan_json FROM suite_plans WHERE id=? AND owner_id=?',
+                    [$row['plan_id'],$owner])['plan_json']);
+                SuiteRollout::requirePlan($plan);
                 $s->sql("UPDATE suite_jobs SET state='queued',retry_at=0,lease_until=0,reason=NULL WHERE id=?",[$id]);
                 $s->sql("UPDATE suite_steps SET attempts=0 WHERE job_id=? AND state<>'done'",[$id]);
             }
