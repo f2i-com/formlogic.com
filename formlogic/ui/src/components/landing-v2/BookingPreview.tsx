@@ -58,14 +58,6 @@ export function BookingPreview() {
             <span>Sample call</span>
           </div>
           <p>{app.caller}</p>
-          <svg className="fl-call__audio" viewBox="0 0 444 34" preserveAspectRatio="none" aria-hidden="true">
-            <path stroke="currentColor" strokeWidth="3" strokeLinecap="round" d={
-              [3, 9, 5, 12, 22, 16, 6, 4, 13, 26, 30, 16, 8, 17, 9, 5, 11, 4, 8, 12, 20, 11, 4, 3, 4,
-                10, 12, 7, 18, 24, 14, 7, 11, 14, 7, 4, 3, 4, 6, 5, 11, 8, 19, 22, 9, 12, 8, 3, 7, 20,
-                14, 29, 16, 7, 19, 17, 12, 6, 7, 3, 5, 9, 8, 14, 9, 4, 8, 13, 21, 15, 18, 8, 3, 5]
-                .map((height, i) => `M${3 + i * 6} ${17 - height / 2}v${height}`).join('')
-            } />
-          </svg>
         </header>
         <div className="fl-call__body">
           <div className="fl-call__tabs" role="group" aria-label="Choose a sample call">
@@ -106,7 +98,7 @@ export function BookingPreview() {
           </div>
         </div>
       </div>
-      <a className="fl-call__guide" href="#aokie">How phone reception works <ArrowRight size={15} aria-hidden="true" /></a>
+      <p className="fl-call__guide">Try each example. Nothing is saved.</p>
     </section>
   );
 }

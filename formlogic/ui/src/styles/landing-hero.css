@@ -269,13 +269,12 @@
   font-weight: 510;
   letter-spacing: -.025em;
 }
-.fl-call__audio { width: 100%; height: 31px; color: #c6c0ff; }
 .fl-call__body { padding: 18px var(--pad) 20px; }
 .fl-call__tabs, .fl-call__slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .fl-call__tabs { padding: 4px; background: var(--lv2-band-tint); border: 1px solid var(--lv2-line); border-radius: 12px; gap: 4px; }
 .lv2 .fl-call button { border-radius: 8px; justify-content: center; font-weight: 590; font-size: 13px; min-height: 40px; }
 .lv2 .fl-call button:disabled { cursor: default; }
-.lv2 .fl-call button:focus-visible, .lv2 .fl-call__guide:focus-visible { outline: 2px solid var(--fl-intro-accent); outline-offset: 2px; }
+.lv2 .fl-call button:focus-visible { outline: 2px solid var(--fl-intro-accent); outline-offset: 2px; }
 .fl-call__tabs button { background: transparent; color: var(--fl-intro-body); }
 .fl-call__tabs button:hover { color: var(--fl-intro-accent); }
 .fl-call__tabs button[aria-pressed=true] {
@@ -309,7 +308,6 @@
 }
 .lv2 .fl-call__result button:hover { background: var(--fl-intro-accent); }
 .fl-call__guide { width: max-content; max-width: 100%; margin: 4px auto -10px; min-height: 44px; color: var(--fl-intro-body); font-size: 13px; font-weight: 560; }
-.fl-call__guide:hover { color: var(--fl-intro-accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 899px) {
   .fl-intro__layout, .fl-sample__layout {
     grid-template-columns: minmax(0, 1fr);
@@ -340,7 +338,6 @@
   .lv2 .fl-call__result button { padding-inline: 10px; }
   .fl-call__request { flex-direction: column; align-items: start; }
   .fl-call header p { font-size: 18px; margin-block: 13px 9px; }
-  .fl-call__audio { height: 25px; }
   .fl-call__body { padding-block: 14px; }
 }
 @media (max-width: 370px) {

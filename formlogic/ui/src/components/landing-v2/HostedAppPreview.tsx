@@ -10,11 +10,15 @@ const LANDING_DEMO_SLUG = 'landing-pottery-studio';
 // the way. Relative coordinates keep it reachable after rotating the phone.
 function PreviewExit({ onExit }: { onExit: () => void }) {
   const [position, setPosition] = useState({ x: 50, y: 91 });
+  const [dragging, setDragging] = useState(false);
   const start = useRef<{ x: number; y: number; pointer: number } | null>(null);
   const moved = useRef(false);
 
   return (
-    <div className="pointer-events-none absolute inset-[0.5rem] z-10 mt-[env(safe-area-inset-top)] mr-[env(safe-area-inset-right)] mb-[env(safe-area-inset-bottom)] ml-[env(safe-area-inset-left)]">
+    // Keep the iframe from receiving the first move before the browser
+    // activates pointer capture. Release the overlay as soon as the drag ends.
+    <div style={{ pointerEvents: dragging ? 'auto' : 'none' }}
+      className="absolute inset-[0.5rem] z-10 mt-[env(safe-area-inset-top)] mr-[env(safe-area-inset-right)] mb-[env(safe-area-inset-bottom)] ml-[env(safe-area-inset-left)]">
       <button
         type="button"
         className="pointer-events-auto absolute inline-flex size-11 touch-none cursor-grab items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-lg select-none hover:bg-slate-100 active:cursor-grabbing dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
@@ -26,6 +30,7 @@ function PreviewExit({ onExit }: { onExit: () => void }) {
           moved.current = false;
           start.current = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
           event.currentTarget.setPointerCapture(event.pointerId);
+          setDragging(true);
         }}
         onPointerMove={event => {
           const origin = start.current;
@@ -41,7 +46,7 @@ function PreviewExit({ onExit }: { onExit: () => void }) {
             y: percent(event.clientY - area.top, area.height, button.offsetHeight),
           });
         }}
-        onLostPointerCapture={() => { start.current = null; }}
+        onLostPointerCapture={() => { start.current = null; setDragging(false); }}
         onClick={event => { if (!moved.current || event.detail === 0) onExit(); }}
         onKeyDown={event => {
           if (event.key === 'ArrowLeft') setPosition({ ...position, x: 0 });

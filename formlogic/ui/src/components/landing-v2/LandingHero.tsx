@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronRight, Layers, Play } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Layers, LayoutGrid, Play, SlidersHorizontal, CalendarCheck } from 'lucide-react';
 import { api } from '../../lib/api';
 import { coerceHeroContent, DEFAULT_HERO } from './heroSlides';
 import { useAuthStore } from '../../stores/authStore';
-import { BookingPreview } from './BookingPreview';
 import '../../styles/landing-hero.css';
+import { AokieDemo } from './AokieDemo';
 
 /**
  * Headlines are editable server-side without a build
@@ -39,8 +39,8 @@ export function LandingHero({ beta, appCount = 0, demoEnabled }: { beta: boolean
             {headline.pre}<em>{headline.em}</em>{headline.post}
           </h1>
           <p>
-            Book rooms, hire out equipment and manage food orders. Tailor forms and dashboards to your team, and add Aokie for optional phone reception.{' '}
-            <Link to="/industries" className="font-medium underline decoration-1 underline-offset-4">Browse by industry</Link>
+            Manage bookings, orders and daily tasks in one place.
+            Choose an app, make it yours and let Aokie answer the phone when you’re busy.
           </p>
           <div className="fl-intro__actions">
             <Link to={appCount > 0 ? '/packs?type=softn_app' : '/packs'} className="fl-intro__start">
@@ -65,8 +65,24 @@ export function LandingHero({ beta, appCount = 0, demoEnabled }: { beta: boolean
           )}
         </div>
 
-        <BookingPreview />
+        <AokieDemo />
       </div>
+      <nav className="fl-path" aria-label="How FormLogic works">
+        <ol className="lv2-container">
+          <li><Link to="/industries">
+            <span><LayoutGrid aria-hidden="true" /></span>
+            <div><strong>Choose your app</strong><small>Browse by industry</small></div>
+          </Link></li>
+          <li><a href="#platform">
+            <span><SlidersHorizontal aria-hidden="true" /></span>
+            <div><strong>Make it yours</strong><small>Tailor forms, colours and workflows</small></div>
+          </a></li>
+          <li><a href="#aokie">
+            <span><CalendarCheck aria-hidden="true" /></span>
+            <div><strong>Handle new requests</strong><small>Try a phone booking with Aokie</small></div>
+          </a></li>
+        </ol>
+      </nav>
     </section>
   );
 }
