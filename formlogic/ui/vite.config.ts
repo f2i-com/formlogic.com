@@ -227,7 +227,11 @@ export default defineConfig(({ mode }) => {
         //   0.79 MB and fit inside the precache, so that case worked. Buying it back
         //   would cost every visitor 6.58 MB up front, which is the worse trade.
         globIgnores: [
+          // Activation loads the guide, AIML and speech files, even on returning visits.
           'bot/**',
+          '**/BotComputerGuide-*.js',
+          '**/formlogicAiml-*.js',
+          '**/formlogicTour-*.js',
           'hosted-runtime/**',
           'extensions/**',
           // The site's ZIPP folder: a frame's and an editor's, fetched on their own.

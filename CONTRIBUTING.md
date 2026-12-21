@@ -25,7 +25,7 @@ node scripts/fetch-bot-release.mjs
 node scripts/fetch-bot-release.mjs --check
 ```
 
-That SoftN release supplies ZIPP **v0.0.50**. Omit `SOFTN_RELEASE` to test the latest published version. The [SoftN release guide](docs/ecosystem/SOFTN_RELEASE.md) explains how CI freezes one release for a run. The optional guide's [bot.computer v1.6.0 assets](formlogic/ui/src/lib/botRelease.json) are verified automatically by `npm run dev` and `npm run build`. Both fetchers support offline verification with `--check`.
+That SoftN release supplies ZIPP **v0.0.50**. Omit `SOFTN_RELEASE` to test the latest published version. The [SoftN release guide](docs/ecosystem/SOFTN_RELEASE.md) explains how CI freezes one release for a run. The optional guide's [bot.computer v1.7.0 and TTS v1.8.0 assets](formlogic/ui/src/lib/botRelease.json) are verified automatically by `npm run dev` and `npm run build`. Both fetchers support offline verification with `--check`.
 
 ## Checks before pushing
 

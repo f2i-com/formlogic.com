@@ -1,8 +1,9 @@
 {
-  "tag": "v1.6.0",
+  "tag": "v1.7.0",
+  "ttsTag": "v1.8.0",
   "sha256": {
-    "bot-embed.js": "9866bfd7140596314c8f13aeae1d868ba0cb24d43d22963663d369108e2440ae",
-    "tts.wasm": "a20b20594adc3d2aadf459ef77a9718bbbb0112df1961167f8af07a922a7de12",
-    "neural.ttsn": "278a18a8394901372e97989d2fac3a3af121426ad5ce745c979294749e1ac0a4"
+    "bot-embed.js": "b16abf5a748e15d207df7c56912a2338482aedac75fe1ed345f3bd7566760450",
+    "tts.wasm": "aacff659f01175f5e2a3f935db72f3236f914bbfe5682db312e23deb995ea39c",
+    "neural.ttsn": "b546dfe7f3523c9eb7606716baf2943aba286bd056f4014918d100255a603355"
   }
 }

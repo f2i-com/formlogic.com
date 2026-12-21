@@ -9,6 +9,7 @@ import { prepareBotRelease } from './fetch-bot-release.mjs';
 const files = { 'bot-embed.js': 'sdk', 'tts.wasm': 'speech', 'neural.ttsn': 'model' };
 const manifest = {
   tag: 'v1.2.3',
+  ttsTag: 'v2.3.4',
   sha256: Object.fromEntries(Object.entries(files).map(([name, data]) =>
     [name, createHash('sha256').update(data).digest('hex')])),
 };
@@ -23,7 +24,7 @@ function fixture(t) {
   return dir;
 }
 
-test('installs the pinned pair, reuses it offline and detects incomplete distribution files', async t => {
+test('installs the independently pinned TTS pair, reuses it offline and detects incomplete distribution files', async t => {
   const dir = fixture(t);
   const requests = [];
   const request = async url => {
@@ -36,8 +37,8 @@ test('installs the pinned pair, reuses it offline and detects incomplete distrib
   unlinkSync(join(dir, 'neural.ttsn'));
   await assert.rejects(prepareBotRelease(dir, { manifest, request, check: true }), /neural\.ttsn/);
   assert.deepEqual(requests, [
-    'https://github.com/f2i-com/bot/releases/download/v1.2.3/tts.wasm',
-    'https://github.com/f2i-com/bot/releases/download/v1.2.3/neural.ttsn',
+    'https://github.com/f2i-com/tts/releases/download/v2.3.4/tts.wasm',
+    'https://github.com/f2i-com/tts/releases/download/v2.3.4/neural.ttsn',
   ]);
 });
 

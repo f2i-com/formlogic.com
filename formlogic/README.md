@@ -148,7 +148,7 @@ In PowerShell, set `$env:SOFTN_RELEASE = 'v0.0.61'` on its own line, then run `n
 
 The fetcher verifies the archive, engine, protocols and adapter. It installs the browser engine under `ui/vendor/`, hosted runtime and editors under `ui/public/`, native backend modules under `backend/resources/softn-native/` and the generated AI reference under `backend/resources/`. The check runs offline.
 
-**Guide assets.** Both `npm run dev` and `npm run build` verify the local bot.computer **v1.6.0** SDK and fetch missing or mismatched voice assets from GitHub. The [release record](ui/src/lib/botRelease.json) pins all three SHA-256 digests. To prepare an offline build, run the first command while connected and the second to check the local copies.
+**Guide assets.** Both `npm run dev` and `npm run build` verify the local bot.computer **v1.7.0** SDK and fetch missing or mismatched voice assets from the [TTS v1.8.0 release](https://github.com/f2i-com/tts/releases/tag/v1.8.0). The [release record](ui/src/lib/botRelease.json) pins all three SHA-256 digests. To prepare an offline build, run the first command while connected and the second to check the local copies.
 
 ```bash
 node ../../scripts/fetch-bot-release.mjs

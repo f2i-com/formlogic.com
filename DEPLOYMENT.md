@@ -66,15 +66,18 @@ See [native hosting operations](docs/HOSTED_APPS.md#preparing-the-optional-nativ
 
 ## Optional interactive guide
 
-`npm run dev` and `npm run build` verify the bundled [bot.computer v1.6.0](https://github.com/f2i-com/bot/releases/tag/v1.6.0)
-SDK and download its matching speech files on the first run. For an offline build, place
+`npm run dev` and `npm run build` verify the bundled [bot.computer v1.7.0](https://github.com/f2i-com/bot/releases/tag/v1.7.0)
+SDK and download the [TTS v1.8.0 speech files](https://github.com/f2i-com/tts/releases/tag/v1.8.0) on the first run. For an offline build, place
 `tts.wasm` and `neural.ttsn` from that release beside `formlogic/ui/public/bot/bot-embed.js`.
 Run `node scripts/fetch-bot-release.mjs --check` at the repository root to verify all three
 SHA-256 digests without accessing the network.
 
 Deploy the complete `dist/bot/` folder at `/bot/`. The release ZIP already includes it.
-The guide is off by default. When enabled, speech runs in the browser. Classic voice
-mode skips the neural model download.
+The guide stays out of the initial download and service worker precache. Each full page load
+requires a new activation. Avatar and speech preferences persist locally. The first spoken
+reply loads the local engine. Neural speech also loads the 4,971,230-byte model. Classic skips
+the model and captions alone skip both voice files. Keep the SDK and TTS tags independent
+when updating the [release record](formlogic/ui/src/lib/botRelease.json).
 
 ## 1. Production launch checklist
 

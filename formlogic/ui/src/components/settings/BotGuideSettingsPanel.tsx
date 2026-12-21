@@ -25,7 +25,7 @@ const FIELD =
 
 /**
  * Workspace settings panel for the optional `bot.computer` interactive guide.
- * Everything persists locally in `useBotGuideStore`; nothing loads until enabled.
+ * Preferences persist locally in `useBotGuideStore`; nothing loads until enabled.
  */
 export function BotGuideSettingsPanel() {
   const {
@@ -86,7 +86,7 @@ export function BotGuideSettingsPanel() {
               bot.computer
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>{' '}
-            that walks through FormLogic pages and answers questions locally in your browser. Zero assets load while off.
+            that walks through FormLogic pages and answers questions locally in your browser. Your preferences are saved. Open the guide again after reloading the page.
           </p>
         </div>
         <Switch
@@ -340,7 +340,7 @@ export function BotGuideSettingsPanel() {
             </div>
             <p className={cn('mt-2', HELP)}>
               {voiceEngine === 'neural'
-                ? 'Neural downloads a 4.74 MiB model for more natural speech. If it can’t load, the guide uses Classic.'
+                ? 'Neural loads a 5 MB model when the guide first speaks. If it can’t load, the guide uses Classic.'
                 : 'Classic skips the neural model download and synthesizes speech locally.'}
             </p>
           </fieldset>
@@ -415,7 +415,7 @@ export function BotGuideSettingsPanel() {
                 className={cn(FIELD, 'font-mono text-xs')}
               />
               <p className={cn('mt-1', HELP)}>
-                For neural speech, serve <code>neural.ttsn</code> beside <code>tts.wasm</code> from the same bot.computer release.
+                For neural speech, serve <code>neural.ttsn</code> beside <code>tts.wasm</code> from the same TTS release.
               </p>
             </div>
             <div>

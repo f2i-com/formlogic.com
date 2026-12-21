@@ -3,9 +3,10 @@ import { persist } from 'zustand/middleware';
 import botRelease from '../lib/botRelease.json';
 
 export const BOT_COMPUTER_VERSION = botRelease.tag;
+export const BOT_TTS_VERSION = botRelease.ttsTag;
 export const DEFAULT_BOT_SCRIPT_URL = `/bot/bot-embed.js?v=${BOT_COMPUTER_VERSION}`;
 // The SDK copies the v parameter to neural.ttsn beside the speech engine.
-export const DEFAULT_BOT_WASM_URL = `/bot/tts.wasm?v=${BOT_COMPUTER_VERSION}`;
+export const DEFAULT_BOT_WASM_URL = `/bot/tts.wasm?v=${BOT_TTS_VERSION}`;
 
 export type BotGuidePresetId = 'aria' | 'marcus' | 'chloe' | 'viktor' | 'nova' | 'arthur';
 export type BotGuidePersonaId = 'friendly' | 'professional' | 'witty' | 'calm' | 'bubbly';
@@ -66,7 +67,7 @@ interface BotGuideState {
   allowVisitorCustomization: boolean;
   /** Optional override for self-hosted bot.computer embed script (empty = bundled /bot/bot-embed.js). */
   scriptUrl: string;
-  /** Optional override for self-hosted tts.wasm binary (empty = pinned bot.computer release). */
+  /** Optional override for self-hosted tts.wasm binary (empty = pinned TTS release). */
   wasmUrl: string;
   /** Optional extra AIML 2.0 <category> rules appended to FormLogic's built-in guide brain. */
   customAiml: string;
@@ -173,7 +174,7 @@ export const useBotGuideStore = create<BotGuideState>()(
     }),
     {
       name: 'formlogic-bot-guide-storage',
-      version: 4,
+      version: 5,
       migrate: (persisted, version) => {
         const state = persisted as Partial<BotGuideState> | undefined;
         if (state && version < 2 && state.renderMode === '2d') {
@@ -185,10 +186,11 @@ export const useBotGuideStore = create<BotGuideState>()(
         if (state && version < 4 && typeof state.tourCalloutDismissed !== 'boolean') {
           state.tourCalloutDismissed = Boolean(state.enabled);
         }
+        // Opening the guide applies to this page only. Retain voice and avatar preferences.
+        if (state) delete state.enabled;
         return state as BotGuideState;
       },
       partialize: (state) => ({
-        enabled: state.enabled,
         preset: state.preset,
         persona: state.persona,
         renderMode: state.renderMode,

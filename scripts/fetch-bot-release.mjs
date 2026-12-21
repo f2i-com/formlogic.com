@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The guide's SDK and notices are vendored. Its voice engine and model come
-// from the same release at build time and are served locally on demand.
+// from an independently pinned f2i-com/tts release at build time and are served locally on demand.
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -12,15 +12,16 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 /** Packaging uses check-only mode even if the UI build was skipped. */
 export async function prepareBotRelease(directory = publicBot, { check = false, request = fetch, manifest = release } = {}) {
-  const { tag, sha256 } = manifest;
+  const { tag, ttsTag, sha256 } = manifest;
   const pending = [];
   for (const name of ['bot-embed.js', 'tts.wasm', 'neural.ttsn']) {
     const file = join(directory, name);
     if (existsSync(file) && digest(readFileSync(file)) === sha256[name]) continue;
     if (check || name === 'bot-embed.js') {
-      throw new Error(`${file} is missing or does not match bot.computer ${tag}. Expected SHA-256 ${sha256[name]}.`);
+      const source = name === 'bot-embed.js' ? 'bot.computer ' + tag : 'TTS ' + ttsTag;
+      throw new Error(`${file} is missing or does not match ${source}. Expected SHA-256 ${sha256[name]}.`);
     }
-    const url = `https://github.com/f2i-com/bot/releases/download/${tag}/${name}`;
+    const url = `https://github.com/f2i-com/tts/releases/download/${ttsTag}/${name}`;
     const response = await request(url, { signal: AbortSignal.timeout(120_000) });
     if (!response.ok) throw new Error(`Could not fetch ${url} (HTTP ${response.status}).`);
     const bytes = Buffer.from(await response.arrayBuffer());
@@ -41,5 +42,5 @@ export async function prepareBotRelease(directory = publicBot, { check = false, 
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await prepareBotRelease(publicBot, { check: process.argv.includes('--check') });
-  console.log(`Verified bot.computer ${release.tag} SDK, speech engine and neural voice model.`);
+  console.log(`Verified bot.computer ${release.tag} SDK, TTS ${release.ttsTag} speech engine and neural voice model.`);
 }

@@ -23,7 +23,7 @@ The fetch installs four main components and checks the vendored [FormLogic adapt
 
 The [site's ZIPP](#the-sites-zipp-softn-v0038-on) under `formlogic/ui/vendor/zipp/` defaults to the engine in that release. The [server sandbox](../../formlogic/runtime/README.md#building) builds separately from the source of the site's ZIPP release. CI checks engine provenance with `scripts/engine-provenance-guard.mjs`.
 
-The optional **bot.computer v1.6.0** guide has its own [release record](../../formlogic/ui/src/lib/botRelease.json). The UI's development and build commands verify the SDK and fetch the two voice assets as needed. From the repository root, run `node scripts/fetch-bot-release.mjs` to prepare them and `node scripts/fetch-bot-release.mjs --check` to verify them offline. See the [developer setup](../../formlogic/README.md#5-hosted-app-runtime).
+The optional **bot.computer v1.7.0** guide with **TTS v1.8.0** has its own [release record](../../formlogic/ui/src/lib/botRelease.json). The UI's development and build commands verify the SDK and fetch the two voice assets as needed. From the repository root, run `node scripts/fetch-bot-release.mjs` to prepare them and `node scripts/fetch-bot-release.mjs --check` to verify them offline. See the [developer setup](../../formlogic/README.md#5-hosted-app-runtime).
 
 ## How it works
 

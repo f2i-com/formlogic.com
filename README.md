@@ -396,7 +396,7 @@ The fetch script defaults to the latest SoftN release. It checks the archive, ma
 - Run `node ../../scripts/fetch-softn-release.mjs --check` to verify an installation offline.
 - See [SoftN releases](docs/ecosystem/SOFTN_RELEASE.md) for frozen CI installs, adapter updates and local builds. The [hosted apps guide](docs/HOSTED_APPS.md) covers actions, SQLite storage, headers and backups.
 
-The optional [bot.computer guide](DEPLOYMENT.md#optional-interactive-guide) runs in the browser. The first development or production build downloads and verifies the v1.6.0 guide assets, including the speech engine and neural voice model. Deploy `dist/bot/` with the UI.
+The optional [bot.computer guide](DEPLOYMENT.md#optional-interactive-guide) runs in the browser. The build verifies the bot.computer v1.7.0 SDK and fetches the pinned TTS v1.8.0 engine and neural voice model. Visitors only load the guide when they open it. Deploy `dist/bot/` with the UI.
 
 For local development, Vite keeps requests on `/api` and proxies to `http://127.0.0.1:8080`. Set `VITE_API_PROXY_TARGET` to change that target.
 

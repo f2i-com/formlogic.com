@@ -985,7 +985,7 @@ curl -X POST https://<your-api-host>/api/v1/apps/pottery-studio/flows/confirm-bo
                 <>On a supported page, choose <strong>Tour</strong> in the guide’s chat or ask for a tour. Try the form builder, App Studio, Automations or Marketplace.</>,
                 <>Drag the avatar or chat box to move it. Use <strong>Hide</strong> to dismiss it. In Settings you can reset positions, select a 2D or 3D avatar, customise answers and mute speech.</>,
               ]} />
-              <P>Neural speech runs in your browser. Choose Classic to skip the model download. Self-hosted sites serve the guide from <C>/bot/</C>. If you override the paths, use <C>bot-embed.js</C>, <C>tts.wasm</C> and <C>neural.ttsn</C> from the same release and keep the model beside the WASM file.</P>
+              <P>The guide loads only when you open it. Neural speech runs in your browser and downloads a 5 MB model on first use. Choose Classic to skip the model download, or turn off spoken voice for captions only. Self-hosted sites serve the guide from <C>/bot/</C>. If you override the paths, use a compatible <C>bot-embed.js</C> and keep <C>tts.wasm</C> and <C>neural.ttsn</C> from the same TTS release together.</P>
             </section>
 
             {/* Self-hosting */}
