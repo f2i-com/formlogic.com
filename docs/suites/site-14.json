@@ -1,0 +1,153 @@
+{
+  "site": "https://formlogic.com",
+  "build": "2026-12-21.14",
+  "applicationCommit": "c0d1c5de73402543bd3ee745c3c4c87f7f6592c6",
+  "siteManifestSha256": "591065c7267569ef6c5e393008105b2fda0ea9a6071bafd48b4bca524d7ff49f",
+  "siteFiles": 3293,
+  "packagePins": "36206798c08a661f4bc64b52864570b67ea5be55abc47bdaa86c3827e29e7794",
+  "catalogueIndex": "656121ab4efc3f649e2aa04a892463e3388fbaa7ac4e4179e9a3aae8c59d9603",
+  "overlay": "39544f57fbce1a2f20f9043e9e0b37fca606d2c07173d9a123cc3095ff56362f",
+  "migrations": {
+    "migrations/001_grants.sql": "8a6293e4748da739ecfc8e397d14539d2b4d0dc18c356c5d11cf8aec65e3aac2",
+    "migrations/002_setup.sql": "8db3779eecae0d769aa5998c5480fe4e1397a9a9dff55f1c01efa56ac1175994"
+  },
+  "suiteDiscovery": true,
+  "suiteInstallation": false,
+  "ownerSetup": false,
+  "delivery": false,
+  "createdGrants": 0,
+  "scope": "Installed tests on isolated Linux with synthetic records. Live checks covered discovery, app versions and read-only demo sessions.",
+  "staging": {
+    "php": "8.2.36",
+    "mysql": "8.0.46",
+    "reports": {
+      "legacyAndRelated": {
+        "count": 57,
+        "assertions": 2115,
+        "sha256": "b20395ffd4178d763d47d471c6aa9a8b9ce4b4f13745c005af262ab3262f16d5"
+      },
+      "ownerSetup": {
+        "count": 25,
+        "assertions": 1995,
+        "sha256": "757680c8fa26790c1b9a77283587682beefeb16bdd69b61834bdf0f1bf25fb1b"
+      },
+      "otherAffected": {
+        "count": 8,
+        "assertions": 575,
+        "sha256": "6b92b6e064f9eed3eebfe97cf822fbabda555323b5b6082493739987fca76282"
+      },
+      "namedFamilies": {
+        "count": 6,
+        "assertions": 331,
+        "sha256": "592a89f3a8c5ea24abf78920e014d6e90768953c9399735aac11e76f23d44d8d"
+      }
+    },
+    "routes": [
+      "C004",
+      "C026",
+      "C036",
+      "C075",
+      "C088",
+      "C127",
+      "C145",
+      "C153",
+      "C154",
+      "C155",
+      "C156",
+      "C157",
+      "C158",
+      "C159",
+      "C160",
+      "C161",
+      "C162",
+      "C165",
+      "C168",
+      "C176",
+      "C218",
+      "C220",
+      "C253",
+      "C260",
+      "C281",
+      "C282",
+      "C285",
+      "C356",
+      "C371",
+      "C388",
+      "C389",
+      "C402",
+      "C434",
+      "C440",
+      "C442",
+      "C444",
+      "C447"
+    ],
+    "ownerBrowser": {
+      "viewports": [
+        390,
+        1440
+      ],
+      "screenshots": 90,
+      "reviewed": 19,
+      "lookup": 1,
+      "returnedToWizard": 5,
+      "history": 25
+    }
+  },
+  "live": {
+    "verifiedVersions": {
+      "FL-001": "1.1.1",
+      "FL-013": "1.0.2",
+      "FL-019": "1.0.2",
+      "FL-045": "1.0.1",
+      "FL-054": "1.0.2",
+      "FL-085": "1.0.2",
+      "FL-091": "1.0.2",
+      "FL-103": "1.0.2",
+      "FL-111": "1.0.1",
+      "FL-112": "1.0.1",
+      "FL-113": "1.0.2",
+      "FL-114": "1.0.2",
+      "FL-115": "1.0.1",
+      "FL-116": "1.0.1",
+      "FL-117": "1.0.3",
+      "FL-119": "1.0.2",
+      "FL-125": "1.0.3",
+      "FL-136": "1.0.2",
+      "FL-145": "1.0.2",
+      "FL-146": "1.0.2",
+      "FL-164": "1.0.2",
+      "FL-167": "1.0.2",
+      "FL-169": "1.0.2",
+      "FL-202": "1.0.1",
+      "FL-208": "1.0.1",
+      "FL-215": "1.0.2",
+      "FL-228": "1.0.2",
+      "FL-229": "1.0.1",
+      "FL-230": "1.0.2",
+      "FL-232": "1.0.2",
+      "FL-233": "1.0.2",
+      "FL-234": "1.0.2",
+      "FL-235": "1.0.2",
+      "FL-236": "1.0.2",
+      "FL-240": "1.0.2",
+      "FL-242": "1.0.2",
+      "FL-250": "1.0.2"
+    },
+    "publicPages": [
+      "PASS 390 /assets/main-DFv6LU9X.js 25 suites, mining app links, no overflow, zero suite writes",
+      "PASS 1440 /assets/main-DFv6LU9X.js 25 suites, mining app links, no overflow, zero suite writes",
+      "Verified public details 25 281 481"
+    ],
+    "demo": [
+      "PASS 1440 Try live demo, dashboard reload, 281 apps",
+      "PASS 1440 fl-001-equipment-hire 1.1.1 temporary session, bootstrap, full viewport and close",
+      "PASS 1440 fl-117-heavy-equipment-standby 1.0.3 temporary session, bootstrap, full viewport and close",
+      "PASS 1440 fl-125-environmental-sample-custody 1.0.3 temporary session, bootstrap, full viewport and close",
+      "PASS 390 Try live demo, dashboard reload, 281 apps",
+      "PASS 390 fl-001-equipment-hire 1.1.1 temporary session, bootstrap, full viewport and close",
+      "PASS 390 fl-117-heavy-equipment-standby 1.0.3 temporary session, bootstrap, full viewport and close",
+      "PASS 390 fl-125-environmental-sample-custody 1.0.3 temporary session, bootstrap, full viewport and close",
+      "PASS 2 demo logins, 6 temporary sessions, no saves or business writes"
+    ]
+  }
+}

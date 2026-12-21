@@ -35,6 +35,19 @@ def require(condition, message):
         raise SystemExit(message)
 
 
+def site_receipt(candidate):
+    """Keep deployment evidence separate from the stock package and test inventories."""
+    receipt = read(DOC / 'site-14.json')
+    require(receipt['packagePins'] == candidate['pins']
+            and receipt['staging']['routes'] == sorted(candidate['routes'])
+            and receipt['live']['verifiedVersions'] == {k: v['version'] for k, v in candidate['apps'].items()},
+            'The site receipt covers a different release. Reconcile before reporting live coverage.')
+    results = receipt['staging']['reports']
+    require({k: {field: row[field] for field in ('count', 'assertions')} for k, row in results.items()}
+            == candidate['tests'], 'Reconcile staging test results before reporting site coverage.')
+    return receipt
+
+
 def emit(p, v, check=False):
     body = json.dumps(v, indent=2, ensure_ascii=False) + '\n'
     if check:
@@ -141,8 +154,9 @@ def remaining_report(pending, ledger, progress, private):
              'Use `python -B scripts/connections/recheck.py ID` to list the existing installed tests. '
              'Re-run them in isolated databases using [the verification instructions](route-verification.md).', '']
     lines += ['## Private guest builds only', '',
-              'For current combined versions, owner controls, migration checks and per-route qualification, see the '
-              '[37-route release candidate](release-37.md). The tables below retain the original separate trial versions.', '',
+              'The [site receipt](site-14.json) records the release of all 37 combined versions to FormLogic.com. '
+              'Installation and delivery stayed paused. The following tables describe the earlier stock and private trials. '
+              'See the [original qualification report](release-37.md) for migration and workflow limits.', '',
               'Five source upgrades use [private owner releases](authority-trials.md). '
               'The other 20 use [paired SoftN upgrades](paired-handoffs.md) with separate review permissions or a read-only lookup. '
               'These workflows still fail closed in the stock catalogue.', '',
@@ -375,6 +389,7 @@ def main():
             progress[key]['mode'] = ledger[key]['mode']
             progress[key]['policies'] = ledger[key]['policies']
     candidate = verify_combined_release(read(DOC / 'release-37.json'))
+    site = site_receipt(candidate)
     require(set(candidate['routes']) == set(lists['privateVersionRequired'] + lists['privateAuthority']),
             'Combined package exceptions changed')
     for key, row in candidate['routes'].items():
@@ -383,7 +398,9 @@ def main():
         item['candidate'] = dict(path=row['path'], evidence='docs/suites/release-37.json#'+key,
                                  sourceVersion=row['sourceVersion'], destinationVersion=row['destinationVersion'],
                                  ownerBrowser='browser' in row, deployed=False)
-        item['next'] = 'Review the combined release pins and scoped permissions before staging. See docs/suites/release-37.md.'
+        item['site'] = dict(build=site['build'], evidence='docs/suites/site-14.json', packagesPublished=True,
+                            ownerSetup=site['ownerSetup'], delivery=site['delivery'])
+        item['next'] = 'Before customer activation, review membership, app versions and scopes for each installation.'
     denied = lists['noInstalledPath'] + lists['privateAuthority']
     unavailable_proof(denied, args, inbox)
     pending = {}
@@ -410,7 +427,7 @@ def main():
     result = dict(schema=2, denialEvidence='unavailable.json', pendingByMode=pending, trialEvidence='inbox.json', release=hashes, verifiedBaseCommit=proof['baseCommit'], source=proof['source'],
                   test=proof['test'], installationEvidence='verification.json', p95AcrossStarts=p95, counts=counts,
                   guestEvidence='guest.json', browserEvidence='public-browser.json', guestViewports=guests['viewports'],
-                  pairedGuestEvidence='handoffs.json', combinedEvidence='release-37.json',
+                  pairedGuestEvidence='handoffs.json', combinedEvidence='release-37.json', siteEvidence='site-14.json',
                   scope='No full contract asserted. Version matches do not measure grants, availability or delivery.',
                   routeLists=lists, suites=suites, apps=apps, presets=presets, routes=progress)
     industries = DOC / 'industries.md'
@@ -434,7 +451,7 @@ def main():
             print(json.dumps({key: progress[key]}, indent=2, ensure_ascii=False))
             return
         print('Read docs/suites/README.md and route-verification.md. Verify pins before editing.')
-        print('37 local candidate routes. Review docs/suites/release-37.md before enabling any customer access.')
+        print('FormLogic.com', site['build'], 'published 37 package upgrades. See docs/suites/site-14.json for activation status.')
         for mode, keys in sorted(pending.items()):
             print(mode, len(keys), 'remaining.', keys[0], progress[keys[0]]['next'])
         for group in ['privateAuthority', 'installedIneligible', 'privateReviewTrial', 'proposalOnly']:
