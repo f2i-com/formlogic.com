@@ -84,9 +84,9 @@ export function Header({ title, mark, actions, back }: HeaderProps) {
             {/* E2EE vault lock state - renders only when the user has a vault. */}
             <VaultChip />
             {!accountInDock && <>
-              <div className={signedIn ? 'hidden md:flex items-center gap-1' : 'flex items-center gap-1'}>
-                <BotGuideToggle variant="header" />
-                <ThemeToggle />
+              <div className={cn('items-center gap-1', signedIn && actions ? 'hidden md:flex' : 'flex')}>
+                <BotGuideToggle variant="header" className="max-md:size-11" />
+                <div className={signedIn ? 'hidden md:flex' : 'flex'}><ThemeToggle /></div>
               </div>
               <UserMenu onOpenAuth={() => setShowAuthModal(true)} />
             </>}

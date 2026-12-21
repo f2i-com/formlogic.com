@@ -81,6 +81,7 @@ for (const width of [320, 390, 1440]) {
     }, width === 390 ? 'light' : 'dark');
     const { writes, requests } = await fixtures(page);
     await page.goto('/dashboard');
+    await expect(page.getByRole('button', { name: 'Show interactive guide (bot.computer)' })).toBeInViewport({ ratio: 1 });
     const catalogue = page.getByRole('region', { name: 'Explore apps' });
     await expect(catalogue).toContainText('1–12 of 281 apps');
     expect(requests.at(-1)?.get('itemType')).toBe('softn_app');
@@ -161,3 +162,34 @@ for (const width of [320, 390, 1440]) {
     expect(await page.pageErrors()).toEqual([]);
   });
 }
+
+test('mobile demo can start the catalogue tour from the account menu', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 690 });
+  await page.addInitScript(() => localStorage.setItem('formlogic-bot-guide-storage', JSON.stringify({
+    version: 5, state: { speechEnabled: false, renderMode: '2d' },
+  })));
+  const { writes } = await fixtures(page);
+  const assets: string[] = [];
+  page.on('request', req => {
+    const url = new URL(req.url());
+    if (url.pathname.startsWith('/bot/')) assets.push(url.pathname);
+  });
+  await page.goto('/dashboard');
+  await expect(page.getByRole('region', { name: 'Explore apps' })).toContainText('1–12 of 281 apps');
+  await page.getByRole('button', { name: 'User menu' }).click();
+  const start = page.getByRole('button', { name: 'Take a guided tour' });
+  await expect(start).toBeInViewport();
+  expect(assets).toEqual([]);
+  await start.click();
+  await expect(start).toBeHidden();
+  const controls = page.getByRole('group', { name: 'Tour navigation' });
+  await expect(controls).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.bc-guide-answer')).toContainText('App catalogue');
+  await controls.getByRole('button', { name: 'Next' }).click();
+  await expect(page.locator('.bc-guide-answer')).toContainText('hairdressing');
+  await expect(page.getByRole('searchbox')).toBeInViewport();
+  await controls.getByRole('button', { name: 'Finish' }).click();
+  await expect(controls).toBeHidden();
+  expect(assets).toEqual(['/bot/bot-embed.js']);
+  expect(writes).toEqual([]);
+});

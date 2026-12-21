@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect, useId } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
+import { useBotGuideStore } from '../../stores/botGuideStore';
+import { isGuideHiddenPath } from '../guide/guideVisibility';
 import { useFormStore } from '../../stores/formStore';
 import { useUIStore } from '../../stores/uiStore';
 import { workspaceTools } from '../layout/workspaceTools';
@@ -21,6 +23,7 @@ import {
   Moon,
   ShieldCheck,
   Search,
+  Bot,
 } from 'lucide-react';
 
 interface UserMenuProps {
@@ -30,6 +33,7 @@ interface UserMenuProps {
 
 export function UserMenu({ onOpenAuth, dockEdge }: UserMenuProps) {
   const navigate = useNavigate();
+  const requestAsk = useBotGuideStore(state => state.requestAsk);
   const openSearch = useWorkspaceSearch();
   const [isOpen, setIsOpen] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -241,6 +245,16 @@ export function UserMenu({ onOpenAuth, dockEdge }: UserMenuProps) {
             </div>
           </div>
 
+          {/* On narrow toolbars and docked layouts the guide has no dedicated button. */}
+          {!isGuideHiddenPath(window.location.pathname) && (
+            <button type="button" className={cn(row, !dockEdge && 'md:hidden')} onClick={() => {
+              close();
+              trigger.current?.focus();
+              requestAsk('Take me on a tour');
+            }}>
+              <Bot className="size-4" aria-hidden="true" />Take a guided tour
+            </button>
+          )}
           {openSearch && (
             <button type="button" className={cn(row, !dockEdge && 'md:hidden')} onClick={() => {
               close();
