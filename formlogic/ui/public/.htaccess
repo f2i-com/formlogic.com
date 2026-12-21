@@ -302,6 +302,9 @@ Options -Indexes
 </IfModule>
 
 <IfModule mod_mime.c>
+  # Some Apache installations omit the homepage media types from mime.types.
+  AddType image/webp .webp
+  AddType audio/mpeg .mp3
   # Apache 2.4 does not map .wasm by default on every build. Without the correct
   # type the browser refuses the streaming instantiation path AND the filters
   # above never match, so the engine ships uncompressed and loads slowly.
