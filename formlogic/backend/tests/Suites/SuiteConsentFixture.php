@@ -107,7 +107,7 @@ final class SuiteConsentFixture
         $_ENV[$flag]='0';
         try {
             try { $inspect(); Assert::fail('Paused route still readable'); }
-            catch (PolicyFailure $e) { Assert::assertSame((isset(\FormLogic\Services\Workspace\HireInbox::CONSENT[$this->key]) || isset(\FormLogic\Services\Workspace\DutyReview::PLANS[$this->key]))?'unknown_contract':'adapter_review_required',$e->getMessage()); }
+            catch (PolicyFailure $e) { Assert::assertSame(\FormLogic\Services\Workspace\MatchedInbox::registered($this->key)?'unknown_contract':'adapter_review_required',$e->getMessage()); }
         } finally { $_ENV[$flag]='1'; }
         $inspect();
         fwrite(STDERR,"Inbox proof ".$this->key.PHP_EOL);

@@ -32,6 +32,11 @@ final class SuiteFlags
         return Environment::get('SUITES_EXTRA_LOOKUPS') === '1' && self::delivery();
     }
 
+    public static function privateLookups(): bool
+    {
+        return Environment::get('SUITES_PRIVATE_LOOKUPS') === '1' && self::extraLookups();
+    }
+
     public static function requireInstall(): void
     {
         SuiteFailure::check(self::install(), 'suite_install_paused', 403);

@@ -8,6 +8,7 @@ final class RequestBindings
 {
     public function support(array $c,array $row): array
     {
+        if (isset(PrivateSupportInbox::PLANS[$c['route']])) return PrivateSupportInbox::bind($c,$row);
         $c=$this->bind($c,$row);
         $local=RequestCatalogue::plan($c['route'])['local'];
         PolicyFailure::check(in_array($local,['room','release'],true),'missing_mapping',409);

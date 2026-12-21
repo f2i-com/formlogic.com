@@ -1,0 +1,9 @@
+{
+  "verified": [
+    "S22-M02 guest APIs approved one release and import",
+    "C435 signed-off column and scenario, local decision and explicit expiry",
+    "Separate read-only approval and live receiving reference",
+    "No raw rows, private rule text or command approval"
+  ],
+  "errors": []
+}

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { emptyDecision, ownerDecision } from '../components/apps/ownerDecisions';
 import { workspaceManifests } from '../components/apps/workspaceManifests.generated';
 import { project, selection, starts, suiteUrl, type Suite, type SuiteApp, type SuiteRoute } from './suites';
 
@@ -35,6 +36,13 @@ describe('published suite previews', () => {
       'C002', 'C041', 'C121', 'C138', 'C142', 'C180', 'C224', 'C227', 'C229', 'C230',
       'C236', 'C237', 'C303', 'C315', 'C345', 'C358', 'C363', 'C405', 'C409', 'X002',
     ]);
+    const requireOwner = Object.keys(catalogue.routes).filter(id => ownerDecision(id, emptyDecision).active);
+    expect(requireOwner).toHaveLength(104);
+    for (const id of requireOwner) {
+      expect(ownerDecision(id, emptyDecision).blocked).toBe(true);
+      trials.add(id);
+    }
+    expect(requireOwner).not.toContain('C252');
     const slugs = new Set<string>(workspaceManifests.map(([slug]) => slug));
     for (const route of Object.values(catalogue.routes)) {
       if (!route.workflow && !trials.has(route.id)) continue;

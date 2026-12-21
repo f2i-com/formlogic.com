@@ -342,6 +342,10 @@ final class SuiteRoutes
         }
         if ($key==='C041') SuiteFailure::check(($input['projectOnly']??null)===true,'project_consent_required');
         $op = $input['operation'] ?? '';
+        if ($op==='attach') {
+            SuiteFailure::check(!MatchedInbox::registered($key) && !FactoryLookup::supplemental($key),
+                'fresh_approval_required',409);
+        }
         SuiteFailure::check(in_array($op,['attach','preview','activate','setupPickup'],true),'unsupported_decision');
         SuiteFailure::check(($input['delegate'] ?? '')==='', 'owner_review_required',403);
         foreach (['destination','recipe','business'] as $name) {

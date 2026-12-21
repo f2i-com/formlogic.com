@@ -14,7 +14,7 @@ require $root.'/formlogic/backend/vendor/autoload.php';
 // recipes. These process-local flags only affect this CLI's metadata probe.
 // Actual availability and permissions always come from the authenticated host.
 if (PHP_SAPI !== 'cli') exit(1);
-foreach (['SUITES_DELIVERY','SUITES_EXTRA_LOOKUPS','SUITES_REVIEW_INBOX','SUITES_X002_TRIAL'] as $flag) {
+foreach (['SUITES_DELIVERY','SUITES_EXTRA_LOOKUPS','SUITES_PRIVATE_LOOKUPS','SUITES_REVIEW_INBOX','SUITES_X002_TRIAL'] as $flag) {
     $_ENV[$flag]='1';
 }
 $families=[];

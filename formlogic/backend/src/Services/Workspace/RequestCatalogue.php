@@ -45,17 +45,28 @@ final class RequestCatalogue
         if ($code==='FL-097' && HireInbox::supports('C002')) return HireInbox::MACHINE;
         if (isset(PickupReview::PACKS[$code]) && PickupReview::available()) return PickupReview::PACKS[$code];
         if (FactoryLookup::available() && isset(FactoryLookup::PACKS[$code])) return FactoryLookup::PACKS[$code];
-        return self::pickers()['apps'][$code]??[];
+        return self::packs()[$code]??[];
+    }
+
+    private static function packs(): array
+    {
+        // Always prefer an established pack's identity and site key across gates.
+        $packs=self::pickers()['apps'];
+        if (HireInbox::supports('C002')) $packs['FL-097']=HireInbox::MACHINE;
+        if (PickupReview::available()) $packs+=PickupReview::PACKS;
+        if (FactoryLookup::available()) $packs+=FactoryLookup::PACKS;
+        if (SuiteFlags::reviewInbox()) $packs+=DutyReview::packs()+SupplyInbox::packs()+SlotInbox::packs();
+        if (PrivateLookup::available()) $packs+=PrivateLookup::PACKS;
+        if (MembershipInbox::available()) $packs+=MembershipInbox::packs()+PrivateSupportInbox::packs();
+        if (VacancyInbox::available()) $packs+=VacancyInbox::packs();
+        if (HandoffInbox::available()) $packs+=HandoffInbox::packs();
+        return $packs;
     }
 
     public static function identity(array $manifest,?string $app): ?string
     {
         if (($manifest['backend']['runtime']??null)!=='php' || array_key_exists('workspace',$manifest)) return null;
-        $packs=self::pickers()['apps'];
-        if (SuiteFlags::reviewInbox()) $packs+=DutyReview::packs();
-        if (HireInbox::supports('C002')) $packs['FL-097']=HireInbox::MACHINE;
-        if (PickupReview::available()) $packs+=PickupReview::PACKS;
-        if (FactoryLookup::available()) $packs+=FactoryLookup::PACKS;
+        $packs=self::packs();
         foreach ($packs as $code=>$pack) {
             if ($pack['family']!==$code) continue; // Older families retain their existing version gates.
             $declared=$manifest['id']??null;
@@ -87,6 +98,17 @@ final class RequestCatalogue
     public static function plan(string $id): array
     {
         PolicyFailure::check(self::supports($id),'unknown_contract',422);
+        if (HandoffInbox::supports($id)) return ['source'=>HandoffInbox::PLANS[$id][0],'destination'=>HandoffInbox::PLANS[$id][1],
+            'reader'=>'HandoffInbox','local'=>null];
+        if (VacancyInbox::supports($id)) return ['source'=>VacancyInbox::PLANS[$id][0],'destination'=>'FL-245',
+            'reader'=>'VacancyInbox','local'=>null];
+        if (isset(SupplyInbox::PLANS[$id])) return ['source'=>SupplyInbox::PLANS[$id][0],'destination'=>SupplyInbox::PLANS[$id][1],'reader'=>'SupplyInbox','local'=>null];
+        if (isset(PrivateSupportInbox::PLANS[$id])) return ['source'=>PrivateSupportInbox::PLANS[$id][0],
+            'destination'=>PrivateSupportInbox::PLANS[$id][1],'reader'=>'SupportReader','local'=>null];
+        if (isset(MembershipInbox::PLANS[$id])) return ['source'=>'FL-181','destination'=>MembershipInbox::PLANS[$id][0],
+            'reader'=>'MembershipInbox','local'=>null];
+        if (isset(SlotInbox::PLANS[$id])) return ['source'=>SlotInbox::PLANS[$id][0],'destination'=>SlotInbox::PLANS[$id][1],
+            'reader'=>'SlotInbox','local'=>null];
         if (isset(DutyReview::PLANS[$id])) return ['source'=>DutyReview::PLANS[$id][0],'destination'=>'FL-182',
             'reader'=>'DutyReview','local'=>null];
         if (HireInbox::supports($id)) return ['source'=>'FL-001','destination'=>$id==='C002'?'FL-097':'FL-033',
@@ -98,8 +120,17 @@ final class RequestCatalogue
     public static function recipes(): array
     {
         $base=self::standardRecipes();
+        if (HandoffInbox::available()) {
+            foreach (HandoffInbox::PLANS as $id=>$_) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (MembershipInbox::available()) {
+            foreach (MembershipInbox::PLANS+PrivateSupportInbox::PLANS as $id=>$_) $base[$id]=MatchedInbox::recipe($id);
+        }
+        if (VacancyInbox::available()) {
+            foreach (VacancyInbox::PLANS as $id=>$_) $base[$id]=MatchedInbox::recipe($id);
+        }
         if (SuiteFlags::reviewInbox()) {
-            foreach (HireInbox::CONSENT+DutyReview::PLANS as $id=>$_) $base[$id]=MatchedInbox::recipe($id);
+            foreach (HireInbox::CONSENT+DutyReview::PLANS+SupplyInbox::PLANS+SlotInbox::PLANS as $id=>$_) $base[$id]=MatchedInbox::recipe($id);
         }
         if (PickupReview::available()) $base['X002']=PickupReview::RECIPE;
         return $base;

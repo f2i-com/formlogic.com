@@ -93,6 +93,44 @@ def industry_report(data, proof, status):
     return '\n'.join(lines) + '\n'
 
 
+BROWSER_TRIALS = {'C094': 'visit', 'C208': 'window', 'C398': 'supply', 'C410': 'member', 'C435': 'schema'}
+
+
+def trial_gates(trial, policies):
+    gates = ['SUITES_DELIVERY', 'WORKSPACE_READ']
+    if trial['scope'] == 'review':
+        gates.extend(['SUITES_REVIEW_INBOX', 'WORKSPACE_WRITE', 'WORKSPACE_EVENTS'])
+    private = trial['group'] in ('handoff', 'membership', 'support', 'vacancy') or (
+        trial['group'] == 'lookup' and 'private' in policies)
+    if private or trial['scope'] == 'lookup':
+        gates.append('SUITES_EXTRA_LOOKUPS')
+    if private:
+        gates.append('SUITES_PRIVATE_LOOKUPS')
+    return gates
+
+
+def remaining_report(pending, ledger, progress):
+    lines = ['# Suite connections awaiting installed verification', '',
+             'These routes have no installed suite workflow. Earlier guest or policy tests may cover only part of a route. '
+             'Each row links to the recorded evidence and describes the outstanding requirement. '
+             'A successful recheck alone does not authorise activation.', '',
+             'Run `python -B scripts/suites/progress.py --check --resume C442` with any ID below for its app versions, fields and test references. '
+             'Use `python -B scripts/connections/recheck.py ID` to list the existing installed tests. '
+             'Re-run them in isolated databases using [the verification instructions](route-verification.md).', '']
+    for mode, keys in sorted(pending.items()):
+        lines.extend([f'## {mode} ({len(keys)})', '', '| ID | Source → destination | Required controls | Evidence or dependency |',
+                      '|---|---|---|---|'])
+        for key in keys:
+            item = progress[key]
+            record = ledger[key]
+            scope = ', '.join(item['policies'])
+            reason = record['reason'].replace('|', r'\|').replace('\n', ' ')
+            test = '../connections/' + record['checkpoint']
+            lines.append(f"| [{key}]({test}) | {item['source']} → {item['destination']} | {scope} | {reason} |")
+        lines.append('')
+    return '\n'.join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -152,7 +190,10 @@ def main():
         require([row['apps'], row['routes']] == [len(presets[key][f]) for f in ('apps', 'routes')], key)
     subprocess.run([sys.executable, '-B', str(BASE / 'scripts/suites/verify-inbox.py'), '--check'], cwd=BASE, check=True)
     live = json.loads(subprocess.check_output(['php', 'scripts/suites/trials.php'], cwd=BASE))
-    trials = read(DOC / 'inbox.json')['routes']
+    inbox = read(DOC / 'inbox.json')
+    trials = inbox['routes']
+    verification_groups = {k: row['group'] for row in inbox['runs'] for k in row['routes']}
+    require(set(BROWSER_TRIALS) <= set(trials), 'Browser verification must match installed trials')
     require(set(live) == set(ledger), 'Missing adapter version checks')
     progress = {}
     lists = {name: [] for name in ['fullyVerified', 'eligibleSubset', 'installedIneligible', 'noInstalledPath',
@@ -216,6 +257,13 @@ def main():
                              evidence=evidence, tests=detail['tests'], check=command)
         if key in trials:
             progress[key]['localTrial'] = trials[key]
+            progress[key]['testGroup'] = verification_groups[key]
+            progress[key]['requiredGates'] = trial_gates(trials[key], ledger[key]['policies'])
+            if key in BROWSER_TRIALS:
+                browser = BROWSER_TRIALS[key] + '-browser.json'
+                result = read(DOC / browser)
+                require(result.get('errors') == [] and (result.get('steps') or result.get('verified')), f'Browser evidence for {key}')
+                progress[key]['installedBrowserEvidence'] = browser
             progress[key]['installedPath'] = trials[key]['scope']
             progress[key]['evidenceVersions'] = trials[key]['versions']
         if key in ledger:
@@ -243,6 +291,12 @@ def main():
         require(industries.exists() and industries.read_text(encoding='utf8') == lines, 'Regenerate the industry report')
     else:
         industries.write_bytes(lines.encode())
+    remaining = DOC / 'remaining.md'
+    queue = remaining_report(pending, ledger, progress)
+    if args.check:
+        require(remaining.exists() and remaining.read_text(encoding='utf8') == queue, 'Regenerate remaining.md')
+    else:
+        remaining.write_bytes(queue.encode('utf8'))
     emit(TRACK, result, args.check)
     print(counts, p95)
     if args.resume:

@@ -264,8 +264,12 @@ final class WorkspaceService
             PolicyFailure::check($op==='inspect','read_only',403);
             if ($app===$link['destination_id']) {
                 $policy=$this->authorise($link,$actor,'lookup');
-                if (in_array($link['recipe'],['C062','C321','C362'],true)) {
-                    $scope=$link['recipe']==='C362'?'ledger':'handoff';
+                if (isset(PrivateLookup::ROUTES[$link['recipe']])) {
+                    $policy=$this->authorise($link,$actor,'private');
+                    if (isset($policy['confirmedWindow'])) $policy=$this->authorise($link,$actor,'vacancy');
+                }
+                if (in_array($link['recipe'],['C062','C321','C362'],true) || isset($policy['checkPeriodConfirmed'])) {
+                    $scope=in_array($link['recipe'],['C062','C321'],true)?'handoff':'ledger';
                     $policy=$this->authorise($link,$actor,$scope);
                 }
             }
@@ -451,6 +455,7 @@ final class WorkspaceService
             if (FactoryLookup::supplemental($recipe)) {
                 PolicyFailure::check(isset($suite['adapters'][$recipe]),'suite_review_required');
                 $policy += FactoryLookup::consent($recipe,$in);
+                $policy['suite']=$suite;
             }
             $projection=FactoryLookup::read($this->native,$policy);
             $reviewFields=$projection['source'];
@@ -462,7 +467,12 @@ final class WorkspaceService
                 PolicyFailure::check(isset($suite['adapters'][$recipe]),'suite_review_required');
                 $consent=MatchedInbox::consent($recipe);
                 PolicyFailure::check(($in[$consent]??null)===true,'consent_required',422);
+                if (VacancyInbox::supports($recipe)) $policy+=VacancyInbox::consent($recipe,$in);
+                if (HandoffInbox::supports($recipe)) $policy+=HandoffInbox::consent($recipe,$in);
                 $policy[$consent]=true;
+                if (isset(PrivateSupportInbox::PLANS[$recipe])) $policy+=PrivateSupportInbox::consent($recipe,$in);
+                if (isset(MembershipInbox::PLANS[$recipe])) $policy+=MembershipInbox::consent($in);
+                if (isset(SlotInbox::PLANS[$recipe])) $policy+=SlotInbox::consent($recipe,$in);
                 $policy['suite']=$suite;
             }
             $policy['zone']=self::input($in,'zone');
@@ -483,7 +493,24 @@ final class WorkspaceService
                 PolicyFailure::check(($in['confirmedService']??null)===true,'service_match_required',422);
                 $policy['confirmedService']=true;
             }
-            $reviewFields=$this->requestProjection($policy,'propose');
+            if (in_array($recipe,['C171','C375'],true)) {
+                // The business row is locked. A pick log and its requirement describe
+                // one shortage. A reviewed request stays final even after disconnection.
+                $competing=$this->one("SELECT l.id FROM workspace_links l
+                    WHERE l.business_id=? AND l.source_id=? AND l.recipe IN ('C171','C375')
+                    AND (l.recipe<>? OR l.binding_key<>?)
+                    AND JSON_UNQUOTE(JSON_EXTRACT(l.policy_json,'$.map.source.requirement'))=? COLLATE utf8mb4_bin
+                    AND (l.status IN ('read','commands') OR EXISTS (
+                        SELECT 1 FROM workspace_events e WHERE e.link_id=l.id AND e.status='reviewed'))
+                    LIMIT 1 FOR UPDATE",[$business,$source,$recipe,$key,$map['source']['requirement']]);
+                PolicyFailure::check(!$competing,'existing_supply_request',409);
+            }
+            if (isset(TraceInbox::PLANS[$recipe])) TraceInbox::assertAvailable($this->db,$policy,$key);
+            if ($recipe==='C139') $policy['approvedPartsQuantity']=$in['approvedPartsQuantity']??null;
+            if ($recipe==='C398') $policy['approvedCutTenths']=$in['approvedCutTenths']??null;
+            $receipt=null;
+            $reviewFields=$this->requestProjection($policy,'propose',null,$receipt);
+            if ($receipt!==null) $policy['supplyProof']=$receipt;
             if (isset($policy['hallSessions'])) HallSession::window($reviewFields,$policy['zone']);
             $policy['evidence']=hash('sha256',MiningContract::canonical($reviewFields));
         }
@@ -571,7 +598,16 @@ final class WorkspaceService
         if (isset($policy['avSessions'])) $actors[]=[$actor,'av_book'];
         if (isset($policy['assessment'])) $actors[]=[$actor,'assess'];
         if (in_array($recipe,['C062','C321','C303'],true)) $actors[]=[$actor,'handoff'];
-        if (in_array($recipe,['C362','C002'],true)) $actors[]=[$actor,'ledger'];
+        if (HandoffInbox::supports($recipe)) {
+            $actors[]=[$actor,'private'];
+            $actors[]=[$actor,'handoff'];
+        }
+        if (isset(PrivateSupportInbox::PLANS[$recipe]) || isset(MembershipInbox::PLANS[$recipe]) || isset(PrivateLookup::ROUTES[$recipe]) || VacancyInbox::supports($recipe)) {
+            $actors[]=[$actor,'private'];
+            if (isset($policy['confirmedWindow'])) $actors[]=[$actor,'vacancy'];
+        }
+        if (isset(SupplyInbox::PLANS[$recipe]) || isset($policy['checkPeriodConfirmed']) ||
+            in_array($recipe,['C362','C002'],true)) $actors[]=[$actor,'ledger'];
         if ($delegate!=='') $actors[]=[$delegate,'read'];
         if ($contract['lookup']??false) {
             $actors[]=[$actor,'lookup'];

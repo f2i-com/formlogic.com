@@ -121,7 +121,7 @@ async function guestApps(page, url) {
     assert(response.ok(), key + ' ' + path + ' ' + response.status() + ' ' + (envelope.code || envelope.message));
     const result = envelope.result;
     const decoded = Buffer.from(result.bodyBase64, 'base64').toString();
-    assert([200,201].includes(result.status), key + ' ' + path + ' ' + result.status + ' ' + decoded.slice(0,180));
+    assert([200,201].includes(result.status), key + ' ' + path + ' ' + (body?.item_code ?? '') + ' ' + result.status + ' ' + decoded.slice(0,180));
     return JSON.parse(decoded);
   };
   guest.installedId = key => home.apps.find(app => app.id === key).appId;
@@ -189,6 +189,131 @@ async function checkLookup(page, button, consume, screenshot, errors) {
   const verified = ['C001 site assets created', 'Owner selected exact asset and SKU, expiry and consent',
     'Live reference only, serial number, price and restricted notes absent', 'No commands or automatic approvals'];
   if (screenshots) writeFileSync(join(screenshots, 'lookup-browser.json'), JSON.stringify({ verified, errors }, null, 2));
+  console.log('PASS', verified.join(', '));
+}
+
+async function approvedScenario(guest) {
+  const qa = guest('FL-216');
+  const migration = guest('FL-217');
+  const day = n => new Date(Date.now()+n*86400000).toISOString().slice(0,10);
+  await qa('setup', { workspace_name:'West', release_coordinator_name:'Test', product_name:'Example',
+    default_reviewer_roles:['business_tester','qa_lead','product_owner','release_coordinator'],
+    default_environment:'uat', currency:'AUD', date_format:'DD/MM/YYYY', effort_unit:'mins', load_demo:false, version:1 });
+  const scenario = await qa('scenarios', { scenario_code:'SCN-EMAIL', title:'Check email format',
+    module_area:'Imports', priority:'high', reviewer_role:'business_tester', is_mandatory:true,
+    expected_result:'Reject malformed email addresses' });
+  const build = await qa('builds', { build_code:'RC-01', build_seq:1, release_name:'Candidate', environment:'uat',
+    uat_start_date:day(0), target_release_date:day(7), scenario_ids:[scenario.id], internal_notes:'Confidential' });
+  const run = (await qa('runs')).items.find(item => item.scenario_id === scenario.id);
+  await qa('runs/' + run.id + '/outcomes', { executed_build_id:build.id, result:'passed', actual_outcome:'Confidential', duration_mins:20 });
+  await qa('decisions', { build_id:build.id, decision:'approved', summary_notes:'Result accepted' });
+  await migration('setup', { practice_name:'West', default_target_profile:'Contacts', default_matching_key:'email',
+    default_duplicate_policy:'flag_for_review', max_preview_rows:500, row_unit_label:'rows', currency:'AUD',
+    date_format:'DD/MM/YYYY', seed_starter_columns:false, version:1 });
+  await migration('columns', { column_code:'COL-EMAIL', column_key:'email', label:'Email', data_type:'email',
+    is_required:true, is_matching_key:true, default_transform:'lowercase', validation_rule:'Valid email required', internal_notes:'Confidential' });
+  const record = await migration('imports', { import_code:'IMP-01', title:'Contacts', client_name:'Confidential',
+    source_file_name:'contacts.csv', matching_key:'email', duplicate_policy:'flag_for_review', csv_text:'email\nConfidential@example.test' });
+  await migration('imports/' + record.import.id + '/submit-review', {});
+  await migration('imports/' + record.import.id + '/approve', { signoff_ref:'IMPORT-01' });
+  return scenario.id;
+}
+
+async function spaCancellation(guest) {
+  const spa = guest('FL-157');
+  const waitlist = guest('FL-245');
+  const day = n => new Date(Date.now()+86400000*n).toISOString().slice(0,10);
+  await spa('setup', { spa_name:'West', currency:'AUD', load_demo:false, version:1 });
+  const pack = (await spa('packages', { package_code:'PKG01', name:'Quiet hour', package_type:'entitlement_bundle',
+    sale_price_cents:10000, included_items:[{ service_name:'Massage', total_units:1, duration_minutes:60, unit_value_cents:10000 }] })).package;
+  const { voucher } = await spa('vouchers', { package_id:pack.id, purchaser_name:'Confidential', recipient_name:'Confidential',
+    issued_date:day(-2), expiry_date:day(365), sale_price_cents:10000 });
+  const { booking } = await spa('bookings', { appointment_ref:'APT-01', voucher_id:voucher.id,
+    entitlement_id:voucher.entitlements[0].id, service_name:'Massage', client_name:'Confidential',
+    booking_date:day(30), start_time:'11:00', duration_minutes:60, units_reserved:1 });
+  const cancelled = await spa('bookings/' + booking.id + '/cancel', { version:booking.version });
+  assert.equal(cancelled.booking.status,'cancelled');
+  await waitlist('setup', { business_name:'West', currency:'AUD', version:1, load_demo:false });
+  await waitlist('services', { service_code:'SVC01', name:'Local service', duration_minutes:60 });
+  return booking.id;
+}
+
+async function checkDecision(page, button, consume, screenshot, errors) {
+  const windowCheck = mode === 'window';
+  await page.goto(origin + (windowCheck ? '/suites/personal-care?presets=S16-M05' : '/suites/technology?presets=S22-M02'));
+  await page.getByLabel('Business name').fill('Example release');
+  await page.getByLabel('Site name or code').fill('West');
+  const planned = page.waitForResponse(r => r.url().endsWith('/api/suite-plans'));
+  await button('Check workspace').click();
+  const plan = await (await planned).json();
+  assert.equal(plan.canInstallApps, true, JSON.stringify(plan.blockers));
+  const lookup = plan.connections.find(row => row.id === (windowCheck ? 'C208' : 'C435'));
+  assert.equal(lookup.state, 'draft', lookup.reason);
+  assert(!lookup.enabled);
+  await button('Install suite').click();
+  await consume(windowCheck ? 'Spa' : 'Web release');
+  const url = page.url();
+  const guest = await guestApps(page, url);
+  const subject = windowCheck ? await spaCancellation(guest) : await approvedScenario(guest);
+  await page.reload();
+  await button('Review connections').click();
+  const row = page.locator('.su-scope').filter({ hasText: lookup.purpose });
+  await row.locator('summary').first().click();
+  await row.getByRole('button', { name: 'Review a new mapping' }).click();
+  const selects = row.locator('select:not([disabled])');
+  await selects.nth(0).selectOption(String(subject));
+  await selects.nth(1).selectOption({ index:1 });
+  if (!windowCheck) await expect(selects.nth(1)).toContainText('v1');
+  await row.getByRole('checkbox', { name: /I confirm both installations cover/ }).check();
+  await row.getByRole('checkbox', { name:windowCheck ? /I matched the cancelled service/ : /I matched this acceptance scenario/ }).check();
+  await row.getByRole('button', { name: 'Select required fields' }).click();
+  await row.locator('input[type=datetime-local]').fill(new Date(Date.now()+86400000).toISOString().slice(0,16));
+  const preview = row.getByRole('button', { name:'Preview mapping' });
+  await expect(preview).toBeDisabled();
+  await row.getByLabel('Decision reference').fill('VALIDATE-01');
+  if (windowCheck) {
+    await row.getByLabel('Site time zone').fill('Australia/Sydney');
+    await row.getByRole('button', { name:'End within five minutes' }).click();
+    await row.getByRole('checkbox',{ name:/I approve this private lookup/ }).check();
+    await expect(preview).toBeDisabled();
+    await row.getByRole('checkbox',{ name:/window is still free/ }).check();
+  } else {
+    await row.getByLabel('Schema revision').fill('1');
+    await row.getByRole('checkbox', { name:/this version of the validation rule/ }).check();
+  }
+  await preview.click();
+  const allow = row.getByRole('button', { name:'Connect read-only' });
+  await expect(allow).toBeDisabled();
+  await expect(row.getByRole('button', { name:'Add to reviewed group' })).toHaveCount(0);
+  await row.getByRole('checkbox', { name:/I confirm both installations belong/ }).check();
+  await screenshot(mode + '-phone');
+  await allow.click();
+  await expect(row.locator('summary').first()).toContainText('Active');
+  await row.locator('summary').first().click();
+  await row.getByRole('link', { name:'Open the receiving connection' }).click();
+  await page.setViewportSize({ width:1440, height:900 });
+  const panel = page.locator('section[aria-label="Connections"]');
+  await expect(panel.getByText(/Source revision/)).toBeVisible();
+  await expect(panel).not.toContainText(/Confidential|contacts\.csv|VALIDATE-01|Valid email required/);
+  await expect(button('Review commands')).toHaveCount(0);
+  const state = await (await page.request.get(origin + '/api' + new URL(url).pathname)).json();
+  const active = state.connections.filter(row => row.enabled);
+  assert.deepEqual(active.map(row => row.id), [lookup.id]);
+  assert.deepEqual([...active[0].grantedFields].sort(), windowCheck ? ['duration_min','service_code','start_at'] : ['revision_ref','scenario_ref','schema_ref']);
+  if (windowCheck) {
+    assert(active[0].expiresAt > Date.now()/1000 && active[0].expiresAt <= Date.now()/1000 + 300);
+    await expect(panel.getByText('Start at', { exact:true })).toBeVisible();
+    await expect(panel.getByText('Duration min', { exact:true })).toBeVisible();
+    await expect(panel).toContainText('SVC01');
+    await expect(panel).not.toContainText(/APT-01|Massage|Quiet hour/);
+  }
+  assert.deepEqual(errors, []);
+  const verified = windowCheck ? ['S16-M05 guest APIs created and cancelled a spa appointment',
+    'C208 owner confirmed service, private lookup and window for under five minutes',
+    'Live receiving view showed start and duration against the local service code. No commands or voucher details'] : ['S22-M02 guest APIs approved one release and import', 'C435 signed-off column and scenario, local decision and explicit expiry',
+    'Separate read-only approval and live receiving reference', 'No raw rows, private rule text or command approval'];
+  if (process.env.PRIVATE_TEST_ENGINE === '1') verified.push('Private PHP runtime in disposable host only');
+  if (screenshots) writeFileSync(join(screenshots, mode + '-browser.json'), JSON.stringify({ verified, errors }, null, 2));
   console.log('PASS', verified.join(', '));
 }
 
@@ -297,7 +422,82 @@ async function dutyPair(guest) {
   ]) };
 }
 
+async function supplyPair(guest) {
+  const tailor = guest('FL-160');
+  const reorder = guest('FL-249');
+  await tailor('setup', { atelier_name: 'West', currency: 'AUD', load_demo: false, version: 1,
+    initial_fabrics:[{ fabric_code:'NAVY', name:'Private Fabric', colour_name:'Navy', metres_in_stock_tenths:10 }],
+    initial_templates:[{ template_code:'T01', name:'House template', garment_type:'three_piece', fit_profile:'tailored',
+      chest_mm:1020, waist_mm:860, hip_mm:1000, shoulder_mm:465, sleeve_left_mm:645, sleeve_right_mm:645,
+      jacket_length_mm:755, trouser_outseam_mm:1050, trouser_inseam_mm:805, neck_mm:400 }] });
+  const fabric = (await tailor('fabrics')).items[0];
+  const template = (await tailor('templates')).items[0];
+  const client = (await tailor('clients', { name:'Private client', party_role:'groom' })).item;
+  const day = n => new Date(Date.now()+n*86400000).toISOString().slice(0,10);
+  const order = (await tailor('commissions', { client_id:client.id, fabric_id:fabric.id, template_id:template.id,
+    garment_type:'three_piece', lapel_style:'peak', vent_style:'double_vent', canvas_type:'full_canvas',
+    order_date:day(0), target_collection_date:day(40), price_cents:240000 })).item;
+  const frozen = await tailor('commissions/' + order.id + '/freeze-cutting-sheet', { version:order.version });
+  assert.equal(frozen.item.status,'cutting_frozen');
+  await reorder('setup', { business_name:'West', currency:'AUD', default_unit:'each' });
+  if (process.env.PRIVATE_TEST_ENGINE === '1') await reorder('items', { item_code:'F01', name:'Other unit', base_unit:'each', reorder_point_qty:5, default_reorder_qty:4 });
+  const { item } = await reorder('items', { item_code:'F02', name:'Fabric', base_unit:'m', reorder_point_qty:5, default_reorder_qty:4 });
+  return { source:{ reference:order.id }, target:item.id, snapshot:()=>Promise.all([
+    tailor('commissions/' + order.id), tailor('fabrics'), reorder('items'), reorder('baskets'),
+  ]) };
+}
+
+async function parkingVisit(guest) {
+  const parking = guest('FL-059');
+  const visitors = guest('FL-237');
+  await parking('setup', { building_name:'West', currency:'AUD', version:1 });
+  const { household } = await parking('households', { unit_number:'UNIT-01', resident_name:'Private resident' });
+  const bay = (await parking('bays')).bays.find(bay => bay.bay_type === 'visitor');
+  const { reservation } = await parking('reservations', { bay_id:bay.id, household_id:household.id,
+    visitor_name:'Private visitor', visitor_rego:'QA-V01', booking_date:new Date(Date.now()+86400000*7).toISOString().slice(0,10),
+    start_time:'09:00', end_time:'10:30' });
+  assert.equal(reservation.status,'confirmed');
+  await visitors('setup', { site_name:'West', currency:'AUD', version:1 });
+  const { host } = await visitors('hosts', { host_code:'HST-01', full_name:'Private host' });
+  return { source:{ reference:reservation.id }, target:host.id,
+    snapshot:()=>Promise.all([parking('reservations'), visitors('visits')]) };
+}
+
+async function memberPair(guest) {
+  const club = guest('FL-181');
+  const fishing = guest('FL-179');
+  const day = n => new Date(Date.now()+n*86400000).toISOString().slice(0,10);
+  await club('setup', { club_name:'West', currency:'AUD', version:1, load_demo:false });
+  const { item: plan } = await club('plans', { plan_code:'ASSOC', name:'Associate', plan_type:'individual',
+    annual_fee_cents:0, max_members:1, max_dependants:0 });
+  const { item: season } = await club('seasons', { season_code:'CURRENT', name:'Current season', start_date:day(-10),
+    end_date:day(300), renewal_due_date:day(-10), grace_end_date:day(-5) });
+  const { item: member } = await club('members', { member_code:'LOCALMEMBER', full_name:'Private member',
+    plan_id:plan.id, joined_date:day(-15) });
+  const { renewal } = await club('renewals', { season_id:season.id, member_id:member.id });
+  assert.equal(renewal.status,'active');
+  await fishing('setup', { club_name:'West', seed_demo:false, currency:'AUD' });
+  const { event } = await fishing('events', { event_code:'FISH-08', title:'Club day', waterway:'Estuary',
+    start_date:day(15), end_date:day(16), entry_fee_cents:0 });
+  const { division } = await fishing('divisions', { event_id:event.id, division_code:'OPEN-1', name:'Open',
+    age_group:'open', scoring_mode:'points', is_junior:0 });
+  const { angler } = await fishing('anglers', { full_name:'Private member', division_id:division.id, is_junior:0 });
+  return { source:{}, target:angler.id, snapshot:()=>Promise.all([club('members'), club('renewals'), fishing('anglers')]) };
+}
+
 const inboxCases = {
+  member: { preset:'sport?presets=S18-M08', suite:'Fishing', count:3, id:'C410', create:memberPair,
+    source:'Member and season codes', target:'Angler', consent:/I matched this member/,
+    setup:'Guest APIs renewed one fee-free individual membership and registered an angler',
+    scope:'Private review with 24-hour access and local evidence', unchanged:'members, renewals and anglers' },
+  visit: { preset:'property?presets=S06-M06', suite:'Parking', count:2, id:'C094', create:parkingVisit,
+    source:'Confirmed visitor bay', target:'Active local host', consent:/local contact and active host/,
+    setup:'Guest APIs confirmed one visitor bay and created a local host',
+    scope:'Separate local decision, privacy and host checks', unchanged:'parking reservations and visitor sign-ins' },
+  supply: { preset: 'personal-care?presets=S16-M06', suite: 'Tailoring', count: 3, id: 'C398', create: supplyPair,
+    source: 'Frozen cutting sheet and stock', target: 'Matching reorder item', consent: /ruled out pending supply/,
+    setup: 'Guest APIs created a frozen cutting sheet, one metre in stock and a matching reorder item',
+    scope: 'Explicit four-metre cut, matched metre item and approved shortage review', unchanged: 'cutting sheet, fabric, items and baskets' },
   repair: { preset: 'equipment-hire', suite: 'Hire depot', count: 5, id: 'C002', create: damagedPair,
     source: 'Damaged return', target: 'Matching local machine', consent: /damaged serialised unit/,
     setup: process.env.PRIVATE_TEST_ENGINE === '1'
@@ -357,6 +557,15 @@ async function checkInbox(page, button, consume, screenshot, errors) {
   await row.locator('input[type=datetime-local]').fill(new Date(Date.now()+3600_000*24).toISOString().slice(0,16));
   const preview = row.getByRole('button', { name: 'Preview mapping' });
   await expect(preview).toBeDisabled();
+  if (mode === 'member') {
+    await row.getByLabel('Decision reference').fill('CHECK-410');
+    await row.getByRole('button',{ name:'End within 24 hours' }).click();
+  }
+  if (mode === 'visit') {
+    await row.getByLabel('Decision reference').fill('CHECK-094');
+    await row.getByRole('checkbox',{ name:/this private handoff/ }).check();
+  }
+  if (mode === 'supply') await row.getByLabel('Approved cut length in tenths of a metre').fill('40');
   await row.getByRole('checkbox', { name: /I agree to an inbox review/ }).check();
   if (current.consent) {
     await expect(preview).toBeDisabled();
@@ -365,6 +574,15 @@ async function checkInbox(page, button, consume, screenshot, errors) {
   }
   await preview.click();
   await expect(row.getByRole('button', { name: 'Add to reviewed group' })).toHaveCount(0);
+  if (mode === 'member') {
+    await expect(row.getByText('Active flag', {exact:true})).toBeVisible();
+    await expect(row).not.toContainText(/Private member/);
+  }
+  if (mode === 'visit') await expect(row).not.toContainText(/Private resident|Private visitor|Private host|QA-V01/);
+  if (mode === 'supply') {
+    await expect(row.getByText('3', {exact:true})).toBeVisible();
+    await expect(row).not.toContainText(/Private client|Private Fabric|240000/);
+  }
   const connect = row.getByRole('button', { name: 'Connect for inbox review' });
   await expect(connect).toBeDisabled();
   await row.getByRole('checkbox', { name: /I confirm both installations belong/ }).check();
@@ -383,7 +601,7 @@ async function checkInbox(page, button, consume, screenshot, errors) {
   await page.goto(origin + destination);
   const acknowledge = button(desk ? 'Accept for follow-up' : 'Acknowledge handoff');
   await expect(acknowledge).toBeVisible();
-  await expect(page.locator('section[aria-label="Connections"]')).not.toContainText(/Private|123456/);
+  await expect(page.locator('section[aria-label="Connections"]')).not.toContainText(/Private|123456|QA-V01|LOCALMEMBER/);
   if (desk) {
     await expect(acknowledge).toBeDisabled();
     await page.getByRole('checkbox', { name: /I checked the mapping/ }).check();
@@ -433,7 +651,7 @@ async function run() {
   };
   try {
     if (mode === 'public') return await checkPublic(page, errors, screenshot);
-    assert(['owner', 'lookup', ...Object.keys(inboxCases)].includes(mode));
+    assert(['owner', 'lookup', 'schema', 'window', ...Object.keys(inboxCases)].includes(mode));
     const email = 'suite-' + randomUUID() + '@example.test';
     const password = randomUUID() + 'Az8!';
     const signup = await page.request.post(origin + '/api/auth/register', {
@@ -441,6 +659,10 @@ async function run() {
       headers: { Origin: origin }, maxRedirects: 0,
     });
     assert(signup.ok(), 'Disposable account registration failed ' + signup.status());
+    if (mode === 'schema' || mode === 'window') {
+      await checkDecision(page, button, consume, screenshot, errors);
+      return;
+    }
     if (mode === 'lookup') {
       await checkLookup(page, button, consume, screenshot, errors);
       return;

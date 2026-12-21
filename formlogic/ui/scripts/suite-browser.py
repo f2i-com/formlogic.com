@@ -32,6 +32,16 @@ def main():
     parser.add_argument('--mysql', type=Path, required=True)
     parser.add_argument('--staged', type=Path, required=True)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--member-only', action='store_true',
+                      help='Check current fishing club membership without changing either record.')
+    mode.add_argument('--visit-only', action='store_true',
+                      help='Review a confirmed visitor parking reservation without registering a visit.')
+    mode.add_argument('--supply-only', action='store_true',
+                      help='Review a fabric shortage without changing the cutting sheet or sending an order.')
+    mode.add_argument('--window-only', action='store_true',
+                      help='Check a private spa vacancy lookup with owner consent and at most five minutes of access.')
+    mode.add_argument('--schema-only', action='store_true',
+                      help='Install Web release and verify the reviewed scenario and column revision.')
     mode.add_argument('--lookup-only', action='store_true',
                       help='Install Hire depot and check a read-only, privacy-filtered asset lookup.')
     mode.add_argument('--duty-only', action='store_true',
@@ -67,8 +77,12 @@ def main():
         config.update(SUITES_DISCOVERY='1', SUITES_INSTALL='1', SUITES_DELIVERY='1',
                       WORKSPACE_READ='1', WORKSPACE_WRITE='1', WORKSPACE_EVENTS='1',
                       WORKSPACE_CONNECTION_EPOCH=secrets.token_hex(16))
-        if args.inbox_only or args.issued_only or args.repair_only or args.duty_only:
+        if args.member_only or args.visit_only or args.inbox_only or args.issued_only or args.repair_only or args.duty_only or args.supply_only:
             config.update(SUITES_REVIEW_INBOX='1')
+        if args.window_only or args.visit_only or args.member_only:
+            config.update(SUITES_EXTRA_LOOKUPS='1', SUITES_PRIVATE_LOOKUPS='1')
+        if args.schema_only:
+            config.update(SUITES_EXTRA_LOOKUPS='1')
         if args.public_only:
             config.update(SUITES_INSTALL='0', SUITES_DELIVERY='0', WORKSPACE_WRITE='0', WORKSPACE_EVENTS='0')
         folder = tmp / config['DB_DATABASE']
@@ -116,7 +130,7 @@ def main():
             raise RuntimeError('Temporary host did not initialise')
         cmd = ['node', Path(__file__).with_name('suite-browser.cjs'), port, backend,
                'public' if args.public_only else 'duty' if args.duty_only else 'repair' if args.repair_only else
-               'issued' if args.issued_only else
+               'member' if args.member_only else 'visit' if args.visit_only else 'window' if args.window_only else 'supply' if args.supply_only else 'issued' if args.issued_only else 'schema' if args.schema_only else
                'inbox' if args.inbox_only else 'lookup' if args.lookup_only else 'owner']
         if args.screenshots:
             cmd.append(args.screenshots.resolve())

@@ -303,16 +303,50 @@ test('readiness is on demand, separates phone from desktop and only reads a matc
   expect(log.actions).toEqual([]);
 });
 
-test('limited lookups and courier handoffs need separate consent and never enter a read group', async ({ page }) => {
+const supply = ['C021','C037','C049','C074','C126','C129','C171','C190','C295','C328','C349','C375','C398'];
+const trace = ['C110','C115','C144','C147','C149','C150','C173','C369','C378','C114','C324','C364'];
+const decisionsOnly = ['C134','C167','C305','C413','C435'];
+const restricted = ['C091','C370','C386','C401','C186','C208'];
+const vacancies = ['C183','C192','C205','C206','C225','C307','C350','C384','C391','C392','C399','C407','C412'];
+const production = ['C133','C135','C139','C140','C141','C291','C299','C343','C359'];
+const slots = ['C010','C011','C079','C080','C189','C383','C406'];
+const visit = ['C064','C081','C094','C249','C323','C417','C425'];
+const collection = ['C016','C128','C198','C219','C395','C408'];
+const parcelReviews = ['C107','C112','C124','C347','C377','C427','C449'];
+const courier = ['C104','C194','C238','C240',...parcelReviews];
+const handoffs = [...visit, ...collection, ...courier];
+const memberships = ['C232','C310','C410','C411','C414'];
+const support = ['C090','C200','C266','C272','C273','C275','C277','C287','C293','C448'];
+const privateReview = [...memberships, ...support];
+const individual = [...privateReview,...handoffs,...slots,...production,...supply,...trace,...decisionsOnly,...restricted,...vacancies];
+const duties = ['C224', 'C227', 'C230', 'C236', 'C237', 'C405', 'C409'];
+const baseInbox = [...duties,'C002','C303','C005'];
+const groups = [
+  { title: 'limited lookups and courier handoffs', ids: [...baseInbox, 'C041', 'C121', 'C229', 'C138', 'C142', 'C180', 'C315', 'C345', 'C358', 'C363'] },
+  { title: 'owner-only production, schema, calendar and privacy decisions', ids: [...decisionsOnly,...restricted] },
+  { title: 'supply requests with explicit unit checks', ids: supply },
+  { title: 'one-place vacancies', ids: vacancies.slice(0,7) },
+  { title: 'private vacancy requests', ids: vacancies.slice(7) },
+  { title: 'production review and approved parts quantity', ids: production },
+  { title: 'authorised visitor handoffs', ids: visit },
+  { title: 'private active membership checks', ids: memberships },
+  { title: 'owner-only local support decisions', ids: support },
+  { title: 'private pickup requests', ids: collection },
+  { title: 'matched courier handling', ids: courier.slice(0,4) },
+  { title: 'food, fragile parcel and collection handoffs', ids: parcelReviews },
+  { title: 'schedule reviews and clearance', ids: slots },
+  { title: 'trace and transfer requests', ids: trace },
+];
+for (const width of [360, 1440]) for (const { title, ids } of groups) test(
+  title + ' require separate consent at ' + width + ' px', async ({ page }) => {
   const log = await fixtures(page, 'owner');
-  const duties = ['C224', 'C227', 'C230', 'C236', 'C237', 'C405', 'C409'];
-  const periods = ['C002', 'C138', 'C142', 'C345', 'C358', 'C363'];
-  const zones = [...duties, 'C002', 'C303', 'C005', 'C121', 'C229', 'C138', 'C180', 'C315', 'C345', 'C358'];
-  const inboxes = [...duties, 'C002', 'C303', 'C005'];
-  const ids = [...inboxes, 'C041', 'C121', 'C229', 'C138', 'C142', 'C180', 'C315', 'C345', 'C358', 'C363'];
+  const periods = ['C002', 'C134', 'C138', 'C142', 'C345', 'C358', 'C363', 'C386'];
+  const zones = [...individual.filter(id=>id!=='C435'), ...baseInbox, 'C121', 'C229', 'C138', 'C180', 'C315', 'C345', 'C358'];
+  const inboxes = [...baseInbox, ...supply, ...trace, ...vacancies, ...production, ...slots, ...handoffs, ...privateReview];
   const links = ids.map(id => ({
     ...catalogue.routes[id], state: 'draft', recipe: id, sourceId: 'source-' + id, destinationId: 'target-' + id,
     workflow: inboxes.includes(id) ? 'review' : 'lookup', reviewOnly: inboxes.includes(id), partial: true,
+    candidates: individual.includes(id) ? [{id:'existing'}] : [],
     requires: id === 'C041' ? 'projectOnly' : null,
   }));
   const instance = (id: string, type: string) => ({ id, name: id, type, installation: id, business: 'biz', site: 'North', version: '1.0.0' });
@@ -324,7 +358,7 @@ test('limited lookups and courier handoffs need separate consent and never enter
       enabled: true, owner: true, recipes: { [item.id]: {
         source: item.source, destination: item.destination, title: item.purpose, effect: item.limit,
         factoryLookup: ![...inboxes, 'C041'].includes(item.id), lookup: !inboxes.includes(item.id),
-        hireReview: item.id === 'C005', desk: duties.includes(item.id), confirmSite: true, fields: item.fields.slice(0,1), targetFields: item.fields.slice(1),
+        hireReview: item.id === 'C005', desk: [...duties, ...supply, ...trace, ...vacancies, ...production, ...slots, ...handoffs, ...privateReview].includes(item.id), confirmSite: true, fields: item.fields.slice(0,1), targetFields: item.fields.slice(1),
         actions: [], events: [], sourceLabel: 'Sending record', destinationLabel: 'Receiving record',
       } }, links: [], flags: { read: true, write: true, events: true }, businesses: [{ id: 'biz', label: 'Site owner' }],
       instances: [instance(item.sourceId, item.source), instance(item.destinationId, item.destination)],
@@ -344,38 +378,215 @@ test('limited lookups and courier handoffs need separate consent and never enter
     expect(item.confirmedSite).toBe(true);
     expect(item.reviewOnly).toBe(inboxes.includes(id) ? true : undefined);
     expect(item.confirmedDuty).toBe(duties.includes(id) ? true : undefined);
-    expect(item.confirmedHandoff).toBe(id === 'C303' ? true : undefined);
+    const handoff = handoffs.includes(id);
+    const visitTime = id === 'C081' || id === 'C425';
+    expect(item.collectorVerified).toBe(id === 'C081' ? true : undefined);
+    expect(item.confirmedHandling).toBe(courier.includes(id) ? true : undefined);
+    expect(item.confirmedHandoff).toBe(handoff || id === 'C303' ? true : undefined);
     expect(item.projectOnly).toBe(id === 'C041' ? true : undefined);
     expect(item.factoryMatch).toBe([...inboxes, 'C041'].includes(id) ? undefined : true);
     expect(item.checkPeriodConfirmed).toBe(periods.includes(id) ? true : undefined);
     expect(item.zone).toBe(zones.includes(id) ? 'Australia/Sydney' : undefined);
+    expect(item.confirmedSupply).toBe(supply.includes(id) ? true : undefined);
+    expect(item.approvedPartsQuantity).toBe(id === 'C139' ? 20 : undefined);
+    expect(item.confirmedProduction).toBe(production.includes(id) ? true : undefined);
+    expect(item.confirmedTrace).toBe(trace.includes(id) ? true : undefined);
+    const vacancy = vacancies.includes(id);
+    const slot = slots.includes(id);
+    const range = slot && !['C079','C080'].includes(id);
+    expect(item.confirmedSlot).toBe(slot ? true : undefined);
+    expect(item.confirmedVacancy).toBe(vacancy ? true : undefined);
+    expect(item.durationMinutes).toBe(vacancy ? 45 : undefined);
+    expect(item.capacityCount).toBe(vacancy ? (['C225','C407'].includes(id) ? 3 : 1) : undefined);
+    expect(item.evidenceRef).toBe([...decisionsOnly,...restricted,...vacancies,...slots,...handoffs,...privateReview].includes(id) ? 'AB/23.7-0' : undefined);
+    expect(item.approvedCutTenths).toBe(id === 'C398' ? 40 : undefined);
+    expect(item.effectiveOnRelease).toBe(id === 'C134' ? true : undefined);
+    expect(item.approveSchema).toBe(id === 'C435' ? true : undefined);
+    expect(item.schemaRevision).toBe(id === 'C435' ? 1 : undefined);
+    expect(item.reviewedLanguage).toBe(id === 'C275' ? 'fr-CA' : undefined);
+    if (support.includes(id)) {
+      for (const key of ['device_ref','device_type','category_code','equipment_ref','localContact']) expect(item[key]).toBeUndefined();
+    }
+    expect(item.confirmedPrivate).toBe(privateReview.includes(id) || handoff || vacancy || restricted.includes(id) ? true : undefined);
+    const short = vacancy || ['C186','C208'].includes(id);
+    expect(item.confirmedWindow).toBe(short ? true : undefined);
+    if (privateReview.includes(id)) expect(item.expiresAt).toBeLessThanOrEqual(now()+86400);
+    if (short) expect(item.expiresAt).toBeLessThanOrEqual(now()+300);
+    expect(item.availableUntil).toBe(id === 'C186' ? '18:45' : undefined);
+    expect(item.travelMinutes).toBe(id === 'C186' ? 15 : undefined);
+    expect(item.requiredLitres).toBe(id === 'C186' ? 50 : undefined);
+    const calendar = ['C167','C305','C413'].includes(id);
+    expect(item.approveCalendar).toBe(calendar ? true : undefined);
+    expect(item.calendarDate).toBe(visitTime || calendar || vacancy || slot ? '2030-10-05' : undefined);
+    expect(item.calendarStart).toBe(visitTime || courier.includes(id) || calendar || vacancy || slot ? '17:30' : undefined);
+    expect(item.calendarEndDate).toBe(id === 'C167' ? '2030-10-06' : id === 'C305' ? '2030-10-05' : undefined);
+    expect(item.calendarEnd).toBe(id === 'C167' ? '00:01' : visitTime || range || id === 'C305' ? '19:59' : undefined);
     const preview = { ...item.selection, site: 'North', digest: 'checked-' + id, revision: 1, matched: 1, new: 0,
       ambiguous: 0, incompatible: 0, skipped: 0, map: { source: { code: '012' }, destination: { code: '012' } } };
     return route.fulfill({ json: { results: [{ id, success: true, preview }] } });
   });
-  await page.setViewportSize({ width: 360, height: 844 });
+  await page.setViewportSize({ width, height: 844 });
   await page.goto('/suite-installations/home?view=review');
-  for (const item of links) {
+  for (const [index,item] of links.entries()) {
     const id = item.id;
-    const row = page.locator('.su-scope').filter({ hasText: item.purpose });
+    const row = page.locator('.su-scope').nth(index);
     await row.locator('summary').first().click();
+    await expect(row.getByLabel('Compatible existing mappings')).toHaveCount(0);
     await row.getByRole('button', { name: 'Review a new mapping' }).click();
+    if (inboxes.includes(id)) await expect(row.getByRole('combobox', { name: 'Receiving record' })).toHaveCount(0);
     await row.getByLabel('Sending record').selectOption('one');
-    await row.getByLabel('Receiving record').selectOption('one');
+    await row.getByRole('combobox', { name: 'Receiving record' }).selectOption('one');
     await row.getByRole('checkbox', { name: /I confirm both installations cover/ }).check();
     await row.getByRole('button', { name: 'Select required fields' }).click();
     if (zones.includes(id)) await row.getByLabel('Site time zone').fill('Australia/Sydney');
     await row.locator('input[type=datetime-local]').fill('2033-05-06T10:20');
     const submit = row.getByRole('button', { name: 'Preview mapping' });
+    if (privateReview.includes(id)) {
+      await row.getByLabel('Decision reference').fill('AB/23.7-0');
+      await expect(row.getByText(/Choose a future time/)).toBeVisible();
+      await row.getByRole('button', { name:'End within 24 hours' }).click();
+      if (id === 'C090' || id === 'C448') await expect(row).toContainText('recipient contact locally');
+      if (id === 'C200') await expect(row).toContainText('room and the equipment');
+      if (id === 'C272') await expect(row).toContainText('helpdesk sets the category locally');
+      if (id === 'C275') {
+        await row.getByLabel('Reviewed language code').fill('fr-ca');
+        await expect(row.getByRole('checkbox',{name:/a private review for/})).toBeDisabled();
+        await row.getByLabel('Reviewed language code').fill('fr-CA');
+      }
+      if (id === 'C232') await expect(row).toContainText('season reference');
+    }
+    if (handoffs.includes(id)) {
+      await row.getByLabel('Decision reference').fill('AB/23.7-0');
+      if (id === 'C081' || id === 'C425') {
+        await row.getByLabel('Schedule date').fill('2030-10-05');
+        await row.getByLabel('Start time at site').fill('17:30');
+        await row.getByLabel('End time at site').fill('19:59');
+      } else if (courier.includes(id)) await row.getByLabel('Courier handoff time at site').fill('17:30');
+      if (id === 'C112' || id === 'C347') await expect(row).toContainText('same-day chilled handling');
+      if (id === 'C124' || id === 'C427') await expect(row).toContainText('fragile handling');
+      if (visit.includes(id)) await expect(row).toContainText('active host');
+      if (collection.includes(id)) await expect(row).toContainText('time-stamped collection slot');
+      await row.getByRole('checkbox', {name:/checked for duplicate requests/}).check();
+    }
+    if (slots.includes(id)) {
+      await row.getByLabel('Decision reference').fill('AB/23.7-0');
+      await row.getByLabel('Schedule date').fill('2030-10-05');
+      if (id === 'C079' || id === 'C080') {
+        await expect(row).toContainText('return clearance');
+        await row.getByLabel('Scheduled time at site').fill('17:30');
+        await expect(row.getByLabel('End time at site')).toHaveCount(0);
+      } else {
+        if (id === 'C010' || id === 'C011') await expect(row).toContainText('towing capability');
+        await row.getByLabel('Start time at site').fill('17:30');
+        await row.getByLabel('End time at site').fill('17:00');
+        await expect(row.getByRole('checkbox',{name:/selected schedule/})).toBeDisabled();
+        await row.getByLabel('End time at site').fill('19:59');
+      }
+    }
+    if (vacancies.includes(id)) {
+      const release = row.getByRole('checkbox', { name: /this vacancy is available/ });
+      await row.getByLabel('Decision reference').fill('AB/23.7-0');
+      await row.getByLabel('Service date').fill('2030-10-05');
+      await row.getByLabel('Service time').fill('17:30');
+      await row.getByLabel('Duration in minutes').fill('481');
+      if (['C225','C407'].includes(id)) await row.getByLabel('Available places').fill('3');
+      await expect(release).toBeDisabled();
+      await row.getByLabel('Duration in minutes').fill('45');
+      await expect(row.getByText(/Choose a future time/)).toBeVisible();
+      await row.getByRole('button', { name: 'End within five minutes' }).click();
+      if (id === 'C192') await expect(row).toContainText('clinic release');
+      await release.check();
+      await row.getByRole('checkbox',{name:/window is still free/}).check();
+    }
+    if (id === 'C139') {
+      const parts = row.getByLabel('Approved number of parts');
+      await parts.fill('100000000');
+      await expect(row.getByRole('checkbox', {name:/ruled out duplicate work/})).toBeDisabled();
+      await parts.fill('20');
+    }
+    if (id === 'C398') {
+      const length = row.getByLabel('Approved cut length in tenths of a metre');
+      const check = row.getByRole('checkbox', {name:/ruled out pending supply/});
+      await length.fill('0');
+      await expect(check).toBeDisabled();
+      await length.fill('99999999');
+      await check.check();
+      await length.fill('40');
+      await expect(check).not.toBeChecked();
+    }
     if (inboxes.includes(id) || id === 'C041') {
       await expect(submit).toBeDisabled();
       await row.getByRole('checkbox', { name: /inbox review only|project drawing revision lookup only/ }).check();
+      if (vacancies.includes(id)) {
+        await expect(submit).toBeDisabled();
+        await row.getByRole('checkbox',{name:/sharing the selected vacancy/}).check();
+      }
+      if (privateReview.includes(id)) {
+        await expect(submit).toBeDisabled();
+        await row.getByRole('checkbox',{name:/I matched this member|a private review for/}).check();
+      }
+      if (handoffs.includes(id)) {
+        await expect(submit).toBeDisabled();
+        await row.getByRole('checkbox',{name:/this private handoff/}).check();
+        if (id === 'C081' || courier.includes(id)) {
+          await expect(submit).toBeDisabled();
+          await row.getByRole('checkbox',{name:/collector’s identity|local handling requirements/}).check();
+        }
+      }
+      if (slots.includes(id)) {
+        await expect(submit).toBeDisabled();
+        await row.getByRole('checkbox',{name:/selected schedule/}).check();
+      }
+      if (production.includes(id)) {
+        if (id === 'C299') await expect(row).toContainText('no restocking order is outstanding');
+        if (id === 'C343') await expect(row).toContainText('One pack matches one pack');
+        await expect(submit).toBeDisabled();
+        await row.getByRole('checkbox', {name:/ruled out duplicate work/}).check();
+      }
+      if (supply.includes(id) || trace.includes(id)) {
+        await expect(submit).toBeDisabled();
+        if (id === 'C149') await expect(row).toContainText('Each pack is one intact carton');
+        if (id === 'C295') await expect(row).toContainText('this asset is still missing');
+        if (id === 'C328') await expect(row).toContainText('replacement request');
+        await row.getByRole('checkbox', {name:/ruled out pending supply|ruled out duplicate release/}).check();
+      }
       if (duties.includes(id) || id === 'C002' || id === 'C303') {
         await expect(submit).toBeDisabled();
         await row.getByRole('checkbox', { name: /damaged serialised unit|courier stop appointment|selected duty and shift times/ }).check();
       }
     } else {
-      await row.getByRole('checkbox', { name: /I matched|I verified/ }).check();
+      await row.getByRole('checkbox', { name: /I matched|I verified|I checked both records|I checked this route/ }).check();
+      if (individual.includes(id)) {
+        await expect(submit).toBeDisabled();
+        const ref = row.getByLabel('Decision reference');
+        await ref.fill('not a code');
+        await expect(row.getByRole('alert').filter({ hasText: /Start with a letter/ })).toBeVisible();
+        await ref.fill('AB/23.7-0');
+        if (id === 'C435') await row.getByLabel('Schema revision').fill('1');
+        if (['C167','C305','C413'].includes(id)) {
+          await row.getByLabel(id === 'C413' ? 'Grant closing date' : 'Start date').fill('2030-10-05');
+          await row.getByLabel(id === 'C413' ? 'Closing time' : 'Start time').fill('17:30');
+          if (id !== 'C413') {
+            await row.getByLabel('End date').fill('2030-10-06');
+            await row.getByLabel('End time').fill('19:59');
+            await expect(row.getByRole('checkbox',{name:/exact calendar times/})).toBeDisabled();
+            if (id === 'C305') await row.getByLabel('End date').fill('2030-10-05');
+            else await row.getByLabel('End time').fill('00:01');
+          }
+        }
+        if (id === 'C186') {
+          await row.getByLabel('Travel minutes').fill('15');
+          await row.getByLabel('Required litres').fill('50');
+          await row.getByLabel('Available until').fill('18:45');
+        }
+        await row.getByRole('checkbox',{name:/exact calendar times|each bill of materials|this version of the validation rule|this private lookup/}).check();
+        if (id === 'C208' || id === 'C186') {
+          await expect(row.getByText(/Choose a future time/)).toBeVisible();
+          await row.getByRole('button', { name: 'End within five minutes' }).click();
+          await expect(submit).toBeDisabled();
+          await row.getByRole('checkbox',{name:/window is still free/}).check();
+        }
+      }
       if (periods.includes(id)) {
         await expect(submit).toBeDisabled();
         await row.getByRole('checkbox', { name: /reporting period/ }).check();
@@ -387,10 +598,20 @@ test('limited lookups and courier handoffs need separate consent and never enter
     await expect(row.getByRole('button', { name: 'Add to reviewed group' })).toHaveCount(0);
     await fits(page);
     await row.getByRole('checkbox', { name: /I confirm both installations belong/ }).check();
+    if (id === 'C435') {
+      await row.getByLabel('Schema revision').fill('2');
+      await expect(allow).toHaveCount(0);
+      await expect(submit).toBeDisabled();
+      await row.getByLabel('Schema revision').fill('1');
+      await row.getByRole('checkbox',{name:/this version of the validation rule/}).check();
+      await submit.click();
+      await expect(allow).toBeDisabled();
+      await row.getByRole('checkbox', { name: /I confirm both installations belong/ }).check();
+    }
     await allow.click();
     await expect(row.getByRole('button', { name: 'Review a new mapping' })).toHaveCount(0);
   }
-  expect(decisions.map(item => item.operation)).toEqual(ids.flatMap(() => ['preview', 'activate']));
+  expect(decisions.map(item => item.operation)).toEqual(ids.flatMap(id => id === 'C435' ? ['preview','preview','activate'] : ['preview', 'activate']));
   expect(log.actions).toEqual([]);
 });
 

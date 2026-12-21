@@ -13,7 +13,7 @@ trait RequestInbox
             'destination_id'=>$p['destination']['app']],$p['reference'],'request.'.$p['recipe']);
     }
 
-    private function requestProjection(array $p,string $op,?string $reason=null): array
+    private function requestProjection(array $p,string $op,?string $reason=null,?string &$receipt=null): array
     {
         $id=$p['recipe'];
         $plan=RequestCatalogue::plan($id);
@@ -40,6 +40,11 @@ trait RequestInbox
             'codes'=>['priority_code'=>['low','normal','high','urgent']],
             'approved_codes'=>['exception_code'=>['missing','damaged_in_transit','short_shipped','wrong_variant_sensor'],
                 'fault_code'=>['damaged']],'unit'=>'panel','hostBindings'=>new RequestBindings()];
+        if (isset(PrivateSupportInbox::PLANS[$id])) $c=PrivateSupportInbox::context($p,$c);
+        if ($plan['reader']==='MembershipInbox') return MembershipInbox::project($this->native,$p,$c,$op,$read);
+        if ($plan['reader']==='VacancyInbox') return (new VacancyInbox($this->native))->project($p,$c,$op,$read);
+        if ($plan['reader']==='HandoffInbox') return (new HandoffInbox($this->native))->project($p,$c,$op,$read);
+        if ($plan['reader']==='SupplyInbox') $c=SupplyInbox::context($p,$c);
         if (HireInbox::supports($id)) $c=HireInbox::context($p,$c);
         if ($id==='X002') return PickupReview::project($this->native,$p,$c,$op);
         if ($key=$plan['local']) {
@@ -76,6 +81,8 @@ trait RequestInbox
         if ($plan['reader']==='RenewalReader') $c=ServiceReminder::context($p,$c);
         RoutePolicy::authorizeRead(RouteCatalogue::entry($id),$op,$c,$fields);
         $c+=['reviewer'=>$p['actor'],'release_actor'=>$p['actor'],'local_review_only'=>true];
+        if ($plan['reader']==='SupplyInbox') return (new SupplyInbox($this->native))->project($p,$c,$read,$receipt);
+        if ($plan['reader']==='SlotInbox') return (new SlotInbox($this->native))->project($p,$c,$read);
         if ($plan['reader']==='DutyReview') return (new DutyReview($this->native))->project($p,$c,$read);
         if ($plan['reader']==='OperationsReview') return (new OperationsReview($this->native))->ownerReview($p,$read,$c,$fields);
         if ($plan['reader']==='MediaReader') return (new MediaReader($this->native))->ownerReview($p,$read,$c,$fields);
@@ -114,6 +121,16 @@ trait RequestInbox
             'propose'=>'propose','acknowledge'=>'accept','decline'=>'reject',default=>$sending?'propose':'review',
         };
         $this->authorise($link,$actor,$grant);
+        if (HandoffInbox::supports($p['recipe'])) {
+            $this->authorise($link,$actor,'private');
+            $this->authorise($link,$actor,'handoff');
+        }
+        if (isset(PrivateSupportInbox::PLANS[$p['recipe']]) || isset(MembershipInbox::PLANS[$p['recipe']])) $this->authorise($link,$actor,'private');
+        if (VacancyInbox::supports($p['recipe'])) {
+            $this->authorise($link,$actor,'private');
+            $this->authorise($link,$actor,'vacancy');
+        }
+        if (isset(SupplyInbox::PLANS[$p['recipe']])) $this->authorise($link,$actor,'ledger');
         if (HireInbox::supports($p['recipe'])) $this->authorise($link,$actor,$p['recipe']==='C002'?'ledger':'handoff');
         if (in_array($grant,['accept','reject'],true)) $this->authorise($link,$actor,'review');
         $id=$this->requestKey($p);

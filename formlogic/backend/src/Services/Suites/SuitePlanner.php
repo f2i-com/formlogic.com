@@ -169,6 +169,6 @@ final class SuitePlanner
 
     public static function accessSnapshot(): string
     {
-        return SuiteStore::digest([MiningContract::flags(),MiningContract::epoch(),SuiteFlags::delivery(),SuiteFlags::reviewInbox(),SuiteFlags::extraLookups(),SuitePackage::DIGEST,SuiteRoutes::releaseDigest()]);
+        return SuiteStore::digest([MiningContract::flags(),MiningContract::epoch(),SuiteFlags::delivery(),SuiteFlags::reviewInbox(),SuiteFlags::extraLookups(),SuiteFlags::privateLookups(),SuitePackage::DIGEST,SuiteRoutes::releaseDigest()]);
     }
 }

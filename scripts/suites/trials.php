@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 use FormLogic\Services\Suites\{SuiteCatalogue,SuitePackage,SuiteRoutes};
-use FormLogic\Services\Workspace\{FactoryLookup,MatchedInbox};
+use FormLogic\Services\Workspace\{FactoryLookup,HandoffInbox,MatchedInbox,MembershipInbox,PrivateSupportInbox,SlotInbox,SupplyInbox,VacancyInbox};
 
 if (PHP_SAPI!=='cli') exit(1);
 require dirname(__DIR__,2).'/formlogic/backend/vendor/autoload.php';
@@ -18,9 +18,9 @@ foreach ($data['routes'] as $key=>$r) {
     $version=static fn(string $side)=>$pins[$data['apps'][$r[$side]]['slug']]['version'];
     $a=$version('source');
     $b=$version('destination');
-    $_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='0';
+    $_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='0';
     $original=SuiteRoutes::capability($key,$a,$b);
-    $_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='1';
+    $_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='1';
     $trial=SuiteRoutes::capability($key,$a,$b);
     $row=['baselineMatch'=>$original['ready'],'trial'=>null];
     if ($trial['partial'] && !$original['ready']) {
@@ -29,6 +29,12 @@ foreach ($data['routes'] as $key=>$r) {
         if (!$available['ready'] || $available['enabled']) throw new RuntimeException("$key invalid trial");
         $row['trial']=['group'=>match(true) {
             FactoryLookup::supplemental($key)=>'lookup',
+            isset(SupplyInbox::PLANS[$key])=>'supply',
+            isset(HandoffInbox::PLANS[$key])=>'handoff',
+            isset(PrivateSupportInbox::PLANS[$key])=>'support',
+            isset(MembershipInbox::PLANS[$key])=>'membership',
+            isset(SlotInbox::PLANS[$key])=>'slot',
+            isset(VacancyInbox::PLANS[$key])=>'vacancy',
             MatchedInbox::supports($key)=>'matched',
             $key==='C041'=>'project',
             default=>'inbox',

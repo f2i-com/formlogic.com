@@ -4,6 +4,7 @@ import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import { api } from '../../lib/api';
 import { softnWorkspacePath } from '../../lib/hostedAppPaths';
 import { human, planError, type PlannedRoute, type SuiteDecision, type SuiteHome } from '../../lib/suites';
+import { emptyDecision, ownerDecision } from '../apps/ownerDecisions';
 import { Wizard } from '../apps/WorkspaceConnections';
 import type { Overview } from '../apps/workspaceModel';
 import { Load, Note, Scope, Title } from './Shared';
@@ -52,7 +53,8 @@ function Review({ home, route, refresh, stage }: {
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const match = route.candidates?.find(item => item.id === candidate);
+  const individual = ownerDecision(route.id, emptyDecision).active;
+  const match = individual ? undefined : route.candidates?.find(item => item.id === candidate);
   const { sourceId, destinationId, recipe, linkId } = route;
   if (route.ready === false || route.state === 'blocked') return null;
   if (route.id === 'X002' && route.requires === 'setupPickup') {
@@ -91,7 +93,7 @@ function Review({ home, route, refresh, stage }: {
     setError(planError(result.status, item?.code || result.code));
   }
   return <>
-    {!!route.candidates?.length && <div className="su-panel su-stack">
+    {!individual && !!route.candidates?.length && <div className="su-panel su-stack">
       <label>Compatible existing mappings
         <select className="su-field" value={candidate} disabled={busy} onChange={e => {
           setCandidate(e.target.value); setConfirmed(false); setOpened(false); setError('');
@@ -120,7 +122,7 @@ function Review({ home, route, refresh, stage }: {
       {overview => overview.enabled ? <Wizard app={sourceId} overview={overview} onDone={refresh} binding={{
         businessId: home.businessId, installationId: home.installationId, revision: home.revision, destinationId, recipe,
         routeId: route.id, requires: route.requires, reviewOnly: inbox && route.reviewOnly,
-        stage: !inbox && !projectOnly && !route.partial && route.mode === 'Lookup' && route.policies.length === 1 && route.policies[0] === 'read-only'
+        stage: !individual && !inbox && !projectOnly && !route.partial && route.mode === 'Lookup' && route.policies.length === 1 && route.policies[0] === 'read-only'
           ? (decision, mapping) => stage({ decision, mapping, purpose: route.purpose }) : undefined,
       }}/> : <Note>Access required. Connections are unavailable here.</Note>}
     </Load>}

@@ -9,7 +9,7 @@ use PDO;
 /** Explicit suite trials. Only pinned, read-only comparisons, never stock or release commands. */
 trait SupplementalLookups
 {
-    public const PACKS=[
+    public const PACKS=DecisionLookups::PACKS+[
         // FL-080 and FL-192 retain the exact site column from RequestCatalogue.
         // Enabling the lookup must not move an existing cup-return membership.
         'FL-178'=>['family'=>'FL-178','slug'=>'fl-178-bowling-league-standings','manifest'=>'fl-178-bowling-league-standings',
@@ -32,7 +32,7 @@ trait SupplementalLookups
             'version'=>'1.0.0','schema'=>2,'hash'=>'a2ed600312c58b22f0ce1c490cc5926caaa352616e119c99261ce6de24bfe935','settings'=>'app_settings','site'=>'organisation_name'],
     ];
 
-    private const EXTRA=[
+    private const EXTRA=DecisionLookups::ROUTES+[
         'C121'=>['FL-080','FL-192','stations','pitches','Active cup return kiosk','Pitch at the same event and zone','location_ref',
             'Compare a return kiosk with a local pitch at the same event. No opening hours or money exchanged.'],
         'C138'=>['FL-096','FL-094','releases','runs','Current label release and variant','Planned production run','run_ref',
@@ -52,8 +52,8 @@ trait SupplementalLookups
         'C363'=>['FL-101','FL-098','batches','balances','Saleable nursery batch','Warehouse item in individual plants','balance_ref',
             'Check saleable plants after recorded counts and dispatches. No allocation or transfer.'],
     ];
-    private const LEDGER=['C138','C142','C345','C358','C363'];
-    private const ZONED=['C121','C138','C180','C229','C315','C345','C358'];
+    private const LEDGER=['C134','C138','C142','C345','C358','C363'];
+    private const ZONED=['C134','C167','C305','C413','C121','C138','C180','C229','C315','C345','C358'];
 
     public static function available(): bool
     {
@@ -63,17 +63,25 @@ trait SupplementalLookups
     public static function supplementalRecipes(): array
     {
         static $recipes;
-        return $recipes??=self::buildRecipes(self::EXTRA);
+        if ($recipes===null) {
+            $recipes=self::buildRecipes(self::EXTRA);
+            $recipes['C305']['source']='party';
+            $recipes['C305']['destination']='hall';
+            $recipes['C435']['source']='testing';
+            $recipes['C435']['destination']='imports';
+        }
+        return $recipes+PrivateLookup::recipes();
     }
 
     public static function supplemental(string $id): bool
     {
-        return isset(self::EXTRA[$id]);
+        return isset(self::EXTRA[$id]) || (PrivateLookup::available() && isset(PrivateLookup::ROUTES[$id]));
     }
 
     public static function consent(string $id,array $in): array
     {
         PolicyFailure::check(self::available() && self::supplemental($id),'unknown_contract',422);
+        if (isset(PrivateLookup::ROUTES[$id])) return PrivateLookup::consent($id,$in);
         $consent=[];
         if (in_array($id,self::LEDGER,true)) {
             PolicyFailure::check(($in['checkPeriodConfirmed']??null)===true,'period_confirmation_required',422);
@@ -83,12 +91,15 @@ trait SupplementalLookups
             PolicyFailure::check(in_array($in['zone']??null,\DateTimeZone::listIdentifiers(),true),'invalid_zone',422);
             $consent['zone']=$in['zone'];
         }
+        if (isset(DecisionLookups::ROUTES[$id])) $consent+=DecisionLookups::consent($id,$in);
         return $consent;
     }
 
     private static function query(string $id,bool $source): string
     {
         PolicyFailure::check(self::available() && self::supplemental($id),'unknown_contract',422);
+        if (isset(PrivateLookup::ROUTES[$id])) return PrivateLookup::query($id,$source);
+        if (isset(DecisionLookups::ROUTES[$id])) return DecisionLookups::query($id,$source);
         if (!$source && in_array($id,['C345','C358','C363'],true)) {
             return "SELECT b.id,b.version,k.id sku,k.version skuVersion,k.uom unit,k.sku_code||' / '||n.bin_code||' / '||k.uom code
                 FROM balances b JOIN bins n ON n.id=b.bin_id JOIN skus k ON k.id=b.sku_id
@@ -191,13 +202,15 @@ trait SupplementalLookups
         $to=$p['map']['destination'];
         $c['zone']=$consent['zone']??'UTC';
         $c['as_of']=(new \DateTimeImmutable('now',new \DateTimeZone($c['zone'])))->format('Y-m-d');
+        if (isset(PrivateLookup::ROUTES[$id])) return PrivateLookup::read($native,$p,$c);
+        if ($id==='C435') return ValidationApproval::read($native,$p,$c,$consent);
         if ($id==='C229') return self::fixture($native,$p,$c);
         if ($id==='C121') {
             PolicyFailure::check($from['festivalKey']===$to['festivalKey'],'missing_mapping',409);
             $c['local']['location_ref']=['value'=>$to['id'],'authority'=>$c['destination_install'],'revision'=>$to['version']];
             $c['local_revisions']['location_ref']=$to['version'];
         }
-        if ($id==='C138') PolicyFailure::check($from['sku']===$to['sku'],'missing_mapping',409);
+        if (in_array($id,['C134','C138'],true)) PolicyFailure::check($from['sku']===$to['sku'],'missing_mapping',409);
         if (isset($consent['checkPeriodConfirmed'])) {
             // Each pair is selected explicitly. The host serialises competing authority
             // for the same target and verifies the approved mapping before each lookup.
@@ -206,12 +219,16 @@ trait SupplementalLookups
             $c['duplicates_checked']=$c['mapping_verified'];
             $c['period_open']=$consent['checkPeriodConfirmed'];
             $c['unit']=match ($id) {
-                'C345'=>'g','C358'=>$from['unit'],'C363'=>'each',default=>'reference',
+                'C345'=>'g','C134','C358'=>$from['unit'],'C363'=>'each',default=>'reference',
             };
             $c['unit_resolved']=in_array($id,['C138','C142'],true) || ($c['unit']!=='' && $c['unit']===$to['unit']);
             PolicyFailure::check($c['unit_resolved'],'unit_mismatch',409);
         }
         $fields=$p['selection']['fields'];
+        if ($id==='C134') {
+            $c['effective_on_release']=$consent['effectiveOnRelease'];
+            return (new FactoryReader($native))->read($id,'lookup',$c,$fields);
+        }
         if (in_array($id,['C138','C142'],true)) {
             $c['suite_comparison']=true;
             return (new FactoryReader($native))->read($id,'lookup',$c,$fields);
@@ -226,6 +243,13 @@ trait SupplementalLookups
         if ($id==='C358') {
             $c['local']['product_ref']=['value'=>$to['sku'],'authority'=>$c['destination_install'],'revision'=>$to['skuVersion']];
             $c['local_revisions']['product_ref']=$to['skuVersion'];
+        }
+        if (isset($consent['approveCalendar'])) {
+            $c['approved_calendar']=DecisionLookups::calendar($binding,$consent,$p);
+            if ($id==='C305') {
+                $c['local']['space_ref']=['value'=>$to['space'],'authority'=>$c['destination_install'],'revision'=>$to['spaceVersion']];
+                $c['local_revisions']['space_ref']=$to['spaceVersion'];
+            }
         }
         $c['binding']=$binding;
         $c['requesting_install']=$c['destination_install'];

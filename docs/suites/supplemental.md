@@ -6,44 +6,52 @@ These comparisons are separate from the released connection inventory. A success
 
 Enable `SUITES_EXTRA_LOOKUPS=1`, `SUITES_DELIVERY=1` and workspace read access only in a local test host. Use the suite installer with the selected module and compatible app pair. Finish setup in both apps and use the same business and site. In the suite, select a single connection, pick both records, confirm the mapping and site, review the fields, set an expiry and explicitly approve the fresh preview. The receiving app can then inspect the reference. The source shows a destination-only notice.
 
-Turning off the extra lookup flag or delivery stops suite reads. Direct workspace approval and bulk approval cannot activate these trials. Each requires an exact installation pair, current owner permissions, approval revision and unexpired mapping. A change in the linked records can invalidate the reference and require another preview. Clocks use the owner's time zone where relevant. For routes marked with † the owner confirms the reporting period is open for comparison. FormLogic cannot verify the opening of an external accounting period. These grants provide no command, event or stock posting.
+Turning off the extra lookup flag or delivery stops suite reads. Direct workspace approval and bulk approval cannot activate these trials. Each requires an exact installation pair, current owner permissions, approval revision and unexpired mapping. A change in the linked records can invalidate the reference and require another preview. Clocks use the owner's time zone where relevant. For routes marked with `(period)` the owner confirms the reporting period is open for comparison. FormLogic cannot verify the opening of an external accounting period. These grants provide no command, event or stock posting.
 
 | Suite selection | Trial | Scope of the comparison |
 |---|---|---|
-| S10 | C138 † | The approved label, revision, product and effective date for a scheduled label release and a run with the same product variant code. The test uses a single configured approval stage in FL-096 1.0.1. |
-| S10 | C142 † | The gauge reference and active hold status for a selected operation. FL-100 records a calendar date, so the trial omits `effective_at`. No gauge clearance. |
-| S10 | C358 † | Remaining quantity of one directly received lot, to three decimals in the same unit. The SKU belongs to the destination and stays local. |
+| S10 | C138 (period) | The approved label, revision, product and effective date for a scheduled label release and a run with the same product variant code. The test uses a single configured approval stage in FL-096 1.0.1. |
+| S10 | C142 (period) | The gauge reference and active hold status for a selected operation. FL-100 records a calendar date, so the trial omits `effective_at`. No gauge clearance. |
+| S10 | C358 (period) | Remaining quantity of one directly received lot, to three decimals in the same unit. The SKU belongs to the destination and stays local. |
 | S08-M08 | C121 | An active return kiosk at the same festival, venue and zone as a local pitch during the event window. Location stays local. The source has no opening clock, so this omits `open_at`. |
 | S18-M02 | C229 | A scheduled, undisputed bowling fixture for the same date, start time, home or away side and team code. Only scoped team and fixture references and the start time cross the boundary. The venue belongs to the local fixture. |
-| S08-M01 | C345 † | Remaining packed grams for the chosen roast and bag line. The test uses 24 bags of 250 g and rejects packing beyond the recorded roast yield. |
-| S11-M01 | C363 † | Saleable nursery stock in individual plants. The test advances 88 plants after recording 12 losses from a batch of 100. |
+| S08-M01 | C345 (period) | Remaining packed grams for the chosen roast and bag line. The test uses 24 bags of 250 g and rejects packing beyond the recorded roast yield. |
+| S11-M01 | C363 (period) | Saleable nursery stock in individual plants. The test advances 88 plants after recording 12 losses from a batch of 100. |
 | S13-M05 | C180 | Original planting count and date against a scheduled maturity forecast with matching species and variety codes. Replacement plantings are excluded. |
 | S03-M01 | C315 | Current drawing revision issued for tender and a separately approved, unexpired attachment with a matching checksum. Files, checksum and contacts remain private. |
 
 ## Verification
 
-Run from the repository root using a reviewed local catalogue. Each command creates a disposable database. No customer details are necessary.
+The combined installed trial run passed 14 tests with 541 assertions. Run from the repository root using a reviewed local catalogue. Each command creates a disposable database. No customer details are necessary.
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'
-python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteLookupTest.php -- --fail-on-skipped
+python -B scripts/test-workspace.py --projects .git/workspace/live7/catalogue tests/Integration/SuiteLookupTest.php tests/Integration/SuiteDecisionLookupTest.php -- --fail-on-skipped --fail-on-warning
 ```
 
 [SuiteLookupTest](../../formlogic/backend/tests/Integration/SuiteLookupTest.php) exercises suite planning, explicit exclusions, queued installation, home bindings, setup through the installed apps, source and destination choices, consent failures, preview, approval, destination read, absence of events, disabled trial access and stale or invalid records. Adverse states after the read are injected into disposable databases to check defensive behaviour. The standard runtime test for C229 starts with an existing away team inserted into the disposable database. The home team, both fixtures and all decisions are created through the apps or host services.
 
-## Outstanding decisions
+## Owner decisions
 
-The following five remain blocked. Their released versions matched the installed pairs in the ledger. The audit compared the packaged SQLite schema and migrations with [FactoryReader](../../formlogic/backend/src/Services/Workspace/FactoryReader.php), [ScopedLookupReader](../../formlogic/backend/src/Services/Workspace/ScopedLookupReader.php) and the original route reports. Changing a version check would leave each dependency unresolved.
+Five additional trials use [DecisionLookups](../../formlogic/backend/src/Services/Workspace/DecisionLookups.php). Supply a local decision reference as a short code without personal information. The owner must inspect and approve the actual record pair, decision, time zone where applicable, selected fields and expiry. Changing the decision reference invalidates the preview. The approval is a business owner's attestation. FormLogic does not consult an external policy register or calendar.
 
-| Route | Source → destination | Missing authority or data |
+| Selection | Trial | Evidence and limits |
 |---|---|---|
-| C134 | FL-092 1.0.0 → FL-091 1.0.0 | Material revisions have `released_at`. The company must explicitly establish whether a bill of materials becomes effective on release. The reader requires `effective_on_release` and rejects ambiguous latest revisions. |
-| C167 | FL-116 1.0.0 → FL-117 1.0.0 | Roadwork orders supply a planned date and estimated hours. Without an approved start and end, the receiving downtime event cannot establish how much of the work overlaps. |
-| C305 | FL-002 1.0.0 → FL-188 1.1.0 | The schema-3 hall pack already matches the reviewed reader. A reservation's delivery date, a van dispatch timestamp and a booked hall session do not establish the delivery window. |
-| C413 | FL-184 1.0.0 → FL-185 1.0.0 | Grant rounds have `close_date` only. A meeting date cannot establish a closing time. |
-| C435 | FL-216 1.0.0 → FL-217 2.0.0 | The scenario has an editable criteria reference, the release decision concerns a build and the destination sign-off concerns an import. Add a versioned approval linking the exact scenario, schema and revision. A future reader also needs an explicit FL-217 2.0.0 schema-2 version check because the generic check expects 1.0.0. |
+| S10 | C134 (period) | FL-092 and FL-091 1.0.0. The company must explicitly make a bill of materials effective on its release date. Require one unambiguous latest released revision and a planned order with matching product code and unit. The current apps share only kg as an exact unit. |
+| S12-M06 | C167 | FL-116 and FL-117 1.0.0. Enter the roadwork date and approved start and end times within one local day. The work order code must match. Only the overlap with the standby event is shown. No reasons, costs or claim decisions cross the boundary. Separate mining candidate versions require their own review. |
+| S01-M01 | C305 | FL-002 1.0.0 and FL-188 1.1.0. The reservation must be confirmed or packed for delivery on the event date. Enter the approved interval wholly inside an existing, unclosed hall session. The space reference stays local. |
+| S19-M02 | C413 | FL-184 and FL-185 1.0.0. Enter the round's exact closing date and local time. The round must be open and the selected agenda item scheduled in a draft meeting by the closing date. No applicant data or scores are shared. |
+| S22-M02 | C435 | FL-216 1.0.0 and FL-217 2.0.0. Select one passed scenario on an approved build and one mapped validation column on a signed-off import. Type the displayed column version and explicitly approve that validation rule for this scenario. |
 
-For C167, C305 and C413, retain the recorded calendar decision, owner approval and expiry against the exact route, business, site, both installations, chosen records and their versions, mapping revision, time zone and relevant dates. Keep rejecting ambiguous times and stale decisions.
+The host binds the calendar decision to both installations, the business, site, records and versions, mapping revision and expiry. It rejects ambiguous local clock times, impossible dates and stale decisions. [SuiteDecisionLookupTest](../../formlogic/backend/tests/Integration/SuiteDecisionLookupTest.php) exercises these workflows through installed app endpoints and checks changed evidence, invalid windows, withheld approvals and stale records.
+
+### Schema approval for C435
+
+[ValidationApproval](../../formlogic/backend/src/Services/Workspace/ValidationApproval.php) uses the existing reviewed testing and import package identities. The build decision and import sign-off are prerequisites. Neither one grants approval of a validation schema. The owner's explicit approval of the selected column is recorded in the revision of the host workspace link, with the evidence reference, version, selected records and a digest of the rule, transform and acceptance evidence. The lookup only returns three scoped references. It cannot approve other columns, validate rows, send files or write to the source apps.
+
+An archived or ignored mapping, missing validation rule, superseded build decision, unresolved exceptions, changed import or changed rule blocks the comparison. The installed test changes the rule without changing the version and verifies refusal. This scope covers a single validation column. A complete file schema remains outside this trial.
+
+## Other scopes
 
 Private lookups remain subject to the separate consent, purpose, alias and role requirements recorded for each connection in the ledger.
 

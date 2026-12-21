@@ -1,0 +1,8 @@
+{
+  "verified": [
+    "S16-M05 guest APIs created and cancelled a spa appointment",
+    "C208 owner confirmed service, private lookup and window for under five minutes",
+    "Live receiving view showed start and duration against the local service code. No commands or voucher details"
+  ],
+  "errors": []
+}

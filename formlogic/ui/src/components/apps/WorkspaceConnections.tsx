@@ -7,6 +7,8 @@ import { RoadRequestReview } from './RoadRequestReview';
 import { AvSessionReview } from './AvSessionReview';
 import { HallSessionReview } from './HallSessionReview';
 import { TicketDecision } from './TicketDecision';
+import { decisionMatches, emptyDecision, ownerDecision } from './ownerDecisions';
+import { OwnerDecisionFields } from './OwnerDecisionFields';
 import { ServiceDue } from './ServiceDue';
 import { RebuildApproval } from './RebuildApproval';
 import { ArrowRight, Check, ChevronRight, Database, Link2, ShieldCheck } from 'lucide-react';
@@ -55,6 +57,31 @@ const lookupLabels:Record<string,[string,string]>={
   C151:['Irrigation meter','Utility water meter'], C174:['Salvage tag','Furniture product'], C210:['Loaned sample','Garment'],
 };
 const feedback: Record<string,string> = {
+  slot_required:'Enter the approved date, site time and decision reference.',
+  invalid_quantity:'Check the quantity against the selected item and unit.',
+  unapproved_demand:'Confirm the required quantity and check whether any parts have already been issued.',
+  unit_mismatch:'Choose a receiving record with the same unit.',
+  existing_trace_reference:'Check the existing trace record before requesting another review.',
+  missing_duration:'Select a service with a recorded duration.',
+  outside_schedule:'Check that the requested time is within the approved schedule.',
+  slot_conflict:'The selected time overlaps an existing commitment. Check the calendar in both apps.',
+  capacity_unavailable:'Check the number of available places against the source record.',
+  stale_release:'The approval has changed or expired. Verify availability and review again.',
+  mapping_changed:'A selected record changed. Refresh the review and match the two records again.',
+  missing_mapping:'Select a current matching record in each app.',
+  invalid_zone:'Use a valid site time zone such as Australia/Sydney or UTC.',
+  evidence_required:'Enter the local decision reference. Use a code without names or spaces.',
+  private_confirmation_required:'Review the limited information to be shared before confirming.',
+  window_confirmation_required:'Confirm the vacancy and choose an end time within five minutes.',
+  route_window_required:'Check travel time, required litres and when this route must finish.',
+  approved_cut_required:'Enter a cut length greater than available fabric. The shortage must be a whole number of metres.',
+  schema_revision_mismatch:'The rule revision has changed. Check the version in the receiving code.',
+  evidence_reference_required:'Enter the local decision reference. Use a code without names or spaces.',
+  schema_approval_required:'Check the validation rule and approve the selected revision.',
+  schema_revision_required:'Enter the current revision number from the receiving code.',
+  effective_date_unresolved:'Check when this revision takes effect under the business policy.',
+  calendar_required:'Enter the approved local dates and times and confirm them for this pair.',
+  invalid_calendar:'Check the local time zone, dates and times against both records.',
   service_match_required: 'Check that the service record belongs to this local agreement.',
   service_term_required: 'The service and due date must both fall inside the current agreement term.',
   agreement_unavailable: 'Check the current agreement and any existing notices on this due date.',
@@ -252,6 +279,7 @@ function expiredGrant(timestamp:number) {
 }
 
 const lookupMatch: Record<string, string> = {
+  ...decisionMatches,
   C121: 'I matched an active cup return kiosk to a pitch at the same event and zone. No opening hours or money are exchanged.',
   C229: 'I matched one scheduled bowling fixture to the local home or away fixture at the same time. Venue details stay local.',
   C138: 'I matched the label, product and variant to this planned run.',
@@ -298,6 +326,7 @@ export function Wizard({app,overview,onDone,binding}: {
   const [required,setRequired]=useState(false);
   const [includeOptional,setOptional]=useState(false);
   const [expiry,setExpiry]=useState('');
+  const [expiryEnteredAt,setExpiryEnteredAt]=useState(0);
   const [confirmedSite,setConfirmedSite]=useState(false);
   const [zone,setZone]=useState('');
   const [scheduledFor,setScheduledFor]=useState('');
@@ -314,8 +343,10 @@ export function Wizard({app,overview,onDone,binding}: {
   const inbox=binding?.reviewOnly===true;
   const projectOnly=binding?.requires==='projectOnly';
   const limited=inbox || projectOnly;
-  const lookupPeriod=['C138','C142','C358','C345','C363'].includes(recipe);
-  const needsZone=['C002','C303','C121','C229','C138','C315','C345','C358','C180'].includes(recipe);
+  const [approval,setApproval]=useState(emptyDecision);
+  const decision=ownerDecision(recipe,approval);
+  const lookupPeriod=['C134','C386','C138','C142','C358','C345','C363'].includes(recipe);
+  const needsZone=decision.needsZone || ['C002','C303','C121','C229','C138','C315','C345','C358','C180'].includes(recipe);
   const [roadRequest,setRoadRequest]=useState(false);
   const [ticketSubjectConfirmed,setTicketSubjectConfirmed]=useState(false);
   const [hardwareConfirmed,setHardwareConfirmed]=useState(false);
@@ -325,7 +356,7 @@ export function Wizard({app,overview,onDone,binding}: {
   const reminder=recipe==='C312'||recipe==='C385';
   const [avSessions,setAvSessions]=useState(false);
   const [hallSessions,setHallSessions]=useState(false);
-  const clearSubject=()=>{setCheckPeriodConfirmed(false);setConfirmedHandoff(false);setConfirmedDuty(false);setLimitedConsent(false);setFactoryMatch(false);setConfirmedService(false);setMaterialMatch(false);setPriority('');setScheduledFor('');setAvSessions(false);setHallSessions(false);setConfirmedGate(false);setTicketSubjectConfirmed(false);setHardwareConfirmed(false);};
+  const clearSubject=()=>{setApproval(emptyDecision);setCheckPeriodConfirmed(false);setConfirmedHandoff(false);setConfirmedDuty(false);setLimitedConsent(false);setFactoryMatch(false);setConfirmedService(false);setMaterialMatch(false);setPriority('');setScheduledFor('');setAvSessions(false);setHallSessions(false);setConfirmedGate(false);setTicketSubjectConfirmed(false);setHardwareConfirmed(false);};
   const [assessment,setAssessment]=useState(false);
   const [completionEvidence,setCompletionEvidence]=useState(false);
   const clearScope=()=>{clearSubject();setAssessment(false);setCompletionEvidence(false);setRoadRequest(false);setRequired(false);setOptional(false);setExpiry('');setConfirmedSite(false);setZone('');setCheckPeriodConfirmed(false);};
@@ -340,11 +371,12 @@ export function Wizard({app,overview,onDone,binding}: {
   const selection={fields:required?def.fields.filter(f=>includeOptional||!optional.includes(f)):[],targetFields:required?def.targetFields.filter(f=>includeOptional||!optional.includes(f)):[]};
   const expiresAt=expiry?Math.floor(new Date(expiry).getTime()/1000):null;
   const stock=recipe==='stockpile';
-  const dependsOnReference=duty || ['C002','C005','C303'].includes(recipe);
+  const dependsOnReference=duty || decision.request || ['C002','C005','C303'].includes(recipe);
   const expiryRequired=!!binding || !!(recipe==='C062'||recipe==='C362'||recipe==='C209'||def?.desk||def?.ticket||def?.factoryLookup||def?.hireReview);
   const declinedAction=binding ? 'Required for this suite operation.' : 'Leave unchecked for review only.';
   const reset=()=>{setPreview(undefined);setError('');setConsent(false);};
   const data={business,recipe,destination,reference,target,holding,delegate,role,selection,expiresAt,
+    ...decision.data,
     ...(inbox && limitedConsent ? {reviewOnly:true}:{}),
     ...(projectOnly && limitedConsent ? {projectOnly:true}:{}),
     ...(binding && stock && stockPair ? {stockPair}:{}),
@@ -383,7 +415,13 @@ export function Wizard({app,overview,onDone,binding}: {
     if (![...overview.businesses,...extra].some(i=>i.id===item.id)) setExtra([...extra,item]);
     clearScope();setDestination('');setTarget('');setHolding('');setBusiness(item.id);setCompany('');reset();
   }
-  const needsConfirmation=(limited && !limitedConsent) || ((lookupPeriod || recipe==='C002') && !checkPeriodConfirmed)
+  const accessLimit=decision.expiryLimit;
+  const limitLabel=accessLimit===86400 ? '24 hours' : 'five minutes';
+  const invalidWindow=accessLimit!==null && !!expiresAt &&
+    (expiresAt*1000<=expiryEnteredAt || expiresAt*1000>expiryEnteredAt+accessLimit*1000);
+  const needsConfirmation=decision.blocked || invalidWindow ||
+    (decision.active && (!reference || !target || !expiresAt || (decision.lookup && !factoryMatch) ||
+      (decision.needsZone && !zone.trim()))) || (limited && !limitedConsent) || ((lookupPeriod || recipe==='C002') && !checkPeriodConfirmed)
     || (recipe==='C303' && !confirmedHandoff) || (duty && !confirmedDuty);
   async function submit() {
     if (busy || !required || (preview && !consent) || needsConfirmation || !form.current?.reportValidity()) return;
@@ -440,7 +478,13 @@ export function Wizard({app,overview,onDone,binding}: {
         </label>}
         <Picker key={recipe+business+destination+'-source'} business={business} recipe={recipe} app={app} instance={app} name={def.sourceLabel??lookupLabels[recipe]?.[0]??(recipe==='C157'?'Completed rebuild':def.lookup?(def.source==='register'?'Register asset':recipe==='C160'?'Road section':'Plant record'):stock?'Product':'Outstanding shift action')} value={reference}
           onChange={id=>{setReference(id);clearSubject();if(dependsOnReference)setTarget('');}}/>
-        {dependsOnReference && !reference ? <p className={muted}>{duty
+        {dependsOnReference && !reference ? <p className={muted}>{decision.support
+          ? 'Choose a source record to check suitable receiving records.' : decision.membership
+          ? 'Choose an active member to check matching records.' : decision.handoff
+          ? 'Choose a source record to check available handoffs.' : decision.vacancy
+          ? 'Choose an available slot to check matching services.' : decision.slot
+          ? 'Choose the source record to check compatible schedules.' : decision.request
+          ? 'Choose a source record to check compatible items.' : duty
           ? 'Choose an event to check matching duties and shift times.' : recipe==='C002'
           ? 'Choose a damaged return to check its matching machine.' : recipe==='C005'
           ? 'Choose a ready load to check its matching consignment.'
@@ -500,12 +544,20 @@ export function Wizard({app,overview,onDone,binding}: {
           {required && optional.length>0 && <label className="flex items-center gap-2"><input type="checkbox" checked={includeOptional} onChange={e=>setOptional(e.target.checked)}/>Also include {optional.join(', ')}</label>}
           <p role="status" className={muted}>{new Set([...selection.fields,...selection.targetFields]).size} fields selected</p>
         </div>
-        {(recipe==='C089' || recipe==='C062' || def.desk || def.calendar || def.hireReview || needsZone) && <label>Site time zone<input className={control} value={zone} required placeholder="Australia/Sydney" maxLength={100} onChange={e=>setZone(e.target.value)}/></label>}
+        {(recipe==='C089' || recipe==='C062' || def.desk || def.calendar || def.hireReview || needsZone) && <label>Site time zone<input className={control} value={zone} required placeholder="Australia/Sydney" maxLength={100} onChange={e=>{
+          setZone(e.target.value);
+          if (decision.active) setApproval({...approval,confirmed:false,confirmedWindow:false,confirmedPrivate:false,confirmedHandling:false,collectorVerified:false});
+        }}/></label>}
         {def.factoryLookup && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" required disabled={!reference||!target} checked={factoryMatch} onChange={e=>setFactoryMatch(e.target.checked)}/>
           {lookupMatch[recipe] ?? (recipe==='C136'?'I verified this specific shipment line and unit against the local delivery.':
             'I verified the production specification and revision independently against this local component.')}
         </label>}
+        {decision.active && <OwnerDecisionFields id={recipe} value={approval}
+          disabled={!reference || !target} control={control} muted={muted} onChange={next=>{
+            setApproval(next);
+            if (decision.request && !next.confirmed) setLimitedConsent(false);
+          }}/>}
         {needsMatch && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" required disabled={!reference||!target} checked={materialMatch} onChange={e=>setMaterialMatch(e.target.checked)}/>
           {recipe==='C099'?'I verified the itinerary quantity is the number of passengers on this sailing.':
@@ -545,7 +597,18 @@ export function Wizard({app,overview,onDone,binding}: {
           <input type="checkbox" required checked={checkPeriodConfirmed} onChange={e=>setCheckPeriodConfirmed(e.target.checked)}/>
           I verified the active check period and the single matching asset. Access will end within that period.
         </label>}
-        <label>{expiryRequired?'Access ends (required, local time)':'Access ends (optional, local time)'}<input className={control} required={expiryRequired} type="datetime-local" value={expiry} onChange={e=>setExpiry(e.target.value)}/></label>
+        <label>{expiryRequired?'Access ends (required, local time)':'Access ends (optional, local time)'}<input className={control} required={expiryRequired} type="datetime-local" value={expiry} onChange={e=>{setExpiryEnteredAt(Date.now());setExpiry(e.target.value);}}/></label>
+        {accessLimit!==null && <div className="space-y-2">
+          <p className={muted}>Access must end within {limitLabel}. The time above uses this device’s clock.</p>
+          <button type="button" className={action} onClick={()=>{
+            const now=Date.now();
+            setExpiryEnteredAt(now);
+            const end=new Date(now+accessLimit*1000);
+            setExpiry(new Date(end.getTime()-end.getTimezoneOffset()*60000).toISOString().slice(0,16));
+            reset();
+          }}>End within {limitLabel}</button>
+          {invalidWindow && <p role="alert">Choose a future time within the next {limitLabel}.</p>}
+        </div>}
         {limited && <label className="flex items-start gap-2 sm:col-span-2">
           <input type="checkbox" required disabled={!reference || !target || !required} checked={limitedConsent}
             onChange={e=>setLimitedConsent(e.target.checked)}/>
@@ -594,7 +657,7 @@ export function Wizard({app,overview,onDone,binding}: {
       <label className="flex items-start gap-2"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-1"/>I confirm both installations belong to this business and approve this read-only link{delegate?' with the specified member':''}. Commands require separate approval.</label>
     </div>}
     {error && <p role="alert" className="text-rose-700 dark:text-rose-300">{error}</p>}
-    {preview && !limited && binding?.stage && <button type="button" className={action+' mr-2'}
+    {preview && !limited && !decision.active && binding?.stage && <button type="button" className={action+' mr-2'}
       disabled={busy || !consent} onClick={()=>{
         if (!form.current?.reportValidity() || !expiresAt || expiredGrant(expiresAt)) {
           reset(); setError(message('grant_expired')); return;

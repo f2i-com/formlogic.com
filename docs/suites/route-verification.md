@@ -12,7 +12,12 @@ Checked on 21 December 2026 with isolated databases, private build directories a
 | 45 | Existing approved subsets, including 30 lookups, 14 native operations and one reviewed return | Eligible for explicit review only with compatible versions and current permissions |
 | 55 | Previously gated host paths | Optional owner decisions on 54 inbox routes and a project-only C041 lookup |
 | 18 | New matched pairs using released app versions | Nine owner reviews and [nine read-only projections](supplemental.md) |
-| 332 | C designs without a registered host workflow | Blocked pending a qualified adapter and the required domain evidence |
+| 34 | Supply, trace and production requests | [Matching and duplicate checks](supply.md) with separate acknowledgement and decline |
+| 24 | Visitor, collection and courier requests | [Handoff reviews](handoffs.md) with local authority checks |
+| 13 | Released capacity on an eligible calendar | [Short-lived waitlist review](vacancies.md) |
+| 22 | Seven schedule, five membership and ten support requests | [Approved evidence and local choices](private-and-scheduled.md) |
+| 11 | Five [decision-based comparisons](supplemental.md) and six [private lookups](private-and-scheduled.md) | Destination-only facts with explicit expiry |
+| 228 | C designs without a registered host workflow | [Remaining evidence by ID](remaining.md) |
 | 31 | Original X source and receiver schema checks plus synthetic typed policy and journal tests | No released X recipe |
 | 2 | X001 in an isolated CLI workflow and X002 in a separate kitchen build | [Private trials](candidates.md) with individual owner review |
 
@@ -20,7 +25,7 @@ See [the opt-in verification report](inbox.md) for the exact scopes, version che
 
 ## Operational boundaries
 
-- Existing manual links can be attached after an explicit review. Pausing or detaching a suite preserves them. For links owned by a suite the last active consumer controls when to stop delivery. An old installation cannot stop a later link revision.
+- Eligible manual links can be attached after an explicit review. New matched requests and supplemental lookups require a fresh suite approval and refuse attachment. Pausing or detaching a suite preserves them. For links owned by a suite the last active consumer controls when to stop delivery. An old installation cannot stop a later link revision.
 - Review accepts at most 25 distinct, identically scoped read-only choices per batch. Command grants, stock movement and reversals, restricted links, attachments and recording a kitchen site require individual decisions. Each approved link has its own scope and digest.
 - Partner lookups and commands reuse the workspace adapters and audit records. The delivery guard verifies the reviewed release, active suite, both exact installations, current link and adapter versions before each access, including retries. The `SUITES_DELIVERY` switch stops suite-owned grants independently of manual workspace links. Setup never approves a command. Operators still enable eligible commands and approve individual actions where required.
 - The mining core uses C153 through C160 and C371. The test exercises asset mappings, downtime union, road inspection, handover continuity, exact component selection, rebuild delivery and duplicate recovery, then an independent completion review. A return never closes the original action. The paired quarry C161 and C162 routes keep their existing scoped stock authority and review. A stock movement requires the paired consent. The private rebuild version also supports C154 and C371 against the tested tables.
@@ -88,7 +93,7 @@ python -B scripts/connections/ledger.test.py
 python -B scripts/connections/probe-schemas.test.py
 ```
 
-All 472 selected installed tests passed with 17,449 assertions. The five reference shards covered 455 tests in 33 suites. The separate pilot covered nine tests, rebuild and road two each, and hire four. The ledger and schema-probe checks passed 11 and four tests respectively. The reference set ran with local trials disabled. The [combined verification](inbox.md) checks the additional suite scopes separately. This includes rechecking cup-return membership when the festival kiosk lookup is on.
+The initial 472 selected installed tests passed with 17,449 assertions. The five reference shards covered 455 tests in 33 suites. The separate pilot covered nine tests, rebuild and road two each, and hire four. The ledger and schema-probe checks passed 11 and four tests respectively. The reference set ran with local trials disabled. The follow-up regression selected the 25 test suites referenced by the 101 affected evidence records. All 327 installed tests passed with 12,496 assertions. Only tested file hashes changed in the numbered ledger. The [combined verification](inbox.md) checks the additional suite scopes separately. This includes rechecking cup-return membership when the festival kiosk lookup is on.
 
 ```powershell
 $env:FORMLOGIC_SPECIALIST_PROJECTS = '1'

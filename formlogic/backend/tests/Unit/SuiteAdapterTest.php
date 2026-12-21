@@ -18,7 +18,7 @@ final class SuiteAdapterTest extends TestCase
         $this->before=$_ENV;
         foreach (['SUITES_DELIVERY','WORKSPACE_READ','WORKSPACE_WRITE','WORKSPACE_EVENTS'] as $name) $_ENV[$name]='1';
         $_ENV['WORKSPACE_CONNECTION_EPOCH']='isolated-unit-test-epoch';
-        $_ENV['SUITES_X002_TRIAL']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='0';
+        $_ENV['SUITES_X002_TRIAL']=$_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='0';
     }
 
     protected function tearDown(): void
@@ -99,7 +99,7 @@ final class SuiteAdapterTest extends TestCase
             if ($pack=RequestCatalogue::pack($id)) $existing[$id]=$pack;
         }
         self::assertSame('event_name',$existing['FL-080']['site']);
-        $_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='1';
+        $_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='1';
         foreach ($existing as $id=>$pack) self::assertSame($pack,RequestCatalogue::pack($id),$id);
         self::assertSame('event_name',RequestCatalogue::pack('FL-080')['site']);
         self::assertSame('plant_name',RequestCatalogue::pack('FL-097')['site']);
@@ -113,7 +113,8 @@ final class SuiteAdapterTest extends TestCase
         $inventory=static fn()=>SuiteReport::inventory($versions,true);
         $off=$inventory();
         self::assertSame(33,SuiteReport::totals($off)['available']);
-        foreach (['SUITES_REVIEW_INBOX'=>63,'SUITES_EXTRA_LOOKUPS'=>10] as $flag=>$count) {
+        $independent=[];
+        foreach (['SUITES_REVIEW_INBOX'=>104,'SUITES_EXTRA_LOOKUPS'=>15,'SUITES_PRIVATE_LOOKUPS'=>0] as $flag=>$count) {
             $_ENV[$flag]='1';
             $rows=$inventory();
             $totals=SuiteReport::totals($rows);
@@ -123,6 +124,7 @@ final class SuiteAdapterTest extends TestCase
             $review=$flag==='SUITES_REVIEW_INBOX';
             foreach ($rows as $id=>$row) {
                 if (!$row['available'] || $off[$id]['available']) continue;
+                $independent[$id]=$row['installedPath'];
                 self::assertTrue($row['limited'],$id);
                 self::assertSame($review,$row['reviewOnly']);
                 self::assertSame($review?'review':'lookup',$row['installedPath']);
@@ -140,8 +142,35 @@ final class SuiteAdapterTest extends TestCase
             }
             $_ENV[$flag]='0';
         }
-        $_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='1';
-        self::assertSame(106,SuiteReport::totals($inventory())['available']);
+        $_ENV['SUITES_PRIVATE_LOOKUPS']=$_ENV['SUITES_REVIEW_INBOX']=$_ENV['SUITES_EXTRA_LOOKUPS']='1';
+        $all=$inventory();
+        self::assertSame(210,SuiteReport::totals($all)['available']);
+        $restricted=['lookup'=>0,'review'=>0];
+        foreach ($all as $id=>$row) {
+            if (!$row['available'] || $off[$id]['available'] || isset($independent[$id])) continue;
+            $scope=$row['reviewOnly']?'review':'lookup';
+            $restricted[$scope]++;
+            self::assertTrue($all[$id]['limited'] && $all[$id]['available']);
+            self::assertSame($scope,$all[$id]['installedPath']);
+            $route=SuiteCatalogue::route($id);
+            $a=$versions[$route['source']];
+            $b=$versions[$route['destination']];
+            self::assertFalse(SuiteRoutes::capability($id,$a,$b)['enabled']);
+            self::assertFalse(SuiteRoutes::capability($id,$a,'later')['ready']);
+            self::assertFalse(SuiteRoutes::capability($id,'later',$b)['ready']);
+            foreach (['SUITES_PRIVATE_LOOKUPS','SUITES_EXTRA_LOOKUPS','WORKSPACE_READ','SUITES_DELIVERY'] as $gate) {
+                $_ENV[$gate]='0';
+                self::assertFalse(SuiteRoutes::capability($id,$a,$b)['ready'],$id.' '.$gate);
+                $_ENV[$gate]='1';
+            }
+            foreach (['SUITES_REVIEW_INBOX','WORKSPACE_WRITE','WORKSPACE_EVENTS'] as $gate) {
+                $_ENV[$gate]='0';
+                self::assertSame($scope==='lookup',SuiteRoutes::capability($id,$a,$b)['ready'],$id.' '.$gate);
+                $_ENV[$gate]='1';
+            }
+        }
+        self::assertSame(['lookup'=>6,'review'=>52],$restricted);
+        self::assertFalse($all['C442']['available']);
         $_ENV['SUITES_DELIVERY']='0';
         self::assertSame(0,SuiteReport::totals($inventory())['available']);
         self::assertArrayNotHasKey('C303',MiningContract::recipes());

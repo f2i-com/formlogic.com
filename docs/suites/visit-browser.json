@@ -1,0 +1,9 @@
+{
+  "steps": [
+    "Guest APIs confirmed one visitor bay and created a local host",
+    "Separate local decision, privacy and host checks",
+    "Only matching target offered. Separate consent, expiry and read-only grant. No batch",
+    "Explicit enable, sender proposal, receiver acknowledgement, unchanged parking reservations and visitor sign-ins"
+  ],
+  "errors": []
+}
