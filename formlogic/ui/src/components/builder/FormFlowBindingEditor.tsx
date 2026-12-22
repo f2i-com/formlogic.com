@@ -160,7 +160,7 @@ export function FormFlowBindingEditor({
           </p>
         )}
         {draft.rows.length === 0 && (
-          <p className="text-xs text-gray-400 dark:text-slate-500">No inputs mapped; the flow runs with no inputs.</p>
+          <p className="text-xs text-gray-500 dark:text-slate-400">No inputs mapped; the flow runs with no inputs.</p>
         )}
         {draft.rows.map((row, i) => {
           const declared = inputNames.includes(row.input);
@@ -219,7 +219,7 @@ export function FormFlowBindingEditor({
                   />
                 )}
                 <div className="flex items-center gap-2">
-                  <span className="text-gray-400 dark:text-slate-500 text-sm">from</span>
+                  <span className="text-gray-500 dark:text-slate-400 text-sm">from</span>
                   <select
                     aria-label={`Input source ${i + 1}`}
                     value={row.source}

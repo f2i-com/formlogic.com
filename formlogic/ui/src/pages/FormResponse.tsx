@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, useCallback, useRef, cloneElement, isValidElement, type ReactElement } from 'react';
+import { scaleRange } from '../lib/scaleRange';
 import { useParams } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronDown, Save, ChevronLeft, ChevronRight, Check, FileQuestion, RefreshCw, ClipboardCheck, Plus, ArrowLeft, Wrench, ShieldAlert, RotateCcw, X } from 'lucide-react';
@@ -392,8 +393,7 @@ export function FieldResponse({
       }
 
       case 'scale': {
-        const start = field.properties.scaleStart ?? 1;
-        const end = field.properties.scaleEnd ?? 10;
+        const { start, end } = scaleRange(field.properties);
         const scaleValue = typeof value === 'number' ? value : null;
         const scaleLength = Math.max(1, end - start + 1);
         const singleRow = scaleLength <= 12;

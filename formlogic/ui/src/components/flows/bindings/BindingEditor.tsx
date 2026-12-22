@@ -276,7 +276,7 @@ function BindingFormPicker({
           className="scrollbar-thin z-[200] overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-2xl shadow-gray-900/15 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/50"
         >
           {results.length === 0 ? (
-            <li className="px-3 py-2 text-xs text-gray-400 dark:text-slate-500">No forms match "{query}".</li>
+            <li className="px-3 py-2 text-xs text-gray-500 dark:text-slate-400">No forms match "{query}".</li>
           ) : (
             results.map((f) => (
               <li key={f.id}>
@@ -522,7 +522,7 @@ export function BindingEditor({
               Manual-mode bindings never receive outcome events - pick sync, async or background.
             </p>
           )}
-          <p className="mt-1 text-[11px] leading-snug text-gray-400 dark:text-slate-500">
+          <p className="mt-1 text-[11px] leading-snug text-gray-500 dark:text-slate-400">
             Runs as an independent queued run when the source flow finishes. Loop guards: a run never
             re-triggers its own source binding, each trigger fires at most once per run tree, and chains stop
             at lineage depth 16.
@@ -564,10 +564,10 @@ export function BindingEditor({
             Add input
           </Button>
         </div>
-        <p className="text-[10px] text-gray-400 dark:text-slate-500">Insert into the focused value field:</p>
+        <p className="text-[10px] text-gray-500 dark:text-slate-400">Insert into the focused value field:</p>
         <ChipRow mode="selector" hints={eventHints} onInsert={(formatted) => insertOrCopy(activeInputRowRef.current, formatted)} />
         {draft.inputRows.length === 0 && (
-          <p className="mt-1.5 text-xs text-gray-400 dark:text-slate-500">No inputs - the flow runs with an empty inputs object.</p>
+          <p className="mt-1.5 text-xs text-gray-500 dark:text-slate-400">No inputs - the flow runs with an empty inputs object.</p>
         )}
         <div className="mt-1.5 space-y-1.5">
           {draft.inputRows.map((row, i) => {
@@ -584,7 +584,7 @@ export function BindingEditor({
                     aria-label={`Input name ${i + 1}`}
                     className={MONO_INPUT_CLS + ' min-w-0 max-w-[12rem] flex-[2]'}
                   />
-                  <span className="flex-none text-xs text-gray-400" aria-hidden="true">=</span>
+                  <span className="flex-none text-xs text-gray-500 dark:text-slate-400" aria-hidden="true">=</span>
                   <input
                     onFocus={(e) => { activeInputRowRef.current = e.currentTarget; }}
                     onBlur={(e) => validateJson(jsonKey, e.currentTarget.value)}

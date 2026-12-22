@@ -4,12 +4,13 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({ getUser: vi.fn(), setCodeTrust: vi.fn(), backups: vi.fn(), error: vi.fn(), success: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getUser: vi.fn(), setCodeTrust: vi.fn(), backups: vi.fn(), error: vi.fn(), success: vi.fn(), signOut: vi.fn() }));
 vi.mock('../../lib/api', () => ({
   api: {
     adminGetUser: mocks.getUser,
     adminSetCodeTrust: mocks.setCodeTrust,
     adminListScheduledBackups: mocks.backups,
+    adminSignOutUser: mocks.signOut,
     adminSetAdmin: vi.fn(),
     adminResetMfa: vi.fn(),
     adminGetBackupManifest: vi.fn(),
@@ -144,4 +145,21 @@ it('shows each app\'s requested and effective engine', async () => {
   await mount();
   expect(container.textContent).toContain('engine ZIPP (JavaScript and Python)');
   expect(container.textContent).toContain('owner asked for None (host JavaScript, verified accounts) (not-installed)');
+});
+
+it('says in the page, not only on hover, what verification waits for', async () => {
+  mocks.getUser.mockResolvedValue({ data: { user: user({ mfaEnabled: false }) } });
+  await mount();
+  expect(container.textContent).toContain('The user has to turn on two-factor authentication first.');
+});
+
+it('signs one account out everywhere once that is confirmed', async () => {
+  mocks.signOut.mockResolvedValue({ data: { success: true } });
+  await mount();
+  await click('Sign out everywhere');
+  expect(mocks.signOut).not.toHaveBeenCalled();
+  const confirm = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find((el) => el.textContent === 'Sign out everywhere')!;
+  await act(async () => confirm.click());
+  expect(mocks.signOut).toHaveBeenCalledExactlyOnceWith('u-1');
+  expect(mocks.success).toHaveBeenCalled();
 });

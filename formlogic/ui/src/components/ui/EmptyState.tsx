@@ -7,6 +7,8 @@ interface EmptyStateProps {
   description?: string;
   action?: React.ReactNode;
   className?: string;
+  /** The title's level: h2 where this stands for the whole page, h3 inside a section. */
+  heading?: 'h2' | 'h3';
 }
 
 export function EmptyState({
@@ -15,6 +17,7 @@ export function EmptyState({
   description,
   action,
   className,
+  heading: Heading = 'h3',
 }: EmptyStateProps) {
   return (
     <div
@@ -28,7 +31,7 @@ export function EmptyState({
           <Icon className="h-8 w-8 text-gray-400 dark:text-slate-400" />
         </div>
       )}
-      <h3 className="text-lg font-medium text-gray-900 dark:text-white tracking-tight">{title}</h3>
+      <Heading className="text-lg font-medium text-gray-900 dark:text-white tracking-tight">{title}</Heading>
       {description && (
         <p className="mt-1 text-sm text-gray-500 dark:text-slate-400 max-w-sm">{description}</p>
       )}

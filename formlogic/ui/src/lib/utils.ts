@@ -56,7 +56,7 @@ export function generateId(): string {
 
 /**
  * Parse a timestamp coming from the API. The backend stores/returns UTC as a
- * space-separated, offset-less string ("YYYY-MM-DD HH:MM:SS"); the JS Date parser
+ * space-separated, offset-less string ("YYYY-MM-DD HH:MM:SS", some with a fraction); the JS Date parser
  * interprets that form in the BROWSER's local zone, which shifts every displayed
  * time by the viewer's UTC offset (e.g. ~10h in AU). Normalize it to an explicit
  * UTC instant. Strings already carrying a T + Z/offset (ISO-8601) pass through,
@@ -64,7 +64,7 @@ export function generateId(): string {
  */
 export function parseServerDate(date: string | Date): Date {
   if (date instanceof Date) return date;
-  const isOffsetlessSql = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(date);
+  const isOffsetlessSql = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(\.\d+)?$/.test(date);
   return new Date(isOffsetlessSql ? date.replace(' ', 'T') + 'Z' : date);
 }
 

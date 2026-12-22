@@ -32,6 +32,8 @@ const FOCUSABLE_SELECTORS = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+const TEXT_FIELD = 'textarea, input:not([type]), input[type="text"], input[type="password"], input[type="email"], input[type="search"], input[type="url"], input[type="number"], input[type="tel"]';
+
 function focusable(panel: HTMLElement): HTMLElement[] {
   return Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS)).filter((el) => {
     if (el.tabIndex < 0 || el.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
@@ -58,6 +60,7 @@ export function Modal({
   const titleId = `modal-title-${uniqueId}`;
   const descId = `modal-desc-${uniqueId}`;
   const modalRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const hasInitialFocusRef = useRef(false);
   // Store onClose in a ref to avoid re-running effect when it changes
@@ -131,7 +134,13 @@ export function Modal({
       focusFrame = requestAnimationFrame(() => {
         if (modalRef.current && isTopDialog(uniqueId) && !modalRef.current.contains(document.activeElement)) {
           const focusableElements = focusable(modalRef.current);
-          if (focusableElements[0]) focusableElements[0].focus();
+          // A dialog whose content begins with a text field is there to be typed in: start in it,
+          // not on Close. With a mouse and keyboard only: on a phone the field would raise the
+          // keyboard over the sheet before it has been read.
+          const firstInBody = focusableElements.find((el) => bodyRef.current?.contains(el));
+          const typed = firstInBody?.matches(TEXT_FIELD) && window.matchMedia?.('(pointer: fine)')?.matches;
+          const start = typed ? firstInBody : focusableElements[0];
+          if (start) start.focus();
           else modalRef.current.focus();
         }
       });
@@ -227,7 +236,7 @@ export function Modal({
                 )}
               </div>
             )}
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+            <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
             {footer && <div className="shrink-0 border-t border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 sm:px-6">{footer}</div>}
           </motion.div>
         </div>

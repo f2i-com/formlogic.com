@@ -254,7 +254,7 @@ export function AppLaunchPage({ config }: { config: LaunchConfig }) {
                   (requireNative only changes what this page promotes), so offering it quietly is
                   honesty, not a new hole. */}
               {requireNative && (
-                <p className="mt-2 text-center text-[11px] text-gray-400 dark:text-slate-500">
+                <p className="mt-2 text-center text-[11px] text-gray-500 dark:text-slate-400">
                   Can't install right now?{' '}
                   <a href={openUrl} className="underline hover:no-underline">
                     Continue in your browser
@@ -271,7 +271,7 @@ export function AppLaunchPage({ config }: { config: LaunchConfig }) {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 mt-14 flex flex-col items-center gap-3 text-xs text-gray-400 dark:text-slate-500">
+      <footer className="relative z-10 mt-14 flex flex-col items-center gap-3 text-xs text-gray-500 dark:text-slate-400">
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           {landing.supportEmail && (
             <a className="hover:text-gray-600 dark:hover:text-slate-300" href={`mailto:${landing.supportEmail}`}>

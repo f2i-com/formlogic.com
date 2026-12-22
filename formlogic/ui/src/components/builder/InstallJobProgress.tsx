@@ -84,7 +84,7 @@ export function InstallJobProgress() {
 
   return (
     <section className="space-y-2" aria-label="Device installs">
-      <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+      <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">
         Device installs
       </h3>
       <ul className="space-y-2">
@@ -118,7 +118,7 @@ export function InstallJobProgress() {
                   </div>
                 )}
                 {job.state === 'failed' && job.errorCode && (
-                  <p className="mt-1 flex items-center gap-1 text-[11px] text-gray-400 dark:text-slate-500">
+                  <p className="mt-1 flex items-center gap-1 text-[11px] text-gray-500 dark:text-slate-400">
                     <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                     {job.errorCode}
                   </p>

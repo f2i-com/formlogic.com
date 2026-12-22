@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import { api } from '../lib/api';
 import { frozenWhileActing } from '../lib/adminFrozenStorage';
 import { currentSessionGeneration, isSessionGenerationCurrent } from '../lib/sessionGeneration';
-import { useFormStore } from './formStore';
+import { forServer, useFormStore } from './formStore';
 import { toast } from './toastStore';
 import type { App, AppForm, AppListItem, AppRole, AppSettings } from '../types/app';
 
@@ -30,7 +30,8 @@ interface AppState {
   setActiveApp: (id: string | null) => void;
 
   // Form management
-  fetchAppForms: (appId: string) => Promise<AppForm[]>;
+  /** Null when they could not be read, which is not the same as none: the page has to say so. */
+  fetchAppForms: (appId: string) => Promise<AppForm[] | null>;
   /** formId → names of OTHER apps (excluding excludeAppId) that include it. Attaching one of
    *  these forms SHARES it — both apps read and write the same responses. ONE batched request
    *  (GET /apps/form-usage); best-effort: any failure returns {} (the info is decorative). */
@@ -41,7 +42,8 @@ interface AppState {
   reorderAppForms: (appId: string, formIds: string[]) => Promise<boolean>;
 
   // Role management
-  fetchRoles: (appId: string) => Promise<AppRole[]>;
+  /** Null when they could not be read, which is not the same as none: the page has to say so. */
+  fetchRoles: (appId: string) => Promise<AppRole[] | null>;
   createRole: (appId: string, data: { name: string; description?: string }) => Promise<AppRole | null>;
   updateRole: (appId: string, roleId: string, data: Partial<AppRole>) => Promise<boolean>;
   deleteRole: (appId: string, roleId: string) => Promise<boolean>;
@@ -184,9 +186,7 @@ export const useAppStore = create<AppState>()(
 
       fetchAppForms: async (appId) => {
         const result = await api.getAppForms(appId);
-        if (result.error) {
-          toast.error('Load failed', 'Could not load app forms.');
-        }
+        if (result.error) return null;
         return result.data?.forms ?? [];
       },
 
@@ -215,10 +215,14 @@ export const useAppStore = create<AppState>()(
       addFormToApp: async (appId, formId, displayName) => {
         const session = currentSessionGeneration();
         try {
-          // Ensure the form exists on the server (may only be in local storage)
-          const form = useFormStore.getState().forms.find((f) => f.id === formId);
+          // A form kept on this device has to reach the server before an app can hold it. In the
+          // cloud it is there already, and the store may only have its row of the forms list: that
+          // has no questions, the server takes a form it knows as an update, and every question
+          // went when the form was added to an app.
+          const { forms, storageMode } = useFormStore.getState();
+          const form = storageMode === 'api' || api.isAdminActing() ? undefined : forms.find((f) => f.id === formId);
           if (form) {
-            const syncResult = await api.createForm(form);
+            const syncResult = await api.createForm(forServer(form));
             // Ignore "already exists" errors — the form is already on the server
             if (syncResult.error && !syncResult.error.toLowerCase().includes('already exists')) {
               toast.error('Sync failed', syncResult.error);
@@ -274,9 +278,7 @@ export const useAppStore = create<AppState>()(
 
       fetchRoles: async (appId) => {
         const result = await api.getAppRoles(appId);
-        if (result.error) {
-          toast.error('Load failed', 'Could not load roles.');
-        }
+        if (result.error) return null;
         return (result.data?.roles ?? []) as AppRole[];
       },
 

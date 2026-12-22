@@ -133,3 +133,37 @@ describe('CustomScreenStudio live preview trust', () => {
     expect(isScreenSdkActionAllowed(sectionPreview()?._trust, 'records')).toBe(true);
   });
 });
+
+describe('the record widget’s height', () => {
+  const height = () => host!.querySelector<HTMLInputElement>('input[type="number"][max="1200"]')!;
+  const type = (text: string) => act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(height(), text);
+    height().dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const leave = () => act(async () => { height().dispatchEvent(new FocusEvent('focusout', { bubbles: true })); });
+
+  it('can be typed: 5 and 50 on the way to 500 are not made 160 under the cursor', async () => {
+    await open('owner');
+    await click('Record widget');
+    expect(height().value).toBe('420');
+    for (const text of ['', '5', '50', '500']) {
+      await type(text);
+      expect(height().value).toBe(text);
+    }
+    await leave();
+    expect(height().value).toBe('500');
+  });
+
+  it('is brought into range on leaving the box, and in what is saved while still in it', async () => {
+    await open('owner');
+    await click('Record widget');
+    await type('5');
+    await leave();
+    expect(height().value).toBe('160');
+    await type('9000');
+    const update = vi.spyOn(api, 'updateForm').mockResolvedValue({ data: { form: { id: 'f1' } } } as unknown as Awaited<ReturnType<typeof api.updateForm>>);
+    await click('Save');
+    await settle();
+    expect((update.mock.calls[0][1] as { customScreen: CustomScreen }).customScreen.recordScreen).toMatchObject({ height: 1200 });
+  });
+});

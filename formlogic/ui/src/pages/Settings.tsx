@@ -15,6 +15,8 @@ import { Switch } from '../components/ui/Switch';
 import { TimezoneSelect } from '../components/ui/TimezoneSelect';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { useAuthStore } from '../stores/authStore';
+import { useAppStore } from '../stores/appStore';
+import { useFormStore } from '../stores/formStore';
 import { toast } from '../stores/toastStore';
 import { LocalRuntimePanel } from '../components/desktop/LocalRuntimePanel';
 import { ConnectorRoutingPanel } from '../components/desktop/ConnectorRoutingPanel';
@@ -537,8 +539,11 @@ export function Settings() {
       setBackupResult(r.data);
       toast.success(
         'Backup restored',
-        `Created ${r.data.apps.length} app${r.data.apps.length === 1 ? '' : 's'}, ${r.data.forms.length} form${r.data.forms.length === 1 ? '' : 's'}, ${r.data.responses.toLocaleString()} records and ${r.data.files} file${r.data.files === 1 ? '' : 's'}.`
+        `Created ${r.data.apps.length} app${r.data.apps.length === 1 ? '' : 's'}, ${r.data.forms.length} form${r.data.forms.length === 1 ? '' : 's'}, ${r.data.responses.toLocaleString()} record${r.data.responses === 1 ? '' : 's'} and ${r.data.files} file${r.data.files === 1 ? '' : 's'}.`
       );
+      // Forms, Home and the sidebar show what these hold, which was read before the restore.
+      void useFormStore.getState().refreshForms();
+      void useAppStore.getState().fetchApps(true);
     } finally {
       setIsImportingBackup(false);
     }
@@ -807,7 +812,7 @@ export function Settings() {
                     value={timezone}
                     onChange={setTimezone}
                     disabled={isSavingProfile}
-                    emptyLabel="Use app timezone"
+                    emptyLabel="Use each app’s timezone"
                     className={SELECT}
                   />
                   <p className={cn('mt-1.5', HELP)}>Choose a timezone for calls and submissions across your apps, or keep each app’s local time.</p>

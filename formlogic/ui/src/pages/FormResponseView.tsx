@@ -15,11 +15,14 @@ import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { Skeleton } from '../components/ui/Skeleton';
 import { EmptyState } from '../components/ui/EmptyState';
+import { LoadFailure } from '../components/ui/LoadFailure';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { FileAnswerValue } from '../components/ui/FileAnswerValue';
 import { SignatureValue } from '../components/ui/SignatureValue';
 import { RelatedRecordsPanel } from '../components/app-runtime/RelatedRecordsPanel';
 import { LinkedRecordChips } from '../components/responses/recordDisplay';
+import { useLinkGuard } from '../hooks/useLinkGuard';
+import { answersChanged } from '../components/responses/answerChanges';
 import { renderEditField } from '../components/responses/renderEditField';
 import {
   asResolvedList, formatValue,
@@ -93,6 +96,8 @@ function FormResponseView() {
   const [record, setRecord] = useState<RecordData | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  // Whether the record is known not to be there, which a failed read does not say.
+  const [missing, setMissing] = useState(false);
   const [editing, setEditing] = useState(false);
   const { view: { hideEmpty }, change } = useResponseWorkspace();
   const [changingStatus, setChangingStatus] = useState(false);
@@ -101,6 +106,8 @@ function FormResponseView() {
   }, [change, location.state, responseId]);
   const [fieldQuery, setFieldQuery] = useState('');
   const [draft, setDraft] = useState<Record<string, unknown>>({});
+  // Where to once the question about unsaved changes is answered; null while it is not asked.
+  const [leave, setLeave] = useState<(() => void) | null>(null);
   const [saving, setSaving] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -112,13 +119,19 @@ function FormResponseView() {
     let cancelled = false;
     setLoading(true);
     setLoadError(null);
+    setMissing(false);
+    // Not there, or not this account's to see. Anything else may work the next time.
+    const failed = (result: { error?: string; status?: number }, what: string) => {
+      setMissing(!result.error || result.status === 404 || result.status === 403);
+      setLoadError(result.error || `${what} not found`);
+    };
     const run = async () => {
       try {
         if (storageMode === 'api') {
           const [fr, rr] = await Promise.all([api.getForm(formId), api.getResponse(formId, responseId)]);
           if (cancelled) return;
-          if (!fr.data?.form) { setLoadError(fr.error || 'Form not found'); return; }
-          if (!rr.data?.response) { setLoadError(rr.error || 'Record not found'); return; }
+          if (!fr.data?.form) { failed(fr, 'Form'); return; }
+          if (!rr.data?.response) { failed(rr, 'Record'); return; }
           const raw = rr.data.response as unknown as RecordData;
           setForm(fr.data.form);
           setRecord(raw);
@@ -126,8 +139,8 @@ function FormResponseView() {
           const f = getStoredForm(formId) ?? null;
           const local = getLocalResponses(formId).find((r) => r.id === responseId);
           if (cancelled) return;
-          if (!f) { setLoadError('Form not found'); return; }
-          if (!local) { setLoadError('Record not found'); return; }
+          if (!f) { failed({}, 'Form'); return; }
+          if (!local) { failed({}, 'Record'); return; }
           setForm(f);
           const localCt = (local as { completionTime?: number }).completionTime;
           setRecord({ id: local.id, answers: local.answers ?? {}, submittedAt: local.submittedAt, metadata: { completionTime: localCt } });
@@ -156,6 +169,7 @@ function FormResponseView() {
   // editor and wipes the draft immediately.
   useResetOnVaultGenerationChange(useCallback(() => {
     setEditing(false);
+    setLeave(null);
     setDraft({});
   }, []));
   // The record used for display/edit: decrypted answers merged over the raw row.
@@ -174,6 +188,17 @@ function FormResponseView() {
     setFieldQuery('');
     setEditing(true);
   }, [viewRecord, privateEditBlocked]);
+
+  const dirty = editing && !!viewRecord && answersChanged(viewRecord.answers, draft);
+  /** Cancel, Back and any link that leaves the page drop the edit, so each asks first if there is one. */
+  const guarded = (go: () => void) => { if (dirty) setLeave(() => go); else go(); };
+  useLinkGuard(dirty, (to) => setLeave(() => () => navigate(to)));
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
 
   const saveEdit = useCallback(async () => {
     if (!formId || !record) return;
@@ -338,7 +363,7 @@ function FormResponseView() {
             <div className="flex gap-1.5 sm:gap-2">
               {editing ? (
                 <>
-                  <Button variant="outline" size="sm" onClick={() => setEditing(false)} disabled={saving} title="Cancel">
+                  <Button variant="outline" size="sm" onClick={() => guarded(() => setEditing(false))} disabled={saving} aria-label="Cancel" title="Cancel">
                     <X className="h-4 w-4" />
                     <span className="ml-2 hidden @2xl/header:inline">Cancel</span>
                   </Button>
@@ -376,7 +401,7 @@ function FormResponseView() {
             falling back to this form's records list on a direct load. A separate quiet
             link always offers the list, since "back" may lead somewhere else entirely. */}
         <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <button type="button" onClick={() => { if (location.key !== 'default') navigate(-1); else navigate(`/responses/${formId}`); }}
+          <button type="button" onClick={() => guarded(() => { if (location.key !== 'default') navigate(-1); else navigate(`/responses/${formId}`); })}
             aria-label="Back" title="Back" className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-primary-500 max-sm:size-11 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-primary-300">
             <ArrowLeft className="size-4" aria-hidden="true" />
           </button>
@@ -405,6 +430,8 @@ function FormResponseView() {
             <Skeleton className="h-40 w-full" />
             <Skeleton className="h-40 w-full" />
           </div>
+        ) : loadError && !missing ? (
+          <LoadFailure title="We couldn't load this record" message={loadError} onRetry={() => setReloadTick((t) => t + 1)} />
         ) : loadError || !record ? (
           <EmptyState
             title="Record not found"
@@ -486,7 +513,7 @@ function FormResponseView() {
                     <dl>
                       {visibleFields.map((field) => (
                         <div key={field.id} className={cn(ROW, '@lg/answers:grid-cols-[minmax(0,32%)_minmax(0,1fr)]')}>
-                          <dt className={cn(ROW_NAME, editing && '@lg/answers:pt-2.5')}>{field.label}</dt>
+                          <dt id={`edit-${field.id}-label`} className={cn(ROW_NAME, editing && '@lg/answers:pt-2.5')}>{field.label}</dt>
                           <dd className="min-w-0">
                             {editing ? (
                               <div className="min-w-0 max-w-3xl">
@@ -494,7 +521,7 @@ function FormResponseView() {
                                   field,
                                   draft[field.id],
                                   (value) => setDraft((prev) => ({ ...prev, [field.id]: value })),
-                                  { formId: form?.id ?? formId },
+                                  { formId: form?.id ?? formId, inputId: `edit-${field.id}` },
                                 )}
                               </div>
                             ) : (
@@ -627,6 +654,16 @@ function FormResponseView() {
         )}
       </PageBody>
 
+      <ConfirmDialog
+        isOpen={leave !== null}
+        onClose={() => setLeave(null)}
+        onConfirm={() => { setLeave(null); leave?.(); }}
+        title="Discard your changes?"
+        message="The changes you made to this record have not been saved."
+        confirmLabel="Discard changes"
+        cancelLabel="Keep editing"
+        variant="danger"
+      />
       <ConfirmDialog
         isOpen={showDelete}
         onClose={() => setShowDelete(false)}

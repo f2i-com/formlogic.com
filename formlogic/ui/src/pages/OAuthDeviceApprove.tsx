@@ -149,7 +149,7 @@ export function OAuthDeviceApprove() {
         <p className="text-sm text-gray-600 dark:text-slate-300 mt-2">
           You can return to <span className="font-semibold text-gray-900 dark:text-white">{info?.clientName || 'your AI assistant'}</span> now — it can finish signing in and act on your behalf.
         </p>
-        <p className="text-xs text-gray-400 dark:text-slate-500 mt-4">
+        <p className="text-xs text-gray-500 dark:text-slate-400 mt-4">
           You can revoke this connection anytime from <strong>Connect an AI</strong> in your dashboard.
         </p>
         <div className="mt-6">
@@ -265,7 +265,7 @@ export function OAuthDeviceApprove() {
                       />
                       <span className="flex-1">
                         {info.scopeLabels?.[scope] || scope}
-                        <span className="ml-1.5 text-[11px] font-mono text-gray-400 dark:text-slate-500">{scope}</span>
+                        <span className="ml-1.5 text-[11px] font-mono text-gray-500 dark:text-slate-400">{scope}</span>
                       </span>
                     </label>
                   </li>
@@ -278,7 +278,7 @@ export function OAuthDeviceApprove() {
         {!isDemo && ownedApps.length > 0 && (
           <div className="mt-5">
             <label htmlFor="device-app-limit" className="block text-xs font-medium text-gray-500 dark:text-slate-400 mb-1.5">
-              Limit access to one app <span className="font-normal text-gray-400 dark:text-slate-500">(optional)</span>
+              Limit access to one app <span className="font-normal text-gray-500 dark:text-slate-400">(optional)</span>
             </label>
             <select
               id="device-app-limit"
@@ -310,7 +310,7 @@ export function OAuthDeviceApprove() {
           </Button>
         </div>
 
-        <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-4 text-center">
+        <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-4 text-center">
           Only approve if you asked this AI assistant to connect. Tokens expire automatically and can be revoked anytime.
         </p>
       </>

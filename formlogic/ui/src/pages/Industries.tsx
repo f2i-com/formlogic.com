@@ -168,9 +168,11 @@ export default function Industries() {
   const { industry } = useParams();
   const signedIn = useAuthStore(state => !!state.user);
   useLandingFonts();
+  // Signed in, the workspace around this page already has the page's <main>.
+  const Main = signedIn ? 'div' : 'main';
   return <div className="lv2 industry-shell">
     {!signedIn && <LandingNav />}
-    <main className="industry-directory"><IndustryRequest key={industry ?? ''} slug={industry} /></main>
+    <Main className="industry-directory"><IndustryRequest key={industry ?? ''} slug={industry} /></Main>
     {!signedIn && <LandingFooter />}
   </div>;
 }

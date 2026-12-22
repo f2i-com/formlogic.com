@@ -197,7 +197,7 @@ export function OAuthAuthorize() {
         <p className="text-sm text-gray-500 dark:text-slate-400 mt-2">
           {shownError.errorDescription || 'The authorization request could not be validated.'}
         </p>
-        <p className="text-xs font-mono text-gray-400 dark:text-slate-500 mt-2">{shownError.error}</p>
+        <p className="text-xs font-mono text-gray-500 dark:text-slate-400 mt-2">{shownError.error}</p>
         <p className="text-sm text-gray-500 dark:text-slate-400 mt-4">Nothing was shared. You can close this window and try connecting again from your AI client.</p>
       </div>
     );
@@ -332,7 +332,7 @@ export function OAuthAuthorize() {
               {info.appBindingRequired ? (
                 <>Select an app <span className="font-normal text-red-500">(required)</span></>
               ) : (
-                <>Limit access to one app <span className="font-normal text-gray-400 dark:text-slate-500">(optional)</span></>
+                <>Limit access to one app <span className="font-normal text-gray-500 dark:text-slate-400">(optional)</span></>
               )}
             </label>
             <select
@@ -347,7 +347,7 @@ export function OAuthAuthorize() {
               ))}
             </select>
             {info.scopes.includes('connector:command') && (
-              <p className="mt-1.5 text-[11px] text-gray-400 dark:text-slate-500">
+              <p className="mt-1.5 text-[11px] text-gray-500 dark:text-slate-400">
                 This won&apos;t limit FormLogic Desktop/connector control above — that always applies to your whole account, whichever app (if any) you pick here.
               </p>
             )}
@@ -375,7 +375,7 @@ export function OAuthAuthorize() {
           <Button variant="outline" onClick={deny} disabled={approving}>Deny</Button>
         </div>
 
-        <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-4 text-center">
+        <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-4 text-center">
           Only approve if you started this connection yourself. You can revoke it anytime from Connect an AI.
         </p>
       </>

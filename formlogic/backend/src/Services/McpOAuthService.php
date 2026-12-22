@@ -789,7 +789,7 @@ class McpOAuthService
      * @return array ['ok'=>true,'userId','appId','scopes','resource','newRefreshToken'=>?string]
      *               or ['ok'=>false,'error','error_description']
      */
-    public function redeemRefreshToken(string $raw, string $clientId, bool $isPublicClient): array
+    public function redeemRefreshToken(string $raw, string $clientId, bool $isPublicClient, string $scopeParam = ''): array
     {
         $err = static fn (string $d) => ['ok' => false, 'error' => 'invalid_grant', 'error_description' => $d];
 
@@ -818,11 +818,17 @@ class McpOAuthService
         }
 
         $scopes = json_decode((string) $row['scopes'], true);
+        $scopes = is_array($scopes) ? $scopes : McpTokenService::DEFAULT_SCOPES;
+        // Checked before the token is replaced: refused after, the client never received the new one,
+        // and presenting the old one again counted as reuse and ended its whole connection.
+        if ($this->narrowScopes($scopeParam, $scopes) === null) {
+            return ['ok' => false, 'error' => 'invalid_scope', 'error_description' => 'Requested scope exceeds the original grant'];
+        }
         $result = [
             'ok' => true,
             'userId' => (string) $row['user_id'],
             'appId' => $row['app_id'] !== null ? (string) $row['app_id'] : null,
-            'scopes' => is_array($scopes) ? $scopes : McpTokenService::DEFAULT_SCOPES,
+            'scopes' => $scopes,
             'resource' => (string) $row['resource'],
             'deviceId' => isset($row['device_id']) && is_string($row['device_id']) ? $row['device_id'] : null,
             'familyId' => (string) $row['family_id'],

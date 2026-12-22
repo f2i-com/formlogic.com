@@ -568,6 +568,10 @@
   --color-primary-950: rgb(var(--primary-950));
   --color-primary-foreground: rgb(var(--primary-foreground));
 
+  /* Secondary text. Tailwind's own gray-500 (#6a7282) reads at 4.3:1 on the grey and tinted panels
+     it is used on most; this shade passes 4.5:1 on all of them and looks the same on white. */
+  --color-gray-500: #646b7b;
+
   /* Shared corner-radius scale → generates rounded-control / -field / -panel
      utilities (single source of truth for component shape). */
   --radius-control: 0.625rem;

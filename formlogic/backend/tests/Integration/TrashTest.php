@@ -36,8 +36,7 @@ use Slim\Psr7\Response as SlimResponse;
  *     as a copy with a warning;
  *  3. app trash + restore: member forms survive the delete; restore brings the
  *     ORIGINAL app id + slug back, re-attaches surviving forms, recreates the
- *     cascade-died flows/bindings/roles, and rebuilds the exclusive-form links
- *     deleteApp purged;
+ *     cascade-died flows/bindings/roles; the links between their records stay;
  *  4. flow trash + restore (bindings back); an app flow whose app is gone
  *     fails LOUDLY ("restore the app first") and succeeds after the app
  *     restore reclaims the original app id;
@@ -657,6 +656,8 @@ class TrashTest extends TestCase
         self::$sqlite->closeAll();
         file_put_contents(self::$sqlite->getFormDbPath($this->f2), 'not a database');
         $installation = $this->packHolding([$this->f1, $this->f2], []);
+        // (forms no app uses: one another app uses stays when the pack goes)
+        self::$pdo->prepare('DELETE FROM app_forms WHERE form_id IN (?, ?)')->execute([$this->f1, $this->f2]);
         $trash = self::$trash;
         $request = (new ServerRequestFactory())->createServerRequest('DELETE', '/api/packs/' . $installation)
             ->withQueryParams(['withoutCopy' => '1'])->withAttribute('userId', $this->userId);
@@ -870,7 +871,7 @@ class TrashTest extends TestCase
 
         $this->assertTrue(self::$trash->trashApp($this->app1, $this->userId));
 
-        // Forms SURVIVE; the app + its flows are gone; exclusive-form links purged.
+        // Forms SURVIVE, their records' links with them; the app + its flows are gone.
         $this->assertNotNull(self::$forms->getForm($this->f1));
         $appGone = self::$pdo->prepare('SELECT 1 FROM apps WHERE id = ?');
         $appGone->execute([$this->app1]);
@@ -878,7 +879,7 @@ class TrashTest extends TestCase
         $flowGone = self::$pdo->prepare('SELECT COUNT(*) FROM flow_definitions WHERE app_id = ?');
         $flowGone->execute([$this->app1]);
         $this->assertSame(0, (int) $flowGone->fetchColumn());
-        $this->assertSame(0, $this->linkCount($this->f2, $this->f1));
+        $this->assertSame(1, $this->linkCount($this->f2, $this->f1));
 
         $rows = $this->trashRows();
         $this->assertSame('app', $rows[0]['kind']);

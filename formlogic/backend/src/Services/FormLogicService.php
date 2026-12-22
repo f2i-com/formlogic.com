@@ -73,7 +73,7 @@ class FormLogicService
      * per-id results so the caller can apply its own failure policy (e.g.
      * fail-open visibility, skip calculated fields).
      *
-     * @param array<int, array{id: string, expression: string}> $items
+     * @param array<int, array{id: string, expression: string, context?: array<string, mixed>}> $items
      * @param array<string, mixed> $context
      * @return array<string, array{ok: bool, value?: mixed, error?: string}> keyed by id
      */
@@ -84,10 +84,15 @@ class FormLogicService
             if (!isset($item['id'], $item['expression'])) {
                 continue;
             }
-            $jobs[] = [
+            $job = [
                 'id' => (string) $item['id'],
                 'expression' => (string) $item['expression'],
             ];
+            // One of its own, for a batch over several records (an import).
+            if (is_array($item['context'] ?? null)) {
+                $job['context'] = (object) $item['context'];
+            }
+            $jobs[] = $job;
         }
         if ($jobs === []) {
             return [];

@@ -54,6 +54,29 @@ class HostedAppTest extends TestCase
         $db->exec('PRAGMA busy_timeout=0');
         return $db;
     }
+    public function testACheckThatDidNotFinishIsNotCalledInvalidCode(): void
+    {
+        $runner = new class extends SandboxRunner {
+            /** @var array<string, array<string, mixed>> */
+            public array $answer = [];
+            public function isAvailable(): bool { return true; }
+            public function evaluateBatch(array $jobs, array $context = [], int $cpuBudgetMs = 1000): array { return $this->answer; }
+        };
+        $host = new HostedAppService($runner, $this->root);
+        try {
+            $host->publish('app-c', $this->package(), 0);
+            self::fail('published without a check');
+        } catch (\RuntimeException $e) {
+            self::assertSame(422, $e->getCode());
+            self::assertStringContainsString('could not be checked in time', $e->getMessage());
+        }
+        self::assertNull($host->get('app-c'));
+
+        $runner->answer = ['save' => ['ok' => false], 'list' => ['ok' => true, 'value' => true]];
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Action save must contain valid .logic code');
+        $host->publish('app-c', $this->package(), 0);
+    }
     public function testAppDatabasesUseWal(): void
     {
         $this->host->publish('app-a', $this->package(), 0);

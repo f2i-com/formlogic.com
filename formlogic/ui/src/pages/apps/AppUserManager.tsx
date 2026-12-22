@@ -15,6 +15,7 @@ import { SectionNav } from '../../components/ui/SectionNav';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
+import { LoadFailure } from '../../components/ui/LoadFailure';
 import { Modal } from '../../components/ui/Modal';
 import { DataTable, type Column } from '../../components/ui/DataTable';
 import { cn, statusBadgeVariant, formatStatusLabel, formatDate, parseServerDate, copyToClipboard } from '../../lib/utils';
@@ -95,6 +96,8 @@ export function AppUserManager() {
   const backTo = useReturnTo(paths.appSub(`${appId}`, 'settings?tab=access'));
   const [loadedAppId, setLoadedAppId] = useState<string | null>(null);
   const loading = !!appId && loadedAppId !== appId;
+  const [failed, setFailed] = useState({ users: false, invitations: false, roles: false });
+  const [reloadToken, setReloadToken] = useState(0);
   const { users, invitations, groups, fetchUsers, fetchInvitations, fetchGroups, inviteUser, revokeInvitation, removeUser, updateUser, createGroup, deleteGroup, addGroupMember, removeGroupMember } = useAppUserStore();
   const { fetchRoles, getApp } = useAppStore();
   // Only the Owner may re-role, suspend or remove a member whose role grants an app-level
@@ -197,18 +200,18 @@ export function AppUserManager() {
     Promise.allSettled([
       fetchUsers(appId),
       fetchInvitations(appId),
+      fetchRoles(appId),
       ...(GROUPS_ENABLED ? [fetchGroups(appId)] : []),
-      fetchRoles(appId).then((r) => { if (!cancelled) setRoles(r); }),
-    ]).then((results) => {
+    ]).then(([usersRead, invitationsRead, rolesRead]) => {
       if (cancelled) return;
-      const failed = results.filter((r) => r.status === 'rejected');
-      if (failed.length > 0) {
-        toast.error('Load error', 'Some data could not be loaded. Please refresh the page.');
-      }
+      const read = rolesRead.status === 'fulfilled' ? rolesRead.value : null;
+      if (read) setRoles(read);
+      // Said where the list would be: an empty one reads as "nobody has access".
+      setFailed({ users: usersRead.status === 'rejected', invitations: invitationsRead.status === 'rejected', roles: !read });
     }).finally(() => { if (!cancelled) setLoadedAppId(appId); });
     return () => { cancelled = true; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [appId]);
+  }, [appId, reloadToken]);
 
   const appUsers = users[appId!] || [];
   const now = useCurrentTime();
@@ -221,6 +224,13 @@ export function AppUserManager() {
       ? 'expired' as const : invitation.status,
   }));
   const appGroups = groups[appId!] || [];
+
+  // What of the open section could not be read. Rows held from an earlier visit still show.
+  const unread = loading ? '' : section === 'invitations'
+    ? (failed.invitations ? "We couldn't load this app's invitations" : '')
+    : failed.users ? "We couldn't load this app's members"
+      : failed.roles && !roles.length ? "We couldn't load this app's roles, so nobody can be invited or given another role yet" : '';
+  const nothingRead = section === 'invitations' ? failed.invitations && !appInvitations.length : failed.users && !appUsers.length;
 
   const userColumns: Column<AppUser>[] = [
     { key: 'name', label: 'Name', sortable: true, render: user => <span className="font-semibold">{user.name || 'Unnamed user'}</span> },
@@ -315,14 +325,19 @@ export function AppUserManager() {
           label="User management sections"
           current={section}
           items={[
-            { value: 'users', label: 'Users', icon: Users, mark: appUsers.length, to: { search: location.search, hash: '' }, replace: true, state: location.state },
-            { value: 'invitations', label: 'Invitations', icon: Mail, mark: appInvitations.length, to: { search: location.search, hash: '#invitations' }, replace: true, state: location.state },
+            { value: 'users', label: 'Users', icon: Users, mark: failed.users && !appUsers.length ? undefined : appUsers.length, to: { search: location.search, hash: '' }, replace: true, state: location.state },
+            { value: 'invitations', label: 'Invitations', icon: Mail, mark: failed.invitations && !appInvitations.length ? undefined : appInvitations.length, to: { search: location.search, hash: '#invitations' }, replace: true, state: location.state },
             ...(GROUPS_ENABLED ? [{ value: 'groups', label: 'Groups', mark: appGroups.length, to: { search: location.search, hash: '#groups' }, replace: true, state: location.state }] : []),
           ]}
           end={app ? <p className="hidden max-w-full truncate py-2 text-sm font-semibold text-gray-900 @xl/access:block dark:text-white">{app.name}</p> : undefined}
         />
 
-        {section === 'users' && (
+        {unread && (
+          <LoadFailure compact={!nothingRead} className={nothingRead ? 'mt-4' : 'mb-3 mt-4'} title={unread}
+            onRetry={() => { setLoadedAppId(null); setReloadToken((t) => t + 1); }} />
+        )}
+
+        {section === 'users' && (loading || !nothingRead) && (
           <AccessDirectory
             entries={appUsers}
             columns={userColumns}
@@ -355,7 +370,7 @@ export function AppUserManager() {
           />
         )}
 
-        {section === 'invitations' && (
+        {section === 'invitations' && (loading || !nothingRead) && (
           <AccessDirectory
             entries={appInvitations}
             invitations

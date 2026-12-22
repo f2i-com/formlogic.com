@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FormLogic\Database;
 
 use FormLogic\Helpers\AnswerText;
+use FormLogic\Services\ResponseService;
 use PDO;
 use PDOException;
 
@@ -121,7 +122,8 @@ class SQLiteConnection
     }
 
     /**
-     * A connection with the SQL functions record search and sort are built on (see AnswerText).
+     * A connection with the SQL functions record search, sort and ranges are built on (see
+     * AnswerText, and ResponseService::inRange).
      *
      * @throws PDOException
      */
@@ -137,6 +139,7 @@ class SQLiteConnection
         $create = method_exists($pdo, 'createFunction') ? 'createFunction' : 'sqliteCreateFunction';
         $pdo->$create('answers_contain', AnswerText::contains(...), 3);
         $pdo->$create('answer_sort_key', AnswerText::sortKey(...), 1);
+        $pdo->$create('answers_in_range', ResponseService::inRange(...), 2);
         return $pdo;
     }
 

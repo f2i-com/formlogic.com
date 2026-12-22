@@ -332,6 +332,12 @@ class FlowService
             }
         }
 
+        // Stored by the caller as it is given, so it is only checked here: the column is an INT.
+        $sortOrder = $input['sortOrder'] ?? 0;
+        if (!is_numeric($sortOrder) || abs((float) $sortOrder) > 2147483647) {
+            throw new \InvalidArgumentException('Binding sortOrder must be a number between -2147483647 and 2147483647');
+        }
+
         // Per-column size caps (each stored JSON column ≤ 16 KiB).
         foreach (['condition' => $condition, 'inputMap' => $inputMap, 'outputActions' => $outputActions,
                   'retryPolicy' => $retryPolicy, 'fallbackPolicy' => $fallbackPolicy] as $name => $value) {
@@ -433,7 +439,7 @@ class FlowService
     /** @throws \InvalidArgumentException on validation failure */
     public function createFlow(string $appId, string $ownerUserId, array $data): array
     {
-        $name = trim((string) ($data['name'] ?? ''));
+        $name = is_string($data['name'] ?? null) ? trim($data['name']) : '';
         if ($name === '' || mb_strlen($name) > 255) {
             throw new \InvalidArgumentException('Flow name is required (max 255 chars)');
         }
@@ -505,7 +511,7 @@ class FlowService
         $params = ['id' => $flowId, 'a' => $appId];
 
         if (array_key_exists('name', $data)) {
-            $name = trim((string) $data['name']);
+            $name = is_string($data['name']) ? trim($data['name']) : '';
             if ($name === '' || mb_strlen($name) > 255) {
                 throw new \InvalidArgumentException('Flow name is required (max 255 chars)');
             }
@@ -1250,6 +1256,16 @@ class FlowService
     /** Server-side ceiling on run-lineage depth (extensible-flows plan §8.8/§15.8; the
      * browser invoker enforces the tighter awaited-depth-8 limit before reserving). */
     public const RUN_LINEAGE_MAX_DEPTH = 16;
+
+    /**
+     * Marks, among a native record event's binding ids, the run that wrote the record
+     * ('fl-run-' and the run id). The outbox has three writers and its rows are positional, so the
+     * run travels in the list every writer already copies whole; an event without the mark, or one
+     * queued before there was one, starts a chain of its own.
+     */
+    public const RUN_BINDING_PREFIX = 'fl-run-';
+    /** Targets one record write may name; the outbox writers refuse a longer list. */
+    private const MAX_RECORD_SUBSCRIBERS = 100;
 
     // ── Canonical terminal outcome events (extensible-flows plan §9) ─────────────────────
 
@@ -2115,7 +2131,7 @@ class FlowService
     /** @throws \InvalidArgumentException on validation failure / duplicate slug */
     public function createWorkspaceFlow(string $ownerUserId, array $data): array
     {
-        $name = trim((string) ($data['name'] ?? ''));
+        $name = is_string($data['name'] ?? null) ? trim($data['name']) : '';
         if ($name === '' || mb_strlen($name) > 255) {
             throw new \InvalidArgumentException('Flow name is required (max 255 chars)');
         }
@@ -2175,7 +2191,7 @@ class FlowService
         $params = ['id' => $flowId, 'o' => $ownerUserId];
 
         if (array_key_exists('name', $data)) {
-            $name = trim((string) $data['name']);
+            $name = is_string($data['name']) ? trim($data['name']) : '';
             if ($name === '' || mb_strlen($name) > 255) {
                 throw new \InvalidArgumentException('Flow name is required (max 255 chars)');
             }
@@ -3269,7 +3285,7 @@ class FlowService
                     'code' => 'invalid_flow',
                     'message' => 'Not started: this run would be ' . $depth . ' levels deep in one chain of flow runs, '
                         . 'past the limit of ' . self::RUN_LINEAGE_MAX_DEPTH . '. It was started by a record that run '
-                        . $parentRunId . ' wrote. A flow that writes into a form it is bound to starts itself again; '
+                        . $parentRunId . ' wrote. A flow that writes into a form or table it is bound to starts itself again; '
                         . 'end the chain in the flow or in its binding.',
                 ]);
             }
@@ -3352,14 +3368,18 @@ class FlowService
      * Capture enabled `app.record.*` subscriptions across a shared-database group of apps owned by
      * the same account so writes from ANY app sharing a SQLite database trigger flows on all of them.
      *
+     * A flow run that writes names itself as `$sourceRunId` (the caller has verified it is its own),
+     * so the runs its records start are its children and the depth ceiling ends a loop.
+     *
      * @param list<string> $appIds
      */
-    public function nativeRecordSubscriptionsForApps(array $appIds): array
+    public function nativeRecordSubscriptionsForApps(array $appIds, ?string $sourceRunId = null): array
     {
         $ids = array_values(array_unique(array_filter($appIds, static fn($id) => is_string($id) && $id !== '')));
         if ($ids === []) return [];
         $placeholders = implode(',', array_fill(0, count($ids), '?'));
-        $stmt = $this->mysql->prepare("SELECT b.id, b.event_name FROM app_flow_bindings b JOIN flow_definitions f ON f.id=b.flow_definition_id AND f.app_id=b.app_id WHERE b.app_id IN ($placeholders) AND b.enabled=1 AND f.enabled=1 AND b.mode != 'manual' AND b.event_name LIKE 'app.record.%' ORDER BY b.id LIMIT 100");
+        $stmt = $this->mysql->prepare("SELECT b.id, b.event_name FROM app_flow_bindings b JOIN flow_definitions f ON f.id=b.flow_definition_id AND f.app_id=b.app_id WHERE b.app_id IN ($placeholders) AND b.enabled=1 AND f.enabled=1 AND b.mode != 'manual' AND b.event_name LIKE 'app.record.%' ORDER BY b.id LIMIT "
+            . (self::MAX_RECORD_SUBSCRIBERS - ($sourceRunId !== null ? 1 : 0)));
         $stmt->execute($ids);
         $subscriptions = [];
         foreach ($stmt->fetchAll() as $row) {
@@ -3367,15 +3387,19 @@ class FlowService
             $subscriptions[$row['event_name']][] = $row['id'];
         }
         $result = [];
-        foreach ($subscriptions as $event => $bindings) $result[] = ['event' => $event, 'bindings' => $bindings];
+        foreach ($subscriptions as $event => $bindings) {
+            if ($sourceRunId !== null) $bindings[] = self::RUN_BINDING_PREFIX . $sourceRunId;
+            $result[] = ['event' => $event, 'bindings' => $bindings];
+        }
         return $result;
     }
 
     /**
      * Durable outbox delivery: duplicate deliveries reuse the same flow run.
      * Supports bindings on `$appId` as well as any same-owner apps sharing `$appId`'s database.
+     * `$sourceRunId` is the flow run that wrote the record, when one did (enqueueRun: sourceRunId).
      */
-    public function enqueueNativeRecordEvent(string $appId, string $eventId, string $event, array $data, array $bindingIds): int
+    public function enqueueNativeRecordEvent(string $appId, string $eventId, string $event, array $data, array $bindingIds, ?string $sourceRunId = null): int
     {
         if (!preg_match('/^[a-f0-9]{32}$/D', $eventId) || !preg_match('/^app\.record\.(created|updated|deleted)\.[A-Za-z][A-Za-z0-9_]{0,62}$/D', $event)) throw new \InvalidArgumentException('Invalid native record event');
         $cleanBindingIds = array_values(array_unique(array_filter($bindingIds, static fn($id) => is_string($id) && $id !== '')));
@@ -3416,6 +3440,7 @@ class FlowService
                 'triggerEvent' => $event, 'correlationId' => 'native-' . $eventId,
                 'idempotencyKey' => 'native:' . $eventId . ':' . $row['binding_id'],
                 'inputSnapshot' => $snapshot, 'bindingId' => $row['binding_id'],
+                'sourceRunId' => $sourceRunId,
             ]);
             if ($result['created']) $count++;
         }
@@ -3424,10 +3449,12 @@ class FlowService
 
     /**
      * Find queued flow runs created for a specific native record event that are eligible for
-     * immediate cloud execution (`execution_location = 'cloud'`, or `'auto'` when cloud-eligible).
+     * immediate cloud execution (`execution_location = 'cloud'`, or `'auto'` when cloud-eligible),
+     * each with the binding that started it: its condition, input map, output actions and timeout
+     * are the runner's to apply (CloudFlowRunner::runQueuedRun).
      *
      * @param list<string> $bindingIds
-     * @return list<array{run: array<string, mixed>, flow: array<string, mixed>}>
+     * @return list<array{run: array<string, mixed>, flow: array<string, mixed>, binding: array<string, mixed>}>
      */
     public function queuedCloudRunsForNativeEvent(string $eventId, array $bindingIds): array
     {
@@ -3438,28 +3465,75 @@ class FlowService
         }
         if ($keys === []) return [];
         $placeholders = implode(',', array_fill(0, count($keys), '?'));
+        return $this->queuedCloudRecordRuns("r.idempotency_key IN ($placeholders)", $keys, 'b.sort_order, b.id');
+    }
+
+    /**
+     * Record-event runs still waiting that the cloud may run, oldest first: the ones a dispatcher
+     * without a runner queued, or whose dispatch was cut short. Only of the last day, so a backlog
+     * from before the dispatcher ran flows does not start all at once; an older run stays queued
+     * for a client. `$after` is the last run of the page before (createdAt, id).
+     *
+     * @param array{createdAt: string, id: string}|null $after
+     * @return list<array{run: array<string, mixed>, flow: array<string, mixed>, binding: array<string, mixed>}>
+     */
+    public function waitingCloudRecordRuns(int $limit, ?array $after = null): array
+    {
+        $where = "r.idempotency_key LIKE 'native:%' AND r.created_at >= NOW() - INTERVAL 1 DAY";
+        $params = [];
+        if ($after !== null) {
+            $where .= ' AND (r.created_at > ? OR (r.created_at = ? AND r.id > ?))';
+            $params = [$after['createdAt'], $after['createdAt'], $after['id']];
+        }
+        return $this->queuedCloudRecordRuns($where, $params, 'r.created_at, r.id', max(1, min(200, $limit)));
+    }
+
+    /**
+     * A run whose binding was deleted or turned off since is left out: nothing here can tell
+     * whether its condition would have let it run.
+     *
+     * @param list<string> $params
+     * @return list<array{run: array<string, mixed>, flow: array<string, mixed>, binding: array<string, mixed>}>
+     */
+    private function queuedCloudRecordRuns(string $where, array $params, string $order, int $limit = 200): array
+    {
         $stmt = $this->mysql->prepare(
-            "SELECT r.id AS run_id, r.input_snapshot_json, r.binding_id, r.trigger_event, f.*
+            "SELECT r.id AS run_id, r.input_snapshot_json, r.binding_id, r.trigger_event, r.correlation_id,
+                    r.idempotency_key, r.created_at AS run_created_at,
+                    b.condition_json, b.input_map_json, b.output_actions_json, b.timeout_ms, f.*
              FROM flow_run_logs r
              JOIN flow_definitions f ON f.id = r.flow_definition_id
-             WHERE r.idempotency_key IN ($placeholders)
+             JOIN app_flow_bindings b ON b.id = r.binding_id
+             WHERE {$where}
                AND r.status = 'queued'
+               AND b.enabled = 1
                AND f.enabled = 1
-               AND f.execution_location IN ('cloud', 'auto')"
+               AND f.execution_location IN ('cloud', 'auto')
+             ORDER BY {$order}
+             LIMIT {$limit}"
         );
-        $stmt->execute($keys);
+        $stmt->execute($params);
         $out = [];
         foreach ($stmt->fetchAll() as $row) {
-            $runId = (string) ($row['run_id'] ?? '');
-            $inputs = json_decode((string) ($row['input_snapshot_json'] ?? '{}'), true);
+            $inputs = $this->decodeJson($row['input_snapshot_json']) ?? [];
+            $event = is_array($inputs['event'] ?? null) ? $inputs['event'] : [];
             $out[] = [
                 'run' => [
-                    'id' => $runId,
-                    'bindingId' => $row['binding_id'] ?? null,
-                    'triggerEvent' => (string) ($row['trigger_event'] ?? ''),
-                    'inputs' => is_array($inputs) ? $inputs : [],
+                    'id' => (string) $row['run_id'],
+                    'bindingId' => $row['binding_id'],
+                    'triggerEvent' => (string) $row['trigger_event'],
+                    'createdAt' => (string) $row['run_created_at'],
+                    'inputs' => $inputs,
+                    // The event as a browser that claims the run hands it to the flow.
+                    'event' => $event + ['correlationId' => $row['correlation_id'], 'idempotencyKey' => $row['idempotency_key']],
                 ],
                 'flow' => $this->formatFlow($row),
+                'binding' => [
+                    'condition' => $this->decodeJson($row['condition_json']),
+                    'inputMap' => $this->decodeJson($row['input_map_json']),
+                    'outputActions' => $this->decodeJson($row['output_actions_json']),
+                    'timeoutMs' => (int) $row['timeout_ms'],
+                ],
             ];
         }
         return $out;

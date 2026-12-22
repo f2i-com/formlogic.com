@@ -27,7 +27,8 @@ use PDO;
  * NOT cloud-executable in v1 (validateCloudEligible() names them at save time and again at
  * run time before any credit is touched): logic blocks (logic_block) and condition nodes
  * (condition), whether JavaScript or Python — this runner does not evaluate flow code (the
- * backend's ZIPP sandbox, SandboxRunner, is not used for flows and has no Python) — and
+ * backend's ZIPP sandbox, SandboxRunner, has no Python; here it evaluates only the condition
+ * of the binding that queued a run, which is always JavaScript) — and
  * every other node type (storage_get/set, aokie_speak, browser_action, image_gen, stt/tts,
  * desktop_services).
  * Loop/join: the graph executor's converging-branch semantics (several activated
@@ -73,6 +74,12 @@ class CloudFlowRunner
         'native_record_action',
     ];
 
+    /**
+     * The binding output actions the server applies itself. The others need a screen, a call or a
+     * linked computer, so a run whose binding has one is left to a client.
+     */
+    private const OUTPUT_ACTIONS = ['formlogic.submitResponse', 'formlogic.updateResponse', 'formlogic.store'];
+
     /** Maximum awaited flow_call depth (plan §8.8; the ancestry includes the root flow). */
     private const FLOW_CALL_MAX_DEPTH = 8;
 
@@ -84,6 +91,7 @@ class CloudFlowRunner
     /** @var null|callable(string, string, array, ?string): array{status: int, body: string} */
     private $httpTransport;
     private ?NativeRecordEventRouter $recordEvents = null;
+    private FlowKvService $kv;
 
     public function __construct(
         MySQLConnection $mysql,
@@ -96,9 +104,11 @@ class CloudFlowRunner
         private int $maxWallClockSeconds = self::MAX_WALL_CLOCK_SECONDS,
         private ?AppService $apps = null,
         private ?NativeAppService $nativeApps = null,
+        private ?SandboxRunner $sandbox = null,
     ) {
         $this->mysql = $mysql->getConnection();
         $this->flowService = new FlowService($mysql);
+        $this->kv = new FlowKvService($mysql);
         $this->siteBaseUrl = rtrim($siteBaseUrl, '/');
         $this->httpTransport = $httpTransport;
     }
@@ -240,18 +250,45 @@ class CloudFlowRunner
     /**
      * Claim and execute an already-queued `flow_run_logs` row synchronously in the cloud
      * (used by NativeRecordEventRouter when a database record event triggers a cloud-eligible flow).
-     * Returns null when the flow is not cloud-eligible or another runner already claimed the row.
+     *
+     * `$binding` is what started the run, and it is applied as a browser that claims the run applies
+     * it (flowDispatcher.ts, executeClaimedRun): a condition that is false or fails cancels the run,
+     * the input map builds the flow's inputs from `$event`, the timeout ends the run and the output
+     * actions follow it. One difference is kept for the flows written before this: with no input map
+     * the flow is given the whole event as its inputs, where a browser gives it none.
+     *
+     * Returns null, with the run still queued, when the server cannot do all of that (a node or an
+     * output action it does not have, no sandbox for the condition) or another runner took the run.
      *
      * @param array<string, mixed> $flow
      * @param array<string, mixed> $inputs
+     * @param array<string, mixed>|null $event
+     * @param array{condition?: ?array, inputMap?: ?array, outputActions?: ?array, timeoutMs?: int}|null $binding
      * @return array<string, mixed>|null
      */
-    public function runQueuedRun(string $runId, array $flow, string $userId, array $inputs): ?array
+    public function runQueuedRun(string $runId, array $flow, string $userId, array $inputs, ?array $event = null, ?array $binding = null): ?array
     {
         $flow['flowJson'] = $this->effectiveGraph($flow);
         if (self::validateCloudEligible($flow['flowJson'] ?? null) !== []) {
             return null;
         }
+        $actions = $binding['outputActions'] ?? [];
+        foreach ($actions as $action) {
+            if (!in_array($action['type'] ?? null, self::OUTPUT_ACTIONS, true)) {
+                return null;
+            }
+        }
+        $passes = $this->conditionPasses($binding['condition']['expr'] ?? null, $event);
+        if ($passes === null) {
+            return null;
+        }
+        if (!$passes) {
+            return $this->cancelQueuedRun($runId, $userId, 'Binding condition evaluated false at claim time');
+        }
+        if (!empty($binding['inputMap'])) {
+            $inputs = $this->resolveDeep($binding['inputMap'], ['event' => $event, 'app' => $this->appContext($flow['appId'] ?? null)]);
+        }
+        $seconds = isset($binding['timeoutMs']) ? min($binding['timeoutMs'] / 1000, $this->maxWallClockSeconds) : null;
         // Claim atomically: only one runner executes a queued run.
         $claim = $this->mysql->prepare("
             UPDATE flow_run_logs
@@ -270,7 +307,7 @@ class CloudFlowRunner
             return ['ok' => true, 'runId' => $runId, 'status' => 'error', 'error' => ['code' => 'flow_credits_exceeded', 'message' => $e->getMessage()]];
         }
         try {
-            $outcome = $this->execute($flow, $userId, $inputs, null, [strtolower((string) $flow['id'])], $runId);
+            $outcome = $this->execute($flow, $userId, $inputs, null, [strtolower((string) $flow['id'])], $runId, $event, $seconds);
         } catch (CloudFlowNodeError $e) {
             $status = $e->flowErrorCode === 'timeout' ? 'timeout' : 'error';
             $this->finalizeRun($runId, $status, null, ['code' => $e->flowErrorCode, 'message' => $e->getMessage(), 'nodeId' => $e->nodeId]);
@@ -280,8 +317,113 @@ class CloudFlowRunner
             $this->finalizeRun($runId, 'error', null, ['code' => 'node_failed', 'message' => 'The flow run failed']);
             return ['ok' => true, 'runId' => $runId, 'status' => 'error', 'error' => ['code' => 'node_failed', 'message' => 'The flow run failed']];
         }
-        $this->finalizeRun($runId, 'done', $outcome['result'], null);
-        return ['ok' => true, 'runId' => $runId, 'status' => 'done', 'result' => $outcome['result'], 'nodesExecuted' => $outcome['nodesExecuted']];
+        $result = $outcome['result'];
+        $actionErrors = $this->applyOutputActions($actions, $flow, $userId, $runId, $inputs, $event, $result);
+        if ($actionErrors !== []) {
+            // As the browser stores it: the run is done, and says which of its actions were not.
+            $result = is_array($result) && !array_is_list($result) ? $result : ($result === null ? [] : ['value' => $result]);
+            $result['outputActionErrors'] = $actionErrors;
+        }
+        $this->finalizeRun($runId, 'done', $result, null);
+        return ['ok' => true, 'runId' => $runId, 'status' => 'done', 'result' => $result, 'nodesExecuted' => $outcome['nodesExecuted']];
+    }
+
+    /**
+     * A binding's condition, on the server: true or false, or null when nothing here can tell. An
+     * expression that throws, or never ends, is false, as in the browser.
+     */
+    private function conditionPasses(mixed $expr, ?array $event): ?bool
+    {
+        if (!is_string($expr) || trim($expr) === '') {
+            return true;
+        }
+        $this->sandbox ??= new SandboxRunner();
+        if (!$this->sandbox->isAvailable()) {
+            return null;
+        }
+        $answer = $this->sandbox->evaluate($expr, ['event' => $event]);
+        if ($answer['ok']) {
+            return ResponseService::jsTruthy($answer['value'] ?? null);
+        }
+        if (($answer['error'] ?? '') !== 'no result') {
+            return false;
+        }
+        // No answer at all: this expression outran its time, or no expression gets one here.
+        return $this->sandbox->evaluate('true')['ok'] ? false : null;
+    }
+
+    /** End a run that never starts. It takes no credit. Null when another runner has it already. */
+    private function cancelQueuedRun(string $runId, string $userId, string $message): ?array
+    {
+        $error = ['code' => 'cancelled', 'message' => $message];
+        $cancel = $this->mysql->prepare("
+            UPDATE flow_run_logs
+            SET status = 'cancelled', runtime = 'cloud', execution_location = 'cloud',
+                run_by_user_id = COALESCE(run_by_user_id, :run_by), error_json = :error, finished_at = NOW()
+            WHERE id = :id AND status = 'queued'
+        ");
+        $cancel->execute(['id' => $runId, 'run_by' => $userId, 'error' => json_encode($error)]);
+        if ($cancel->rowCount() !== 1) {
+            return null;
+        }
+        $this->flowService->emitRunOutcome($runId);
+        return ['ok' => true, 'runId' => $runId, 'status' => 'cancelled', 'error' => $error];
+    }
+
+    /**
+     * What the binding does with a finished run's result. The record writes go through the flow's
+     * own nodes, so an action reaches the forms a node of this flow could and no others.
+     *
+     * @param list<array<string, mixed>> $actions
+     * @return list<string> one line for each action that failed
+     */
+    private function applyOutputActions(array $actions, array $flow, string $userId, string $runId, array $inputs, ?array $event, mixed $result): array
+    {
+        $errors = [];
+        $scope = ['event' => $event, 'app' => $this->appContext($flow['appId'] ?? null), 'result' => $result, 'inputs' => $inputs];
+        foreach ($actions as $i => $action) {
+            if (!$this->whenPasses($action['when'] ?? null, $scope)) {
+                continue;
+            }
+            $node = ['id' => 'output action ' . ($i + 1), 'type' => $action['type'], 'data' => $action];
+            try {
+                if ($action['type'] === 'formlogic.submitResponse') {
+                    $this->runSubmitResponse($node, $action, $scope, $flow, $userId, ['runId' => $runId]);
+                } elseif ($action['type'] === 'formlogic.updateResponse') {
+                    $this->runUpdateResponse($node, $action, $scope, $flow, $userId);
+                } else {
+                    $this->storeResult($action, $scope, $flow, $userId);
+                }
+            } catch (CloudFlowNodeError | \InvalidArgumentException $e) {
+                $errors[] = $action['type'] . ': ' . $e->getMessage();
+            } catch (\Throwable $e) {
+                error_log('CloudFlowRunner: output action of run ' . $runId . ' failed unexpectedly: ' . $e->getMessage());
+                $errors[] = $action['type'] . ': the action failed';
+            }
+        }
+        return $errors;
+    }
+
+    /** A formlogic.store action: keep part of the result in the flow's own key-value store. */
+    private function storeResult(array $action, array $scope, array $flow, string $userId): void
+    {
+        $key = $this->resolveSelector($action['key'] ?? null, $scope);
+        if (!is_string($key) || $key === '') {
+            throw new \InvalidArgumentException('store action key did not resolve');
+        }
+        $kvScope = is_string($action['scope'] ?? null) && $action['scope'] !== '' ? $action['scope'] : 'flow:' . $flow['slug'];
+        $this->kv->put((string) ($flow['ownerUserId'] ?? $userId), $flow['appId'] ?? null, $kvScope, $key, $this->resolveDeep($action['value'] ?? null, $scope));
+    }
+
+    /** An action's `when`: a selector or a text, true when it has a value; a leading '!' turns it round. */
+    private function whenPasses(mixed $when, array $scope): bool
+    {
+        if (!is_string($when) || $when === '') {
+            return true;
+        }
+        $expr = ltrim($when, "! \t\r\n");
+        $negate = substr_count(substr($when, 0, strlen($when) - strlen($expr)), '!') % 2 === 1;
+        return ResponseService::jsTruthy($this->resolveSelector(rtrim($expr), $scope)) !== $negate;
     }
 
     /**
@@ -305,6 +447,7 @@ class CloudFlowRunner
      * `$deadline`/`$callStack`/`$runId` thread flow_call context (plan §8): a child run
      * inherits the PARENT's remaining wall-clock (never a fresh budget), the awaited
      * ancestry guards recursion/depth, and the run id becomes the child's parent linkage.
+     * `$event` is the event a queued run was started by, and `$seconds` its binding's own limit.
      *
      * @param array<int, string> $callStack
      * @return array{result: mixed, nodesExecuted: int}
@@ -317,6 +460,8 @@ class CloudFlowRunner
         ?float $deadline = null,
         array $callStack = [],
         ?string $runId = null,
+        ?array $event = null,
+        ?float $seconds = null,
     ): array {
         [$nodes, $edges] = $this->parseGraph($flow['flowJson'] ?? null);
         if ($nodes === []) {
@@ -327,8 +472,9 @@ class CloudFlowRunner
         }
         $order = $this->topologicalOrder($nodes, $edges); // throws on a cycle
 
-        $deadline ??= microtime(true) + max(0, $this->maxWallClockSeconds);
-        $runCtx = ['deadline' => $deadline, 'callStack' => $callStack, 'runId' => $runId];
+        $seconds ??= max(0, $this->maxWallClockSeconds);
+        $deadline ??= microtime(true) + $seconds;
+        $runCtx = ['deadline' => $deadline, 'seconds' => $seconds, 'callStack' => $callStack, 'runId' => $runId];
 
         // target => [[source, edge index], ...]. Activation is keyed by EDGE IDENTITY
         // (index), never "source→target", in lock-step with the browser and desktop
@@ -371,7 +517,7 @@ class CloudFlowRunner
                 continue;
             }
             if (microtime(true) >= $deadline) {
-                throw new CloudFlowNodeError('timeout', 'Flow run exceeded ' . max(0, $this->maxWallClockSeconds) . 's');
+                throw new CloudFlowNodeError('timeout', 'Flow run exceeded ' . round($seconds, 2) . 's');
             }
             if ($nodesExecuted >= self::MAX_NODES) {
                 throw new CloudFlowNodeError('invalid_flow', 'Flow exceeded the ' . self::MAX_NODES . '-node execution budget');
@@ -406,7 +552,7 @@ class CloudFlowRunner
 
             $scope = [
                 'inputs' => $inputs,
-                'event' => null,
+                'event' => $event,
                 'app' => $appContext,
                 'nodes' => $outputs,
                 'upstream' => $upstream,
@@ -592,10 +738,10 @@ class CloudFlowRunner
                 return $this->runConnectorRequest($node, $data, $scope, $flow, $userId);
 
             case 'native_app_request':
-                return $this->runNativeAppRequest($node, $data, $scope, $flow, $userId);
+                return $this->runNativeAppRequest($node, $data, $scope, $flow, $userId, $runCtx['runId'] ?? null);
 
             case 'native_record_action':
-                return $this->runNativeRecordAction($node, $data, $scope, $flow, $userId);
+                return $this->runNativeRecordAction($node, $data, $scope, $flow, $userId, $runCtx['runId'] ?? null);
 
             default:
                 // Defense in depth: validateCloudEligible runs before any credit is touched,
@@ -1499,7 +1645,9 @@ class CloudFlowRunner
                     $input,
                     $runCtx['deadline'],
                     [...$runCtx['callStack'], $childId],
-                    $childRunId
+                    $childRunId,
+                    null,
+                    $runCtx['seconds']
                 );
                 $childResult = $childOutcome['result'];
                 $this->finalizeRun($childRunId, 'done', $childResult, null);
@@ -1529,7 +1677,7 @@ class CloudFlowRunner
     /**
      * Cross-app node (`native_app_request`): invoke any SoftN `.logic` or container backend route
      * owned by the same account as the flow. Supports `{{interpolation}}` in appId, path, query,
-     * headers and body.
+     * headers and body. The records the backend writes carry this run (`$runId`), as a response's do.
      *
      * @param array<string, mixed> $node
      * @param array<string, mixed> $data
@@ -1537,7 +1685,7 @@ class CloudFlowRunner
      * @param array<string, mixed> $flow
      * @return array<string, mixed>
      */
-    private function runNativeAppRequest(array $node, array $data, array $scope, array $flow, string $userId): array
+    private function runNativeAppRequest(array $node, array $data, array $scope, array $flow, string $userId, ?string $runId = null): array
     {
         if ($this->apps === null || $this->nativeApps === null) {
             throw new CloudFlowNodeError('runner_unavailable', "Node '{$node['id']}': native app calls are not configured on this server", $node['id']);
@@ -1619,7 +1767,7 @@ class CloudFlowRunner
             'formlogic' => ['appId' => $targetAppId, 'userId' => $owner, 'roleId' => 'owner'],
         ];
         $groupAppIds = $this->apps->sharedDatabaseGroupAppIds($targetAppId);
-        $subscriptions = $this->flowService->nativeRecordSubscriptionsForApps($groupAppIds);
+        $subscriptions = $this->flowService->nativeRecordSubscriptionsForApps($groupAppIds, $runId);
         // The call asks for one of the site's workers: counted in its account's share of them.
         $this->nativeApps->ownedBy($targetAppId, $owner);
         try {
@@ -1694,7 +1842,8 @@ class CloudFlowRunner
     /**
      * Cross-app database node (`native_record_action`): list, read, create, update, or delete rows
      * in any SoftN app's SQLite database owned by the same account (follows shared DB links and
-     * hides sensitive columns via NativeRecordStore).
+     * hides sensitive columns via NativeRecordStore). A write carries this run (`$runId`), so the
+     * flows it starts are the run's children and a flow bound to its own table ends at the depth limit.
      *
      * @param array<string, mixed> $node
      * @param array<string, mixed> $data
@@ -1702,7 +1851,7 @@ class CloudFlowRunner
      * @param array<string, mixed> $flow
      * @return array<string, mixed>
      */
-    private function runNativeRecordAction(array $node, array $data, array $scope, array $flow, string $userId): array
+    private function runNativeRecordAction(array $node, array $data, array $scope, array $flow, string $userId, ?string $runId = null): array
     {
         if ($this->apps === null || $this->nativeApps === null) {
             throw new CloudFlowNodeError('runner_unavailable', "Node '{$node['id']}': native database actions are not configured on this server", $node['id']);
@@ -1775,7 +1924,7 @@ class CloudFlowRunner
                 }
             }
             $groupAppIds = $this->apps->sharedDatabaseGroupAppIds($targetAppId);
-            $subscriptions = $operation === 'read' ? [] : $this->flowService->nativeRecordSubscriptionsForApps($groupAppIds);
+            $subscriptions = $operation === 'read' ? [] : $this->flowService->nativeRecordSubscriptionsForApps($groupAppIds, $runId);
             $res = $this->nativeApps->manageRecord($targetAppId, $input, $subscriptions);
             if ($operation !== 'read' && $this->recordEvents !== null) {
                 try { $this->nativeApps->dispatchRecordEvents($targetAppId, $this->recordEvents->for($targetAppId)); } catch (\Throwable) {}

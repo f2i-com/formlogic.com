@@ -39,13 +39,34 @@ export function hasItsFields(form: Form): boolean {
   return (form as Form & { _fieldsLoaded?: boolean })._fieldsLoaded === true || form.fields.length >= (form.fieldCount ?? 0);
 }
 
-// A list read can finish after the designer has loaded or edited the full form.
-// Its summary has no questions and must not replace that newer copy.
-function mergeFormList(rows: Form[], before: Form[], current: Form[]): Form[] {
+/**
+ * The list the server sent, with what only this browser knows kept. A row has no questions, and it
+ * was read a moment ago, so three kinds of form are not replaced by theirs: one with an edit that
+ * is not on the server (still on its way, or refused, with Retry still to send it: the row would
+ * drop that edit, and Retry would then send the row's empty list over the real questions), the one
+ * open in the builder, and one that changed while the list was being read. For the same reason a
+ * form made during the read stays, and one deleted during it does not come back.
+ */
+function mergeFormList(
+  rows: Form[],
+  before: Form[],
+  { forms: current, activeFormId, savingFormIds, saveErrors }: Pick<FormState, 'forms' | 'activeFormId' | 'savingFormIds' | 'saveErrors'>,
+): Form[] {
   const earlier = new Map(before.map(form => [form.id, form]));
-  const changed = new Map(current.filter(form => earlier.get(form.id) !== form && hasItsFields(form)).map(form => [form.id, form]));
-  const localDemo = current.filter(form => isDemoLocalFormId(form.id));
-  return dedupeFormsById([...rows.map(row => changed.get(row.id) ?? row), ...localDemo]);
+  const held = new Map(current.map(form => [form.id, form]));
+  const listed = new Set(rows.map(row => row.id));
+  const merged = rows
+    .filter(row => held.has(row.id) || !earlier.has(row.id))
+    .map(row => {
+      const mine = held.get(row.id);
+      if (!mine) return row;
+      const unsaved = !!savingFormIds[row.id] || !!saveErrors[row.id]?.length;
+      if (mine === earlier.get(row.id) && !unsaved && !(row.id === activeFormId && hasItsFields(mine))) return row;
+      // Nobody edits the count here, so the list's is the newer one.
+      return row.responseCount === undefined || row.responseCount === mine.responseCount ? mine : { ...mine, responseCount: row.responseCount };
+    });
+  const onlyHere = current.filter(form => !listed.has(form.id) && (isDemoLocalFormId(form.id) || !earlier.has(form.id)));
+  return dedupeFormsById([...merged, ...onlyHere]);
 }
 
 /**
@@ -53,7 +74,7 @@ function mergeFormList(rows: Form[], before: Form[], current: Form[]): Form[] {
  * a PUT holds, an empty list included, so a copy that lacks them leaves the key out: the rest of its
  * changes still arrive, and the fields stay as they are.
  */
-function forServer(form: Form): Partial<Form> {
+export function forServer(form: Form): Partial<Form> {
   if (hasItsFields(form)) return form;
   const withoutFields: Partial<Form> = { ...form };
   delete withoutFields.fields;
@@ -127,6 +148,22 @@ type StorageMode = 'local' | 'api';
 
 // The independently-debounced slices of a form's server save (debounce key `${formId}-${part}`).
 export type SavePart = 'fields' | 'settings' | 'theme' | 'meta';
+
+// What the 'meta' part can hold: everything updateForm may be given except the fields.
+const META_KEYS = ['title', 'description', 'status', 'icon', 'theme', 'settings', 'logicScript', 'logicPrompt'] as const;
+type MetaKey = typeof META_KEYS[number];
+// Emptied here they are undefined, which JSON leaves out: the server only clears them for a null.
+const CLEARED_BY_NULL: ReadonlySet<MetaKey> = new Set(['icon', 'logicScript', 'logicPrompt']);
+// Per form, which of those were changed here and are not on the server yet. Only these are sent:
+// the rest of this copy may be hours old, and sending it all took a form published in another tab
+// offline again, and its script and settings with it, for a new name typed in this one.
+const unsavedMeta = new Map<string, Set<MetaKey>>();
+
+function noteUnsavedMeta(formId: string, keys: Iterable<MetaKey>): void {
+  const noted = unsavedMeta.get(formId) ?? new Set<MetaKey>();
+  for (const key of keys) noted.add(key);
+  if (noted.size > 0) unsavedMeta.set(formId, noted);
+}
 
 // A form changed BOTH offline and in the cloud (since it was last in sync) — the user must pick
 // which version to keep when reconnecting.
@@ -265,6 +302,7 @@ function clearDebounceTimer(formId: string) {
 }
 
 export function clearAllDebounceTimers() {
+  unsavedMeta.clear();
   for (const formId of Object.keys(debounceTimers)) {
     clearTimeout(debounceTimers[formId].timer);
     delete debounceTimers[formId];
@@ -318,6 +356,21 @@ export function discardPendingFormSaves(formId: string): void {
       return { savingFormIds: { ...s.savingFormIds, [formId]: current - 1 } };
     });
   }
+}
+
+/**
+ * Everything this copy of the form holds has just reached the server in one write that did not go
+ * through the saves here (the private publish): nothing is left to send, or to report as not
+ * saved. An edit made while that write was on its way has its own save waiting, and keeps it.
+ */
+export function markFormSaved(formId: string): void {
+  if (['fields', 'settings', 'theme', 'meta'].some((part) => debounceTimers[`${formId}-${part}`])) return;
+  unsavedMeta.delete(formId);
+  useFormStore.setState((s) => {
+    const saveErrors = { ...s.saveErrors };
+    delete saveErrors[formId];
+    return { saveErrors };
+  });
 }
 
 /**
@@ -389,6 +442,24 @@ export const useFormStore = create<FormState>()(
       if (!form) {
         return true; // deleted meanwhile — nothing left to save
       }
+      // The fields replace whatever the server has, so a copy that lacks them has nothing to send:
+      // an empty list from here is not an edit, it is every question of the form gone.
+      if (part === 'fields' && !hasItsFields(form)) {
+        logger.error(`Refused to save the fields of form ${formId}: this copy does not hold them.`);
+        toast.error('Questions not saved', 'This page no longer had the form’s questions, so nothing was sent. Open the form and check your last change.');
+        recordSaveResult(formId, part, false);
+        // With the server's fields back in the copy, Retry has something true to send.
+        await get().loadFullForm(formId, { force: true, fieldsOnly: true });
+        return false;
+      }
+      const metaKeys = part === 'meta' ? [...(unsavedMeta.get(formId) ?? [])] : [];
+      if (part === 'meta') {
+        unsavedMeta.delete(formId);
+        if (metaKeys.length === 0) {
+          recordSaveResult(formId, part, true);
+          return true;
+        }
+      }
       try {
         // E2EE (review 2026-07-22, blocker 2): field changes on a PUBLISHED private
         // form must carry a freshly SIGNED schema in the same update — the server
@@ -410,13 +481,12 @@ export const useFormStore = create<FormState>()(
         }
         let result;
         if (part === 'meta') {
-          // Send ALL editable meta fields, not just title/description/status/icon.
-          // The Theme/Settings/Script/AI editors all route through updateForm, so
-          // omitting theme/settings/logicScript/logicPrompt here silently dropped
-          // them server-side (data loss + false "saved" toast). `fields` are synced
-          // separately via the `-fields` debounce, so they are intentionally excluded.
-          const { title, description, status, icon, theme, settings, logicScript, logicPrompt } = form;
-          result = await api.updateForm(formId, { title, description, status, icon, theme, settings, logicScript, logicPrompt });
+          // Only what was changed here (see unsavedMeta). The Theme/Settings/Script/AI editors all
+          // route through updateForm, so every key any of them sets is in META_KEYS: one left out
+          // is dropped server-side with a "saved" toast. `fields` are synced separately via the
+          // `-fields` debounce, so they are intentionally excluded.
+          const changes = Object.fromEntries(metaKeys.map((key) => [key, form[key] ?? (CLEARED_BY_NULL.has(key) ? null : undefined)]));
+          result = await api.updateForm(formId, changes as Partial<Form>);
         } else {
           result = await api.updateForm(formId, {
             [part]: form[part],
@@ -430,6 +500,7 @@ export const useFormStore = create<FormState>()(
           if (result.code === 'manifest_invalid' && encryptionSchema) {
             import('../lib/crypto/formCrypto').then((fc) => fc.forgetFormKeys(formId)).catch(() => {});
           }
+          noteUnsavedMeta(formId, metaKeys);
           logger.error(`Failed to save form ${part} to server:`, result.error);
           toast.error('Failed to save changes', typeof result.error === 'string' ? result.error : 'Your changes may not be saved. Please try again.');
           recordSaveResult(formId, part, false);
@@ -450,6 +521,7 @@ export const useFormStore = create<FormState>()(
         recordSaveResult(formId, part, true);
         return true;
       } catch (error) {
+        noteUnsavedMeta(formId, metaKeys);
         logger.error(`Failed to save form ${part} to server:`, error);
         toast.error('Failed to save changes', 'Your changes may not be saved. Please try again.');
         recordSaveResult(formId, part, false);
@@ -458,12 +530,15 @@ export const useFormStore = create<FormState>()(
     };
 
     // One save of a form's fields at a time, in order: each names the state it started from, so
-    // one sent before the last came back would be refused as if another tab had made it.
-    const fieldSaves = new Map<string, Promise<boolean>>();
+    // one sent before the last came back would be refused as if another tab had made it. The same
+    // for the meta part: each sends only its own changes, so one that lands must not clear the
+    // error of an earlier one that then fails.
+    const saveTurns = new Map<string, Promise<boolean>>();
     const saveFormPart = (formId: string, part: SavePart): Promise<boolean> => {
-      if (part !== 'fields') return writeFormPart(formId, part);
-      const turn = (fieldSaves.get(formId) ?? Promise.resolve(true)).then(() => writeFormPart(formId, part));
-      fieldSaves.set(formId, turn);
+      if (part !== 'fields' && part !== 'meta') return writeFormPart(formId, part);
+      const key = `${formId}-${part}`;
+      const turn = (saveTurns.get(key) ?? Promise.resolve(true)).then(() => writeFormPart(formId, part));
+      saveTurns.set(key, turn);
       return turn;
     };
 
@@ -551,7 +626,8 @@ export const useFormStore = create<FormState>()(
         // STARTED this initialize must never land in (persisted) state after a
         // logout/account switch happened mid-flight.
         const gen = currentSessionGeneration();
-        set({ isLoading: true, error: null });
+        // With no forms here (after a sign-in) a save that failed has no edit left to send again.
+        set({ isLoading: true, error: null, ...(state.forms.length === 0 ? { saveErrors: {} } : {}) });
 
         try {
           // Check if API is available
@@ -566,7 +642,7 @@ export const useFormStore = create<FormState>()(
             if (forms !== null) {
               // Keep any demo-created (browser-only) forms alongside the server's seeded forms.
               set({
-                forms: mergeFormList(forms, state.forms, get().forms),
+                forms: mergeFormList(forms, state.forms, get()),
                 isLoading: false,
                 isInitialized: true,
                 error: null,
@@ -597,7 +673,7 @@ export const useFormStore = create<FormState>()(
 
       setStorageMode: (mode: StorageMode) => {
         clearAllDebounceTimers();
-        set({ storageMode: mode, isInitialized: false });
+        set({ storageMode: mode, isInitialized: false, saveErrors: {} });
         try { localStorage.setItem('formlogic_storage_mode', mode); } catch { /* private browsing */ }
         get().initialize();
       },
@@ -614,6 +690,11 @@ export const useFormStore = create<FormState>()(
         try {
           const forms = await fetchAllForms();
           if (!isSessionGenerationCurrent(gen)) return;
+          // The forms moved to this device meanwhile, with their fields: rows would take those out.
+          if (get().storageMode !== 'api' && !api.isAdminActing()) {
+            set({ isLoading: false });
+            return;
+          }
           if (forms !== null) {
             const fetched = acting
               ? forms.map((f) => ({ ...f, _adminForeign: true } as Form))
@@ -621,7 +702,7 @@ export const useFormStore = create<FormState>()(
             // Clear `error` on success: it is what the Dashboard and Forms list read to
             // decide between "you have no forms" and "we couldn't load them", so a
             // successful retry has to retract the failure.
-            set({ forms: mergeFormList(fetched, state.forms, get().forms), isLoading: false, error: null });
+            set({ forms: mergeFormList(fetched, state.forms, get()), isLoading: false, error: null });
           } else {
             set({ error: 'Failed to load forms', isLoading: false });
           }
@@ -722,6 +803,7 @@ export const useFormStore = create<FormState>()(
         // Reads fresh state inside the callback to avoid stale closures dropping earlier updates
         if ((state.storageMode === 'api' || api.isAdminActing()) && !api.isDemoMode()) {
           const key = `${id}-meta`;
+          noteUnsavedMeta(id, META_KEYS.filter((k) => k in updates));
           // Count only a new in-flight save (see syncFormField) so the spinner
           // clears once the debounced flush completes.
           if (!debounceTimers[key]) {
@@ -769,6 +851,7 @@ export const useFormStore = create<FormState>()(
           const saveErrors = { ...s.saveErrors };
           const savingFormIds = { ...s.savingFormIds };
           for (const id of ids) {
+            unsavedMeta.delete(id);
             delete fieldHistory[id];
             delete saveErrors[id];
             delete savingFormIds[id];
@@ -800,6 +883,7 @@ export const useFormStore = create<FormState>()(
         clearDebounceTimer(`${id}-meta`);
 
         // Optimistic update (also drop any in-session undo history + sticky save errors)
+        unsavedMeta.delete(id);
         set((s) => {
           const fieldHistory = { ...s.fieldHistory };
           delete fieldHistory[id];
@@ -994,7 +1078,9 @@ export const useFormStore = create<FormState>()(
                 // On this device the fields are all a row lacks: what the owner changed here stays.
                 if (keepsLocalEdits) return { ...f, fields: fullForm.fields, _fieldsLoaded: true } as Form;
                 if (opts?.fieldsOnly) return { ...f, fields: fullForm.fields, fieldsRevision: fullForm.fieldsRevision, _fieldsLoaded: true } as Form;
-                return { ...f, ...fullForm };
+                // A name typed in the list and refused is only here, and Retry still has to send it.
+                const unsaved = Object.fromEntries([...(unsavedMeta.get(id) ?? [])].map((key) => [key, f[key]]));
+                return { ...f, ...fullForm, ...unsaved };
               };
               return {
                 forms: exists

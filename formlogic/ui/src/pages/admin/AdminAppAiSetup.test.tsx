@@ -108,7 +108,7 @@ it('lists the chosen computer\'s picture models itself, and suggests the first i
   expect(done()).toEqual([true, true, true, false, false]);
   expect(title(2)).toBe('This site\'s AI runs on it');
   expect(step(2).textContent).toContain('This site\'s AI runs on Studio PC.');
-  expect(step(2).textContent).toContain('Members\' own Site AI is a separate switch: “Offer operator-funded Site AI”, in Plans & AI above. Apps do not need it.');
+  expect(step(2).textContent).toContain('Members\' own Site AI is a separate switch: “Offer operator-funded Site AI”, in Plans & AI. Apps do not need it.');
   expect(summary()).toBe('1 step left before apps can make pictures. Chat already works.');
   const select = step(4).querySelector('select')!;
   expect([...select.options].map((option) => option.textContent)).toEqual(['None: no pictures', 'Picture A (picture-model-a)', 'Picture B (picture-model-b)']);
@@ -205,7 +205,7 @@ it('adapts when the site\'s AI is the provider in the server\'s settings: Site A
   expect(step(1).textContent).toContain('This site\'s AI is the AI provider in your server settings. To run it on a computer of your own instead, link one:');
   expect(button('Connect an OAIY server', step(1))).toBeDefined();
   expect(step(2).textContent).toContain('Site AI is off, so the AI provider in your server settings is not used. Turning it on lets apps, and members, use it. Your provider may charge you for each request.');
-  expect(step(2).textContent).toContain('It is the same switch as “Offer operator-funded Site AI”, in Plans & AI above.');
+  expect(step(2).textContent).toContain('It is the same switch as “Offer operator-funded Site AI”, in Plans & AI.');
   await act(async () => button('Turn on Site AI')!.click());
   expect(put).toHaveBeenCalledWith({ ...plans, siteAiEnabled: true });
   expect(onReload).toHaveBeenCalledTimes(1);

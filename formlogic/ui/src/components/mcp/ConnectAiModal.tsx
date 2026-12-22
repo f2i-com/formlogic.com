@@ -305,7 +305,7 @@ export function ConnectAiModal({ isOpen, onClose, appId, appName, creator = fals
               onRetry={() => { setSessionsError(null); load(); }}
             />
           ) : sessions.length === 0 ? (
-            <p className="text-xs text-gray-400 dark:text-slate-500">No active connections.</p>
+            <p className="text-xs text-gray-500 dark:text-slate-400">No active connections.</p>
           ) : (
             <div className="rounded-xl border border-gray-200/80 dark:border-slate-700/60 divide-y divide-gray-100 dark:divide-slate-800">
               {sessions.map((s) => (
@@ -317,12 +317,12 @@ export function ConnectAiModal({ isOpen, onClose, appId, appName, creator = fals
                         ? <span className="text-amber-600 dark:text-amber-400 font-medium"> · reads &amp; writes records</span>
                         : (s.scopes || []).includes('responses:read')
                           ? <span className="text-amber-600 dark:text-amber-400 font-medium"> · reads submissions</span>
-                          : <span className="text-gray-400 dark:text-slate-500"> · no submission data</span>}
+                          : <span className="text-gray-500 dark:text-slate-400"> · no submission data</span>}
                       {(s.scopes || []).includes('connector:command')
                         ? <span className="text-primary-600 dark:text-primary-400 font-medium"> · controls desktop</span>
                         : null}
                     </p>
-                    <p className="text-gray-400 dark:text-slate-500">Created {formatRelativeTime(s.createdAt)} · expires {formatTimeUntil(s.expiresAt)} · idle {Math.round(s.idleTimeout / 60)} min</p>
+                    <p className="text-gray-500 dark:text-slate-400">Created {formatRelativeTime(s.createdAt)} · expires {formatTimeUntil(s.expiresAt)} · idle {Math.round(s.idleTimeout / 60)} min</p>
                   </div>
                   <button onClick={() => revoke(s.id)} className="text-gray-400 hover:text-red-500 cursor-pointer shrink-0" aria-label="Revoke connection"><Trash2 className="h-4 w-4" /></button>
                 </div>

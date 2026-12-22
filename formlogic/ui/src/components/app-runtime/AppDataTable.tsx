@@ -388,7 +388,7 @@ function FormRecords() {
         const answers = r.answers as Record<string, unknown> | undefined;
         const raw = answers?.[field.id];
         if (raw == null || raw === '') return '-';
-        return <span className="text-gray-400 dark:text-slate-500 italic">Linked record</span>;
+        return <span className="text-gray-500 dark:text-slate-400 italic">Linked record</span>;
       }
       const answers = r.answers as Record<string, unknown> | undefined;
       const val = answers?.[field.id];

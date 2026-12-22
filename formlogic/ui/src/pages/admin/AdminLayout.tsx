@@ -1,5 +1,5 @@
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { Activity, Package, Stethoscope, Users, Wrench } from 'lucide-react';
+import { Activity, History, Package, Stethoscope, Users, Wrench } from 'lucide-react';
 import { Header } from '../../components/layout/Header';
 import { PageBody } from '../../components/layout/PageBody';
 import { SectionNav } from '../../components/ui/SectionNav';
@@ -13,6 +13,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle';
  * Every section is a real routed PAGE (deep-linkable, no modals):
  *   /admin           Overview — instance counters
  *   /admin/users     User directory → /admin/users/:id detail pages
+ *   /admin/activity  The audit log: who did what, to which account
  *   /admin/platform  Maintenance mode · session boot · broadcasts
  *   /admin/upgrade   In-place release upgrades + backups
  *   /admin/doctor    Deep-health diagnostics (admin-only server-side too)
@@ -26,6 +27,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 const SECTIONS = [
   { value: 'overview', to: '/admin', end: true, label: 'Overview', icon: Activity },
   { value: 'users', to: '/admin/users', end: false, label: 'Users', icon: Users },
+  { value: 'activity', to: '/admin/activity', end: true, label: 'Activity', icon: History },
   { value: 'platform', to: '/admin/platform', end: true, label: 'Platform', icon: Wrench },
   { value: 'upgrade', to: '/admin/upgrade', end: true, label: 'Updates', icon: Package },
   { value: 'doctor', to: '/admin/doctor', end: true, label: 'System health', icon: Stethoscope },

@@ -431,8 +431,8 @@ export function DashboardBuilder(props: DashboardBuilderProps) {
           <Paintbrush className="h-3.5 w-3.5" />
           Theme CSS{customCss.trim() ? ' •' : ''}
         </button>
-        <p className="text-xs text-gray-400 dark:text-slate-500 hidden sm:block">Drag the handle to move · drag the corner to resize · double-click a widget to edit it</p>
-        <p className="text-xs text-gray-400 dark:text-slate-500 sm:hidden">Tip: the drag-and-drop grid is easier to arrange on a larger screen.</p>
+        <p className="text-xs text-gray-500 dark:text-slate-400 hidden sm:block">Drag the handle to move · drag the corner to resize · double-click a widget to edit it</p>
+        <p className="text-xs text-gray-500 dark:text-slate-400 sm:hidden">Tip: the drag-and-drop grid is easier to arrange on a larger screen.</p>
         <div className="ml-auto flex items-center gap-2">
           <Button size="sm" variant="outline" onClick={requestCancel}>Cancel</Button>
           <Button size="sm" onClick={handleSave} disabled={saving} leftIcon={saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}>
@@ -445,7 +445,7 @@ export function DashboardBuilder(props: DashboardBuilderProps) {
         <div className="mb-3 rounded-xl border border-gray-200/80 bg-white p-3 dark:border-slate-700/60 dark:bg-slate-900/50">
           <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-xs font-semibold text-gray-700 dark:text-slate-200">Dashboard theme CSS</p>
-            <p className="text-[11px] text-gray-400 dark:text-slate-500">
+            <p className="text-[11px] text-gray-500 dark:text-slate-400">
               Applied only to this dashboard. Remote URLs and imports are stripped on save.
             </p>
           </div>
@@ -458,7 +458,7 @@ export function DashboardBuilder(props: DashboardBuilderProps) {
             placeholder={CSS_PLACEHOLDER}
             className="w-full resize-y rounded-lg border border-gray-200 bg-gray-50/60 px-3 py-2 font-mono text-xs leading-relaxed text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 app-ring-primary dark:border-slate-700 dark:bg-slate-950/50 dark:text-slate-200 dark:placeholder:text-slate-600"
           />
-          <p className="mt-1.5 text-[11px] leading-relaxed text-gray-400 dark:text-slate-500">
+          <p className="mt-1.5 text-[11px] leading-relaxed text-gray-500 dark:text-slate-400">
             Hooks: <code>.fl-dash</code> (container) · <code>.fl-dash-card</code> (boxes) ·{' '}
             <code>.fl-dash-widget--report/list/grid/text/actions/activity</code> (per kind) ·{' '}
             variables <code>--dash-card-bg</code>, <code>--dash-card-border</code>, <code>--dash-card-radius</code>,{' '}
@@ -532,7 +532,7 @@ export function DashboardBuilder(props: DashboardBuilderProps) {
             // generic starters. "Build from blank" is the classic add-widget gallery. Data templates
             // need at least one form, so with none attached only the blank path shows.
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-              <div className="flex flex-col items-center gap-2 text-gray-400 dark:text-slate-500">
+              <div className="flex flex-col items-center gap-2 text-gray-500 dark:text-slate-400">
                 <Plus className="h-8 w-8" />
                 <p className="text-sm max-w-sm">This dashboard is empty — start from a ready-made layout, or build it widget by widget.</p>
               </div>
@@ -704,7 +704,7 @@ function SimpleWidgetConfig({ widget, forms, onClose, onSave }: {
 
   const flds = fieldsOf(forms.find((f) => f.formId === formId));
   const sel = 'w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-950/50 text-sm text-gray-900 dark:text-white px-3 py-2 focus:outline-none focus:ring-2 app-ring-primary';
-  const lbl = 'text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500';
+  const lbl = 'text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400';
 
   const save = () => {
     const patch: Partial<DashboardWidget> = { title: title.trim() || undefined };
@@ -738,7 +738,7 @@ function SimpleWidgetConfig({ widget, forms, onClose, onSave }: {
       <div className="flex max-h-[calc(90dvh_-_8rem)] flex-col">
         <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-4">
           <div>
-            <label className={lbl}>Title <span className="normal-case font-normal text-gray-400">(optional)</span></label>
+            <label className={lbl}>Title <span className="normal-case font-normal text-gray-500 dark:text-slate-400">(optional)</span></label>
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={kindLabel} className={`mt-1.5 ${sel}`} />
           </div>
 
@@ -793,10 +793,10 @@ function SimpleWidgetConfig({ widget, forms, onClose, onSave }: {
                 </select>
               </div>
               <div>
-                <label className={lbl}>Columns <span className="normal-case font-normal text-gray-400">(none = automatic)</span></label>
+                <label className={lbl}>Columns <span className="normal-case font-normal text-gray-500 dark:text-slate-400">(none = automatic)</span></label>
                 <div className="mt-1.5 max-h-44 overflow-y-auto rounded-lg border border-gray-200 dark:border-slate-700 divide-y divide-gray-100 dark:divide-slate-800">
                   {flds.length === 0 ? (
-                    <p className="px-3 py-2 text-sm text-gray-400">This form has no fields.</p>
+                    <p className="px-3 py-2 text-sm text-gray-500 dark:text-slate-400">This form has no fields.</p>
                   ) : flds.map((f) => (
                     <label key={f.id} className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 dark:text-slate-300 cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800/50">
                       <input
@@ -987,14 +987,14 @@ function CopyDashboardModal({ currentAppId, builderForms, scope, onClose, onRepl
                     className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-sm cursor-pointer transition-colors ${pickedId === a.id ? 'app-border-primary app-bg-primary-light app-text-primary' : 'border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800'}`}
                   >
                     <span className="truncate font-medium">{a.name}</span>
-                    <span className="shrink-0 text-xs text-gray-400 dark:text-slate-500">
+                    <span className="shrink-0 text-xs text-gray-500 dark:text-slate-400">
                       {a.sharedForms} shared form{a.sharedForms === 1 ? '' : 's'} · {a.usable}/{a.total} widget{a.total === 1 ? '' : 's'} will copy
                     </span>
                   </button>
                 ))}
               </div>
               {loadingDetail && (
-                <p className="flex items-center gap-2 text-xs text-gray-400 dark:text-slate-500"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Checking which widgets fit…</p>
+                <p className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Checking which widgets fit…</p>
               )}
               {error && !loadingDetail && <p className="text-xs text-red-500">{error}</p>}
               {detail && !loadingDetail && (
@@ -1003,7 +1003,7 @@ function CopyDashboardModal({ currentAppId, builderForms, scope, onClose, onRepl
                   {skipped > 0 && <> ({skipped} skipped — their forms aren't in this {hereLabel})</>}.
                   {usable.length > 0
                     ? <span className="mt-1 block text-xs text-amber-600 dark:text-amber-400">Copying replaces every widget currently in this draft.</span>
-                    : <span className="mt-1 block text-xs text-gray-400 dark:text-slate-500">None of its widgets use a form that's in this {hereLabel}.</span>}
+                    : <span className="mt-1 block text-xs text-gray-500 dark:text-slate-400">None of its widgets use a form that's in this {hereLabel}.</span>}
                 </div>
               )}
             </>

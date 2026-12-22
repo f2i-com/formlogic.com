@@ -132,6 +132,7 @@ export default function DiagramPage() {
   // navigation. Subtracting a 4rem header that is not there left a dead band under the canvas.
   return (
     <div className="flex h-[calc(100dvh-var(--fl-mobile-nav-h)-var(--fl-system-top,0px)-var(--fl-demo-banner-h,0px))] min-h-0 flex-col md:h-[calc(100dvh-var(--fl-nav-top,0px)-var(--fl-nav-bottom,0px)-var(--fl-system-top,0px)-var(--fl-demo-banner-h,0px))]">
+      <h1 className="sr-only">{diagram?.name || 'Diagram'}</h1>
       {/* @container/bar: the Timeline's word gives way to its icon by the bar's own width. */}
       <div className="@container/bar flex flex-none items-center gap-1.5 border-b border-gray-200 bg-white px-2 py-1.5 dark:border-slate-700/60 dark:bg-slate-900 sm:gap-3 sm:px-4 sm:py-2">
         <Link

@@ -592,12 +592,12 @@ export function PackDetailView({ slug, onBack, onInstalled, installedCatalogIds 
                   <div className="flex items-center gap-2">
                     <Badge variant="default" size="sm">v{v.version}</Badge>
                     <span>{parseServerDate(v.created_at).toLocaleDateString()}</span>
-                    <span className="text-gray-400 dark:text-slate-500">
+                    <span className="text-gray-500 dark:text-slate-400">
                       {v.form_count} forms, {v.app_count} apps
                     </span>
                   </div>
                   {v.changelog && (
-                    <p className="mt-0.5 ml-0.5 text-gray-500 dark:text-slate-500">{v.changelog}</p>
+                    <p className="mt-0.5 ml-0.5 text-gray-500 dark:text-slate-400">{v.changelog}</p>
                   )}
                 </div>
               ))}
@@ -666,7 +666,7 @@ export function PackDetailView({ slug, onBack, onInstalled, installedCatalogIds 
                 <div className="flex items-center gap-2">
                   <span className="font-medium text-gray-700 dark:text-slate-300">{r.userName}</span>
                   {renderStars(r.rating, 'h-3 w-3')}
-                  <span className="text-gray-400 dark:text-slate-500">
+                  <span className="text-gray-500 dark:text-slate-400">
                     {parseServerDate(r.createdAt).toLocaleDateString()}
                   </span>
                 </div>
@@ -677,7 +677,7 @@ export function PackDetailView({ slug, onBack, onInstalled, installedCatalogIds 
             ))}
           </div>
         ) : (
-          <p className="text-xs text-gray-400 dark:text-slate-500">No reviews yet.</p>
+          <p className="text-xs text-gray-500 dark:text-slate-400">No reviews yet.</p>
         )}
       </div>}
     </div>

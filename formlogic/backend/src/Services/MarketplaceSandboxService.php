@@ -31,7 +31,9 @@ use RuntimeException;
 class MarketplaceSandboxService
 {
     public const SESSION_TTL_SECONDS = 1800;
-    private const MAX_SWEEP_PER_CALL = 25;
+    private const MAX_SESSIONS = 200;
+    /** Sessions one address holds at once: a busy office's, and a tenth of all there are. */
+    private const MAX_SESSIONS_PER_ADDRESS = 20;
     /**
      * The account every demo is counted as for the workers one account's apps may hold at once
      * (NativeAppService::ownedBy), and the owner a demo's backend is told it is serving. All the
@@ -443,11 +445,16 @@ HTML;
      *   slug: string
      * }
      */
-    public function createSession(array $catalog): array
+    public function createSession(array $catalog, ?string $address = null): array
     {
-        $this->sweepExpired();
-        $activeDirs = is_dir($this->sandboxRoot) ? (glob($this->sandboxRoot . '/sbx*', GLOB_ONLYDIR) ?: []) : [];
-        if (count($activeDirs) >= 200) {
+        $active = $this->sweepExpired();
+        // Past its share, an address's new session takes the place of the one it used longest ago:
+        // one visitor could otherwise hold every session the site has. The address is kept hashed.
+        $visitor = $address === null ? null : substr(hash_hmac('sha256', "mktdemo-address|{$address}", $this->signingSecret), 0, 32);
+        $theirs = $visitor === null ? [] : array_filter($active, static fn(array $session): bool => $session['visitor'] === $visitor);
+        uasort($theirs, static fn(array $a, array $b): int => $a['usedAt'] <=> $b['usedAt']);
+        $replaced = array_slice(array_keys($theirs), 0, max(0, count($theirs) - self::MAX_SESSIONS_PER_ADDRESS + 1));
+        if (count($active) - count($replaced) >= self::MAX_SESSIONS) {
             throw new RuntimeException('Live sandbox demos are currently at capacity. Try again shortly.', 429);
         }
         $demoAppId = (string) ($catalog['demo_app_id'] ?? '');
@@ -460,6 +467,9 @@ HTML;
             throw new RuntimeException('Demo bundle is unavailable.', 404);
         }
         $info = self::inspectProject($project);
+        foreach ($replaced as $dir) {
+            $this->removeDirRecursive($dir);
+        }
 
         $design = CatalogueBrand::options($project['files'] ?? []);
         $sessionId = 'sbx' . bin2hex(random_bytes(12));
@@ -478,6 +488,7 @@ HTML;
             'renderMode' => $info['renderMode'],
             'expiresAt' => $expiresAt,
             'createdAt' => time(),
+            'visitor' => $visitor,
         ];
         file_put_contents($sessionDir . '/meta.json', json_encode($meta, JSON_THROW_ON_ERROR));
         try {
@@ -1733,31 +1744,32 @@ JS;
     }
 
     /** Lazily remove expired visitor sandbox directories. */
-    private function sweepExpired(): void
+    /**
+     * Remove every session that has ended, and answer the ones that have not. Called for each new
+     * session and by the minute's dispatcher (bin/native-record-dispatch.php), so a visitor's
+     * records don't stay until somebody else opens a demo.
+     *
+     * @return array<string, array{visitor: ?string, usedAt: int}> by directory
+     */
+    public function sweepExpired(): array
     {
-        if (!is_dir($this->sandboxRoot)) {
-            return;
-        }
         $now = time();
-        $removed = 0;
-        foreach (glob($this->sandboxRoot . '/sbx*', GLOB_ONLYDIR) ?: [] as $dir) {
-            if ($removed >= self::MAX_SWEEP_PER_CALL) {
-                break;
-            }
-            $metaFile = $dir . '/meta.json';
-            $expired = false;
-            if (is_file($metaFile)) {
-                $meta = json_decode((string) @file_get_contents($metaFile), true);
-                $exp = is_array($meta) ? (int) ($meta['expiresAt'] ?? 0) : 0;
-                $expired = $exp > 0 && $exp < $now - 60;
-            } else {
-                $expired = (int) @filemtime($dir) < $now - self::SESSION_TTL_SECONDS;
-            }
-            if ($expired) {
+        $active = [];
+        foreach (is_dir($this->sandboxRoot) ? glob($this->sandboxRoot . '/sbx*', GLOB_ONLYDIR) ?: [] : [] as $dir) {
+            $meta = json_decode((string) @file_get_contents($dir . '/meta.json'), true);
+            // One whose own record can't be read (still being made, or cut short) goes by its age.
+            $expiresAt = (int) ($meta['expiresAt'] ?? 0) ?: (int) @filemtime($dir) + self::SESSION_TTL_SECONDS;
+            if ($expiresAt < $now - 60) {
                 $this->removeDirRecursive($dir);
-                $removed++;
+                continue;
             }
+            $used = [(int) ($meta['createdAt'] ?? 0)];
+            foreach (['/ui-state.json', '/private/data/application.sqlite', '/private/data/application.sqlite-wal'] as $file) {
+                $used[] = is_file($dir . $file) ? (int) @filemtime($dir . $file) : 0;
+            }
+            $active[$dir] = ['visitor' => $meta['visitor'] ?? null, 'usedAt' => max($used)];
         }
+        return $active;
     }
 
     private function removeDirRecursive(string $dir): void

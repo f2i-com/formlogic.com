@@ -151,7 +151,7 @@ function MasterList<T extends { id: string; name: string }>({ label, items, sele
 }) {
   return (
     <div className="min-w-0 space-y-2">
-      <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-500">{label}</p>
+      <p className="px-1 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">{label}</p>
       {items.map((item) => {
         const active = item.id === selectedId;
         return (
@@ -164,7 +164,7 @@ function MasterList<T extends { id: string; name: string }>({ label, items, sele
             <div className={`p-2 rounded-lg shrink-0 ${active ? '' : 'bg-gray-100 dark:bg-slate-800'}`}>{renderIcon(item, active)}</div>
             <div className="min-w-0 flex-1">
               <span className="block text-sm font-medium text-gray-900 dark:text-white truncate">{item.name}</span>
-              <span className="block text-xs text-gray-400 dark:text-slate-500 truncate">{itemMeta(item)}</span>
+              <span className={`block text-xs truncate ${active ? 'text-gray-700 dark:text-slate-300' : 'text-gray-500 dark:text-slate-400'}`}>{itemMeta(item)}</span>
             </div>
           </button>
         );
@@ -254,7 +254,7 @@ function ChartsPanel({ reports, appName, isOwner, onNew, onEdit, onDelete }: {
               {selected.description && <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">{selected.description}</p>}
             </div>
             <div className="flex items-center gap-1 shrink-0">
-              <button onClick={handleExport} disabled={!result || running} aria-label="Print or save as PDF" title="Opens your browser's print dialog — choose “Save as PDF”." className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm rounded-lg border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50">
+              <button onClick={handleExport} disabled={!result || running} aria-label="Print / Save PDF" title="Opens your browser's print dialog — choose “Save as PDF”." className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm rounded-lg border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50">
                 <Download className="h-4 w-4" /><span className="hidden sm:inline">Print / Save PDF</span>
               </button>
               {isOwner && <>
@@ -308,7 +308,7 @@ function DocumentsPanel({ documents, allItems, appName, isOwner, hasCharts, onNe
           action={isOwner ? (
             <div className="flex flex-col items-center gap-2">
               <button onClick={onNew} disabled={!hasCharts} title={hasCharts ? undefined : 'Create a chart report first'} className="app-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium cursor-pointer disabled:opacity-50"><Plus className="h-4 w-4" /> New document</button>
-              {!hasCharts && <p className="text-xs text-gray-400 dark:text-slate-500">Create a chart report first.</p>}
+              {!hasCharts && <p className="text-xs text-gray-500 dark:text-slate-400">Create a chart report first.</p>}
             </div>
           ) : undefined}
         />
@@ -333,7 +333,7 @@ function DocumentsPanel({ documents, allItems, appName, isOwner, hasCharts, onNe
       <div className="min-w-0 rounded-2xl border border-gray-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-900/50 p-5 min-h-[240px]">
         {selected && (
           <div className="flex items-center justify-end gap-1 mb-3">
-            <button onClick={handleExport} aria-label="Print or save as PDF" title="Opens your browser's print dialog — choose “Save as PDF”." className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm rounded-lg border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <button onClick={handleExport} aria-label="Print / Save PDF" title="Opens your browser's print dialog — choose “Save as PDF”." className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm rounded-lg border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
               <Download className="h-4 w-4" /><span className="hidden sm:inline">Print / Save PDF</span>
             </button>
             {isOwner && <>

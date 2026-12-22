@@ -144,13 +144,13 @@ export function EventPicker({
           className="scrollbar-thin z-[200] overflow-y-auto rounded-xl border border-gray-200 bg-white py-1 shadow-2xl shadow-gray-900/15 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/50"
         >
           {grouped.length === 0 ? (
-            <div className="px-3 py-2 text-xs text-gray-400 dark:text-slate-500">
+            <div className="px-3 py-2 text-xs text-gray-500 dark:text-slate-400">
               No catalog event matches "{query}". Keep typing to use a custom event.
             </div>
           ) : (
             grouped.map(({ group, entries }) => (
               <div key={group.id} className="py-1">
-                <p className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">
+                <p className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
                   {group.label}
                 </p>
                 {entries.map((entry) => {
@@ -172,7 +172,7 @@ export function EventPicker({
                           : 'text-gray-700 hover:bg-gray-50 dark:text-slate-300 dark:hover:bg-slate-800',
                       )}
                     >
-                      <span className="mt-0.5 flex h-4 w-4 flex-none items-center justify-center text-gray-400 dark:text-slate-500">
+                      <span className="mt-0.5 flex h-4 w-4 flex-none items-center justify-center text-gray-500 dark:text-slate-400">
                         {entry.kind === 'teach' ? <Lightbulb className="h-3.5 w-3.5" /> : active ? <Check className="h-3.5 w-3.5" /> : null}
                       </span>
                       <span className="min-w-0 flex-1">

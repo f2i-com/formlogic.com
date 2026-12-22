@@ -244,7 +244,7 @@ export function AdminAppAiSetup({ setup, settings, desktop, onReload, onSaved }:
           {source === 'computer' && (
             <>
               <p className={muted}>This site&apos;s AI runs on <strong className="text-gray-900 dark:text-white">{name}</strong>.</p>
-              {!setup.provider.on && <p className={small}>Members&apos; own Site AI is a separate switch: {SITE_AI_SWITCH}, in Plans &amp; AI above. Apps do not need it.</p>}
+              {!setup.provider.on && <p className={small}>Members&apos; own Site AI is a separate switch: {SITE_AI_SWITCH}, in <Link to="/admin/platform#plans" className="font-medium text-primary-600 underline underline-offset-2 dark:text-primary-300">Plans &amp; AI</Link>. Apps do not need it.</p>}
               {others.length > 0 && (
                 <>
                   <p className={small}>Your other linked computers:</p>
@@ -269,7 +269,7 @@ export function AdminAppAiSetup({ setup, settings, desktop, onReload, onSaved }:
             : (
               <>
                 <p className={muted}>Site AI is off, so {PROVIDER} is not used. Turning it on lets apps, and members, use it. Your provider may charge you for each request.</p>
-                <p className={small}>It is the same switch as {SITE_AI_SWITCH}, in Plans &amp; AI above.</p>
+                <p className={small}>It is the same switch as {SITE_AI_SWITCH}, in <Link to="/admin/platform#plans" className="font-medium text-primary-600 underline underline-offset-2 dark:text-primary-300">Plans &amp; AI</Link>.</p>
                 <Button size="sm" isLoading={busy === 'site-ai'} disabled={busy !== null} onClick={() => void turnOnSiteAi()}>Turn on Site AI</Button>
               </>
             ))}

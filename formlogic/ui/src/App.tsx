@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Outlet, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { isFormLogicMainHost } from './client-runtime/detectEnvironment';
 import { isPublicPath } from './lib/publicPaths';
 import { pagePlace } from './lib/pagePlace';
@@ -45,6 +45,7 @@ const AdminUsers = lazyWithRetry(() => import('./pages/admin/AdminUsers').then(m
 const AdminUserDetail = lazyWithRetry(() => import('./pages/admin/AdminUserDetail').then(m => ({ default: m.AdminUserDetail })));
 const AdminPlatform = lazyWithRetry(() => import('./pages/admin/AdminPlatform').then(m => ({ default: m.AdminPlatform })));
 const AdminUpgrade = lazyWithRetry(() => import('./pages/admin/AdminUpgrade').then(m => ({ default: m.AdminUpgrade })));
+const AdminActivity = lazyWithRetry(() => import('./pages/admin/AdminActivity').then(m => ({ default: m.AdminActivity })));
 const AdminDoctor = lazyWithRetry(() => import('./pages/admin/AdminDoctor').then(m => ({ default: m.AdminDoctor })));
 // Acting mode: the REAL owner UIs (app manager, builder, flows) mounted for another
 // user's resources — AdminActingBoundary resolves the owner + rewrites API calls.
@@ -368,13 +369,13 @@ const workspacePages = <>
   </Route>
 </>;
 
-const editorPages = <>
+const editorPages = <Route element={<main><Outlet /></main>}>
   <Route path="/builder/:formId" element={<FormBuilder />} />
   <Route path="/preview/:formId" element={<FormPreview />} />
   <Route path="/forms/:formId/screen" element={<CustomScreenPlay />} />
   <Route path="/forms/:formId/screen/edit" element={<CustomScreenStudio />} />
   <Route path="/apps/:appId/home/edit" element={<AppHomeStudio />} />
-</>;
+</Route>;
 
 function AppRoutes() {
   const { search } = useLocation();
@@ -541,6 +542,7 @@ function AppRoutes() {
           <Route path="users/:userId" element={<AdminUserDetail />} />
           <Route path="platform" element={<AdminPlatform />} />
           <Route path="upgrade" element={<AdminUpgrade />} />
+          <Route path="activity" element={<AdminActivity />} />
           <Route path="doctor" element={<AdminDoctor />} />
         </Route>
         {/* An agent's draft for the public SoftN directory, published only when its owner approves here */}

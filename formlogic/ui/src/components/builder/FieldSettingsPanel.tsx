@@ -1,4 +1,5 @@
 import { useMemo, useState, memo, type ChangeEvent } from 'react';
+import { scaleRange } from '../../lib/scaleRange';
 import { useSearchParams } from 'react-router-dom';
 import {
   Plus,
@@ -335,16 +336,16 @@ export const FieldSettingsPanel = memo(function FieldSettingsPanel({
                   max={99}
                   // The mirror of the End beside it: only a Start below the End is stored as it is
                   // typed, and the End moves up only for the Start the author settles on.
-                  {...heldNumber('scaleStart', field.properties.scaleStart ?? 1, {
+                  {...heldNumber('scaleStart', scaleRange(field.properties).start, {
                     take: (n) => {
                       const start = Math.trunc(n);
-                      if (start < 0 || start > 99 || start >= (field.properties.scaleEnd ?? 10)) return false;
+                      if (start < 0 || start > 99 || start >= scaleRange(field.properties).end) return false;
                       onUpdate({ properties: { ...field.properties, scaleStart: start } });
                       return true;
                     },
                     settle: (n) => {
                       const start = Math.max(0, Math.min(99, Math.trunc(n)));
-                      const end = field.properties.scaleEnd ?? 10;
+                      const { end } = scaleRange(field.properties);
                       onUpdate({ properties: { ...field.properties, scaleStart: start, scaleEnd: Math.max(start + 1, end) } });
                     },
                   })}
@@ -354,7 +355,7 @@ export const FieldSettingsPanel = memo(function FieldSettingsPanel({
                   type="number"
                   min={1}
                   max={100}
-                  value={endDraft?.fieldId === field.id ? endDraft.text : (field.properties.scaleEnd ?? 10)}
+                  value={endDraft?.fieldId === field.id ? endDraft.text : scaleRange(field.properties).end}
                   // An End is typed a key at a time, and the "1" of "10" is not above a Start of 1.
                   // Only an End above the Start is stored as it is typed; anything else is held here
                   // and settled when the input is left, so the Start moves down only for the End the
@@ -363,7 +364,7 @@ export const FieldSettingsPanel = memo(function FieldSettingsPanel({
                   onChange={(e) => {
                     const val = parseInt(e.target.value);
                     const end = Math.max(1, Math.min(100, val));
-                    if (!isNaN(val) && end > (field.properties.scaleStart ?? 1)) {
+                    if (!isNaN(val) && end > scaleRange(field.properties).start) {
                       setEndDraft(null);
                       onUpdate({ properties: { ...field.properties, scaleEnd: end } });
                     } else {
@@ -376,7 +377,7 @@ export const FieldSettingsPanel = memo(function FieldSettingsPanel({
                     const val = parseInt(endDraft.text);
                     if (isNaN(val)) return;
                     const end = Math.max(1, Math.min(100, val));
-                    const start = field.properties.scaleStart ?? 1;
+                    const { start } = scaleRange(field.properties);
                     onUpdate({ properties: { ...field.properties, scaleEnd: end, scaleStart: Math.min(start, end - 1) } });
                   }}
                 />
@@ -606,7 +607,7 @@ export const FieldSettingsPanel = memo(function FieldSettingsPanel({
                 placeholder="Optional starting value"
               />
               <div>
-                <p className="text-xs text-gray-500 dark:text-slate-500 mb-2">
+                <p className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                   Optional: compute the value from other fields. If set, this overrides the default.
                 </p>
                 <CalculatedFieldEditor

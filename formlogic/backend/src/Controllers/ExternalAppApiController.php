@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace FormLogic\Controllers;
 
 use FormLogic\Controllers\Concerns\JsonResponseTrait;
+use FormLogic\Database\MySQLConnection;
 use FormLogic\Helpers\IpResolver;
-use FormLogic\Services\{AccessGateService, AppService, CloudFlowRunner, FlowService, NativeAppCalls, NativeAppService, NativeRecordEventRouter, PlanService, PluginService, RateLimiter};
+use FormLogic\Services\{AccessGateService, AppService, CloudFlowRunner, FlowService, NativeAppCalls, NativeAppService, NativeRecordEventRouter, PlanService, PluginService, RateLimiter, SubmissionIdempotencyService};
 use FormLogic\Support\SessionOriginPolicy;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -35,6 +36,7 @@ class ExternalAppApiController
         private NativeRecordEventRouter $records,
         private ?NativeAppCalls $calls = null,
         private ?RateLimiter $rateLimiter = null,
+        private ?MySQLConnection $mysql = null,
     ) {}
 
     /**
@@ -306,7 +308,12 @@ class ExternalAppApiController
         $query = $input['query'] ?? [];
         $body = $input['body'] ?? null;
         $headers = is_array($input['headers'] ?? null) ? $input['headers'] : [];
-        return $this->dispatchBackendCall($request, $response, $app, $userId, $method, $path, $query, $body, $headers, 'flow');
+        try {
+            $sourceRunId = $this->flows->runForRecordWrite($input['flowRunId'] ?? null, $userId);
+        } catch (\InvalidArgumentException $e) {
+            return $this->jsonError($response, $e->getMessage(), 400);
+        }
+        return $this->dispatchBackendCall($request, $response, $app, $userId, $method, $path, $query, $body, $headers, 'flow', sourceRunId: $sourceRunId);
     }
 
     /**
@@ -373,7 +380,10 @@ class ExternalAppApiController
                 }
             }
             $groupAppIds = $this->apps->sharedDatabaseGroupAppIds($appId);
-            $subscriptions = $operation === 'read' ? [] : $this->flows->nativeRecordSubscriptionsForApps($groupAppIds);
+            // The run writing the record: the flows this starts descend from it, so one that writes
+            // what starts it stops at the depth any chain of flows does.
+            $sourceRunId = $this->flows->runForRecordWrite($input['flowRunId'] ?? null, $userId);
+            $subscriptions = $operation === 'read' ? [] : $this->flows->nativeRecordSubscriptionsForApps($groupAppIds, $sourceRunId);
             $res = $this->native->manageRecord($appId, $opInput, $subscriptions);
             if ($operation !== 'read') {
                 try { $this->native->dispatchRecordEvents($appId, $this->records->for($appId)); } catch (\Throwable) {}
@@ -413,28 +423,14 @@ class ExternalAppApiController
         $effective = $this->cloudRunner->effectiveGraph($flow);
         $offenders = CloudFlowRunner::validateCloudEligible($effective);
         $runInCloud = !$async && in_array($location, ['cloud', 'auto'], true) && $offenders === [];
+        $key = is_string($body['idempotencyKey'] ?? null) && $body['idempotencyKey'] !== '' ? $body['idempotencyKey'] : null;
+        // As long as both ledgers take. Cut short, two keys that begin alike were one.
+        $key = $key !== null && strlen($key) > 120 ? hash('sha256', $key) : $key;
 
         if ($runInCloud) {
-            try {
-                $outcome = $this->cloudRunner->run($flow, $userId, $inputs);
-            } catch (\InvalidArgumentException $e) {
-                return $this->jsonError($response, $e->getMessage(), 400);
-            } catch (\RuntimeException $e) {
-                if ($e->getMessage() === 'flow_credits_exceeded') {
-                    return $this->jsonError($response, 'Monthly cloud flow-run credits exceeded.', 402, 'flow_credits_exceeded');
-                }
-                throw $e;
-            }
-            if (($outcome['ok'] ?? false) !== true) {
-                return $this->jsonError($response, 'This flow contains nodes that cannot run in FormLogic Cloud.', 422, 'cloud_unsupported_node', ['nodes' => $outcome['nodes'] ?? []]);
-            }
-            return $this->jsonResponse($response, [
-                'runId' => $outcome['runId'],
-                'status' => $outcome['status'],
-                'result' => $outcome['result'] ?? null,
-                'error' => $outcome['error'] ?? null,
-                'executionLocation' => 'cloud',
-            ]);
+            return $key === null
+                ? $this->cloudAnswer($response, $flow, $userId, $inputs)
+                : $this->cloudAnswerOnce($response, $flow, $userId, $inputs, $key);
         }
 
         // Enqueue for desktop / browser / async execution.
@@ -442,9 +438,7 @@ class ExternalAppApiController
             $queued = $this->flows->enqueueRun($flow, [
                 'triggerEvent' => 'api.trigger',
                 'correlationId' => 'api-run-' . bin2hex(random_bytes(8)),
-                'idempotencyKey' => is_string($body['idempotencyKey'] ?? null) && $body['idempotencyKey'] !== ''
-                    ? 'api:' . $flow['id'] . ':' . substr($body['idempotencyKey'], 0, 120)
-                    : 'api:' . $flow['id'] . ':' . bin2hex(random_bytes(12)),
+                'idempotencyKey' => 'api:' . $flow['id'] . ':' . ($key ?? bin2hex(random_bytes(12))),
                 'inputSnapshot' => $inputs,
                 'runByUserId' => $userId,
             ]);
@@ -457,6 +451,105 @@ class ExternalAppApiController
             'executionLocation' => $location,
             'queued' => true,
         ], 202);
+    }
+
+    /**
+     * Runs a flow in the cloud and answers with what came of it.
+     *
+     * @param array<string, mixed> $flow
+     * @param array<array-key, mixed> $inputs
+     * @param ?string $runId the run there was, when there was one
+     */
+    private function cloudAnswer(Response $response, array $flow, string $userId, array $inputs, ?string &$runId = null): Response
+    {
+        try {
+            $outcome = $this->cloudRunner->run($flow, $userId, $inputs);
+        } catch (\InvalidArgumentException $e) {
+            return $this->jsonError($response, $e->getMessage(), 400);
+        } catch (\RuntimeException $e) {
+            if ($e->getMessage() === 'flow_credits_exceeded') {
+                return $this->jsonError($response, 'Monthly cloud flow-run credits exceeded.', 402, 'flow_credits_exceeded');
+            }
+            throw $e;
+        }
+        if (($outcome['ok'] ?? false) !== true) {
+            return $this->jsonError($response, 'This flow contains nodes that cannot run in FormLogic Cloud.', 422, 'cloud_unsupported_node', ['nodes' => $outcome['nodes'] ?? []]);
+        }
+        $runId = (string) $outcome['runId'];
+        return $this->jsonResponse($response, [
+            'runId' => $outcome['runId'],
+            'status' => $outcome['status'],
+            'result' => $outcome['result'] ?? null,
+            'error' => $outcome['error'] ?? null,
+            'executionLocation' => 'cloud',
+        ]);
+    }
+
+    /**
+     * cloudAnswer() once for a key: a run spends a credit and does what the flow does, and a
+     * client that lost the answer asks again. The ledger is the one submissions use, with the
+     * flow's id for the form's; a later request is answered from the run's log.
+     *
+     * @param array<string, mixed> $flow
+     * @param array<array-key, mixed> $inputs
+     */
+    private function cloudAnswerOnce(Response $response, array $flow, string $userId, array $inputs, string $key): Response
+    {
+        $table = 'form_submission_idempotency';
+        $scope = ['form_id' => (string) $flow['id']];
+        $hash = hash('sha256', (string) json_encode($inputs));
+        $ledger = new SubmissionIdempotencyService($this->mysql?->getConnection());
+        $reserved = $ledger->reserve($table, $scope, $userId, $key, $hash);
+        if ($reserved['state'] === 'existing') {
+            if ($reserved['payload_hash'] !== $hash) {
+                return $this->jsonResponse($response, ['error' => true, 'conflict' => true,
+                    'message' => 'This idempotency key was already used with different inputs.'], 409);
+            }
+            if (($reserved['response_id'] ?? '') !== '') {
+                return $this->storedCloudAnswer($response, $flow, (string) $reserved['response_id']);
+            }
+            $lease = $ledger->takeOver($table, $scope, $userId, $key, $hash);
+            if ($lease === null) {
+                return $this->jsonResponse($response, ['error' => true, 'processing' => true,
+                    'message' => 'This run is still in progress. Please retry in a moment.'], 409);
+            }
+        } elseif ($reserved['state'] === 'owner') {
+            $lease = $reserved['lease'];
+        } else {
+            // Nothing else tells a request sent again from a new one, so it is not run.
+            return $this->jsonResponse($response, ['error' => true, 'retryable' => true,
+                'message' => 'The run ledger is temporarily unavailable. Please retry.'], 503);
+        }
+
+        $runId = null;
+        try {
+            return $this->cloudAnswer($response, $flow, $userId, $inputs, $runId);
+        } finally {
+            if ($runId !== null) {
+                $ledger->complete($table, $scope, $key, $lease, $runId);
+            } else {
+                $ledger->release($table, $scope, $key, $lease);
+            }
+        }
+    }
+
+    /** @param array<string, mixed> $flow */
+    private function storedCloudAnswer(Response $response, array $flow, string $runId): Response
+    {
+        $read = $this->mysql?->getConnection()->prepare('SELECT status, result_json, error_json FROM flow_run_logs WHERE id = ? AND flow_definition_id = ?');
+        $read?->execute([$runId, $flow['id']]);
+        $run = $read?->fetch(\PDO::FETCH_ASSOC);
+        if (!is_array($run)) {
+            return $this->jsonError($response, 'This idempotency key has been used, and its run is no longer kept.', 409, 'run_not_kept');
+        }
+        return $this->jsonResponse($response, [
+            'runId' => $runId,
+            'status' => $run['status'],
+            'result' => $run['result_json'] === null ? null : json_decode($run['result_json']),
+            'error' => $run['error_json'] === null ? null : json_decode($run['error_json']),
+            'executionLocation' => 'cloud',
+            'idempotent' => true,
+        ]);
     }
 
     /**
@@ -475,6 +568,7 @@ class ExternalAppApiController
         array $headersIn,
         string $via,
         bool $rawPassthrough = false,
+        ?string $sourceRunId = null,
     ): Response {
         $started = hrtime(true);
         $arrived = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
@@ -628,7 +722,7 @@ class ExternalAppApiController
                 'formlogic' => ['appId' => $appId, 'userId' => $userId, 'roleId' => 'owner'],
             ];
         $groupAppIds = $this->apps->sharedDatabaseGroupAppIds($appId);
-        $subscriptions = $this->flows->nativeRecordSubscriptionsForApps($groupAppIds);
+        $subscriptions = $this->flows->nativeRecordSubscriptionsForApps($groupAppIds, $sourceRunId);
 
         $recordAudit = function (int $status, ?string $errMsg = null) use ($appId, $method, $path, $via, $started, $arrived, $isExternal): void {
             if (!$isExternal || $this->calls === null) return;

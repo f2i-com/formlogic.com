@@ -60,11 +60,14 @@ final class FormSqliteDatabaseService
         $sharedDbAppId = is_string($settings['sharedDatabaseAppId'] ?? null) && $settings['sharedDatabaseAppId'] !== ''
             ? (string) $settings['sharedDatabaseAppId']
             : $this->native->sharedDatabaseAppId($appId);
-        if ($sharedDbAppId !== null && $sharedDbAppId !== $appId) {
+        // The app whose database this one uses can be gone. The page still has to open, to say so
+        // and to let another database be chosen: "App not found" was said of this app.
+        $ownerMissing = $sharedDbAppId !== null && $sharedDbAppId !== $appId && $this->apps->getApp($sharedDbAppId) === null;
+        if ($sharedDbAppId !== null && $sharedDbAppId !== $appId && !$ownerMissing) {
             $this->requireOwnedApp($sharedDbAppId, $ownerId);
         }
         $canonicalDbAppId = $sharedDbAppId ?? $appId;
-        $hasManagedDb = $this->native->hasManagedDatabase($canonicalDbAppId);
+        $hasManagedDb = !$ownerMissing && $this->native->hasManagedDatabase($canonicalDbAppId);
         $unifiedSqlite = !empty($settings['unifiedSqlite']) || $hasManagedDb;
 
         $tables = [];
@@ -184,6 +187,7 @@ final class FormSqliteDatabaseService
             'hasDatabase' => $hasManagedDb,
             'sharedDatabaseAppId' => $sharedDbAppId,
             'databaseAppId' => $canonicalDbAppId,
+            'databaseOwnerMissing' => $ownerMissing,
             'databaseOwner' => $dbOwner ? [
                 'id' => $dbOwner['id'],
                 'name' => $dbOwner['name'],
@@ -214,7 +218,7 @@ final class FormSqliteDatabaseService
             ? (string) $settings['sharedDatabaseAppId']
             : null;
         if ($sharedDbAppId !== null && $sharedDbAppId !== $appId) {
-            $this->requireOwnedApp($sharedDbAppId, $ownerId);
+            $this->requireDatabaseOwner($sharedDbAppId, $ownerId);
         }
         $canonicalDbAppId = $sharedDbAppId ?? $appId;
 
@@ -249,7 +253,7 @@ final class FormSqliteDatabaseService
             ? (string) $settings['sharedDatabaseAppId']
             : null;
         if ($sharedDbAppId !== null && $sharedDbAppId !== $appId) {
-            $this->requireOwnedApp($sharedDbAppId, $ownerId);
+            $this->requireDatabaseOwner($sharedDbAppId, $ownerId);
         }
         $canonicalDbAppId = $sharedDbAppId ?? $appId;
         if (!$this->native->hasManagedDatabase($canonicalDbAppId)) {
@@ -266,9 +270,12 @@ final class FormSqliteDatabaseService
      * or when adding a form to a Unified SQLite Form App).
      *
      * @param array<string, mixed> $form
+     * @param array<string, mixed>|null $former the binding the form had to a table still in this
+     *   database, which was made for it: it goes back to that table, and the rows are made the
+     *   form's records as they are now
      * @return array{table: string, columnsAdded: int, rowsMigrated: int}|null
      */
-    public function syncSingleFormSchema(string $databaseAppId, array $form, ?string $preferredTable = null): ?array
+    public function syncSingleFormSchema(string $databaseAppId, array $form, ?string $preferredTable = null, ?array $former = null): ?array
     {
         $formId = (string) ($form['id'] ?? '');
         if (!$formId) {
@@ -292,6 +299,10 @@ final class FormSqliteDatabaseService
         $alreadyBoundToDb = $existingBinding !== null
             && ($existingBinding['appId'] ?? null) === $databaseAppId
             && preg_match('/^[A-Za-z][A-Za-z0-9_]{0,62}$/D', $existingTable) === 1;
+        $returning = !$alreadyBoundToDb && $former !== null && preg_match('/^[A-Za-z][A-Za-z0-9_]{0,62}$/D', (string) ($former['table'] ?? '')) === 1;
+        if ($returning) {
+            $existingBinding = $former;
+        }
 
         $fields = is_array($form['fields'] ?? null) ? $form['fields'] : [];
         $fieldDefs = $this->extractSqlColumnsFromFields($fields);
@@ -303,6 +314,7 @@ final class FormSqliteDatabaseService
 
         $this->native->withDatabase($databaseAppId, function (PDO $db) use (
             $alreadyBoundToDb,
+            $returning,
             $existingBinding,
             $preferredTable,
             $form,
@@ -315,7 +327,7 @@ final class FormSqliteDatabaseService
             $existingTables = $db->query("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND substr(name,1,1) != '_'")->fetchAll(PDO::FETCH_COLUMN);
             $existingTablesSet = array_fill_keys(array_map('strval', $existingTables), true);
 
-            if ($alreadyBoundToDb) {
+            if ($alreadyBoundToDb || ($returning && isset($existingTablesSet[(string) $existingBinding['table']]))) {
                 $tableName = (string) $existingBinding['table'];
             } else {
                 $baseName = self::sanitizeTableName($preferredTable ?: (string) ($form['title'] ?? 'records'));
@@ -364,20 +376,32 @@ final class FormSqliteDatabaseService
                     $existingCols['_submitted_by_user_id'] = '_submitted_by_user_id';
                 }
                 $prevColumns = is_array($existingBinding['columns'] ?? null) ? $existingBinding['columns'] : [];
-                $usedCols = array_fill_keys(array_values($existingCols), true);
+                $usedCols = array_fill_keys(array_keys($existingCols), true);
+                // The columns another field has. Two field ids can come to one column name
+                // ("Email" and "email", "a_b" and "a__b"): given the column the first has, the
+                // second wrote its answers over the first's.
+                $taken = [];
+                foreach ($fieldDefs as $def) {
+                    $had = strtolower((string) ($prevColumns[$def['fieldId']] ?? ''));
+                    if (isset($existingCols[$had]) && !isset($taken[$had])) {
+                        $columnMap[$def['fieldId']] = $existingCols[$had];
+                        $taken[$had] = true;
+                    }
+                }
                 foreach ($fieldDefs as $def) {
                     $fid = $def['fieldId'];
-                    if (isset($prevColumns[$fid]) && isset($existingCols[strtolower((string) $prevColumns[$fid])])) {
-                        $columnMap[$fid] = $existingCols[strtolower((string) $prevColumns[$fid])];
+                    if (isset($columnMap[$fid])) {
                         continue;
                     }
-                    if (isset($existingCols[strtolower($def['colName'])])) {
-                        $columnMap[$fid] = $existingCols[strtolower($def['colName'])];
+                    if (isset($existingCols[$def['colName']]) && !isset($taken[$def['colName']])) {
+                        $columnMap[$fid] = $existingCols[$def['colName']];
+                        $taken[$def['colName']] = true;
                         continue;
                     }
                     // Safe ALTER TABLE ADD COLUMN for new form fields
                     $newCol = self::uniqueColName($def['colName'], $usedCols);
                     $usedCols[$newCol] = true;
+                    $taken[$newCol] = true;
                     $db->exec("ALTER TABLE {$qTable} ADD COLUMN " . self::quoteIdent($newCol) . ' ' . $def['sqlType']);
                     $columnMap[$fid] = $newCol;
                     $columnsAdded++;
@@ -386,9 +410,9 @@ final class FormSqliteDatabaseService
         });
 
         // Migrate any existing legacy per-form responses when binding a form for the first time
-        $rowsMigrated = 0;
+        $rowsMigrated = $copiedUpTo = 0;
         if (!$alreadyBoundToDb && ($createdNewTable || $tableName !== '')) {
-            $rowsMigrated = $this->migrateLegacyFormResponses($formId, $databaseAppId, $tableName, $columnMap);
+            $rowsMigrated = $this->migrateLegacyFormResponses($formId, $databaseAppId, $tableName, $columnMap, $copiedUpTo, $returning && !$createdNewTable);
         }
 
         // Persist live nativeTableBinding on the form
@@ -416,9 +440,15 @@ final class FormSqliteDatabaseService
             'columns' => $columnMap,
             'createdAtColumn' => $createdAtCol,
             'statusColumn' => $statusCol,
-            'managedByForm' => true,
+            // A form linked to a table of the app's own is brought up to date here too. The table
+            // stays the app's: a form's retention period deletes only rows of a table made for it.
+            'managedByForm' => !$alreadyBoundToDb || ($existingBinding['managedByForm'] ?? false) === true,
         ];
         $this->updateFormSettingsRaw($formId, $fSettings);
+        if (!$alreadyBoundToDb) {
+            // What was submitted while the rest was copied went to the form's own database.
+            $rowsMigrated += $this->migrateLegacyFormResponses($formId, $databaseAppId, $tableName, $columnMap, $copiedUpTo);
+        }
 
         return [
             'table' => $tableName,
@@ -805,6 +835,14 @@ final class FormSqliteDatabaseService
         return $app;
     }
 
+    private function requireDatabaseOwner(string $databaseAppId, string $ownerId): void
+    {
+        if ($this->apps->getApp($databaseAppId) === null) {
+            throw new RuntimeException('The app whose database this one uses is no longer here. Choose another database for it, or let it have its own.', 409);
+        }
+        $this->requireOwnedApp($databaseAppId, $ownerId);
+    }
+
     /** @return list<array{formId: string, title: string, table: string, columnsAdded: int, rowsMigrated: int}> */
     private function syncAppFormsInternal(string $appId, string $databaseAppId, string $ownerId): array
     {
@@ -876,8 +914,15 @@ final class FormSqliteDatabaseService
         return ($row['mode'] ?? '') === 'private' || ($row['state'] ?? '') === 'enabling';
     }
 
-    /** @param array<string, string> $columnMap */
-    private function migrateLegacyFormResponses(string $formId, string $databaseAppId, string $tableName, array $columnMap): int
+    /**
+     * Copy a form's own rows to the table it is kept in.
+     *
+     * @param array<string, string> $columnMap
+     * @param int $afterRowId only those that came after this one; the last one read, afterwards
+     * @param bool $replace the table held this form's records before: a row that is there already
+     *   becomes the record as it is now, and one the form no longer has goes
+     */
+    private function migrateLegacyFormResponses(string $formId, string $databaseAppId, string $tableName, array $columnMap, int &$afterRowId, bool $replace = false): int
     {
         $dbPath = $this->sqlite->getFormDbPath($formId);
         if (!is_file($dbPath)) {
@@ -885,22 +930,28 @@ final class FormSqliteDatabaseService
         }
         try {
             $src = $this->sqlite->getFormDatabase($formId, true);
-        } catch (\Throwable) {
-            return 0;
+        } catch (\Throwable $e) {
+            // Taken for a form with no records, one whose own database could not be read was
+            // bound to an empty table, and showed none.
+            throw new RuntimeException('The form\'s own records could not be read. Try again shortly.', 409, $e);
         }
         $migrated = 0;
         $batchSize = 500;
-        $this->native->withDatabase($databaseAppId, static function (PDO $db) use ($src, $tableName, $columnMap, $batchSize, &$migrated): void {
+        $this->native->withDatabase($databaseAppId, static function (PDO $db) use ($src, $tableName, $columnMap, $batchSize, $replace, &$migrated, &$afterRowId): void {
             $qTable = self::quoteIdent($tableName);
             $pragma = $db->query("PRAGMA table_info({$qTable})")->fetchAll(PDO::FETCH_ASSOC);
             $colTypes = [];
             foreach ($pragma as $c) {
                 $colTypes[(string) $c['name']] = strtoupper((string) ($c['type'] ?? 'TEXT'));
             }
-            $lastRowId = 0;
+            $keep = null;
+            if ($replace) {
+                $db->exec('CREATE TEMP TABLE _still_there (id TEXT PRIMARY KEY)');
+                $keep = $db->prepare('INSERT OR IGNORE INTO _still_there (id) VALUES (?)');
+            }
             $fetch = $src->prepare('SELECT rowid AS _rowid, id, answers, metadata, status, submitted_at, updated_at FROM responses WHERE rowid > :last ORDER BY rowid ASC LIMIT :lim');
             while (true) {
-                $fetch->bindValue(':last', $lastRowId, PDO::PARAM_INT);
+                $fetch->bindValue(':last', $afterRowId, PDO::PARAM_INT);
                 $fetch->bindValue(':lim', $batchSize, PDO::PARAM_INT);
                 $fetch->execute();
                 $rows = $fetch->fetchAll(PDO::FETCH_ASSOC);
@@ -910,7 +961,7 @@ final class FormSqliteDatabaseService
                 $db->beginTransaction();
                 try {
                     foreach ($rows as $row) {
-                        $lastRowId = (int) $row['_rowid'];
+                        $afterRowId = (int) $row['_rowid'];
                         $answers = is_string($row['answers'] ?? null) ? json_decode($row['answers'], true) : [];
                         if (!is_array($answers)) $answers = [];
                         $metadata = is_string($row['metadata'] ?? null) ? json_decode($row['metadata'], true) : [];
@@ -923,9 +974,10 @@ final class FormSqliteDatabaseService
                             $cols[] = '"id"';
                             $vals[] = (string) ($row['id'] ?? bin2hex(random_bytes(8)));
                         }
+                        $keep?->execute([(string) $row['id']]);
                         foreach ($columnMap as $fid => $colName) {
-                            if (!array_key_exists($fid, $answers) || !isset($colTypes[$colName])) continue;
-                            $v = $answers[$fid];
+                            if ((!$replace && !array_key_exists($fid, $answers)) || !isset($colTypes[$colName])) continue;
+                            $v = $answers[$fid] ?? null;
                             if (is_array($v)) {
                                 $v = json_encode($v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
                             } elseif (is_bool($v)) {
@@ -960,7 +1012,10 @@ final class FormSqliteDatabaseService
                         }
                         if ($cols === []) continue;
                         $placeholders = implode(', ', array_fill(0, count($cols), '?'));
-                        $ins = $db->prepare("INSERT OR IGNORE INTO {$qTable} (" . implode(', ', $cols) . ") VALUES ({$placeholders})");
+                        $into = "{$qTable} (" . implode(', ', $cols) . ") VALUES ({$placeholders})";
+                        $ins = $db->prepare($replace
+                            ? "INSERT INTO {$into} ON CONFLICT(\"id\") DO UPDATE SET " . implode(', ', array_map(static fn (string $col): string => "{$col} = excluded.{$col}", $cols))
+                            : "INSERT OR IGNORE INTO {$into}");
                         $ins->execute($vals);
                         $migrated += $ins->rowCount();
                     }
@@ -973,8 +1028,93 @@ final class FormSqliteDatabaseService
                     break;
                 }
             }
+            if ($replace) {
+                $db->exec("DELETE FROM {$qTable} WHERE \"id\" NOT IN (SELECT id FROM _still_there)");
+            }
         });
+        // So that a row the form no longer has in the table is known to have been deleted there,
+        // and one that came later is known not to have been (NativeTableRecords).
+        $src->prepare("INSERT OR REPLACE INTO form_data (key, value, updated_at) VALUES (?, ?, datetime('now'))")
+            ->execute([NativeTableRecords::COPIED_UP_TO, (string) $afterRowId]);
         return $migrated;
+    }
+
+    /**
+     * Give the forms that kept their records in an app's database back to it, once the app is
+     * restored from the recycle bin with that database. Deleting the app had copied the records
+     * to each form's own database, which has been the form's since: what was submitted, changed
+     * or deleted there meanwhile is what goes back.
+     *
+     * A form in a table made for it goes back to that table with its records as they are now. One
+     * in a table of the app's own goes back only when nothing changed, as its records are the
+     * app's to write: otherwise it stays on its own database, with all of them, and that is said.
+     *
+     * @param list<array{formId: string, title?: string, binding: array<string, mixed>}> $former
+     *   as NativeTableRecords::formsKeptBy() gave them before the delete
+     * @return list<string> what could not be done
+     */
+    public function reconnectForms(string $appId, string $ownerId, array $former): array
+    {
+        $problems = [];
+        $records = $this->forms->tableRecords($this->native);
+        $schemas = $this->native->tableSchemas($appId);
+        foreach ($former as $was) {
+            $form = $this->forms->getForm((string) $was['formId']);
+            $binding = $was['binding'];
+            $table = (string) ($binding['table'] ?? '');
+            if (!$form || ($form['userId'] ?? null) !== $ownerId || ($binding['appId'] ?? null) !== $appId) {
+                continue;
+            }
+            $settings = is_array($form['settings'] ?? null) ? $form['settings'] : [];
+            $title = '"' . ($form['title'] ?? 'Form') . '"';
+            try {
+                if (is_array($settings['nativeTableBinding'] ?? null)) {
+                    // Deleted before the records were copied home: the form still names the table,
+                    // and had its own database to write to until now.
+                    $bound = ($settings['nativeTableBinding']['appId'] ?? null) === $appId ? $records->binding((string) $form['id']) : null;
+                    if ($bound !== null && $bound['managedByForm'] && isset($schemas[$bound['table']])) {
+                        $copiedUpTo = $records->copiedUpTo($bound);
+                        $this->migrateLegacyFormResponses((string) $form['id'], $appId, $bound['table'], $bound['columns'], $copiedUpTo);
+                    }
+                    continue;
+                }
+                if (!isset($schemas[$table]) || $this->isFormPrivateOrEnabling((string) $form['id'])) {
+                    continue; // on its own database, where every record is
+                }
+                if (($binding['managedByForm'] ?? false) === true) {
+                    if (($schemas[$table]['primaryKey'] ?? []) === ['id'] && !$this->tableHasForm($ownerId, $appId, $table)) {
+                        $this->syncSingleFormSchema($appId, $form, null, $binding);
+                    }
+                    continue;
+                }
+                $bound = $records->binding((string) $form['id'], $ownerId, $binding);
+                if ($bound !== null && $records->sameAsTable($bound)) {
+                    $settings['nativeTableBinding'] = $binding;
+                    $this->updateFormSettingsRaw((string) $form['id'], $settings);
+                } else {
+                    $problems[] = "{$title} changed while the app was in the recycle bin, so it keeps its records itself and is no longer connected to the app's table \"{$table}\".";
+                }
+            } catch (\Throwable $e) {
+                error_log("FormSqliteDatabaseService::reconnectForms: form {$form['id']}, app {$appId}: " . $e->getMessage());
+                $problems[] = "{$title} keeps its records itself: it could not be connected to the app's table \"{$table}\" again.";
+            }
+        }
+        return $problems;
+    }
+
+    /** Whether a form of the account has its records in this table. */
+    private function tableHasForm(string $ownerId, string $databaseAppId, string $table): bool
+    {
+        $stmt = $this->mysql->prepare("SELECT settings FROM forms WHERE user_id = ? AND settings LIKE '%nativeTableBinding%'");
+        $stmt->execute([$ownerId]);
+        foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $json) {
+            $binding = json_decode((string) $json, true)['nativeTableBinding'] ?? null;
+            if (is_array($binding) && strcasecmp((string) ($binding['table'] ?? ''), $table) === 0
+                && $this->native->databaseAppId((string) ($binding['appId'] ?? '')) === $this->native->databaseAppId($databaseAppId)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

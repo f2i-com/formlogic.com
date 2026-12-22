@@ -105,6 +105,7 @@ class ResponseService
     public function setNativeTableBridge(?NativeTableFormBridge $bridge): void
     {
         $this->nativeTableBridge = $bridge;
+        $bridge?->useFormDatabases($this->sqlite);
     }
 
     /**
@@ -524,39 +525,14 @@ class ResponseService
      * Also seeds static defaults for hidden fields (type 'hidden', no calc expression)
      * when the client didn't supply a value — so programmatic/API submits get the
      * default the form author configured, not an empty field (the UI seeds it client-side).
+     *
+     * @param array<string, mixed> $stored on an update, the record's answers as they are. A hidden
+     *   field says something about the submission (where it came from, when it was made), so what
+     *   it had stays: an edit is not another submission, and the default may be another by now.
      */
-    public function applyCalculatedFields(array $fields, array $answers): array
+    public function applyCalculatedFields(array $fields, array $answers, array $stored = []): array
     {
-        // Seed static hidden-field defaults BEFORE computing, so a hidden field with a
-        // calc expression still overrides, and a calc that references the hidden field
-        // sees the default. Only fills when the value is genuinely absent/empty.
-        foreach ($fields as $field) {
-            if (($field['type'] ?? '') !== 'hidden' || empty($field['id'])) {
-                continue;
-            }
-            $expr = $field['properties']['calculationExpression'] ?? null;
-            if (is_string($expr) && trim($expr) !== '') {
-                continue; // calc-driven hidden field — handled below
-            }
-            $default = $field['properties']['defaultValue'] ?? null;
-            $id = (string) $field['id'];
-            $hasValue = array_key_exists($id, $answers) && $answers[$id] !== null && $answers[$id] !== '';
-            if (!$hasValue && $default !== null && $default !== '') {
-                $answers[$id] = $default;
-            }
-        }
-
-        $jobs = [];   // [['id'=>fieldId, 'expression'=>calculationExpression]]
-        foreach ($fields as $field) {
-            // Calculated fields AND hidden fields can carry a calculationExpression that is
-            // computed server-side (authoritative) from the submitted answers.
-            if (in_array($field['type'] ?? '', ['calculated', 'hidden'], true)
-                && !empty($field['id'])
-                && is_string($field['properties']['calculationExpression'] ?? null)
-                && trim($field['properties']['calculationExpression']) !== '') {
-                $jobs[] = ['id' => (string)$field['id'], 'expression' => $field['properties']['calculationExpression']];
-            }
-        }
+        [$answers, $jobs] = self::beforeCalculation($fields, $answers, $stored);
         if ($jobs === []) {
             return $answers;
         }
@@ -599,6 +575,163 @@ class ResponseService
             }
         }
         return $answers;
+    }
+
+    /**
+     * The answers with their hidden fields filled in and the ids of linked records as text, and
+     * the expressions there are to work out.
+     *
+     * @param array<string, mixed> $answers
+     * @param array<string, mixed> $stored as applyCalculatedFields() takes them
+     * @return array{0: array<string, mixed>, 1: list<array{id: string, expression: string}>}
+     */
+    private static function beforeCalculation(array $fields, array $answers, array $stored = []): array
+    {
+        $jobs = [];
+        foreach ($fields as $field) {
+            $type = $field['type'] ?? '';
+            if (!in_array($type, ['calculated', 'hidden', 'linked_record'], true) || empty($field['id'])) {
+                continue;
+            }
+            $id = (string) $field['id'];
+            if ($type === 'linked_record') {
+                // A table keyed by whole numbers has clients that send them. A record's id is text
+                // wherever one is looked up.
+                $asText = static fn (mixed $ref): mixed => is_int($ref) ? (string) $ref : $ref;
+                if (isset($answers[$id])) {
+                    $answers[$id] = is_array($answers[$id]) ? array_map($asText, $answers[$id]) : $asText($answers[$id]);
+                }
+                continue;
+            }
+            // Calculated fields AND hidden fields can carry a calculationExpression that is
+            // computed server-side (authoritative) from the submitted answers.
+            $expression = $field['properties']['calculationExpression'] ?? null;
+            $isWorkedOut = is_string($expression) && trim($expression) !== '';
+            $hasValue = isset($answers[$id]) && $answers[$id] !== '';
+            if ($type === 'hidden' && isset($stored[$id]) && ($isWorkedOut || !$hasValue)) {
+                $answers[$id] = $stored[$id];
+                continue;
+            }
+            if ($isWorkedOut) {
+                $jobs[] = ['id' => $id, 'expression' => $expression];
+                continue;
+            }
+            // A static default, there before anything is computed: a calc that references the
+            // hidden field sees it. Only fills when the value is genuinely absent/empty.
+            $default = $field['properties']['defaultValue'] ?? null;
+            if ($type === 'hidden' && !$hasValue && $default !== null && $default !== '') {
+                $answers[$id] = $default;
+            }
+        }
+        return [$answers, $jobs];
+    }
+
+    /**
+     * The first and last value a scale field offers. The packs' sliders name them min and max, and
+     * the page reads either (AppFormView).
+     *
+     * @param array<string, mixed> $field
+     * @return array{0: int|float, 1: int|float}
+     */
+    public static function scaleRange(array $field): array
+    {
+        $properties = is_array($field['properties'] ?? null) ? $field['properties'] : [];
+        $first = static function (string $name, string $other, int $default) use ($properties): int|float {
+            $value = $properties[$name] ?? $properties[$other] ?? $default;
+            return is_numeric($value) ? $value + 0 : $default;
+        };
+        return [$first('scaleStart', 'min', 1), $first('scaleEnd', 'max', 10)];
+    }
+
+    /** What one sandbox run of an import is given, at most, and how long all of them may take. */
+    private const IMPORT_JOBS_PER_RUN = 1000;
+    private const IMPORT_BYTES_PER_RUN = 2_000_000;
+    private const IMPORT_CALCULATION_SECONDS = 60.0;
+
+    /**
+     * applyCalculatedFields() for the rows of an import, many to a sandbox run: each run starts a
+     * process, and one or more for each of a thousand rows would outlast the request.
+     *
+     * @param array<int, array<string, mixed>> $rows
+     * @return array<int, array<string, mixed>> under the same keys
+     */
+    public function applyCalculatedFieldsToRows(array $fields, array $rows): array
+    {
+        $jobs = [];
+        foreach ($rows as $n => $answers) {
+            [$rows[$n], $jobs] = self::beforeCalculation($fields, $answers);
+        }
+        $until = microtime(true) + self::IMPORT_CALCULATION_SECONDS;
+        $pending = $jobs === [] ? [] : array_keys($rows);
+        for ($pass = min(count($jobs), self::MAX_CALCULATION_PASSES); $pass > 0 && $pending !== []; $pass--) {
+            $runs = [[]];
+            $size = $bytes = 0;
+            foreach ($pending as $n) {
+                $context = self::answersForEvaluation($rows[$n]);
+                // Each of a row's expressions carries the row.
+                $rowBytes = strlen((string) json_encode($context)) * count($jobs);
+                if ($size > 0 && ($size + count($jobs) > self::IMPORT_JOBS_PER_RUN || $bytes + $rowBytes > self::IMPORT_BYTES_PER_RUN)) {
+                    $runs[] = [];
+                    $size = $bytes = 0;
+                }
+                $runs[array_key_last($runs)][$n] = $context;
+                $size += count($jobs);
+                $bytes += $rowBytes;
+            }
+            $pending = [];
+            foreach ($runs as $contexts) {
+                foreach ($this->calculateRows($jobs, $contexts, $until) as $n => $values) {
+                    foreach ($values as $id => $value) {
+                        if (!array_key_exists($id, $rows[$n]) || $rows[$n][$id] !== $value) {
+                            $rows[$n][$id] = $value;
+                            $pending[$n] = $n;
+                        }
+                    }
+                }
+            }
+        }
+        return $rows;
+    }
+
+    /**
+     * One pass over some rows. A run that fails as a whole is done again in halves, so that a row
+     * whose expression never ends costs that row its values and not the others theirs.
+     *
+     * @param list<array{id: string, expression: string}> $jobs
+     * @param array<int, array<string, mixed>> $contexts the rows' answers
+     * @return array<int, array<string, mixed>> the values that could be worked out, by row and field
+     */
+    private function calculateRows(array $jobs, array $contexts, float $until): array
+    {
+        if ($contexts === [] || microtime(true) >= $until) {
+            return [];
+        }
+        $items = [];
+        foreach ($contexts as $n => $context) {
+            foreach ($jobs as $i => $job) {
+                $items[] = ['id' => $n . ':' . $i, 'expression' => $job['expression'], 'context' => $context];
+            }
+        }
+        try {
+            $results = $this->getFormLogic()->evaluateBatch($items, []);
+        } catch (\Throwable) {
+            $results = [];
+        }
+        if ($results === [] && count($contexts) > 1) {
+            $half = intdiv(count($contexts), 2);
+            return $this->calculateRows($jobs, array_slice($contexts, 0, $half, true), $until)
+                + $this->calculateRows($jobs, array_slice($contexts, $half, null, true), $until);
+        }
+        $values = [];
+        foreach ($contexts as $n => $context) {
+            foreach ($jobs as $i => $job) {
+                $result = $results[$n . ':' . $i] ?? null;
+                if ($result !== null && ($result['ok'] ?? false)) {
+                    $values[$n][$job['id']] = $result['value'] ?? null;
+                }
+            }
+        }
+        return $values;
     }
 
     /**
@@ -889,6 +1022,22 @@ class ResponseService
     }
 
     /**
+     * What a partial update is refused for: what it sends, and what it makes wrong elsewhere (a
+     * choice that makes another field required). Not what was wrong with the record already: a
+     * field made required since, or a choice taken away, refused every edit of its other fields.
+     *
+     * @param array<string, string> $errors of the record as it would be, by field
+     * @param array<string, mixed> $given the answers sent
+     * @param callable(): array<string, string> $before the errors of the record as it is
+     * @return array<string, string>
+     */
+    public static function errorsOfEdit(array $errors, array $given, callable $before): array
+    {
+        $elsewhere = array_diff_key($errors, $given);
+        return $elsewhere === [] ? $errors : array_diff_key($errors, array_intersect_key($elsewhere, $before()));
+    }
+
+    /**
      * Validate answers against the form's field definitions: conditional required/visibility,
      * per-type shape checks, and builder-configured rules. Returns fieldId → error message
      * (empty = valid). Shared by the External API and MCP write paths (the same checks the
@@ -963,7 +1112,7 @@ class ResponseService
                     break;
                 case 'phone':
                     // Accept E.164 format (+[1-9]...) or legacy loose format (must contain at least 6 digits)
-                    if (!preg_match('/^\+[1-9]\d{6,14}$/', $value) &&
+                    if (!is_string($value) || !preg_match('/^\+[1-9]\d{6,14}$/', $value) &&
                         !preg_match('/^[\d\s\-\+\(\)\.]+$/', $value)) {
                         $errors[$fieldId] = 'Invalid phone number format';
                     }
@@ -990,9 +1139,7 @@ class ResponseService
                     }
                     break;
                 case 'scale':
-                    $properties = $field['properties'] ?? [];
-                    $min = $properties['scaleStart'] ?? 1;
-                    $max = $properties['scaleEnd'] ?? 10;
+                    [$min, $max] = self::scaleRange($field);
                     if (!is_numeric($value) || $value < $min || $value > $max) {
                         $errors[$fieldId] = "Value must be between {$min} and {$max}";
                     }
@@ -1044,6 +1191,9 @@ class ResponseService
                     // cache with the value (TypeError → 500 on the owner's responses
                     // list, the CSV export and the app record list — permanently).
                     foreach ((is_array($value) ? $value : [$value]) as $ref) {
+                        if (is_int($ref)) {
+                            continue; // stored as text, see beforeCalculation()
+                        }
                         if (!is_string($ref) || $ref === '' || strlen($ref) > 64 || !preg_match('/^[A-Za-z0-9_-]+$/', $ref)) {
                             $errors[$fieldId] = 'Invalid linked record reference';
                             break;
@@ -1440,6 +1590,7 @@ class ResponseService
     public function getFormResponses(string $formId, array $options = []): array
     {
         $this->assertOptionsReadableOnPrivate($formId, $options);
+        $options = self::withDateBounds($options);
 
         if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
             return $this->nativeTableBridge->listResponses($binding, $options);
@@ -1467,16 +1618,7 @@ class ResponseService
             $params['submitted_by'] = $options['submittedByUserId'];
         }
 
-        // Date range filter
-        if (!empty($options['from'])) {
-            $conditions[] = "submitted_at >= :from";
-            $params['from'] = $options['from'];
-        }
-
-        if (!empty($options['to'])) {
-            $conditions[] = "submitted_at <= :to";
-            $params['to'] = $options['to'];
-        }
+        self::applyDateBounds($options, $conditions, $params);
 
         // What changed since a time, for a client keeping its own copy. Paged by
         // (updated_at, id) rather than by offset: a record changed while the
@@ -1507,8 +1649,7 @@ class ResponseService
         // Phone-normalized lookups (flow filter op `phone_eq`): a coarse
         // ordered-digit LIKE narrows in SQL, the exact digits check runs below.
         $this->applyAnswersPhoneEq($options, $conditions, $params);
-        // Range bounds (flow filter ops `gte`/`lte`): date windows narrow in
-        // SQL before the limit; the exact re-check runs below.
+        // Range bounds (flow filter ops `gte`/`lte`).
         $this->applyAnswersRange($options, $conditions, $params);
 
         if (!empty($conditions)) {
@@ -1546,11 +1687,53 @@ class ResponseService
                 return true;
             }));
         }
-        // Exact gte/lte re-check (see applyAnswersRange).
-        if (!empty($options['answersGte']) || !empty($options['answersLte'])) {
-            $rows = array_values(array_filter($rows, static fn (array $row): bool => self::matchesAnswersRange($row, $options)));
-        }
         return $this->formatResponses($db, $rows);
+    }
+
+    /**
+     * The options with `from` and `to` as a record's times are stored: UTC, YYYY-MM-DD HH:MM:SS. A
+     * day alone is all of that day. Compared as they were sent, a `to` of one day left the day out,
+     * and an ISO time came after every time of its day.
+     *
+     * @param array<string, mixed> $options
+     * @param int $minutesAhead how far the caller's days are ahead of UTC's
+     * @return array<string, mixed>
+     * @throws ResponseListRefused when one is neither a date nor a time
+     */
+    public static function withDateBounds(array $options, int $minutesAhead = 0): array
+    {
+        foreach (['from' => '00:00:00', 'to' => '23:59:59'] as $name => $endOfDay) {
+            $given = $options[$name] ?? null;
+            if (empty($given)) {
+                continue;
+            }
+            $value = is_string($given) ? trim($given) : '';
+            if (preg_match('/^(\d{4})-(\d{2})-(\d{2})([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/D', $value, $part) !== 1
+                || !checkdate((int) $part[2], (int) $part[3], (int) $part[1])) {
+                throw new ResponseListRefused("`{$name}` is a UTC date or time: YYYY-MM-DD, YYYY-MM-DD HH:MM:SS or ISO 8601.");
+            }
+            try {
+                $utc = new \DateTimeZone('UTC');
+                $at = isset($part[4])
+                    ? (new \DateTimeImmutable($value, $utc))->setTimezone($utc)
+                    : (new \DateTimeImmutable("$value $endOfDay", $utc))->modify(sprintf('%+d minutes', -$minutesAhead));
+            } catch (\Exception) {
+                throw new ResponseListRefused("`{$name}` is not a time there is.");
+            }
+            $options[$name] = $at->format('Y-m-d H:i:s');
+        }
+        return $options;
+    }
+
+    /** @param array<string, mixed> $options as withDateBounds() gives them */
+    private static function applyDateBounds(array $options, array &$conditions, array &$params): void
+    {
+        foreach (['from' => '>=', 'to' => '<='] as $name => $op) {
+            if (!empty($options[$name])) {
+                $conditions[] = "submitted_at {$op} :{$name}";
+                $params[$name] = $options[$name];
+            }
+        }
     }
 
     /**
@@ -1762,21 +1945,25 @@ class ResponseService
      * Range bounds (flow filter ops `gte`/`lte`), pushed down so the window is
      * applied BEFORE the row limit (the aokie business-lookup date window: a
      * capped fetch over a growing Appointments table must not silently drop
-     * in-window rows). Only ISO-date-shaped bounds (YYYY-MM-DD…) push into
-     * SQL — stored ISO dates compare chronologically as TEXT; any other bound
-     * stays client-side where the runners' numeric-first compare owns it.
+     * in-window rows). ISO-date-shaped bounds (YYYY-MM-DD…) narrow in plain SQL
+     * — stored ISO dates compare chronologically as TEXT. The rule itself is
+     * answers_in_range() (inRange below), which decides every bound: checked on
+     * the page that had been read, a price above 100 was looked for among the
+     * newest rows only, and the total counted rows that were not in it.
      * `lte` admits missing/NULL fields to mirror the runners (a missing value
      * stringifies to '', which sorts before any bound); `gte` excludes them
-     * for the same reason. An exact PHP re-check runs over the fetched rows.
+     * for the same reason.
      */
     private function applyAnswersRange(array $options, array &$conditions, array &$params): void
     {
         $i = 0;
+        $bounds = [];
         foreach (['answersGte' => '>=', 'answersLte' => '<='] as $opt => $cmp) {
             if (empty($options[$opt]) || !is_array($options[$opt])) {
                 continue;
             }
-            foreach ($options[$opt] as $field => $value) {
+            $bounds[$opt] = array_filter($options[$opt], 'is_scalar');
+            foreach ($bounds[$opt] as $field => $value) {
                 if (!preg_match('/^[A-Za-z0-9_]{1,64}$/', (string) $field)) {
                     continue;
                 }
@@ -1791,24 +1978,24 @@ class ResponseService
                 $params["ans_rng_{$i}"] = (string) $value;
             }
         }
+        if (array_filter($bounds) !== []) {
+            $conditions[] = 'answers_in_range(answers, :ans_bounds) = 1';
+            $params['ans_bounds'] = json_encode($bounds, JSON_INVALID_UTF8_SUBSTITUTE);
+        }
     }
 
-    /**
-     * Exact `gte`/`lte` re-check over fetched rows (belt over the SQL
-     * narrowing, and the only filter for non-date bounds): numeric-first,
-     * string-fallback comparison mirroring `numericCompare` in nodes.ts and
-     * `numeric_compare` in the desktop runner.
-     */
-    private static function matchesAnswersRange(array $row, array $options): bool
+    /** SQL's answers_in_range(answers, bounds), on every form's own database (SQLiteConnection). */
+    public static function inRange(?string $answers, ?string $bounds): int
     {
-        $answers = json_decode((string) ($row['answers'] ?? ''), true);
-        return self::answersWithinRange(is_array($answers) ? $answers : [], $options);
+        $answers = json_decode((string) $answers, true);
+        return (int) self::answersWithinRange(is_array($answers) ? $answers : [], (array) json_decode((string) $bounds, true));
     }
 
     /**
-     * matchesAnswersRange over a record's answers as they are read. A form bound to an app's table
-     * checks its rows with this too (NativeTableFormBridge), so both stores answer `gte` and `lte`
-     * by the one rule.
+     * Whether a record is within its `gte` and `lte` bounds: numeric-first, string-fallback
+     * comparison mirroring `numericCompare` in nodes.ts and `numeric_compare` in the desktop
+     * runner. A form bound to an app's table checks its rows with this too
+     * (NativeTableFormBridge), so both stores answer by the one rule.
      *
      * @param array<array-key, mixed> $answers
      * @param array<string, mixed> $options
@@ -1850,7 +2037,19 @@ class ResponseService
     public function userOwnsFile(string $formId, string $fileId, string $userId, array $fields): bool
     {
         $fileFields = self::fileFieldIdSet($fields);
-        if ($fileId === '' || $fileFields === [] || !$this->sqlite->formDatabaseExists($formId)) {
+        if ($fileId === '' || $fileFields === []) {
+            return false;
+        }
+        if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
+            foreach ($this->nativeTableBridge->responsesHolding($binding, $fileId) ?? [] as ['response' => $record]) {
+                if ($userId !== '' && ($record['metadata']['submittedByUserId'] ?? null) === $userId
+                    && in_array($fileId, $this->fileUploadIds($record['answers'], $fileFields), true)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        if (!$this->sqlite->formDatabaseExists($formId)) {
             return false;
         }
         $db = $this->sqlite->getFormDatabase($formId);
@@ -1878,10 +2077,31 @@ class ResponseService
      * only be deleted once this says no. Same LIKE-prefilter + exact-object-match discipline as
      * userOwnsFile (a bare id in a text answer is not a reference), but under ANY answer key: a
      * file left under a field since deleted or retyped is kept rather than collected.
+     *
+     * A form kept in an app's table has its records there, so the table is asked as well. When it
+     * cannot say (the app is gone, its database cannot be read, a demo's visitor has a copy of
+     * it), the file is taken to be referenced: a file kept too long can go later, one deleted
+     * cannot come back.
      */
     public function fileIsReferenced(string $formId, string $fileId): bool
     {
-        if ($fileId === '' || !$this->sqlite->formDatabaseExists($formId)) {
+        if ($fileId === '') {
+            return false;
+        }
+        if ($this->retentionOf($formId)[1]) {
+            $binding = NativeAppService::hasSandboxRootOverrides() ? null : $this->nativeTableBridge?->resolveBinding($formId);
+            $held = $binding === null ? null : $this->nativeTableBridge?->responsesHolding($binding, $fileId);
+            if ($held === null) {
+                return true;
+            }
+            foreach ($held as ['row' => $row]) {
+                $lists = array_map(static fn (mixed $value): mixed => is_string($value) ? json_decode($value, true) : null, $row);
+                if (in_array($fileId, $this->fileUploadIds($lists), true)) {
+                    return true;
+                }
+            }
+        }
+        if (!$this->sqlite->formDatabaseExists($formId)) {
             return false;
         }
         $db = $this->sqlite->getFormDatabase($formId);
@@ -1911,7 +2131,24 @@ class ResponseService
     public function fileAttachedFieldIds(string $formId, string $fileId, array $fields, bool $shownPublicly = false): array
     {
         $fileFields = self::fileFieldIdSet($fields);
-        if ($fileId === '' || $fileFields === [] || !$this->sqlite->formDatabaseExists($formId)) {
+        if ($fileId === '' || $fileFields === []) {
+            return [];
+        }
+        if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
+            $fieldIds = [];
+            foreach ($this->nativeTableBridge->responsesHolding($binding, $fileId) ?? [] as ['response' => $record]) {
+                if ($shownPublicly && in_array($record['status'], self::NOT_PUBLIC_STATUSES, true)) {
+                    continue;
+                }
+                foreach (array_intersect_key($record['answers'], $fileFields) as $fieldId => $value) {
+                    if (in_array($fileId, $this->fileUploadIds([$fieldId => $value]), true)) {
+                        $fieldIds[(string) $fieldId] = true;
+                    }
+                }
+            }
+            return array_map('strval', array_keys($fieldIds));
+        }
+        if (!$this->sqlite->formDatabaseExists($formId)) {
             return [];
         }
         $db = $this->sqlite->getFormDatabase($formId);
@@ -2142,6 +2379,7 @@ class ResponseService
             $this->assertNotPrivate($formId);
         }
         $this->assertOptionsReadableOnPrivate($formId, $options);
+        $options = self::withDateBounds($options);
 
         if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
             $opts = $options;
@@ -2172,6 +2410,8 @@ class ResponseService
             $conditions[] = "json_extract(metadata, '$.submittedByUserId') = :submitted_by";
             $params['submitted_by'] = $options['submittedByUserId'];
         }
+
+        self::applyDateBounds($options, $conditions, $params);
 
         // Indexed answer-equality lookups (audit AOK-FLOW-001) — same
         // semantics as getFormResponses, so the app-scoped browser runner
@@ -2277,10 +2517,6 @@ class ResponseService
                 return true;
             }));
         }
-        // Exact gte/lte re-check (see applyAnswersRange).
-        if (!empty($options['answersGte']) || !empty($options['answersLte'])) {
-            $rows = array_values(array_filter($rows, static fn (array $row): bool => self::matchesAnswersRange($row, $options)));
-        }
         return ['responses' => $this->formatResponses($db, $rows), 'total' => $total];
     }
 
@@ -2314,7 +2550,7 @@ class ResponseService
      * The SQLite side accepts 'spam' but the MySQL response_metadata ENUM does not: it mirrors as
      * 'archived' (both are closed, report-excluded states) instead of failing a strict-mode write.
      */
-    private static function metadataStatus(string $status): string
+    public static function metadataStatus(string $status): string
     {
         return $status === 'spam' ? 'archived' : $status;
     }
@@ -2465,7 +2701,8 @@ class ResponseService
 
             if ($this->fileStorageService !== null) {
                 try {
-                    $this->fileStorageService->commitResponseFiles($formId, is_array($created['answers'] ?? null) ? $created['answers'] : ($data['answers'] ?? []));
+                    // From what was submitted: the row gives a file back as its field's type says.
+                    $this->fileStorageService->commitResponseFiles($formId, is_array($data['answers'] ?? null) ? $data['answers'] : []);
                 } catch (\Throwable $commitErr) {
                     $this->logger->error('Failed to commit uploaded files after native-table response create', [
                         'formId' => $formId, 'responseId' => $created['id'] ?? null, 'error' => $commitErr->getMessage(),
@@ -2873,6 +3110,10 @@ class ResponseService
                 }
                 $ids = is_array($val) ? $val : [$val];
                 foreach ($ids as $targetResponseId) {
+                    // A table keyed by whole numbers gives a linked record's id as one.
+                    if (is_int($targetResponseId)) {
+                        $targetResponseId = (string) $targetResponseId;
+                    }
                     if (!is_string($targetResponseId) || $targetResponseId === '') {
                         continue;
                     }
@@ -2914,6 +3155,13 @@ class ResponseService
     {
         // §9.2 gate: json_extract over ciphertext would silently answer 0.
         $this->assertNotPrivate($formId);
+        if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
+            $count = 0;
+            $this->nativeTableBridge->eachResponse($binding, static function (array $record) use (&$count, $fieldId): void {
+                $count += (int) !in_array($record['answers'][$fieldId] ?? null, [null, '', []], true);
+            });
+            return $count;
+        }
         if (!$this->sqlite->formDatabaseExists($formId)) {
             return 0;
         }
@@ -2936,7 +3184,9 @@ class ResponseService
      * the values reference (file-upload/photo answers), and drops the field's
      * response_links rows. The field definition itself is the caller's concern
      * (already deleted via the normal structure save). Returns how many
-     * responses were touched.
+     * responses were touched. A form's records in an app's table are not: with the
+     * field gone its column is no longer known, and may be the app's own. The caller
+     * says so (ResponseController::purgeFieldData).
      */
     public function purgeFieldData(string $formId, string $fieldId): int
     {
@@ -3017,13 +3267,17 @@ class ResponseService
     }
 
     /**
-     * Whether a response id exists in a form's per-form SQLite DB. Best-effort
-     * (returns false if the DB doesn't exist); used to validate linked_record
-     * targets before writing inverse-link rows.
+     * Whether a form has a record with this id, in its own database or in the
+     * app's table it is kept in. Best-effort (returns false if neither can be
+     * read); used to validate linked_record targets before writing inverse-link
+     * rows.
      */
     private function responseExistsInForm(string $formId, string $responseId): bool
     {
         try {
+            if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
+                return $this->nativeTableBridge->getResponse($binding, $responseId) !== null;
+            }
             if (!$this->sqlite->formDatabaseExists($formId)) {
                 return false;
             }
@@ -3207,7 +3461,43 @@ class ResponseService
         $this->assertNotPrivate($formId);
 
         if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
-            return $this->nativeTableBridge->updateResponse($binding, $responseId, $data, $ifMatch);
+            // A demo visitor's table is a copy of their own, and the files, the webhooks and the
+            // links are the real form's.
+            $isDemo = NativeAppService::hasSandboxRootOverrides();
+            $before = isset($data['answers']) && $this->fileStorageService !== null && !$isDemo
+                ? $this->nativeTableBridge->getResponse($binding, $responseId)
+                : null;
+            $updated = $this->nativeTableBridge->updateResponse($binding, $responseId, $data, $ifMatch);
+            if ($updated === null) {
+                return null;
+            }
+            if ($this->fileStorageService !== null && isset($data['answers'])) {
+                try {
+                    $this->fileStorageService->commitResponseFiles($formId, $data['answers']);
+                } catch (\Throwable $commitErr) {
+                    $this->logger->error('Failed to commit uploaded files after native-table response update', [
+                        'formId' => $formId, 'responseId' => $responseId, 'error' => $commitErr->getMessage(),
+                    ]);
+                }
+                if ($before !== null) {
+                    // What the row held and no longer holds: a field left out keeps its column.
+                    $this->orphanFiles($formId, array_diff(
+                        $this->fileStorageService->extractFileIds($before['answers']),
+                        $this->fileStorageService->extractFileIds($updated['answers'])
+                    ));
+                }
+            }
+            if ($this->webhookService !== null && !$isDemo && (isset($data['answers']) || isset($data['status']))) {
+                try {
+                    $webhookPayload = $this->withFileReceiptUrls($formId, $updated);
+                    $this->webhookService->dispatch($formId, 'response.updated', $webhookPayload);
+                } catch (\Throwable $hookErr) {
+                    $this->logger->error('Webhook dispatch failed after native-table response update', [
+                        'formId' => $formId, 'responseId' => $responseId, 'error' => $hookErr->getMessage(),
+                    ]);
+                }
+            }
+            return $updated;
         }
 
         if (!$this->sqlite->formDatabaseExists($formId)) {
@@ -3714,6 +4004,9 @@ class ResponseService
     {
         $this->assertDeletableUnderPlacement($formId);
         if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
+            $before = $this->fileStorageService !== null && !NativeAppService::hasSandboxRootOverrides()
+                ? $this->nativeTableBridge->getResponse($binding, $responseId)
+                : null;
             $deleted = $this->nativeTableBridge->deleteResponse($binding, $responseId);
             // The row's links go with it, as a record's do below and a cleared table's do in
             // deleteAllResponses. Left behind, they pointed at a record that was gone, and at
@@ -3729,6 +4022,18 @@ class ResponseService
                 }
                 // So that a client keeping a copy hears it is gone (getResponseTombstones).
                 $this->recordNativeTombstones($formId, [$responseId]);
+                if ($before !== null && $this->fileStorageService !== null) {
+                    $this->orphanFiles($formId, $this->fileStorageService->extractFileIds($before['answers']));
+                }
+                if ($this->webhookService !== null) {
+                    try {
+                        $this->webhookService->dispatch($formId, 'response.deleted', ['id' => $responseId]);
+                    } catch (\Throwable $hookErr) {
+                        $this->logger->error('Webhook dispatch failed after native-table response delete', [
+                            'formId' => $formId, 'responseId' => $responseId, 'error' => $hookErr->getMessage(),
+                        ]);
+                    }
+                }
                 // The form's count goes down with it, as below (and likewise not for a visitor's copy).
                 $this->syncResponseCount($formId);
             }
@@ -3816,6 +4121,27 @@ class ResponseService
     }
 
     /**
+     * Files a record no longer holds, handed to the deferred collection, which deletes one only
+     * once nothing refers to it (fileIsReferenced). Best effort: the record is already written.
+     *
+     * @param array<int, string> $fileIds
+     */
+    private function orphanFiles(string $formId, array $fileIds): void
+    {
+        if ($this->fileStorageService === null || $fileIds === []) {
+            return;
+        }
+        try {
+            foreach (array_unique($fileIds) as $fileId) {
+                $this->fileStorageService->markOrphaned($formId, $fileId);
+            }
+            $this->sweepFileGarbage($formId);
+        } catch (\Throwable $fileErr) {
+            $this->logger->error('File cleanup failed after a native-table write', ['formId' => $formId, 'error' => $fileErr->getMessage()]);
+        }
+    }
+
+    /**
      * Forget the links one record holds and the links that point at it. By form as well as id:
      * the table holds every account's records, and an id is not one record across them (a form
      * bound to an app's table names its records by the table's key, "5").
@@ -3849,7 +4175,16 @@ class ResponseService
         // Audit FL-05: same refusal as deleteResponse — see that method.
         $this->assertDeletableUnderPlacement($formId);
         if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
-            $gone = [];
+            $gone = $fileIds = [];
+            if ($this->fileStorageService !== null && !NativeAppService::hasSandboxRootOverrides()) {
+                try {
+                    $this->nativeTableBridge->eachResponse($binding, function (array $record) use (&$fileIds): void {
+                        array_push($fileIds, ...($this->fileStorageService?->extractFileIds($record['answers']) ?? []));
+                    });
+                } catch (\Throwable) {
+                    $fileIds = []; // kept: a table that cannot be read does not say which these are
+                }
+            }
             $deleted = $this->nativeTableBridge->deleteAllResponses($binding, $gone);
             // As one delete: not in a demo sandbox, whose table is a visitor's copy, while the
             // links, the tombstones and the count are the real form's.
@@ -3865,6 +4200,7 @@ class ResponseService
                 ]);
             }
             $this->recordNativeTombstones($formId, $gone);
+            $this->orphanFiles($formId, $fileIds);
             $this->syncResponseCount($formId);
             return $deleted;
         }
@@ -3956,7 +4292,13 @@ class ResponseService
      */
     public function getResponseCount(string $formId, ?string $submittedByUserId = null): int
     {
-        if ($this->nativeTableBridge !== null && ($binding = $this->nativeTableBridge->resolveBinding($formId)) !== null) {
+        return $this->countIn($formId, $this->nativeTableBridge?->resolveBinding($formId), $submittedByUserId);
+    }
+
+    /** @param array<string, mixed>|null $binding the app's table that has the form's records (resolveBinding) */
+    private function countIn(string $formId, ?array $binding, ?string $submittedByUserId = null): int
+    {
+        if ($this->nativeTableBridge !== null && $binding !== null) {
             return $this->nativeTableBridge->countResponses($binding, $submittedByUserId);
         }
         if (!$this->sqlite->formDatabaseExists($formId)) {
@@ -4013,45 +4355,72 @@ class ResponseService
     /** Aggregate only the fields shown on Home. Keep native table counts on the same path as analytics. */
     public function getFormActivity(string $formId, mixed $offset): array
     {
-        $count = $this->getResponseCount($formId);
-        $lastAt = null;
-        $days = [];
-        if ($count > 0 && $this->sqlite->formDatabaseExists($formId)) {
-            $db = $this->sqlite->getFormDatabase($formId);
-            $lastAt = $db->query('SELECT MAX(submitted_at) FROM responses')->fetchColumn() ?: null;
-            $days = $this->responseDays($db, $offset);
-        }
-        return ['totalResponses' => $count, 'lastResponseAt' => $lastAt, 'responsesByDate' => $days];
+        $binding = $this->nativeTableBridge?->resolveBinding($formId);
+        $count = $this->countIn($formId, $binding);
+        $times = $count > 0 ? $this->responseTimes($formId, $binding, self::minutesAhead($offset)) : null;
+        return ['totalResponses' => $count, 'lastResponseAt' => $times['last'] ?? null, 'responsesByDate' => $times['days'] ?? []];
     }
 
-    /** @return list<array{date: string, count: int}> */
-    private function responseDays(PDO $db, mixed $offset): array
+    /** The caller sends its minutes ahead of UTC; 0 for what is no time zone's. */
+    private static function minutesAhead(mixed $offset): int
     {
-        // The caller sends minutes ahead of UTC. Shift both the boundary and the buckets
-        // to the same local day, including the first hours of the oldest day on the chart.
         $minutes = is_numeric($offset) ? (int) $offset : 0;
-        $modifier = sprintf('%+d minutes', abs($minutes) <= 840 ? $minutes : 0);
-        $stmt = $db->prepare("
-            SELECT date(submitted_at, :tzOffset) AS date, COUNT(*) AS count
-            FROM responses
-            WHERE date(submitted_at, :tzOffset) >= date('now', :tzOffset, '-30 days')
-            GROUP BY date(submitted_at, :tzOffset)
-            ORDER BY date ASC
-        ");
-        $stmt->bindValue(':tzOffset', $modifier, PDO::PARAM_STR);
-        $stmt->execute();
-        $days = [];
-        while ($row = $stmt->fetch()) {
-            $days[] = ['date' => $row['date'], 'count' => (int) $row['count']];
-        }
-        return $days;
+        return abs($minutes) <= 840 ? $minutes : 0;
     }
 
     /**
-     * Get form analytics
+     * When a form's records were made, wherever they are kept: how many on each of the caller's
+     * days, how many in all and the last of them. With no `from` or `to`, the days of the last 30.
+     *
+     * @param array<string, mixed>|null $binding the app's table that has them (resolveBinding)
+     * @return array{days: list<array{date: string, count: int}>, count: int, last: ?string}|null
+     *   null when nothing says: no database, or an app's table with no such column
+     * @throws ResponseListRefused when asked for a time an app's table does not keep
+     */
+    private function responseTimes(string $formId, ?array $binding, int $minutesAhead, ?string $from = null, ?string $to = null): ?array
+    {
+        $read = static function (PDO $db, string $times) use ($minutesAhead, $from, $to): array {
+            $within = 'FROM (' . $times . ') WHERE (:from IS NULL OR at >= :from) AND (:to IS NULL OR at <= :to)';
+            $bounds = ['from' => $from, 'to' => $to];
+            $all = $db->prepare("SELECT COUNT(*) AS count, MAX(at) AS last {$within}");
+            $all->execute($bounds);
+            $all = $all->fetch(PDO::FETCH_ASSOC);
+            // Shift both the boundary and the buckets to the same local day, including the first
+            // hours of the oldest day on the chart.
+            $recent = $from === null && $to === null ? "AND date(at, :tz) >= date('now', :tz, '-30 days')" : '';
+            $days = $db->prepare("SELECT date(at, :tz) AS date, COUNT(*) AS count {$within} {$recent} GROUP BY 1 HAVING date IS NOT NULL ORDER BY 1");
+            $days->execute($bounds + ['tz' => sprintf('%+d minutes', $minutesAhead)]);
+            return [
+                'days' => array_map(static fn (array $day): array => ['date' => $day['date'], 'count' => (int) $day['count']], $days->fetchAll(PDO::FETCH_ASSOC)),
+                'count' => (int) $all['count'],
+                'last' => $all['last'] ?: null,
+            ];
+        };
+        if ($this->nativeTableBridge !== null && $binding !== null) {
+            if (($binding['createdAtColumn'] ?? null) === null) {
+                if ($from !== null || $to !== null) {
+                    throw new ResponseListRefused("This form's records are kept in an app's table with no column that says when a row was made, so they cannot be counted by `from` or `to`.");
+                }
+                return null;
+            }
+            return $this->nativeTableBridge->withTimes($binding, $read);
+        }
+        return $this->sqlite->formDatabaseExists($formId)
+            ? $read($this->sqlite->getFormDatabase($formId), 'SELECT submitted_at AS at FROM responses')
+            : null;
+    }
+
+    /**
+     * Get form analytics: of all of it, or of what came `from` one time `to` another.
+     *
+     * @throws ResponseListRefused
      */
     public function getFormAnalytics(string $formId, array $options = []): array
     {
+        $minutesAhead = self::minutesAhead($options['tzOffsetMinutes'] ?? null);
+        $options = self::withDateBounds($options, $minutesAhead);
+        $from = ($options['from'] ?? null) ?: null;
+        $to = ($options['to'] ?? null) ?: null;
         // Default analytics response
         $defaultAnalytics = [
             'totalResponses' => 0,
@@ -4064,81 +4433,58 @@ class ResponseService
         ];
 
         try {
-            // Get response stats from SQLite
-            $responseCount = $this->getResponseCount($formId);
-
-            if (!$this->sqlite->formDatabaseExists($formId)) {
-                // Try to get stats from MySQL only
-                $mysqlStmt = $this->mysql->prepare("
-                    SELECT
-                        COALESCE(SUM(views), 0) as total_views,
-                        COALESCE(SUM(starts), 0) as total_starts,
-                        COALESCE(SUM(completions), 0) as total_completions
-                    FROM form_analytics
-                    WHERE form_id = :form_id
-                ");
-                $mysqlStmt->execute(['form_id' => $formId]);
-                $aggregates = $mysqlStmt->fetch() ?: [];
-
-                return [
-                    'totalResponses' => $responseCount,
-                    'totalViews' => (int)($aggregates['total_views'] ?? 0),
-                    'totalStarts' => (int)($aggregates['total_starts'] ?? 0),
-                    'completionRate' => 0,
-                    'averageCompletionTime' => 0,
-                    'responsesByDate' => [],
-                    'lastResponseAt' => null,
-                ];
+            $binding = $this->nativeTableBridge?->resolveBinding($formId);
+            $responseCount = $this->countIn($formId, $binding);
+            $times = null;
+            try {
+                // The last submission's exact time (UTC) with them: the days are DAY-granular, so
+                // consumers ranking forms by "last activity" (the dashboard) were comparing
+                // midnight-of-day against full-precision edit timestamps and losing to any
+                // same-day edit.
+                $times = $this->responseTimes($formId, $binding, $minutesAhead, $from, $to);
+            } catch (ResponseListRefused $e) {
+                throw $e;
+            } catch (\Exception $e) {
+                $this->logger->warning('Analytics response times error', ['formId' => $formId, 'exception' => $e->getMessage()]);
             }
-
-            $db = $this->sqlite->getFormDatabase($formId);
+            if ($from !== null || $to !== null) {
+                $responseCount = $times['count'] ?? 0;
+            }
 
             // Average completion time: a single DB-side aggregate over ALL rows.
             // Previously fetched up to 1000 full rows via getFormResponses (which
             // also ran computed/tags batch queries + decoded answers/computed for
             // every row) just to average one metadata field — and only over the
             // most-recent 1000. json_extract is used throughout this service.
+            // An app's table does not keep it.
             $avgTime = 0;
             try {
-                $stmt = $db->query(
-                    "SELECT AVG(CAST(json_extract(metadata, '$.completionTime') AS REAL))
-                     FROM responses
-                     WHERE json_extract(metadata, '$.completionTime') IS NOT NULL"
-                );
-                $avgTime = (float)($stmt->fetchColumn() ?: 0);
+                if ($binding === null && $this->sqlite->formDatabaseExists($formId)) {
+                    $conditions = ["json_extract(metadata, '$.completionTime') IS NOT NULL"];
+                    $params = [];
+                    self::applyDateBounds($options, $conditions, $params);
+                    $stmt = $this->sqlite->getFormDatabase($formId)->prepare(
+                        "SELECT AVG(CAST(json_extract(metadata, '$.completionTime') AS REAL)) FROM responses WHERE " . implode(' AND ', $conditions)
+                    );
+                    $stmt->execute($params);
+                    $avgTime = (float)($stmt->fetchColumn() ?: 0);
+                }
             } catch (\Exception $e) {
                 // Log but continue - avgTime will remain 0
                 $this->logger->warning('Analytics avgTime calculation error', ['formId' => $formId, 'exception' => $e->getMessage()]);
             }
 
-            // The exact most-recent submission time (UTC, full precision). responsesByDate
-            // is DAY-granular, so consumers ranking forms by "last activity" (the dashboard)
-            // were comparing midnight-of-day against full-precision edit timestamps and
-            // losing to any same-day edit.
-            $lastResponseAt = null;
-            try {
-                $lastResponseAt = $db->query('SELECT MAX(submitted_at) FROM responses')->fetchColumn() ?: null;
-            } catch (\Exception $e) {
-                $this->logger->warning('Analytics lastResponseAt error', ['formId' => $formId, 'exception' => $e->getMessage()]);
-            }
-
-            $responsesByDate = [];
-            try {
-                $responsesByDate = $this->responseDays($db, $options['tzOffsetMinutes'] ?? null);
-            } catch (\Exception $e) {
-                $this->logger->warning('Analytics responsesByDate error', ['formId' => $formId, 'exception' => $e->getMessage()]);
-            }
-
-            // Get aggregate stats from MySQL
+            // Get aggregate stats from MySQL, which keeps them by the day (UTC)
             $mysqlStmt = $this->mysql->prepare("
                 SELECT
                     COALESCE(SUM(views), 0) as total_views,
                     COALESCE(SUM(starts), 0) as total_starts,
                     COALESCE(SUM(completions), 0) as total_completions
                 FROM form_analytics
-                WHERE form_id = :form_id
-            ");
-            $mysqlStmt->execute(['form_id' => $formId]);
+                WHERE form_id = :form_id" . ($from === null ? '' : ' AND date >= :from') . ($to === null ? '' : ' AND date <= :to'));
+            $mysqlStmt->execute(['form_id' => $formId]
+                + ($from === null ? [] : ['from' => substr($from, 0, 10)])
+                + ($to === null ? [] : ['to' => substr($to, 0, 10)]));
             $aggregates = $mysqlStmt->fetch() ?: [];
 
             $totalViews = (int)($aggregates['total_views'] ?? 0);
@@ -4161,9 +4507,11 @@ class ResponseService
                 'totalStarts' => $totalStarts,
                 'completionRate' => round($completionRate, 2),
                 'averageCompletionTime' => round((float)$avgTime, 2),
-                'responsesByDate' => $responsesByDate,
-                'lastResponseAt' => $lastResponseAt,
+                'responsesByDate' => $times['days'] ?? [],
+                'lastResponseAt' => $times['last'] ?? null,
             ];
+        } catch (ResponseListRefused $e) {
+            throw $e;
         } catch (\Exception $e) {
             // Log the error but return default analytics
             $this->logger->error('Analytics error', ['formId' => $formId, 'exception' => $e->getMessage()]);
@@ -4283,18 +4631,17 @@ class ResponseService
 
                     // Resolve linked record IDs to display text
                     if (isset($linkedFields[$field['id']]) && $value !== '' && $value !== null) {
-                        $targetFormId = $linkedFields[$field['id']]['properties']['targetFormId'];
                         if (is_array($value)) {
                             $displayParts = [];
                             foreach ($value as $refId) {
                                 if (!is_scalar($refId)) {
                                     continue;
                                 }
-                                $displayParts[] = $linkedDisplayCache[$targetFormId][$refId] ?? $refId;
+                                $displayParts[] = $linkedDisplayCache[$field['id']][$refId] ?? $refId;
                             }
                             $value = implode(', ', $displayParts);
                         } else {
-                            $value = $linkedDisplayCache[$targetFormId][$value] ?? $value;
+                            $value = $linkedDisplayCache[$field['id']][$value] ?? $value;
                         }
                     } elseif ($field['type'] === 'file_upload' && is_array($value)) {
                         $value = implode(', ', array_map(fn($f) => $f['originalFilename'] ?? 'File', $value));
@@ -4348,7 +4695,7 @@ class ResponseService
 
     /**
      * Resolve linked record IDs to display text for a batch of responses.
-     * Returns: [targetFormId => [responseId => displayText]]
+     * Returns: [fieldId => [responseId => displayText]]
      */
     private function resolveLinkedRecordDisplayValues(array $responses, array $linkedFields, ?string $ownerId = null, ?array $readableTargets = null): array
     {
@@ -4400,48 +4747,45 @@ class ResponseService
         }
 
         // Batch-fetch and build display text
-        $cache = []; // targetFormId => [responseId => displayText]
+        $cache = []; // fieldId => [responseId => displayText]
         foreach ($refsByForm as $targetFormId => $idMap) {
-            $cache[$targetFormId] = [];
-            $targetResponses = $this->getResponsesByIds($targetFormId, array_keys($idMap));
+            $targetResponses = $this->getResponsesByIds($targetFormId, array_map('strval', array_keys($idMap)));
             $onlyOwnOf = $readableTargets[$targetFormId] ?? null;
             if ($onlyOwnOf !== null) {
                 $targetResponses = array_filter($targetResponses, static fn (array $r): bool => ($r['metadata']['submittedByUserId'] ?? null) === $onlyOwnOf);
             }
 
-            // Determine display field IDs from the linked field config
-            $displayFieldIds = [];
-            foreach ($linkedFields as $field) {
-                if (($field['properties']['targetFormId'] ?? '') === $targetFormId) {
-                    $displayFieldIds = $field['properties']['displayFieldIds'] ?? [];
-                    break;
+            // Two fields can link to one form and name its records by other answers of theirs.
+            foreach ($linkedFields as $fieldId => $field) {
+                if (($field['properties']['targetFormId'] ?? '') !== $targetFormId) {
+                    continue;
                 }
-            }
+                $displayFieldIds = $field['properties']['displayFieldIds'] ?? [];
+                foreach ($targetResponses as $tr) {
+                    $answers = $tr['answers'] ?? [];
+                    $parts = [];
 
-            foreach ($targetResponses as $tr) {
-                $answers = $tr['answers'] ?? [];
-                $parts = [];
-
-                if (!empty($displayFieldIds)) {
-                    foreach ($displayFieldIds as $dfid) {
-                        $val = $answers[$dfid] ?? null;
-                        if ($val !== null && $val !== '') {
-                            $parts[] = is_array($val) ? implode(', ', $val) : (string)$val;
+                    if (!empty($displayFieldIds)) {
+                        foreach ($displayFieldIds as $dfid) {
+                            $val = $answers[$dfid] ?? null;
+                            if ($val !== null && $val !== '') {
+                                $parts[] = is_array($val) ? implode(', ', $val) : (string)$val;
+                            }
+                        }
+                    } else {
+                        // Fallback: use the first text-like values
+                        $count = 0;
+                        foreach ($answers as $val) {
+                            if ($count >= 2) break;
+                            if (is_string($val) && $val !== '') {
+                                $parts[] = $val;
+                                $count++;
+                            }
                         }
                     }
-                } else {
-                    // Fallback: use the first text-like values
-                    $count = 0;
-                    foreach ($answers as $val) {
-                        if ($count >= 2) break;
-                        if (is_string($val) && $val !== '') {
-                            $parts[] = $val;
-                            $count++;
-                        }
-                    }
-                }
 
-                $cache[$targetFormId][$tr['id']] = implode(' - ', $parts) ?: ('Record ' . substr($tr['id'], 0, 8));
+                    $cache[$fieldId][$tr['id']] = implode(' - ', $parts) ?: ('Record ' . substr($tr['id'], 0, 8));
+                }
             }
         }
 
@@ -4746,6 +5090,8 @@ class ResponseService
         $total = count($rows);
         $mysqlInsertedIds = []; // Track for cleanup if SQLite commit fails
         $ready = [];
+        $mapped = [];
+        $imported = [];
 
         try {
             // Validation can run the sandbox for each row, so it happens before the transaction:
@@ -4829,7 +5175,11 @@ class ResponseService
                 // validate applies required/choice/range/email/date/file/builder rules
                 // with conditional visibility; INVALID ROWS ARE NEVER INSERTED and are
                 // reported with structured per-field errors.
-                $answers = $this->sanitizeSubmittedAnswers($fields, $answers);
+                $mapped[$rowIndex] = $this->sanitizeSubmittedAnswers($fields, $answers);
+            }
+            // As a submission's are, before its rules are looked at: they can depend on them.
+            foreach ($this->applyCalculatedFieldsToRows($fields, $mapped) as $rowIndex => $answers) {
+                $rowErrors = [];
                 $validationErrors = $this->validateSubmittedAnswers($fields, $answers);
                 if ($validationErrors !== []) {
                     foreach ($validationErrors as $errFieldId => $message) {
@@ -4859,7 +5209,7 @@ class ResponseService
                         // No status: a CSV carries none, and the status column is the table's own,
                         // often one of the columns imported. Sent as 'submitted', it took the place
                         // of the imported value, and a column of numbers refused every row.
-                        $this->nativeTableBridge->createResponse($binding, [
+                        $record = $this->nativeTableBridge->createResponse($binding, [
                             'answers' => $answers,
                             'metadata' => [
                                 'source' => 'csv_import',
@@ -4867,12 +5217,14 @@ class ResponseService
                             ],
                         ]);
                         $created++;
+                        $imported[(string) ($record['id'] ?? '')] = $answers;
                     } catch (\Exception $e) {
                         $skipped++;
                         $errors[] = ['row' => $rowIndex + 1, 'errors' => [$e->getMessage()]];
                     }
                 }
                 usort($errors, static fn (array $a, array $b): int => $a['row'] <=> $b['row']);
+                $this->syncImportedLinks($formId, $fields, $imported);
                 if ($created > 0) {
                     $this->syncResponseCount($formId);
                 }
@@ -4886,7 +5238,7 @@ class ResponseService
 
             assert($db !== null);
             $db->beginTransaction();
-            foreach ($ready as [$rowIndex, , $answersJson]) {
+            foreach ($ready as [$rowIndex, $answers, $answersJson]) {
                 try {
                     $id = $this->generateUuid();
                     $now = date('Y-m-d H:i:s');
@@ -4942,6 +5294,7 @@ class ResponseService
                     }
 
                     $created++;
+                    $imported[$id] = $answers;
                 } catch (PrivateFormEncryptedException $e) {
                     throw $e;
                 } catch (\Exception $e) {
@@ -4987,6 +5340,7 @@ class ResponseService
             ]);
             throw new \RuntimeException('Import failed. Please check your file format and try again.');
         }
+        $this->syncImportedLinks($formId, $fields, $imported);
 
         return [
             'created' => $created,
@@ -4994,6 +5348,22 @@ class ResponseService
             'total' => $total,
             'errors' => $errors,
         ];
+    }
+
+    /**
+     * The links the rows of a CSV file make to other records, once all of them are stored: a row
+     * can name another of the same form.
+     *
+     * @param array<array-key, array<string, mixed>> $imported answers by record id
+     */
+    private function syncImportedLinks(string $formId, array $fields, array $imported): void
+    {
+        if (!in_array('linked_record', array_column($fields, 'type'), true)) {
+            return;
+        }
+        foreach ($imported as $id => $answers) {
+            $this->syncResponseLinks($formId, (string) $id, $fields, $answers);
+        }
     }
 
     /**
@@ -5073,9 +5443,11 @@ class ResponseService
         $results = [];
         $ready = [];
         $failed = 0;
+        $read = [];
+        $clientKeys = [];
 
         foreach ($rows as $rowIndex => $row) {
-            $clientKey = isset($row['clientKey']) && (is_string($row['clientKey']) || is_int($row['clientKey']))
+            $clientKey = $clientKeys[$rowIndex] = isset($row['clientKey']) && (is_string($row['clientKey']) || is_int($row['clientKey']))
                 ? mb_substr((string) $row['clientKey'], 0, 128)
                 : null;
             $rawAnswers = $row['answers'] ?? null;
@@ -5204,7 +5576,13 @@ class ResponseService
                 continue;
             }
 
-            $answers = $this->sanitizeSubmittedAnswers($fields, $coerced);
+            $read[$rowIndex] = $this->sanitizeSubmittedAnswers($fields, $coerced);
+        }
+
+        // As a submission's are, before its rules are looked at: they can depend on them.
+        foreach ($this->applyCalculatedFieldsToRows($fields, $read) as $rowIndex => $answers) {
+            $row = $rows[$rowIndex];
+            $clientKey = $clientKeys[$rowIndex];
             $validationErrors = $this->validateSubmittedAnswers($validationFields, $answers);
             if ($validationErrors !== []) {
                 $parts = [];
@@ -5623,6 +6001,7 @@ class ResponseService
                 $clean[$fid] = null;
                 continue;
             }
+            $value = is_int($value) ? (string) $value : $value;
             $allowMultiple = !empty($linkedFieldsById[$fid]['properties']['allowMultiple']);
             if (is_array($value)) {
                 if (!$allowMultiple && count($value) > 1) {
@@ -5633,6 +6012,7 @@ class ResponseService
                 }
                 $refs = [];
                 foreach ($value as $ref) {
+                    $ref = is_int($ref) ? (string) $ref : $ref;
                     if (!is_string($ref) || $ref === '' || strlen($ref) > 64 || !preg_match('/^[A-Za-z0-9_-]+$/', $ref)) {
                         return ['error' => "Invalid linked record reference in '{$fid}'"];
                     }

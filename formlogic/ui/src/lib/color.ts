@@ -56,6 +56,32 @@ export function readableForeground(bg: RGB): RGB {
   return luminance(bg) > 0.4 ? NEAR_BLACK : WHITE;
 }
 
+/** `over` painted on `base` at `alpha` (0..1). */
+export function mix(base: RGB, over: RGB, alpha: number): RGB {
+  const at = (a: number, b: number) => Math.round(a + (b - a) * alpha);
+  return { r: at(base.r, over.r), g: at(base.g, over.g), b: at(base.b, over.b) };
+}
+
+/**
+ * The accent, moved toward white (on a dark surface) or black (on a light one) only as far as it
+ * takes to read as normal-size text there. An accent that already reads is returned unchanged.
+ * Text in an accent is often on a tint of that accent (a selected menu item), so the tint counts too.
+ */
+export function readableAccent(accentHex: string, surfaceHex: string, min = 4.5): string {
+  const accent = parseHex(accentHex);
+  const surface = parseHex(surfaceHex);
+  if (!accent || !surface) return accentHex;
+  const tint = mix(surface, accent, 0.1);
+  const toward: RGB = luminance(surface) < 0.18 ? WHITE : { r: 0, g: 0, b: 0 };
+  for (let step = 0; step <= 20; step++) {
+    const ink = mix(accent, toward, step / 20);
+    if (contrastRatio(ink, surface) >= min && contrastRatio(ink, tint) >= min) {
+      return step === 0 ? accentHex : toRgbString(ink);
+    }
+  }
+  return toRgbString(toward);
+}
+
 export function toRgbString({ r, g, b }: RGB): string {
   return `rgb(${r}, ${g}, ${b})`;
 }

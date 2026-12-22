@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { Panel } from '../../components/ui/Panel';
 import { HELP, ROW_BOX } from '../../components/ui/listLook';
 import { invalidateRuntimeExtensionsConfigCache } from '../../lib/runtimeExtensionsConfig';
@@ -302,6 +303,7 @@ export function AdminRuntimeLicensesCard() {
     }
   };
 
+  const [extRemoveAsk, setExtRemoveAsk] = useState<{ runtimes?: ZippExtensionRuntimeId[]; name: string } | null>(null);
   const handleRemoveExtensions = async (runtimes?: ZippExtensionRuntimeId[]) => {
     const key = runtimes?.length === 1 ? runtimes[0] : 'all';
     setExtRemoving(key);
@@ -629,7 +631,7 @@ export function AdminRuntimeLicensesCard() {
                   </div>
                 ) : (
                   <>
-                    <div className="max-h-36 overflow-y-auto rounded-lg border border-gray-200 bg-white p-2.5 text-[11px] leading-relaxed text-gray-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+                    <div tabIndex={0} role="region" aria-label="Licence summary" className="max-h-36 overflow-y-auto rounded-lg border border-gray-200 bg-white p-2.5 text-[11px] leading-relaxed text-gray-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
                       <ul className="list-disc space-y-1 pl-4">
                         {extStatus.license.summaryPoints.map((pt, i) => (
                           <li key={i}>{pt}</li>
@@ -746,7 +748,7 @@ export function AdminRuntimeLicensesCard() {
                               variant="outline"
                               isLoading={extRemoving === pack.runtimeId}
                               disabled={extBusy}
-                              onClick={() => void handleRemoveExtensions([pack.runtimeId])}
+                              onClick={() => setExtRemoveAsk({ runtimes: [pack.runtimeId], name: pack.displayName })}
                               aria-label={`Remove ${pack.displayName}`}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -792,7 +794,7 @@ export function AdminRuntimeLicensesCard() {
                       variant="outline"
                       isLoading={extRemoving === 'all'}
                       disabled={extBusy}
-                      onClick={() => void handleRemoveExtensions()}
+                      onClick={() => setExtRemoveAsk({ name: 'every runtime extension' })}
                       leftIcon={<Trash2 className="h-3.5 w-3.5" />}
                     >
                       Remove all (core-only)
@@ -1444,6 +1446,15 @@ export function AdminRuntimeLicensesCard() {
           </div>
         )}
       </Panel>
+      <ConfirmDialog
+        isOpen={extRemoveAsk !== null}
+        onClose={() => setExtRemoveAsk(null)}
+        onConfirm={() => { const ask = extRemoveAsk; setExtRemoveAsk(null); if (ask) void handleRemoveExtensions(ask.runtimes); }}
+        title={`Remove ${extRemoveAsk?.name ?? 'this extension'}?`}
+        message="Apps on this site that need it stop working until it is installed again. The apps themselves and their data stay."
+        confirmLabel="Remove"
+        variant="danger"
+      />
     </div>
   );
 }

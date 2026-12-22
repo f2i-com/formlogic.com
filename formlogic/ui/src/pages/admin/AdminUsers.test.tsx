@@ -20,10 +20,10 @@ const user = (over: Record<string, unknown> = {}) => ({
   id: 'u-1', email: 'lance@example.test', name: 'Lance', plan: 'personal', isAdmin: false, isDemo: false,
   online: false, lastSeenAt: null, appsCount: 3, formsCount: 12, flowsCount: 1, responsesCount: 12600, ...over,
 });
-function Where() { return <output data-testid="where">{useLocation().pathname}</output>; }
-async function mount() {
+function Where() { const { pathname, search } = useLocation(); return <output data-testid="where">{pathname + search}</output>; }
+async function mount(at = '/admin/users') {
   await act(async () => root.render(
-    <MemoryRouter initialEntries={['/admin/users']}>
+    <MemoryRouter initialEntries={[at]}>
       <Routes>
         <Route path="/admin/users" element={<AdminUsers />} />
         <Route path="/admin/users/:userId" element={<p>One user</p>} />
@@ -40,6 +40,12 @@ const type = async (value: string) => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
+  // (the search waits for the typing to pause)
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 300)); });
+};
+const choose = async (label: string, value: string) => {
+  const select = container.querySelector<HTMLSelectElement>(`select[aria-label="${label}"]`)!;
+  await act(async () => { select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })); });
 };
 
 beforeEach(() => {
@@ -54,7 +60,7 @@ afterEach(async () => { await act(async () => root.unmount()); container.remove(
 it('lists each user once: the name over the address, and every count in a cell of its own', async () => {
   mocks.list.mockResolvedValue({ data: { users: [user({ isAdmin: true, codeTrustVerified: true, online: true })], total: 1, page: 1, pages: 1 } });
   await mount();
-  expect(mocks.list).toHaveBeenCalledWith('', 1, 25);
+  expect(mocks.list).toHaveBeenCalledWith('', 1, 25, '', '');
   expect(rows()).toHaveLength(1);
   const [row] = rows();
   const link = row.querySelector('a')!;
@@ -89,10 +95,10 @@ it('asks the server for the search, from its first page', async () => {
   await mount();
   expect(container.textContent).toContain('Showing 1–25 of 60');
   await act(async () => container.querySelector<HTMLButtonElement>('button[aria-label="Next page"]')!.click());
-  expect(mocks.list).toHaveBeenLastCalledWith('', 2, 25);
+  expect(mocks.list).toHaveBeenLastCalledWith('', 2, 25, '', '');
   expect(container.textContent).toContain('Page 2 of 3');
   await type('lance');
-  expect(mocks.list).toHaveBeenLastCalledWith('lance', 1, 25);
+  expect(mocks.list).toHaveBeenLastCalledWith('lance', 1, 25, '', '');
   expect(container.querySelector<HTMLButtonElement>('button[aria-label="Previous page"]')!.disabled).toBe(true);
 });
 
@@ -106,4 +112,34 @@ it('says in the list\'s place when nobody matches, and when the list could not b
   await type('');
   expect(container.querySelector('[role="alert"]')?.textContent).toBe('Directory unavailable');
   expect(container.textContent).toContain('User list unavailable');
+});
+
+it('keeps the search, the filter, the order and the page in the address, and starts from them', async () => {
+  mocks.list.mockResolvedValue({ data: { users: Array.from({ length: 25 }, (_, i) => user({ id: `u-${i}`, email: `user${i}@example.test` })), total: 60, page: 2, pages: 3 } });
+  await mount('/admin/users?q=lance&filter=online&sort=seen&page=2');
+  expect(mocks.list).toHaveBeenCalledTimes(1);
+  expect(mocks.list).toHaveBeenLastCalledWith('lance', 2, 25, 'online', 'seen');
+  expect(container.querySelector<HTMLInputElement>('input[aria-label="Search users"]')!.value).toBe('lance');
+  // Another filter starts from its first page.
+  await choose('Show', 'admins');
+  expect(mocks.list).toHaveBeenLastCalledWith('lance', 1, 25, 'admins', 'seen');
+  expect(where()).toBe('/admin/users?q=lance&filter=admins&sort=seen');
+  await choose('Order', '');
+  expect(where()).toBe('/admin/users?q=lance&filter=admins');
+});
+
+it('ignores a filter, an order and a page the address made up', async () => {
+  await mount('/admin/users?filter=nobody&sort=sideways&page=-4');
+  expect(mocks.list).toHaveBeenLastCalledWith('', 1, 25, '', '');
+});
+
+it('keeps the rows on screen while the next answer loads', async () => {
+  await mount();
+  let answer!: (value: unknown) => void;
+  mocks.list.mockReturnValue(new Promise((resolve) => { answer = resolve; }));
+  await choose('Show', 'online');
+  expect(rows()[0].textContent).toContain('Lance');
+  await act(async () => answer({ data: { users: [user({ id: 'u-2', name: 'Second', email: 'second@example.test' })], total: 1, page: 1, pages: 1 } }));
+  expect(rows()).toHaveLength(1);
+  expect(rows()[0].textContent).toContain('Second');
 });

@@ -51,3 +51,18 @@ it('turns a rejected request into a retryable error', async () => {
   await act(async () => container.querySelector('button')!.click());
   expect(container.textContent).toContain('Recovered');
 });
+it('can keep the last answer up while the next loads, and drops it if that fails', async () => {
+  function Kept({ fetcher }: { fetcher: () => Promise<Result> }) {
+    const { data, loading, error, refresh } = useAdminQuery(fetcher, { keepWhileLoading: true });
+    return <><span>{data?.name}</span>{loading && <p>Loading</p>}{error && <p role="alert">{error}</p>}<button onClick={refresh}>Refresh</button></>;
+  }
+  const first = vi.fn().mockResolvedValue({ data: { name: 'Everyone' } });
+  const next = deferred(); const fetchNext = () => next.promise;
+  await act(async () => root.render(<Kept fetcher={first} />));
+  await act(async () => root.render(<Kept fetcher={fetchNext} />));
+  expect(container.textContent).toContain('Everyone');
+  expect(container.textContent).toContain('Loading');
+  await act(async () => next.resolve({ error: 'Search unavailable' }));
+  expect(container.textContent).not.toContain('Everyone');
+  expect(container.querySelector('[role="alert"]')?.textContent).toBe('Search unavailable');
+});

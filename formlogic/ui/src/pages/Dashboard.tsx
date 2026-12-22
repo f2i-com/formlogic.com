@@ -8,6 +8,7 @@ import { readDashboardActivity } from '../lib/dashboardActivity';
 import { returnToState } from '../hooks/useReturnTo';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useCurrentTime } from '../hooks/useCurrentTime';
+import { useFreshForms } from '../hooks/useFreshForms';
 import { deferEffect } from '../lib/deferredEffect';
 import {
   FileText,
@@ -57,7 +58,7 @@ import { useAppStore } from '../stores/appStore';
 import { api } from '../lib/api';
 import { loadUiCache, saveUiCache } from '../lib/uiCache';
 import { loadAppGroupsCache, fetchAppGroups, type AppGroup } from '../lib/appGroups';
-import { actionsMenuPosition, isMenuScroll } from '../lib/actionsMenu';
+import { actionsMenuPosition, isMenuScroll, moveMenuFocus } from '../lib/actionsMenu';
 import { isDemoLocalId } from '../lib/demoLocal';
 import { cn, formatBytes, formatRelativeTime, sanitizeFilename, parseServerDate } from '../lib/utils';
 import { EmbedModal, PackImportModal, useFormPreview } from '../components/builder';
@@ -481,6 +482,20 @@ function FormActionsDropdown({
   const [isExporting, setIsExporting] = useState(false);
   const [menuRect, setMenuRect] = useState<DOMRect | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+
+  // Into the menu when it opens and back to its button when it closes, as on the forms list.
+  // Neither scrolls the page: that would close the menu, or undo the scroll that closed it.
+  useEffect(() => {
+    if (isOpen) {
+      wasOpen.current = true;
+      menuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus({ preventScroll: true });
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      buttonRef.current?.focus({ preventScroll: true });
+    }
+  }, [isOpen]);
 
   // Close on scroll/resize to prevent stale positioning — but not on the menu scrolling itself
   // (isMenuScroll): the phone-width variant outgrows a short viewport, and scrolling it to reach
@@ -489,7 +504,7 @@ function FormActionsDropdown({
     if (!isOpen) return;
     const close = () => setIsOpen(false);
     const onScroll = (e: Event) => { if (!isMenuScroll(e)) close(); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setIsOpen(false); buttonRef.current?.focus(); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsOpen(false); };
     window.addEventListener('scroll', onScroll, true);
     window.addEventListener('resize', close);
     document.addEventListener('keydown', onKey);
@@ -580,8 +595,10 @@ function FormActionsDropdown({
         <div className="fixed inset-0" style={{ zIndex: 60 }}>
           <div className="absolute inset-0 bg-transparent" onClick={() => setIsOpen(false)} />
           <div
+            ref={menuRef}
             role="menu"
             aria-label={`Actions for ${formTitle}`}
+            onKeyDown={(e) => moveMenuFocus(e, () => setIsOpen(false))}
             // Fitted to the room on the chosen side (actionsMenuPosition): flipping above a
             // trigger near the top of a short viewport used to run the menu off its top edge.
             className="absolute w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl shadow-gray-900/10 dark:shadow-black/30 border border-gray-200/80 dark:border-slate-800 py-1 ring-1 ring-black/5 dark:ring-white/[0.06] overflow-hidden overflow-y-auto overscroll-contain"
@@ -910,7 +927,10 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
   const now = useCurrentTime();
   const navigate = useNavigate();
   const { forms, createForm, setActiveForm, deleteForm, storageMode } = useFormStore();
-  const formsLoading = useFormStore((s) => s.isLoading || !s.isInitialized);
+  useFreshForms();
+  // The list is on its way: for the first time, with nothing to show, or again over what is shown.
+  const formsRefreshing = useFormStore((s) => s.isLoading || !s.isInitialized);
+  const formsLoading = formsRefreshing && forms.length === 0;
   const { getResponsesByFormId, responses } = useResponseStore();
   const user = useAuthStore((state) => state.user);
   const [stats, setStats] = useState<DashboardStats>({ totalResponses: 0 });
@@ -1163,12 +1183,18 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
       // Only drop to the loading state when nothing is on screen yet — a cache
       // hydration (or an earlier fetch) keeps rendering while we revalidate.
       if (storageMode === 'api' && statsShownFor.current !== user?.id) setStatsReady(false);
+      // The list brings its own counts, which say whether the figures kept are still right. Asking
+      // before it is in would ask for every form twice.
+      if (storageMode === 'api' && formsRefreshing) return;
       if (storageMode === 'api' && user && forms.length > 0) {
         // Fresh-enough cache + data already shown → skip the refresh.
         const cached = loadUiCache<DashboardStatsCache>('dashboard-stats', user.id);
         const serverForms = forms.filter((form) => !isDemoLocalId(form.id));
         const cacheMatchesForms = cached && serverForms.length === Object.keys(cached.data.responseCounts).length &&
-          serverForms.every((form) => cached.data.responseCounts[form.id] !== undefined);
+          serverForms.every((form) => {
+            const known = cached.data.responseCounts[form.id];
+            return known !== undefined && (form.responseCount ?? known) === known;
+          });
         if (statsReloadToken === 0 && cached && cacheMatchesForms && cached.ageMs < STATS_FRESH_MS && statsShownFor.current === user.id) {
           setStatsReady(true);
           setStatsFetching(false);
@@ -1285,7 +1311,7 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
       } else if (storageMode !== 'api') {
         setStats(localStats);
         setStatsReady(true);
-      } else if (formsLoading === false) {
+      } else {
         // Cloud mode with a genuinely empty account (the forms list finished
         // loading and none exist). While forms are still loading this branch
         // must NOT run: marking stats "ready" with zero counts here made a hard
@@ -1296,7 +1322,7 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
       }
     })();
     return () => { cancelled = true; controller.abort(); };
-  }, [forms, storageMode, user, localStats, formsLoading, statsReloadToken]);
+  }, [forms, storageMode, user, localStats, formsRefreshing, statsReloadToken]);
 
   const totalResponses = stats.totalResponses + (storageMode === 'api' ? browserStats.totalResponses : 0);
   const displayedResponseCounts = useMemo(

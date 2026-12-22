@@ -208,7 +208,7 @@ function FlowNodeInner({ id, type, data, selected }: NodeProps) {
         <div className="border-t border-gray-100 dark:border-slate-800 px-3 py-2">
           {triggerEvents.length > 0 && (
             <div className="mb-2">
-              <p className="mb-1 text-[9px] font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">Events</p>
+              <p className="mb-1 text-[9px] font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">Events</p>
               <div className="flex flex-wrap gap-1">
                 {triggerEvents.slice(0, 3).map((event) => (
                   <span
@@ -226,7 +226,7 @@ function FlowNodeInner({ id, type, data, selected }: NodeProps) {
               </div>
             </div>
           )}
-          <p className="mb-1 text-[9px] font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">Provides</p>
+          <p className="mb-1 text-[9px] font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">Provides</p>
           {triggerInputs.length > 0 ? (
             <div className="flex flex-wrap gap-1">
               {triggerInputs.map((name) => (
@@ -239,7 +239,7 @@ function FlowNodeInner({ id, type, data, selected }: NodeProps) {
               ))}
             </div>
           ) : (
-            <p className="text-[10px] italic text-gray-400 dark:text-slate-500">No inputs declared yet</p>
+            <p className="text-[10px] italic text-gray-500 dark:text-slate-400">No inputs declared yet</p>
           )}
         </div>
       )}
@@ -254,7 +254,7 @@ function FlowNodeInner({ id, type, data, selected }: NodeProps) {
         <p
           className={cn(
             'border-t border-gray-100 dark:border-slate-800 px-3 py-1.5 text-[11px] leading-snug line-clamp-2',
-            summary ? 'text-gray-600 dark:text-slate-400' : 'italic text-gray-400 dark:text-slate-500',
+            summary ? 'text-gray-600 dark:text-slate-400' : 'italic text-gray-500 dark:text-slate-400',
           )}
         >
           {summary ?? 'Not configured yet'}
@@ -272,7 +272,7 @@ function FlowNodeInner({ id, type, data, selected }: NodeProps) {
         </p>
       )}
       {disabled && (
-        <p className="border-t border-dashed border-gray-200 dark:border-slate-700 px-3 py-1 text-[10px] font-medium text-gray-400 dark:text-slate-500">
+        <p className="border-t border-dashed border-gray-200 dark:border-slate-700 px-3 py-1 text-[10px] font-medium text-gray-500 dark:text-slate-400">
           Not available in this runtime
         </p>
       )}

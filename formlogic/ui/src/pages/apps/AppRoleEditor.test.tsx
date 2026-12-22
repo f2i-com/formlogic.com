@@ -89,6 +89,18 @@ describe('role permission loading', () => {
     await act(async () => button!.click());
   }
 
+  it.each(['fetchRoles', 'fetchAppForms'] as const)('offers another try when %s failed, instead of an app with no roles or forms', async (read) => {
+    mocks.getPermissions.mockResolvedValue({ data: { permissions: [] } });
+    mocks.store[read].mockResolvedValueOnce(null);
+    await mount();
+    expect(container.textContent).toContain("We couldn't load this app's roles");
+    expect(container.textContent).not.toContain('Select a role to edit permissions');
+    expect(container.querySelector('[data-testid="permissions"]')).toBeNull();
+    await click('Try again');
+    expect(container.textContent).not.toContain("We couldn't load");
+    expect(container.textContent).toContain('Permissions for "Alpha"');
+  });
+
   it('selects a single search result from the keyboard without saving permissions', async () => {
     mocks.store.fetchRoles.mockResolvedValue(['Owner', 'Admin', 'Staff', 'Guest', 'Sales', 'Contractor'].map(name => ({
       id: name.toLowerCase(), name, isSystem: name === 'Owner', appId: 'app',

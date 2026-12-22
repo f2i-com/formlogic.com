@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { scaleRange } from '../lib/scaleRange';
 import { createPortal } from 'react-dom';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ArrowRight, Download, Users, Clock, CheckCircle, TrendingUp, Loader2, ChevronDown, Database, FileJson, Table, Share2, Star, BarChart3, Inbox, Eye, MousePointerClick, Lock } from 'lucide-react';
@@ -208,8 +209,7 @@ export default function FormAnalytics() {
           });
         }
       } else if (field.type === 'scale') {
-        const start = field.properties.scaleStart ?? 1;
-        const end = field.properties.scaleEnd ?? 10;
+        const { start, end } = scaleRange(field.properties);
         for (let i = start; i <= end; i++) {
           const count = counts[String(i)] || 0;
           data.push({
@@ -316,10 +316,12 @@ export default function FormAnalytics() {
       );
     }
     return (
-      <div className="min-h-screen flex items-center justify-center transition-colors">
+      <div className="min-h-screen transition-colors">
+        <Header title="Analytics" />
         <EmptyState
           icon={Inbox}
           title="Form not found"
+          heading="h2"
           description="The form you're looking for doesn't exist or has been deleted."
           action={<Button onClick={() => navigate('/')}>Go to Home</Button>}
         />

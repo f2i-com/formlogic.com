@@ -1152,6 +1152,8 @@ function PackDetailContent() {
       <p className="text-sm text-gray-600 dark:text-slate-300">Sign in to rate or review this pack.</p>
       <Button size="sm" variant="secondary" onClick={goSignIn}>Sign in</Button>
     </div>
+  ) : !installed && !activeLicense && !userRating ? (
+    <p className="rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">Install this pack to rate or review it.</p>
   ) : (
     <div className="rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 p-3">
       <p className="mb-2 text-sm font-medium text-gray-700 dark:text-slate-300">

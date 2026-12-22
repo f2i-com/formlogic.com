@@ -108,7 +108,7 @@ export function DownloadPage() {
           )}
         </div>
 
-        <p className="mt-8 text-xs leading-relaxed text-gray-400 dark:text-slate-500">
+        <p className="mt-8 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
           If a business's app sent you here, it may also offer its own store listing on its launch page — and its web
           version stays available either way.
         </p>

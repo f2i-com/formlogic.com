@@ -205,6 +205,60 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         self::assertSame('Sandbox widget', $list['body']['items'][0]['title']);
     }
 
+    /** @return array<string, mixed> a listing whose demo is a page with no backend */
+    private function pageListing(): array
+    {
+        $installed = $this->sandbox->installPrivateBundle('cat-page-1', ['home' => true, 'version' => 0, 'access' => 'members', 'files' => [
+            'manifest.json' => json_encode(['id' => 'page.demo', 'name' => 'Page', 'version' => '1.0.0', 'kind' => 'web', 'main' => 'site/index.html']),
+            'site/index.html' => '<!doctype html><title>Page</title><p>Hello</p>',
+        ], 'assets' => []]);
+        return ['id' => 'cat-page-1', 'slug' => 'page', 'demo_enabled' => 1, 'demo_app_id' => $installed['demoAppId']];
+    }
+
+    /** @return list<string> the sessions there are */
+    private function sessions(): array
+    {
+        return array_map('basename', glob($this->tmpRoot . '/sandboxes/sbx*', GLOB_ONLYDIR) ?: []);
+    }
+
+    public function testOneAddressCannotHoldEveryDemoTheSiteHas(): void
+    {
+        $listing = $this->pageListing();
+        $first = $this->sandbox->createSession($listing, '203.0.113.5')['token'];
+        $second = $this->sandbox->createSession($listing, '203.0.113.5')['token'];
+        $other = $this->sandbox->createSession($listing, '203.0.113.9')['token'];
+        // The first is still being used; the second was opened and left.
+        $dir = fn (string $token): string => $this->tmpRoot . '/sandboxes/' . strtok($token, '-');
+        file_put_contents($dir($first) . '/ui-state.json', '{}');
+        touch($dir($first) . '/ui-state.json', time() + 5);
+        for ($n = 0; $n < 40; $n++) {
+            $this->sandbox->createSession($listing, '203.0.113.5');
+            touch($dir($first) . '/ui-state.json', time() + 5);
+        }
+
+        self::assertCount(21, $this->sessions());
+        self::assertDirectoryExists($dir($first));
+        self::assertDirectoryDoesNotExist($dir($second));
+        self::assertDirectoryExists($dir($other), 'somebody else\'s is not touched');
+        self::assertStringNotContainsString('203.0.113.5', (string) file_get_contents($dir($first) . '/meta.json'));
+    }
+
+    public function testEveryEndedDemoIsRemovedAtOnce(): void
+    {
+        $listing = $this->pageListing();
+        // As many as the site holds, all ended, and two whose record can't be read.
+        for ($n = 0; $n < 200; $n++) {
+            $dir = $this->tmpRoot . '/sandboxes/sbx' . str_pad(dechex($n), 24, '0', STR_PAD_LEFT);
+            mkdir($dir . '/private/data', 0700, true);
+            file_put_contents($dir . '/meta.json', $n < 2 ? '{' : json_encode(['expiresAt' => time() - 120, 'createdAt' => time() - 1920]));
+            if ($n === 0) touch($dir, time() - 7200);
+        }
+
+        $session = $this->sandbox->createSession($listing, '203.0.113.5')['token'];
+
+        self::assertEqualsCanonicalizing([strtok($session, '-'), 'sbx' . str_pad('1', 24, '0', STR_PAD_LEFT)], $this->sessions(), 'one still being made is left');
+    }
+
     public function testDemoFramePolicyIsStrictOpaqueSandboxAndPreservedByMiddleware(): void
     {
         $slug = 'demo-app';

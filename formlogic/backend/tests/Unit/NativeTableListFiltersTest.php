@@ -132,7 +132,8 @@ final class NativeTableListFiltersTest extends TestCase
     {
         // The column holds seconds: the bounds are read as UTC times.
         self::assertSame([3, 4, 5, 6], $this->ids(['from' => '2026-01-03']));
-        self::assertSame([1, 2], $this->ids(['to' => '2026-01-03']), 'a day is its first moment, as a form\'s own store compares it');
+        self::assertSame([1, 2, 3], $this->ids(['to' => '2026-01-03']), 'to the end of the day, as a form\'s own store lists it');
+        self::assertSame([1, 2, 3], $this->ids(['to' => '2026-01-03'], ['createdAtColumn' => 'made_on']));
         self::assertSame([2, 3, 4], $this->ids(['from' => '2026-01-02 12:00:00', 'to' => '2026-01-04T12:00:00Z']));
         // A column of text is compared as text, as a form's own store compares its own.
         self::assertSame([3, 4, 5, 6], $this->ids(['from' => '2026-01-03'], ['createdAtColumn' => 'made_on']));

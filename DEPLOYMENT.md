@@ -59,7 +59,8 @@ CI build. Without it the API still serves, but form logic fails open.
 Back up `backend/storage/native-apps/`, including private configuration and SQLite-consistent
 database snapshots. These records are not included in ordinary form exports. Schedule
 `php bin/native-record-dispatch.php` from the backend directory to retry committed database
-events after interrupted delivery. An execution runtime must still process the queued flows.
+events after interrupted delivery and run the cloud flows they start. Other queued flows still
+need an execution runtime. The same job removes visitors' marketplace demos once they have ended.
 Apps that ask for AI need `php bin/app-ai-worker.php` every minute as well: it sends their requests
 and delivers the results (see [App AI](docs/HOSTED_APPS.md#app-ai-where-it-runs-and-what-the-app-is-delivered)).
 See [native hosting operations](docs/HOSTED_APPS.md#preparing-the-optional-native-runtime).

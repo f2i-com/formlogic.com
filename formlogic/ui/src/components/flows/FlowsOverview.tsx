@@ -511,7 +511,7 @@ function FlowRow({
           ? <span className="text-gray-500 dark:text-slate-400">Could not load</span>
           : starts
             ? <span className={cn((starts.detail === '' || starts.allOff) && 'text-gray-500 dark:text-slate-400')}>{starts.text}</span>
-            : <span className="text-gray-400 dark:text-slate-500" aria-label="Loading">…</span>}
+            : <span className="text-gray-500 dark:text-slate-400" aria-label="Loading">…</span>}
       </td>
       <td className={cn(LIST_CELL, lastRun && '@max-xs/list:col-span-3')}>
         <span className={LIST_LABEL}>Last run</span>
@@ -526,7 +526,7 @@ function FlowRow({
             <span className="max-w-full truncate text-xs tabular-nums text-gray-600 dark:text-slate-300">{formatRelativeTime(when)}</span>
           </button>
         ) : !runsRead ? (
-          <span className="text-gray-400 dark:text-slate-500" aria-label="Loading">…</span>
+          <span className="text-gray-500 dark:text-slate-400" aria-label="Loading">…</span>
         ) : runsError ? (
           <span className="text-gray-500 dark:text-slate-400" title={runsError}>Could not load</span>
         ) : runsComplete ? (

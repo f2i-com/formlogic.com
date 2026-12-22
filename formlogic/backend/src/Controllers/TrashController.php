@@ -91,11 +91,13 @@ final class TrashController
         $trashId = (string) ($args['id'] ?? '');
 
         try {
-            if (!$this->trash->purgeItem($trashId, $userId)) {
+            $stays = null;
+            if (!$this->trash->purgeItem($trashId, $userId, $stays)) {
                 return $this->jsonResponse($response, ['error' => true, 'message' => 'Recycle bin item not found'], 404);
             }
             $this->audit($request, 'trash.purge', ['trashId' => $trashId]);
-            return $this->jsonResponse($response, ['success' => true]);
+            // A form's records in a table something else uses are not deleted with it.
+            return $this->jsonResponse($response, ['success' => true] + ($stays === null ? [] : ['message' => $stays, 'recordsKept' => true]));
         } catch (\Throwable $e) {
             $this->logger?->error('Trash purge crashed', ['trashId' => $trashId, 'error' => $e->getMessage()]);
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Could not delete the item'], 500);
@@ -116,8 +118,15 @@ final class TrashController
     private function audit(Request $request, string $action, array $details = []): void
     {
         try {
-            $sp = $request->getServerParams();
-            $this->auditService?->log($action, 'trash', $request->getAttribute('userId'), $request->getAttribute('userId'), \FormLogic\Helpers\IpResolver::fromEnvironment()->getClientIp($request), $details);
+            $ownerId = $request->getAttribute('userId');
+            $actorId = $ownerId;
+            // An administrator acting for the owner is who did this, as the other controllers say.
+            $adminActorId = $request->getAttribute('adminActorId');
+            if (is_string($adminActorId) && $adminActorId !== '') {
+                $details['onBehalfOf'] = $ownerId;
+                $actorId = $adminActorId;
+            }
+            $this->auditService?->log($action, 'trash', $ownerId, $actorId, \FormLogic\Helpers\IpResolver::fromEnvironment()->getClientIp($request), $details);
         } catch (\Throwable) {
             // audit is best-effort
         }

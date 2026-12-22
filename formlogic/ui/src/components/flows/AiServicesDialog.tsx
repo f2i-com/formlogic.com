@@ -513,7 +513,7 @@ function DesktopServicesSection({ presence }: { presence: FlowsDesktopPresence }
           {presence.kind === 'local' && (
             <div className="mt-3">
               {services === null ? (
-                <p className="flex items-center gap-2 text-xs text-gray-400 dark:text-slate-500">
+                <p className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400">
                   <RefreshCw className="h-3.5 w-3.5 animate-spin" />
                   Loading local services…
                 </p>
@@ -524,7 +524,7 @@ function DesktopServicesSection({ presence }: { presence: FlowsDesktopPresence }
               ) : (
                 <div className="divide-y divide-gray-100 rounded-lg border border-gray-200/70 dark:divide-slate-800 dark:border-slate-700/60">
                   {services.map((service) => (
-                    <div key={service.id} className="grid grid-cols-1 gap-2 p-2.5 sm:grid-cols-[minmax(0,1fr),auto] sm:items-center">
+                    <div key={service.id} className="grid grid-cols-1 gap-2 p-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-gray-900 dark:text-white">{service.name || service.id}</p>
                         <p className="truncate text-xs text-gray-500 dark:text-slate-400">{service.category || 'service'} - port {service.port}</p>
@@ -573,7 +573,7 @@ function ProviderRow({
   onDelete: () => void;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-3 py-3 md:grid-cols-[minmax(0,1fr),auto] md:items-center">
+    <div className="grid grid-cols-1 gap-3 py-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">{provider.name}</p>
@@ -705,9 +705,9 @@ function ProviderEditor({
                 <span className="block text-sm font-semibold text-gray-900 dark:text-white">{item.label}</span>
                 <span className="mt-1 block text-[11px] leading-snug text-gray-500 dark:text-slate-400">{item.description}</span>
                 {item.defaults.baseUrl ? (
-                  <span className="mt-2 block truncate font-mono text-[11px] text-gray-400 dark:text-slate-500">{item.defaults.baseUrl}</span>
+                  <span className="mt-2 block truncate font-mono text-[11px] text-gray-500 dark:text-slate-400">{item.defaults.baseUrl}</span>
                 ) : (
-                  <span className="mt-2 block text-[11px] text-gray-400 dark:text-slate-500">Bring your own endpoint</span>
+                  <span className="mt-2 block text-[11px] text-gray-500 dark:text-slate-400">Bring your own endpoint</span>
                 )}
               </button>
             );
@@ -1053,7 +1053,7 @@ function ProviderEditor({
               <p className="mt-1 text-[11px] text-gray-500 dark:text-slate-400">Header values may contain {'{{apiKey}}'}.</p>
               <div className="mt-2 space-y-2">
                 {(cfg.headers ?? []).map((header, index) => (
-                  <div key={index} className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr),minmax(0,1fr),auto]">
+                  <div key={index} className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
                     <input
                       value={header.name}
                       onChange={(event) => setHeader(index, { name: event.target.value })}

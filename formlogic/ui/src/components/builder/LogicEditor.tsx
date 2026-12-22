@@ -419,7 +419,7 @@ export function LogicEditor({
               />
               {/* Available Variables */}
               <div className="mt-2">
-                <p className="text-xs text-gray-500 dark:text-slate-500 mb-1">Available variables:</p>
+                <p className="text-xs text-gray-500 dark:text-slate-400 mb-1">Available variables:</p>
                 <div className="flex flex-wrap gap-1">
                   {availableFields.map((f) => {
                     const varName = idToVar[f.id];

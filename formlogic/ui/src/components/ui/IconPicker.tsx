@@ -155,11 +155,11 @@ export function IconPicker({
           {/* Icons grid */}
           <div className="flex-1 min-h-0 overflow-y-auto p-2 scrollbar-thin">
             {!hasResults && (
-              <p className="text-sm text-gray-400 dark:text-slate-500 text-center py-6">No icons found</p>
+              <p className="text-sm text-gray-500 dark:text-slate-400 text-center py-6">No icons found</p>
             )}
             {Object.entries(filteredCategories).map(([category, names]) => (
               <div key={category} className="mb-3 last:mb-0">
-                <p className="text-[11px] font-medium text-gray-400 dark:text-slate-500 uppercase tracking-wider px-1 mb-1.5">
+                <p className="text-[11px] font-medium text-gray-500 dark:text-slate-400 uppercase tracking-wider px-1 mb-1.5">
                   {category}
                 </p>
                 <div className="grid grid-cols-8 gap-0.5">

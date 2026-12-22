@@ -46,11 +46,13 @@ class AdminActAsMiddleware implements MiddlewareInterface
     {
         $route = RouteContext::fromRequest($request)->getRoute();
         $ownerId = (string) ($route?->getArgument('ownerId') ?? '');
-        $owner = $ownerId !== '' && $ownerId !== \FormLogic\Services\PluginService::SYSTEM_USER_ID ? $this->authService->getUserById($ownerId) : null;
-        // The Plugins account is nobody's to act as: its apps are plugins, changed only by installing them.
-        if ($owner === null) {
+        $owner = $ownerId !== '' ? $this->authService->getUserById($ownerId) : null;
+        // The Plugins account is nobody's to act as: its apps are plugins, changed only by installing
+        // them. The stored id is what is compared: MySQL finds an account by its id in any case.
+        if ($owner === null || $owner->id === \FormLogic\Services\PluginService::SYSTEM_USER_ID) {
             return $this->json(['error' => true, 'message' => 'User not found'], 404);
         }
+        $ownerId = $owner->id;
 
         $method = strtoupper($request->getMethod());
         $mutating = in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true);
@@ -89,7 +91,7 @@ class AdminActAsMiddleware implements MiddlewareInterface
                     'route' => $route?->getPattern(),
                     'path' => $request->getUri()->getPath(),
                     'status' => $response->getStatusCode(),
-                    'bodyKeys' => array_keys((array) ($request->getParsedBody() ?? [])),
+                    'bodyKeys' => self::bodyKeys($request->getParsedBody()),
                 ]);
             } catch (\Throwable) {
                 // audit is best-effort
@@ -97,6 +99,15 @@ class AdminActAsMiddleware implements MiddlewareInterface
         }
 
         return $response;
+    }
+
+    /** @return list<string> which fields were sent: names only, and no more than identifies the change */
+    private static function bodyKeys(mixed $body): array
+    {
+        return array_map(
+            static fn (int|string $key): string => mb_strcut(mb_scrub((string) $key), 0, 80),
+            array_slice(array_keys((array) ($body ?? [])), 0, 50)
+        );
     }
 
     private function json(array $payload, int $status): Response

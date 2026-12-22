@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Archive, ArrowLeft, Boxes, Cpu, FileJson, FileText, KeyRound, Recycle, ShieldCheck, Workflow } from 'lucide-react';
+import { Archive, ArrowLeft, Boxes, Cpu, FileJson, FileText, History, KeyRound, LogOut, Recycle, ShieldCheck, Workflow } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
@@ -13,6 +13,7 @@ import { cn } from '../../lib/utils';
 import { toast } from '../../stores/toastStore';
 import { useAuthStore } from '../../stores/authStore';
 import { AdminError, AdminSpinner } from './adminUi';
+import { counted } from './adminHealth';
 import { HELP, LINK_ROW, ROW_BOX, TOOL_ROW } from '../../components/ui/listLook';
 import { useAdminQuery } from './useAdminQuery';
 import { AdminAccountTools } from './AdminAccountTools';
@@ -66,6 +67,17 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
     setMfaResetPassword('');
     toast.success('Two-factor authentication reset', 'The user can sign in with their password and set it up again.');
     load();
+  };
+
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const signOutUser = async () => {
+    setSigningOut(true);
+    const r = await api.adminSignOutUser(userId);
+    setSigningOut(false);
+    if (r.error) { toast.error('Could not sign them out', r.error); return; }
+    setConfirmSignOut(false);
+    toast.success('Signed out everywhere', 'They can sign in again with their password.');
   };
 
   // Code trust: whether this account's apps may run on the host-JavaScript engine (no virtual
@@ -142,7 +154,7 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
       }
       toast.success(
         `Restored from ${date}`,
-        `Created ${r.data.apps.length} apps, ${r.data.forms.length} forms and ${r.data.responses.toLocaleString()} records in this account.`
+        `Created ${counted(r.data.apps.length, 'app')}, ${counted(r.data.forms.length, 'form')} and ${counted(r.data.responses, 'record')} in this account.`
       );
       load(); // refresh the counters
     } finally {
@@ -172,6 +184,7 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
               {user.online
                 ? <Badge variant="success">online</Badge>
                 : <span>· last seen {user.lastSeenAt ? formatDateTimeInZone(user.lastSeenAt, tz) : 'never'}</span>}
+              <Link to={`/admin/activity?who=${encodeURIComponent(user.id)}`} className="inline-flex items-center gap-1 text-primary-600 hover:underline dark:text-primary-400"><History className="h-3.5 w-3.5" aria-hidden="true" />Activity</Link>
             </p>
           </div>
 
@@ -187,6 +200,15 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
                     <Button size="sm" variant={user.isAdmin ? 'outline' : 'secondary'} onClick={() => setConfirmAdmin(!user.isAdmin)} leftIcon={<ShieldCheck className="h-3.5 w-3.5" />}>
                       {user.isAdmin ? 'Remove admin' : 'Make admin'}
                     </Button>
+                  </div>
+                )}
+                {!user.isDemo && user.id !== me?.id && (
+                  <div className={TOOL_ROW}>
+                    <div className="min-w-0 flex-1 basis-48">
+                      <p className="text-sm text-gray-900 dark:text-white">Sessions</p>
+                      <p className="text-xs leading-5 text-gray-500 dark:text-slate-400">Signs this account out on every device. The password and API keys stay as they are.</p>
+                    </div>
+                    <Button size="sm" variant="outline" onClick={() => setConfirmSignOut(true)} leftIcon={<LogOut className="h-3.5 w-3.5" />}>Sign out everywhere</Button>
                   </div>
                 )}
                 <div className={TOOL_ROW}>
@@ -214,6 +236,10 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
                         since {formatDateTimeInZone(user.codeTrustVerifiedAt, tz)}
                         {user.codeTrustVerifiedBy ? ` · by ${user.codeTrustVerifiedBy === me?.id ? 'you' : user.codeTrustVerifiedBy}` : ''}
                       </p>
+                    )}
+                    {/* (said here, not only on hover: a disabled button has no tooltip on a phone) */}
+                    {!user.isDemo && !user.codeTrustVerified && !user.mfaEnabled && (
+                      <p className="text-xs leading-5 text-gray-500 dark:text-slate-400">The user has to turn on two-factor authentication first.</p>
                     )}
                   </div>
                   {!user.isDemo && (
@@ -254,7 +280,7 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
                         <span className="flex-none text-xs text-gray-500 dark:text-slate-400">{a.status}</span>
                       </span>
                       <span className="block text-xs leading-5 text-gray-500 dark:text-slate-400">
-                        {a.formCount} forms · {a.flowCount} flows · {a.memberCount} members
+                        {counted(a.formCount, 'form')} · {counted(a.flowCount, 'flow')} · {counted(a.memberCount, 'member')}
                         {/* Requested vs effective: the same answer this app's runtime GET would give. */}
                         {a.engine && <>
                           {' · '}engine {engineLabel(a.engine.id)}
@@ -279,7 +305,7 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
                         <span className="flex-none text-xs text-gray-500 dark:text-slate-400">{f.status}</span>
                       </span>
                       <span className="block text-xs leading-5 text-gray-500 dark:text-slate-400">
-                        {f.responseCount === null ? '?' : f.responseCount} records{f.apps ? ` · in ${f.apps}` : ''}
+                        {f.responseCount === null ? '? records' : counted(f.responseCount, 'record')}{f.apps ? ` · in ${f.apps}` : ''}
                       </span>
                     </Link>
                   ))}
@@ -365,6 +391,15 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
         </>
       )}
 
+      <ConfirmDialog
+        isOpen={confirmSignOut}
+        onClose={() => { if (!signingOut) setConfirmSignOut(false); }}
+        onConfirm={() => { void signOutUser(); }}
+        title="Sign this account out everywhere?"
+        message={`Every device ${user?.email ?? 'this user'} is signed in on has to sign in again. Work they have not saved in an open tab may be lost.`}
+        confirmLabel="Sign out everywhere"
+        isLoading={signingOut}
+      />
       <ConfirmDialog
         isOpen={restoreDate !== null}
         onClose={() => setRestoreDate(null)}

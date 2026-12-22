@@ -255,7 +255,7 @@ export function ResponseList({
   const { rows, loading, error } = useResponses(form, { limit });
 
   if (loading) {
-    return <div className="text-sm text-gray-400 dark:text-slate-500">Loading…</div>;
+    return <div className="text-sm text-gray-500 dark:text-slate-400">Loading…</div>;
   }
   if (error) {
     return <div className="text-sm text-red-600 dark:text-red-400">{error}</div>;
@@ -281,7 +281,7 @@ export function ResponseList({
               {subtitle && <p className="truncate text-xs text-gray-500 dark:text-slate-400">{subtitle}</p>}
             </div>
             {r.submittedAt && (
-              <time className="shrink-0 text-xs text-gray-400 dark:text-slate-500">
+              <time className="shrink-0 text-xs text-gray-500 dark:text-slate-400">
                 {parseServerDate(r.submittedAt).toLocaleDateString()}
               </time>
             )}
@@ -351,7 +351,7 @@ export function ResponseDetail({ form, id }: { form: string; id: string }) {
   const { row, loading, error } = useResponseRecord(form, id);
   const fields = useForm(form)?.fields as Array<{ id: string; type: string }> | undefined;
   if (loading) {
-    return <div className="text-sm text-gray-400 dark:text-slate-500">Loading…</div>;
+    return <div className="text-sm text-gray-500 dark:text-slate-400">Loading…</div>;
   }
   if (error) {
     return <div className="text-sm text-red-600 dark:text-red-400">{error}</div>;

@@ -8,6 +8,7 @@ import { api } from '../../lib/api';
 import { cn, copyToClipboard } from '../../lib/utils';
 import { Header } from '../../components/layout/Header';
 import { useAppNavigationGuard } from '../../components/layout/useAppSectionSidebar';
+import { useLinkGuard } from '../../hooks/useLinkGuard';
 import { PageBody, PAGE_GUTTER } from '../../components/layout/PageBody';
 import { Panel } from '../../components/ui/Panel';
 import { Button } from '../../components/ui/Button';
@@ -57,6 +58,7 @@ function AppDeploySettingsInner({ appId }: { appId: string | undefined }) {
     if (dirty) setPendingNav({ to, state }); else navigate(to, { state });
   };
   useAppNavigationGuard(navGuarded);
+  useLinkGuard(dirty, (to) => navGuarded(to));
   const [showUnpublish, setShowUnpublish] = useState(false);
 
   // Warn on tab close / refresh while there are unsaved edits.
@@ -91,7 +93,15 @@ function AppDeploySettingsInner({ appId }: { appId: string | undefined }) {
     // Merge onto the CURRENT settings, read at click time. `app` is captured once at
     // mount, so spreading it replayed a stale blob and reverted whatever the Studio
     // (or a second tab, or a chat tool) had saved in the meantime — landing screen,
-    // sign-up settings, icon, timezone — with no warning.
+    // sign-up settings, icon, timezone — with no warning. Read from the server, since the store
+    // is no newer than this page when the change was made in another tab.
+    await fetchApps(true);
+    const readError = useAppStore.getState().error;
+    if (readError) {
+      setSavingPwa(false);
+      toast.error('Not saved', `The app's current settings could not be read, so nothing was changed. ${readError}`);
+      return;
+    }
     const current = useAppStore.getState().getApp(appId)?.settings ?? app.settings;
     const ok = await updateApp(appId, { settings: { ...current, pwaShortName, pwaThemeColor } });
     setSavingPwa(false);

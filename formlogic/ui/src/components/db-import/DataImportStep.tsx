@@ -1078,7 +1078,7 @@ export function DataImportStep({
                             <tr key={rIdx}>
                               {st.headers.slice(0, 6).map((h) => (
                                 <td key={h} className="max-w-[180px] truncate px-2.5 py-1.5 text-gray-700 dark:text-slate-300">
-                                  {r[h] === null || r[h] === undefined ? <span className="italic text-gray-400">null</span> : String(r[h])}
+                                  {r[h] === null || r[h] === undefined ? <span className="italic text-gray-500 dark:text-slate-400">null</span> : String(r[h])}
                                 </td>
                               ))}
                             </tr>

@@ -67,6 +67,7 @@ class AdminActingAsTest extends TestCase
     private static AppUserService $appUsers;
     private static FlowService $flows;
     private static AuditService $audit;
+    private static TrashService $trash;
     private static \Slim\App $slim;
     private static string $tmpRoot = '';
 
@@ -135,7 +136,7 @@ class AdminActingAsTest extends TestCase
             WebhookController::class => new WebhookController(new WebhookService($conn), self::$forms),
             AppDomainController::class => new AppDomainController(new AppDomainService($conn), self::$apps),
             TrashController::class => new TrashController(
-                new TrashService(
+                self::$trash = new TrashService(
                     $conn,
                     $sqlite,
                     new AccountBackupService(
@@ -766,6 +767,46 @@ class AdminActingAsTest extends TestCase
         $native = $stmt->fetchAll(PDO::FETCH_COLUMN);
         $this->assertNotEmpty($native, 'the native form.* event must name the admin as actor');
         $this->assertStringContainsString($this->ownerId, (string) end($native), 'native event must record onBehalfOf');
+    }
+
+    public function testAFieldNameOfAnyLengthStillLeavesTheAuditRow(): void
+    {
+        $response = $this->send('PUT', $this->actingPath('/forms/{formId}'), ['title' => 'Renamed', str_repeat('k', 70000) => 1], $this->tokenFor($this->adminId));
+        $this->assertSame(200, $response->getStatusCode(), $this->body($response));
+        $row = self::$pdo->prepare("SELECT details FROM audit_log WHERE action = 'admin.on_behalf' AND resource_id = ? AND user_id = ?");
+        $row->execute([$this->ownerId, $this->adminId]);
+        $keys = json_decode((string) $row->fetchColumn(), true)['bodyKeys'] ?? null;
+        $this->assertSame(['title', str_repeat('k', 80)], $keys);
+    }
+
+    public function testTheRecycleBinRecordsTheAdministratorNotTheOwner(): void
+    {
+        $token = $this->tokenFor($this->adminId);
+        $this->assertTrue(self::$trash->trashWorkspaceFlow($this->wsFlowId, $this->ownerId));
+        $trashId = (string) self::$trash->listTrash($this->ownerId)[0]['id'];
+        $restored = $this->send('POST', $this->actingPath('/trash') . '/' . $trashId . '/restore', [], $token);
+        $this->assertSame(200, $restored->getStatusCode(), $this->body($restored));
+        $row = self::$pdo->prepare("SELECT user_id, resource_id, details FROM audit_log WHERE action = 'trash.restore' AND resource_id = ?");
+        $row->execute([$this->ownerId]);
+        $row = $row->fetch(PDO::FETCH_ASSOC);
+        $this->assertSame($this->adminId, $row['user_id']);
+        $this->assertSame($this->ownerId, json_decode((string) $row['details'], true)['onBehalfOf']);
+    }
+
+    public function testThePluginsAccountIsRefusedHoweverItsIdIsTyped(): void
+    {
+        $id = \FormLogic\Services\PluginService::SYSTEM_USER_ID;
+        $made = self::$pdo->prepare("INSERT IGNORE INTO users (id, email, password_hash, name) VALUES (?, 'plugins-acting@test.local', 'x', 'P')");
+        $made->execute([$id]);
+        try {
+            foreach ([$id, ucfirst($id), str_replace('plugins', 'plugíns', $id)] as $typed) {
+                $this->assertSame(404, $this->send('GET', '/api/admin/users/' . rawurlencode($typed) . '/forms', null, $this->tokenFor($this->adminId))->getStatusCode(), $typed);
+            }
+        } finally {
+            if ($made->rowCount() > 0) {
+                self::$pdo->prepare('DELETE FROM users WHERE id = ?')->execute([$id]);
+            }
+        }
     }
 
     public function testActingAsDemoOwnerIsReadOnly(): void

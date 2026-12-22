@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Puzzle, Upload } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { Panel } from '../../components/ui/Panel';
 import { Switch } from '../../components/ui/Switch';
 import { api } from '../../lib/api';
@@ -9,6 +10,7 @@ import { STRENGTH_WORDS } from '../../lib/passes';
 import { toast } from '../../stores/toastStore';
 import type { AvailablePlugin, InstalledPlugin, PluginGrantedWords, PluginReview, PluginSetting, UploadedPlugin } from '../../types/app';
 import { AdminCameraCheckCard } from './AdminCameraCheckCard';
+import { AdminError } from './adminUi';
 import { HELP } from '../../components/ui/listLook';
 
 /** What else of the site a plugin may use, in words. */
@@ -121,6 +123,7 @@ export function AdminPluginsCard() {
   const [busy, setBusy] = useState<string | null>(null);
   const [upload, setUpload] = useState<{ project: unknown; plugin: UploadedPlugin } | null>(null);
   const [revision, setRevision] = useState(0);
+  const [removing, setRemoving] = useState<InstalledPlugin | null>(null);
   const file = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -193,7 +196,7 @@ export function AdminPluginsCard() {
           )}
 
           {!state ? (
-            error ? <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p> : <p role="status" className="text-sm text-gray-500 dark:text-slate-400">Loading…</p>
+            error ? <AdminError message={error} onRetry={() => { setError(null); setRevision((n) => n + 1); }} /> : <p role="status" className="text-sm text-gray-500 dark:text-slate-400">Loading…</p>
           ) : (
             <>
               {state.installed.length === 0 && <p className="text-sm text-gray-500 dark:text-slate-400">No plugins are installed.</p>}
@@ -220,18 +223,15 @@ export function AdminPluginsCard() {
                           onClick={() => void act(plugin.manifestId, () => api.adminUpdatePlugin(plugin.manifestId), `${plugin.name} is updated`)}>Update</Button>
                       </div>
                     )}
-                    <PluginSettings key={`${plugin.manifestId}-${revision}`} plugin={plugin} onSaved={() => setRevision((n) => n + 1)} />
+                    <PluginSettings key={`${plugin.manifestId}-${plugin.version}`} plugin={plugin} onSaved={() => setRevision((n) => n + 1)} />
                     <Button size="sm" variant="outline" isLoading={busy === plugin.manifestId}
-                      onClick={() => {
-                        if (!window.confirm(`Remove ${plugin.name}? Everything it issued is withdrawn, and apps that ask for it stay closed until they stop asking or it is installed again.`)) return;
-                        void act(plugin.manifestId, () => api.adminRemovePlugin(plugin.manifestId), `${plugin.name} was removed`);
-                      }}>Remove</Button>
+                      onClick={() => setRemoving(plugin)}>Remove</Button>
                   </li>
                 ))}
               </ul>
               {state.available.length > 0 && (
                 <div className="space-y-3">
-                  <h4 className="text-sm font-semibold text-gray-900 dark:text-white">Included with FormLogic</h4>
+                  <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Included with FormLogic</h3>
                   <ul className="space-y-3">
                     {state.available.map((plugin) => (
                       <li key={plugin.id} className="space-y-2 rounded-xl border border-dashed border-gray-300 p-3 dark:border-slate-600">
@@ -250,6 +250,16 @@ export function AdminPluginsCard() {
         </div>
       </Panel>
       {cameraPlugins.length > 0 && <AdminCameraCheckCard plugins={cameraPlugins} />}
+      <ConfirmDialog
+        isOpen={removing !== null}
+        onClose={() => { if (busy === null) setRemoving(null); }}
+        onConfirm={() => { if (removing) void act(removing.manifestId, () => api.adminRemovePlugin(removing.manifestId), `${removing.name} was removed`).then(() => setRemoving(null)); }}
+        title={`Remove ${removing?.name ?? 'this plugin'}?`}
+        message="Everything it issued is withdrawn, and apps that ask for it stay closed until they stop asking or it is installed again."
+        confirmLabel="Remove plugin"
+        variant="danger"
+        isLoading={removing !== null && busy === removing.manifestId}
+      />
     </div>
   );
 }

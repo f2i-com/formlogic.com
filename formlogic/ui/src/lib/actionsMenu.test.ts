@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { afterEach, expect, it } from 'vitest';
-import { actionsMenuPosition, isMenuScroll } from './actionsMenu';
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { afterEach, expect, it, vi } from 'vitest';
+import { actionsMenuPosition, isMenuScroll, moveMenuFocus } from './actionsMenu';
 
 const innerHeight = window.innerHeight;
 afterEach(() => {
@@ -43,4 +44,24 @@ it('tells the menu scrolling itself from a scroll that moves the trigger', () =>
   expect(scrollOf(document.querySelector('[role="menuitem"]')!)).toBe(true);
   expect(scrollOf(document.querySelector('main')!)).toBe(false);
   expect(scrollOf(document)).toBe(false);
+});
+
+it('moves through the items with the arrow keys, and closes on Tab without holding it back', () => {
+  document.body.innerHTML = '<div role="menu"><button role="menuitem">a</button><button role="menuitem">b</button></div>';
+  const menu = document.querySelector<HTMLDivElement>('[role="menu"]')!;
+  const close = vi.fn();
+  const press = (key: string) => {
+    const event = new KeyboardEvent('keydown', { key, cancelable: true });
+    Object.defineProperty(event, 'currentTarget', { value: menu });
+    moveMenuFocus(event as unknown as ReactKeyboardEvent<HTMLDivElement>, close);
+    return event.defaultPrevented;
+  };
+  menu.querySelector('button')!.focus();
+  expect(press('ArrowUp')).toBe(true);
+  expect(document.activeElement?.textContent).toBe('b');
+  press('ArrowDown');
+  expect(document.activeElement?.textContent).toBe('a');
+  expect(close).not.toHaveBeenCalled();
+  expect(press('Tab')).toBe(false);
+  expect(close).toHaveBeenCalledTimes(1);
 });

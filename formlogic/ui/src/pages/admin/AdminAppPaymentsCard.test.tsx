@@ -52,13 +52,53 @@ it('saves the switch and the top-ups offered, and lists top-ups with PayPal\'s i
   expect(put).toHaveBeenCalledWith({ ...settings, enabled: true, packages: [200, 500] });
 });
 
+const write = async (input: HTMLInputElement, value: string) => act(async () => {
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+});
+const press = async (label: string, within: ParentNode = container) => act(async () => [...within.querySelectorAll('button')].find((b) => b.textContent === label)!.click());
+
+it('says which top-up is not an amount instead of leaving it out', async () => {
+  vi.spyOn(api, 'adminGetAppPayments').mockResolvedValue({ data: adminView() });
+  const put = vi.spyOn(api, 'adminPutAppPayments').mockResolvedValue({ data: adminView() });
+  root = createRoot(container);
+  await act(async () => root!.render(<AdminAppPaymentsCard />));
+  const [packages, most] = container.querySelectorAll<HTMLInputElement>('input:not([type="checkbox"])');
+  expect([...container.querySelectorAll('button')].find((b) => b.textContent === 'Save')!.disabled).toBe(true);
+  await write(packages, '2.00, five');
+  expect(container.textContent).toContain('Unsaved changes');
+  await press('Save');
+  expect(container.querySelector('[role="alert"]')!.textContent).toContain('“five” is not an amount');
+  // A number box can be cleared and typed again: nothing is written into it meanwhile.
+  await write(packages, '2.00');
+  await write(most, '');
+  expect(most.value).toBe('');
+  await press('Save');
+  expect(container.querySelector('[role="alert"]')!.textContent).toContain('from 1 to 500');
+  expect(put).not.toHaveBeenCalled();
+  await write(most, '200');
+  await press('Save');
+  expect(put).toHaveBeenCalledWith({ ...settings, packages: [200], maxChargeCents: 200 });
+});
+
 it('corrects a wallet with a note', async () => {
   vi.spyOn(api, 'adminGetAppPayments').mockResolvedValue({ data: adminView({ held: [{ walletId: 'w'.repeat(32), appId: 'app-1', appName: 'Five Cent Designs', balanceCents: -5, status: 'blocked' }] }) });
-  vi.spyOn(window, 'prompt').mockReturnValueOnce('0.05').mockReturnValueOnce('Refunded by mistake');
   const adjust = vi.spyOn(api, 'adminAdjustAppWallet').mockResolvedValue({ data: { walletId: 'w'.repeat(32), balanceCents: 0 } });
   root = createRoot(container);
   await act(async () => root!.render(<AdminAppPaymentsCard />));
   expect(container.textContent).toContain('Five Cent Designs: −5¢ (blocked)');
-  await act(async () => [...container.querySelectorAll('button')].find((b) => b.textContent === 'Correct')!.click());
+  // Settings being typed are still there after the correction reads the balances again.
+  await write(container.querySelector<HTMLInputElement>('input[placeholder="2.00, 5.00, 10.00"]')!, '7.00');
+  await press('Correct');
+  const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;
+  const [amount, note] = dialog.querySelectorAll('input');
+  await write(amount, 'nothing');
+  expect(dialog.textContent).toContain('Enter an amount other than zero');
+  await write(amount, '-0.05');
+  expect(dialog.textContent).toContain('Take 5¢');
+  await write(amount, '$0.05');
+  await write(note, 'Refunded by mistake');
+  await press('Add 5¢', dialog);
+  expect(container.querySelector<HTMLInputElement>('input[placeholder="2.00, 5.00, 10.00"]')!.value).toBe('7.00');
   expect(adjust).toHaveBeenCalledWith('w'.repeat(32), 5, 'Refunded by mistake');
 });

@@ -1188,7 +1188,7 @@ function AccountChatWidget({ inlineTarget, launcherInNav }: { inlineTarget: HTML
               </option>
             ))}
           </select>
-          <span className="ml-auto text-gray-400 dark:text-slate-500">applies to new messages</span>
+          <span className="ml-auto text-gray-500 dark:text-slate-400">applies to new messages</span>
         </div>
       )}
 
@@ -1215,7 +1215,7 @@ function AccountChatWidget({ inlineTarget, launcherInNav }: { inlineTarget: HTML
             New chat
           </button>
           {threads.length === 0 && (
-            <p className="px-2 py-3 text-center text-xs text-gray-400 dark:text-slate-500">No chats yet.</p>
+            <p className="px-2 py-3 text-center text-xs text-gray-500 dark:text-slate-400">No chats yet.</p>
           )}
           <div className="mt-1 space-y-0.5">
             {threads.map((thread) => (
@@ -1255,7 +1255,7 @@ function AccountChatWidget({ inlineTarget, launcherInNav }: { inlineTarget: HTML
       ) : (
         <div ref={listRef} onScroll={onListScroll} className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 py-2" aria-label="Chat messages">
           {hasMore && (
-            <p className="text-center text-[11px] text-gray-400 dark:text-slate-500">
+            <p className="text-center text-[11px] text-gray-500 dark:text-slate-400">
               {loadingOlder ? 'Loading older messages…' : 'Scroll up for older messages'}
             </p>
           )}
@@ -1263,7 +1263,7 @@ function AccountChatWidget({ inlineTarget, launcherInNav }: { inlineTarget: HTML
             isDemo ? (
               <div className="px-2 py-6 text-center">
                 <p className="text-sm font-medium text-gray-700 dark:text-slate-300">Watch FormLogic build it</p>
-                <p className="mt-1 text-xs text-gray-400 dark:text-slate-500">
+                <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
                   Pick a guided build below — it happens live in this workspace, on this device only,
                   and you can take over at any point.
                 </p>
@@ -1271,7 +1271,7 @@ function AccountChatWidget({ inlineTarget, launcherInNav }: { inlineTarget: HTML
             ) : (
               <div className="px-2 py-6 text-center">
                 <p className="text-sm font-medium text-gray-700 dark:text-slate-300">What can I help with?</p>
-                <p className="mt-1 text-xs text-gray-400 dark:text-slate-500">
+                <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
                   I can answer questions and create forms, apps and flows in your workspace.
                 </p>
               </div>
@@ -1314,7 +1314,7 @@ function AccountChatWidget({ inlineTarget, launcherInNav }: { inlineTarget: HTML
                 </div>
               )}
               {turnForThread.status === 'running' && turnForThread.streamText === '' && (
-                <p className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-slate-500" role="status">
+                <p className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400" role="status">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                   Thinking…
                 </p>
@@ -1326,7 +1326,7 @@ function AccountChatWidget({ inlineTarget, launcherInNav }: { inlineTarget: HTML
                 <ToolProposalCard key={proposal.callId} proposal={proposal} busy={false} onAnswer={(p, ok) => void answerProposal(p, ok)} />
               ))}
               {turnForThread.note && (
-                <p data-testid="chat-turn-note" className="text-[11px] italic text-gray-400 dark:text-slate-500">
+                <p data-testid="chat-turn-note" className="text-[11px] italic text-gray-500 dark:text-slate-400">
                   {turnForThread.note}
                 </p>
               )}
@@ -1355,7 +1355,7 @@ function AccountChatWidget({ inlineTarget, launcherInNav }: { inlineTarget: HTML
                 <ToolActivityCard key={activity.id} activity={activity} onOpenLink={openLink} />
               ))}
               {demoSnap.typing && (
-                <p className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-slate-500" role="status">
+                <p className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400" role="status">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                   Thinking…
                 </p>

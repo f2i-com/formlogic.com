@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo, cloneElement, isValidElement, type ReactElement } from 'react';
+import { scaleRange } from '../../lib/scaleRange';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Box, Check, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, CheckCircle, ClipboardCheck, Clock, Plus, X } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
@@ -175,7 +176,7 @@ function SignatureField({
         <canvas ref={canvasRef} width={500} height={180} className="w-full h-full" style={{ touchAction: 'none' }} />
         {!value && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <p className="text-gray-400 dark:text-slate-500">Sign here</p>
+            <p className="text-gray-500 dark:text-slate-400">Sign here</p>
           </div>
         )}
       </div>
@@ -332,7 +333,7 @@ function FieldInput({
 
   if (field.type === 'multiple_choice') {
     const options = (field.properties?.options as Array<{ value: string; label: string }>) ?? [];
-    if (options.length === 0) return <p className="text-sm text-gray-400 dark:text-slate-500 italic">No options configured</p>;
+    if (options.length === 0) return <p className="text-sm text-gray-500 dark:text-slate-400 italic">No options configured</p>;
     const radioFocusIdx = Math.max(0, options.findIndex((o) => o.value === value));
     return (
       <div className="space-y-3" role="radiogroup" aria-label={field.label} aria-required={required || undefined}>
@@ -373,7 +374,7 @@ function FieldInput({
 
   if (field.type === 'dropdown') {
     const options = (field.properties?.options as Array<{ value: string; label: string }>) ?? [];
-    if (options.length === 0) return <p className="text-sm text-gray-400 dark:text-slate-500 italic">No options configured</p>;
+    if (options.length === 0) return <p className="text-sm text-gray-500 dark:text-slate-400 italic">No options configured</p>;
     return (
       <select
         value={(value as string) || ''}
@@ -395,7 +396,7 @@ function FieldInput({
     const options = (field.properties?.options as Array<{ value: string; label: string }>) ?? [];
     // A lone true or "yes" kept there by an older screen is no list: read as nothing ticked, not as a crash.
     const current = Array.isArray(value) ? (value as string[]) : [];
-    if (options.length === 0) return <p className="text-sm text-gray-400 dark:text-slate-500 italic">No options configured</p>;
+    if (options.length === 0) return <p className="text-sm text-gray-500 dark:text-slate-400 italic">No options configured</p>;
     return (
       <div className="space-y-3" role="group" aria-label={field.label} aria-required={required || undefined}>
         {options.map((option, index) => {
@@ -482,8 +483,7 @@ function FieldInput({
   }
 
   if (field.type === 'scale') {
-    const min = (field.properties?.scaleStart as number) ?? (field.properties?.min as number) ?? 1;
-    const max = (field.properties?.scaleEnd as number) ?? (field.properties?.max as number) ?? 10;
+    const { start: min, end: max } = scaleRange(field.properties);
     const range = Math.max(1, max - min + 1);
     const singleRow = range <= 12;
     return (
@@ -635,7 +635,7 @@ function FieldInput({
     const searchFieldIds = field.properties?.searchFieldIds as string[] | undefined;
     const allowMultiple = field.properties?.allowMultiple as boolean | undefined;
     if (!targetFormId) {
-      return <p className="text-sm text-gray-400 dark:text-slate-500 italic">Linked record field not configured</p>;
+      return <p className="text-sm text-gray-500 dark:text-slate-400 italic">Linked record field not configured</p>;
     }
     return (
       <LinkedRecordInput
@@ -1566,7 +1566,7 @@ function FormVisit() {
           {!showFormView && (
             <button
               onClick={() => navigate(`/app/${appSlug}`)}
-              className="flex items-center gap-1.5 text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300 text-sm transition-colors cursor-pointer min-w-0"
+              className="flex items-center gap-1.5 text-gray-500 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-300 text-sm transition-colors cursor-pointer min-w-0"
             >
               <ArrowLeft className="h-4 w-4 flex-shrink-0" /> <span className="truncate">{runtimeForm?.displayName || 'Back'}</span>
             </button>
@@ -1579,7 +1579,7 @@ function FormVisit() {
                 'p-1.5 rounded-lg border transition-colors flex-shrink-0',
                 showNigo
                   ? 'app-btn-primary app-border-primary'
-                  : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300 border-gray-200 dark:border-slate-700'
+                  : 'text-gray-500 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-300 border-gray-200 dark:border-slate-700'
               )}
               aria-label="Toggle NIGO Dashboard"
               aria-pressed={showNigo}
@@ -1813,7 +1813,7 @@ function FormVisit() {
                   {!submitting && <Check className="h-4 w-4" />}
                 </button>
                 {!submitting && (
-                  <span className="hidden sm:inline text-sm text-gray-400 dark:text-slate-500">
+                  <span className="hidden sm:inline text-sm text-gray-500 dark:text-slate-400">
                     press <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-slate-800 rounded text-xs text-gray-600 dark:text-slate-400 font-mono">Enter ↵</kbd>
                   </span>
                 )}
@@ -1824,7 +1824,7 @@ function FormVisit() {
       </div>
 
       {/* Step counter (bottom-left) */}
-      <div className="absolute bottom-4 left-4 text-sm text-gray-400 dark:text-slate-500">
+      <div className="absolute bottom-4 left-4 text-sm text-gray-500 dark:text-slate-400">
         {safeStep + 1} / {fields.length}
       </div>
 

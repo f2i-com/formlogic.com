@@ -419,7 +419,7 @@ export function TestRunDrawer({ flow, onClose, onRunStart, onNodeStatus, onCloud
             {relayBlock}
           </p>
         )}
-        <p className="text-[11px] text-gray-400 dark:text-slate-500">
+        <p className="text-[11px] text-gray-500 dark:text-slate-400">
           {location === 'desktop'
             ? 'Run the saved flow on your linked OAIY computer through FormLogic. Inputs and results are end-to-end encrypted; this works from another device without a localhost connection. Queue status appears below; detailed progress depends on the runtime.'
             : location === 'cloud'
@@ -478,7 +478,7 @@ export function TestRunDrawer({ flow, onClose, onRunStart, onNodeStatus, onCloud
         {/* Per-node run timeline (browser runs) — reads like a debug log. */}
         {hasTimeline && (
           <div>
-            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">
+            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
               Run timeline
             </p>
             <ol className="space-y-1.5">
@@ -496,9 +496,9 @@ export function TestRunDrawer({ flow, onClose, onRunStart, onNodeStatus, onCloud
                       <span className="min-w-0 flex-1 truncate text-xs font-medium text-gray-800 dark:text-slate-200">
                         {nodeLabel(id)}
                       </span>
-                      <span className="truncate font-mono text-[10px] text-gray-400 dark:text-slate-500">{id}</span>
+                      <span className="truncate font-mono text-[10px] text-gray-500 dark:text-slate-400">{id}</span>
                       {ms !== null && (
-                        <span className="flex-none font-mono text-[10px] text-gray-400 dark:text-slate-500">{formatDuration(ms)}</span>
+                        <span className="flex-none font-mono text-[10px] text-gray-500 dark:text-slate-400">{formatDuration(ms)}</span>
                       )}
                     </div>
                     {s.status === 'error' ? (
@@ -542,7 +542,7 @@ export function TestRunDrawer({ flow, onClose, onRunStart, onNodeStatus, onCloud
               </p>
             )}
             <div>
-              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">Result</p>
+              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">Result</p>
               <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-gray-50 dark:bg-slate-800/60 p-2.5 font-mono text-[11px] text-gray-700 dark:text-slate-300">
                 {JSON.stringify(outcome.result ?? null, null, 2)}
               </pre>

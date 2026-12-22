@@ -341,9 +341,9 @@ class AppDomainService
 
         if ($allowDevOverride) {
             $verified = true;
-        } elseif (($row['status'] ?? '') === 'verified' && !empty($row['verified_at'])) {
-            // Ownership was already proven (a strict 'verified' hold). A re-check only needs to re-probe
-            // TLS to promote to 'active' — do NOT re-run the DNS TXT lookup, or a transient/removed record
+        } elseif (in_array($row['status'] ?? '', ['verified', 'active'], true) && !empty($row['verified_at'])) {
+            // Ownership was already proven (a strict 'verified' hold, or a live domain). A re-check only
+            // needs to re-probe TLS — do NOT re-run the DNS TXT lookup, or a transient/removed record
             // would demote an already-owned domain back to 'failed' and knock the live HTTPS domain offline.
             $verified = true;
         } else {
@@ -360,7 +360,9 @@ class AppDomainService
             // Strict gate: hold at 'verified' until HTTPS is genuinely live. Flexible: activate on ownership.
             // Dev-override also satisfies the gate (tls stays 'external' — truthful) so the strict activation
             // path is testable locally; in production strict still requires a real 'active' TLS probe.
-            $status = ($allowDevOverride || !$strict || $tls === 'active') ? 'active' : 'verified';
+            // A domain already live stays live: one missed handshake is not a reason to stop serving it.
+            $live = ($row['status'] ?? '') === 'active' && !empty($row['verified_at']);
+            $status = ($allowDevOverride || !$strict || $tls === 'active' || $live) ? 'active' : 'verified';
 
             $this->mysql->prepare(
                 "UPDATE app_domains SET status = :status, verified_at = NOW(), tls_status = :tls, last_checked_at = NOW(), last_error = NULL WHERE id = :id"
@@ -577,7 +579,7 @@ class AppDomainService
      * host, 'pending' when :443 isn't reachable / the certificate isn't valid yet, 'external' when the
      * host can't be safely probed. SSRF-guarded — never connects to a host resolving to a private IP.
      */
-    private function probeTls(string $domain): string
+    protected function probeTls(string $domain): string
     {
         $err = null;
         $approvedIp = null;

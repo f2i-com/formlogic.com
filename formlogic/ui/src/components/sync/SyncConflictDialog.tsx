@@ -92,7 +92,7 @@ export function SyncConflictDialog() {
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          <span className="text-gray-400 dark:text-slate-500">Quick:</span>
+          <span className="text-gray-500 dark:text-slate-400">Quick:</span>
           <button type="button" onClick={() => setAll('mine')} className="font-medium text-primary-600 dark:text-primary-400 hover:underline cursor-pointer">Keep all mine</button>
           <button type="button" onClick={() => setAll('cloud')} className="font-medium text-primary-600 dark:text-primary-400 hover:underline cursor-pointer">Keep all cloud</button>
         </div>

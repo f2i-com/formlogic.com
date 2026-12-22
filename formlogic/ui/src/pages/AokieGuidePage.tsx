@@ -160,6 +160,7 @@ export function AokieGuidePage() {
       </header>
 
       {/* Hero */}
+      <main>
       <section className="border-b border-gray-200/70 bg-gradient-to-b from-primary-50/60 to-white dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
         <div className="mx-auto max-w-4xl px-5 py-14">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-400">
@@ -195,7 +196,7 @@ export function AokieGuidePage() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-4xl px-5 pb-24">
+      <div className="mx-auto max-w-4xl px-5 pb-24">
         {/* How it works */}
         <H2 icon={<PhoneCall size={18} />} id="how-it-works">How it works</H2>
         <P>
@@ -270,25 +271,25 @@ export function AokieGuidePage() {
           rows={[
             [
               'Language model (default)',
-              <>Gemma 4 E4B <span className="text-gray-400 dark:text-slate-500">(onnx-community/gemma-4-E4B-it-ONNX)</span></>,
+              <>Gemma 4 E4B <span className="text-gray-500 dark:text-slate-400">(onnx-community/gemma-4-E4B-it-ONNX)</span></>,
               '≈ 4 GB',
               'Memory use depends on precision, context and concurrent services.',
             ],
             [
               'Language model (small)',
-              <>Gemma 4 E2B / Qwen 3.5 4B <span className="text-gray-400 dark:text-slate-500">(unsloth/Qwen3.5-4B-GGUF)</span> / MiniCPM5 1B</>,
+              <>Gemma 4 E2B / Qwen 3.5 4B <span className="text-gray-500 dark:text-slate-400">(unsloth/Qwen3.5-4B-GGUF)</span> / MiniCPM5 1B</>,
               '≈ 1–2.5 GB',
               'Alternative profiles; verify compatibility and latency before use.',
             ],
             [
               'Speech-to-text',
-              <>Parakeet-Unified-EN 0.6B <span className="text-gray-400 dark:text-slate-500">(eschmidbauer/parakeet-unified-en-0.6b-onnx)</span></>,
+              <>Parakeet-Unified-EN 0.6B <span className="text-gray-500 dark:text-slate-400">(eschmidbauer/parakeet-unified-en-0.6b-onnx)</span></>,
               '≈ 700 MB',
               'Real-time transcription with streaming partials.',
             ],
             [
               'Text-to-speech',
-              <>pocket-tts <span className="text-gray-400 dark:text-slate-500">(KevinAHM/pocket-tts-onnx)</span></>,
+              <>pocket-tts <span className="text-gray-500 dark:text-slate-400">(KevinAHM/pocket-tts-onnx)</span></>,
               '≈ a few hundred MB',
               'Multiple voices (Alba, Cosette, Jean, …) — pick one in settings.',
             ],
@@ -446,7 +447,7 @@ export function AokieGuidePage() {
           <div className="mt-5 flex flex-wrap gap-3">
             <a
               href="https://oaiy.com/desktop.html"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-primary-700 hover:bg-primary-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
             >
               <Download className="h-4 w-4" /> Get OAIY Desktop
             </a>
@@ -460,7 +461,7 @@ export function AokieGuidePage() {
         </div>
 
         {/* Hardware footnote */}
-        <p className="mt-8 flex items-start gap-2 text-xs leading-relaxed text-gray-400 dark:text-slate-500">
+        <p className="mt-8 flex items-start gap-2 text-xs leading-relaxed text-gray-500 dark:text-slate-400">
           <Usb className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>
             Aokie needs OAIY Desktop on Windows and a supported Bluetooth dongle.{' '}
@@ -468,6 +469,7 @@ export function AokieGuidePage() {
             just another hands-free device to it. <Smartphone className="inline h-3 w-3" />
           </span>
         </p>
+      </div>
       </main>
     </div>
   );

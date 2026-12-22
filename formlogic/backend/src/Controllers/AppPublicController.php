@@ -584,7 +584,14 @@ class AppPublicController
         $ownsReservation = ($reserved['state'] === 'owner');
         $lease = $ownsReservation ? $reserved['lease'] : '';
 
-        $result = $this->runSubmissionPipeline($app, $formId, $data, $userId);
+        try {
+            $result = $this->runSubmissionPipeline($app, $formId, $data, $userId);
+        } catch (\Throwable $e) {
+            // Nothing was stored: held, the reservation refused every retry for ten minutes. And
+            // the items after this one in a batch are answered for too.
+            error_log('Submission to form ' . $formId . ' failed: ' . $e::class . ': ' . $e->getMessage());
+            $result = ['status' => 500, 'payload' => ['error' => true, 'message' => 'Failed to save response']];
+        }
 
         if ($ownsReservation) {
             $respId = ($result['status'] === 201) ? ($result['payload']['response']['id'] ?? null) : null;
@@ -620,7 +627,9 @@ class AppPublicController
         } catch (\InvalidArgumentException $e) {
             return ['status' => 400, 'payload' => ['error' => true, 'message' => $e->getMessage(), 'code' => 'unknown_flow_run']];
         }
-        unset($data['flowRunId']);
+        // A new record's status is the server's, or its script's, to set. Kept in an app's table,
+        // the record took the one a member sent, and a submitter could approve their own.
+        unset($data['flowRunId'], $data['status']);
 
         // Get form's logic script if any
         $form = $this->formService->getForm($formId);
@@ -1150,10 +1159,14 @@ class AppPublicController
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Permission denied'], 403);
         }
         $queryParams = $request->getQueryParams();
-        $analytics = $this->responseService->getFormAnalytics($formId, [
-            'from' => $queryParams['from'] ?? null,
-            'to' => $queryParams['to'] ?? null,
-        ]);
+        try {
+            $analytics = $this->responseService->getFormAnalytics($formId, [
+                'from' => $queryParams['from'] ?? null,
+                'to' => $queryParams['to'] ?? null,
+            ]);
+        } catch (\FormLogic\Services\ResponseListRefused $e) {
+            return $this->jsonError($response, $e->getMessage(), 400, $e->errorCode);
+        }
         return $this->jsonResponse($response, ['analytics' => $analytics]);
     }
 
@@ -1293,11 +1306,12 @@ class AppPublicController
                     return $this->jsonResponse($response, $refusal, 422);
                 }
                 $existingAnswers = is_array($stored['answers'] ?? null) ? $stored['answers'] : [];
-                $data['answers'] = array_merge($existingAnswers, $data['answers']);
+                $given = $data['answers'];
+                $data['answers'] = array_merge($existingAnswers, $given);
                 // Drop non-input/unknown field answers before validating/persisting
                 $data['answers'] = $this->sanitizeAnswers($form['fields'] ?? [], $data['answers']);
                 $data['answers'] = $this->responseService->normalizeAnswers($form['fields'] ?? [], $data['answers'], $formId);
-                $data['answers'] = $this->responseService->applyCalculatedFields($form['fields'] ?? [], $data['answers']);
+                $data['answers'] = $this->responseService->applyCalculatedFields($form['fields'] ?? [], $data['answers'], $existingAnswers);
                 // Attachment ownership (FILE-PRIV-001): files already on THIS response stay
                 // valid (PATCH merge above); NEW files must be the editor's own uploads.
                 $__fe = $this->responseService->validateFileAnswers($form['fields'] ?? [], $data['answers'], (string) ($form['id'] ?? ''), [
@@ -1311,7 +1325,11 @@ class AppPublicController
                 if ($this->responseService->answersTooLarge($data['answers'])) {
                     return $this->jsonResponse($response, ['error' => true, 'message' => 'Submission is too large.'], 413);
                 }
-                $validationErrors = $this->validateAnswers($form['fields'] ?? [], $data['answers']);
+                $validationErrors = ResponseService::errorsOfEdit(
+                    $this->validateAnswers($form['fields'] ?? [], $data['answers']),
+                    $given,
+                    fn (): array => $this->validateAnswers($form['fields'] ?? [], $existingAnswers)
+                );
                 if (!empty($validationErrors)) {
                     return $this->jsonResponse($response, [
                         'error' => true,
@@ -1684,6 +1702,11 @@ class AppPublicController
         }
 
         $queryParams = $request->getQueryParams();
+        foreach (['targetFormId', 'displayFieldIds', 'searchFieldIds', 'q', 'ids'] as $name) {
+            if (isset($queryParams[$name]) && !is_string($queryParams[$name])) {
+                return $this->jsonResponse($response, ['error' => true, 'message' => "`$name` is one value"], 400);
+            }
+        }
         $targetFormId = $queryParams['targetFormId'] ?? '';
 
         if (!$targetFormId) {
@@ -2111,7 +2134,7 @@ class AppPublicController
             [$cfg, $columns] = RelatedRecords::fieldConfig($sourceForm, (string) $fieldId);
             if ($cfg['hidden']) continue;
 
-            $sourceResponses = $this->responseService->getResponsesByIds($sourceFormId, array_keys($g['ids']));
+            $sourceResponses = $this->responseService->getResponsesByIds($sourceFormId, array_map('strval', array_keys($g['ids'])));
             if (!$perm['all']) {
                 $sourceResponses = array_filter($sourceResponses, fn($r) => ($r['metadata']['submittedByUserId'] ?? null) === $userId);
             }
@@ -2236,10 +2259,8 @@ class AppPublicController
         }
 
         // Batch-load referenced records
-        $resolvedCache = []; // targetFormId => responseId => { id, display }
+        $resolvedCache = []; // fieldId => responseId => { id, display }
         foreach ($refsByForm as $targetFormId => $idMap) {
-            $resolvedCache[$targetFormId] = [];
-
             // Cross-tenant guard: only resolve forms that belong to this app
             if (!isset($appFormIds[$targetFormId])) {
                 continue;
@@ -2248,14 +2269,6 @@ class AppPublicController
             $targetForm = $this->formService->getForm($targetFormId);
             if (!$targetForm) continue;
 
-            // Find display field IDs from the linked field config
-            $displayFieldIds = [];
-            foreach ($linkedFields as $field) {
-                if (isset($field['properties']['targetFormId']) && $field['properties']['targetFormId'] === $targetFormId) {
-                    $displayFieldIds = $field['properties']['displayFieldIds'] ?? [];
-                    break;
-                }
-            }
 
             // Check permissions before loading target responses
             $canViewAllTarget = $this->appUserService->hasPermission($appId, $userId, AppPermissions::VIEW_ALL_RESPONSES, $targetFormId);
@@ -2266,36 +2279,39 @@ class AppPublicController
                 continue;
             }
 
-            $targetResponses = $this->responseService->getResponsesByIds($targetFormId, array_keys($idMap));
+            $targetResponses = $this->responseService->getResponsesByIds($targetFormId, array_map('strval', array_keys($idMap)));
 
             // Filter by ownership if user only has VIEW_OWN_RESPONSES
             if (!$canViewAllTarget) {
                 $targetResponses = array_filter($targetResponses, fn($r) => ($r['metadata']['submittedByUserId'] ?? null) === $userId);
             }
 
-            $resolvedCache[$targetFormId] = [];
-
-            foreach ($targetResponses as $tr) {
-                $answers = $tr['answers'] ?? [];
-                $parts = [];
-                if (!empty($displayFieldIds)) {
-                    foreach ($displayFieldIds as $dfid) {
-                        $val = $answers[$dfid] ?? null;
-                        if ($val !== null && $val !== '') {
-                            $parts[] = is_array($val) ? implode(', ', $val) : (string)$val;
+            // Two fields can link to one form and name its records by other answers of theirs.
+            foreach ($linkedFields as $field) {
+                if ($field['properties']['targetFormId'] !== $targetFormId) continue;
+                $displayFieldIds = $field['properties']['displayFieldIds'] ?? [];
+                foreach ($targetResponses as $tr) {
+                    $answers = $tr['answers'] ?? [];
+                    $parts = [];
+                    if (!empty($displayFieldIds)) {
+                        foreach ($displayFieldIds as $dfid) {
+                            $val = $answers[$dfid] ?? null;
+                            if ($val !== null && $val !== '') {
+                                $parts[] = is_array($val) ? implode(', ', $val) : (string)$val;
+                            }
                         }
+                    } else {
+                        // No display fields configured — derive a smart label (prefers name fields,
+                        // first+last concat, etc.), falling back to the first text field.
+                        $guess = \FormLogic\Helpers\RecordLabel::guess($targetForm['fields'], $answers);
+                        if ($guess !== null && $guess !== '') { $parts[] = $guess; }
                     }
-                } else {
-                    // No display fields configured — derive a smart label (prefers name fields,
-                    // first+last concat, etc.), falling back to the first text field.
-                    $guess = \FormLogic\Helpers\RecordLabel::guess($targetForm['fields'], $answers);
-                    if ($guess !== null && $guess !== '') { $parts[] = $guess; }
-                }
 
-                $resolvedCache[$targetFormId][$tr['id']] = [
-                    'id' => $tr['id'],
-                    'display' => implode(' - ', $parts) ?: ('Record ' . substr($tr['id'], 0, 8)),
-                ];
+                    $resolvedCache[$field['id']][$tr['id']] = [
+                        'id' => $tr['id'],
+                        'display' => implode(' - ', $parts) ?: ('Record ' . substr($tr['id'], 0, 8)),
+                    ];
+                }
             }
         }
 
@@ -2320,14 +2336,14 @@ class AppPublicController
                         if (!is_scalar($id)) {
                             continue;
                         }
-                        $resolvedItems[] = $resolvedCache[$targetFormId][$id] ?? [
+                        $resolvedItems[] = $resolvedCache[$field['id']][$id] ?? [
                             'id' => $id,
                             'display' => 'Record not found',
                         ];
                     }
                     $resolved[$field['id']] = $resolvedItems;
                 } else {
-                    $resolved[$field['id']] = $resolvedCache[$targetFormId][$val] ?? [
+                    $resolved[$field['id']] = $resolvedCache[$field['id']][$val] ?? [
                         'id' => $val,
                         'display' => 'Record not found',
                     ];
@@ -2491,6 +2507,9 @@ class AppPublicController
                 }
                 break;
             case 'phone':
+                if (!is_string($value)) {
+                    return 'Invalid phone number format';
+                }
                 if (!preg_match('/^\+[1-9]\d{6,14}$/', $value) &&
                     !preg_match('/^[\d\s\-\+\(\)\.]+$/', $value)) {
                     return 'Invalid phone number format';
@@ -2517,9 +2536,7 @@ class AppPublicController
                 }
                 break;
             case 'scale':
-                $properties = $field['properties'] ?? [];
-                $min = $properties['scaleStart'] ?? 1;
-                $max = $properties['scaleEnd'] ?? 10;
+                [$min, $max] = ResponseService::scaleRange($field);
                 if (!is_numeric($value) || $value < $min || $value > $max) {
                     return "Value must be between {$min} and {$max}";
                 }
@@ -2581,6 +2598,9 @@ class AppPublicController
                 // a cache with the value (TypeError → 500 on the owner's responses
                 // list, the CSV export and the app record list — permanently).
                 foreach ((is_array($value) ? $value : [$value]) as $ref) {
+                    if (is_int($ref)) {
+                        continue; // stored as text, see ResponseService::beforeCalculation()
+                    }
                     if (!is_string($ref) || $ref === '' || strlen($ref) > 64 || !preg_match('/^[A-Za-z0-9_-]+$/', $ref)) {
                         return 'Invalid linked record reference';
                     }

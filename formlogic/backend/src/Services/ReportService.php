@@ -36,7 +36,8 @@ class ReportService
     // Chart types that group + aggregate into a series (label/value pairs).
     private const SERIES_VIZ = ['bar', 'line', 'area', 'pie', 'donut'];
     private const SKIP_TYPES = ['welcome_screen', 'thank_you', 'statement', 'section', 'signature', 'file_upload'];
-    private const NUMERIC_TYPES = ['number', 'rating', 'scale'];
+    /** A calculated field may hold text too: numeric() and compare() read it as a number where it is one. */
+    private const NUMERIC_TYPES = ['number', 'rating', 'scale', 'calculated'];
     private const DATE_TYPES = ['date', 'datetime'];
     // dateRange quick presets that constrain the query ('all' / unknown values add no constraint).
     private const RANGE_PRESETS = ['7d', '30d', '90d', 'thisMonth', 'ytd'];
@@ -103,21 +104,168 @@ class ReportService
             $this->assertNotPrivateForm((string) ($j['formId'] ?? ''));
         }
 
-        // Forms bound to a SoftN / container app's SQLite table (`settings.nativeTableBinding`)
-        // run charts, KPIs, and tables directly over the live SQLite table (read-only).
-        if ($this->mysql !== null && $formId !== '') {
-            $pdo = $this->mysql instanceof MySQLConnection ? $this->mysql->getConnection() : $this->mysql;
-            $native = $this->nativeApps ?? new NativeAppService();
-            $binding = (new NativeTableFormBridge($pdo, $native))->resolveBinding($formId);
-            if ($binding !== null) {
-                return $this->runNativeTableReport($native, $binding, $spec, $fields, $timezone, $scope, $userId);
-            }
+        // A form, or one joined to it, can keep its records in a table of an app's database
+        // (`settings.nativeTableBinding`). Those are read in place, through the same queries.
+        $bindings = [];
+        foreach ([$formId, ...array_column($joins, 'formId')] as $id) {
+            $binding = $this->bridge()?->resolveBinding((string) $id);
+            if ($binding !== null) { $bindings[(string) $id] = $binding; }
         }
 
-        if (!$this->sqlite->formDatabaseExists($formId)) {
-            return ['viz' => $viz, 'columns' => [], 'rows' => [], 'series' => [], 'value' => 0];
+        return $this->withTables($bindings, fn (array $tables): array => $this->runOver($viz, $tables, $bindings, $spec, $fields, $formId, $scope, $userId, $joins, $timezone, $resolvableFormIds, $ownOnlyFormIds));
+    }
+
+    private ?NativeTableFormBridge $bridge = null;
+
+    private function bridge(): ?NativeTableFormBridge
+    {
+        if ($this->mysql === null) { return null; }
+        if ($this->bridge === null) {
+            $this->bridge = new NativeTableFormBridge($this->mysql instanceof MySQLConnection ? $this->mysql->getConnection() : $this->mysql, $this->nativeApps ??= new NativeAppService());
+            $this->bridge->useFormDatabases($this->sqlite);
         }
-        $db = $this->sqlite->getFormDatabase($formId);
+        return $this->bridge;
+    }
+
+    /**
+     * Runs $use with the database file of each bound form, every one of them held open as the app
+     * itself holds it (its lock, its checks, a demo visitor's own copy) for as long as it is read.
+     * One that is not there is left out.
+     *
+     * @param array<string, array<string, mixed>> $bindings by form id
+     * @param callable(array<string, string>): array<string, mixed> $use given paths by form id
+     * @param array<string, string> $opened
+     * @return array<string, mixed>
+     */
+    private function withTables(array $bindings, callable $use, array $opened = []): array
+    {
+        $formId = array_key_first($bindings);
+        if ($formId === null) { return $use($opened); }
+        $binding = $bindings[$formId];
+        unset($bindings[$formId]);
+        $isOpen = false;
+        try {
+            return ($this->nativeApps ??= new NativeAppService())->withDatabase((string) $binding['appId'], function (PDO $db) use ($formId, $bindings, $use, $opened, &$isOpen): array {
+                $isOpen = true;
+                $path = $db->query('PRAGMA database_list')->fetch(PDO::FETCH_ASSOC)['file'] ?? '';
+                return $this->withTables($bindings, $use, $path === '' ? $opened : [...$opened, $formId => (string) $path]);
+            });
+        } catch (\RuntimeException $e) {
+            if ($isOpen) { throw $e; } // the report's own
+            error_log("ReportService: the table of form {$formId} could not be opened: " . $e->getMessage());
+            return $this->withTables($bindings, $use, $opened);
+        }
+    }
+
+    /**
+     * What a report reads as a form's `responses` when its records are in an app's table: only
+     * columns its fields are mapped to, none that is hidden, each value as an answer is stored.
+     *
+     * @param string $schema the name its database is attached under
+     * @param array<string, mixed> $binding
+     * @param array<string, array<string, mixed>> $fieldById
+     * @return array{from: string, columns: array<string, string>, submitter: bool, time: bool, hides: bool}|null
+     *   null when the table is not there
+     */
+    private function tableSource(PDO $db, string $schema, array $binding, array $fieldById): ?array
+    {
+        $table = (string) $binding['table'];
+        $exists = $db->prepare("SELECT 1 FROM $schema.sqlite_master WHERE type='table' AND name=? AND name NOT LIKE 'sqlite_%' AND substr(name,1,1) != '_'");
+        $exists->execute([$table]);
+        $isThere = $exists->fetchColumn() !== false;
+        $exists->closeCursor();
+        if (!$isThere) { return null; }
+
+        $quoted = static fn (string $name): string => '"' . str_replace('"', '""', $name) . '"';
+        $shown = [];
+        $keys = [];
+        $submitter = null;
+        foreach ($db->query("PRAGMA $schema.table_info(" . $quoted($table) . ')')->fetchAll(PDO::FETCH_ASSOC) as $c) {
+            $name = (string) ($c['name'] ?? '');
+            if ($name === '_submitted_by_user_id' || $name === 'submitted_by_user_id') { $submitter ??= $name; }
+            if ((int) ($c['pk'] ?? 0) > 0) { $keys[] = $name; }
+            if ($name !== '' && !NativeRecordStore::hidden($name) && !str_contains(strtoupper((string) ($c['type'] ?? '')), 'BLOB')) {
+                $shown[$name] = 't.' . $quoted($name);
+            }
+        }
+        $keys = $binding['primaryKey'] ?: $keys;
+        // Not cast: the column's own index finds the record a link names.
+        $selects = [(count($keys) === 1 ? 't.' . $quoted((string) $keys[0]) : 'NULL') . ' AS id'];
+
+        $status = $shown[(string) $binding['statusColumn']] ?? null;
+        $selects[] = ($status === null ? "'submitted'" : "COALESCE(NULLIF(CAST($status AS TEXT), ''), 'submitted')") . ' AS status';
+        $time = $shown[(string) $binding['createdAtColumn']] ?? null;
+        if ($time !== null) {
+            $selects[] = NativeTableFormBridge::madeAt($time) . ' AS submitted_at';
+        }
+        if ($submitter !== null) { $selects[] = 't.' . $quoted($submitter) . ' AS submitter'; }
+
+        $columns = [];
+        foreach ($binding['columns'] as $fid => $name) {
+            $value = $shown[$name] ?? null;
+            if ($value === null || !isset($fieldById[$fid])) { continue; }
+            $value = match ($fieldById[$fid]['type'] ?? '') {
+                'linked_record' => "CASE WHEN typeof($value) = 'integer' THEN CAST($value AS TEXT) ELSE $value END",
+                // Kept as text, whatever it came to.
+                'calculated' => 'CASE WHEN ' . self::isNumber($value) . " THEN CAST($value AS NUMERIC) ELSE $value END",
+                default => $value,
+            };
+            $columns[$fid] = 'f' . count($columns);
+            $selects[] = "$value AS {$columns[$fid]}";
+        }
+        return [
+            'from' => '(SELECT ' . implode(', ', $selects) . " FROM $schema." . $quoted($table) . ' t)',
+            'columns' => $columns,
+            'submitter' => $submitter !== null,
+            'time' => $time !== null,
+            // The statuses of a table of the app's own mean what the app says they do.
+            'hides' => $binding['managedByForm'] === true,
+        ];
+    }
+
+    /** SQL: whether a value is a number, or text that is one ("12.50") and not a date. */
+    private static function isNumber(string $expr): string
+    {
+        return "(typeof($expr) IN ('integer', 'real') OR (typeof($expr) = 'text' AND $expr GLOB '*[0-9]*' AND $expr NOT GLOB '*[^0-9.-]*' AND $expr NOT GLOB '?*-*' AND $expr NOT GLOB '*.*.*'))";
+    }
+
+    /** SQL: an answer of one of the NUMERIC_TYPES as a number, null for one that is none. */
+    private static function numeric(string $expr, ?array $field): string
+    {
+        return ($field['type'] ?? '') === 'calculated'
+            ? 'CASE WHEN ' . self::isNumber($expr) . " THEN CAST($expr AS REAL) END"
+            : "CAST(NULLIF($expr, '') AS REAL)";
+    }
+
+    /**
+     * @param array<string, string> $tables paths of the app databases the bound forms' tables are in
+     * @param array<string, array<string, mixed>> $bindings by form id
+     */
+    private function runOver(string $viz, array $tables, array $bindings, array $spec, array $fields, string $formId, string $scope, ?string $userId, array $joins, string $timezone, ?array $resolvableFormIds, ?array $ownOnlyFormIds): array
+    {
+        $baseFieldById = [];
+        foreach ($fields as $f) {
+            if (!empty($f['id'])) { $baseFieldById[$f['id']] = $f; }
+        }
+        $nothing = ['viz' => $viz, 'columns' => [], 'rows' => [], 'series' => [], 'value' => 0];
+        $responses = static fn (string $from): array => ['from' => $from, 'columns' => null, 'submitter' => true, 'time' => true, 'hides' => true];
+        $attached = [];
+        $attach = static function (PDO $db, string $path, string $alias) use (&$attached): void {
+            $db->exec("ATTACH DATABASE '" . str_replace("'", "''", $path) . "' AS $alias");
+            $attached[] = $alias;
+        };
+        if (isset($bindings[$formId])) {
+            if (!isset($tables[$formId])) { return $nothing; }
+            $db = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+            $db->exec('PRAGMA trusted_schema=OFF; PRAGMA cell_size_check=ON; PRAGMA busy_timeout=1500');
+            $attach($db, $tables[$formId], 'b0');
+            $base = $this->tableSource($db, 'b0', $bindings[$formId], $baseFieldById);
+            if ($base === null) { return $nothing; }
+        } else {
+            if (!$this->sqlite->formDatabaseExists($formId)) { return $nothing; }
+            $db = $this->sqlite->getFormDatabase($formId);
+            $base = $responses('responses');
+        }
 
         // Relative date filters ("today", "this month", …) are evaluated in the APP's timezone (not the
         // server's UTC), so business users see predictable boundaries. Submission times are UTC instants
@@ -125,35 +273,31 @@ class ReportService
         // answer a wall clock: both already say the day they mean, so they never move.
         try { $tz = new \DateTimeZone($timezone !== '' ? $timezone : 'UTC'); } catch (\Throwable $e) { $tz = new \DateTimeZone('UTC'); }
         $nowLocal = new \DateTime('now', $tz);
-        $instantLocal = $this->localClock($db, $tz);
-
-        $baseFieldById = [];
-        foreach ($fields as $f) {
-            if (!empty($f['id'])) { $baseFieldById[$f['id']] = $f; }
-        }
 
         // ── ATTACH joined databases ──
-        $joinDefs = []; // joinFormId => ['alias','via','type','multi','scope','fieldById']
-        $attached = [];
+        $joinDefs = []; // joinFormId => ['alias','source','via','type','multi','scope','fieldById']
         $ai = 0;
         foreach ($joins as $j) {
-            $path = (string) ($j['path'] ?? '');
+            $joinFormId = (string) ($j['formId'] ?? '');
+            $path = isset($bindings[$joinFormId]) ? ($tables[$joinFormId] ?? '') : (string) ($j['path'] ?? '');
             if ($path === '' || !is_file($path)) { continue; }
             $via = (string) ($j['via'] ?? '');
             if ($this->clean($via) !== $via || $via === '') { continue; }
-            $alias = 'j' . $ai++;
-            try {
-                $db->exec("ATTACH DATABASE '" . str_replace("'", "''", $path) . "' AS $alias");
-            } catch (\Throwable $e) {
-                continue;
-            }
-            $attached[] = $alias;
             $fb = [];
             foreach (($j['fields'] ?? []) as $f) {
                 if (!empty($f['id'])) { $fb[$f['id']] = $f; }
             }
-            $joinDefs[(string) $j['formId']] = [
+            $alias = 'j' . $ai++;
+            try {
+                $attach($db, $path, $alias);
+                $source = isset($bindings[$joinFormId]) ? $this->tableSource($db, $alias, $bindings[$joinFormId], $fb) : $responses("$alias.responses");
+            } catch (\Throwable $e) {
+                continue;
+            }
+            if ($source === null) { continue; }
+            $joinDefs[$joinFormId] = [
                 'alias' => $alias,
+                'source' => $source,
                 'via' => $via,
                 'type' => (($j['type'] ?? 'left') === 'inner') ? 'INNER' : 'LEFT',
                 'multi' => ($baseFieldById[$via]['properties']['allowMultiple'] ?? false) === true,
@@ -162,19 +306,31 @@ class ReportService
             ];
         }
 
+        // What each form's records give for an answer, and for who submitted them.
+        $answer = static function (string $alias, array $source, string $fid): string {
+            if ($source['columns'] === null) { return "json_extract($alias.answers, '$.\"$fid\"')"; }
+            return isset($source['columns'][$fid]) ? "$alias.{$source['columns'][$fid]}" : 'NULL';
+        };
+        $submitter = static function (string $alias, array $source): string {
+            if ($source['columns'] === null) { return "json_extract($alias.metadata, '$.submittedByUserId')"; }
+            return $source['submitter'] ? "$alias.submitter" : 'NULL'; // nobody's own
+        };
+
         try {
+            $instantLocal = $this->localClock($db, $tz, $base['time'] ? $base['from'] : null);
+
             // Resolve a field ref → SQL expression (or null if invalid), and → its field definition.
-            $refExpr = function (string $ref) use ($baseFieldById, $joinDefs): ?string {
-                if ($ref === '__submitted_at') { return 'r.submitted_at'; }
+            $refExpr = function (string $ref) use ($baseFieldById, $joinDefs, $base, $answer): ?string {
+                if ($ref === '__submitted_at') { return $base['time'] ? 'r.submitted_at' : null; }
                 if ($ref === '__status') { return 'r.status'; }
                 if (str_contains($ref, '::')) {
                     [$jf, $fid] = explode('::', $ref, 2);
                     $jd = $joinDefs[$jf] ?? null;
                     if (!$jd || !isset($jd['fieldById'][$fid]) || $this->clean($fid) !== $fid) { return null; }
-                    return "json_extract({$jd['alias']}.answers, '$.\"$fid\"')";
+                    return $answer($jd['alias'], $jd['source'], $fid);
                 }
                 if (!isset($baseFieldById[$ref]) || $this->clean($ref) !== $ref) { return null; }
-                return "json_extract(r.answers, '$.\"$ref\"')";
+                return $answer('r', $base, $ref);
             };
             $refField = static function (string $ref) use ($baseFieldById, $joinDefs): ?array {
                 if ($ref === '__submitted_at') { return ['type' => 'datetime', 'label' => 'Submitted']; }
@@ -196,30 +352,31 @@ class ReportService
             $params = [];
 
             // ── FROM + JOINs (joined rows are status-filtered + own-scoped IN THE ON CLAUSE) ──
-            $from = 'responses r';
+            $from = "{$base['from']} r";
             $ji = 0;
             foreach ($joinDefs as $jd) {
+                $linked = $answer('r', $base, $jd['via']);
                 $link = $jd['multi']
-                    ? "{$jd['alias']}.id IN (SELECT value FROM json_each(r.answers, '$.\"{$jd['via']}\"'))"
-                    : "{$jd['alias']}.id = json_extract(r.answers, '$.\"{$jd['via']}\"')";
-                $on = "$link AND {$jd['alias']}.status NOT IN " . self::HIDDEN_STATUSES;
+                    ? "{$jd['alias']}.id IN (SELECT value FROM json_each(" . ($base['columns'] === null ? "r.answers, '$.\"{$jd['via']}\"'" : $this->unnestable($linked)) . '))'
+                    : "{$jd['alias']}.id = $linked";
+                $on = $link . ($jd['source']['hides'] ? " AND {$jd['alias']}.status NOT IN " . self::HIDDEN_STATUSES : '');
                 if ($jd['scope'] === 'own') {
                     if ($userId !== null && $userId !== '') {
                         $jp = ':juid' . $ji++;
-                        $on .= " AND json_extract({$jd['alias']}.metadata, '$.submittedByUserId') = $jp";
+                        $on .= ' AND ' . $submitter($jd['alias'], $jd['source']) . " = $jp";
                         $params[$jp] = $userId;
                     } else {
                         $on .= ' AND 1=0';
                     }
                 }
-                $from .= " {$jd['type']} JOIN {$jd['alias']}.responses {$jd['alias']} ON $on";
+                $from .= " {$jd['type']} JOIN {$jd['source']['from']} {$jd['alias']} ON $on";
             }
 
             // ── WHERE (base status + scope + validated filters) ──
-            $where = ['r.status NOT IN ' . self::HIDDEN_STATUSES];
+            $where = [$base['hides'] ? 'r.status NOT IN ' . self::HIDDEN_STATUSES : '1=1'];
             if ($scope === 'own') {
                 if ($userId !== null && $userId !== '') {
-                    $where[] = "json_extract(r.metadata, '$.submittedByUserId') = :uid";
+                    $where[] = $submitter('r', $base) . ' = :uid';
                     $params[':uid'] = $userId;
                 } else {
                     $where[] = '1=0';
@@ -238,7 +395,8 @@ class ReportService
                 $op = (string) ($flt['op'] ?? 'eq');
 
                 if ($op === 'empty') { $filterConds[] = "($expr IS NULL OR $expr = '' OR $expr = '[]')"; continue; }
-                if ($op === 'notempty') { $filterConds[] = "($expr IS NOT NULL AND $expr != '' AND $expr != '[]')"; continue; }
+                // "is not", with nothing after it, is "is not blank".
+                if ($op === 'notempty' || ($op === 'ne' && (string) ($flt['value'] ?? '') === '')) { $filterConds[] = "($expr IS NOT NULL AND $expr != '' AND $expr != '[]')"; continue; }
 
                 // Relative date filters — boundaries computed in the app timezone (PHP), bound as params.
                 if (in_array($op, self::DATE_OPS, true)) {
@@ -246,8 +404,11 @@ class ReportService
                     if ($op === 'last_n_days') {
                         $n = max(1, min((int) ($flt['value'] ?? 30), 3650));
                         $p = ':p' . $pi++;
+                        $today = ':p' . $pi++;
                         $params[$p] = (clone $nowLocal)->modify("-{$n} days")->format('Y-m-d');
-                        $filterConds[] = "date($le) >= $p";
+                        $params[$today] = $nowLocal->format('Y-m-d');
+                        // Up to today: an answer can be a day to come (a due date).
+                        $filterConds[] = "date($le) BETWEEN $p AND $today";
                     } elseif ($op === 'this_month') {
                         $p = ':p' . $pi++;
                         $params[$p] = $nowLocal->format('Y-m');
@@ -283,12 +444,20 @@ class ReportService
                 if (isset(self::OPS[$op])) {
                     $p = ':p' . $pi++;
                     $params[$p] = (string) ($flt['value'] ?? '');
-                    if ($isNumeric) {
-                        $filterConds[] = "CAST($expr AS REAL) " . self::OPS[$op] . " CAST($p AS REAL)";
+                    // A record with no answer is not "Cancelled" either: != would leave it out.
+                    $sqlOp = $op === 'ne' ? 'IS NOT' : self::OPS[$op];
+                    if (($fdef['type'] ?? '') === 'calculated') {
+                        // Text where either side is: "A" is not a number, nor less than one.
+                        $asText = in_array($op, ['eq', 'ne'], true) || !is_numeric($params[$p]) ? "$expr $sqlOp $p" : '0';
+                        $filterConds[] = is_numeric($params[$p])
+                            ? 'CASE WHEN ' . self::isNumber($expr) . " THEN CAST($expr AS REAL) $sqlOp CAST($p AS REAL) ELSE $asText END"
+                            : $asText;
+                    } elseif ($isNumeric) {
+                        $filterConds[] = self::numeric($expr, $fdef) . " $sqlOp CAST($p AS REAL)";
                     } elseif ($isDate) {
-                        $filterConds[] = 'date(' . $calendarExpr($ref, $expr) . ') ' . self::OPS[$op] . " date($p)";
+                        $filterConds[] = 'date(' . $calendarExpr($ref, $expr) . ") $sqlOp date($p)";
                     } else {
-                        $filterConds[] = "$expr " . self::OPS[$op] . " $p";
+                        $filterConds[] = "$expr $sqlOp $p";
                     }
                 }
             }
@@ -312,6 +481,9 @@ class ReportService
                 if ($refExpr($dref) === null || !in_array($refField($dref)['type'] ?? '', self::DATE_TYPES, true)) {
                     $dref = '__submitted_at';
                 }
+            }
+            // An app's table can have no column that says when a row was made.
+            if (isset($dref) && $refExpr($dref) !== null) {
                 $le = $calendarExpr($dref, (string) $refExpr($dref));
                 $params[':drange'] = match ($drPreset) {
                     '7d' => (clone $nowLocal)->modify('-7 days')->format('Y-m-d'),
@@ -320,7 +492,9 @@ class ReportService
                     'thisMonth' => $nowLocal->format('Y-m-01'),
                     default => $nowLocal->format('Y-01-01'), // ytd
                 };
-                $where[] = "date($le) >= :drange";
+                // This month to its end, the others to today.
+                $params[':drangeEnd'] = $drPreset === 'thisMonth' ? $nowLocal->format('Y-m-t') : $nowLocal->format('Y-m-d');
+                $where[] = "date($le) BETWEEN :drange AND :drangeEnd";
             }
             $whereSql = implode(' AND ', $where);
             $limit = max(1, min((int) ($spec['limit'] ?? 100), 1000));
@@ -335,7 +509,7 @@ class ReportService
                 if ($mexpr === null) { return 'COUNT(*)'; }
                 if ($fn === 'countDistinct') { return "COUNT(DISTINCT $mexpr)"; }
                 if (!in_array($refField($mref)['type'] ?? '', self::NUMERIC_TYPES, true)) { return 'COUNT(*)'; }
-                return strtoupper($fn) . "(CAST(NULLIF($mexpr, '') AS REAL))";
+                return strtoupper($fn) . '(' . self::numeric($mexpr, $refField($mref)) . ')';
             };
 
             // ── KPI ──
@@ -513,7 +687,7 @@ class ReportService
             if (empty($refs)) {
                 foreach ($fields as $f) {
                     if (count($refs) >= 5) { break; }
-                    if (!in_array($f['type'] ?? '', self::SKIP_TYPES, true)) { $refs[] = $f['id']; }
+                    if (!in_array($f['type'] ?? '', self::SKIP_TYPES, true) && ($base['columns'] === null || isset($base['columns'][$f['id']]))) { $refs[] = $f['id']; }
                 }
             }
             if (empty($refs)) { return ['viz' => 'table', 'columns' => [], 'rows' => []]; } // nothing it may show
@@ -525,7 +699,7 @@ class ReportService
             }
             $selectSql = implode(', ', $selects);
             // Sort: a chosen column/direction, else newest first.
-            $orderSql = 'r.submitted_at DESC';
+            $orderSql = $base['time'] ? 'r.submitted_at DESC' : 'r.id DESC';
             if (isset($spec['sort']['by'])) {
                 $sortExpr = $refExpr((string) $spec['sort']['by']);
                 if ($sortExpr !== null) {
@@ -586,281 +760,6 @@ class ReportService
             foreach ($attached as $alias) {
                 try { $db->exec("DETACH DATABASE $alias"); } catch (\Throwable $e) { /* connection closes at request end anyway */ }
             }
-        }
-    }
-
-    /**
-     * Execute a safe no-code report spec directly against a SoftN / container app's SQLite table
-     * bound via `forms.settings.nativeTableBinding`. Strictly read-only (`PRAGMA query_only=ON`),
-     * column-whitelisted against non-hidden schema columns, parameterized, and row-capped.
-     *
-     * @param array<string, mixed> $binding
-     * @param array<string, mixed> $spec
-     * @param list<array<string, mixed>> $fields
-     * @return array<string, mixed>
-     */
-    private function runNativeTableReport(NativeAppService $native, array $binding, array $spec, array $fields, string $timezone = 'UTC', string $scope = 'all', ?string $userId = null): array
-    {
-        $viz = in_array($spec['viz'] ?? null, self::VIZ, true) ? (string) $spec['viz'] : 'table';
-        try {
-            return $native->withDatabase((string) $binding['appId'], function (PDO $db) use ($binding, $spec, $fields, $timezone, $viz, $scope, $userId): array {
-                $db->exec('PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; PRAGMA cell_size_check=ON; PRAGMA busy_timeout=1500;');
-                $table = (string) $binding['table'];
-                $quotedTable = '"' . str_replace('"', '""', $table) . '"';
-                $exists = $db->prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=? AND name NOT LIKE 'sqlite_%' AND substr(name,1,1) != '_'");
-                $exists->execute([$table]);
-                if ($exists->fetchColumn() === false) {
-                    return ['viz' => $viz, 'columns' => [], 'rows' => [], 'series' => [], 'value' => 0];
-                }
-                $actualCols = [];
-                $submitterCol = null;
-                foreach ($db->query("PRAGMA table_info({$quotedTable})")->fetchAll(PDO::FETCH_ASSOC) as $c) {
-                    $name = (string) ($c['name'] ?? '');
-                    if ($name === '_submitted_by_user_id' || $name === 'submitted_by_user_id') {
-                        $submitterCol ??= $name;
-                    }
-                    if ($name !== '' && !NativeRecordStore::hidden($name) && !str_contains(strtoupper((string) ($c['type'] ?? '')), 'BLOB')) {
-                        $actualCols[$name] = true;
-                    }
-                }
-                // Enforce view_own_responses strictly on native-table reports: fail closed if the
-                // table lacks an authoritative submitter column or caller has no userId.
-                if ($scope === 'own' && ($submitterCol === null || $userId === null || $userId === '')) {
-                    return ['viz' => $viz, 'columns' => [], 'rows' => [], 'series' => [], 'value' => 0];
-                }
-                $baseFieldById = [];
-                foreach ($fields as $f) {
-                    if (!empty($f['id'])) $baseFieldById[$f['id']] = $f;
-                }
-                $colMap = [];
-                foreach ($binding['columns'] as $fid => $colName) {
-                    if (isset($baseFieldById[$fid]) && isset($actualCols[$colName])) {
-                        $colMap[$fid] = $colName;
-                    }
-                }
-                $createdAtCol = is_string($binding['createdAtColumn'] ?? null) && isset($actualCols[$binding['createdAtColumn']]) ? $binding['createdAtColumn'] : null;
-                $statusCol = is_string($binding['statusColumn'] ?? null) && isset($actualCols[$binding['statusColumn']]) ? $binding['statusColumn'] : null;
-                $quote = static fn(string $c): string => 'r."' . str_replace('"', '""', $c) . '"';
-
-                try { $tz = new \DateTimeZone($timezone !== '' ? $timezone : 'UTC'); } catch (\Throwable) { $tz = new \DateTimeZone('UTC'); }
-                $nowLocal = new \DateTime('now', $tz);
-
-                $refExpr = static function (string $ref) use ($colMap, $createdAtCol, $statusCol, $quote): ?string {
-                    if ($ref === '__submitted_at') return $createdAtCol !== null ? $quote($createdAtCol) : null;
-                    if ($ref === '__status') return $statusCol !== null ? $quote($statusCol) : "'submitted'";
-                    if (str_contains($ref, '::')) return null;
-                    return isset($colMap[$ref]) ? $quote($colMap[$ref]) : null;
-                };
-                $refField = static function (string $ref) use ($baseFieldById): ?array {
-                    if ($ref === '__submitted_at') return ['type' => 'datetime', 'label' => 'Created'];
-                    if ($ref === '__status') return ['type' => 'short_text', 'label' => 'Status'];
-                    return $baseFieldById[$ref] ?? null;
-                };
-
-                $params = [];
-                $where = ['1=1'];
-                if ($scope === 'own' && $submitterCol !== null && $userId !== null && $userId !== '') {
-                    $where[] = $quote($submitterCol) . ' = :own_uid';
-                    $params[':own_uid'] = $userId;
-                }
-                $pi = 0;
-                $filterConds = [];
-                foreach (array_slice((array) ($spec['filters'] ?? []), 0, self::MAX_FILTERS) as $flt) {
-                    if (!is_array($flt)) continue;
-                    $ref = (string) ($flt['field'] ?? '');
-                    $expr = $refExpr($ref);
-                    if ($expr === null) continue;
-                    $fdef = $refField($ref);
-                    $isNumeric = in_array($fdef['type'] ?? '', self::NUMERIC_TYPES, true);
-                    $isDate = in_array($fdef['type'] ?? '', self::DATE_TYPES, true) || $ref === '__submitted_at';
-                    $op = (string) ($flt['op'] ?? 'eq');
-
-                    if ($op === 'empty') { $filterConds[] = "($expr IS NULL OR $expr = '')"; continue; }
-                    if ($op === 'notempty') { $filterConds[] = "($expr IS NOT NULL AND $expr != '')"; continue; }
-                    if (in_array($op, self::DATE_OPS, true)) {
-                        if ($op === 'last_n_days') {
-                            $n = max(1, min((int) ($flt['value'] ?? 30), 3650));
-                            $p = ':p' . $pi++;
-                            $params[$p] = (clone $nowLocal)->modify("-{$n} days")->format('Y-m-d');
-                            $filterConds[] = "date($expr) >= $p";
-                        } elseif ($op === 'this_month') {
-                            $p = ':p' . $pi++;
-                            $params[$p] = $nowLocal->format('Y-m');
-                            $filterConds[] = "strftime('%Y-%m', $expr) = $p";
-                        } elseif ($op === 'this_year') {
-                            $p = ':p' . $pi++;
-                            $params[$p] = $nowLocal->format('Y');
-                            $filterConds[] = "strftime('%Y', $expr) = $p";
-                        } elseif ($op === 'today') {
-                            $p = ':p' . $pi++;
-                            $params[$p] = $nowLocal->format('Y-m-d');
-                            $filterConds[] = "date($expr) = $p";
-                        }
-                        continue;
-                    }
-                    if ($op === 'contains') {
-                        $p = ':p' . $pi++;
-                        $filterConds[] = "CAST($expr AS TEXT) LIKE $p ESCAPE '!'";
-                        $params[$p] = '%' . strtr((string) ($flt['value'] ?? ''), ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
-                        continue;
-                    }
-                    if (isset(self::OPS[$op])) {
-                        $p = ':p' . $pi++;
-                        $params[$p] = (string) ($flt['value'] ?? '');
-                        if ($isNumeric) {
-                            $filterConds[] = "CAST($expr AS REAL) " . self::OPS[$op] . " CAST($p AS REAL)";
-                        } elseif ($isDate) {
-                            $filterConds[] = "date($expr) " . self::OPS[$op] . " date($p)";
-                        } else {
-                            $filterConds[] = "$expr " . self::OPS[$op] . " $p";
-                        }
-                    }
-                }
-                if (($spec['filterMode'] ?? '') === 'any' && count($filterConds) >= 2) {
-                    $where[] = '(' . implode(' OR ', $filterConds) . ')';
-                } else {
-                    array_push($where, ...$filterConds);
-                }
-                $drPreset = is_array($spec['dateRange'] ?? null) ? (string) ($spec['dateRange']['preset'] ?? '') : '';
-                if (in_array($drPreset, self::RANGE_PRESETS, true)) {
-                    $dref = (string) ($spec['dateRange']['field'] ?? '__submitted_at');
-                    $dexpr = $refExpr($dref);
-                    if ($dexpr !== null) {
-                        $params[':drange'] = match ($drPreset) {
-                            '7d' => (clone $nowLocal)->modify('-7 days')->format('Y-m-d'),
-                            '30d' => (clone $nowLocal)->modify('-30 days')->format('Y-m-d'),
-                            '90d' => (clone $nowLocal)->modify('-90 days')->format('Y-m-d'),
-                            'thisMonth' => $nowLocal->format('Y-m-01'),
-                            default => $nowLocal->format('Y-01-01'),
-                        };
-                        $where[] = "date($dexpr) >= :drange";
-                    }
-                }
-                $from = "{$quotedTable} r";
-                $whereSql = implode(' AND ', $where);
-                $limit = max(1, min((int) ($spec['limit'] ?? 100), 1000));
-
-                $aggExpr = static function (array $measure) use ($refExpr, $refField): string {
-                    $fn = in_array($measure['fn'] ?? 'count', self::AGGS, true) ? (string) $measure['fn'] : 'count';
-                    if ($fn === 'count') return 'COUNT(*)';
-                    $mref = (string) ($measure['field'] ?? '');
-                    $mexpr = $refExpr($mref);
-                    if ($mexpr === null) return 'COUNT(*)';
-                    if ($fn === 'countDistinct') return "COUNT(DISTINCT $mexpr)";
-                    if (!in_array($refField($mref)['type'] ?? '', self::NUMERIC_TYPES, true)) return 'COUNT(*)';
-                    return strtoupper($fn) . "(CAST(NULLIF($mexpr, '') AS REAL))";
-                };
-
-                if ($viz === 'kpi') {
-                    $stmt = $db->prepare("SELECT " . $aggExpr($spec['measure'] ?? ['fn' => 'count']) . " AS val FROM $from WHERE $whereSql");
-                    $stmt->execute($params);
-                    $kpi = ['viz' => 'kpi', 'value' => (float) ($stmt->fetchColumn() ?: 0)];
-                    $stmt->closeCursor();
-                    return $kpi;
-                }
-
-                if (in_array($viz, self::SERIES_VIZ, true) && !empty($spec['groupBy']['field'])) {
-                    $gref = (string) $spec['groupBy']['field'];
-                    $gcol = $refExpr($gref);
-                    if ($gcol === null) return ['viz' => $viz, 'series' => []];
-                    $bucket = (string) ($spec['groupBy']['bucket'] ?? 'none');
-                    if (!in_array($bucket, self::BUCKETS, true)) $bucket = 'none';
-                    $isDateBucket = $bucket !== 'none';
-                    $key = match ($bucket) {
-                        'month' => "strftime('%Y-%m', $gcol)",
-                        'year'  => "strftime('%Y', $gcol)",
-                        'day'   => "date($gcol)",
-                        default => "CAST($gcol AS TEXT)",
-                    };
-                    $agg = $aggExpr($spec['measure'] ?? ['fn' => 'count']);
-                    $sbRef = (in_array($viz, self::SERIESBY_VIZ, true) && is_array($spec['seriesBy'] ?? null))
-                        ? (string) ($spec['seriesBy']['field'] ?? '') : '';
-                    $sbExpr = $sbRef !== '' ? $refExpr($sbRef) : null;
-                    if ($sbExpr !== null) {
-                        $pivotInner = "SELECT $key AS k, CAST($sbExpr AS TEXT) AS s, $agg AS v FROM $from WHERE $whereSql GROUP BY k, s";
-                        $pivotSql = $isDateBucket
-                            ? "SELECT k, s, v FROM ($pivotInner ORDER BY k DESC LIMIT :lim) sub ORDER BY k ASC"
-                            : "$pivotInner ORDER BY k ASC LIMIT :lim";
-                        $stmt = $db->prepare($pivotSql);
-                        foreach ($params as $k => $v) $stmt->bindValue($k, $v);
-                        $stmt->bindValue(':lim', self::MAX_PIVOT_CELLS, PDO::PARAM_INT);
-                        $stmt->execute();
-                        return ['viz' => $viz, 'series' => $this->pivotSeries(
-                            $stmt->fetchAll(PDO::FETCH_ASSOC),
-                            $refField($gref),
-                            $refField($sbRef),
-                            (int) ($spec['seriesBy']['limit'] ?? 5),
-                            min($limit, 50),
-                            $isDateBucket || (($spec['seriesSort'] ?? '') === 'label'),
-                            ($spec['sort'] ?? 'desc') === 'asc',
-                            $isDateBucket
-                        )];
-                    }
-                    $seriesSort = (string) ($spec['seriesSort'] ?? '');
-                    $orderBy = ($isDateBucket || $seriesSort === 'label')
-                        ? 'k ASC'
-                        : ('v ' . ((($spec['sort'] ?? 'desc') === 'asc') ? 'ASC' : 'DESC'));
-                    $seriesInner = "SELECT $key AS k, $agg AS v FROM $from WHERE $whereSql GROUP BY k";
-                    $seriesSql = $isDateBucket
-                        ? "SELECT k, v FROM ($seriesInner ORDER BY k DESC LIMIT :lim) sub ORDER BY k ASC"
-                        : "$seriesInner ORDER BY $orderBy LIMIT :lim";
-                    $stmt = $db->prepare($seriesSql);
-                    foreach ($params as $k => $v) $stmt->bindValue($k, $v);
-                    $stmt->bindValue(':lim', min($limit, 50), PDO::PARAM_INT);
-                    $stmt->execute();
-                    $gfield = $refField($gref);
-                    $series = [];
-                    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $rrow) {
-                        $label = ($rrow['k'] === null || $rrow['k'] === '') ? '—' : $this->optLabel($gfield, (string) $rrow['k']);
-                        $series[] = ['label' => $label, 'value' => (float) $rrow['v']];
-                    }
-                    return ['viz' => $viz, 'series' => $series];
-                }
-
-                // Table view
-                $refs = array_values(array_filter((array) ($spec['columns'] ?? []), static fn($ref) => $refExpr((string) $ref) !== null));
-                $refs = array_slice($refs, 0, 30);
-                if (empty($refs)) {
-                    foreach ($fields as $f) {
-                        if (count($refs) >= 6) break;
-                        $fid = (string) ($f['id'] ?? '');
-                        if ($fid !== '' && $refExpr($fid) !== null && !in_array($f['type'] ?? '', self::SKIP_TYPES, true)) {
-                            $refs[] = $fid;
-                        }
-                    }
-                }
-                if (empty($refs)) return ['viz' => 'table', 'columns' => [], 'rows' => []];
-                $selects = [];
-                $columns = [];
-                foreach ($refs as $i => $ref) {
-                    $selects[] = $refExpr((string) $ref) . " AS c$i";
-                    $columns[] = ['id' => "c$i", 'label' => $refField((string) $ref)['label'] ?? (string) $ref];
-                }
-                $orderSql = $createdAtCol !== null ? ($quote($createdAtCol) . ' DESC') : 'r.rowid DESC';
-                if (isset($spec['sort']['by'])) {
-                    $sortExpr = $refExpr((string) $spec['sort']['by']);
-                    if ($sortExpr !== null) {
-                        $sdir = (($spec['sort']['dir'] ?? 'asc') === 'desc') ? 'DESC' : 'ASC';
-                        $orderSql = "$sortExpr $sdir";
-                    }
-                }
-                $stmt = $db->prepare('SELECT ' . implode(', ', $selects) . " FROM $from WHERE $whereSql ORDER BY $orderSql LIMIT :lim");
-                foreach ($params as $k => $v) $stmt->bindValue($k, $v);
-                $stmt->bindValue(':lim', $limit, PDO::PARAM_INT);
-                $stmt->execute();
-                $rows = [];
-                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $rrow) {
-                    $row = [];
-                    foreach ($refs as $i => $ref) {
-                        $col = "c$i";
-                        $row[$col] = $this->displayValue($refField((string) $ref), $rrow[$col] ?? null);
-                    }
-                    $rows[] = $row;
-                }
-                return ['viz' => 'table', 'columns' => $columns, 'rows' => $rows];
-            });
-        } catch (\Throwable) {
-            return ['viz' => $viz, 'columns' => [], 'rows' => [], 'series' => [], 'value' => 0];
         }
     }
 
@@ -986,10 +885,10 @@ class ReportService
      *
      * @return \Closure(string): string
      */
-    private function localClock(PDO $db, \DateTimeZone $tz): \Closure
+    private function localClock(PDO $db, \DateTimeZone $tz, ?string $from = 'responses'): \Closure
     {
         $now = time();
-        $first = $db->query('SELECT MIN(submitted_at) FROM responses')->fetchColumn();
+        $first = $from === null ? null : $db->query("SELECT MIN(r.submitted_at) FROM $from r")->fetchColumn();
         $from = min(is_string($first) ? (strtotime($first . ' UTC') ?: $now) : $now, $now);
         // A year ahead for the answers that carry a zone, which can be in the future. A zone given
         // as an offset has no transitions to list.
@@ -1028,6 +927,7 @@ class ReportService
     private function displayValue(?array $field, mixed $val): string
     {
         if ($val === null) { return ''; }
+        if (is_array($val)) { $val = json_encode($val) ?: ''; }
         if (is_string($val) && str_starts_with($val, '[')) {
             $decoded = json_decode($val, true);
             if (is_array($decoded)) {
@@ -1078,7 +978,11 @@ class ReportService
     private function resolveLinkedLabelMap(array $field, array $ids, bool $forAMember = false, ?string $onlyOwnedBy = null): array
     {
         $targetFormId = (string) ($field['properties']['targetFormId'] ?? '');
-        if ($targetFormId === '' || empty($ids) || !$this->formService || !$this->sqlite->formDatabaseExists($targetFormId)) {
+        if ($targetFormId === '' || empty($ids) || !$this->formService) {
+            return [];
+        }
+        $binding = $this->bridge()?->resolveBinding($targetFormId);
+        if ($binding === null && !$this->sqlite->formDatabaseExists($targetFormId)) {
             return [];
         }
         if ($this->mysql !== null) {
@@ -1094,17 +998,25 @@ class ReportService
         $targetFields = is_array($targetForm['fields'] ?? null) ? $targetForm['fields'] : [];
         $displayFieldIds = is_array($field['properties']['displayFieldIds'] ?? null) ? $field['properties']['displayFieldIds'] : null;
 
-        $db = $this->sqlite->getFormDatabase($targetFormId);
+        // Its records by id, a part of them at a time.
+        $db = $binding === null ? $this->sqlite->getFormDatabase($targetFormId) : null;
         $visible = ($forAMember ? ' AND status NOT IN ' . self::HIDDEN_STATUSES : '')
             . ($onlyOwnedBy !== null ? " AND json_extract(metadata, '$.submittedByUserId') = ?" : '');
 
         $map = [];
         foreach (array_chunk(array_values(array_unique($ids)), 500) as $chunk) {
-            $placeholders = implode(',', array_fill(0, count($chunk), '?'));
-            $stmt = $db->prepare("SELECT id, answers FROM responses WHERE id IN ($placeholders)$visible");
-            $stmt->execute($onlyOwnedBy !== null ? [...$chunk, $onlyOwnedBy] : $chunk);
-            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $tr) {
-                $answers = json_decode((string) ($tr['answers'] ?? '{}'), true);
+            if ($db === null) {
+                $isHidden = static fn (array $record): bool => $binding['managedByForm'] === true && in_array($record['status'], ['draft', 'archived'], true);
+                $found = array_filter($this->bridge()?->getResponses($binding, $chunk) ?? [], static fn (array $record): bool => !($forAMember && $isHidden($record))
+                    && ($onlyOwnedBy === null || ($record['metadata']['submittedByUserId'] ?? null) === $onlyOwnedBy));
+            } else {
+                $placeholders = implode(',', array_fill(0, count($chunk), '?'));
+                $stmt = $db->prepare("SELECT id, answers FROM responses WHERE id IN ($placeholders)$visible");
+                $stmt->execute($onlyOwnedBy !== null ? [...$chunk, $onlyOwnedBy] : $chunk);
+                $found = array_map(static fn (array $row): array => ['id' => $row['id'], 'answers' => json_decode((string) ($row['answers'] ?? '{}'), true)], $stmt->fetchAll(PDO::FETCH_ASSOC));
+            }
+            foreach ($found as $tr) {
+                $answers = $tr['answers'];
                 if (!is_array($answers)) { $answers = []; }
                 $label = '';
                 if ($displayFieldIds) {

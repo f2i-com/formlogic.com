@@ -83,26 +83,29 @@ export function AdminActingBoundary({ kind, children }: { kind: 'app' | 'form' |
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-950 flex items-center justify-center p-6">
+      <main className="min-h-screen bg-gray-50 dark:bg-slate-950 flex items-center justify-center p-6">
         <div className="text-center space-y-3">
-          <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+          <h1 className="text-base font-semibold text-gray-900 dark:text-white">This account could not be opened</h1>
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>
           <Link to="/admin/users" className="text-sm text-primary-600 dark:text-primary-400 hover:underline">
             Back to the user directory
           </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
-  const loading = <div className="min-h-screen bg-gray-50 dark:bg-slate-950 flex items-center justify-center">
+  const loading = <main className="min-h-screen bg-gray-50 dark:bg-slate-950 flex items-center justify-center">
+    <h1 className="sr-only">Opening the account</h1>
     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500" role="status" aria-label="Loading account tools" />
-  </div>;
+  </main>;
   if (!acting || admitted !== acting) return loading;
 
   return (
     <AdminActingContext.Provider value={acting}>
       <AdminActingBanner acting={acting} />
-      <Suspense fallback={loading}>{children ?? <Outlet />}</Suspense>
+      {/* (an owner has these pages inside the workspace's <main>; here there is no workspace) */}
+      <Suspense fallback={loading}><main>{children ?? <Outlet />}</main></Suspense>
     </AdminActingContext.Provider>
   );
 }

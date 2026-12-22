@@ -56,6 +56,10 @@ export function AdminAccountTools({ userId, email, isAdmin, isSelf, onChanged }:
   const [emailOpen, setEmailOpen] = useState(false);
   const [emailBusy, setEmailBusy] = useState(false);
   const [newEmail, setNewEmail] = useState('');
+  const typedEmail = newEmail.trim();
+  const emailProblem = typedEmail === '' ? null
+    : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typedEmail) ? 'Enter a whole address, such as new@company.com'
+      : typedEmail.toLowerCase() === email.toLowerCase() ? 'That is already this account\'s address' : null;
   const changeEmail = async () => {
     setEmailBusy(true);
     const r = await api.adminUpdateEmail(userId, newEmail.trim());
@@ -167,12 +171,15 @@ export function AdminAccountTools({ userId, email, isAdmin, isSelf, onChanged }:
         <div className={ROW_BOX}>
           <div className={TOOL_ROW}>
             <p className="min-w-0 flex-1 basis-48 text-xs leading-5 text-gray-500 dark:text-slate-400">
-              Plan <span className="font-medium text-gray-700 dark:text-slate-300">{payments?.plan ?? '…'}</span>
-              {' · '}cloud access {payments?.complimentary
-                ? 'complimentary (no payments required)'
-                : payments?.cloudUntil
-                  ? `until ${formatDateInZone(payments.cloudUntil, tz)}`
-                  : 'not active'}
+              {/* Nothing is said about access until it is known: "not active" is an answer. */}
+              {payments ? <>
+                Plan <span className="font-medium text-gray-700 dark:text-slate-300">{payments.plan}</span>
+                {' · '}cloud access {payments.complimentary
+                  ? 'complimentary (no payments required)'
+                  : payments.cloudUntil
+                    ? `until ${formatDateInZone(payments.cloudUntil, tz)}`
+                    : 'not active'}
+              </> : 'Plan and cloud access'}
             </p>
             <Button size="sm" variant="outline" disabled={!payments || paymentsFailed || compBusy} onClick={() => setCompOpen(!(payments?.complimentary ?? false))}>
               {payments?.complimentary ? 'Remove complimentary access' : 'Make complimentary (free)'}
@@ -230,7 +237,7 @@ export function AdminAccountTools({ userId, email, isAdmin, isSelf, onChanged }:
 
       <ConfirmDialog
         isOpen={pwOpen}
-        onClose={() => setPwOpen(false)}
+        onClose={() => { if (!pwBusy) setPwOpen(false); }}
         onConfirm={() => { void resetPassword(); }}
         title="Reset this user's password?"
         message={`${email} gets a link to choose a new password. If this server can't send mail, a temporary password is shown to you once and every session is signed out. The reset is audited, and the user can see it.`}
@@ -240,12 +247,13 @@ export function AdminAccountTools({ userId, email, isAdmin, isSelf, onChanged }:
 
       <ConfirmDialog
         isOpen={emailOpen}
-        onClose={() => setEmailOpen(false)}
+        onClose={() => { if (!emailBusy) setEmailOpen(false); }}
         onConfirm={() => { void changeEmail(); }}
         title="Change the account email?"
         message={`The account currently signs in as ${email}. It will sign in with the new address immediately, and every existing session is signed out. The change is audited.`}
         confirmLabel="Change email"
         isLoading={emailBusy}
+        confirmDisabled={typedEmail === '' || emailProblem !== null}
       >
         <Input
           label="New email address"
@@ -253,12 +261,13 @@ export function AdminAccountTools({ userId, email, isAdmin, isSelf, onChanged }:
           value={newEmail}
           onChange={(e) => setNewEmail(e.target.value)}
           placeholder="new@company.com"
+          error={emailProblem ?? undefined}
         />
       </ConfirmDialog>
 
       <ConfirmDialog
         isOpen={compOpen !== null}
-        onClose={() => setCompOpen(null)}
+        onClose={() => { if (!compBusy) setCompOpen(null); }}
         onConfirm={() => { void toggleComplimentary(); }}
         title={compOpen ? 'Make this account complimentary?' : 'Remove complimentary access?'}
         message={compOpen
@@ -270,7 +279,7 @@ export function AdminAccountTools({ userId, email, isAdmin, isSelf, onChanged }:
 
       <ConfirmDialog
         isOpen={deleteOpen}
-        onClose={() => setDeleteOpen(false)}
+        onClose={() => { if (!deleteBusy) setDeleteOpen(false); }}
         onConfirm={() => { void deleteUser(); }}
         title="Permanently delete this account?"
         message={`This erases ${email} and EVERYTHING it owns — apps, forms, all records, uploaded files and recycle-bin snapshots. There is no undo and no recovery. Type the account's email address exactly to confirm.`}

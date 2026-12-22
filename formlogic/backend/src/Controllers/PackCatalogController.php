@@ -98,6 +98,17 @@ class PackCatalogController
         }
     }
 
+    /** A published pack is one that installs: each format is held to what its own install checks. */
+    private static function checkInstallable(array $packData): void
+    {
+        if (PackCatalogService::formatVersionOf($packData) === 1) {
+            PackService::validateForInstall($packData);
+            return;
+        }
+        $issue = \FormLogic\Helpers\ApplicationPackageV2Validator::validatePackage($packData)[0] ?? null;
+        if ($issue !== null) throw new \RuntimeException("{$issue['path']}: {$issue['message']}");
+    }
+
     /**
      * POST /api/packs/catalog
      * Publish a new pack.
@@ -126,18 +137,8 @@ class PackCatalogController
         }
 
         $name = trim($body['name'] ?? '');
-        if (strlen($name) < 2 || strlen($name) > 255) {
+        if (mb_strlen($name) < 2 || mb_strlen($name) > 255) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Pack name must be 2-255 characters'], 400);
-        }
-
-        $description = $body['description'] ?? null;
-        if ($description !== null && strlen($description) > 5000) {
-            return $this->jsonResponse($response, ['error' => true, 'message' => 'Description must be under 5000 characters'], 400);
-        }
-
-        $tags = $body['tags'] ?? [];
-        if (!is_array($tags) || count($tags) > 20) {
-            return $this->jsonResponse($response, ['error' => true, 'message' => 'Tags must be an array with at most 20 items'], 400);
         }
 
         $visibility = $body['visibility'] ?? 'public';
@@ -148,9 +149,9 @@ class PackCatalogController
         $metadata = [
             'name' => $name,
             'slug' => $body['slug'] ?? null,
-            'description' => $description,
+            'description' => $body['description'] ?? null,
             'icon' => $body['icon'] ?? null,
-            'tags' => $tags,
+            'tags' => $body['tags'] ?? [],
             'category' => $body['category'] ?? null,
             // itemType is validated against the fixed enum in the service; trust_level is NOT accepted
             // from the client — it is derived server-side at publish time.
@@ -161,6 +162,7 @@ class PackCatalogController
         ];
 
         try {
+            self::checkInstallable($packData);
             $result = $this->catalogService->publishPack($packData, $userId, $metadata);
 
             if ($this->auditService) {
@@ -217,12 +219,18 @@ class PackCatalogController
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Pack data and version are required'], 400);
         }
 
+        $changelog = $body['changelog'] ?? null;
+        if ($changelog !== null && !is_string($changelog)) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'Pack changelog must be text'], 400);
+        }
+
         try {
+            self::checkInstallable($packData);
             $result = $this->catalogService->publishVersion(
                 $catalog['id'],
                 $version,
                 $packData,
-                $body['changelog'] ?? null,
+                $changelog,
                 $userId
             );
 
@@ -388,15 +396,15 @@ class PackCatalogController
             ]);
         }
         $catalog = $this->catalogService->getCatalogBySlug($slug);
-        if (!$catalog) {
-            return $this->jsonResponse($response, ['error' => true, 'message' => 'Pack not found'], 404);
-        }
 
         // Don't disclose a private pack's data to anyone but its publisher
-        // (this route is auth-optional, so viewer may be null). Public/unlisted
-        // packs remain downloadable by slug.
+        // (this route is auth-optional, so viewer may be null) and the members
+        // licensed for it. Public/unlisted packs remain downloadable by slug.
         $viewerId = $request->getAttribute('userId');
-        if (($catalog['visibility'] ?? 'public') === 'private' && ($catalog['publisher_id'] ?? null) !== $viewerId) {
+        if (!$catalog || (($catalog['visibility'] ?? 'public') === 'private' && ($catalog['publisher_id'] ?? null) !== $viewerId)) {
+            $catalog = $viewerId ? $this->catalogService->getLicensedCatalog($slug, $viewerId) : null;
+        }
+        if (!$catalog) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Pack not found'], 404);
         }
 
@@ -419,7 +427,7 @@ class PackCatalogController
                 return $this->jsonResponse($response, ['error' => true, 'message' => 'No version available'], 404);
             }
 
-            $this->catalogService->incrementDownloadCount($catalog['id']);
+            $this->catalogService->countDownload($catalog['id'], $viewerId, IpResolver::rateLimitSubject($this->ipResolver->getClientIp($request)));
 
             return $this->jsonResponse($response, [
                 'pack' => $version['pack_data'],

@@ -4608,7 +4608,7 @@ JS;
             if (($refused = self::refusedByHtaccess($project, $request)) !== null) return $refused;
             $sharedDataDir = $dbAppId !== $appId ? $dbRoot . '/private/data' : null;
             $containerIdentity = self::normalizeContainerIdentity($identity);
-            return $this->invokeContainer($root, $request, $containerIdentity, $subscriptions, $sharedDataDir);
+            return $this->invokeContainer($root, self::withCallerHeaders($request, $containerIdentity), $containerIdentity, $subscriptions, $sharedDataDir);
         } finally {
             self::releaseLocks($locks);
         }
@@ -4658,6 +4658,39 @@ JS;
             $flat['authenticated'] = true;
         }
         return $flat;
+    }
+
+    /**
+     * Who is calling, under the names SoftN's own apps read it by (`x-softn-user-id`, `-role-id`
+     * and `-app-id`), beside the `x-formlogic-*` ones the runner writes. The business apps take a
+     * request without them for a visitor trying the app out alone in a browser, whose workspace it
+     * is, so every member, and anyone the app's API lets in, was given the owner's rights. They are
+     * always said here, and never by the caller: a caller nobody signed in is a visitor.
+     *
+     * @param array<string, mixed> $request
+     * @param array<string, mixed> $identity from normalizeContainerIdentity()
+     * @return array<string, mixed>
+     */
+    private static function withCallerHeaders(array $request, array $identity): array
+    {
+        $said = static fn(string $key): string => is_scalar($identity[$key] ?? null) ? (string) $identity[$key] : '';
+        $user = $said('userId');
+        $caller = [
+            'x-softn-user-id' => $user !== '' ? $user : 'visitor',
+            // (a member whose role is not known is a member: an empty role reads as the owner's)
+            'x-softn-role-id' => $user === '' ? 'visitor' : ($said('roleId') !== '' ? $said('roleId') : 'member'),
+            'x-softn-app-id' => $said('appId'),
+        ];
+        // The two shapes a caller hands headers over in: pairs, or a map.
+        $sent = is_object($request['headers'] ?? null) ? get_object_vars($request['headers']) : (array) ($request['headers'] ?? []);
+        $pairs = [];
+        foreach ($sent as $name => $value) {
+            [$name, $value] = is_array($value) ? [$value[0] ?? '', $value[1] ?? ''] : [$name, $value];
+            if (!is_scalar($name) || preg_match('/^x[-_]softn[-_](user|role|app)([-_]|$)/i', trim((string) $name)) === 1) continue;
+            $pairs[] = [(string) $name, $value];
+        }
+        foreach ($caller as $name => $value) if ($value !== '') $pairs[] = [$name, $value];
+        return ['headers' => $pairs] + $request;
     }
 
     private function invoke(string $root, array $request, array $identity = [], array $subscriptions = [], bool $bodyAsWritten = false, bool $nodeOnly = false, ?string $sharedDataDir = null): array
@@ -5206,7 +5239,8 @@ JS;
             $project = $this->runtimeCache($root)['project'];
             if (!self::hasContainerBackend($project)) throw new RuntimeException('This app has no container backend', 404);
             if (($refused = self::refusedByHtaccess($project, $request)) !== null) return $refused;
-            return $this->invokeContainer($root, $request, self::normalizeContainerIdentity($identity), [], $sandboxDataDir);
+            $containerIdentity = self::normalizeContainerIdentity($identity);
+            return $this->invokeContainer($root, self::withCallerHeaders($request, $containerIdentity), $containerIdentity, [], $sandboxDataDir);
         } finally {
             flock($lock, LOCK_UN);
             fclose($lock);

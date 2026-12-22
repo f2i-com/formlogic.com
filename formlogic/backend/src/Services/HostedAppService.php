@@ -380,6 +380,11 @@ class HostedAppService
         }
         if ($jobs) {
             $checked = $this->runner->evaluateBatch($jobs, [], 1500);
+            // No answer for any of them: the check itself did not finish (a server too busy to start
+            // it in time, or code that never ends), which says nothing about whether they are valid.
+            if ($checked === []) {
+                throw new RuntimeException('The app\'s actions could not be checked in time, so nothing was published. Try again in a moment. If it keeps happening, look for code outside onRequest(ctx) that never ends.', 422);
+            }
             foreach ($jobs as $job) {
                 if (($checked[$job['id']]['ok'] ?? false) !== true || ($checked[$job['id']]['value'] ?? null) !== true) {
                     throw new InvalidArgumentException('Action ' . $job['id'] . ' must contain valid .logic code defining onRequest(ctx)');

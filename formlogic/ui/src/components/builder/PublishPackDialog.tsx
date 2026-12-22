@@ -259,7 +259,7 @@ export function PublishPackDialog({ isOpen, onClose, onPublished, initialPack, v
                 {i + 1}
               </div>
               <span className={`text-xs font-medium hidden sm:inline ${
-                i <= stepIndex ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-slate-500'
+                i <= stepIndex ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-slate-400'
               }`}>
                 {stepLabels[s]}
               </span>

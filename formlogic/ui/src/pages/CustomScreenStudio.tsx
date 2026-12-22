@@ -151,6 +151,9 @@ export default function CustomScreenStudio() {
   return <CustomScreenStudioInner key={formId ?? ''} formId={formId} />;
 }
 
+/** What a record page can give a widget, and what one that names no height gets. */
+const widgetHeight = (value: unknown) => Math.max(160, Math.min(1200, Number(value) || 420));
+
 function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -169,6 +172,9 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
   const [files, setFiles] = useState<ScreenFile[]>([]);
   const [recFiles, setRecFiles] = useState<ScreenFile[]>([]);
   const [recMeta, setRecMeta] = useState<{ title: string; height: number }>({ title: '', height: 420 });
+  // The height as it is being typed: "500" passes through "5" and "50", which are not heights yet.
+  const [heightText, setHeightText] = useState<string | null>(null);
+  const recHeight = heightText === null ? recMeta.height : widgetHeight(heightText);
   const [preview, setPreview] = useState<CustomScreen>({ enabled: true });
   const [recPreview, setRecPreview] = useState<CustomScreen>({ enabled: true });
   /** A real record of this form for the record-widget preview (falls back to a stub). */
@@ -278,7 +284,7 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
           setRecFiles(rf);
           setRecPreview({ enabled: true, _trust: cs?._trust, files: rs.files, entry: rs.entry, html: rs.html, css: rs.css, js: rs.js });
         }
-        setRecMeta({ title: rs.title || '', height: Math.max(160, Math.min(1200, Number(rs.height) || 420)) });
+        setRecMeta({ title: rs.title || '', height: widgetHeight(rs.height) });
       }
     });
     return () => { cancelled = true; };
@@ -410,7 +416,7 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
         ...storedRec,
         kind: 'code',
         title: recMeta.title.trim() || undefined,
-        height: recMeta.height,
+        height: recHeight,
         files: recFiles,
         js: r.js,
         html: r.html,
@@ -487,7 +493,7 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
             <h1 className="font-semibold text-gray-900 dark:text-white truncate"><span className="hidden sm:inline">Custom </span>Screen</h1>
             <span className="hidden sm:inline text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-primary-100 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300">Beta</span>
           </div>
-          <p className="text-[11px] leading-tight text-gray-400 dark:text-slate-500 truncate hidden sm:block">
+          <p className="text-[11px] leading-tight text-gray-500 dark:text-slate-400 truncate hidden sm:block">
             {title ? `A coded frontend for “${title}”` : 'A coded frontend for this form'} — HTML, CSS &amp; TypeScript/TSX over the FormLogic SDK
           </p>
         </div>
@@ -529,7 +535,7 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
               <>
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-medium text-gray-500 dark:text-slate-400">{mode === 'record' ? 'Describe the record widget' : 'Describe the screen'}</label>
-                  <button type="button" onClick={() => setShowAi(false)} className="text-xs text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300 cursor-pointer">Hide</button>
+                  <button type="button" onClick={() => setShowAi(false)} className="text-xs text-gray-500 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-300 cursor-pointer">Hide</button>
                 </div>
                 <textarea
                   value={prompt}
@@ -540,7 +546,7 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
                   className="w-full h-20 px-3 py-2 text-sm bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 resize-none text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-slate-500"
                 />
                 <div className="flex items-center justify-between">
-                  <p className="text-xs text-gray-400 dark:text-slate-500">
+                  <p className="text-xs text-gray-500 dark:text-slate-400">
                     {mode === 'record'
                       ? <>Uses the record SDK (record/related/updateRecord) over <span className="font-medium">{title || 'this form'}</span>.</>
                       : <>Uses the FormLogic SDK (submit/records) over <span className="font-medium">{title || 'this form'}</span>.</>}
@@ -607,7 +613,7 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
                         </button>
                       );
                     })}
-                    {fields.length === 0 && <span className="text-[11px] text-gray-400 dark:text-slate-500">No fields to expose yet.</span>}
+                    {fields.length === 0 && <span className="text-[11px] text-gray-500 dark:text-slate-400">No fields to expose yet.</span>}
                   </div>
                 </div>
               )}
@@ -631,12 +637,13 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
                   type="number"
                   min={160}
                   max={1200}
-                  value={recMeta.height}
-                  onChange={(e) => { setRecMeta({ ...recMeta, height: Math.max(160, Math.min(1200, Number(e.target.value) || 420)) }); setDirty(true); }}
+                  value={heightText ?? recMeta.height}
+                  onChange={(e) => { setHeightText(e.target.value); setDirty(true); }}
+                  onBlur={() => { setRecMeta({ ...recMeta, height: recHeight }); setHeightText(null); }}
                   className="w-24 px-2.5 py-1.5 text-sm bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 dark:text-white"
                 />
               </label>
-              <p className="text-[11px] text-gray-400 dark:text-slate-500 basis-full">
+              <p className="text-[11px] text-gray-500 dark:text-slate-400 basis-full">
                 Renders on every record&apos;s detail page. SDK extras: <code className="text-[10px]">record()</code>, <code className="text-[10px]">related()</code>, <code className="text-[10px]">updateRecord(null, …)</code>.
               </p>
             </div>
@@ -758,7 +765,7 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
             <div className="px-4 h-9 shrink-0 flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-slate-400 border-b border-gray-200 dark:border-slate-800">
               Live preview
               {mode === 'record' && (
-                <span className="text-[10px] text-gray-400 dark:text-slate-500">
+                <span className="text-[10px] text-gray-500 dark:text-slate-400">
                   {sampleRecord ? 'using this form’s latest record' : 'no records yet — record() serves a stub'}
                 </span>
               )}
@@ -777,7 +784,7 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
                       <div className="px-5 py-3 border-b border-gray-100 dark:border-slate-700/40">
                         <h3 className="text-sm font-semibold text-gray-900 dark:text-white tracking-tight">{recMeta.title || 'Details'}</h3>
                       </div>
-                      <div style={{ height: recMeta.height }}>
+                      <div style={{ height: recHeight }}>
                         {/* Keyed on the sample record: it loads async, and the widget calls
                             record() once on mount — a later-arriving sample must remount. */}
                         <CustomScreenRuntime
@@ -797,7 +804,7 @@ function CustomScreenStudioInner({ formId }: { formId: string | undefined }) {
                 )
               ) : (
                 <div className="h-full flex items-center justify-center text-center px-6">
-                  <p className="text-sm text-gray-400 dark:text-slate-500">
+                  <p className="text-sm text-gray-500 dark:text-slate-400">
                     {activeFiles.length === 0 ? 'Choose a starting point in the editor to preview your screen.' : 'Your preview will appear as the source files compile.'}
                   </p>
                 </div>

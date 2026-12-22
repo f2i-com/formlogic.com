@@ -400,7 +400,7 @@ function RuleCard({
           {chip}
         </span>
       )}
-      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 dark:bg-white/[0.06] text-[9px] font-bold text-gray-400">
+      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 dark:bg-white/[0.06] text-[9px] font-bold text-gray-500 dark:text-slate-400">
         {index}
       </span>
     </div>

@@ -33,7 +33,7 @@ vi.mock('../lib/crypto/formCrypto', () => ({
 }));
 
 import { api } from '../lib/api';
-import { clearAllDebounceTimers, flushFormSaves, useFormStore } from './formStore';
+import { clearAllDebounceTimers, flushFormSaves, markFormSaved, useFormStore } from './formStore';
 
 const mockedUpdateForm = vi.mocked(api.updateForm);
 
@@ -219,5 +219,89 @@ describe('FL-SAVE-001 truthful save state', () => {
     expect(ok).toBe(false);
     expect(useFormStore.getState().saveErrors[FORM_ID]).toContain('fields');
     expect(mockedUpdateForm).not.toHaveBeenCalled();
+  });
+});
+
+describe('what a save of the title, status, settings… sends', () => {
+  const sent = () => mockedUpdateForm.mock.calls.map(([, data]) => data);
+  const saved = { data: { form: seedForm() } } as never;
+
+  it('is only what was changed here, so an old copy does not undo what another tab did', async () => {
+    // This tab's copy is a draft with no script; the form has since been published with one.
+    mockedUpdateForm.mockResolvedValue(saved);
+    await useFormStore.getState().updateForm(FORM_ID, { title: 'Renamed' });
+    await flushFormSaves(FORM_ID);
+    expect(sent()).toEqual([{ title: 'Renamed' }]);
+  });
+
+  it('gathers the changes of one save, and starts empty for the next', async () => {
+    mockedUpdateForm.mockResolvedValue(saved);
+    await useFormStore.getState().updateForm(FORM_ID, { title: 'One' });
+    await useFormStore.getState().updateForm(FORM_ID, { status: 'published', title: 'Two' });
+    await flushFormSaves(FORM_ID);
+    await useFormStore.getState().updateForm(FORM_ID, { logicScript: 'x = 1' });
+    await flushFormSaves(FORM_ID);
+    expect(sent()).toEqual([{ title: 'Two', status: 'published' }, { logicScript: 'x = 1' }]);
+  });
+
+  it('includes a change that was refused, in the retry and in the next save', async () => {
+    mockedUpdateForm.mockResolvedValueOnce({ error: 'boom' } as never).mockResolvedValueOnce({ error: 'boom' } as never);
+    await useFormStore.getState().updateForm(FORM_ID, { title: 'Kept' });
+    await flushFormSaves(FORM_ID);
+
+    mockedUpdateForm.mockReset().mockResolvedValue(saved);
+    await useFormStore.getState().updateForm(FORM_ID, { status: 'published' });
+    expect(await flushFormSaves(FORM_ID)).toEqual({ ok: true });
+    expect(sent()).toEqual([{ title: 'Kept', status: 'published' }]);
+  });
+
+  it('does not take a later save that landed for the earlier one that failed', async () => {
+    let refuse!: () => void;
+    mockedUpdateForm.mockImplementationOnce(() => new Promise((resolve) => { refuse = () => resolve({ error: 'boom' } as never); }));
+    await useFormStore.getState().updateForm(FORM_ID, { title: 'Slow' });
+    const first = flushFormSaves(FORM_ID);
+    await vi.waitFor(() => expect(refuse).toBeDefined());
+    mockedUpdateForm.mockResolvedValue(saved);
+    await useFormStore.getState().updateForm(FORM_ID, { status: 'published' });
+    const second = flushFormSaves(FORM_ID);
+    refuse();
+    await Promise.all([first, second]);
+    expect(Object.assign({}, ...sent().slice(1))).toEqual({ title: 'Slow', status: 'published' });
+    expect(useFormStore.getState().saveErrors[FORM_ID]).toBeUndefined();
+  });
+
+  it('says null for an icon that was taken off, which leaving it out never told the server', async () => {
+    mockedUpdateForm.mockResolvedValue(saved);
+    await useFormStore.getState().updateForm(FORM_ID, { icon: undefined });
+    await flushFormSaves(FORM_ID);
+    expect(sent()).toEqual([{ icon: null }]);
+  });
+
+  it('keeps a refused name when the form is then opened', async () => {
+    mockedUpdateForm.mockResolvedValue({ error: 'boom' } as never);
+    await useFormStore.getState().updateForm(FORM_ID, { title: 'Refused' });
+    await flushFormSaves(FORM_ID);
+    vi.mocked(api).getForm = vi.fn(async () => ({ data: { form: { ...seedForm(), description: 'theirs' } } })) as never;
+
+    await useFormStore.getState().loadFullForm(FORM_ID, { force: true });
+
+    expect(useFormStore.getState().forms[0]).toMatchObject({ title: 'Refused', description: 'theirs' });
+    mockedUpdateForm.mockReset().mockResolvedValue(saved);
+    await flushFormSaves(FORM_ID);
+    expect(sent()).toEqual([{ title: 'Refused' }]);
+  });
+
+  it('is nothing after one write that held it all, unless something was changed since', async () => {
+    mockedUpdateForm.mockResolvedValue({ error: 'boom' } as never);
+    await useFormStore.getState().updateForm(FORM_ID, { title: 'In the publish' });
+    await flushFormSaves(FORM_ID);
+    markFormSaved(FORM_ID);
+    expect(useFormStore.getState().saveErrors[FORM_ID]).toBeUndefined();
+
+    mockedUpdateForm.mockReset().mockResolvedValue(saved);
+    await useFormStore.getState().updateForm(FORM_ID, { status: 'draft' });
+    markFormSaved(FORM_ID);
+    await flushFormSaves(FORM_ID);
+    expect(sent()).toEqual([{ status: 'draft' }]);
   });
 });

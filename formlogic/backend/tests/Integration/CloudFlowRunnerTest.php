@@ -1084,4 +1084,63 @@ class CloudFlowRunnerTest extends TestCase
         $row = self::$pdo->query("SELECT ir_digest FROM flow_definition_versions WHERE flow_definition_id = '{$flow['id']}'")->fetch(PDO::FETCH_ASSOC);
         $this->assertNull($row['ir_digest'], 'an uncompilable graph pins no IR');
     }
+
+    // ── the API's run route ──
+
+    public function testARunAskedForAgainWithItsKeyIsAnsweredAndNotRunAgain(): void
+    {
+        $userId = $this->makeUser();
+        $formId = $this->makeForm($userId);
+        $flow = $this->flowRow($userId, [
+            ['id' => 'in', 'type' => 'input'],
+            ['id' => 'sub', 'type' => 'formlogic_submit_response', 'data' => ['form' => $formId, 'answers' => ['service' => '$inputs.service']]],
+            ['id' => 'out', 'type' => 'output', 'data' => ['value' => '$nodes.sub']],
+        ], [['id' => 'e1', 'source' => 'in', 'target' => 'sub'], ['id' => 'e2', 'source' => 'sub', 'target' => 'out']]);
+        $broken = $this->flowRow($userId, [['id' => 'in', 'type' => 'input'], ['id' => 'upd', 'type' => 'formlogic_update_response', 'data' => ['form' => $formId, 'responseId' => 'nobody', 'answers' => ['service' => 'x']]]],
+            [['id' => 'e1', 'source' => 'in', 'target' => 'upd']]);
+        $routes = new \FormLogic\Controllers\ExternalAppApiController(
+            $this->createStub(\FormLogic\Services\AppService::class),
+            $this->createStub(\FormLogic\Services\NativeAppService::class),
+            self::$flows,
+            $this->runner(),
+            $this->plan(),
+            $this->createStub(\FormLogic\Services\NativeRecordEventRouter::class),
+            mysql: self::$mysql,
+        );
+        $run = function (array $body, ?string $flowId = null) use ($routes, $userId, $flow): array {
+            $request = (new ServerRequestFactory())->createServerRequest('POST', self::BASE . '/x')->withAttribute('userId', $userId)->withParsedBody($body);
+            $answer = $routes->runFlow($request, (new ResponseFactory())->createResponse(), ['flowId' => $flowId ?? $flow['id']]);
+            return ['code' => $answer->getStatusCode()] + self::decode($answer);
+        };
+        $body = ['inputs' => ['service' => 'Roof'], 'idempotencyKey' => 'order-1'];
+
+        $first = $run($body);
+        $this->assertSame([200, 'done'], [$first['code'], $first['status'] ?? null], (string) json_encode($first));
+        $again = $run($body);
+        $this->assertTrue($again['idempotent']);
+        unset($again['idempotent']);
+        // MySQL keeps an object's keys in an order of its own.
+        $this->assertEquals($first, $again);
+        $this->assertSame(1, self::$responses->getResponseCount($formId));
+        $this->assertSame(1, $this->meterCount($userId, 'cloud_flow_runs'));
+
+        $other = $run(['inputs' => ['service' => 'Wall']] + $body);
+        $this->assertSame([409, true], [$other['code'], $other['conflict'] ?? null]);
+        // Keys that begin alike are not one key.
+        foreach (['a', 'b'] as $end) {
+            $this->assertSame(200, $run(['idempotencyKey' => str_repeat('k', 200) . $end] + $body)['code']);
+        }
+        $this->assertSame(3, self::$responses->getResponseCount($formId));
+
+        // A run that failed did what it did: asked for again, it failed.
+        $failed = $run($body, $broken['id']);
+        $this->assertSame('error', $failed['status'] ?? null, (string) json_encode($failed));
+        $this->assertSame($failed['runId'], $run($body, $broken['id'])['runId']);
+
+        // With nothing run, the key is free.
+        $this->plan()->setAllowance('personal', 'cloud_flow_runs', 0, true);
+        $this->assertSame(402, $run(['idempotencyKey' => 'order-2'] + $body)['code']);
+        $this->plan()->setAllowance('personal', 'cloud_flow_runs', 100, true);
+        $this->assertSame(200, $run(['idempotencyKey' => 'order-2'] + $body)['code']);
+    }
 }

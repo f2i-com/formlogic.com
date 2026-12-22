@@ -7,6 +7,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
+import { Input } from '../../components/ui/Input';
 import { Panel } from '../../components/ui/Panel';
 import { Switch } from '../../components/ui/Switch';
 import { api, type SiteAiDesktopState } from '../../lib/api';
@@ -38,7 +40,9 @@ export function AdminAppAiCard() {
   const [words, setWords] = useState('');
   const [desktop, setDesktop] = useState<SiteAiDesktopState | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [saving, setSaving] = useState<'limits' | 'pause' | null>(null);
+  const [saving, setSaving] = useState<'limits' | 'pause' | 'block' | null>(null);
+  const [stopping, setStopping] = useState<{ appId: string; name: string } | null>(null);
+  const [reason, setReason] = useState('');
   const [attempt, setAttempt] = useState(0);
 
   // The settings and the computers, read together. The first read also starts the limits' form from
@@ -87,10 +91,12 @@ export function AdminAppAiCard() {
     if (result.error || !result.data) { toast.error('Not changed', result.error ?? ''); return; }
     setView(result.data);
   };
-  const block = async (appId: string, blocked: boolean) => {
-    const reason = blocked ? window.prompt('Why is this app\'s AI stopped? Its owner sees this.') ?? undefined : undefined;
-    const result = await api.adminBlockAppAi(appId, blocked, reason || undefined);
+  const block = async (appId: string, blocked: boolean, why = '') => {
+    setSaving('block');
+    const result = await api.adminBlockAppAi(appId, blocked, why.trim() || undefined);
+    setSaving(null);
     if (result.error || !result.data) { toast.error('Not changed', result.error ?? ''); return; }
+    setStopping(null);
     setView(result.data);
   };
   // The checklist says a picture model is missing (its fourth line) and that no worker runs (above
@@ -196,7 +202,7 @@ export function AdminAppAiCard() {
                       </th>
                       <td className={cn(LIST_CELL, 'text-gray-700 dark:text-slate-300')}><span className={LIST_LABEL}>AI</span>{app.blocked ? 'Stopped' : app.mode === 'site' ? 'This site\'s' : app.mode === 'own' ? 'The owner\'s OAIY' : 'Off'}{app.pausedUntil && !app.blocked ? ' (resting)' : ''}</td>
                       <td className={cn(LIST_CELL, 'tabular-nums text-gray-700 dark:text-slate-300 @xl/list:text-right')}><span className={LIST_LABEL}>Today</span>{app.jobsToday}{app.failedToday > 0 ? `, ${app.failedToday} failed` : ''}</td>
-                      <td className={cn(LIST_CELL, 'col-span-2 @xl/list:py-0.5 @xl/list:pr-2 @xl/list:text-right')}><Button size="sm" variant="ghost" onClick={() => void block(app.appId, !app.blocked)}>{app.blocked ? 'Allow again' : 'Stop its AI'}</Button></td>
+                      <td className={cn(LIST_CELL, 'col-span-2 @xl/list:py-0.5 @xl/list:pr-2 @xl/list:text-right')}><Button size="sm" variant="ghost" disabled={saving !== null} onClick={() => { if (app.blocked) void block(app.appId, false); else { setReason(''); setStopping({ appId: app.appId, name: app.name }); } }}>{app.blocked ? 'Allow again' : 'Stop its AI'}</Button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -205,6 +211,18 @@ export function AdminAppAiCard() {
           )}
         </div>
       </div>
+      <ConfirmDialog
+        isOpen={stopping !== null}
+        onClose={() => { if (saving === null) setStopping(null); }}
+        onConfirm={() => { if (stopping) void block(stopping.appId, true, reason); }}
+        title={`Stop AI for ${stopping?.name ?? 'this app'}?`}
+        message="Its requests are refused until you allow it again. The app's owner sees the reason you give."
+        confirmLabel="Stop its AI"
+        variant="danger"
+        isLoading={saving === 'block'}
+      >
+        <Input label="Reason (optional)" value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} />
+      </ConfirmDialog>
     </Panel>
   );
 }

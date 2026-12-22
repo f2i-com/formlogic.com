@@ -214,7 +214,7 @@ class PackController
                     // target surfaces here rather than being silently dropped (applied inside the service).
                     'warnings' => $result['warnings'] ?? [],
                 ], 201);
-            } catch (\RuntimeException $e) {
+            } catch (\RuntimeException|\InvalidArgumentException $e) {
                 return $this->importRefusal($response, $e);
             } catch (\Exception $e) {
                 return $this->jsonResponse($response, ['error' => true, 'message' => 'Failed to import application package'], 500);
@@ -365,7 +365,7 @@ class PackController
                 'withheldGrants' => $withheld,
                 'warnings' => $warnings,
             ], 201);
-        } catch (\RuntimeException $e) {
+        } catch (\RuntimeException|\InvalidArgumentException $e) {
             return $this->importRefusal($response, $e);
         } catch (\Exception $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Failed to import application package'], 500);
@@ -575,7 +575,7 @@ class PackController
                 $this->auditService->log(
                     'pack.import',
                     'pack',
-                    $packData['packMeta']['name'] ?? 'unknown',
+                    $result['installationId'],
                     $userId,
                     $this->ipResolver->getClientIp($request),
                     [
@@ -601,7 +601,7 @@ class PackController
                 'withheldGrants' => $result['withheldGrants'] ?? [],
             ], 201);
 
-        } catch (\RuntimeException $e) {
+        } catch (\RuntimeException|\InvalidArgumentException $e) {
             return $this->importRefusal($response, $e);
         } catch (\Exception $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Failed to import pack'], 500);
@@ -716,7 +716,7 @@ class PackController
                 $this->auditService->log('sample.install', 'pack', $id, $userId, $this->ipResolver->getClientIp($request), ['appsCreated' => count($result['apps'])]);
             }
             return $this->jsonResponse($response, ['success' => true, 'apps' => $result['apps'], 'forms' => $result['forms']], 201);
-        } catch (\RuntimeException $e) {
+        } catch (\RuntimeException|\InvalidArgumentException $e) {
             return $this->importRefusal($response, $e);
         } catch (\Exception $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Failed to install the sample'], 500);
@@ -780,7 +780,7 @@ class PackController
                 $this->auditService->log(
                     'pack.adopt',
                     'pack',
-                    $packData['packMeta']['name'] ?? 'unknown',
+                    $result['installationId'],
                     $userId,
                     $this->ipResolver->getClientIp($request),
                     [
@@ -799,7 +799,7 @@ class PackController
                 'appsMatched' => $result['appsMatched'],
             ]);
 
-        } catch (\RuntimeException $e) {
+        } catch (\RuntimeException|\InvalidArgumentException $e) {
             return $this->importRefusal($response, $e);
         } catch (\Exception $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Failed to adopt pack'], 500);
@@ -807,7 +807,7 @@ class PackController
     }
 
     /** An import refused with its message. 409 says that this pack is installing right now. */
-    private function importRefusal(Response $response, \RuntimeException $e): Response
+    private function importRefusal(Response $response, \RuntimeException|\InvalidArgumentException $e): Response
     {
         return $this->jsonResponse($response, ['error' => true, 'message' => $e->getMessage()], $e->getCode() === 409 ? 409 : 400);
     }
@@ -1036,18 +1036,21 @@ class PackController
 
             return $this->jsonResponse($response, [
                 'success' => true,
-                'message' => sprintf(
-                    'Uninstalled: %d form(s) and %d app(s) removed',
-                    $result['formsDeleted'],
-                    $result['appsDeleted']
-                ),
+                'message' => $result['adopted']
+                    ? 'This pack is no longer listed as installed. Its forms and apps were yours before it was, and were kept.'
+                    : sprintf('Uninstalled: %d form(s) and %d app(s) removed', $result['formsDeleted'], $result['appsDeleted'])
+                        . ($result['formsKept'] > 0 ? sprintf('. %d form(s) kept: another app uses them', $result['formsKept']) : ''),
                 'formsDeleted' => $result['formsDeleted'],
+                'formsKept' => $result['formsKept'],
                 'appsDeleted' => $result['appsDeleted'],
             ]);
 
         } catch (\FormLogic\Services\TrashSnapshotException $e) {
             return $this->jsonResponse($response, ['error' => true, 'code' => $e->canGoOn() ? \FormLogic\Services\TrashSnapshotException::ERROR_CODE : 'data_key_invalid', 'message' => $e->getMessage()], 503);
         } catch (\RuntimeException $e) {
+            if ($e->getCode() === 409) {
+                return $this->jsonResponse($response, ['error' => true, 'code' => 'uninstall_blocked', 'message' => $e->getMessage()], 409);
+            }
             return $this->jsonResponse($response, ['error' => true, 'message' => $e->getMessage()], 404);
         } catch (\Exception $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Failed to uninstall pack'], 500);

@@ -94,8 +94,22 @@ class AdminService
 
     // ── User directory ───────────────────────────────────────────────────────
 
+    /** What the directory can be narrowed to. */
+    private const USER_FILTERS = [
+        'admins' => 'u.is_admin = 1',
+        'online' => 'u.last_seen_at >= DATE_SUB(NOW(), INTERVAL ' . self::ONLINE_WINDOW_SECONDS . ' SECOND)',
+        'new' => 'u.created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)',
+        'cloud' => 'u.cloud_until > NOW()',
+    ];
+    private const USER_SORTS = [
+        'newest' => 'u.created_at DESC',
+        'seen' => 'u.last_seen_at IS NULL, u.last_seen_at DESC',
+        'records' => 'responses_count DESC',
+        'email' => 'u.email ASC',
+    ];
+
     /** @return array{users: array[], total: int, page: int, pages: int} */
-    public function listUsers(string $search = '', int $page = 1, int $limit = 25): array
+    public function listUsers(string $search = '', int $page = 1, int $limit = 25, string $filter = '', string $sort = ''): array
     {
         $limit = max(1, min(100, $limit));
         $page = max(1, $page);
@@ -103,15 +117,21 @@ class AdminService
         $where = 'WHERE u.id <> :plugins';
         $params = ['plugins' => PluginService::SYSTEM_USER_ID];
         if ($search !== '') {
-            $where .= ' AND (u.email LIKE :q OR u.name LIKE :q2)';
+            $where .= ' AND (u.email LIKE :q OR u.name LIKE :q2 OR u.id = :q3)';
             $like = '%' . addcslashes($search, '%_\\') . '%';
             $params['q'] = $like;
             $params['q2'] = $like;
+            $params['q3'] = $search;
         }
+        if (isset(self::USER_FILTERS[$filter])) {
+            $where .= ' AND ' . self::USER_FILTERS[$filter];
+        }
+        $order = self::USER_SORTS[$sort] ?? self::USER_SORTS['newest'];
 
         $countStmt = $this->mysql->prepare("SELECT COUNT(*) FROM users u {$where}");
         $countStmt->execute($params);
         $total = (int) $countStmt->fetchColumn();
+        $page = min($page, max(1, (int) ceil($total / $limit)));
 
         $stmt = $this->mysql->prepare("
             SELECT u.id, u.email, u.name, u.plan, u.cloud_until, u.is_admin, u.created_at, u.last_seen_at,
@@ -121,7 +141,7 @@ class AdminService
                    (SELECT COUNT(*) FROM flow_definitions fd WHERE fd.owner_user_id = u.id) AS flows_count,
                    (SELECT COALESCE(SUM(f2.response_count), 0) FROM forms f2 WHERE f2.user_id = u.id) AS responses_count
             FROM users u {$where}
-            ORDER BY u.created_at DESC, u.id DESC
+            ORDER BY {$order}, u.id DESC
             LIMIT " . (int) $limit . ' OFFSET ' . (int) (($page - 1) * $limit)
         );
         $stmt->execute($params);
@@ -240,14 +260,17 @@ class AdminService
     /** @throws \InvalidArgumentException on guard violations */
     public function setAdminFlag(string $targetUserId, bool $isAdmin, string $actingUserId): void
     {
-        $stmt = $this->mysql->prepare('SELECT email FROM users WHERE id = :id');
+        $stmt = $this->mysql->prepare('SELECT id, email FROM users WHERE id = :id');
         $stmt->execute(['id' => $targetUserId]);
-        $email = $stmt->fetchColumn();
-        if ($email === false) {
+        $target = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($target === false) {
             throw new \InvalidArgumentException('User not found');
         }
+        // The id as stored, not as typed: MySQL finds the account by its id in any case, and the
+        // guard against removing your own access must recognise you by any of them.
+        $targetUserId = (string) $target['id'];
         $demoEmail = strtolower((string) ($_ENV['DEMO_EMAIL'] ?? 'demo@formlogic.local'));
-        if ($isAdmin && strtolower((string) $email) === $demoEmail) {
+        if ($isAdmin && strtolower((string) $target['email']) === $demoEmail) {
             throw new \InvalidArgumentException('The shared demo account cannot be an administrator');
         }
         if (!$isAdmin && $targetUserId === $actingUserId) {
@@ -303,6 +326,7 @@ class AdminService
             if (!$row) {
                 throw new \InvalidArgumentException('User not found');
             }
+            $targetUserId = (string) $row['id'];
             if ($verified && $this->isDemoRow($row)) {
                 throw new \InvalidArgumentException('The shared demo account cannot be verified for code trust');
             }
@@ -415,7 +439,15 @@ class AdminService
             throw new \InvalidArgumentException('Another account already uses that email address');
         }
         $upd = $this->mysql->prepare('UPDATE users SET email = :e WHERE id = :id');
-        $upd->execute(['e' => $email, 'id' => $userId]);
+        try {
+            $upd->execute(['e' => $email, 'id' => $userId]);
+        } catch (\PDOException $e) {
+            // Two accounts given the same address at once: the second meets the unique key, not the check.
+            if ($e->getCode() === '23000') {
+                throw new \InvalidArgumentException('Another account already uses that email address');
+            }
+            throw $e;
+        }
         // A link already sent, perhaps to the old address, must not outlive the change.
         $this->mysql->prepare('DELETE FROM password_resets WHERE user_id = :id')->execute(['id' => $userId]);
     }
@@ -525,6 +557,15 @@ class AdminService
 
     /** Live notices for a signed-in user's dashboard poll (client dedupes by id). */
     public function activeNotices(): array
+    {
+        return array_map(static function (array $notice): array {
+            unset($notice['createdBy']);
+            return $notice;
+        }, $this->liveNotices());
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function liveNotices(): array
     {
         try {
             $stmt = $this->mysql->query("

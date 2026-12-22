@@ -162,7 +162,9 @@
   .lv2 *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* None at all: the shortest one still holds back `visibility`, and a control that has just been
+       shown (a menu's button when the menu closes) could not take the focus. */
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
   .lv2-reveal {

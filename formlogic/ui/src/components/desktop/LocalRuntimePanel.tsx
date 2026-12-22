@@ -347,7 +347,7 @@ export function LocalRuntimePanel() {
               Pairing didn’t complete — approve the confirmation in {activeLabel}, then retry.
             </p>
           )}
-          <p className="mt-2 text-[11px] text-gray-400 dark:text-slate-500">
+          <p className="mt-2 text-[11px] text-gray-500 dark:text-slate-400">
             {active === 'oaiy' ? (
               <>Approving in OAIY Desktop issues a token this browser keeps for your account, so you only do this once. Only this site can use it, and you can disconnect here or revoke it from OAIY Desktop at any time.</>
             ) : (
@@ -363,9 +363,9 @@ export function LocalRuntimePanel() {
           <div>
             <p className="text-xs font-medium text-gray-500 dark:text-slate-400 mb-2">Plugins</p>
             {plugins === null ? (
-              <p className="text-sm text-gray-400 dark:text-slate-500">Loading…</p>
+              <p className="text-sm text-gray-500 dark:text-slate-400">Loading…</p>
             ) : plugins.length === 0 ? (
-              <p className="text-sm text-gray-400 dark:text-slate-500">No plugins installed on this runtime.</p>
+              <p className="text-sm text-gray-500 dark:text-slate-400">No plugins installed on this runtime.</p>
             ) : (
               <ul className="space-y-2">
                 {plugins.map((p) => {
@@ -375,8 +375,8 @@ export function LocalRuntimePanel() {
                     <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gray-200/80 dark:border-slate-700/60 px-3 py-2">
                       <div className="min-w-0">
                         <span className="text-sm font-medium text-gray-900 dark:text-white">{p.name ?? p.id}</span>
-                        {p.version && <span className="ml-2 text-xs text-gray-400 dark:text-slate-500 font-mono">v{p.version}</span>}
-                        {p.detail && <p className="text-[11px] text-gray-400 dark:text-slate-500 truncate">{p.detail}</p>}
+                        {p.version && <span className="ml-2 text-xs text-gray-500 dark:text-slate-400 font-mono">v{p.version}</span>}
+                        {p.detail && <p className="text-[11px] text-gray-500 dark:text-slate-400 truncate">{p.detail}</p>}
                       </div>
                       <div className="flex items-center gap-2">
                         <PluginStateBadge state={String(p.state)} />
@@ -407,7 +407,7 @@ export function LocalRuntimePanel() {
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] text-gray-400 dark:text-slate-500">
+            <p className="text-[11px] text-gray-500 dark:text-slate-400">
               Connected to <span className="font-medium">{activeLabel}</span> on this machine. Disconnect here to
               drop {active === 'desktop' ? 'this session’s token, or revoke the origin from the desktop’s settings' : 'the token this browser keeps, or revoke this app from OAIY Desktop'}.
             </p>
@@ -433,7 +433,7 @@ export function LocalRuntimePanel() {
       )}
 
       {alsoRunning && (
-        <p className="text-[11px] text-gray-400 dark:text-slate-500">
+        <p className="text-[11px] text-gray-500 dark:text-slate-400">
           {alsoRunning} is also running on this machine. {activeLabel} is used while it is present.
         </p>
       )}

@@ -41,6 +41,8 @@ if (!SuiteFlags::install()) {
     fwrite(STDERR,"Installation paused.\n");
     exit(2);
 }
+// Previews nobody confirmed. For a day they can still say that they expired; one with a job is kept as its record.
+$container->get(SuiteStore::class)->sql("DELETE FROM suite_plans WHERE state='open' AND expires_at<?",[time()-86400]);
 $steps = $container->get(SuiteWorker::class)->run(20);
 $health->heartbeat($steps);
 echo json_encode(['steps'=>$steps,'health'=>$health->status()],JSON_THROW_ON_ERROR)."\n";

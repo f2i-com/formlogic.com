@@ -84,7 +84,6 @@ export function DeviceCheck() {
             <div key={row.command} className="min-w-0 rounded-xl border border-gray-200 bg-white px-4 dark:border-slate-700 dark:bg-slate-900">
               <button
                 type="button" disabled={row.running} onClick={() => run(row.command)}
-                aria-label={`Run ${row.command}`}
                 className="flex min-h-14 w-full items-center justify-between gap-3 text-left disabled:opacity-60"
               >
                 <code className="break-all text-sm font-semibold">{row.command}</code>

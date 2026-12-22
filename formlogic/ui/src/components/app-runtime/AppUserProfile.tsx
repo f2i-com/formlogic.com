@@ -6,6 +6,7 @@ import { TimezoneSelect } from '../ui/TimezoneSelect';
 import { useAuthStore } from '../../stores/authStore';
 import { useAppRuntimeStore } from '../../stores/appRuntimeStore';
 import { toast } from '../../stores/toastStore';
+import { browserTimezone } from '../../lib/timezone';
 import { useSignOutWithUnsentCheck } from '../auth/useSignOutWithUnsentCheck';
 
 export function AppUserProfile() {
@@ -81,7 +82,7 @@ export function AppUserProfile() {
         {config && (
           <div className="mx-6 py-4 border-t border-gray-100 dark:border-slate-700/50">
             <div className="flex items-center justify-between gap-3 text-sm">
-              <span className="text-gray-400 dark:text-slate-500 shrink-0">App</span>
+              <span className="text-gray-500 dark:text-slate-400 shrink-0">App</span>
               <span className="font-medium text-gray-700 dark:text-slate-300 truncate">{config.app.name}</span>
             </div>
           </div>
@@ -98,7 +99,7 @@ export function AppUserProfile() {
               value={tz}
               onChange={setTz}
               disabled={savingTz}
-              emptyLabel={appTz ? `Use this app's timezone (${appTz})` : 'Use the app default (UTC)'}
+              emptyLabel={appTz ? `Use this app's timezone (${appTz})` : `Use this device's timezone${browserTimezone() ? ` (${browserTimezone()})` : ''}`}
               className="flex-1 min-w-0 px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-800 text-gray-900 dark:text-white text-sm focus:ring-2 app-ring-primary focus:border-transparent"
             />
             {tzChanged && (
@@ -106,13 +107,13 @@ export function AppUserProfile() {
                 type="button"
                 onClick={saveTimezone}
                 disabled={savingTz}
-                className="shrink-0 inline-flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-xl app-bg-primary text-white disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 app-ring-primary"
+                className="shrink-0 inline-flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-xl app-btn-primary disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 app-ring-primary"
               >
                 <Check className="h-4 w-4" /> Save
               </button>
             )}
           </div>
-          <p className="mt-1.5 text-xs text-gray-400 dark:text-slate-500">Record times (call logs, submissions) display in this zone.</p>
+          <p className="mt-1.5 text-xs text-gray-500 dark:text-slate-400">Record times (call logs, submissions) display in this zone.</p>
         </div>
 
         <div className="px-6 pb-6">
@@ -122,7 +123,7 @@ export function AppUserProfile() {
           >
             <ArrowLeftFromLine className="h-4 w-4" /> Sign out
           </button>
-          <p className="mt-2 text-center text-xs text-gray-400 dark:text-slate-500">Ends your session on this device. Use “Back” to return to the app.</p>
+          <p className="mt-2 text-center text-xs text-gray-500 dark:text-slate-400">Ends your session on this device. Use “Back” to return to the app.</p>
         </div>
       </div>
       {signOut.dialog}

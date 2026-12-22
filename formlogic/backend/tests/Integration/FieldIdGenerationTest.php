@@ -109,6 +109,24 @@ class FieldIdGenerationTest extends TestCase
         $this->assertSame($ids, array_column($again['fields'], 'id'));
     }
 
+    /**
+     * Handing over a whole form that exists saves over it, and a page that only had the form's row
+     * of a list sent it with no questions: they were all deleted. Emptying a form is an edit of it.
+     */
+    public function testHandingOverAFormWithoutItsQuestionsKeepsThem(): void
+    {
+        $form = $this->makeForm([self::field('Name', 'name'), self::field('Phone', 'phone')]);
+        $id = (string) $form['id'];
+        $owner = ['id' => $id, 'userId' => self::$forms->getForm($id)['userId']];
+
+        $saved = self::$forms->createForm($owner + ['title' => 'Renamed', 'fields' => []]);
+        $this->assertSame(['Renamed', ['name', 'phone']], [$saved['title'], array_column($saved['fields'], 'id')]);
+
+        $saved = self::$forms->createForm($owner + ['title' => 'Renamed', 'fields' => [self::field('Name', 'name')]]);
+        $this->assertSame(['name'], array_column($saved['fields'], 'id'), 'a list with questions still replaces them');
+        $this->assertSame([], self::$forms->updateForm($id, ['fields' => []])['fields'], 'and an edit still empties the form');
+    }
+
     /** A stored id that is a word of the language (forms made before the editor avoided them) keeps saving. */
     public function testAStoredIdThatIsAWordOfTheLanguageKeepsSavingAndIsNotRenamed(): void
     {
@@ -144,5 +162,43 @@ class FieldIdGenerationTest extends TestCase
         $this->assertSame(['new', 'class_1', 'shown_when_5a', '_1st'], array_column($copy['fields'], 'id'));
         $this->assertSame('class_1 == "5A"', $copy['fields'][2]['conditionalLogic']['expression']);
         $this->assertSame($script, $copy['logicScript']);
+    }
+
+    /** Two fields whose labels were swapped since: each rule follows its own field. One after the other, both came out as one. */
+    public function testADuplicateWhoseFieldsSwapIdsKeepsEachRuleOnItsField(): void
+    {
+        $form = $this->makeForm([
+            self::field('Last', 'first'),
+            self::field('First', 'last'),
+            self::field('Rule', 'rule', ['conditionalLogic' => ['expression' => 'first == "a" && last == "b"']]),
+        ], "function onSubmit(ctx) { if (first == 'a' && last == 'b') { ctx.reject('no'); } }");
+
+        $copy = self::$forms->duplicateForm((string) $form['id']);
+        $this->formIds[] = (string) $copy['id'];
+
+        $this->assertSame(['last', 'first', 'rule'], array_column($copy['fields'], 'id'));
+        $this->assertSame('last == "a" && first == "b"', $copy['fields'][2]['conditionalLogic']['expression']);
+        $this->assertStringContainsString("if (last == 'a' && first == 'b')", (string) $copy['logicScript']);
+    }
+
+    /** The table an app keeps the original's records in is not the copy's: clearing the copy cleared the original. */
+    public function testADuplicateHasItsOwnRecordsAndItsScreen(): void
+    {
+        $form = $this->makeForm([self::field('Full name', 'name')]);
+        $id = (string) $form['id'];
+        $binding = ['appId' => 'app-1', 'table' => 'clients', 'primaryKey' => ['id'], 'columns' => ['name' => 'name'], 'managedByForm' => true];
+        self::$pdo->prepare("UPDATE forms SET settings = JSON_OBJECT('nativeTableBinding', CAST(? AS JSON), 'retentionDays', 90) WHERE id = ?")
+            ->execute([json_encode($binding), $id]);
+        self::$forms->updateForm($id, ['customScreen' => ['enabled' => true, 'html' => '<p>Hi</p>', 'js' => "read('{$id}', 'name')"]]);
+
+        $copy = self::$forms->duplicateForm($id);
+        $copyId = $this->formIds[] = (string) $copy['id'];
+
+        $this->assertArrayNotHasKey('nativeTableBinding', $copy['settings']);
+        $this->assertSame(90, $copy['settings']['retentionDays'] ?? null);
+        $this->assertSame('full_name', $copy['fields'][0]['id']);
+        $this->assertSame('<p>Hi</p>', $copy['customScreen']['html'] ?? null);
+        $this->assertSame("read('{$copyId}', 'full_name')", $copy['customScreen']['js'] ?? null);
+        $this->assertArrayHasKey('nativeTableBinding', self::$forms->getForm($id)['settings']);
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FormLogic\Services;
 
+use FormLogic\Database\SQLiteConnection;
 use PDO;
 
 /**
@@ -24,6 +25,12 @@ class NativeTableFormBridge
     /** The most rows one list gives: what a form's own store gives, and what the routes let a client ask for. */
     private const LIST_LIMIT = 1000;
 
+    /** Field types whose answer can be a list or an object: a column holds one as JSON text. */
+    private const LISTED_ANSWERS = ['checkboxes', 'file_upload', 'location', 'linked_record'];
+
+    /** The forms' own databases, which say what type each field is (useFormDatabases). */
+    private ?SQLiteConnection $formDatabases = null;
+
     /**
      * @param null|\Closure(): ?NativeRecordEventRouter $recordEventsResolver
      */
@@ -35,6 +42,29 @@ class NativeTableFormBridge
         private ?NativeRecordEventRouter $recordEvents = null,
         private ?\Closure $recordEventsResolver = null,
     ) {}
+
+    /**
+     * Where to read a form's field types. An answer that is a list (checkboxes, files, a
+     * location, several linked records) is one JSON text in its column, and comes back as the
+     * list only when its field is known to hold one: a text answer may be any text, "[1]" too.
+     */
+    public function useFormDatabases(SQLiteConnection $formDatabases): void
+    {
+        $this->formDatabases = $formDatabases;
+    }
+
+    /** @return array<string, string> the form's field types by field id, none when they cannot be read */
+    private function fieldTypes(string $formId): array
+    {
+        try {
+            if ($this->formDatabases === null || !$this->formDatabases->formDatabaseExists($formId)) {
+                return [];
+            }
+            return $this->formDatabases->getFormDatabase($formId)->query('SELECT id, type FROM fields')->fetchAll(PDO::FETCH_KEY_PAIR);
+        } catch (\Throwable) {
+            return [];
+        }
+    }
 
     /**
      * Resolve and authorize the `nativeTableBinding` for `$formId`, or return null for ordinary forms.
@@ -49,7 +79,8 @@ class NativeTableFormBridge
      *   columns: array<string, string>,
      *   createdAtColumn: ?string,
      *   statusColumn: ?string,
-     *   managedByForm: bool
+     *   managedByForm: bool,
+     *   types: array<string, string>
      * }|null
      *
      * `managedByForm`: the table was made for the form, and holds its own records (an app's
@@ -88,10 +119,19 @@ class NativeTableFormBridge
         if (!is_array($settings) || !is_array($settings['nativeTableBinding'] ?? null)) {
             return null;
         }
-        $raw = $settings['nativeTableBinding'];
+        return $this->bindingFrom($formId, (string) ($row['user_id'] ?? ''), $settings['nativeTableBinding']);
+    }
+
+    /**
+     * A binding as a form's settings hold it, checked: what resolveBinding() gives.
+     *
+     * @param array<string, mixed> $raw
+     * @return array<string, mixed>|null
+     */
+    public function bindingFrom(string $formId, string $formOwner, array $raw): ?array
+    {
         $appId = is_string($raw['appId'] ?? null) ? trim($raw['appId']) : '';
         $table = is_string($raw['table'] ?? null) ? trim($raw['table']) : '';
-        $formOwner = (string) ($row['user_id'] ?? '');
         if ($appId === '' || $table === '' || $formOwner === '' || preg_match('/^[A-Za-z][A-Za-z0-9_]{0,62}$/D', $table) !== 1) {
             return null;
         }
@@ -146,6 +186,7 @@ class NativeTableFormBridge
             'createdAtColumn' => $createdAtCol,
             'statusColumn' => $statusCol,
             'managedByForm' => ($raw['managedByForm'] ?? false) === true,
+            'types' => $this->fieldTypes($formId),
         ];
     }
 
@@ -458,17 +499,31 @@ class NativeTableFormBridge
             }
         }
 
+        $options = ResponseService::withDateBounds($options);
+        $times = [];
         foreach (['from' => 'gte', 'to' => 'lte'] as $name => $op) {
             if (empty($options[$name])) {
                 continue;
             }
-            if (!is_string($options[$name])) {
-                throw new ResponseListRefused("`{$name}` is a UTC date or time.");
-            }
-            if ($binding['createdAtColumn'] === null) {
+            $column = $binding['createdAtColumn'];
+            if ($column === null) {
                 throw new ResponseListRefused("This form's records are kept in an app's table with no column that says when a row was made, so they cannot be listed by `{$name}`.");
             }
-            $all[] = ['column' => $binding['createdAtColumn'], 'op' => $op, 'value' => $time($binding['createdAtColumn'], $options[$name], $name)];
+            $bound = $options[$name];
+            if (!empty($binding['managedByForm']) || $holdsNumbers($column)) {
+                $all[] = ['column' => $column, 'op' => $op, 'value' => $time($column, $bound, $name)];
+                continue;
+            }
+            // An app writes its times its own way ("2026-01-31", "2026-01-31T09:30:00Z"), and as
+            // text only their days compare. From the start of a day, or to its end, that is the
+            // whole of it; for a time within one the row's own time decides.
+            [$day, $hour] = explode(' ', $bound);
+            $all[] = $name === 'from'
+                ? ['column' => $column, 'op' => 'gte', 'value' => $day]
+                : ['column' => $column, 'op' => 'lt', 'value' => (new \DateTimeImmutable("$day +1 day", new \DateTimeZone('UTC')))->format('Y-m-d')];
+            if ($hour !== ($name === 'from' ? '00:00:00' : '23:59:59')) {
+                $times[$name] = $bound;
+            }
         }
 
         if (is_array($options['before'] ?? null)) {
@@ -526,12 +581,13 @@ class NativeTableFormBridge
             $range[$name] = $options[$name];
             foreach (self::answerFilter($options, $name) as $fieldId => $bound) {
                 $column = $columns[(string) $fieldId] ?? null;
-                // Only a date-shaped bound on a column that is not a number's: there the column's
-                // own comparison is the text comparison the exact rule makes. Any other bound is
-                // left to that rule alone, as a form's own store leaves it.
-                if ($column === null || !is_string($bound) || preg_match('/^\d{4}-\d{2}-\d{2}/', $bound) !== 1 || $holdsNumbers($column)) {
+                // A date-shaped bound on a column that is not a number's, or a number on one that
+                // is: there the column's own comparison is the one the exact rule makes. Any other
+                // bound is left to that rule alone, on the rows that were read.
+                if ($column === null || !is_scalar($bound) || !($holdsNumbers($column) ? is_numeric($bound) : preg_match('/^\d{4}-\d{2}-\d{2}/', (string) $bound) === 1)) {
                     continue;
                 }
+                $bound = (string) $bound;
                 if ($op === 'gte') {
                     $narrowAll[] = ['column' => $column, 'op' => 'gte', 'value' => $bound];
                 } else {
@@ -555,9 +611,20 @@ class NativeTableFormBridge
         }
 
         // Each row read, as formatRow() gives it: its status by statusOf(), its answers.
-        $passes = $phones === [] && $range === [] && $exactStatus === null ? null : static function (array $response) use ($phones, $range, $exactStatus): bool {
+        $passes = $phones === [] && $range === [] && $exactStatus === null && $times === [] ? null : static function (array $response) use ($phones, $range, $exactStatus, $times): bool {
             if ($exactStatus !== null && $response['status'] !== $exactStatus) {
                 return false;
+            }
+            if ($times !== []) {
+                try {
+                    $utc = new \DateTimeZone('UTC');
+                    $madeAt = (new \DateTimeImmutable((string) $response['submittedAt'], $utc))->setTimezone($utc)->format('Y-m-d H:i:s');
+                } catch (\Exception) {
+                    return false;
+                }
+                if ($madeAt < ($times['from'] ?? $madeAt) || $madeAt > ($times['to'] ?? $madeAt)) {
+                    return false;
+                }
             }
             $answers = $response['answers'];
             foreach ($phones as $fieldId => $digits) {
@@ -570,6 +637,33 @@ class NativeTableFormBridge
         };
 
         return ['options' => $native, 'submitterColumn' => $submitterColumn, 'submitter' => $submitter, 'passes' => $passes];
+    }
+
+    /**
+     * SQL: when a row was made, as a form's own database has it (UTC, YYYY-MM-DD HH:MM:SS). An
+     * app's table may have it in seconds, or as a day alone: noon is that day in every zone.
+     *
+     * @param string $column quoted
+     */
+    public static function madeAt(string $column): string
+    {
+        return "CASE WHEN CAST($column AS REAL) > 946684800 AND CAST($column AS REAL) < 4102444800 THEN datetime($column, 'unixepoch')"
+            . " WHEN length($column) = 10 THEN $column || ' 12:00:00' ELSE COALESCE(datetime($column), $column) END";
+    }
+
+    /**
+     * What $read makes of the times the bound table's rows were made: it is given the database and
+     * a SELECT of them, as `at`.
+     *
+     * @template T
+     * @param callable(PDO, string): T $read
+     * @return T
+     */
+    public function withTimes(array $binding, callable $read): mixed
+    {
+        $quote = static fn (string $name): string => '"' . str_replace('"', '""', $name) . '"';
+        $times = 'SELECT ' . self::madeAt($quote((string) $binding['createdAtColumn'])) . ' AS at FROM ' . $quote((string) $binding['table']);
+        return $this->native->withDatabase($binding['appId'], static fn (PDO $db): mixed => $read($db, $times));
     }
 
     /**
@@ -950,6 +1044,79 @@ class NativeTableFormBridge
         }
     }
 
+    /**
+     * Every record of the bound table, one at a time and in one read of it, as a list gives each:
+     * for whoever copies them all (NativeTableRecords), where paging by offset stops at
+     * NativeRecordStore::OFFSET_LIMIT and misses a row when another goes between two pages.
+     *
+     * @param callable(array<string, mixed>): void $use
+     * @throws \Throwable when the table cannot be read
+     */
+    public function eachResponse(array $binding, callable $use): void
+    {
+        $pkNames = $this->resolvePrimaryKey($binding);
+        $this->native->withDatabase($binding['appId'], function (PDO $db) use ($binding, $pkNames, $use): void {
+            foreach (self::wholeRows($db, $binding['table']) as $n => $row) {
+                $use($this->formatRow($binding, $row, $this->extractKeyFromRow($row, $pkNames), $pkNames, (string) ($n + 1)));
+            }
+        });
+    }
+
+    /**
+     * The records whose row holds `$text` in any of its columns, shown by the form or not, with
+     * the row itself; or null when the table cannot be read. Whoever would delete what a record
+     * refers to asks this, and must not take a table it could not read for one that says no.
+     *
+     * @return list<array{response: array<string, mixed>, row: array<string, mixed>}>|null
+     */
+    public function responsesHolding(array $binding, string $text): ?array
+    {
+        try {
+            $pkNames = $this->resolvePrimaryKey($binding);
+            return $this->native->withDatabase($binding['appId'], function (PDO $db) use ($binding, $pkNames, $text): array {
+                $found = [];
+                foreach (self::wholeRows($db, $binding['table'], $text) as $n => $row) {
+                    $found[] = [
+                        'response' => $this->formatRow($binding, $row, $this->extractKeyFromRow($row, $pkNames), $pkNames, (string) ($n + 1)),
+                        'row' => $row,
+                    ];
+                }
+                return $found;
+            });
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /**
+     * A table's rows, each value whole (NativeRecordStore::wholeRecord): all, or those with
+     * `$holding` in one of their columns.
+     *
+     * @return \Generator<int, array<string, mixed>>
+     */
+    private static function wholeRows(PDO $db, string $table, ?string $holding = null): \Generator
+    {
+        $quote = static fn (string $name): string => '"' . str_replace('"', '""', $name) . '"';
+        $names = array_map('strval', $db->query('PRAGMA table_info(' . $quote($table) . ')')->fetchAll(PDO::FETCH_COLUMN, 1));
+        if ($names === []) {
+            throw new \RuntimeException('The table "' . $table . '" is not in the app\'s database');
+        }
+        $columns = array_map(static fn (string $name): string => "CASE typeof({$quote($name)}) WHEN 'blob' THEN '[binary]' ELSE {$quote($name)} END", $names);
+        $sql = 'SELECT ' . implode(', ', $columns) . ' FROM ' . $quote($table);
+        if ($holding !== null) {
+            $sql .= ' WHERE ' . implode(' OR ', array_map(static fn (string $name): string => "instr({$quote($name)}, ?) > 0", $names));
+        }
+        $rows = $db->prepare($sql);
+        $rows->execute($holding === null ? [] : array_fill(0, count($names), $holding));
+        while (($values = $rows->fetch(PDO::FETCH_NUM)) !== false) {
+            $row = array_combine($names, $values);
+            foreach ($row as $name => $value) {
+                if (is_string($value) && !mb_check_encoding($value, 'UTF-8')) $row[$name] = mb_scrub($value, 'UTF-8');
+            }
+            yield $row;
+        }
+    }
+
     /** Count all rows (or rows owned by $submittedByUserId) in the bound SQLite table. */
     public function countResponses(array $binding, ?string $submittedByUserId = null): int
     {
@@ -1109,7 +1276,7 @@ class NativeTableFormBridge
         $answers = [];
         foreach ($binding['columns'] as $fieldId => $colName) {
             if (array_key_exists($colName, $row)) {
-                $answers[$fieldId] = $row[$colName];
+                $answers[$fieldId] = self::answerOf($row[$colName], (string) ($binding['types'][$fieldId] ?? ''));
             }
         }
         $id = $keyMap !== [] ? self::encodeKey($keyMap, $pkNames) : $fallbackId;
@@ -1160,6 +1327,26 @@ class NativeTableFormBridge
             'updatedAt' => $updatedAt,
             'metadata' => $metadata,
         ];
+    }
+
+    /**
+     * A column's value as the answer mapAnswersToColumns() wrote there: the list or object, where
+     * the field holds one. Given as its text, a form's files were not found among its answers, a
+     * location had no parts and a record with ticked boxes was refused when it was saved again.
+     */
+    private static function answerOf(mixed $value, string $type): mixed
+    {
+        if ($type === 'linked_record' && is_int($value)) {
+            return (string) $value; // a record's id is text, whatever its key's column holds
+        }
+        if (!is_string($value) || !in_array($type, self::LISTED_ANSWERS, true) || !in_array($value[0] ?? '', ['[', '{'], true)) {
+            return $value;
+        }
+        $answer = json_decode($value, true);
+        if (!is_array($answer)) {
+            return $value;
+        }
+        return $type === 'linked_record' ? array_map(static fn (mixed $id): mixed => is_int($id) ? (string) $id : $id, $answer) : $answer;
     }
 
     /** @return array<string, mixed> */

@@ -653,6 +653,13 @@ class AuthService
      */
     public function updateUser(string $userId, array $data): ?User
     {
+        // A list or a number here is a mistake in the request: cast, it was saved as the word "Array".
+        foreach (['name', 'timezone', 'email', 'password', 'currentPassword'] as $field) {
+            if (isset($data[$field]) && !is_string($data[$field])) {
+                throw new \InvalidArgumentException("{$field} must be text");
+            }
+        }
+
         $updates = [];
         $params = ['id' => $userId];
 

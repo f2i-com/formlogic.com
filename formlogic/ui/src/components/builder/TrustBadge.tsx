@@ -174,7 +174,7 @@ export function CapabilityReview({
                     {!allowed && (
                       <span className="mt-0.5 block text-gray-500 dark:text-slate-400">{label.ifOff}</span>
                     )}
-                    <span className="mt-0.5 block font-mono text-[10px] text-gray-400 dark:text-slate-500" title={p}>{p}</span>
+                    <span className="mt-0.5 block font-mono text-[10px] text-gray-500 dark:text-slate-400" title={p}>{p}</span>
                   </span>
                 </label>
               );

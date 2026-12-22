@@ -399,7 +399,9 @@ function ResponseVisit() {
                             id={inputId}
                             type="number"
                             step="any"
-                            value={editVal != null ? String(editVal) : ''}
+                            // The number itself, not its text: React then leaves "1.0" alone while
+                            // "1.05" is typed, where the text "1" would have replaced it.
+                            value={typeof editVal === 'number' ? editVal : String(editVal ?? '')}
                             onChange={(e) => {
                               const v = parseFloat(e.target.value);
                               setEditedAnswers({ ...editedAnswers, [field.id]: isNaN(v) ? undefined : v });
@@ -465,7 +467,7 @@ function ResponseVisit() {
                             id={inputId}
                             type="number"
                             step="1"
-                            value={editVal != null ? String(editVal) : ''}
+                            value={typeof editVal === 'number' ? editVal : String(editVal ?? '')}
                             onChange={(e) => {
                               const v = parseInt(e.target.value, 10);
                               setEditedAnswers({ ...editedAnswers, [field.id]: isNaN(v) ? undefined : v });
@@ -479,7 +481,7 @@ function ResponseVisit() {
                       // them. Keep them read-only; the original (seeded) value is preserved.
                       if (field.type === 'location' || field.type === 'file_upload' || field.type === 'signature' || field.type === 'calculated' || field.type === 'hidden') {
                         return (
-                          <p className="text-sm text-gray-400 dark:text-slate-500 italic px-3.5 py-2.5 rounded-xl border border-dashed border-gray-200 dark:border-slate-700">
+                          <p className="text-sm text-gray-500 dark:text-slate-400 italic px-3.5 py-2.5 rounded-xl border border-dashed border-gray-200 dark:border-slate-700">
                             This field can't be edited here — its existing value is preserved on save.
                           </p>
                         );
@@ -502,7 +504,7 @@ function ResponseVisit() {
                       const searchFieldIds = field.properties?.searchFieldIds as string[] | undefined;
                       const allowMultiple = field.properties?.allowMultiple as boolean | undefined;
                       if (!linkedTargetFormId || !formId) {
-                        return <p className="text-sm text-gray-400 dark:text-slate-500 italic">Linked record field not configured</p>;
+                        return <p className="text-sm text-gray-500 dark:text-slate-400 italic">Linked record field not configured</p>;
                       }
                       return (
                         <LinkedRecordInput
@@ -561,7 +563,7 @@ function ResponseVisit() {
                     // Linked answer with no resolution available — never print the raw response id.
                     <div className="text-[15px]">
                       {answers[field.id] != null && answers[field.id] !== ''
-                        ? <span className="italic text-gray-400 dark:text-slate-500">Linked record</span>
+                        ? <span className="italic text-gray-500 dark:text-slate-400">Linked record</span>
                         : <span className="text-gray-300 dark:text-slate-600" aria-label="No answer">—</span>}
                     </div>
                   ) : (

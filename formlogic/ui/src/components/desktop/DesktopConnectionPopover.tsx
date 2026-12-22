@@ -397,20 +397,20 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
           {showControls && (
             <>
               <section aria-label="Services">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">Services</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">Services</h3>
                 <div className="mt-1.5 space-y-1">
                   {listsLoading && lists.services === null && (
-                    <p className="flex items-center gap-2 px-1 py-1.5 text-xs text-gray-400 dark:text-slate-500">
+                    <p className="flex items-center gap-2 px-1 py-1.5 text-xs text-gray-500 dark:text-slate-400">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading services…
                     </p>
                   )}
                   {!listsLoading && lists.services === null && (
-                    <p className="px-1 py-1.5 text-xs text-gray-400 dark:text-slate-500">
+                    <p className="px-1 py-1.5 text-xs text-gray-500 dark:text-slate-400">
                       {lists.error ?? 'Services are unavailable right now.'}
                     </p>
                   )}
                   {lists.services !== null && lists.services.length === 0 && (
-                    <p className="px-1 py-1.5 text-xs text-gray-400 dark:text-slate-500">No services installed.</p>
+                    <p className="px-1 py-1.5 text-xs text-gray-500 dark:text-slate-400">No services installed.</p>
                   )}
                   {lists.services?.map((service) => {
                     const running = service.status === 'running';
@@ -421,7 +421,7 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
                           <span className="block truncate text-xs font-medium text-gray-800 dark:text-slate-200">
                             {service.name ?? service.id}
                           </span>
-                          <span className="block text-[11px] text-gray-400 dark:text-slate-500">{service.status}</span>
+                          <span className="block text-[11px] text-gray-500 dark:text-slate-400">{service.status}</span>
                         </div>
                         {!running && (
                           <ActionButton label="Start" title={`Start ${service.id}`} busy={rowBusy} onClick={() => serviceAction(service.id, 'start')}>
@@ -448,20 +448,20 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
               </section>
 
               <section aria-label="Plugins">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">Plugins</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">Plugins</h3>
                 <div className="mt-1.5 space-y-1">
                   {listsLoading && lists.plugins === null && (
-                    <p className="flex items-center gap-2 px-1 py-1.5 text-xs text-gray-400 dark:text-slate-500">
+                    <p className="flex items-center gap-2 px-1 py-1.5 text-xs text-gray-500 dark:text-slate-400">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading plugins…
                     </p>
                   )}
                   {!listsLoading && lists.plugins === null && (
-                    <p className="px-1 py-1.5 text-xs text-gray-400 dark:text-slate-500">
+                    <p className="px-1 py-1.5 text-xs text-gray-500 dark:text-slate-400">
                       {lists.error ?? 'Plugins are unavailable right now.'}
                     </p>
                   )}
                   {lists.plugins !== null && lists.plugins.length === 0 && (
-                    <p className="px-1 py-1.5 text-xs text-gray-400 dark:text-slate-500">No plugins installed.</p>
+                    <p className="px-1 py-1.5 text-xs text-gray-500 dark:text-slate-400">No plugins installed.</p>
                   )}
                   {lists.plugins?.map((plugin) => {
                     const running = plugin.state === 'running';
@@ -472,7 +472,7 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
                           <span className="block truncate text-xs font-medium text-gray-800 dark:text-slate-200">
                             {plugin.name ?? plugin.id}
                           </span>
-                          <span className="block text-[11px] text-gray-400 dark:text-slate-500">{plugin.state}</span>
+                          <span className="block text-[11px] text-gray-500 dark:text-slate-400">{plugin.state}</span>
                         </div>
                         {!running && (
                           <ActionButton label="Start" title={`Start ${plugin.id}`} busy={rowBusy} onClick={() => pluginAction(plugin.id, 'start')}>
@@ -506,7 +506,7 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
 
           {preferencesAvailable && aiPrefsReady && aiPrefs && !isDemo && (
             <section aria-label="AI source">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
                 <Sparkles className="h-3.5 w-3.5" /> AI source
               </h3>
               <div className="mt-1.5 space-y-1" role="radiogroup" aria-label="AI source">
@@ -536,7 +536,7 @@ export function DesktopConnectionPopover({ placement = 'floating' }: { placement
                       />
                       <span className="min-w-0 flex-1">
                         <span className="block text-xs font-medium text-gray-800 dark:text-slate-200">{option.label}</span>
-                        <span className="block text-[11px] text-gray-400 dark:text-slate-500">{option.hint}</span>
+                        <span className="block text-[11px] text-gray-500 dark:text-slate-400">{option.hint}</span>
                       </span>
                       {aiSaving && selected && <Loader2 className="h-3.5 w-3.5 animate-spin text-gray-400" />}
                     </button>

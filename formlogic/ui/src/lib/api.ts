@@ -1669,7 +1669,8 @@ class ApiClient {
   }
 
   /** Delete forever. */
-  async purgeTrashItem(id: string): Promise<ApiResponse<{ success: boolean }>> {
+  /** `recordsKept`: the item is gone, but its records are in a table something else uses; `message` says so. */
+  async purgeTrashItem(id: string): Promise<ApiResponse<{ success: boolean; message?: string; recordsKept?: boolean }>> {
     return this.request(`/trash/${encodeURIComponent(id)}`, { method: 'DELETE' });
   }
 
@@ -2671,6 +2672,7 @@ class ApiClient {
     query?: Record<string, unknown> | string;
     body?: unknown;
     headers?: Record<string, string>;
+    flowRunId?: string;
   }): Promise<ApiResponse<{ status: number; ok: boolean; body: unknown; headers?: [string, string][] }>> {
     return this.request('/flows/internal/native-app-request', {
       method: 'POST',
@@ -2689,6 +2691,7 @@ class ApiClient {
     limit?: number;
     offset?: number;
     revision?: string;
+    flowRunId?: string;
   }): Promise<ApiResponse<Record<string, unknown>>> {
     return this.request('/flows/internal/native-record-action', {
       method: 'POST',
@@ -6144,13 +6147,30 @@ class ApiClient {
     return this.request('/admin/overview');
   }
 
-  async adminListUsers(search = '', page = 1, limit = 25): Promise<ApiResponse<{ users: AdminUser[]; total: number; page: number; pages: number }>> {
+  async adminListUsers(search = '', page = 1, limit = 25, filter = '', sort = ''): Promise<ApiResponse<{ users: AdminUser[]; total: number; page: number; pages: number }>> {
     // Keep `limit` in lockstep with the caller's table pageSize — the server
     // slices pages by THIS value, the table computes page math from ITS value,
     // and a mismatch renders oversized first pages + wrong page counts.
     const params = new URLSearchParams({ page: String(page), limit: String(limit) });
     if (search) params.set('search', search);
+    if (filter) params.set('filter', filter);
+    if (sort) params.set('sort', sort);
     return this.request(`/admin/users?${params.toString()}`);
+  }
+
+  /** The audit log, newest first. `next` goes back in as `before` for the page after. */
+  async adminAuditLog({ area = '', who = '', before }: { area?: string; who?: string; before?: number } = {}): Promise<ApiResponse<{ events: AdminAuditEvent[]; next: number | null }>> {
+    const params = new URLSearchParams();
+    if (area) params.set('area', area);
+    if (who) params.set('who', who);
+    if (before !== undefined) params.set('before', String(before));
+    const query = params.toString();
+    return this.request(`/admin/audit${query ? `?${query}` : ''}`);
+  }
+
+  /** End every browser session of one account. Its password and API keys stay as they are. */
+  async adminSignOutUser(id: string): Promise<ApiResponse<{ success: boolean }>> {
+    return this.request(`/admin/users/${encodeURIComponent(id)}/sign-out`, { method: 'POST', body: '{}' });
   }
 
   async adminGetUser(id: string): Promise<ApiResponse<{ user: AdminUserDetail }>> {
@@ -6507,6 +6527,21 @@ export interface OwnerEnginePolicy {
   installed: ClientEngineId[];
   /** false: this site does not allow torch in any app. */
   torch?: boolean;
+}
+
+/** One entry of the audit log (GET /api/admin/audit). */
+export interface AdminAuditEvent {
+  id: number;
+  at: string;
+  action: string;
+  /** Null when nobody was signed in; the email is null once the account is gone. */
+  actor: { id: string; email: string | null } | null;
+  resourceType: string;
+  resourceId: string | null;
+  /** The address of the account the entry is about, when it is about one that still exists. */
+  subjectEmail: string | null;
+  ip: string | null;
+  details: Record<string, unknown> | null;
 }
 
 export interface AdminUser {
@@ -7081,6 +7116,8 @@ interface AppDatabaseState {
   hasDatabase: boolean;
   sharedDatabaseAppId: string | null;
   databaseAppId: string;
+  /** The app whose database this one shares has been deleted. */
+  databaseOwnerMissing?: boolean;
   databaseOwner: { id: string; name: string; slug: string; softnApp: boolean; formDatabase: boolean } | null;
   linkedSoftnApp: { id: string; name: string; slug: string } | null;
   tables: Array<{
@@ -7238,6 +7275,8 @@ interface PackUninstallResult {
   success: boolean;
   message: string;
   formsDeleted: number;
+  /** Forms left in place because another app uses them. */
+  formsKept?: number;
   appsDeleted: number;
 }
 
@@ -7773,7 +7812,8 @@ interface MarketplaceDemoTablesResult {
 
 interface MarketplaceLicense {
   id: string;
-  catalogId: string;
+  /** Null once the listing is gone: the licence outlives it. */
+  catalogId: string | null;
   catalogSlug?: string | null;
   catalogName?: string | null;
   catalogIcon?: string | null;
@@ -7781,7 +7821,8 @@ interface MarketplaceLicense {
   sourceVisibility?: 'open' | 'private';
   billingModel?: string;
   buyerUserId: string;
-  sellerUserId: string;
+  /** Null once the seller's account is gone. */
+  sellerUserId: string | null;
   sellerName?: string | null;
   licenseKey: string;
   status: string;

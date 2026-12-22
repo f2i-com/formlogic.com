@@ -105,7 +105,7 @@ export function KeyboardShortcutsHelp({ isOpen, onClose }: KeyboardShortcutsHelp
                     <dd className="flex flex-none items-center gap-1">
                       {shortcut.keys.split('+').map((key, index) => (
                         <span key={index}>
-                          {index > 0 && <span className="text-gray-400 dark:text-slate-500 mx-0.5">+</span>}
+                          {index > 0 && <span className="text-gray-500 dark:text-slate-400 mx-0.5">+</span>}
                           <kbd className="px-1.5 py-0.5 font-mono text-xs font-semibold text-gray-600 dark:text-slate-300 bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-md">
                             {key.trim()}
                           </kbd>

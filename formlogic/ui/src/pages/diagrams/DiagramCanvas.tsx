@@ -342,7 +342,7 @@ function BlueprintNodeCard({ id, data, selected }: NodeProps) {
             </li>
           ))}
           {d.fields.length > 8 && (
-            <li className="text-[10px] text-gray-400 dark:text-slate-500">+{d.fields.length - 8} more</li>
+            <li className="text-[10px] text-gray-500 dark:text-slate-400">+{d.fields.length - 8} more</li>
           )}
         </ul>
       )}

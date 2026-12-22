@@ -82,7 +82,7 @@ export function VaultPanel({ heading = true }: { heading?: boolean } = {}) {
       </p>
 
       {status === 'unknown' && (
-        <div className="flex items-center gap-2 text-sm text-gray-400 dark:text-slate-500">
+        <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-slate-400">
           <Spinner size="sm" /> Checking your vault...
         </div>
       )}
@@ -116,7 +116,7 @@ export function VaultPanel({ heading = true }: { heading?: boolean } = {}) {
               Change passphrase
             </Button>
           </div>
-          <p className="text-xs text-gray-400 dark:text-slate-500">
+          <p className="text-xs text-gray-500 dark:text-slate-400">
             The vault locks automatically after 30 minutes of inactivity, when you sign out, and in every
             open tab at once when you lock it anywhere.
           </p>
@@ -164,7 +164,7 @@ export function VaultPanel({ heading = true }: { heading?: boolean } = {}) {
                   Change passphrase
                 </Button>
               </div>
-              <p className="text-xs text-gray-400 dark:text-slate-500">
+              <p className="text-xs text-gray-500 dark:text-slate-400">
                 Changing the passphrase re-wraps your master key only - no form keys or data are touched.
               </p>
             </div>

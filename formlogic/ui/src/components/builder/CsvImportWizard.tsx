@@ -465,7 +465,7 @@ export function CsvImportWizard({
                           title={cells[column] || ''}
                         >
                           {cells[column] || (
-                            <span className="text-gray-400 dark:text-slate-500 italic">
+                            <span className="text-gray-500 dark:text-slate-400 italic">
                               empty
                             </span>
                           )}

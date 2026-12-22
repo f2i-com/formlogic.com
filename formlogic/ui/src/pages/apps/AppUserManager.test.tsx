@@ -20,17 +20,18 @@ const mocks = vi.hoisted(() => ({
   app: undefined as Record<string, unknown> | undefined,
   acting: null as { ownerId: string } | null,
   getApp: vi.fn(),
+  fetchUsers: vi.fn(), fetchInvitations: vi.fn(), fetchRoles: vi.fn(),
 }));
 vi.mock('../../stores/appUserStore', () => ({
   useAppUserStore: () => ({
     users: { app1: mocks.users }, invitations: { app1: mocks.invitations }, groups: { app1: [] },
-    fetchUsers: vi.fn(async () => {}), fetchInvitations: vi.fn(async () => {}), fetchGroups: vi.fn(async () => {}),
+    fetchUsers: mocks.fetchUsers, fetchInvitations: mocks.fetchInvitations, fetchGroups: vi.fn(async () => {}),
     inviteUser: vi.fn(), revokeInvitation: vi.fn(), removeUser: vi.fn(), updateUser: vi.fn(),
     createGroup: vi.fn(), deleteGroup: vi.fn(), addGroupMember: vi.fn(), removeGroupMember: vi.fn(),
   }),
 }));
 vi.mock('../../stores/appStore', () => ({
-  useAppStore: () => ({ fetchRoles: async () => mocks.roles, getApp: () => mocks.app }),
+  useAppStore: () => ({ fetchRoles: mocks.fetchRoles, getApp: () => mocks.app }),
 }));
 vi.mock('../../stores/authStore', () => ({
   useAuthStore: (selector: (state: { user: { id: string } }) => unknown) => selector({ user: { id: mocks.viewer } }),
@@ -69,6 +70,9 @@ beforeEach(() => {
   mocks.users = [member('m-admin', 'r-admin', 'Ada Admin', true), member('m-flows', 'r-flows', 'Flo Runner', false), member('m-plain', 'r-member', 'Pat Plain', false)];
   mocks.app = ownerRow;
   mocks.acting = null;
+  mocks.fetchUsers.mockReset().mockResolvedValue(undefined);
+  mocks.fetchInvitations.mockReset().mockResolvedValue(undefined);
+  mocks.fetchRoles.mockReset().mockImplementation(async () => mocks.roles);
   // GET /apps/{id} for an app that is not the asker's to open is answered not found.
   mocks.getApp.mockReset().mockResolvedValue({ error: 'App not found or access denied', status: 404 });
   window.matchMedia = vi.fn().mockReturnValue({ matches: false, addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn() });
@@ -299,5 +303,46 @@ describe('AppUserManager for a platform admin acting for the owner', () => {
     await act(async () => controls('Pat Plain').edit.click());
     const select = [...document.querySelectorAll('select')].find((s) => [...s.options].some((o) => o.value === 'r-admin'))!;
     expect([...select.options].find((o) => o.value === 'r-admin')!.disabled).toBe(false);
+  });
+});
+
+// "No users yet" about a list that was not read tells an owner that everyone has lost access.
+describe('a list that could not be read', () => {
+  const retry = async () => {
+    await act(async () => [...container.querySelectorAll('button')].find((b) => b.textContent === 'Try again')!.click());
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+  };
+
+  it('says so for the members, and shows them once they are read', async () => {
+    const members = mocks.users;
+    mocks.users = [];
+    mocks.fetchUsers.mockRejectedValueOnce(new Error('Service unavailable'));
+    await mount('owner-user');
+    expect(container.textContent).toContain("We couldn't load this app's members");
+    expect(container.textContent).not.toContain('No users yet');
+    // Nor is it counted as none.
+    expect(container.querySelector('nav[aria-label="User management sections"] a')?.textContent).toBe('Users');
+    mocks.users = members;
+    await retry();
+    expect(container.textContent).not.toContain("We couldn't load");
+    controls('Ada Admin');
+  });
+
+  it('says so for the invitations, in their own section', async () => {
+    mocks.fetchInvitations.mockRejectedValue(new Error('Service unavailable'));
+    await mount('owner-user');
+    expect(container.textContent).not.toContain("We couldn't load");
+    await act(async () => container.querySelector<HTMLAnchorElement>('a[href$="#invitations"]')!.click());
+    expect(container.textContent).toContain("We couldn't load this app's invitations");
+    expect(container.textContent).not.toContain('No invitations yet');
+  });
+
+  it('keeps the members on screen when only the roles are missing', async () => {
+    mocks.fetchRoles.mockResolvedValueOnce(null);
+    await mount('owner-user');
+    expect(container.textContent).toContain("We couldn't load this app's roles");
+    controls('Ada Admin');
+    await retry();
+    expect(container.textContent).not.toContain("We couldn't load");
   });
 });

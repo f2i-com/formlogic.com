@@ -276,7 +276,7 @@ export function PhoneInput({
             {/* Country list */}
             <div className="overflow-y-auto flex-1 min-h-0">
               {filteredCountries.length === 0 ? (
-                <div className="px-3 py-4 text-sm text-gray-400 dark:text-slate-500 text-center">No countries found</div>
+                <div className="px-3 py-4 text-sm text-gray-500 dark:text-slate-400 text-center">No countries found</div>
               ) : (
                 filteredCountries.map((country) => (
                   <button
@@ -291,7 +291,7 @@ export function PhoneInput({
                   >
                     <span className="text-lg leading-none flex-shrink-0">{country.flag}</span>
                     <span className="flex-1 text-gray-900 dark:text-white truncate">{country.name}</span>
-                    <span className="text-gray-400 dark:text-slate-500 flex-shrink-0">{country.dialCode}</span>
+                    <span className="text-gray-500 dark:text-slate-400 flex-shrink-0">{country.dialCode}</span>
                   </button>
                 ))
               )}

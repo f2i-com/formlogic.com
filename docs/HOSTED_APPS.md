@@ -1923,7 +1923,7 @@ keys prevent duplicate queue entries. This does not guarantee exactly-once exter
 effects inside a flow. At 10,000 pending events, new subscribed writes stop until delivery
 recovers instead of silently discarding events.
 
-Events normally enqueue inline after commit. Run the recovery command every minute, or
+Events normally enqueue inline after commit. Run the dispatcher every minute, or
 under a process supervisor with `--watch`:
 
 ```sh
@@ -1931,10 +1931,23 @@ cd formlogic/backend
 php bin/native-record-dispatch.php
 ```
 
-This command delivers to the flow queue; it does not execute flow steps. Keep a connected
-OAIY executor online for unattended execution, or open the authenticated FormLogic member
-runtime. An app using its own sign-in does not grant that visitor FormLogic flow execution
-permissions. Use Run history to distinguish queued work from completed work. Native event
+It delivers what an interrupted request left behind, and runs the flows the cloud can run,
+including the ones started by records that other flows wrote; a pass starts no flow after 50
+seconds. A flow runs in the cloud when its execution location is `cloud` or `auto`, every node
+is one the cloud runner has, and its binding asks for nothing only a client can do. The server
+applies the binding as a browser does: a condition that is false or fails cancels the run (it
+uses no flow credit), the input map builds the inputs from `$event`, and `timeoutMs` ends the
+run, within the cloud's own 60 seconds. With no input map the flow is given the whole event as
+its inputs. The `formlogic.submitResponse`, `formlogic.updateResponse` and `formlogic.store`
+output actions are applied; a binding with any other output action waits for a client.
+
+A flow that writes the table it follows starts itself again. Each such run is a child of the one
+before it, and the chain ends after 16 levels with the reason in Run history. Give the binding a
+condition that is false for the flow's own writes.
+
+For every other flow, keep a connected OAIY executor online for unattended execution, or open
+the authenticated FormLogic member runtime. An app using its own sign-in does not grant that
+visitor FormLogic flow execution permissions. Use Run history to distinguish queued work from completed work. Native event
 support requires the prepared host's `recordEvents:1` protocol capability.
 
 ### Preparing the optional native runtime

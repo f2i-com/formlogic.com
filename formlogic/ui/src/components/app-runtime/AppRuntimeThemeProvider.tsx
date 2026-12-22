@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { AppTheme } from '../../types/app';
 import { DEFAULT_APP_THEME } from '../../types/app';
-import { readableForegroundColor } from '../../lib/color';
+import { readableAccent, readableForegroundColor } from '../../lib/color';
 
 interface AppRuntimeThemeProviderProps {
   theme?: Partial<AppTheme>;
@@ -21,6 +21,10 @@ export function AppRuntimeThemeProvider({ theme, children }: AppRuntimeThemeProv
   const style = useMemo(() => ({
     '--app-primary': mergedTheme.primaryColor,
     '--app-on-primary': onPrimary,
+    // Text and icons in the accent: a deep purple that reads on white is lost on the dark theme's
+    // navy, and a pastel the other way round. The accent itself (buttons, bars) stays as chosen.
+    '--app-text-on-light': readableAccent(mergedTheme.primaryColor, '#ffffff'),
+    '--app-text-on-dark': readableAccent(mergedTheme.primaryColor, '#0f172b'),
     '--app-font': mergedTheme.fontFamily,
   } as React.CSSProperties), [mergedTheme, onPrimary]);
 
@@ -38,7 +42,10 @@ export function AppRuntimeThemeProvider({ theme, children }: AppRuntimeThemeProv
           filter: brightness(0.92);
         }
         [data-app-runtime] .app-text-primary {
-          color: var(--app-primary);
+          color: var(--app-text-on-light, var(--app-primary));
+        }
+        :root.dark [data-app-runtime] .app-text-primary {
+          color: var(--app-text-on-dark, var(--app-primary));
         }
         [data-app-runtime] .app-bg-primary {
           background-color: var(--app-primary);

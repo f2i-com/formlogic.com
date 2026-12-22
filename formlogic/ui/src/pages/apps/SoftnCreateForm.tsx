@@ -180,7 +180,7 @@ export function SoftnCreateForm({ disabled = false }: { disabled?: boolean }) {
 
   const nameField = <div>
     <label htmlFor="softn-app-name" className="mb-1.5 block text-xs font-semibold text-gray-600 dark:text-slate-300">
-      App name<span className="font-normal text-gray-400 dark:text-slate-500"> (optional)</span>
+      App name<span className="font-normal text-gray-500 dark:text-slate-400"> (optional)</span>
     </label>
     <Input id="softn-app-name" value={name} onChange={event => setName(event.target.value)} placeholder={review?.name || 'Use the app’s name'} maxLength={120} disabled={creating || disabled} />
   </div>;
@@ -218,7 +218,7 @@ export function SoftnCreateForm({ disabled = false }: { disabled?: boolean }) {
     onDrop={dropFile}>
     {dropZone}
     {review && !review.backend && <div data-file-slot="backend" className={cn('rounded-xl border p-4 transition-colors', dragging === 'backend' ? dropHighlight : 'border-gray-200 dark:border-white/10')}>
-      <p className="text-sm font-semibold text-gray-900 dark:text-white">Add its backend <span className="font-normal text-gray-400 dark:text-slate-500">(optional)</span></p>
+      <p className="text-sm font-semibold text-gray-900 dark:text-white">Add its backend <span className="font-normal text-gray-500 dark:text-slate-400">(optional)</span></p>
       <p className="mt-1 text-xs leading-5 text-gray-500 dark:text-slate-400">Choose or drop the same app’s complete project ZIP here to import its API and database schema from the <code>server/</code> folder. You can also create a custom API in the Data tab after import.</p>
       <input ref={backendInput} type="file" accept=".zip,.softn" className="hidden" aria-label="Choose the file with its backend" onChange={event => { const picked = event.target.files?.[0] ?? null; event.target.value = ''; void takeBackend(picked, file); }} />
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -232,7 +232,7 @@ export function SoftnCreateForm({ disabled = false }: { disabled?: boolean }) {
     {withItsBackend && shareableApps.length > 0 && <div className="rounded-xl border border-gray-200 p-4 dark:border-white/10">
       <label htmlFor="softn-shared-db" className="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white">
         <Link2 className="h-4 w-4 text-primary-500" aria-hidden="true" />
-        Share an existing app&rsquo;s database <span className="font-normal text-gray-400 dark:text-slate-500">(optional)</span>
+        Share an existing app&rsquo;s database <span className="font-normal text-gray-500 dark:text-slate-400">(optional)</span>
       </label>
       <p className="mt-1 text-xs leading-5 text-gray-500 dark:text-slate-400">
         Connect this app directly to another hosted app&rsquo;s SQLite database instead of creating a separate one.
@@ -252,7 +252,7 @@ export function SoftnCreateForm({ disabled = false }: { disabled?: boolean }) {
     </div>}
     {withItsBackend && !sharedDbAppId && <div data-file-slot="database" className={cn('rounded-xl border p-4 transition-colors', dragging === 'database' ? dropHighlight : 'border-gray-200 dark:border-white/10')}>
 
-      <p className="text-sm font-semibold text-gray-900 dark:text-white">Bring its data too <span className="font-normal text-gray-400 dark:text-slate-500">(optional)</span></p>
+      <p className="text-sm font-semibold text-gray-900 dark:text-white">Bring its data too <span className="font-normal text-gray-500 dark:text-slate-400">(optional)</span></p>
       <p className="mt-1 break-words text-xs leading-5 text-gray-500 dark:text-slate-400">To bring existing records, stop the old site and choose or drop <code>private/data/application.sqlite</code> here.</p>
       <input ref={dataInput} type="file" accept=".sqlite,.db,.sqlite3" className="hidden" aria-label="Choose its database" onChange={event => { chooseDatabase(event.target.files?.[0] ?? null); event.target.value = ''; }} />
       <input ref={keyInput} type="file" accept=".json,application/json" className="hidden" aria-label="Choose its key file" onChange={event => {

@@ -7,6 +7,8 @@ import { LinkedRecordInput } from '../app-runtime/LinkedRecordInput';
 export interface EditFieldContext {
   formId?: string;
   primaryColor?: string;
+  /** The input's id. The visible label is an element with the id `${inputId}-label`. */
+  inputId?: string;
 }
 
 const ownerLinkedLookup = async (
@@ -26,6 +28,9 @@ export function renderEditField(
   context?: EditFieldContext,
 ) {
   const currentValue = value ?? '';
+  // Named by the label beside it, which each page draws in its own way.
+  const named = context?.inputId ? { id: context.inputId, 'aria-labelledby': `${context.inputId}-label` } : {};
+  const group = context?.inputId ? { role: 'group', 'aria-labelledby': `${context.inputId}-label` } : {};
   const inputClasses = "w-full px-3 py-2.5 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors text-gray-900 dark:text-white";
   const disabledClasses = "w-full px-3 py-2.5 bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-gray-500 dark:text-slate-400 cursor-not-allowed";
 
@@ -33,6 +38,7 @@ export function renderEditField(
   if (field.type === 'calculated' || field.type === 'hidden') {
     return (
       <input
+        {...named}
         type="text"
         value={String(currentValue)}
         disabled
@@ -48,6 +54,7 @@ export function renderEditField(
     case 'url':
       return (
         <input
+          {...named}
           type={field.type === 'email' ? 'email' : field.type === 'url' ? 'url' : 'text'}
           value={String(currentValue)}
           onChange={(e) => onChange(e.target.value)}
@@ -58,6 +65,7 @@ export function renderEditField(
     case 'long_text':
       return (
         <textarea
+          {...named}
           value={String(currentValue)}
           onChange={(e) => onChange(e.target.value)}
           rows={4}
@@ -70,8 +78,12 @@ export function renderEditField(
     case 'scale':
       return (
         <input
+          {...named}
           type="number"
-          value={String(currentValue)}
+          step="any"
+          // The number itself, not its text: React then leaves "1.0" alone while "1.05" is typed,
+          // where the text "1" would have replaced it.
+          value={typeof currentValue === 'number' ? currentValue : String(currentValue)}
           onChange={(e) => onChange(e.target.value ? Number(e.target.value) : null)}
           className={inputClasses}
         />
@@ -80,6 +92,7 @@ export function renderEditField(
     case 'date':
       return (
         <input
+          {...named}
           type="date"
           value={String(currentValue)}
           onChange={(e) => onChange(e.target.value)}
@@ -90,6 +103,7 @@ export function renderEditField(
     case 'time':
       return (
         <input
+          {...named}
           type="time"
           value={String(currentValue)}
           onChange={(e) => onChange(e.target.value)}
@@ -100,6 +114,7 @@ export function renderEditField(
     case 'datetime':
       return (
         <input
+          {...named}
           type="datetime-local"
           value={String(currentValue)}
           onChange={(e) => onChange(e.target.value)}
@@ -111,6 +126,7 @@ export function renderEditField(
     case 'multiple_choice':
       return (
         <select
+          {...named}
           value={String(currentValue)}
           onChange={(e) => onChange(e.target.value)}
           className={inputClasses}
@@ -127,7 +143,7 @@ export function renderEditField(
     case 'checkboxes': {
       const selectedValues = Array.isArray(currentValue) ? currentValue : [];
       return (
-        <div className="space-y-2">
+        <div {...group} className="space-y-2">
           {field.properties.options?.map((opt) => (
             <label key={opt.id} className="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg cursor-pointer">
               <input
@@ -162,7 +178,7 @@ export function renderEditField(
           </div>
         );
       }
-      return <p className="text-sm text-gray-400 dark:text-slate-500 italic">No files uploaded</p>;
+      return <p className="text-sm text-gray-500 dark:text-slate-400 italic">No files uploaded</p>;
 
     case 'location':
       if (currentValue && typeof currentValue === 'object' && 'latitude' in (currentValue as Record<string, unknown>)) {
@@ -174,7 +190,7 @@ export function renderEditField(
           </p>
         );
       }
-      return <p className="text-sm text-gray-400 dark:text-slate-500 italic">No location captured</p>;
+      return <p className="text-sm text-gray-500 dark:text-slate-400 italic">No location captured</p>;
 
     case 'signature':
       // A signature is a data-URL — editing it as text would corrupt it. Show a
@@ -183,7 +199,7 @@ export function renderEditField(
         return (
           <div className="space-y-1">
             <img src={currentValue} alt="Signature" className="max-h-24 rounded-lg border border-gray-200 dark:border-slate-700 bg-white" />
-            <p className="text-xs text-gray-400 dark:text-slate-500 italic">Signatures can't be edited here — value preserved.</p>
+            <p className="text-xs text-gray-500 dark:text-slate-400 italic">Signatures can't be edited here — value preserved.</p>
           </div>
         );
       }
@@ -193,37 +209,39 @@ export function renderEditField(
           return (
             <div className="space-y-1">
               <p className="text-base text-gray-900 dark:text-white" style={{ fontFamily: 'cursive' }}>{typedName}</p>
-              <p className="text-xs text-gray-400 dark:text-slate-500 italic">Typed signature — value preserved.</p>
+              <p className="text-xs text-gray-500 dark:text-slate-400 italic">Typed signature — value preserved.</p>
             </div>
           );
         }
       }
-      return <p className="text-sm text-gray-400 dark:text-slate-500 italic">No signature captured</p>;
+      return <p className="text-sm text-gray-500 dark:text-slate-400 italic">No signature captured</p>;
 
     case 'linked_record': {
       const targetFormId = field.properties?.targetFormId;
       if (context?.formId && targetFormId) {
         return (
-          <LinkedRecordInput
-            formId={context.formId}
-            targetFormId={targetFormId}
-            displayFieldIds={field.properties?.displayFieldIds}
-            searchFieldIds={field.properties?.searchFieldIds}
-            allowMultiple={field.properties?.allowMultiple}
-            value={value ?? (field.properties?.allowMultiple ? [] : null)}
-            onChange={onChange}
-            primaryColor={context.primaryColor ?? '#6366f1'}
-            placeholder={field.placeholder || `Select ${field.label}...`}
-            compact
-            lookup={ownerLinkedLookup}
-          />
+          <div {...group}>
+            <LinkedRecordInput
+              formId={context.formId}
+              targetFormId={targetFormId}
+              displayFieldIds={field.properties?.displayFieldIds}
+              searchFieldIds={field.properties?.searchFieldIds}
+              allowMultiple={field.properties?.allowMultiple}
+              value={value ?? (field.properties?.allowMultiple ? [] : null)}
+              onChange={onChange}
+              primaryColor={context.primaryColor ?? '#6366f1'}
+              placeholder={field.placeholder || `Select ${field.label}...`}
+              compact
+              lookup={ownerLinkedLookup}
+            />
+          </div>
         );
       }
       // Fallback when editing without a form context or unconfigured target form.
       return (
         <p className="text-sm text-gray-500 dark:text-slate-400">
           {currentValue ? String(Array.isArray(currentValue) ? currentValue.join(', ') : currentValue) : '—'}
-          <span className="block text-xs text-gray-400 dark:text-slate-500 italic mt-0.5">Linked record target form is not configured — value preserved.</span>
+          <span className="block text-xs text-gray-500 dark:text-slate-400 italic mt-0.5">Linked record target form is not configured — value preserved.</span>
         </p>
       );
     }
@@ -231,6 +249,7 @@ export function renderEditField(
     default:
       return (
         <input
+          {...named}
           type="text"
           value={String(currentValue)}
           onChange={(e) => onChange(e.target.value)}

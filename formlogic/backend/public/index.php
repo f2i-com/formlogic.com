@@ -1348,7 +1348,8 @@ $container->set(\FormLogic\Controllers\ExternalAppApiController::class, function
         $c->get(\FormLogic\Services\PlanService::class),
         $c->get(\FormLogic\Services\NativeRecordEventRouter::class),
         $c->get(\FormLogic\Services\NativeAppCalls::class),
-        $c->get(\FormLogic\Services\RateLimiter::class)
+        $c->get(\FormLogic\Services\RateLimiter::class),
+        $c->get(MySQLConnection::class)
     );
 });
 // Flow compilation (RUN-301 first slice, ADR-010): server-authoritative lowering of
@@ -1960,6 +1961,9 @@ $app->group('/api/admin', function (RouteCollectorProxy $group) use ($container,
     $group->get('/users', function ($request, $response) use ($ctrl) {
         return $ctrl()->listUsers($request, $response);
     });
+    $group->get('/audit', function ($request, $response) use ($ctrl) {
+        return $ctrl()->auditLog($request, $response);
+    });
     $group->get('/users/{id}', function ($request, $response) use ($ctrl, $adminArgs) {
         return $ctrl()->getUser($request, $response, $adminArgs($request));
     });
@@ -1984,6 +1988,9 @@ $app->group('/api/admin', function (RouteCollectorProxy $group) use ($container,
     });
     $group->put('/users/{id}/email', function ($request, $response) use ($ctrl, $adminArgs) {
         return $ctrl()->updateEmail($request, $response, $adminArgs($request));
+    });
+    $group->post('/users/{id}/sign-out', function ($request, $response) use ($ctrl, $adminArgs) {
+        return $ctrl()->signOutUser($request, $response, $adminArgs($request));
     });
     $group->get('/users/{id}/payments', function ($request, $response) use ($ctrl, $adminArgs) {
         return $ctrl()->listPayments($request, $response, $adminArgs($request));

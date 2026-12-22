@@ -10,7 +10,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AvailablePlugin, InstalledPlugin } from '../../types/app';
 
-const mocks = vi.hoisted(() => ({ adminGetPlugins: vi.fn() }));
+const mocks = vi.hoisted(() => ({ adminGetPlugins: vi.fn(), adminSetPluginSettings: vi.fn(), adminSetPluginEnabled: vi.fn(), adminRemovePlugin: vi.fn() }));
 vi.mock('../../lib/api', () => ({ api: mocks }));
 vi.mock('../../stores/toastStore', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('./AdminCameraCheckCard', () => ({ AdminCameraCheckCard: () => null }));
@@ -64,5 +64,39 @@ describe('AdminPluginsCard', () => {
     // An installed one lists the hosts it reaches, and an update says the ones it adds.
     expect(text).toContain('Reach api.sms.example over HTTPS');
     expect(text).toContain('New in this version: it would also reach api2.sms.example.');
+  });
+
+  const settable: InstalledPlugin = { ...installed, update: null, settingsSchema: [{ key: 'length', label: 'Code length', type: 'integer', min: 4, max: 10 }], settings: { length: 6 } } as unknown as InstalledPlugin;
+  const button = (label: string, within: ParentNode = document) => [...within.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent === label)!;
+  const write = async (value: string) => act(async () => {
+    const input = container.querySelector<HTMLInputElement>('input[type="number"]')!;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
+  it('keeps what is typed in a plugin\'s settings while something else changes, and shows what was saved', async () => {
+    mocks.adminGetPlugins.mockResolvedValue({ data: { installed: [settable], available: [], sandbox: {} } });
+    mocks.adminSetPluginEnabled.mockResolvedValue({});
+    mocks.adminSetPluginSettings.mockResolvedValue({});
+    await act(async () => root.render(<AdminPluginsCard />));
+    await write('8');
+    await act(async () => container.querySelector<HTMLButtonElement>('button[role="switch"]')!.click());
+    expect(mocks.adminSetPluginEnabled).toHaveBeenCalledWith('example.codes', false);
+    expect(container.querySelector<HTMLInputElement>('input[type="number"]')!.value).toBe('8');
+    await act(async () => button('Save settings').click());
+    expect(mocks.adminSetPluginSettings).toHaveBeenCalledWith('example.codes', { length: 8 });
+    expect(container.querySelector<HTMLInputElement>('input[type="number"]')!.value).toBe('8');
+  });
+
+  it('removes a plugin only once that is confirmed, and can read the list again after a failure', async () => {
+    mocks.adminGetPlugins.mockResolvedValueOnce({ error: 'The server is busy.' }).mockResolvedValue({ data: { installed: [settable], available: [], sandbox: {} } });
+    mocks.adminRemovePlugin.mockResolvedValue({});
+    await act(async () => root.render(<AdminPluginsCard />));
+    expect(container.querySelector('[role="alert"]')!.textContent).toBe('The server is busy.');
+    await act(async () => button('Try again').click());
+    await act(async () => button('Remove', container).click());
+    expect(mocks.adminRemovePlugin).not.toHaveBeenCalled();
+    await act(async () => button('Remove plugin').click());
+    expect(mocks.adminRemovePlugin).toHaveBeenCalledExactlyOnceWith('example.codes');
   });
 });

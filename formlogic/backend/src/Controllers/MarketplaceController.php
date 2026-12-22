@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FormLogic\Controllers;
 
 use FormLogic\Controllers\Concerns\JsonResponseTrait;
+use FormLogic\Helpers\IpResolver;
 use FormLogic\Services\AppService;
 use FormLogic\Services\AuditService;
 use FormLogic\Services\MarketplaceCommerceService;
@@ -215,12 +216,15 @@ class MarketplaceController
                 : $info['description'];
 
             $sourceVisibility = ($body['sourceVisibility'] ?? 'private') === 'open' ? 'open' : 'private';
-            $visibility = in_array($body['visibility'] ?? 'public', ['public', 'private', 'unlisted'], true)
-                ? (string) $body['visibility']
+            $visibility = in_array($body['visibility'] ?? null, ['public', 'private', 'unlisted'], true)
+                ? $body['visibility']
                 : 'public';
-            $billingModel = in_array($body['billingModel'] ?? 'free', ['free', 'one_time', 'subscription'], true)
-                ? (string) $body['billingModel']
+            $billingModel = in_array($body['billingModel'] ?? null, PackCatalogService::BILLING_MODELS, true)
+                ? $body['billingModel']
                 : 'free';
+            if (!is_numeric($body['priceCents'] ?? 0)) {
+                return $this->jsonError($response, 'priceCents must be a number', 400);
+            }
             $priceCents = max(0, min(10_000_000, (int) ($body['priceCents'] ?? 0)));
             if ($priceCents > 0 && $billingModel === 'free') {
                 $billingModel = 'one_time';
@@ -292,7 +296,7 @@ class MarketplaceController
                 'pluginMeta' => $info['pluginMeta'],
                 'version' => $version,
                 'changelog' => is_string($body['changelog'] ?? null) && trim($body['changelog']) !== ''
-                    ? trim($body['changelog'])
+                    ? mb_substr(trim($body['changelog']), 0, 10000)
                     : 'Initial release',
             ]);
 
@@ -365,7 +369,9 @@ class MarketplaceController
             if (empty($catalog['demo_enabled'])) {
                 return $this->jsonError($response, 'The publisher disabled this demo.', 404, 'demo_disabled');
             }
-            $session = $this->sandbox->createSession($catalog);
+            // An IPv6 visitor is counted by their /64, as the rate limits count them.
+            $address = IpResolver::rateLimitSubject(IpResolver::fromEnvironment()->getClientIp($request));
+            $session = $this->sandbox->createSession($catalog, $address);
             return $this->jsonResponse($response->withHeader('Cache-Control', 'no-store'), $session, 201);
         } catch (\Throwable $e) {
             return $this->demoFailure($response, $e);
@@ -856,6 +862,9 @@ class MarketplaceController
 
         $catalog = $this->catalog->getCatalogBySlug($slug);
         if (!$catalog || (($catalog['visibility'] ?? 'public') === 'private' && (string) ($catalog['publisher_id'] ?? '') !== $userId)) {
+            $catalog = $this->catalog->getLicensedCatalog($slug, $userId);
+        }
+        if (!$catalog) {
             return $this->jsonError($response, 'Listing not found', 404);
         }
         try {

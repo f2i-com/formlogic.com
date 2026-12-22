@@ -16,6 +16,7 @@ const h = vi.hoisted(() => ({ apps: [] as unknown[], summaries: {} as Record<str
 vi.mock('../lib/api', () => {
   const known: Record<string, unknown> = {
     getApps: vi.fn(() => h.appsAnswer ?? Promise.resolve({ data: { apps: h.apps, count: h.apps.length } })),
+    getForms: vi.fn(async () => ({ data: { forms: [] } })),
     getAppsSummary: vi.fn(async () => ({ data: { apps: h.summaries } })),
     getInstalledPacks: vi.fn(async () => ({ data: { installations: [] } })),
     getAIStatus: vi.fn(async () => ({ data: { available: false } })),

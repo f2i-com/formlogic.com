@@ -9,10 +9,12 @@ import { useAppStore } from '../../stores/appStore';
 import { useResourcePaths } from '../../components/admin/AdminActingContext';
 import { Header } from '../../components/layout/Header';
 import { useAppNavigationGuard } from '../../components/layout/useAppSectionSidebar';
+import { useLinkGuard } from '../../hooks/useLinkGuard';
 import { PageBody } from '../../components/layout/PageBody';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
+import { LoadFailure } from '../../components/ui/LoadFailure';
 import { PermissionMatrix } from '../../components/ui/PermissionMatrix';
 import { cn } from '../../lib/utils';
 import { api } from '../../lib/api';
@@ -34,6 +36,7 @@ function AppRoleEditorContent() {
   const backTo = useReturnTo(paths.appSub(`${appId}`, 'settings?tab=access'));
   const { fetchRoles, createRole, deleteRole, updateRole, fetchAppForms, getApp } = useAppStore();
   const [roles, setRoles] = useState<AppRole[]>([]);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [roleListOpen, setRoleListOpen] = useState(false);
   const [roleSearch, setRoleSearch] = useState('');
   const roleToggle = useRef<HTMLButtonElement>(null);
@@ -72,6 +75,7 @@ function AppRoleEditorContent() {
     if (dirty) setPendingNav({ to, state }); else navigate(to, { state });
   };
   useAppNavigationGuard(navGuarded);
+  useLinkGuard(dirty, (to) => navGuarded(to));
 
   const loadData = async (isCancelled: () => boolean = () => false) => {
     if (!appId) return;
@@ -79,12 +83,15 @@ function AppRoleEditorContent() {
     try {
       const [r, f] = await Promise.all([fetchRoles(appId), fetchAppForms(appId)]);
       if (isCancelled()) return;
+      // No forms read would leave every form's row out of the matrix below, as if it had none.
+      setLoadFailed(!r || !f);
+      if (!r || !f) return;
       setRoles(r);
       setAppForms(f);
       // Preserve an already-selected role if it still exists; otherwise select the first role.
       setSelectedRoleId((prev) => (prev && r.some((role) => role.id === prev) ? prev : (r[0]?.id ?? null)));
     } catch {
-      if (!isCancelled()) toast.error('Load failed', 'Could not load roles. Please refresh the page.');
+      if (!isCancelled()) setLoadFailed(true);
     } finally {
       if (!isCancelled()) setRolesLoading(false);
     }
@@ -271,6 +278,9 @@ function AppRoleEditorContent() {
         </div>
       )}
 
+      {loadFailed && !roles.length ? (
+        <LoadFailure title="We couldn't load this app's roles" onRetry={() => { setLoadFailed(false); void loadData(); }} />
+      ) : (
       <div className="grid grid-cols-1 items-start gap-4 @3xl/roles:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] @6xl/roles:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
         {/* Role list */}
         <div className="min-w-0 rounded-2xl border border-gray-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
@@ -360,7 +370,7 @@ function AppRoleEditorContent() {
             <input type="text" value={newRoleName} onChange={(e) => setNewRoleName(e.target.value)} placeholder="New role" aria-label="New role name"
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && newRoleName.trim()) handleCreateRole(); }}
               className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900 transition-all duration-200 focus:border-transparent focus:ring-2 focus:ring-primary-500 max-sm:min-h-11 max-sm:text-base dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
-            <Button type="button" size="sm" onClick={handleCreateRole} disabled={!newRoleName.trim() || saving} aria-label="Create role" leftIcon={<Plus className="size-4" />}>Add</Button>
+            <Button type="button" size="sm" onClick={handleCreateRole} disabled={!newRoleName.trim() || saving} aria-label="Add role" leftIcon={<Plus className="size-4" />}>Add</Button>
           </div>
           </div>
         </div>
@@ -423,6 +433,7 @@ function AppRoleEditorContent() {
           )}
         </div>
       </div>
+      )}
       </PageBody>
 
       <ConfirmDialog

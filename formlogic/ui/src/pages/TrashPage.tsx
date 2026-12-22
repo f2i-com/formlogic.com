@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Header } from '../components/layout/Header';
 import { PageBody } from '../components/layout/PageBody';
 import { Button } from '../components/ui/Button';
@@ -6,10 +7,16 @@ import { Spinner } from '../components/ui/Spinner';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { LoadFailure } from '../components/ui/LoadFailure';
 import { toast } from '../stores/toastStore';
+import { useAppStore } from '../stores/appStore';
+import { useAuthStore } from '../stores/authStore';
+import { useFormStore } from '../stores/formStore';
+import { useAdminActing, useResourcePaths } from '../components/admin/AdminActingContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { api } from '../lib/api';
+import { appClickPath } from '../lib/appNavigation';
 import { deferEffect } from '../lib/deferredEffect';
-import type { TrashItem } from '../lib/api';
+import { mapConcurrent } from '../lib/mapConcurrent';
+import type { AccountBackupImportResult, TrashItem } from '../lib/api';
 import { useAccountTimezone, formatDateTimeInZone } from '../lib/timezone';
 import { cn, parseServerDate } from '../lib/utils';
 import { LIST_BODY, LIST_BOX, LIST_CELL, LIST_HEAD, LIST_LABEL, LIST_ROW, LIST_TABLE, LIST_TH } from '../components/ui/listLook';
@@ -82,6 +89,9 @@ function contentsLine(item: TrashItem): string {
 export function TrashPage() {
   useDocumentTitle('Recycle bin');
   const tz = useAccountTimezone();
+  const navigate = useNavigate();
+  const acting = useAdminActing();
+  const paths = useResourcePaths();
   const [items, setItems] = useState<TrashItem[] | null>(null);
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('all');
@@ -95,6 +105,11 @@ export function TrashPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [purgeTarget, setPurgeTarget] = useState<TrashItem | null>(null);
   const [isPurging, setIsPurging] = useState(false);
+  const [confirmEmpty, setConfirmEmpty] = useState(false);
+  // How far emptying the bin has got; null when it is not being emptied.
+  const [emptied, setEmptied] = useState<{ done: number; of: number } | null>(null);
+  // One that is being restored right now is not in the way, and its snapshot is in use.
+  const purgeable = (items ?? []).filter((item) => item.status !== 'restoring');
 
   const load = useCallback(async () => {
     setError(null);
@@ -108,6 +123,21 @@ export function TrashPage() {
   }, []);
 
   useEffect(() => deferEffect(() => { void load(); }), [load]);
+
+  /** Opens what was just restored. A flow is not named in the answer, so there is no link for one. */
+  const openRestored = (item: TrashItem, restored: AccountBackupImportResult) => {
+    const form = item.kind === 'form' ? restored.forms[0] : undefined;
+    const app = item.kind === 'app' ? restored.apps[0] : undefined;
+    if (form) return { label: 'Open form', onClick: () => { navigate(paths.builder(form.id)); } };
+    if (!app) return undefined;
+    return {
+      label: 'Open app',
+      onClick: () => {
+        const held = useAppStore.getState().apps.find((a) => a.id === app.id);
+        navigate(acting ? paths.appSub(app.id, 'settings') : held ? appClickPath(held, useAuthStore.getState().user?.id) : `/apps/${app.id}/studio`);
+      },
+    };
+  };
 
   const handleRestore = async (item: TrashItem) => {
     setBusyId(item.id);
@@ -123,9 +153,14 @@ export function TrashPage() {
       if (r.forms.length) bits.push(`${r.forms.length} form${r.forms.length === 1 ? '' : 's'}`);
       if (r.flows) bits.push(`${r.flows} flow${r.flows === 1 ? '' : 's'}`);
       if (r.responses) bits.push(`${r.responses.toLocaleString()} record${r.responses === 1 ? '' : 's'}`);
-      toast.success(`Restored “${item.name}”`, bits.length ? `Back in place: ${bits.join(', ')}.` : undefined);
+      toast.success(`Restored “${item.name}”`, bits.length ? `Back in place: ${bits.join(', ')}.` : undefined, { action: openRestored(item, r) });
       for (const w of r.warnings ?? []) toast.warning('Restore note', w);
-      await load();
+      await Promise.all([
+        load(),
+        // Forms, Home and the sidebar show what these hold, which was read before the restore. An
+        // administrator's own lists are not the ones that changed.
+        ...(acting ? [] : [useFormStore.getState().refreshForms(), useAppStore.getState().fetchApps(true)]),
+      ]);
     } finally {
       setBusyId(null);
     }
@@ -140,11 +175,42 @@ export function TrashPage() {
         toast.error('Could not delete', res.error);
         return;
       }
-      toast.success(`“${purgeTarget.name}” deleted forever`);
+      if (res.data?.recordsKept) toast.info(`“${purgeTarget.name}” deleted, its records were kept`, res.data.message);
+      else toast.success(`“${purgeTarget.name}” deleted forever`);
       setPurgeTarget(null);
       await load();
     } finally {
       setIsPurging(false);
+    }
+  };
+
+  const handleEmpty = async () => {
+    const all = purgeable;
+    setEmptied({ done: 0, of: all.length });
+    try {
+      const results = await mapConcurrent(all, async (item) => {
+        const res = await api.purgeTrashItem(item.id);
+        setEmptied((now) => now && { ...now, done: now.done + 1 });
+        // Not there any more (another tab, or its 30 days were up): gone is what was asked for.
+        return { item, error: res.status === 404 ? undefined : res.error, recordsKept: res.data?.recordsKept === true };
+      });
+      const failed = results.filter((result) => result.error);
+      const gone = all.length - failed.length;
+      if (failed.length === 0) {
+        const kept = results.filter((result) => result.recordsKept).length;
+        toast.success('Recycle bin emptied', `${gone} item${gone === 1 ? '' : 's'} deleted forever.`
+          + (kept > 0 ? ` The records of ${kept} form${kept === 1 ? '' : 's'} were kept in a table something else uses.` : ''));
+      } else {
+        const names = failed.slice(0, 3).map(({ item }) => `“${item.name}”`).join(', ') + (failed.length > 3 ? ` and ${failed.length - 3} more` : '');
+        toast.error(
+          gone === 0 ? 'Nothing was deleted' : `${gone} of ${all.length} items deleted`,
+          `Still in the bin: ${names}. ${failed[0].error}`,
+        );
+      }
+      await load();
+    } finally {
+      setEmptied(null);
+      setConfirmEmpty(false);
     }
   };
 
@@ -209,6 +275,16 @@ export function TrashPage() {
                 <option value="recent">Newest first</option>
                 <option value="expiring">Expiring first</option>
               </select>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="ml-auto text-red-700 hover:bg-red-50 max-sm:min-h-11 dark:text-red-400 dark:hover:bg-red-500/10"
+                onClick={() => setConfirmEmpty(true)}
+                disabled={busyId !== null || purgeable.length === 0}
+                leftIcon={<Trash2 className="h-4 w-4" />}
+              >
+                Empty bin
+              </Button>
             </div>
           )}
           {items && items.length > 0 && !matches.length && (
@@ -304,6 +380,20 @@ export function TrashPage() {
         variant="danger"
         isLoading={isPurging}
       />
+
+      {/* The whole bin, whatever the search or the type filter shows of it, so the number says so. */}
+      <ConfirmDialog
+        isOpen={confirmEmpty}
+        onClose={() => { if (!emptied) setConfirmEmpty(false); }}
+        onConfirm={() => void handleEmpty()}
+        title="Empty the recycle bin?"
+        message={`${purgeable.length === 1 ? 'The one item in the bin' : `All ${purgeable.length} items in the bin`} will be permanently deleted, with the records and files kept in ${purgeable.length === 1 ? 'it' : 'them'}${matches.length < (items?.length ?? 0) ? ', including the ones your filters hide' : ''}. This can't be undone.`}
+        confirmLabel="Delete everything"
+        variant="danger"
+        isLoading={emptied !== null}
+      >
+        {emptied && <p role="status" className="text-sm tabular-nums text-gray-500 dark:text-slate-400">Deleted {emptied.done} of {emptied.of}…</p>}
+      </ConfirmDialog>
     </div>
   );
 }

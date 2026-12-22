@@ -75,9 +75,9 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <main className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-current app-text-primary" role="status" aria-label="Loading app" />
-      </div>
+      </main>
     );
   }
 
@@ -169,13 +169,13 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
     };
 
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4" style={welcome ? welcomeStyle(welcome.look) : undefined}>
+      <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4" style={welcome ? welcomeStyle(welcome.look) : undefined}>
         <div className="w-full max-w-md">
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-700/60 p-8 shadow-lg shadow-gray-900/[0.04] dark:shadow-black/20">
             {welcome ? (
               <div className="mb-6">
                 <AppWelcomeBanner welcome={welcome} mode="login" className="mb-6" />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white tracking-tight">Sign in to {welcome.app.name}</h2>
+                <h1 className="text-xl font-semibold text-gray-900 dark:text-white tracking-tight">Sign in to {welcome.app.name}</h1>
                 <p className="text-sm text-gray-500 dark:text-slate-400 mt-1">With your FormLogic account.</p>
               </div>
             ) : (
@@ -183,7 +183,7 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
               <div className="w-12 h-12 mx-auto rounded-full bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center mb-3">
                 <Lock className="h-6 w-6 text-primary-600 dark:text-primary-400" />
               </div>
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-white tracking-tight">Sign in to continue</h2>
+              <h1 className="text-xl font-semibold text-gray-900 dark:text-white tracking-tight">Sign in to continue</h1>
               <p className="text-sm text-gray-500 dark:text-slate-400 mt-1">Please log in to access this app</p>
             </div>
             )}
@@ -296,14 +296,14 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
             </p>
             </>)}
 
-            <p className="mt-4 text-center text-sm text-gray-500 dark:text-slate-500">
-              <a href="/" className="text-gray-400 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white">
+            <p className="mt-4 text-center text-sm text-gray-500 dark:text-slate-400">
+              <a href="/" className="text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white">
                 &larr; Back to home
               </a>
             </p>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -321,12 +321,12 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
       }
     };
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4">
+      <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4">
         <div className="text-center max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-700/60 p-8 shadow-lg shadow-gray-900/[0.04] dark:shadow-black/20">
           <div className="w-12 h-12 mx-auto rounded-full bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center mb-4">
             <ShieldCheck className="h-6 w-6 text-primary-600 dark:text-primary-400" />
           </div>
-          <h2 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">For {gate.asks}</h2>
+          <h1 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">For {gate.asks}</h1>
           {gate.available
             ? <p className="text-gray-500 dark:text-slate-400 mb-6">{appName} asks its members for this before it opens, through {gate.pluginName}.</p>
             : <p className="text-gray-500 dark:text-slate-400 mb-6">This app needs a plugin that is not available on this site at the moment. Ask the app&apos;s owner.</p>}
@@ -335,7 +335,7 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
             <a href="/" className="text-sm text-gray-400 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white">Go to Home</a>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -357,27 +357,27 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
 
     if (membershipInfo.status === 'pending') {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4">
+        <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4">
           <div className="text-center max-w-md mx-auto">
             <div className="w-12 h-12 mx-auto rounded-full bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center mb-4">
               <Clock className="h-6 w-6 text-amber-500 dark:text-amber-400" />
             </div>
-            <h2 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">Awaiting approval</h2>
+            <h1 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">Awaiting approval</h1>
             <p className="text-gray-500 dark:text-slate-400 mb-4">Your request to join {membershipInfo.appName} is pending an admin's approval. You'll get access once it's approved.</p>
             <a href="/" className="text-sm app-text-primary hover:underline">Go to Home</a>
           </div>
-        </div>
+        </main>
       );
     }
 
     if (membershipInfo.canSelfRegister) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4">
+        <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4">
           <div className="text-center max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-700/60 p-8 shadow-lg shadow-gray-900/[0.04] dark:shadow-black/20">
             <div className="w-12 h-12 mx-auto rounded-full bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center mb-4">
               <UserPlus className="h-6 w-6 text-primary-600 dark:text-primary-400" />
             </div>
-            <h2 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">Join {membershipInfo.appName}</h2>
+            <h1 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">Join {membershipInfo.appName}</h1>
             <p className="text-gray-500 dark:text-slate-400 mb-6">You're not a member yet. Join to start using this app.</p>
             {joinError && (
               <div role="alert" className="flex items-center gap-2 p-3 mb-3 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 rounded-xl border border-red-200 dark:border-red-500/20 text-left">
@@ -390,7 +390,7 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
               <a href="/" className="text-sm text-gray-400 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white">Go to Home</a>
             </div>
           </div>
-        </div>
+        </main>
       );
     }
 
@@ -400,12 +400,12 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
     // keep today's generic fall-through below.
     if (membershipInfo.status === 'none') {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4">
+        <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4">
           <div className="text-center max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-700/60 p-8 shadow-lg shadow-gray-900/[0.04] dark:shadow-black/20">
             <div className="w-12 h-12 mx-auto rounded-full bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center mb-4">
               <Mail className="h-6 w-6 text-primary-600 dark:text-primary-400" />
             </div>
-            <h2 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">Invitation required</h2>
+            <h1 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">Invitation required</h1>
             <p className="text-gray-500 dark:text-slate-400 mb-6">
               {membershipInfo.appName} doesn't allow self-registration. Ask the app's administrator to send an invite to your email
               {' '}({user.email}), or contact{' '}
@@ -414,7 +414,7 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
             </p>
             <a href="/" className="text-sm text-gray-400 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white">Go to Home</a>
           </div>
-        </div>
+        </main>
       );
     }
   }
@@ -423,9 +423,9 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
   // loader rather than flashing "Access Denied" before we know the user can join.
   if (user && !config && !membershipChecked) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <main className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-current app-text-primary" role="status" aria-label="Loading" />
-      </div>
+      </main>
     );
   }
 
@@ -436,7 +436,7 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
       (typeof navigator !== 'undefined' && navigator.onLine === false) ||
       (!!error && /failed to fetch|networkerror|load failed/i.test(error));
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950">
+      <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950">
         <div className="text-center max-w-md mx-auto px-4">
           <div className="w-12 h-12 mx-auto rounded-full bg-red-50 dark:bg-red-500/10 flex items-center justify-center mb-4">
             <AlertCircle className="h-6 w-6 text-red-500 dark:text-red-400" />
@@ -445,13 +445,13 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
               string ("Unable to Load — Failed to fetch"), which reads like the app is
               broken. Name the connectivity case and say what happens to work already
               submitted; keep the raw message only for cases that are not connectivity. */}
-          <h2 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">
+          <h1 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white tracking-tight">
             {offlineLike
               ? "You're offline"
               : error?.includes('403') || error?.includes('401') || error?.includes('denied') || error?.includes('permission')
                 ? 'Access Denied'
                 : 'Unable to Load'}
-          </h2>
+          </h1>
           <p className="text-gray-500 dark:text-slate-400 mb-4">
             {offlineLike
               ? 'This app needs a connection to open. Anything you already submitted is saved and will send by itself once you’re back online.'
@@ -462,7 +462,7 @@ export function AppRuntimeAuthGuard({ children }: AppRuntimeAuthGuardProps) {
             <a href="/" className="text-sm app-text-primary hover:underline">Go to Home</a>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 

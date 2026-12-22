@@ -219,7 +219,7 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
 
   if (widgets.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-center text-gray-400 dark:text-slate-500">
+      <div className="flex flex-col items-center justify-center py-20 text-center text-gray-500 dark:text-slate-400">
         <LayoutGrid className="h-8 w-8 mb-3" />
         <p className="text-sm">This dashboard has no widgets yet.</p>
       </div>
@@ -658,7 +658,7 @@ export function WidgetView(p: WidgetViewProps) {
   ) : null;
   const header = (w.title || viewAll) ? (
     <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-1.5 shrink-0">
-      {w.title ? <h3 className="truncate text-sm font-semibold tracking-tight text-gray-900 dark:text-white">{w.title}</h3> : <span />}
+      {w.title ? <h2 className="truncate text-sm font-semibold tracking-tight text-gray-900 dark:text-white">{w.title}</h2> : <span />}
       {viewAll}
     </div>
   ) : null;
@@ -718,12 +718,12 @@ export function WidgetView(p: WidgetViewProps) {
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium text-gray-900 dark:text-white">{title}</span>
-                      {sub && <span className="block truncate text-xs text-gray-400 dark:text-slate-500">{sub}</span>}
+                      {sub && <span className="block truncate text-xs text-gray-500 dark:text-slate-400">{sub}</span>}
                     </span>
                     {cfg?.metaField && (
                       <span className="max-w-[40%] shrink-0 text-right">
                         <span className="block truncate text-sm font-medium tabular-nums text-gray-700 dark:text-slate-200">{meta || '—'}</span>
-                        {metaTime && <span className="block text-[11px] text-gray-400 dark:text-slate-500">{metaTime}</span>}
+                        {metaTime && <span className="block text-[11px] text-gray-500 dark:text-slate-400">{metaTime}</span>}
                       </span>
                     )}
                     {clickable && !cfg?.metaField && <RowChevron />}
@@ -792,7 +792,7 @@ export function WidgetView(p: WidgetViewProps) {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium text-gray-900 dark:text-white">{row.title}</span>
-                    <span className="block truncate text-xs text-gray-400 dark:text-slate-500">{row.formName} · {formatRelativeTime(row.submittedAt)}</span>
+                    <span className="block truncate text-xs text-gray-500 dark:text-slate-400">{row.formName} · {formatRelativeTime(row.submittedAt)}</span>
                   </span>
                   {p.onOpenRecord && <RowChevron />}
                 </button>
@@ -840,7 +840,7 @@ function WidgetError({ canEdit, detail, onRetry, retrying }: { canEdit?: boolean
     return <WidgetEmpty icon={<AlertCircle className="h-6 w-6 opacity-70" />} text="Couldn't load this widget." />;
   }
   return (
-    <div className="flex h-full min-h-[72px] flex-col items-center justify-center overflow-auto py-4 text-center text-gray-400 dark:text-slate-500">
+    <div className="flex h-full min-h-[72px] flex-col items-center justify-center overflow-auto py-4 text-center text-gray-500 dark:text-slate-400">
       <AlertCircle className="h-6 w-6 opacity-70" />
       <p className="mt-2 text-sm">Couldn't load this widget.</p>
       {(onRetry || detail) && (
@@ -879,7 +879,7 @@ function WidgetError({ canEdit, detail, onRetry, retrying }: { canEdit?: boolean
 /** Quiet empty / error state shared by every widget kind. */
 function WidgetEmpty({ icon, text }: { icon: ReactNode; text: string }) {
   return (
-    <div className="flex h-full min-h-[72px] flex-col items-center justify-center py-6 text-center text-gray-400 dark:text-slate-500">
+    <div className="flex h-full min-h-[72px] flex-col items-center justify-center py-6 text-center text-gray-500 dark:text-slate-400">
       {icon}
       <p className="mt-2 text-sm">{text}</p>
     </div>

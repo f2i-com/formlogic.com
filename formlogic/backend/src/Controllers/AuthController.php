@@ -726,6 +726,7 @@ class AuthController
                     'failedForms' => $result['failedForms'],
                     'pendingCleanup' => $result['pendingCleanup'],
                     'pendingTrash' => $result['pendingTrash'],
+                    'pendingEncryption' => $result['pendingEncryption'],
                     'message' => 'Some of your data could not be deleted, so your account was NOT closed. Nothing is lost — please retry; deletion resumes where it left off.',
                 ], 503);
             }

@@ -51,7 +51,7 @@ export function DocumentBuilder({ document: doc, reports, appName, onClose, onSa
   };
 
   const fieldCls = 'w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-950/50 text-sm text-gray-900 dark:text-white px-3 py-2 focus:outline-none focus:ring-2 app-ring-primary';
-  const sectionLabel = 'text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500';
+  const sectionLabel = 'text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400';
 
   return (
     <Modal isOpen onClose={onClose} title={doc ? 'Edit PDF document' : 'New PDF document'} size="2xl">
@@ -63,7 +63,7 @@ export function DocumentBuilder({ document: doc, reports, appName, onClose, onSa
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Q3 performance review" className={`mt-1.5 ${fieldCls}`} />
           </div>
           <div>
-            <label className={sectionLabel}>Intro <span className="normal-case font-normal text-gray-400">(optional)</span></label>
+            <label className={sectionLabel}>Intro <span className="normal-case font-normal text-gray-500 dark:text-slate-400">(optional)</span></label>
             <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="A short summary shown under the title" className={`mt-1.5 ${fieldCls}`} />
           </div>
 
@@ -81,11 +81,11 @@ export function DocumentBuilder({ document: doc, reports, appName, onClose, onSa
             )}
 
             <div className="mt-2 space-y-2">
-              {blocks.length === 0 && <p className="text-xs text-gray-400 dark:text-slate-500 py-4 text-center">No content yet. Add a text block or a chart.</p>}
+              {blocks.length === 0 && <p className="text-xs text-gray-500 dark:text-slate-400 py-4 text-center">No content yet. Add a text block or a chart.</p>}
               {blocks.map((block, i) => (
                 <div key={block.id} className="rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50/60 dark:bg-slate-950/40 p-3">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
                       {block.kind === 'text' ? <><Type className="h-3.5 w-3.5" /> Text</> : <><BarChart3 className="h-3.5 w-3.5" /> Chart</>}
                     </span>
                     <div className="flex items-center gap-0.5">

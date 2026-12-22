@@ -46,6 +46,9 @@ class WebhookController
         }
 
         $data = $request->getParsedBody();
+        if (!is_array($data)) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'Invalid request body'], 400);
+        }
         $url = $data['url'] ?? '';
         $events = $data['events'] ?? [];
         $description = $data['description'] ?? null;
@@ -65,11 +68,8 @@ class WebhookController
             return $this->jsonResponse($response, ['error' => true, 'message' => 'At least one event is required'], 400);
         }
 
-        $allowedEvents = ['response.created', 'response.updated', 'response.deleted', 'form.published'];
-        foreach ($events as $event) {
-            if (!in_array($event, $allowedEvents, true)) {
-                return $this->jsonResponse($response, ['error' => true, 'message' => "Invalid event: $event"], 400);
-            }
+        if (($problem = WebhookService::problemWith($data)) !== null) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => $problem], 400);
         }
 
         try {
@@ -121,12 +121,9 @@ class WebhookController
             if (!is_array($data['events']) || empty($data['events'])) {
                 return $this->jsonResponse($response, ['error' => true, 'message' => 'Events must be a non-empty array'], 400);
             }
-            $allowedEvents = ['response.created', 'response.updated', 'response.deleted', 'form.published'];
-            foreach ($data['events'] as $event) {
-                if (!in_array($event, $allowedEvents, true)) {
-                    return $this->jsonResponse($response, ['error' => true, 'message' => "Invalid event: $event"], 400);
-                }
-            }
+        }
+        if (($problem = WebhookService::problemWith($data)) !== null) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => $problem], 400);
         }
 
         // Only allow known fields to prevent mass-assignment

@@ -51,12 +51,12 @@ export function StatCard({
                   {trend.pct === null ? 'New' : `${trend.pct >= 0 ? '+' : ''}${trend.pct}%`}
                 </span>
                 {trend.label && (
-                  <span className="text-[11px] text-gray-400 dark:text-slate-500">{trend.label}</span>
+                  <span className="text-[11px] text-gray-500 dark:text-slate-400">{trend.label}</span>
                 )}
               </p>
             )}
             {subtext && (
-              <p className="text-xs text-gray-400 dark:text-slate-500 mt-0.5">{subtext}</p>
+              <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">{subtext}</p>
             )}
           </div>
           <div className={`p-2.5 rounded-xl flex-shrink-0 ${iconBg} group-hover:scale-105 transition-transform duration-300`}>

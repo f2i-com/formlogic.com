@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback, useMemo, useRef, memo, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef, memo, type CSSProperties } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { logger } from '../lib/logger';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useCreateFormFlow } from '../hooks/useCreateFormFlow';
+import { useFreshForms } from '../hooks/useFreshForms';
 import {
   Plus,
   Search,
@@ -44,7 +45,7 @@ import { LoadFailure } from '../components/ui/LoadFailure';
 import { Skeleton } from '../components/ui/Skeleton';
 import { ShowMore } from '../components/ui/ShowMore';
 import { DynamicIcon } from '../components/ui/DynamicIcon';
-import { useFormStore, flushFormSaves } from '../stores/formStore';
+import { useFormStore, flushFormSaves, hasItsFields } from '../stores/formStore';
 import { useAppStore } from '../stores/appStore';
 import { useAuthStore } from '../stores/authStore';
 import { useResponseStore } from '../stores/responseStore';
@@ -58,7 +59,7 @@ import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { api } from '../lib/api';
 import { loadUiCache, saveUiCache } from '../lib/uiCache';
 import { loadAppGroupsCache, fetchAppGroups, type AppGroup } from '../lib/appGroups';
-import { actionsMenuPosition, isMenuScroll } from '../lib/actionsMenu';
+import { actionsMenuPosition, isMenuScroll, moveMenuFocus } from '../lib/actionsMenu';
 import type { PackInstallation } from '../lib/api';
 import type { Form } from '../types/form';
 // E2EE private forms: lock badge next to the form name (list payload `isPrivate`) —
@@ -178,27 +179,6 @@ function TabCount({ n }: { n: number }) {
       {n}
     </span>
   );
-}
-
-function moveMenuFocus(e: ReactKeyboardEvent<HTMLDivElement>) {
-  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-  e.preventDefault();
-  e.stopPropagation();
-  const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'));
-  if (items.length === 0) return;
-  const current = items.indexOf(document.activeElement as HTMLButtonElement);
-  const next = current < 0
-    ? (e.key === 'ArrowDown' ? 0 : items.length - 1)
-    : (e.key === 'ArrowDown'
-      ? (current + 1) % items.length
-      : (current - 1 + items.length) % items.length);
-  // As on open, focus never scrolls the page; the item is revealed by scrolling
-  // the menu's own box, which the scroll listener ignores.
-  const item = items[next];
-  const menu = e.currentTarget;
-  item.focus({ preventScroll: true });
-  if (item.offsetTop < menu.scrollTop) menu.scrollTop = item.offsetTop;
-  else if (item.offsetTop + item.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = item.offsetTop + item.offsetHeight - menu.clientHeight;
 }
 
 // Extracted outside FormsList so React maintains a stable component identity across renders
@@ -344,7 +324,7 @@ const FormCard = memo(function FormCard({
                   ref={menuRef}
                   role="menu"
                   aria-label={`Actions for ${form.title || 'Untitled Form'}`}
-                  onKeyDown={moveMenuFocus}
+                  onKeyDown={(e) => moveMenuFocus(e, onMenuClose)}
                   className="absolute w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl shadow-gray-900/10 dark:shadow-black/30 border border-gray-200/80 dark:border-slate-800 py-1 ring-1 ring-black/5 dark:ring-white/[0.06] overflow-hidden overflow-y-auto overscroll-contain"
                   style={actionsMenuPosition(activeMenuRect)}
                 >
@@ -647,7 +627,7 @@ const FormListRow = memo(function FormListRow({
               ref={menuRef}
               role="menu"
               aria-label={`Actions for ${title}`}
-              onKeyDown={moveMenuFocus}
+              onKeyDown={(e) => moveMenuFocus(e, onMenuClose)}
               className="absolute w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl shadow-gray-900/10 dark:shadow-black/30 border border-gray-200/80 dark:border-slate-800 py-1 ring-1 ring-black/5 dark:ring-white/[0.06] overflow-hidden overflow-y-auto overscroll-contain"
               style={actionsMenuPosition(activeMenuRect)}
             >
@@ -716,6 +696,7 @@ function useLibraryView(userId: string | undefined) {
 
 export function FormsList() {
   useDocumentTitle('Forms');
+  useFreshForms();
   const navigate = useNavigate();
   const { forms, setActiveForm, deleteForm, duplicateForm, updateForm } = useFormStore();
   const addFormToApp = useAppStore((s) => s.addFormToApp);
@@ -947,7 +928,12 @@ export function FormsList() {
     navigate(path, { state: path.startsWith('/builder/') ? builderState : undefined });
   }, [navigate, builderState]);
 
+  const duplicating = useRef(false);
   const handleDuplicate = useCallback(async (id: string) => {
+    // The menu used to stay open until the copy was made, and a second click made a second one.
+    if (duplicating.current) return;
+    duplicating.current = true;
+    setActiveMenu(null);
     try {
       const newForm = await duplicateForm(id);
       if (newForm) {
@@ -964,8 +950,9 @@ export function FormsList() {
     } catch (error) {
       logger.error('Failed to duplicate form:', error);
       toast.error('Failed to duplicate form', 'Please try again');
+    } finally {
+      duplicating.current = false;
     }
-    setActiveMenu(null);
   }, [duplicateForm, setActiveForm, navigate, selectedAppId, addFormToApp]);
 
   const handleMenuToggle = useCallback((id: string, rect: DOMRect) => {
@@ -989,7 +976,13 @@ export function FormsList() {
   // believing a link was live when it 404s. Wait for the flush and roll the local status
   // back if the server refused (the builder already does this; the list did not).
   const handleStatusChange = useCallback(async (id: string, status: 'draft' | 'published' | 'archived') => {
-    const previous = useFormStore.getState().forms.find((f) => f.id === id)?.status;
+    const form = useFormStore.getState().forms.find((f) => f.id === id);
+    const previous = form?.status;
+    // As in the builder: a link to a form with nothing in it helps nobody.
+    if (status === 'published' && form && (hasItsFields(form) ? form.fields.length : form.fieldCount ?? 0) === 0) {
+      toast.warning('Add a field first', 'Your form needs at least one field before publishing.');
+      return;
+    }
     try {
       await updateForm(id, { status });
       const cloud = useFormStore.getState().storageMode === 'api' && !api.isDemoMode();
@@ -1100,7 +1093,8 @@ export function FormsList() {
   }, [forms, viewForms, query, matchesPackFilter, compareForms]);
 
   const tabs = useMemo(() => [
-    { value: 'all', label: 'All', forms: filteredForms },
+    // Archiving takes a form out of the way: it has its own tab.
+    { value: 'all', label: 'All', forms: filteredForms.filter((f) => f.status !== 'archived') },
     { value: 'published', label: 'Published', forms: filteredForms.filter((f) => f.status === 'published') },
     { value: 'draft', label: 'Drafts', forms: filteredForms.filter((f) => f.status === 'draft') },
     { value: 'archived', label: 'Archived', forms: filteredForms.filter((f) => f.status === 'archived') },
@@ -1434,7 +1428,7 @@ export function FormsList() {
         <div className="mt-4 mb-1 flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1" data-bot-showcase="forms-filter">
           <h2 className="mr-auto flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white" aria-live="polite">
             {query ? 'Matching forms' : selectedAppId ? 'App forms' : appGroups.length ? includeApps ? 'All forms' : 'Standalone forms' : 'Your forms'}
-            <TabCount n={filteredForms.length} />
+            <TabCount n={tabs[0].forms.length} />
           </h2>
           {!query && !selectedAppId && appGroups.length > 0 && (
             <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -1477,6 +1471,14 @@ export function FormsList() {
                   title={currentTab === 'draft' ? 'No drafts' : `No ${currentTab} forms`}
                   description="Choose another status to see the other forms in this view."
                   action={<Button variant="outline" onClick={() => changeTab('all')}>Show all statuses</Button>}
+                  className={EMPTY_SHELL_CLASS}
+                />
+              ) : currentTab === 'all' && filteredForms.length ? (
+                <EmptyState
+                  icon={Archive}
+                  title={query ? 'Only archived forms match' : 'Every form here is archived'}
+                  description="Archived forms are kept in their own tab, with their responses."
+                  action={<Button variant="outline" onClick={() => changeTab('archived')}>Show archived forms</Button>}
                   className={EMPTY_SHELL_CLASS}
                 />
               ) : query || packFilter !== 'all' ? (

@@ -185,11 +185,21 @@ it('reads everything again when the Plans card changes where the site\'s AI runs
 it('stops one app\'s AI with a reason its owner sees', async () => {
   vi.spyOn(api, 'adminGetAppAi').mockResolvedValue({ data: adminView() });
   vi.spyOn(api, 'adminGetSiteAiDesktop').mockResolvedValue(noComputers);
-  vi.spyOn(window, 'prompt').mockReturnValue('Complaints');
   const block = vi.spyOn(api, 'adminBlockAppAi').mockResolvedValue({ data: adminView({ apps: [{ ...adminView().apps[0], blocked: true, blockedReason: 'Complaints' }] }) });
   await mount();
+  const dialogButton = (label: string) => [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find((b) => b.textContent === label)!;
+  // Cancel changes nothing.
   await act(async () => button('Stop its AI')!.click());
-  expect(block).toHaveBeenCalledWith('app-1', true, 'Complaints');
+  await act(async () => dialogButton('Cancel').click());
+  expect(block).not.toHaveBeenCalled();
+  await act(async () => button('Stop its AI')!.click());
+  const why = document.querySelector<HTMLInputElement>('[role="dialog"] input')!;
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(why, 'Complaints');
+    why.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await act(async () => dialogButton('Stop its AI').click());
+  expect(block).toHaveBeenCalledExactlyOnceWith('app-1', true, 'Complaints');
   expect(container.textContent).toContain('Stopped');
   expect(button('Allow again')).toBeDefined();
 });

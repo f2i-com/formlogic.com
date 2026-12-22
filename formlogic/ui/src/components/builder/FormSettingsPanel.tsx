@@ -16,7 +16,8 @@ interface FormSettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
   settings: FormSettings;
-  onSave: (settings: FormSettings) => void;
+  /** Resolves to false when the server did not take the settings. */
+  onSave: (settings: FormSettings) => void | Promise<boolean>;
   formId?: string;
   /** E2EE: whether the form is already end-to-end encrypted (read-only status then). */
   isPrivate?: boolean;
@@ -29,6 +30,7 @@ type SettingsTab = 'presentation' | 'behavior' | 'notifications' | 'access' | 'w
 export function FormSettingsModal({ isOpen, onClose, settings, onSave, formId, isPrivate, onEncryptionEnabled }: FormSettingsModalProps) {
   const [editedSettings, setEditedSettings] = useState<FormSettings>(() => normalizeFormSettings(settings));
   const [activeTab, setActiveTab] = useState<SettingsTab>('presentation');
+  const [saving, setSaving] = useState(false);
 
   // Re-seed the edit buffer every time the modal opens so it reflects the CURRENT
   // form.settings (the modal stays mounted, so without this it keeps stale
@@ -66,9 +68,14 @@ export function FormSettingsModal({ isOpen, onClose, settings, onSave, formId, i
     setEditedSettings((prev) => ({ ...prev, ...updates }));
   };
 
-  const handleSave = () => {
-    onSave(editedSettings);
-    toast.success('Settings saved', 'Form settings have been updated');
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      // The builder keeps a change it could not save, and says so with a way to try again.
+      if ((await onSave(editedSettings)) !== false) toast.success('Settings saved', 'Form settings have been updated');
+    } finally {
+      setSaving(false);
+    }
     onClose();
   };
 
@@ -376,7 +383,7 @@ export function FormSettingsModal({ isOpen, onClose, settings, onSave, formId, i
           <Button variant="outline" onClick={onClose} className="max-sm:min-h-11">
             Cancel
           </Button>
-          <Button onClick={handleSave} disabled={!dirty} className="max-sm:min-h-11">
+          <Button onClick={() => void handleSave()} disabled={!dirty && !saving} isLoading={saving} className="max-sm:min-h-11">
             Save settings
           </Button>
         </div>

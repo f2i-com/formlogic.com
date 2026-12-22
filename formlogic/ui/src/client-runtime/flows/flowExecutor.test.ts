@@ -376,6 +376,26 @@ describe('executeFlow — nodes', () => {
     expect(submitResponse).toHaveBeenCalledWith('form-1', { note: 'again' }, { flowRunId: 'run-7' });
   });
 
+  it('a write to an app names the run it is made for too, so a flow cannot start itself for ever', async () => {
+    const nativeRecordAction = vi.fn(async () => ({ record: { id: 1 } }));
+    const nativeAppRequest = vi.fn(async () => ({ status: 200, ok: true, body: {} }));
+    const graph: WorkflowGraph = {
+      nodes: [
+        { id: 'in', type: 'input' },
+        { id: 'write', type: 'native_record_action', data: { appId: 'app-1', table: 'loads', operation: 'create', values: { crop: 'Oats' } } },
+        { id: 'call', type: 'native_app_request', data: { appId: 'app-1', method: 'POST', path: '/api/touch' } },
+      ],
+      edges: [{ source: 'in', target: 'write' }, { source: 'write', target: 'call' }],
+    };
+    const outcome = await executeFlow(graph, { inputs: {}, deps: fakeDeps({ nativeRecordAction, nativeAppRequest }), runId: 'run-7' });
+    expect(outcome.status).toBe('done');
+    expect(nativeRecordAction).toHaveBeenCalledWith(expect.objectContaining({ table: 'loads', flowRunId: 'run-7' }));
+    expect(nativeAppRequest).toHaveBeenCalledWith(expect.objectContaining({ path: '/api/touch', flowRunId: 'run-7' }));
+    // A test run has no run log to name.
+    await executeFlow(graph, { inputs: {}, deps: fakeDeps({ nativeRecordAction, nativeAppRequest }) });
+    expect(nativeRecordAction).toHaveBeenLastCalledWith(expect.not.objectContaining({ flowRunId: expect.anything() }));
+  });
+
   it('an unknown node type fails the run with invalid_flow naming the node', async () => {
     const graph: WorkflowGraph = {
       nodes: [

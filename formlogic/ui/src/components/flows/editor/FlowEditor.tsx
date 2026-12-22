@@ -669,7 +669,7 @@ function FlowEditorInner({ flow, onBack, onSave, onOpenTestRun, onToggleHistory,
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">{flow.name}</p>
-              <p className="truncate text-[10px] text-gray-400 dark:text-slate-500">
+              <p className="truncate text-[10px] text-gray-500 dark:text-slate-400">
                 {nodes.length} step{nodes.length === 1 ? '' : 's'} · {scopeLabel ?? (flow.appId ? 'App flow' : 'Workspace flow')}
               </p>
             </div>

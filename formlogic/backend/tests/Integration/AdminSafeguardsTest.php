@@ -431,6 +431,165 @@ class AdminSafeguardsTest extends TestCase
         $this->assertSame(1, (int) $count->fetchColumn());
     }
 
+    public function testAnAdministratorIsNotToldAboutTheirOwnAccount(): void
+    {
+        $email = $this->createMock(EmailService::class);
+        $email->expects($this->never())->method('send');
+        (new AdminSupportActivity(self::$mysql, self::$audit, $email))->opened(self::$auth->getUserById($this->adminId), $this->adminId, null);
+        $count = self::$pdo->prepare("SELECT COUNT(*) FROM audit_log WHERE action = 'admin.support_opened' AND resource_id = ?");
+        $count->execute([$this->adminId]);
+        $this->assertSame(0, (int) $count->fetchColumn());
+    }
+
+    public function testAnOwnerSeesARestoreAndACodeTrustChange(): void
+    {
+        self::$audit->log('admin.backup_restore', 'admin', $this->ownerId, $this->adminId, null, []);
+        self::$audit->log('admin.verify_code_trust', 'user', $this->ownerId, $this->adminId, null, []);
+        $what = array_column((new AdminSupportActivity(self::$mysql, self::$audit))->recentFor($this->ownerId), 'what');
+        $this->assertContains('An administrator restored a backup into your account', $what);
+        $this->assertContains('An administrator allowed your apps to run as host JavaScript', $what);
+    }
+
+    // ── A malformed request changes nothing ──────────────────────────────────
+
+    /** @return array<string, array{array<string, mixed>}> */
+    public static function notFlags(): array
+    {
+        return ['text' => [['isAdmin' => 'true', 'enabled' => 'true']], 'number' => [['isAdmin' => 1, 'enabled' => 1]], 'missing' => [[]]];
+    }
+
+    /** @param array<string, mixed> $body */
+    #[\PHPUnit\Framework\Attributes\DataProvider('notFlags')]
+    public function testASwitchThatIsNotTrueOrFalseChangesNothing(array $body): void
+    {
+        $other = $this->user(true);
+        try {
+            self::$pdo->prepare("UPDATE users SET cloud_until = '2099-01-01 00:00:00' WHERE id = ?")->execute([$other]);
+            $fresh = static fn (): ResponseInterface => (new ResponseFactory())->createResponse();
+            $this->assertSame(400, $this->controller()->setAdmin($this->adminRequest('/x', $body), $fresh(), ['id' => $other])->getStatusCode());
+            $this->assertSame(400, $this->controller()->setComplimentary($this->adminRequest('/x', $body), $fresh(), ['id' => $other])->getStatusCode());
+            $this->assertSame(400, $this->controller()->setMaintenance($this->adminRequest('/x', $body), $fresh())->getStatusCode());
+            $row = self::$pdo->prepare('SELECT is_admin, cloud_until FROM users WHERE id = ?');
+            $row->execute([$other]);
+            $this->assertEquals([1, '2099-01-01 00:00:00'], array_values($row->fetch(PDO::FETCH_ASSOC)));
+        } finally {
+            self::$pdo->prepare('DELETE FROM users WHERE id = ?')->execute([$other]);
+        }
+    }
+
+    public function testYourOwnAccessIsRecognisedHoweverTheIdIsTyped(): void
+    {
+        $response = $this->controller()->setAdmin($this->adminRequest('/x', ['isAdmin' => false]), (new ResponseFactory())->createResponse(), ['id' => strtoupper($this->adminId)]);
+        $this->assertSame(400, $response->getStatusCode());
+        $this->assertTrue(self::$auth->getUserById($this->adminId)->isAdmin);
+        $missing = $this->controller()->setAdmin($this->adminRequest('/x', ['isAdmin' => true]), (new ResponseFactory())->createResponse(), ['id' => 'nobody']);
+        $this->assertSame(404, $missing->getStatusCode());
+    }
+
+    public function testANoticeIsTextAndDoesNotNameItsAuthor(): void
+    {
+        $create = fn (array $body): ResponseInterface => $this->controller()->createNotice($this->adminRequest('/x', $body), (new ResponseFactory())->createResponse());
+        $this->assertSame(400, $create(['message' => ['x']])->getStatusCode());
+        $id = self::decode($create(['message' => 'Back at noon']))['notice']['id'];
+        try {
+            $mine = array_values(array_filter(self::$admin->activeNotices(), static fn (array $n): bool => $n['id'] === $id));
+            $this->assertCount(1, $mine);
+            $this->assertArrayNotHasKey('createdBy', $mine[0]);
+            $revoke = fn (string $which): int => $this->controller()->revokeNotice($this->adminRequest('/x'), (new ResponseFactory())->createResponse(), ['id' => $which])->getStatusCode();
+            $this->assertSame([200, 200, 404], [$revoke($id), $revoke($id), $revoke('no-such-notice')]);
+        } finally {
+            self::$pdo->prepare('DELETE FROM admin_notices WHERE id = ?')->execute([$id]);
+        }
+    }
+
+    public function testTheActivityLogIsReadNewestFirstAPageAtATime(): void
+    {
+        foreach (['one', 'two', 'three'] as $n) {
+            self::$audit->log('admin.on_behalf', 'admin', $this->ownerId, $this->adminId, '203.0.113.9', ['step' => $n]);
+        }
+        self::$audit->log('auth.login', 'user', $this->ownerId, $this->ownerId, null, []);
+        $address = $this->ownerId . '@safeguards.test';
+
+        $first = self::$audit->recent('admin', $address, null, 2);
+        $this->assertSame(['three', 'two'], array_column(array_column($first['events'], 'details'), 'step'));
+        $this->assertSame($this->adminId . '@safeguards.test', $first['events'][0]['actor']['email']);
+        $this->assertSame($address, $first['events'][0]['subjectEmail']);
+        $this->assertSame('203.0.113.9', $first['events'][0]['ip']);
+        $second = self::$audit->recent('admin', $address, $first['next'], 2);
+        $this->assertSame(['one'], array_column(array_column($second['events'], 'details'), 'step'));
+        $this->assertNull($second['next']);
+        // By id as well, and every area when none is named; a wildcard is only a character.
+        $this->assertCount(4, self::$audit->recent('', $this->ownerId)['events']);
+        $this->assertSame([], self::$audit->recent('', '%')['events']);
+    }
+
+    public function testTheLogsRouteReadsOnlyWhatItUnderstands(): void
+    {
+        self::$audit->log('admin.on_behalf', 'admin', $this->ownerId, $this->adminId, null, []);
+        $request = (new ServerRequestFactory())->createServerRequest('GET', 'https://formlogic.example/api/admin/audit')
+            ->withQueryParams(['area' => ['x'], 'who' => $this->ownerId, 'before' => 'soon']);
+        $answer = $this->controller()->auditLog($request, (new ResponseFactory())->createResponse());
+        $this->assertSame(200, $answer->getStatusCode());
+        $this->assertCount(1, self::decode($answer)['events']);
+    }
+
+    public function testOneAccountIsSignedOutAndKeepsItsPassword(): void
+    {
+        $token = self::$auth->issueToken($this->owner());
+        $this->assertNotNull(self::$auth->validateToken($token));
+        $signOut = fn (string $id): int => $this->controller()->signOutUser($this->adminRequest('/x'), (new ResponseFactory())->createResponse(), ['id' => $id])->getStatusCode();
+        $this->assertSame([200, 400, 404], [$signOut($this->ownerId), $signOut($this->adminId), $signOut('nobody')]);
+        $this->assertNull(self::$auth->validateToken($token));
+        $this->assertTrue(self::$auth->verifyPassword($this->ownerId, 'the-right-password'));
+        $this->assertContains('An administrator signed your account out everywhere', array_column((new AdminSupportActivity(self::$mysql, self::$audit))->recentFor($this->ownerId), 'what'));
+    }
+
+    public function testTheDirectoryIsNarrowedSortedAndSearchedById(): void
+    {
+        self::$pdo->prepare("UPDATE users SET cloud_until = '2099-01-01 00:00:00', last_seen_at = NOW() WHERE id = ?")->execute([$this->ownerId]);
+        $ids = static fn (string $filter, string $sort = '', string $search = '@safeguards.test'): array => array_column(self::$admin->listUsers($search, 1, 100, $filter, $sort)['users'], 'id');
+        $this->assertSame([$this->adminId], $ids('admins'));
+        $this->assertSame([$this->ownerId], $ids('online'));
+        $this->assertSame([$this->ownerId], $ids('cloud'));
+        $this->assertCount(2, $ids('new'));
+        $this->assertCount(2, $ids('no-such-filter', 'no-such-sort'));
+        $this->assertSame([$this->ownerId, $this->adminId], $ids('', 'seen'));
+        $this->assertSame([$this->ownerId], $ids('', '', $this->ownerId));
+    }
+
+    public function testAPagePastTheEndIsTheLastOne(): void
+    {
+        $result = self::$admin->listUsers('@safeguards.test', PHP_INT_MAX, 1);
+        $this->assertSame($result['pages'], $result['page']);
+        $this->assertCount(1, $result['users']);
+    }
+
+    public function testDetailsThatDoNotFitStillLeaveTheirRow(): void
+    {
+        self::$audit->log('admin.on_behalf', 'admin', $this->ownerId, $this->adminId, null, ['status' => 200, 'bodyKeys' => [str_repeat('k', 70000)]]);
+        self::$audit->log('admin.on_behalf', 'admin', $this->ownerId, $this->adminId, null, ['status' => 201, 'note' => "bad \xff byte"]);
+        $rows = self::$pdo->prepare("SELECT details FROM audit_log WHERE action = 'admin.on_behalf' AND resource_id = ? ORDER BY sequence_number");
+        $rows->execute([$this->ownerId]);
+        $details = array_map(static fn (string $d): array => json_decode($d, true), $rows->fetchAll(PDO::FETCH_COLUMN));
+        $this->assertCount(2, $details);
+        $this->assertSame(200, $details[0]['status']);
+        $this->assertGreaterThan(70000, $details[0]['detailsTooLong']);
+        $this->assertSame(201, $details[1]['status']);
+    }
+
+    public function testAProfileFieldThatIsNotTextIsRefused(): void
+    {
+        foreach (['name', 'timezone', 'email', 'password', 'currentPassword'] as $field) {
+            try {
+                self::$auth->updateUser($this->ownerId, [$field => ['x']]);
+                $this->fail($field . ' was accepted');
+            } catch (\InvalidArgumentException $e) {
+                $this->assertStringContainsString('must be text', $e->getMessage());
+            }
+        }
+        $this->assertSame('T', $this->owner()->name);
+    }
+
     public function testAnOwnerSeesWhatWasDoneInTheirAccountAndNobodyElses(): void
     {
         $activity = new AdminSupportActivity(self::$mysql, self::$audit);

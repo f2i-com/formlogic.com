@@ -80,7 +80,7 @@ function sectionByKey(sections: FlowSection[], key: string): FlowSection | undef
 function runChip(run: FlowRunLog | null | undefined) {
   if (!run) {
     return (
-      <span className="inline-flex items-center rounded-full border border-gray-200 dark:border-slate-700 px-2 py-0.5 text-[11px] font-medium text-gray-400 dark:text-slate-500">
+      <span className="inline-flex items-center rounded-full border border-gray-200 dark:border-slate-700 px-2 py-0.5 text-[11px] font-medium text-gray-500 dark:text-slate-400">
         No runs
       </span>
     );

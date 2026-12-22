@@ -75,7 +75,7 @@ function titleForRow(form: AppRuntimeForm, answers: Record<string, unknown> | un
   return 'Untitled record';
 }
 
-const MICRO_LABEL = 'text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-500';
+const MICRO_LABEL = 'text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400';
 const CARD_SHELL = 'rounded-2xl border border-gray-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-900/50';
 
 export function AppDashboard() {
@@ -247,7 +247,7 @@ export function AppDashboard() {
           </h1>
           <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">{summary}</p>
           {config.app.description && (
-            <p className="mt-0.5 truncate text-sm text-gray-400 dark:text-slate-500">{config.app.description}</p>
+            <p className="mt-0.5 truncate text-sm text-gray-500 dark:text-slate-400">{config.app.description}</p>
           )}
         </div>
       </div>
@@ -359,9 +359,9 @@ export function AppDashboard() {
                         <div className="min-w-0 flex-1 pt-0.5">
                           <h3 className="truncate font-semibold tracking-tight text-gray-900 dark:text-white">{form.displayName}</h3>
                           {form.description ? (
-                            <p className="mt-0.5 truncate text-xs text-gray-400 dark:text-slate-500">{String(form.description)}</p>
+                            <p className="mt-0.5 truncate text-xs text-gray-500 dark:text-slate-400">{String(form.description)}</p>
                           ) : typeof count === 'number' ? (
-                            <p className="mt-0.5 text-xs tabular-nums text-gray-400 dark:text-slate-500">
+                            <p className="mt-0.5 text-xs tabular-nums text-gray-500 dark:text-slate-400">
                               {count.toLocaleString()} {count === 1 ? 'record' : 'records'}
                             </p>
                           ) : null}
@@ -396,7 +396,7 @@ export function AppDashboard() {
                           </button>
                         )}
                         {!showSubmit && !showView && !showAnalytics && (
-                          <span className="text-sm text-gray-400 dark:text-slate-500">No actions available</span>
+                          <span className="text-sm text-gray-500 dark:text-slate-400">No actions available</span>
                         )}
                       </div>
                     </div>
@@ -434,7 +434,7 @@ export function AppDashboard() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium text-gray-900 dark:text-white">{row.title}</span>
-                          <span className="block truncate text-xs text-gray-400 dark:text-slate-500">
+                          <span className="block truncate text-xs text-gray-500 dark:text-slate-400">
                             {row.formName} · {formatRelativeTime(row.submittedAt)}
                           </span>
                         </span>

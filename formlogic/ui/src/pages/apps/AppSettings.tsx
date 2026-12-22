@@ -9,6 +9,7 @@ import { api } from '../../lib/api';
 import { toast } from '../../stores/toastStore';
 import { Header } from '../../components/layout/Header';
 import { useAppNavigationGuard } from '../../components/layout/useAppSectionSidebar';
+import { useLinkGuard } from '../../hooks/useLinkGuard';
 import { PageBody, PAGE_GUTTER } from '../../components/layout/PageBody';
 import { SectionNav, type SectionNavItem } from '../../components/ui/SectionNav';
 import { Panel, PANEL_COLUMNS } from '../../components/ui/Panel';
@@ -210,14 +211,15 @@ export function AppSettings() {
     if (dirty) setPendingNav({ to, state }); else navigate(to, { state });
   };
   useAppNavigationGuard(navGuarded);
+  useLinkGuard(dirty, (to) => navGuarded(to));
 
   // Roles + forms power the membership defaults (default role, landing page).
   useEffect(() => {
     if (!appId) return;
     const cachedRoles = getCachedStudioRoles(appId);
     const cachedForms = getCachedStudioAppForms(appId);
-    if (!cachedRoles?.fresh) fetchRoles(appId).then(setRoles).catch(() => {});
-    if (!cachedForms?.fresh) fetchAppForms(appId).then(setAppForms).catch(() => {});
+    if (!cachedRoles?.fresh) fetchRoles(appId).then((r) => { if (r) setRoles(r); else toast.error('Load failed', 'Could not load roles.'); }).catch(() => {});
+    if (!cachedForms?.fresh) fetchAppForms(appId).then((f) => { if (f) setAppForms(f); else toast.error('Load failed', 'Could not load app forms.'); }).catch(() => {});
   }, [appId, fetchRoles, fetchAppForms]);
 
   const updateSetting = (key: string, value: unknown) =>
@@ -520,10 +522,10 @@ export function AppSettings() {
                   id="app-timezone"
                   value={(app.settings?.timezone as string) || ''}
                   onChange={(tz) => updateSetting('timezone', tz || undefined)}
-                  emptyLabel="UTC (default)"
+                  emptyLabel="Not set (each viewer’s own time)"
                   className={cn(FIELD, FIELD_LINE)}
                 />
-                <p className={HELP}>Record times (call logs, submissions) display in this zone for members without their own timezone set. Also used for report date grouping.</p>
+                <p className={HELP}>Record times display in this zone for members who haven’t chosen their own. Reports group dates by it, or by UTC when it isn’t set.</p>
               </div>
             </SettingsPanel>
             </>

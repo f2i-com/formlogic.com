@@ -128,6 +128,47 @@ class AppDataExportService
         return $name;
     }
 
+    /**
+     * A private copy of a form's database with its records as they are now: one read
+     * transaction, as account backups do (a checkpoint and a copy can leave out committed rows,
+     * and catch the file mid-write), and the rows of its app's table where they are kept there.
+     *
+     * @param array{form: array, table: string, displayName: string} $ef
+     * @param list<string> $warnings what the copy does not have is added
+     * @return bool false when the form has no database
+     */
+    private function stageForm(array $ef, string $staged, array &$warnings): bool
+    {
+        $formId = (string) $ef['form']['id'];
+        $records = $this->apps->tableRecords();
+        if (!$this->sqlite->formDatabaseExists($formId)) {
+            if ($records->binding($formId) === null) {
+                return false;
+            }
+            $this->sqlite->getFormDatabase($formId, true);
+        }
+        $inTable = null;
+        $unread = null;
+        try {
+            (new SqliteSnapshot())->snapshot($this->sqlite->getFormDbPath($formId), $staged, ['responses'], static function (string $copy) use ($records, $formId, &$inTable, &$unread): void {
+                try {
+                    $inTable = $records->copyOver($formId, $copy);
+                } catch (\Throwable $e) {
+                    $unread = $e;
+                }
+            });
+        } catch (SqliteSnapshotException $e) {
+            throw new \RuntimeException("Could not snapshot the database for \"{$ef['displayName']}\"", 0, $e);
+        }
+        if ($unread !== null) {
+            $this->logger->error('Data export: an app\'s table could not be read', ['formId' => $formId, 'error' => $unread->getMessage()]);
+            $warnings[] = "\"{$ef['displayName']}\" keeps its records in an app's database, which could not be read: its current records are not in this export. Export again shortly.";
+        } elseif ($inTable === false) {
+            $warnings[] = "\"{$ef['displayName']}\" names an app's table that is no longer there: this export has only the records in the form's own database.";
+        }
+        return true;
+    }
+
     /** Distinct script-computed field names present in a form's data. @return string[] */
     private function computedNames(PDO $db): array
     {
@@ -161,6 +202,7 @@ class AppDataExportService
 
         try {
             $schemaForms = [];
+            $warnings = [];
             foreach ($exportForms as $ef) {
                 $form = $ef['form'];
                 $formId = (string) $form['id'];
@@ -187,15 +229,8 @@ class AppDataExportService
                     }, $form['fields'] ?? []),
                 ];
 
-                if ($this->sqlite->formDatabaseExists($formId)) {
-                    // One read transaction, as account backups do: a checkpoint and a copy can
-                    // leave out committed rows, and catch the file mid-write.
-                    $staged = $staging . '/' . $ef['table'] . '.sqlite';
-                    try {
-                        (new SqliteSnapshot())->snapshot($this->sqlite->getFormDbPath($formId), $staged, ['responses']);
-                    } catch (SqliteSnapshotException $e) {
-                        throw new \RuntimeException("Could not snapshot the database for \"{$ef['displayName']}\"", 0, $e);
-                    }
+                $staged = $staging . '/' . $ef['table'] . '.sqlite';
+                if ($this->stageForm($ef, $staged, $warnings)) {
                     try {
                         $entry['responseCount'] = (int) (new PDO('sqlite:' . $staged))->query('SELECT COUNT(*) FROM responses')->fetchColumn();
                     } catch (\Throwable $e) {
@@ -232,9 +267,11 @@ class AppDataExportService
                     'description' => $app['description'] ?? '',
                 ],
                 'forms' => $schemaForms,
+                'warnings' => $warnings,
             ];
             $zip->addFromString('schema.json', json_encode($schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) ?: '{}');
-            $zip->addFromString('README.txt', $this->bundleReadme());
+            $zip->addFromString('README.txt', $this->bundleReadme()
+                . ($warnings === [] ? '' : "\n\nNOT IN THIS EXPORT\n==================\n\n- " . implode("\n- ", $warnings) . "\n"));
 
             if (!$zip->close()) {
                 throw new \RuntimeException('Could not finalize the export archive');
@@ -263,7 +300,8 @@ data/<form>.sqlite   One SQLite database per form. Open with any SQLite client.
 files/<form>/        Uploaded files. A file_upload answer inside responses.answers
                      references them by storedFilename.
 schema.json          The app + every form's field definitions (id, type, label,
-                     options) — the key for reading responses.answers.
+                     options) — the key for reading responses.answers. Anything
+                     that could not be included is named under "warnings".
 
 Prefer plain SQL? The same export is available as a MySQL or SQL Server dump
 (forms as tables, records as rows) from the app's Records page.
@@ -306,6 +344,19 @@ TXT;
         if (!in_array($dialect, ['mysql', 'mssql'], true)) {
             throw new \InvalidArgumentException('Unknown SQL dialect');
         }
+        $staging = $this->tmpDir() . '/app-data-' . bin2hex(random_bytes(6));
+        try {
+            $this->writeSqlDump($app, $dialect, $sink, $staging);
+        } finally {
+            if (is_dir($staging)) {
+                $this->removeDir($staging);
+            }
+        }
+    }
+
+    /** @param string $staging a directory of this dump's own, made when a form needs a copy */
+    private function writeSqlDump(array $app, string $dialect, callable $sink, string $staging): void
+    {
         $exportForms = $this->exportForms($app);
         // E2EE §9.2 gate (defensive — a private form can never be attached to an
         // app in P3, but refuse loudly rather than emit per-field columns of
@@ -323,6 +374,30 @@ TXT;
         }
         $usedTables = array_fill_keys(array_values($tableByFormId), true);
 
+        // Where each form's records are read: its own database, or a copy with those of the app's
+        // table it is kept in.
+        $warnings = [];
+        $databases = [];
+        $idLength = 36;
+        foreach ($exportForms as $ef) {
+            $formId = (string) $ef['form']['id'];
+            if ($this->apps->tableRecords()->binding($formId) !== null) {
+                if (!is_dir($staging) && !mkdir($staging, 0700, true)) {
+                    throw new \RuntimeException('Could not create export staging directory');
+                }
+                $staged = $staging . '/' . $ef['table'] . '.sqlite';
+                $databases[$formId] = $this->stageForm($ef, $staged, $warnings) ? $staged : null;
+            } else {
+                $databases[$formId] = $this->sqlite->formDatabaseExists($formId) ? $this->sqlite->getFormDbPath($formId) : null;
+            }
+            if ($databases[$formId] !== null) {
+                // An app's own table can have longer keys than the ids given here. All of them get
+                // the longer column: SQL Server wants a foreign key as long as what it names.
+                $longest = (int) $this->openForm($formId, $databases[$formId])->query('SELECT MAX(LENGTH(id)) FROM responses')->fetchColumn();
+                $idLength = max($idLength, $longest > 36 ? 255 : 36);
+            }
+        }
+
         $sink('-- FormLogic app data export — ' . ($dialect === 'mysql' ? 'MySQL' : 'SQL Server') . ' dialect', false);
         $sink('-- App: ' . self::commentText((string) ($app['name'] ?? '')) . ' (' . self::commentText((string) ($app['slug'] ?? '')) . ')', false);
         $sink('-- Exported (UTC): ' . gmdate('Y-m-d H:i:s'), false);
@@ -333,6 +408,9 @@ TXT;
         $sink('-- fields also get a <table>_<field>_links junction table (source_id, target_id,', false);
         $sink('-- position). Constraints are added LAST without validating existing rows, so a', false);
         $sink('-- dangling link (deleted target) never blocks the load.', false);
+        foreach ($warnings as $warning) {
+            $sink('-- WARNING: ' . self::commentText($warning), false);
+        }
         $sink('', false);
         if ($dialect === 'mysql') {
             $sink('SET NAMES utf8mb4', true);
@@ -346,7 +424,9 @@ TXT;
 
         $fkAlters = [];
         foreach ($exportForms as $ef) {
-            $this->dumpFormTable($ef, $dialect, $sink, $tableByFormId, $usedTables, $fkAlters);
+            $path = $databases[(string) $ef['form']['id']];
+            $db = $path === null ? null : $this->openForm((string) $ef['form']['id'], $path);
+            $this->dumpFormTable($ef, $db, $idLength, $dialect, $sink, $tableByFormId, $usedTables, $fkAlters);
         }
 
         if ($fkAlters !== []) {
@@ -360,6 +440,14 @@ TXT;
             $sink('SET FOREIGN_KEY_CHECKS = 1', true);
             $sink('SET SESSION sql_mode = @formlogic_sql_mode', true);
         }
+    }
+
+    /** The database at a path writeSqlDump() read a form's records from: the form's own, or its copy. */
+    private function openForm(string $formId, string $path): PDO
+    {
+        return $path === $this->sqlite->getFormDbPath($formId)
+            ? $this->sqlite->getFormDatabase($formId)
+            : new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     }
 
     /**
@@ -383,8 +471,10 @@ TXT;
      * @param array<string,string> $tableByFormId export table name per form id
      * @param array<string,true> $usedTables all table names claimed so far (junction names join it)
      * @param string[] $fkAlters collected ALTER TABLE … FOREIGN KEY statements (emitted last)
+     * @param PDO|null $db where the form's records are read, null when it has none
+     * @param int $idLength of every column that holds a record's id
      */
-    private function dumpFormTable(array $ef, string $dialect, callable $sink, array $tableByFormId, array &$usedTables, array &$fkAlters): void
+    private function dumpFormTable(array $ef, ?PDO $db, int $idLength, string $dialect, callable $sink, array $tableByFormId, array &$usedTables, array &$fkAlters): void
     {
         $form = $ef['form'];
         $formId = (string) $form['id'];
@@ -392,7 +482,7 @@ TXT;
         $q = fn (string $ident): string => $dialect === 'mysql' ? "`{$ident}`" : "[{$ident}]";
         $tq = fn (string $t): string => $dialect === 'mysql' ? "`{$t}`" : "[dbo].[{$t}]";
 
-        $db = $this->sqlite->formDatabaseExists($formId) ? $this->sqlite->getFormDatabase($formId) : null;
+        $idType = ($dialect === 'mysql' ? 'VARCHAR' : 'NVARCHAR') . "({$idLength})";
 
         // Columns: field columns first (deduped against the reserved meta names),
         // then script-computed columns, then the meta columns.
@@ -440,7 +530,7 @@ TXT;
         }
 
         $lines = [];
-        $lines[] = "  {$q('id')} " . ($dialect === 'mysql' ? 'VARCHAR(36)' : 'NVARCHAR(36)') . ' NOT NULL PRIMARY KEY';
+        $lines[] = "  {$q('id')} {$idType} NOT NULL PRIMARY KEY";
         $lines[] = "  {$q('status')} " . ($dialect === 'mysql' ? 'VARCHAR(32)' : 'NVARCHAR(32)') . ' NULL';
         foreach ($fieldCols as $c) {
             $comment = $dialect === 'mysql'
@@ -449,7 +539,7 @@ TXT;
             // A single linked-record holds ONE target response id → a real,
             // FK-able key column. Multi links stay JSON (junction table below).
             $colType = ($c['link'] !== null && !$c['link']['multi'])
-                ? ($dialect === 'mysql' ? 'VARCHAR(36)' : 'NVARCHAR(36)')
+                ? $idType
                 : $this->columnType($c['type'], $dialect);
             $lines[] = "  {$q($c['column'])} {$colType} NULL{$comment}";
         }
@@ -491,12 +581,12 @@ TXT;
             $junctions[$i] = self::junction($jt);
             if ($dialect === 'mysql') {
                 $sink("DROP TABLE IF EXISTS {$q($jt)}", true);
-                $sink("CREATE TABLE {$q($jt)} (\n  `source_id` VARCHAR(36) NOT NULL,\n  `target_id` VARCHAR(36) NOT NULL,\n  `position` INT NOT NULL,\n  PRIMARY KEY (`source_id`, `position`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci", true);
+                $sink("CREATE TABLE {$q($jt)} (\n  `source_id` {$idType} NOT NULL,\n  `target_id` {$idType} NOT NULL,\n  `position` INT NOT NULL,\n  PRIMARY KEY (`source_id`, `position`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci", true);
                 $fkAlters[] = "ALTER TABLE {$q($jt)} ADD CONSTRAINT `" . self::constraintName("fk_{$jt}_source") . "` FOREIGN KEY (`source_id`) REFERENCES {$tq($table)} (`id`)";
                 $fkAlters[] = "ALTER TABLE {$q($jt)} ADD CONSTRAINT `" . self::constraintName("fk_{$jt}_target") . "` FOREIGN KEY (`target_id`) REFERENCES {$tq($target)} (`id`)";
             } else {
                 $sink("IF OBJECT_ID(N'dbo.{$jt}', N'U') IS NOT NULL DROP TABLE [dbo].[{$jt}]", true);
-                $sink("CREATE TABLE [dbo].[{$jt}] (\n  [source_id] NVARCHAR(36) NOT NULL,\n  [target_id] NVARCHAR(36) NOT NULL,\n  [position] INT NOT NULL,\n  PRIMARY KEY ([source_id], [position])\n)", true);
+                $sink("CREATE TABLE [dbo].[{$jt}] (\n  [source_id] {$idType} NOT NULL,\n  [target_id] {$idType} NOT NULL,\n  [position] INT NOT NULL,\n  PRIMARY KEY ([source_id], [position])\n)", true);
                 $fkAlters[] = "ALTER TABLE [dbo].[{$jt}] WITH NOCHECK ADD CONSTRAINT [fk_{$jt}_source] FOREIGN KEY ([source_id]) REFERENCES {$tq($table)} ([id])";
                 $fkAlters[] = "ALTER TABLE [dbo].[{$jt}] WITH NOCHECK ADD CONSTRAINT [fk_{$jt}_target] FOREIGN KEY ([target_id]) REFERENCES {$tq($target)} ([id])";
             }
@@ -565,6 +655,7 @@ TXT;
                         if (is_array($v)) {
                             $v = $v[0] ?? null;
                         }
+                        $v = is_int($v) ? (string) $v : $v; // the key of a row in an app's table
                         $vals[] = (is_string($v) && $v !== '') ? $this->stringLiteral($v, $dialect) : 'NULL';
                         continue;
                     }
@@ -573,6 +664,7 @@ TXT;
                         $ids = is_array($v) ? $v : ($v !== null && $v !== '' ? [$v] : []);
                         $pos = 0;
                         foreach ($ids as $targetId) {
+                            $targetId = is_int($targetId) ? (string) $targetId : $targetId;
                             if (is_string($targetId) && $targetId !== '') {
                                 $junctions[$i]['rows'][] = '(' . $this->stringLiteral((string) $row['id'], $dialect)
                                     . ', ' . $this->stringLiteral($targetId, $dialect) . ', ' . $pos++ . ')';

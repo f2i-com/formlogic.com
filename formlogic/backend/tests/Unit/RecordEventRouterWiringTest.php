@@ -22,7 +22,8 @@ final class RecordEventRouterWiringTest extends TestCase
         'src/Controllers/ExternalAppApiController.php' => 3,
         'src/Services/CloudFlowRunner.php' => 3,
         'src/Services/NativeTableFormBridge.php' => 1,
-        'bin/native-record-dispatch.php' => 1,
+        // bin/native-record-dispatch.php's pass (drain).
+        'src/Services/NativeRecordEventRouter.php' => 1,
         // App AI's worker catches up on the events of apps with AI on, every few seconds, and takes
         // the follow-up job a delivery asked for as soon as the delivery is made (contract §0.13).
         'src/Services/AppAiWorker.php' => 2,
@@ -45,6 +46,7 @@ final class RecordEventRouterWiringTest extends TestCase
             foreach ($calls[1] as $arguments) {
                 $this->assertMatchesRegularExpression('/->for\(/', $arguments, "{$file} dispatches without NativeRecordEventRouter: {$arguments}");
             }
+            if ($file === 'src/Services/NativeRecordEventRouter.php') continue; // the router is who hands them on
             $this->assertStringNotContainsString('->enqueueNativeRecordEvent(', $source, "{$file} hands events to the flows directly");
         }
     }
@@ -76,6 +78,22 @@ final class RecordEventRouterWiringTest extends TestCase
         $ai->expects($this->once())->method('capture')->with('app', str_repeat('e', 32), 'app.record.created.ai_jobs', ['record' => []], ['fl-ai-v-x'], $reader)->willReturn(1);
         $router = new NativeRecordEventRouter($flows, $ai);
         $this->assertSame(3, ($router->for('app'))(str_repeat('e', 32), 'app.record.created.ai_jobs', ['record' => []], ['17', 'fl-ai-v-x', '18'], $reader));
+    }
+
+    public function testTheScheduledDispatcherUsesTheSitesOwnRouterAndRunner(): void
+    {
+        $source = (string) file_get_contents(dirname(__DIR__, 2) . '/bin/native-record-dispatch.php');
+        $this->assertStringContainsString("require __DIR__ . '/../public/index.php'", $source);
+        $this->assertMatchesRegularExpression('/->get\(\\\\FormLogic\\\\Services\\\\NativeRecordEventRouter::class\)/', $source);
+        $this->assertStringContainsString('->drain(', $source);
+        $this->assertStringNotContainsString('new \\FormLogic\\Services\\NativeRecordEventRouter', $source, 'a router of its own would have no CloudFlowRunner');
+    }
+
+    public function testTheRunThatWroteARecordIsHandedToTheFlowsAndIsNoBinding(): void
+    {
+        $flows = $this->createMock(FlowService::class);
+        $flows->expects($this->once())->method('enqueueNativeRecordEvent')->with('app', str_repeat('e', 32), 'app.record.created.users', [], ['17'], 'run-1')->willReturn(1);
+        $this->assertSame(1, (new NativeRecordEventRouter($flows))->deliver('app', str_repeat('e', 32), 'app.record.created.users', [], ['17', 'fl-run-run-1']));
     }
 
     public function testAnEventWithOnlyFlowBindingsNeverReachesAppAi(): void

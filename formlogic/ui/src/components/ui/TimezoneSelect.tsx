@@ -8,7 +8,11 @@ interface TimezoneSelectProps {
   disabled?: boolean;
   id?: string;
   className?: string;
-  /** Label for the empty option (e.g. "Use my account timezone" / "Auto (browser)"). */
+  /**
+   * Label for the empty option. What "empty" means belongs to each setting (the app's zone, the
+   * device's), so the caller says it whole: the picker once added the browser's zone to every
+   * label, and read "Use the app default (UTC) (Australia/Sydney)".
+   */
   emptyLabel?: string;
 }
 
@@ -57,10 +61,7 @@ export function TimezoneSelect({
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}
     >
-      <option value="">
-        {emptyLabel}
-        {browser ? ` (${browser})` : ''}
-      </option>
+      <option value="">{emptyLabel}</option>
       {options.map((tz) => {
         const off = offset(tz);
         return (

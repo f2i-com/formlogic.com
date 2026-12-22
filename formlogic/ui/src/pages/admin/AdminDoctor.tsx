@@ -1,44 +1,16 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { CheckCircle2, AlertTriangle, XCircle, RefreshCw } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
-import { api, type DeepHealth, type DeepHealthCheck } from '../../lib/api';
+import { api, type DeepHealth } from '../../lib/api';
 import { formatDateTimeInZone, useAdminTimezone } from '../../lib/timezone';
 import { cn } from '../../lib/utils';
+import { checkName, counted, severityOf, type Severity } from './adminHealth';
 import { LIST_BODY, LIST_BOX, LIST_CELL, LIST_HEAD, LIST_ROW, LIST_TABLE, LIST_TH } from '../../components/ui/listLook';
 
 /**
  * /admin/doctor — system diagnostics (GET /api/health/deep, platform admins
  * only server-side too). Formerly the standalone /doctor page.
  */
-
-type Severity = 'ok' | 'warn' | 'fail';
-
-function severityOf(c: DeepHealthCheck): Severity {
-  if (c.critical && !c.ok) return 'fail';
-  if (!c.ok || c.warning) return 'warn';
-  return 'ok';
-}
-
-const LABELS: Record<string, string> = {
-  database: 'Database',
-  // 'quickjs' is the historical /api/health/deep check id, kept for monitors; it checks the ZIPP runtime.
-  quickjs: 'ZIPP runtime',
-  paypal: 'Billing (PayPal)',
-  webhook_worker: 'Webhook retry worker',
-  scheduled_backup: 'Nightly backups',
-  data_encryption: 'Encryption of stored data',
-  backup_sealing: 'Sealed nightly backups',
-  dual_store: 'Dual-store consistency',
-  document_converter: 'Document converters',
-  ai: 'AI service',
-};
-
-function humanize(key: string): string {
-  if (LABELS[key]) return LABELS[key];
-  if (key.startsWith('writable:')) return 'Writable: ' + key.slice('writable:'.length);
-  if (key.startsWith('tool:')) return 'Tool: ' + key.slice('tool:'.length);
-  return key.replace(/[_:]/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
-}
 
 // Hints for checks whose own warning/detail doesn't already state the fix (webhook_worker +
 // dual_store carry their remedy in the warning, so they're intentionally omitted here).
@@ -139,7 +111,7 @@ export function AdminDoctor() {
               </span>
             </span>
             <span className="text-xs text-gray-600 dark:text-slate-300 tabular-nums">
-              {counts.fail} failing · {counts.warn} warnings · {counts.ok} ok
+              {counts.fail} failing · {counted(counts.warn, 'warning')} · {counts.ok} ok
             </span>
           </div>
 
@@ -162,7 +134,7 @@ export function AdminDoctor() {
                   const s = styles[sev];
                   return (
                     <tr key={key} className={cn(LIST_ROW, 'grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1')}>
-                      <th scope="row" className={cn(LIST_CELL, 'font-medium text-gray-900 [overflow-wrap:anywhere] dark:text-white @xl/list:py-2 @xl/list:pl-3 @xl/list:align-top')}>{humanize(key)}</th>
+                      <th scope="row" className={cn(LIST_CELL, 'font-medium text-gray-900 [overflow-wrap:anywhere] dark:text-white @xl/list:py-2 @xl/list:pl-3 @xl/list:align-top')}>{checkName(key)}</th>
                       <td className={cn(LIST_CELL, '@xl/list:py-[7px] @xl/list:align-top')}>
                         <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium leading-4 ${s.chip}`}>
                           <s.Icon className="h-3 w-3" aria-hidden="true" /> {sev === 'ok' ? 'OK' : sev === 'warn' ? 'Warn' : 'Fail'}

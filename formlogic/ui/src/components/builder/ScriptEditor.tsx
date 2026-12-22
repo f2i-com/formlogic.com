@@ -713,7 +713,7 @@ export function ScriptEditor({ isOpen, onClose, script, onSave, formFields, form
                         </span>
                       ))}
                       {formFields.length > 14 && (
-                        <span className="px-1 py-0.5 text-xs text-gray-400 dark:text-slate-500">+{formFields.length - 14} more</span>
+                        <span className="px-1 py-0.5 text-xs text-gray-500 dark:text-slate-400">+{formFields.length - 14} more</span>
                       )}
                     </div>
                   </div>

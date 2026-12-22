@@ -324,12 +324,12 @@ function FormWebhookManager({ formId }: WebhookManagerProps) {
                             <XCircle className="h-3.5 w-3.5 text-red-500 flex-shrink-0" />
                           )}
                           <span className="font-mono text-gray-600 dark:text-slate-300">{d.event}</span>
-                          <span className="text-gray-400">{d.responseStatus ?? '---'}</span>
-                          <span className="text-gray-400 flex items-center gap-0.5">
+                          <span className="text-gray-500 dark:text-slate-400">{d.responseStatus ?? '---'}</span>
+                          <span className="text-gray-500 dark:text-slate-400 flex items-center gap-0.5">
                             <Clock className="h-3 w-3" />{d.durationMs}ms
                           </span>
                           {d.errorMessage && <span className="text-red-500 truncate">{d.errorMessage}</span>}
-                          <span className="ml-auto text-gray-400">{parseServerDate(d.createdAt).toLocaleTimeString()}</span>
+                          <span className="ml-auto text-gray-500 dark:text-slate-400">{parseServerDate(d.createdAt).toLocaleTimeString()}</span>
                         </div>
                       ))}
                     </div>

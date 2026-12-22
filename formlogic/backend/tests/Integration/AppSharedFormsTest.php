@@ -343,7 +343,8 @@ class AppSharedFormsTest extends TestCase
         $this->assertTrue($this->responseLinkExists($linkId), 'response_links must survive while another app still uses the form');
     }
 
-    public function testRemovingFormFromItsLastAppPurgesItsResponseLinks(): void
+    /** Its records and theirs stay: purged, the links were never made again when it was attached to an app. */
+    public function testRemovingFormFromItsLastAppKeepsItsResponseLinks(): void
     {
         $owner = $this->makeUser();
         $formId = $this->makeForm($owner);
@@ -353,7 +354,9 @@ class AppSharedFormsTest extends TestCase
         $linkId = $this->addResponseLink($formId);
 
         $this->assertTrue(self::$apps->removeFormFromApp($appA, $formId));
-        $this->assertFalse($this->responseLinkExists($linkId), 'links purge once the form is in no app');
+        $this->assertTrue($this->responseLinkExists($linkId), 'links go with the records or the form, which are still here');
+        self::$apps->addFormToApp($appA, $formId);
+        $this->assertTrue($this->responseLinkExists($linkId));
     }
 
     public function testDeletingAppAKeepsSharedFormResponsesAndAppB(): void
@@ -387,6 +390,6 @@ class AppSharedFormsTest extends TestCase
 
         $this->assertSame(1, self::$responses->getResponseCount($sharedForm), 'shared responses must survive app deletion');
         $this->assertTrue($this->responseLinkExists($sharedLink), 'shared form\'s response_links must survive — app B still needs them');
-        $this->assertFalse($this->responseLinkExists($exclusiveLink), 'exclusive form\'s links purge with its only app');
+        $this->assertTrue($this->responseLinkExists($exclusiveLink), 'the form and its records outlive its only app, and so do their links');
     }
 }

@@ -1652,6 +1652,15 @@ final class AokieCompanionAuthTest extends TestCase
         $this->assertEqualsCanonicalizing(['Sales', 'Support'], $names);
     }
 
+    public function testARefusedScopeLeavesTheRefreshTokenUsable(): void
+    {
+        $oauth = $this->authorizeCompanion('refresh_scope_' . bin2hex(random_bytes(5)));
+        $client = McpOAuthService::AOKIE_COMPANION_CLIENT_ID;
+        $refused = self::$oauth->redeemRefreshToken($oauth['refreshToken'], $client, true, 'responses:delete-everything');
+        $this->assertSame([false, 'invalid_scope'], [$refused['ok'], $refused['error']]);
+        $this->assertTrue(self::$oauth->redeemRefreshToken($oauth['refreshToken'], $client, true)['ok'], 'the token it holds still works');
+    }
+
     public function testRefreshTokenReuseRevokesEveryAccessSessionInTheFamily(): void
     {
         $deviceId = 'refresh_family_' . bin2hex(random_bytes(5));

@@ -73,7 +73,7 @@ export function ReportDocumentView({ doc, reports, resultsById, print = false, l
       )}
 
       {print && (
-        <p className="mt-8 pt-3 border-t border-gray-200 text-[11px] text-gray-400">
+        <p className="mt-8 pt-3 border-t border-gray-200 text-[11px] text-gray-500">
           {appName ? `${appName} · ` : ''}Generated {new Date().toLocaleString()}
         </p>
       )}

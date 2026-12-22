@@ -118,7 +118,7 @@ export function RecordsGridWidget({ widget, form, fetchPage, onOpenRecord }: Rec
   // to the server so ordering spans every row, not just the visible page.
   const sortable = !!fetchPage;
   const headerRow = (
-    <tr className="text-left text-xs font-semibold text-gray-400 dark:text-slate-500 border-b border-gray-100 dark:border-slate-700/40">
+    <tr className="text-left text-xs font-semibold text-gray-500 dark:text-slate-400 border-b border-gray-100 dark:border-slate-700/40">
       {visibleCols.length ? visibleCols.map((c) => (
         <th
           key={c.id}
@@ -150,7 +150,7 @@ export function RecordsGridWidget({ widget, form, fetchPage, onOpenRecord }: Rec
       <div ref={fitRef} className="flex-1 min-h-0 overflow-auto px-2 pb-3">
         <table className="w-full table-fixed text-sm"><thead>{headerRow}</thead>
           <tbody>
-            <tr><td colSpan={Math.max(visibleCols.length, 1)} className="px-4 py-6 text-center text-xs text-gray-400 dark:text-slate-500">
+            <tr><td colSpan={Math.max(visibleCols.length, 1)} className="px-4 py-6 text-center text-xs text-gray-500 dark:text-slate-400">
               {formId ? 'Records appear here in the app.' : 'Pick a form in the widget settings.'}
             </td></tr>
           </tbody>
@@ -175,7 +175,7 @@ export function RecordsGridWidget({ widget, form, fetchPage, onOpenRecord }: Rec
         ) : error && rows.length === 0 ? (
           <p className="text-center text-sm text-red-500 dark:text-red-400 py-6">{error}</p>
         ) : rows.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-8 text-gray-400 dark:text-slate-500">
+          <div className="flex flex-col items-center justify-center py-8 text-gray-500 dark:text-slate-400">
             <Inbox className="h-6 w-6 opacity-70" />
             {/* page>0 with no rows = records shrank under us — offer a way back, not a dead end. */}
             {page > 0 ? (
@@ -203,7 +203,7 @@ export function RecordsGridWidget({ widget, form, fetchPage, onOpenRecord }: Rec
                 >
                   {cols.length ? cols.map((c, i) => (
                     <div key={c.id} className="flex gap-2 text-sm">
-                      <span className="text-gray-400 dark:text-slate-500 shrink-0">{c.label}:</span>
+                      <span className="text-gray-500 dark:text-slate-400 shrink-0">{c.label}:</span>
                       <span className={`text-gray-900 dark:text-slate-200 min-w-0 truncate ${i === 0 ? 'font-medium' : ''}`}>
                         {cell(answers[c.id], c, tz)}
                       </span>
@@ -247,7 +247,7 @@ export function RecordsGridWidget({ widget, form, fetchPage, onOpenRecord }: Rec
       </div>
       {total > pageSize && (
         <div className="flex items-center justify-between gap-2 px-4 py-2 border-t border-gray-100 dark:border-slate-700/40 shrink-0">
-          <span className="text-xs text-gray-400 dark:text-slate-500 tabular-nums">{from}–{to} of {total}</span>
+          <span className="text-xs text-gray-500 dark:text-slate-400 tabular-nums">{from}–{to} of {total}</span>
           <div className="flex items-center gap-1">
             <button type="button" aria-label="Previous page" disabled={!canPrev || loading} onClick={() => gotoPage(page - 1)}
               className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-default cursor-pointer">

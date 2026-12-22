@@ -22,7 +22,7 @@ export function PanelHeader({ icon: Icon, title, subtitle, count, actions }: Pan
       </span>
       <div className="min-w-0 flex-1">
         <h4 className="truncate text-sm font-semibold text-gray-900 dark:text-white">{title}</h4>
-        {subtitle && <p className="truncate font-mono text-[11px] text-gray-400 dark:text-slate-500">{subtitle}</p>}
+        {subtitle && <p className="truncate font-mono text-[11px] text-gray-500 dark:text-slate-400">{subtitle}</p>}
       </div>
       {typeof count === 'number' && (
         <span className={cn(

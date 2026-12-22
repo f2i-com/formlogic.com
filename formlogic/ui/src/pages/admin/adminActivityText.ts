@@ -1,0 +1,123 @@
+/** The activity log in words. An action the list doesn't know is shown by its own name, tidied. */
+export const ACTIVITY_AREAS: ReadonlyArray<{ value: string; label: string }> = [
+  { value: '', label: 'Everything' },
+  { value: 'admin', label: 'Administrators' },
+  { value: 'auth', label: 'Sign-in and accounts' },
+  { value: 'app', label: 'Apps' },
+  { value: 'form', label: 'Forms' },
+  { value: 'response', label: 'Records' },
+  { value: 'user', label: 'App members' },
+  { value: 'role', label: 'Roles' },
+  { value: 'apikey', label: 'API keys' },
+  { value: 'mcp', label: 'Connected AI tools' },
+  { value: 'billing', label: 'Billing' },
+  { value: 'trash', label: 'Recycle bin' },
+];
+
+const WORDS: Record<string, string> = {
+  'admin.allowance_update': 'Changed a plan allowance',
+  'admin.backup_manifest': 'Downloaded a backup manifest',
+  'admin.backup_restore': 'Restored a backup into an account',
+  'admin.boot_sessions': 'Signed every user out',
+  'admin.code_trust_denied': 'Code trust refused: wrong password',
+  'admin.complimentary': 'Changed complimentary access',
+  'admin.confirm_denied': 'Failed to confirm who they are',
+  'admin.confirmed': 'Confirmed who they are',
+  'admin.db_export': 'Exported the database',
+  'admin.email_change': 'Changed an account’s email',
+  'admin.engine_policy_update': 'Changed the app engine policy',
+  'admin.grant_admin': 'Made an administrator',
+  'admin.maintenance_off': 'Reopened the site',
+  'admin.maintenance_on': 'Closed the site for maintenance',
+  'admin.mfa_reset': 'Turned off an account’s two-factor',
+  'admin.mfa_reset_denied': 'Two-factor reset refused: wrong password',
+  'admin.notice_create': 'Sent a notice',
+  'admin.notice_revoke': 'Withdrew a notice',
+  'admin.on_behalf': 'Changed something in an account',
+  'admin.on_behalf_refused': 'Tried a change in an account; refused',
+  'admin.password_reset': 'Set a temporary password',
+  'admin.password_reset_link': 'Sent a password reset link',
+  'admin.plans_update': 'Changed the plans',
+  'admin.restore_database': 'Restored the database',
+  'admin.revoke_admin': 'Removed an administrator',
+  'admin.scheduled_backup_run': 'Ran the account backups',
+  'admin.sign_out': 'Signed an account out everywhere',
+  'admin.support_opened': 'Opened an account',
+  'admin.update_app': 'Edited an app',
+  'admin.update_flow': 'Edited a flow',
+  'admin.update_form': 'Edited a form',
+  'admin.upgrade_apply': 'Installed an update',
+  'admin.upgrade_discard': 'Discarded a downloaded update',
+  'admin.upgrade_download': 'Downloaded an update',
+  'admin.upgrade_failed': 'An update failed',
+  'admin.upgrade_rollback': 'Rolled the code back',
+  'admin.upgrade_upload': 'Uploaded an update',
+  'admin.user_delete': 'Deleted an account',
+  'admin.user_delete_incomplete': 'An account deletion did not finish',
+  'admin.verify_code_trust': 'Verified an account for host JavaScript',
+  'admin.revoke_code_trust': 'Withdrew host JavaScript from an account',
+  'auth.login': 'Signed in',
+  'auth.login.mfa_challenge': 'Asked for a two-factor code',
+  'auth.logout': 'Signed out',
+  'auth.register': 'Created an account',
+  'auth.profile_update': 'Changed their sign-in details',
+  'auth.account_delete': 'Deleted their account',
+  'auth.account_delete_incomplete': 'Their account deletion did not finish',
+  'auth.mfa.enabled': 'Turned on two-factor',
+  'auth.mfa.disabled': 'Turned off two-factor',
+  'auth.mfa.failed': 'Wrong two-factor code',
+  'auth.support_access': 'Changed support access',
+  'apikey.create': 'Created an API key',
+  'apikey.revoke': 'Revoked an API key',
+  'app.create': 'Created an app',
+  'app.compose': 'Built an app from a pack or a plan',
+  'app.update': 'Changed an app',
+  'app.publish': 'Published an app',
+  'app.delete': 'Deleted an app',
+  'app.data_export': 'Exported an app’s data',
+  'app.export': 'Exported an app',
+  'app.engine_change': 'Changed an app’s engine',
+  'form.create': 'Created a form',
+  'form.update': 'Changed a form',
+  'form.delete': 'Deleted a form',
+  'form.duplicate': 'Duplicated a form',
+  'form.version.restore': 'Restored an earlier form version',
+  'response.create': 'Added a record',
+  'response.update': 'Changed a record',
+  'response.delete': 'Deleted a record',
+  'response.export': 'Exported records',
+  'response.import': 'Imported records',
+  'role.create': 'Added a role',
+  'role.update': 'Changed a role',
+  'role.delete': 'Deleted a role',
+  'permission.update': 'Changed a role’s permissions',
+  'package.install': 'Installed a pack',
+  'package.uninstall': 'Uninstalled a pack',
+  'mail.failed': 'An email could not be sent',
+  'demo.start': 'Opened a demo workspace',
+  'user.join': 'Joined an app',
+  'user.update': 'Changed an app member',
+  'user.invite_revoke': 'Withdrew an invitation',
+  'user.invite': 'Invited someone to an app',
+  'user.remove': 'Removed an app member',
+  'trash.restore': 'Restored from the recycle bin',
+  'trash.purge': 'Deleted from the recycle bin for good',
+  'trash.restore_failed': 'A restore from the recycle bin failed',
+};
+
+export function activityWords(action: string): string {
+  if (WORDS[action]) return WORDS[action];
+  const words = action.replace(/[._]+/g, ' ').trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** The details as short "name: value" pairs, for a line under the entry. */
+export function activityDetails(details: Record<string, unknown> | null): string[] {
+  if (!details || typeof details !== 'object') return [];
+  return Object.entries(details).flatMap(([key, value]) => {
+    if (value === null || value === undefined || value === '' || (Array.isArray(value) && value.length === 0)) return [];
+    const name = key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase();
+    const text = Array.isArray(value) ? value.map(String).join(', ') : typeof value === 'object' ? JSON.stringify(value) : typeof value === 'boolean' ? (value ? 'yes' : 'no') : String(value);
+    return [`${name}: ${text}`];
+  });
+}

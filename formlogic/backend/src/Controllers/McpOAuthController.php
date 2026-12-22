@@ -424,11 +424,12 @@ class McpOAuthController
             if ($refreshToken === '') {
                 return $this->oauthError($response, 'invalid_request', 'refresh_token is required', 400);
             }
-            $r = $this->oauth->redeemRefreshToken($refreshToken, $client['clientId'], $isPublic);
+            $scopeParam = is_string($p['scope'] ?? null) ? $p['scope'] : '';
+            $r = $this->oauth->redeemRefreshToken($refreshToken, $client['clientId'], $isPublic, $scopeParam);
             if (!$r['ok']) {
                 return $this->oauthError($response, $r['error'], $r['error_description'], 400);
             }
-            $scopes = $this->oauth->narrowScopes((string) ($p['scope'] ?? ''), $r['scopes']);
+            $scopes = $this->oauth->narrowScopes($scopeParam, $r['scopes']);
             if ($scopes === null) {
                 return $this->oauthError($response, 'invalid_scope', 'Requested scope exceeds the original grant', 400);
             }

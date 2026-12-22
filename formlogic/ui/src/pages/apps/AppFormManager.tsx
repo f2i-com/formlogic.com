@@ -437,7 +437,7 @@ export function AppFormManager() {
       className={cn(
         'w-full min-w-0 cursor-pointer rounded-lg border border-gray-200 bg-white px-1.5 transition-colors disabled:opacity-50 dark:border-slate-600 dark:bg-slate-900',
         finger ? 'min-h-11 text-base' : 'h-8 text-xs',
-        formNavState(af) === 'shown' ? 'text-green-600 dark:text-green-400' : formNavState(af) === 'off' ? 'text-gray-500 dark:text-slate-400' : 'text-amber-600 dark:text-amber-400'
+        formNavState(af) === 'shown' ? 'text-green-700 dark:text-green-400' : formNavState(af) === 'off' ? 'text-gray-500 dark:text-slate-400' : 'text-amber-700 dark:text-amber-400'
       )}
     >
       <option value="shown">Shown</option>

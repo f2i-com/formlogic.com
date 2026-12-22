@@ -12,7 +12,7 @@ class MySQLConnection
     /** Where the stamp is kept. See ensureSchemaCurrent(). */
     public const SCHEMA_STAMP_KEY = 'schema_stamp';
     /** md5 of this file with this value blanked. SchemaStampTest says what it should be. */
-    public const SCHEMA_STAMP = '6d49a2bc6414b8f84cfaf1b18c7d527a';
+    public const SCHEMA_STAMP = '44dabc09b11d29459cd3ad4cc6a758d7';
 
     private static ?PDO $instance = null;
     private array $config;
@@ -505,6 +505,7 @@ class MySQLConnection
                 pack_description TEXT,
                 form_ids JSON NOT NULL,
                 app_ids JSON NOT NULL,
+                adopted TINYINT(1) NOT NULL DEFAULT 0,
                 installed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
                 INDEX idx_pack_user (user_id),
@@ -748,9 +749,11 @@ class MySQLConnection
         $pdo->exec("
             CREATE TABLE IF NOT EXISTS marketplace_licenses (
                 id VARCHAR(36) PRIMARY KEY,
-                catalog_id VARCHAR(36) NOT NULL,
+                catalog_id VARCHAR(36) NULL,
+                catalog_slug VARCHAR(100) NULL,
+                catalog_name VARCHAR(255) NULL,
                 buyer_user_id VARCHAR(36) NOT NULL,
-                seller_user_id VARCHAR(36) NOT NULL,
+                seller_user_id VARCHAR(36) NULL,
                 version_id VARCHAR(36) NULL,
                 license_key VARCHAR(64) NOT NULL,
                 status ENUM('active','revoked','refunded') NOT NULL DEFAULT 'active',
@@ -764,9 +767,9 @@ class MySQLConnection
                 UNIQUE KEY uq_mkt_license_key (license_key),
                 INDEX idx_mkt_license_buyer (buyer_user_id),
                 INDEX idx_mkt_license_seller (seller_user_id),
-                CONSTRAINT fk_mkt_license_catalog FOREIGN KEY (catalog_id) REFERENCES pack_catalog(id) ON DELETE CASCADE,
+                CONSTRAINT fk_mkt_license_catalog FOREIGN KEY (catalog_id) REFERENCES pack_catalog(id) ON DELETE SET NULL,
                 CONSTRAINT fk_mkt_license_buyer FOREIGN KEY (buyer_user_id) REFERENCES users(id) ON DELETE CASCADE,
-                CONSTRAINT fk_mkt_license_seller FOREIGN KEY (seller_user_id) REFERENCES users(id) ON DELETE CASCADE
+                CONSTRAINT fk_mkt_license_seller FOREIGN KEY (seller_user_id) REFERENCES users(id) ON DELETE SET NULL
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ");
 
@@ -2108,6 +2111,7 @@ class MySQLConnection
                 pack_description TEXT,
                 form_ids JSON NOT NULL,
                 app_ids JSON NOT NULL,
+                adopted TINYINT(1) NOT NULL DEFAULT 0,
                 installed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
                 INDEX idx_pack_user (user_id),
@@ -2160,9 +2164,11 @@ class MySQLConnection
         $pdo->exec("
             CREATE TABLE IF NOT EXISTS marketplace_licenses (
                 id VARCHAR(36) PRIMARY KEY,
-                catalog_id VARCHAR(36) NOT NULL,
+                catalog_id VARCHAR(36) NULL,
+                catalog_slug VARCHAR(100) NULL,
+                catalog_name VARCHAR(255) NULL,
                 buyer_user_id VARCHAR(36) NOT NULL,
-                seller_user_id VARCHAR(36) NOT NULL,
+                seller_user_id VARCHAR(36) NULL,
                 version_id VARCHAR(36) NULL,
                 license_key VARCHAR(64) NOT NULL,
                 status ENUM('active','revoked','refunded') NOT NULL DEFAULT 'active',
@@ -2176,9 +2182,9 @@ class MySQLConnection
                 UNIQUE KEY uq_mkt_license_key (license_key),
                 INDEX idx_mkt_license_buyer (buyer_user_id),
                 INDEX idx_mkt_license_seller (seller_user_id),
-                CONSTRAINT fk_mkt_license_catalog FOREIGN KEY (catalog_id) REFERENCES pack_catalog(id) ON DELETE CASCADE,
+                CONSTRAINT fk_mkt_license_catalog FOREIGN KEY (catalog_id) REFERENCES pack_catalog(id) ON DELETE SET NULL,
                 CONSTRAINT fk_mkt_license_buyer FOREIGN KEY (buyer_user_id) REFERENCES users(id) ON DELETE CASCADE,
-                CONSTRAINT fk_mkt_license_seller FOREIGN KEY (seller_user_id) REFERENCES users(id) ON DELETE CASCADE
+                CONSTRAINT fk_mkt_license_seller FOREIGN KEY (seller_user_id) REFERENCES users(id) ON DELETE SET NULL
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ");
 
@@ -2230,6 +2236,30 @@ class MySQLConnection
                 CONSTRAINT fk_app_plugins_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ");
+
+        // A licence outlives its listing and its seller's account: a buyer's licences used to be
+        // deleted with either. Each step checks what is there, so one that was cut short is finished.
+        if ($pdo->query("SHOW COLUMNS FROM marketplace_licenses LIKE 'catalog_slug'")->rowCount() === 0) {
+            $pdo->exec("ALTER TABLE marketplace_licenses ADD COLUMN catalog_slug VARCHAR(100) NULL AFTER catalog_id");
+        }
+        if ($pdo->query("SHOW COLUMNS FROM marketplace_licenses LIKE 'catalog_name'")->rowCount() === 0) {
+            $pdo->exec("ALTER TABLE marketplace_licenses ADD COLUMN catalog_name VARCHAR(255) NULL AFTER catalog_slug");
+        }
+        $pdo->exec("UPDATE marketplace_licenses l JOIN pack_catalog c ON c.id = l.catalog_id SET l.catalog_slug = c.slug, l.catalog_name = c.name, l.updated_at = l.updated_at WHERE l.catalog_name IS NULL");
+        foreach (['catalog' => ['catalog_id', 'pack_catalog'], 'seller' => ['seller_user_id', 'users']] as $key => [$column, $parent]) {
+            $rule = $pdo->query("SELECT DELETE_RULE AS rule FROM information_schema.REFERENTIAL_CONSTRAINTS
+                WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'marketplace_licenses' AND CONSTRAINT_NAME = 'fk_mkt_license_{$key}'")->fetchColumn();
+            if ($rule === 'SET NULL') {
+                continue;
+            }
+            if ($rule !== false) {
+                $pdo->exec("ALTER TABLE marketplace_licenses DROP FOREIGN KEY fk_mkt_license_{$key}");
+            }
+            $pdo->exec("ALTER TABLE marketplace_licenses MODIFY COLUMN {$column} VARCHAR(36) NULL");
+            // A row whose parent went while there was no key would refuse the new one.
+            $pdo->exec("UPDATE marketplace_licenses l LEFT JOIN {$parent} p ON p.id = l.{$column} SET l.{$column} = NULL WHERE l.{$column} IS NOT NULL AND p.id IS NULL");
+            $pdo->exec("ALTER TABLE marketplace_licenses ADD CONSTRAINT fk_mkt_license_{$key} FOREIGN KEY ({$column}) REFERENCES {$parent}(id) ON DELETE SET NULL");
+        }
 
         // Marketplace item_type + trust_level + commerce/plugin/demo columns for existing pack_catalog installs.
         $itemTypeCol = $pdo->query("SHOW COLUMNS FROM pack_catalog LIKE 'item_type'")->fetch(PDO::FETCH_ASSOC);
@@ -2340,6 +2370,16 @@ class MySQLConnection
         $result = $pdo->query("SHOW COLUMNS FROM pack_installations LIKE 'version_id'");
         if ($result->rowCount() === 0) {
             $pdo->exec("ALTER TABLE pack_installations ADD COLUMN version_id VARCHAR(36) DEFAULT NULL AFTER catalog_id");
+        }
+
+        // Whether the forms and apps were there before the pack was recorded (POST /api/packs/adopt):
+        // an uninstall leaves those. Ones adopted before this column are told by a form older than the
+        // installation; an import makes its forms moments before.
+        if ($pdo->query("SHOW COLUMNS FROM pack_installations LIKE 'adopted'")->rowCount() === 0) {
+            $pdo->exec("ALTER TABLE pack_installations ADD COLUMN adopted TINYINT(1) NOT NULL DEFAULT 0 AFTER app_ids");
+            $pdo->exec("UPDATE pack_installations i SET i.adopted = 1, i.installed_at = i.installed_at
+                WHERE i.catalog_id IS NULL AND EXISTS (SELECT 1 FROM forms f
+                    WHERE JSON_CONTAINS(i.form_ids, JSON_QUOTE(f.id)) AND f.created_at < i.installed_at - INTERVAL 1 HOUR)");
         }
 
         // Create api_keys table

@@ -35,7 +35,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       ghost:
         'text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white focus:ring-gray-500 dark:focus:ring-slate-500 active:bg-gray-200 dark:active:bg-slate-900/80',
       danger:
-        'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-500 border border-red-200 dark:border-red-500/50 hover:bg-red-100 dark:hover:bg-red-500/20 focus:ring-red-500 active:bg-red-200 dark:active:bg-red-500/30 dark:hover:border-red-500',
+        'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400 border border-red-200 dark:border-red-500/50 hover:bg-red-100 dark:hover:bg-red-500/20 focus:ring-red-500 active:bg-red-200 dark:active:bg-red-500/30 dark:hover:border-red-500',
     };
 
     const sizes = {

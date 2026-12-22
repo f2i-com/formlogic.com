@@ -19,6 +19,12 @@ interface HeaderProps {
   back?: { onClick: () => void; label?: string; text?: string };
 }
 
+/** What the back button is called: it holds the word shown on it, so a person who speaks what they see can press it. */
+function backName({ label, text = 'Back' }: { label?: string; text?: string }): string {
+  if (!label) return text;
+  return label.toLowerCase().includes(text.toLowerCase()) ? label : `${text} to ${label}`;
+}
+
 export function Header({ title, mark, actions, back }: HeaderProps) {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const isOnline = useOnlineStatus();
@@ -48,7 +54,7 @@ export function Header({ title, mark, actions, back }: HeaderProps) {
             <button
               type="button"
               onClick={back.onClick}
-              aria-label={back.label || 'Back'}
+              aria-label={backName(back)}
               title={back.label || 'Back'}
               className={cn('inline-flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-200/80 px-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800',
                 back.text && '@xl/header:min-w-0 @xl/header:rounded-md @xl/header:border-0 @xl/header:px-1')}

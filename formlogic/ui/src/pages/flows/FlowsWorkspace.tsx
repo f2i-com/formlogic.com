@@ -674,7 +674,7 @@ export function FlowsWorkspace() {
           </div>
         ) : loading ? (
           <div className="flex flex-1 items-center justify-center p-8">
-            <EmptyState icon={Workflow} title="Loading flows..." description="" />
+            <div role="status" className="flex items-center gap-2.5 text-sm text-gray-500 dark:text-slate-400"><RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />Loading flows…</div>
           </div>
         ) : (
           // The page frame every workspace page has: it starts on the title's line, takes the

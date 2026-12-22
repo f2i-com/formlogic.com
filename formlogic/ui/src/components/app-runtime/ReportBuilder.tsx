@@ -15,7 +15,8 @@ type RangePreset = NonNullable<AppReportSpec['dateRange']>['preset'];
 const LAYOUT_TYPES = ['welcome_screen', 'thank_you', 'statement', 'section', 'signature', 'file_upload'];
 const CHOICE_TYPES = ['dropdown', 'multiple_choice', 'checkbox', 'checkboxes', 'radio'];
 const DATE_TYPES = ['date', 'datetime'];
-const NUMERIC_TYPES = ['number', 'rating', 'scale'];
+// A calculated field may come to text as well, so it is also grouped and filtered as text is.
+const NUMERIC_TYPES = ['number', 'rating', 'scale', 'calculated'];
 const SERIES_VIZ: ReportViz[] = ['bar', 'line', 'area', 'pie', 'donut'];
 
 const VIZ_OPTIONS: Array<{ v: ReportViz; label: string; Icon: typeof BarChart3 }> = [
@@ -64,6 +65,7 @@ const OP_LABELS: Record<string, string> = {
 };
 
 function opsForType(type: string): string[] {
+  if (type === 'calculated') return ['eq', 'ne', 'contains', 'gt', 'lt', 'gte', 'lte', 'notempty', 'empty'];
   if (NUMERIC_TYPES.includes(type)) return ['eq', 'ne', 'gt', 'lt', 'gte', 'lte', 'notempty', 'empty'];
   if (DATE_TYPES.includes(type)) return ['eq', 'ne', 'gt', 'lt', 'gte', 'lte', 'last_n_days', 'this_month', 'this_year', 'today', 'notempty', 'empty'];
   // Multi-select fields store an array → membership ("includes"), not equality.
@@ -79,7 +81,7 @@ const uid = () => 'rep_' + Math.random().toString(36).slice(2, 10);
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-4">
-      <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+      <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
         {title}
         <span aria-hidden="true" className="h-px flex-1 bg-gray-200 dark:bg-slate-800" />
       </h4>
@@ -173,7 +175,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
   }, [baseFields, joins, forms]);
 
   const fieldByRef = useMemo(() => Object.fromEntries(allFields.map((f) => [f.ref, f])), [allFields]);
-  const groupable = allFields.filter((f) => CHOICE_TYPES.includes(f.type) || DATE_TYPES.includes(f.type) || f.type === 'short_text');
+  const groupable = allFields.filter((f) => CHOICE_TYPES.includes(f.type) || DATE_TYPES.includes(f.type) || f.type === 'short_text' || f.type === 'calculated');
   const numberFields = allFields.filter((f) => NUMERIC_TYPES.includes(f.type));
   const measureNeedsField = measureFn !== 'count';
   const measureFieldOptions = measureFn === 'countDistinct' ? allFields.filter((f) => f.ref !== '__submitted_at') : numberFields;
@@ -325,7 +327,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
 
   const fieldCls = 'w-full rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-950/50 text-sm text-gray-900 dark:text-white px-3 py-2 focus:outline-none focus:ring-2 app-ring-primary focus:border-transparent transition-shadow';
   const selCls = 'rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-950/50 text-sm text-gray-900 dark:text-white px-2.5 py-1.5 focus:outline-none focus:ring-2 app-ring-primary';
-  const sectionLabel = 'text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500';
+  const sectionLabel = 'text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400';
   const segBtn = (active: boolean) =>
     `rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${active ? 'app-bg-primary-light app-text-primary' : 'text-gray-500 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800'}`;
 
@@ -345,7 +347,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Revenue by month" className={`mt-1.5 ${fieldCls}`} />
             </div>
             <div>
-              <label className={sectionLabel}>Description <span className="normal-case font-normal text-gray-400">(optional)</span></label>
+              <label className={sectionLabel}>Description <span className="normal-case font-normal text-gray-500 dark:text-slate-400">(optional)</span></label>
               <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What this report shows" className={`mt-1.5 ${fieldCls}`} />
             </div>
           </div>
@@ -386,7 +388,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
                     <div key={lf.id} className="flex items-center gap-2">
                       <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-300 cursor-pointer flex-1 min-w-0">
                         <input type="checkbox" className="app-accent rounded shrink-0" checked={!!join} onChange={(e) => e.target.checked ? setJoins((js) => [...js.filter((j) => !(j.via === lf.id)), { via: lf.id, formId: targetId, type: 'left' as const }]) : removeJoin(lf.id, targetId)} />
-                        <span className="truncate">{tf?.displayName ?? 'Related'} <span className="text-gray-400 dark:text-slate-500">· via {lf.label}</span></span>
+                        <span className="truncate">{tf?.displayName ?? 'Related'} <span className="text-gray-500 dark:text-slate-400">· via {lf.label}</span></span>
                       </label>
                       {join && (
                         <select value={join.type} onChange={(e) => setJoins((js) => js.map((j) => j.via === lf.id && j.formId === targetId ? { ...j, type: e.target.value as 'inner' | 'left' } : j))} className={selCls} aria-label="Join type">
@@ -398,7 +400,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
                   );
                 })}
               </div>
-              <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1.5">Pull in fields from linked forms to group by or list alongside.</p>
+              <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-1.5">Pull in fields from linked forms to group by or list alongside.</p>
             </div>
           )}
 
@@ -423,7 +425,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
                 <div className="flex items-center gap-2 mt-2">
                   <label className="text-xs text-gray-500 dark:text-slate-400">Show top</label>
                   <input type="number" min={1} max={50} value={Math.min(limit, 50)} onChange={(e) => setLimit(Math.max(1, Math.min(50, Number(e.target.value) || 10)))} aria-label="Show top N" className={`w-16 ${selCls}`} />
-                  <span className="text-xs text-gray-400 dark:text-slate-500">groups</span>
+                  <span className="text-xs text-gray-500 dark:text-slate-400">groups</span>
                 </div>
               </div>
               <div>
@@ -444,7 +446,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
               </div>
               {isCartesian && (
                 <div>
-                  <label className={sectionLabel}>Split by <span className="normal-case font-normal text-gray-400">(optional)</span></label>
+                  <label className={sectionLabel}>Split by <span className="normal-case font-normal text-gray-500 dark:text-slate-400">(optional)</span></label>
                   <div className="mt-1.5 flex flex-wrap gap-2">
                     <select
                       value={splittable.some((f) => f.ref === splitField) ? splitField : ''}
@@ -461,7 +463,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
                       </select>
                     )}
                   </div>
-                  <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1.5">Adds a second dimension — one colour per value; extras are grouped into “Other”.</p>
+                  <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-1.5">Adds a second dimension — one colour per value; extras are grouped into “Other”.</p>
                 </div>
               )}
             </div>
@@ -528,7 +530,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
                 const ops = fld ? opsForType(fld.type) : ['eq', 'ne', 'contains', 'notempty', 'empty'];
                 const needsValue = !NO_VALUE_OPS.includes(flt.op);
                 const opts = fld?.properties?.options ?? [];
-                const inputType = flt.op === 'last_n_days' || NUMERIC_TYPES.includes(fld?.type ?? '') ? 'number' : (DATE_TYPES.includes(fld?.type ?? '') ? 'date' : 'text');
+                const inputType = flt.op === 'last_n_days' || (NUMERIC_TYPES.includes(fld?.type ?? '') && fld?.type !== 'calculated') ? 'number' : (DATE_TYPES.includes(fld?.type ?? '') ? 'date' : 'text');
                 const set = (patch: Partial<Filter>) => setFilters((fs) => fs.map((x, j) => j === i ? { ...x, ...patch } : x));
                 return (
                   <div key={i} className="flex items-center gap-1.5">
@@ -649,7 +651,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
 
           {(isCartesian || viz === 'kpi') && (
             <div>
-              <label className={sectionLabel}>Target <span className="normal-case font-normal text-gray-400">(optional)</span></label>
+              <label className={sectionLabel}>Target <span className="normal-case font-normal text-gray-500 dark:text-slate-400">(optional)</span></label>
               <input
                 type="number"
                 value={target}
@@ -745,7 +747,7 @@ export function ReportBuilder({ report, onClose, onSave, forms: formsProp, runRe
                 ) : preview ? (
                   <ReportResultView result={preview} spec={spec} />
                 ) : (
-                  <p className="py-10 text-center text-sm text-gray-400 dark:text-slate-500">Configure the report to see a preview.</p>
+                  <p className="py-10 text-center text-sm text-gray-500 dark:text-slate-400">Configure the report to see a preview.</p>
                 )}
               </div>
             </div>

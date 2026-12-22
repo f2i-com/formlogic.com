@@ -64,9 +64,10 @@ export function LinkedRecordInput({
   });
 
   // Current selection(s)
+  // As text: a record of a table keyed by whole numbers can come with its id as one.
   const selectedIds: string[] = allowMultiple
-    ? (Array.isArray(value) ? value as string[] : [])
-    : (value ? [value as string] : []);
+    ? (Array.isArray(value) ? value.map(String) : [])
+    : (value ? [String(value)] : []);
 
   // Resolve display labels for selected IDs
   useEffect(() => {
@@ -158,13 +159,13 @@ export function LinkedRecordInput({
   const handleSelect = (record: LinkedRecord) => {
     setResolvedLabels((prev) => ({ ...prev, [record.id]: record.display }));
     if (allowMultiple) {
-      const current = Array.isArray(value) ? (value as string[]) : [];
+      const recordId = String(record.id);
       // Selected options stay visible in the list — clicking one again toggles it off.
-      if (current.includes(record.id)) {
-        onChange(current.filter((id) => id !== record.id));
+      if (selectedIds.includes(recordId)) {
+        onChange(selectedIds.filter((id) => id !== recordId));
         return;
       }
-      onChange([...current, record.id]);
+      onChange([...selectedIds, recordId]);
     } else {
       onChange(record.id);
       setIsOpen(false);
@@ -174,8 +175,7 @@ export function LinkedRecordInput({
 
   const handleRemove = (id: string) => {
     if (allowMultiple) {
-      const current = Array.isArray(value) ? (value as string[]) : [];
-      onChange(current.filter((v) => v !== id));
+      onChange(selectedIds.filter((v) => v !== id));
     } else {
       onChange(null);
     }
@@ -370,7 +370,7 @@ export function LinkedRecordInput({
                   <span className="min-w-0 flex-1">
                     <span className={cn('block truncate font-medium', isSelected && 'font-semibold')}>{record.display}</span>
                     {record.submittedAt && (
-                      <span className="block text-xs text-gray-400 dark:text-slate-500 mt-0.5">
+                      <span className="block text-xs text-gray-500 dark:text-slate-400 mt-0.5">
                         {formatDateInZone(record.submittedAt, tz)}
                       </span>
                     )}

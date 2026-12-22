@@ -9,6 +9,7 @@ import { PageBody, PAGE_GUTTER } from '../../components/layout/PageBody';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
+import { LoadFailure } from '../../components/ui/LoadFailure';
 import { RelationFormModal } from './RelationFormModal';
 import { cn } from '../../lib/utils';
 import { api } from '../../lib/api';
@@ -40,6 +41,7 @@ export function AppRelationsManager() {
   const search = useRef<HTMLInputElement>(null);
   // Forms that could not be read: their relations are unknown, not absent.
   const [unreadableForms, setUnreadableForms] = useState<string[]>([]);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Relation | null>(null);
@@ -51,6 +53,8 @@ export function AppRelationsManager() {
 
     const forms = await fetchAppForms(appId);
     if (isCancelled()) return;
+    setLoadFailed(!forms);
+    if (!forms) { setLoading(false); return; }
     setAppForms(forms);
 
     // Build a name map from app forms
@@ -198,7 +202,7 @@ export function AppRelationsManager() {
         back={back}
         actions={
           <>
-            <Button size="sm" aria-label="Add relation" onClick={handleAdd} disabled={appForms.length < 2} title={appForms.length < 2 ? 'Add at least two forms to this app first' : undefined} leftIcon={<Plus className="h-4 w-4" />}>
+            <Button size="sm" aria-label="Add relation" onClick={handleAdd} disabled={appForms.length < 2} title={appForms.length < 2 && !loadFailed ? 'Add at least two forms to this app first' : undefined} leftIcon={<Plus className="h-4 w-4" />}>
               <span className="hidden @xl/header:inline">Add relation</span>
             </Button>
           </>
@@ -223,7 +227,9 @@ export function AppRelationsManager() {
             <Button variant="ghost" size="sm" onClick={() => void loadRelations()}>Try again</Button>
           </div>
         )}
-        {relations.length === 0 && unreadableForms.length === 0 ? (
+        {loadFailed && !appForms.length ? (
+          <LoadFailure title="We couldn't load this app's forms and relations" onRetry={() => void loadRelations()} />
+        ) : relations.length === 0 && unreadableForms.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-gray-300 p-5 dark:border-slate-700">
             <Link2 className="h-6 w-6 text-primary-600 dark:text-primary-400" aria-hidden="true" />
             <h2 className="mt-3 text-sm font-semibold text-gray-900 dark:text-white">No relations yet</h2>
@@ -260,7 +266,7 @@ export function AppRelationsManager() {
               {matching.map((rel) => (
                 <li key={`${rel.sourceFormId}-${rel.field.id}`} className="border-b border-gray-100 px-3 pb-3 pt-1.5 [overflow-wrap:anywhere] last:border-b-0 dark:border-slate-800">
                   <div className="flex items-center gap-1">
-                    <h3 className="min-w-0 flex-1 text-sm font-semibold text-gray-900 dark:text-white">{rel.field.label}</h3>
+                    <h2 className="min-w-0 flex-1 text-sm font-semibold text-gray-900 dark:text-white">{rel.field.label}</h2>
                     <span role="group" aria-label={`Actions for ${rel.field.label}`} className="flex flex-none items-center">{actions(rel, true)}</span>
                   </div>
                   <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-lg bg-slate-50 p-2.5 text-xs font-medium leading-5 text-slate-700 dark:bg-white/5 dark:text-slate-200">
@@ -330,7 +336,7 @@ export function AppRelationsManager() {
         onClose={() => { if (!deleting) setDeleteTarget(null); }}
         onConfirm={handleDelete}
         title="Delete relation"
-        message={deleteTarget ? `Remove the "${deleteTarget.field.label}" linked-record field from "${deleteTarget.sourceFormName}"? This will also remove any existing linked data for this field.` : ''}
+        message={deleteTarget ? `Remove the "${deleteTarget.field.label}" linked-record field from "${deleteTarget.sourceFormName}"? Records keep the links already saved in them, but nothing shows them any more.` : ''}
         confirmLabel="Delete"
         variant="danger"
         isLoading={deleting}

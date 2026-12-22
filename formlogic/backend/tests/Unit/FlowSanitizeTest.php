@@ -214,6 +214,21 @@ class FlowSanitizeTest extends TestCase
         FlowService::sanitizeBinding($this->baseBinding() + ['timeoutMs' => 300001]);
     }
 
+    public function testSortOrderFitsItsColumn(): void
+    {
+        $binding = ['event' => 'form.submitted', 'flow' => 'triage', 'mode' => 'async'];
+        $this->assertSame('triage', FlowService::sanitizeBinding($binding + ['sortOrder' => 3])['flow']);
+        $this->assertSame('triage', FlowService::sanitizeBinding($binding + ['sortOrder' => null])['flow']);
+        foreach ([99999999999999, 'last', ['x']] as $sortOrder) {
+            try {
+                FlowService::sanitizeBinding($binding + ['sortOrder' => $sortOrder]);
+                $this->fail('Taken as a sort order: ' . json_encode($sortOrder));
+            } catch (\InvalidArgumentException $e) {
+                $this->assertStringContainsString('sortOrder', $e->getMessage());
+            }
+        }
+    }
+
     public function testConditionShapeEnforced(): void
     {
         $b = FlowService::sanitizeBinding($this->baseBinding() + [

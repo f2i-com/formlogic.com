@@ -36,7 +36,7 @@ class AccountErasureService
     }
 
     /**
-     * @return array{completed: bool, failedApps: int, failedForms: int, pendingCleanup: int, pendingTrash: int, pendingEncryption: int}
+     * @return array{completed: bool, failedApps: int, failedForms: int, pendingCleanup: int, pendingTrash: int, pendingEncryption: int, pendingWorkspaces: int}
      */
     public function erase(string $userId): array
     {
@@ -47,6 +47,9 @@ class AccountErasureService
         // delete loop so their vault/key/grant/manifest/schema rows can be purged
         // explicitly below (and verified empty before the account may drop).
         $encryptionFormIds = [];
+
+        // Before the apps: a suite being installed would otherwise go on adding them.
+        $pendingWorkspaces = $this->purgeWorkspaces($userId) ? 0 : 1;
 
         // Drafts for the SoftN directory: their rows go with the user, and the rows are all that names their files.
         if ($this->pdo) {
@@ -139,7 +142,7 @@ class AccountErasureService
         $remainingForms = $this->formService
             ? count($this->formService->getAllForms($userId, ['limit' => 1, 'offset' => 0]))
             : 0;
-        if ($failedApps > 0 || $failedForms > 0 || $remainingForms > 0 || $pendingCleanup > 0 || $trashRemaining > 0 || $pendingEncryption > 0) {
+        if ($failedApps > 0 || $failedForms > 0 || $remainingForms > 0 || $pendingCleanup > 0 || $trashRemaining > 0 || $pendingEncryption > 0 || $pendingWorkspaces > 0) {
             return [
                 'completed' => false,
                 'failedApps' => $failedApps,
@@ -147,13 +150,101 @@ class AccountErasureService
                 'pendingCleanup' => $pendingCleanup,
                 'pendingTrash' => $trashRemaining,
                 'pendingEncryption' => $pendingEncryption,
+                'pendingWorkspaces' => $pendingWorkspaces,
             ];
         }
 
         // No FK to users: a node's history outlives an unlink, but not the account.
         $this->pdo?->prepare('DELETE FROM data_nodes WHERE owner_user_id = :u')->execute(['u' => $userId]);
         $this->authService->deleteAccount($userId);
-        return ['completed' => true, 'failedApps' => 0, 'failedForms' => 0, 'pendingCleanup' => 0, 'pendingTrash' => 0, 'pendingEncryption' => 0];
+        return ['completed' => true, 'failedApps' => 0, 'failedForms' => 0, 'pendingCleanup' => 0, 'pendingTrash' => 0, 'pendingEncryption' => 0, 'pendingWorkspaces' => 0];
+    }
+
+    /**
+     * Delete the account's businesses, the connections between their apps and the suites installed
+     * in them. None of those tables has a foreign key to users: their history is meant to outlive
+     * an archived app and a revoked grant (WorkspaceSchema), but not the account it belongs to.
+     * What the account did in somebody else's business is that business's history: it stays, and no
+     * longer says who.
+     *
+     * @return bool whether it is all gone
+     */
+    private function purgeWorkspaces(string $userId): bool
+    {
+        if ($this->pdo === null) {
+            return true; // no DB handle (narrow test doubles) — nothing to purge through
+        }
+        // The lock a suite is planned and installed under (SuiteStore::exclusive).
+        $lock = 'fl-suite-' . substr(hash('sha256', $userId), 0, 48);
+        $locked = false;
+        try {
+            // The handoff tables are only there once their own migration was run.
+            $tables = $this->pdo->query("SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()
+                AND (TABLE_NAME LIKE 'workspace\\_%' OR TABLE_NAME LIKE 'suite\\_%')")->fetchAll(\PDO::FETCH_COLUMN);
+            if ($tables === []) {
+                return true;
+            }
+            $take = $this->pdo->prepare('SELECT GET_LOCK(?, 10)');
+            $take->execute([$lock]);
+            $locked = (int) $take->fetchColumn() === 1;
+            $take->closeCursor();
+            if (!$locked) {
+                $this->logger->warning('Account erasure: a suite is being installed', ['userId' => $userId]);
+                return false;
+            }
+
+            $businesses = 'SELECT id FROM workspace_businesses WHERE owner_id = ?';
+            $links = "SELECT id FROM workspace_links WHERE business_id IN ($businesses)";
+            $suites = "SELECT id FROM suite_installations WHERE business_id IN ($businesses)";
+            // Each before what it refers to.
+            $rows = [
+                'suite_steps' => 'job_id IN (SELECT id FROM suite_jobs WHERE owner_id = ?)',
+                'workspace_audit' => "link_id IN ($links) OR link_id IN ($suites) OR link_id IN (SELECT id FROM suite_plans WHERE owner_id = ?)",
+                'suite_jobs' => 'owner_id = ?',
+                'suite_plans' => 'owner_id = ?',
+                'suite_handoff_grants' => 'owner_id = ?',
+                'suite_setup_requests' => 'owner_id = ?',
+                'suite_app_refs' => "suite_id IN ($suites)",
+                'suite_route_refs' => "suite_id IN ($suites)",
+                'suite_installations' => "business_id IN ($businesses)",
+                'suite_import_receipts' => "business_id IN ($businesses)",
+                'workspace_mappings' => "link_id IN ($links)",
+                'workspace_grants' => "actor = ? OR link_id IN ($links)",
+                'workspace_events' => "business_id IN ($businesses)",
+                'workspace_links' => "business_id IN ($businesses)",
+                'workspace_instances' => "business_id IN ($businesses)",
+                'workspace_businesses' => 'owner_id = ?',
+            ];
+            $statements = [];
+            foreach ($rows as $table => $where) {
+                $statements[] = [$table, "DELETE FROM $table WHERE $where"];
+            }
+            array_push($statements,
+                ['workspace_audit', "UPDATE workspace_audit SET actor = '@erased' WHERE actor = ?"],
+                ['workspace_events', "UPDATE workspace_events SET approver = IF(approver = ?, '@erased', approver),
+                    actor = IF(actor = ?, '@erased', actor) WHERE actor = ? OR approver = ?"],
+                ['suite_handoff_grants', "UPDATE suite_handoff_grants SET scope_json = REPLACE(scope_json, ?, '@erased'),
+                    reviewer_id = '@erased', revoked_at = COALESCE(revoked_at, UNIX_TIMESTAMP()) WHERE reviewer_id = ?"],
+            );
+            $this->pdo->beginTransaction();
+            foreach ($statements as [$table, $sql]) {
+                if (in_array($table, $tables, true)) {
+                    $this->pdo->prepare($sql)->execute(array_fill(0, substr_count($sql, '?'), $userId));
+                }
+            }
+            $this->pdo->commit();
+            return true;
+        } catch (\Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            $this->logger->error('Account erasure: workspace purge failed', ['userId' => $userId, 'error' => $e->getMessage()]);
+            return false; // fail closed — keep the account until it is clean
+        } finally {
+            if ($locked) {
+                $this->pdo->prepare('SELECT RELEASE_LOCK(?)')->execute([$lock]);
+            }
+        }
     }
 
     /**

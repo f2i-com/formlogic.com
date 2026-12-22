@@ -65,6 +65,28 @@ class WebhookService
         return $approvedIp;
     }
 
+    private const EVENTS = ['response.created', 'response.updated', 'response.deleted', 'form.published'];
+
+    /**
+     * What is wrong with the fields of a webhook sent to be made or changed, or null: a list for
+     * an event or a description was an error of ours, as was one too long to store.
+     *
+     * @param array<string, mixed> $data
+     */
+    public static function problemWith(array $data): ?string
+    {
+        foreach ((array) ($data['events'] ?? []) as $event) {
+            if (!in_array($event, self::EVENTS, true)) {
+                return 'Invalid event' . (is_string($event) ? ": $event" : '');
+            }
+        }
+        if (is_string($data['url'] ?? null) && strlen($data['url']) > 2000) {
+            return 'The URL can be 2000 characters at most';
+        }
+        $description = $data['description'] ?? '';
+        return is_string($description) && mb_strlen($description) <= 255 ? null : 'The description is a text of 255 characters at most';
+    }
+
     public function createWebhook(string $formId, string $userId, string $url, array $events, ?string $description = null): array
     {
         // E2EE §9.2 gate: webhooks carry answer payloads — creation is refused on

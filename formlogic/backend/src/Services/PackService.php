@@ -72,7 +72,7 @@ class PackService
     ): array
     {
         // Validate structure
-        self::validateDefinition($packData);
+        self::validateForInstall($packData);
 
         $hosting = $this->hosting ??= new HostedAppService(new SandboxRunner());
         foreach ($packData['apps'] ?? [] as $app) {
@@ -96,7 +96,7 @@ class PackService
         // Marketplace installs dedup on the trusted catalog_id (a community pack
         // may have no packMeta.id, which would otherwise fall back to matching by
         // name); direct JSON imports fall back to the embedded id/name.
-        $dedupeKey = $catalogId ?? ($meta['id'] ?? $meta['name'] ?? 'custom');
+        $dedupeKey = $catalogId ?? self::packKey($meta);
         [$screenTrust, $screenProvenance] = $verifiedScreenTrust !== null
             ? [$verifiedScreenTrust, ['source' => 'signed-package', 'trust' => $verifiedScreenTrust]]
             : $this->screenTrustForImport($catalogId, $versionId, $userId);
@@ -117,6 +117,7 @@ class PackService
                 ? $this->isCatalogPackInstalled($catalogId, $userId)
                 : ($dedupeKey !== 'custom' ? $this->isPackInstalled($dedupeKey, $userId) : null);
             if ($alreadyInstalled) throw new \RuntimeException('This pack is already installed', 409);
+            if ($dedupeKey !== 'custom') $this->forgetEmptyInstallations($catalogId !== null ? 'catalog_id' : 'pack_id', $dedupeKey, $userId);
             $contract = null;
             // Check again under lock so the selected app still belongs to the
             // installer when we attach its database to the new reports.
@@ -508,7 +509,7 @@ class PackService
             $stmt->execute([
                 'id' => $installationId,
                 'user_id' => $userId,
-                'pack_id' => $meta['id'] ?? $meta['name'] ?? 'custom',
+                'pack_id' => self::packKey($meta),
                 'catalog_id' => $catalogId,
                 'version_id' => $versionId,
                 'pack_name' => $meta['name'] ?? 'Unknown Pack',
@@ -1764,7 +1765,7 @@ class PackService
     {
         $stmt = $this->mysql->prepare("
             SELECT id, pack_id, catalog_id, version_id, pack_name, pack_version, pack_description,
-                   form_ids, app_ids, installed_at
+                   form_ids, app_ids, adopted, installed_at
             FROM pack_installations
             WHERE user_id = :user_id
             ORDER BY installed_at DESC
@@ -1841,6 +1842,8 @@ class PackService
                 'formIds' => $formIds,
                 'appIds' => $appIds,
                 'installedAt' => $row['installed_at'],
+                // Matched by name, not made by the pack: uninstalling it leaves its forms and apps.
+                'adopted' => (bool) $row['adopted'],
                 'updateAvailable' => $updateAvailable,
             ];
         }
@@ -1864,7 +1867,7 @@ class PackService
     {
         // Verify the installation belongs to this user
         $stmt = $this->mysql->prepare("
-            SELECT id, form_ids, app_ids
+            SELECT id, form_ids, app_ids, adopted
             FROM pack_installations
             WHERE id = :id AND user_id = :user_id
         ");
@@ -1878,7 +1881,16 @@ class PackService
         $formIds = json_decode($installation['form_ids'], true) ?? [];
         $appIds = json_decode($installation['app_ids'], true) ?? [];
 
+        // An adopted pack made none of them: they were matched to it by name. Only the record goes.
+        if (!empty($installation['adopted'])) {
+            $kept = count($this->existingIds('forms', $formIds));
+            $this->mysql->prepare('DELETE FROM pack_installations WHERE id = ?')->execute([$installationId]);
+            return ['formsDeleted' => 0, 'appsDeleted' => 0, 'formsKept' => $kept, 'adopted' => true];
+        }
+        $appIds = $this->removalOrder($appIds, $userId);
+
         $formsDeleted = 0;
+        $formsKept = 0;
         $appsDeleted = 0;
 
         $kept = [];
@@ -1939,11 +1951,18 @@ class PackService
 
         // Delete forms (and their SQLite databases)
         // Verify ownership before deleting
+        $attached = $this->mysql->prepare('SELECT 1 FROM app_forms WHERE form_id = ? LIMIT 1');
         foreach ($formIds as $formId) {
             try {
                 $checkStmt = $this->mysql->prepare("SELECT id FROM forms WHERE id = :id AND user_id = :user_id");
                 $checkStmt->execute(['id' => $formId, 'user_id' => $userId]);
                 if (!$checkStmt->fetch()) continue; // Skip if not owned or already deleted
+                // The pack's own apps are gone: one it is still in is another app, which keeps it.
+                $attached->execute([$formId]);
+                if ($attached->fetchColumn() !== false) {
+                    $formsKept++;
+                    continue;
+                }
                 $this->formService->deleteForm($formId);
                 $formsDeleted++;
                 $trash?->forgetFormKeys($formId, $userId);
@@ -1959,7 +1978,47 @@ class PackService
         return [
             'formsDeleted' => $formsDeleted,
             'appsDeleted' => $appsDeleted,
+            'formsKept' => $formsKept,
+            'adopted' => false,
         ];
+    }
+
+    /**
+     * A pack's apps in the order they can go: one that keeps its records in another's database
+     * before the app whose database it is. Refused while an app from outside the pack keeps its
+     * records in one: it would open with none.
+     *
+     * @param list<string> $appIds
+     * @return list<string>
+     * @throws \RuntimeException 409, naming those apps
+     */
+    private function removalOrder(array $appIds, string $userId): array
+    {
+        $keptIn = [];
+        $outside = [];
+        foreach ($appIds as $appId) {
+            if (($this->appService->getApp($appId)['ownerId'] ?? null) !== $userId) continue;
+            $hasDatabase = ($this->native ??= new NativeAppService())->hasManagedDatabase($appId);
+            foreach ($this->appService->listSharedDatabaseConsumers($userId, $appId) as $app) {
+                if (in_array($app['id'], $appIds, true)) {
+                    $keptIn[$app['id']] = $appId;
+                } elseif ($hasDatabase) {
+                    $outside[$app['id']] = '"' . $app['name'] . '"';
+                }
+            }
+        }
+        if ($outside !== []) {
+            $one = count($outside) === 1;
+            throw new \RuntimeException('This pack was not uninstalled: ' . implode(', ', $outside) . ($one ? ' keeps its' : ' keep their')
+                . ' records in the database of one of its apps. Delete ' . ($one ? 'that app' : 'those apps') . ' first, or give '
+                . ($one ? 'it' : 'them') . ' another database in Settings.', 409);
+        }
+        $depth = static function (string $appId) use ($keptIn): int {
+            for ($n = 0; isset($keptIn[$appId]) && $n < count($keptIn); $n++) $appId = $keptIn[$appId];
+            return $n;
+        };
+        usort($appIds, static fn (string $a, string $b): int => $depth($b) <=> $depth($a));
+        return $appIds;
     }
 
     /**
@@ -1976,7 +2035,7 @@ class PackService
         self::validateDefinition($packData);
 
         $meta = $packData['packMeta'];
-        $packId = $meta['id'] ?? $meta['name'] ?? 'custom';
+        $packId = self::packKey($meta);
 
         // Serialize against concurrent adopt/import of the same pack by this user.
         $installLock = $this->acquireInstallLock($packId, $userId);
@@ -2034,8 +2093,8 @@ class PackService
         // Create installation record
         $installationId = $this->generateUuid();
         $stmt = $this->mysql->prepare("
-            INSERT INTO pack_installations (id, user_id, pack_id, pack_name, pack_version, pack_description, form_ids, app_ids)
-            VALUES (:id, :user_id, :pack_id, :pack_name, :pack_version, :pack_description, :form_ids, :app_ids)
+            INSERT INTO pack_installations (id, user_id, pack_id, pack_name, pack_version, pack_description, form_ids, app_ids, adopted)
+            VALUES (:id, :user_id, :pack_id, :pack_name, :pack_version, :pack_description, :form_ids, :app_ids, 1)
         ");
         $stmt->execute([
             'id' => $installationId,
@@ -2100,17 +2159,7 @@ class PackService
      */
     public function isPackInstalled(string $packId, string $userId): ?array
     {
-        $stmt = $this->mysql->prepare("
-            SELECT id, installed_at
-            FROM pack_installations
-            WHERE pack_id = :pack_id AND user_id = :user_id
-            ORDER BY installed_at DESC
-            LIMIT 1
-        ");
-        $stmt->execute(['pack_id' => $packId, 'user_id' => $userId]);
-        $row = $stmt->fetch();
-
-        return $row ?: null;
+        return $this->liveInstallation('pack_id', $packId, $userId);
     }
 
     /**
@@ -2118,21 +2167,83 @@ class PackService
      */
     public function isCatalogPackInstalled(string $catalogId, string $userId): ?array
     {
+        return $this->liveInstallation('catalog_id', $catalogId, $userId);
+    }
+
+    /**
+     * The newest installation that still has an app, or for a pack of forms alone a form. Once a
+     * member has deleted what a pack made, nothing of it is installed, and they can install it again.
+     */
+    private function liveInstallation(string $column, string $value, string $userId): ?array
+    {
+        foreach ($this->installationsOf($column, $value, $userId) as $row) {
+            $appIds = json_decode($row['app_ids'], true) ?: [];
+            $live = $appIds !== [] ? $this->existingIds('apps', $appIds) : $this->existingIds('forms', json_decode($row['form_ids'], true) ?: []);
+            if ($live !== []) return ['id' => $row['id'], 'installed_at' => $row['installed_at']];
+        }
+        return null;
+    }
+
+    /**
+     * Drop the records of installations with nothing left: no form, no app, and no app's storage. An
+     * app in the recycle bin still has its storage, and is the installation's again if it is restored.
+     */
+    private function forgetEmptyInstallations(string $column, string $value, string $userId): void
+    {
+        $drop = $this->mysql->prepare('DELETE FROM pack_installations WHERE id = ?');
+        foreach ($this->installationsOf($column, $value, $userId) as $row) {
+            $appIds = json_decode($row['app_ids'], true) ?: [];
+            if ($this->existingIds('apps', $appIds) || $this->existingIds('forms', json_decode($row['form_ids'], true) ?: [])) continue;
+            foreach ($appIds as $appId) {
+                if ($this->native?->get($appId) !== null || $this->hosting?->get($appId) !== null) continue 2;
+            }
+            $drop->execute([$row['id']]);
+        }
+    }
+
+    /** @return list<array{id: string, installed_at: string, form_ids: string, app_ids: string}> newest first */
+    private function installationsOf(string $column, string $value, string $userId): array
+    {
         $stmt = $this->mysql->prepare("
-            SELECT id, installed_at
+            SELECT id, installed_at, form_ids, app_ids
             FROM pack_installations
-            WHERE catalog_id = :catalog_id AND user_id = :user_id
+            WHERE {$column} = :value AND user_id = :user_id
             ORDER BY installed_at DESC
-            LIMIT 1
         ");
-        $stmt->execute(['catalog_id' => $catalogId, 'user_id' => $userId]);
-        return $stmt->fetch() ?: null;
+        $stmt->execute(['value' => $value, 'user_id' => $userId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /** What an installation is known by: the pack's id, or its name cut to what the column holds. */
+    private static function packKey(array $meta): string
+    {
+        return $meta['id'] ?? (isset($meta['name']) ? mb_substr($meta['name'], 0, 100) : 'custom');
     }
 
     /**
      * Validate pack data structure
      */
     private function validatePack(array $packData): void { self::validateDefinition($packData); }
+
+    /**
+     * A pack to install, or to publish for others to: its field ids are ones a form can be saved
+     * with, too. Not part of validateDefinition, which an app's export also passes through: a form
+     * last saved before an id was refused is still its owner's to export.
+     */
+    public static function validateForInstall(array $packData): void
+    {
+        self::validateDefinition($packData);
+        foreach ($packData['forms'] as $form) {
+            $seen = [];
+            foreach ($form['fields'] ?? [] as $field) {
+                $id = $field['id'] ?? '';
+                if ($id === '') continue;
+                $error = isset($seen[$id]) ? "two fields have the id '{$id}'" : FormService::fieldIdError($id);
+                if ($error !== null) throw new \RuntimeException("Form '{$form['packFormId']}': {$error}");
+                $seen[$id] = true;
+            }
+        }
+    }
 
     public static function validateDefinition(array $packData): void
     {
@@ -2145,6 +2256,7 @@ class PackService
         }
 
         if (!is_array($packData['forms'] ?? null)) throw new \RuntimeException('Pack must contain a forms array');
+        if (!is_array($packData['apps'] ?? [])) throw new \RuntimeException('Pack apps must be a list');
         if (!$packData['forms'] && !array_filter($packData['apps'] ?? [], static fn($a) => isset($a['nativeProject']) || isset($a['hostedProject']))) throw new \RuntimeException('Pack must contain a form or an app project');
 
         // Enforce size limits to prevent resource exhaustion
@@ -2154,6 +2266,7 @@ class PackService
         if (isset($packData['apps']) && is_array($packData['apps']) && count($packData['apps']) > 20) {
             throw new \RuntimeException('Pack cannot contain more than 20 apps');
         }
+        self::checkShape($packData);
 
         // Check for duplicate packFormIds
         $seenFormIds = [];
@@ -2371,6 +2484,98 @@ class PackService
                 }
             }
         }
+    }
+
+    /**
+     * Every value the importer reads has the type it expects and fits its column. Checked before
+     * anything is created: one wrong type deep in a pack otherwise stops the import half way with a
+     * server error that names nothing. What an import has always taken still passes, a number for a
+     * version or a title among them.
+     */
+    private static function checkShape(array $packData): void
+    {
+        $meta = $packData['packMeta'];
+        self::checkText($meta, 'id', 'packMeta.id', 100, false);
+        self::checkText($meta, 'name', 'packMeta.name', 255, false);
+        self::checkText($meta, 'version', 'packMeta.version', 50);
+        self::checkText($meta, 'description', 'packMeta.description');
+
+        foreach ($packData['forms'] as $i => $form) {
+            if (!is_array($form)) throw new \RuntimeException("Form at index {$i} must be an object");
+            $at = "Form at index {$i}:";
+            self::checkText($form, 'packFormId', "{$at} packFormId", 255);
+            self::checkText($form, 'title', "{$at} title", 255);
+            self::checkText($form, 'description', "{$at} description");
+            self::checkText($form, 'icon', "{$at} icon", 255);
+            foreach (['settings', 'theme', 'customScreen'] as $key) self::checkObject($form, $key, "{$at} {$key}");
+            foreach (self::checkItems($form, 'fields', $at) as $f => $field) {
+                self::checkText($field, 'id', "{$at} fields[{$f}].id", null, false);
+            }
+        }
+
+        foreach ($packData['apps'] ?? [] as $i => $app) {
+            if (!is_array($app)) throw new \RuntimeException("App at index {$i} must be an object");
+            $at = "App at index {$i}:";
+            self::checkText($app, 'packAppId', "{$at} packAppId", 255);
+            self::checkText($app, 'name', "{$at} name", 255, false);
+            self::checkText($app, 'description', "{$at} description");
+            self::checkText($app, 'logoUrl', "{$at} logoUrl", 500);
+            foreach (['theme', 'customScreen', 'nativeProject', 'hostedProject'] as $key) self::checkObject($app, $key, "{$at} {$key}");
+            foreach (self::checkItems($app, 'forms', $at) as $f => $member) {
+                self::checkText($member, 'packFormId', "{$at} forms[{$f}].packFormId", 255);
+                self::checkText($member, 'displayName', "{$at} forms[{$f}].displayName", 255, false);
+            }
+            $roleNames = [];
+            foreach (self::checkItems($app, 'roles', $at) as $r => $role) {
+                self::checkText($role, 'name', "{$at} roles[{$r}].name", 100, false);
+                self::checkText($role, 'description', "{$at} roles[{$r}].description", null, false);
+                foreach (self::checkItems($role, 'permissions', "{$at} roles[{$r}]") as $p => $permission) {
+                    self::checkText($permission, 'packFormId', "{$at} roles[{$r}].permissions[{$p}].packFormId", 255);
+                }
+                if (!empty($role['system'])) continue;
+                // Every app is made with these three, and holds one role to a name.
+                $name = trim($role['name'] ?? '');
+                if ($name === '') throw new \RuntimeException("{$at} roles[{$r}].name is missing");
+                if (in_array(mb_strtolower($name), ['owner', 'admin', 'member'], true)) {
+                    throw new \RuntimeException("{$at} roles[{$r}].name '{$name}' is a built-in role: mark it system or choose another name");
+                }
+                if (isset($roleNames[mb_strtolower($name)])) throw new \RuntimeException("{$at} two roles are named '{$name}'");
+                $roleNames[mb_strtolower($name)] = true;
+            }
+        }
+
+        foreach (is_array($packData['flows'] ?? null) ? $packData['flows'] : [] as $i => $flow) {
+            if (is_array($flow)) self::checkText($flow, 'name', "Flow at index {$i}: name", 255);
+        }
+    }
+
+    /** Text that fits its column: a number is taken as its digits unless $numbers says otherwise. */
+    private static function checkText(array $from, string $key, string $label, ?int $max = null, bool $numbers = true): void
+    {
+        $value = $from[$key] ?? null;
+        if ($value === null) return;
+        if (!is_string($value) && !($numbers && (is_int($value) || is_float($value)))) throw new \RuntimeException("{$label} must be text");
+        if ($max !== null && mb_strlen((string) $value) > $max) throw new \RuntimeException("{$label} must be {$max} characters or fewer");
+        // A TEXT column's size, in bytes.
+        if ($max === null && strlen((string) $value) > 65535) throw new \RuntimeException("{$label} must be 64 KB or less");
+    }
+
+    private static function checkObject(array $from, string $key, string $label): void
+    {
+        // An export holds an empty one as an object, so that its JSON says {} and not [].
+        $value = $from[$key] ?? [];
+        if (!is_array($value) && !$value instanceof \stdClass) throw new \RuntimeException("{$label} must be an object");
+    }
+
+    /** The objects of a list, or none. */
+    private static function checkItems(array $from, string $key, string $at): array
+    {
+        $items = $from[$key] ?? [];
+        if (!is_array($items)) throw new \RuntimeException("{$at} {$key} must be a list");
+        foreach ($items as $i => $item) {
+            if (!is_array($item)) throw new \RuntimeException("{$at} {$key}[{$i}] must be an object");
+        }
+        return $items;
     }
 
     /**

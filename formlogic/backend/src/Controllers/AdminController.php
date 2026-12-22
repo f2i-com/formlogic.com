@@ -130,8 +130,48 @@ class AdminController
             trim((string) ($q['search'] ?? '')),
             max(1, (int) ($q['page'] ?? 1)),
             // Clamped: a hostile/typo'd limit must not turn into LIMIT 0 or a full scan.
-            max(1, min(100, (int) ($q['limit'] ?? 25)))
+            max(1, min(100, (int) ($q['limit'] ?? 25))),
+            is_string($q['filter'] ?? null) ? $q['filter'] : '',
+            is_string($q['sort'] ?? null) ? $q['sort'] : ''
         ));
+    }
+
+    /**
+     * GET /api/admin/audit?area=&who=&before= — what the audit log holds, newest first. Read only:
+     * nothing here can change a row, and /api/admin/audit/verify says whether anything else has.
+     */
+    public function auditLog(Request $request, Response $response): Response
+    {
+        if ($this->auditService === null) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'The activity log is not available'], 503);
+        }
+        $q = $request->getQueryParams();
+        $area = is_string($q['area'] ?? null) && preg_match('/^[a-z_]{1,30}$/', $q['area']) === 1 ? $q['area'] : '';
+        $who = is_string($q['who'] ?? null) ? mb_substr(trim($q['who']), 0, 255) : '';
+        $before = filter_var($q['before'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        return $this->jsonResponse(
+            $response->withHeader('Cache-Control', 'no-store'),
+            $this->auditService->recent($area, $who, $before === false ? null : $before)
+        );
+    }
+
+    /**
+     * POST /api/admin/users/{id}/sign-out — end every browser session of one account, and nothing
+     * else: the password, API keys and connections stay. For a lost laptop, or a session that
+     * should not be there.
+     */
+    public function signOutUser(Request $request, Response $response, array $args): Response
+    {
+        $target = $this->accountTarget($response, (string) $args['id']);
+        if ($target instanceof Response) {
+            return $target;
+        }
+        if ($target['id'] === (string) $request->getAttribute('userId')) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'Use Sign out to end your own sessions'], 400);
+        }
+        $this->auth->revokeTokens((string) $target['id']);
+        $this->audit($request, 'admin.sign_out', $target['id']);
+        return $this->jsonResponse($response, ['success' => true]);
     }
 
     public function getUser(Request $request, Response $response, array $args): Response
@@ -145,8 +185,13 @@ class AdminController
 
     public function setAdmin(Request $request, Response $response, array $args): Response
     {
-        $body = $request->getParsedBody() ?? [];
-        $isAdmin = ($body['isAdmin'] ?? null) === true;
+        $isAdmin = self::flag($request, 'isAdmin');
+        if ($isAdmin === null) {
+            return $this->notAFlag($response, 'isAdmin');
+        }
+        if ($this->admin->accountRow((string) $args['id']) === null) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'User not found'], 404);
+        }
         try {
             $this->admin->setAdminFlag((string) $args['id'], $isAdmin, (string) $request->getAttribute('userId'));
         } catch (\InvalidArgumentException $e) {
@@ -420,7 +465,10 @@ class AdminController
         if ($target instanceof Response) {
             return $target;
         }
-        $enabled = (($request->getParsedBody() ?? [])['enabled'] ?? null) === true;
+        $enabled = self::flag($request, 'enabled');
+        if ($enabled === null) {
+            return $this->notAFlag($response, 'enabled');
+        }
         $this->admin->setComplimentary($target['id'], $enabled);
         $this->audit($request, 'admin.complimentary', $target['id'], ['enabled' => $enabled]);
         return $this->jsonResponse($response, ['success' => true, 'complimentary' => $enabled]);
@@ -546,7 +594,10 @@ class AdminController
         $plan = is_string($body['plan'] ?? null) ? trim((string) $body['plan']) : '';
         $metric = is_string($body['metric'] ?? null) ? trim((string) $body['metric']) : '';
         $monthlyValue = filter_var($body['monthlyValue'] ?? null, FILTER_VALIDATE_INT);
-        $enabled = ($body['enabled'] ?? null) === true;
+        $enabled = self::flag($request, 'enabled');
+        if ($enabled === null) {
+            return $this->notAFlag($response, 'enabled');
+        }
         if ($plan === '' || $metric === '' || $monthlyValue === false || $monthlyValue === null) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'plan, metric and an integer monthlyValue are required'], 400);
         }
@@ -606,6 +657,7 @@ class AdminController
                 'failedForms' => $result['failedForms'],
                 'pendingCleanup' => $result['pendingCleanup'],
                 'pendingTrash' => $result['pendingTrash'],
+                'pendingEncryption' => $result['pendingEncryption'],
                 'message' => 'Some of the account\'s data could not be deleted, so it was NOT closed. Nothing is lost — retry to resume where it left off.',
             ], 503);
         }
@@ -839,6 +891,10 @@ class AdminController
         if ($upd === []) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Nothing to update (name, description, slug, status)'], 400);
         }
+        // As the owner's own route has it: an app is never left without a name.
+        if (array_key_exists('name', $upd) && (!is_string($upd['name']) || trim($upd['name']) === '')) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'App name is required'], 400);
+        }
         $adminId = (string) ($request->getAttribute('userId') ?? '');
         if ($adminId !== (string) ($app['ownerId'] ?? '')) {
             $appSettings = is_array($app['settings'] ?? null) ? $app['settings'] : [];
@@ -937,7 +993,10 @@ class AdminController
     public function setMaintenance(Request $request, Response $response): Response
     {
         $body = $request->getParsedBody() ?? [];
-        $enabled = ($body['enabled'] ?? null) === true;
+        $enabled = self::flag($request, 'enabled');
+        if ($enabled === null) {
+            return $this->notAFlag($response, 'enabled');
+        }
         $message = is_string($body['message'] ?? null) ? $body['message'] : '';
         $userId = (string) $request->getAttribute('userId');
         try {
@@ -968,10 +1027,11 @@ class AdminController
     {
         $body = $request->getParsedBody() ?? [];
         try {
+            $text = static fn (string $key, string $default): string => is_string($body[$key] ?? $default) ? ($body[$key] ?? $default) : '';
             $notice = $this->admin->createNotice(
-                (string) ($body['message'] ?? ''),
-                (string) ($body['level'] ?? 'info'),
-                (string) ($body['audience'] ?? 'online'),
+                $text('message', ''),
+                $text('level', 'info'),
+                $text('audience', 'online'),
                 (string) $request->getAttribute('userId'),
                 isset($body['expiresMinutes']) ? (int) $body['expiresMinutes'] : null
             );
@@ -985,10 +1045,14 @@ class AdminController
     public function revokeNotice(Request $request, Response $response, array $args): Response
     {
         $ok = $this->admin->revokeNotice((string) $args['id']);
-        if ($ok) {
-            $this->audit($request, 'admin.notice_revoke', (string) $args['id']);
+        if (!$ok) {
+            // One already withdrawn is as good as withdrawn; one that never was is a mistake.
+            return $this->admin->getNotice((string) $args['id']) !== null
+                ? $this->jsonResponse($response, ['success' => true])
+                : $this->jsonResponse($response, ['error' => true, 'message' => 'Notice not found'], 404);
         }
-        return $this->jsonResponse($response, ['success' => $ok]);
+        $this->audit($request, 'admin.notice_revoke', (string) $args['id']);
+        return $this->jsonResponse($response, ['success' => true]);
     }
 
     // ── Upgrades ─────────────────────────────────────────────────────────────
@@ -1131,6 +1195,8 @@ class AdminController
                 (string) ($body['confirm'] ?? ''),
                 (string) $request->getAttribute('userId')
             );
+        } catch (\FormLogic\Services\UpgradeInProgressException $e) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => $e->getMessage(), 'code' => 'upgrade_in_progress'], 409);
         } catch (\RuntimeException $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => $e->getMessage()], 400);
         }
@@ -1142,6 +1208,8 @@ class AdminController
     {
         try {
             $result = $this->upgrade->exportDatabaseBackup((string) $request->getAttribute('userId'));
+        } catch (\FormLogic\Services\UpgradeInProgressException $e) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => $e->getMessage(), 'code' => 'upgrade_in_progress'], 409);
         } catch (\Throwable $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Database export failed: ' . $e->getMessage()], 500);
         }
@@ -1156,10 +1224,26 @@ class AdminController
         } catch (\FormLogic\Services\UpgradeInProgressException $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => $e->getMessage(), 'code' => 'upgrade_in_progress'], 409);
         }
+        $this->audit($request, 'admin.upgrade_discard');
         return $this->jsonResponse($response, ['success' => true]);
     }
 
     // ── helpers ──────────────────────────────────────────────────────────────
+
+    /**
+     * A switch from the request: true, false, or null for anything else. Read as "not true", a
+     * mistyped or missing one used to turn the thing off and answer that it had worked.
+     */
+    private static function flag(Request $request, string $name): ?bool
+    {
+        $value = ((array) ($request->getParsedBody() ?? []))[$name] ?? null;
+        return is_bool($value) ? $value : null;
+    }
+
+    private function notAFlag(Response $response, string $name): Response
+    {
+        return $this->jsonResponse($response, ['error' => true, 'message' => "Provide {$name} as true or false"], 400);
+    }
 
     private function safeResponseCount(string $formId): ?int
     {

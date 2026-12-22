@@ -4,6 +4,7 @@ import { useCurrentTime } from '../hooks/useCurrentTime';
 import { useResponseExportMenu } from '../components/responses/useResponseExportMenu';
 import { useParams, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { LinkedRecordChips } from '../components/responses/recordDisplay';
+import { answersChanged } from '../components/responses/answerChanges';
 import { renderEditField } from '../components/responses/renderEditField';
 import {
   asResolvedList, formatValue, linkedText,
@@ -48,6 +49,7 @@ import { ResponseFields } from '../components/responses/ResponseFields';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
 import { allResponses, chartRanges, useResponseWorkspace, type Period } from '../components/responses/useResponseWorkspace';
 import { averageDuration, dayKey, formatDuration, previewOrder, responseDays } from '../components/responses/responseStats';
+import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { Modal } from '../components/ui/Modal';
 import { Skeleton, ListRowSkeleton } from '../components/ui/Skeleton';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -188,6 +190,7 @@ function FormResponses() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [editedAnswers, setEditedAnswers] = useState<Record<string, unknown>>({});
   const [isSaving, setIsSaving] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [showEmbedModal, setShowEmbedModal] = useState(false);
   const [showCsvImport, setShowCsvImport] = useState(false);
@@ -283,9 +286,12 @@ function FormResponses() {
   // screen — surface the failure) from "background refresh" (keep what we have).
   const responsesRef = useRef(responses);
   useLayoutEffect(() => { responsesRef.current = responses; }, [responses]);
-  const reloadResponses = useCallback(async () => {
-    if (!formId || storageMode !== 'api') return;
+  // The form being reread. Coming back to the tab fires both focus and visibilitychange.
+  const reloadingRef = useRef<string | null>(null);
+  const reloadResponses = useCallback(async (asked = false) => {
+    if (!formId || storageMode !== 'api' || reloadingRef.current === formId) return;
     const fid = formId;
+    reloadingRef.current = fid;
     setIsRefreshing(true);
     try {
       const privacy = await getFormPrivacyState(fid).catch(() => 'unknown' as const);
@@ -302,9 +308,15 @@ function FormResponses() {
       // yet", which is the lie the panel exists to prevent.
       if (formIdRef.current === fid && responsesRef.current.length === 0) {
         setLoadError(e instanceof Error ? e.message : 'Unknown error');
+      } else if (formIdRef.current === fid && asked) {
+        // The Refresh button was pressed: rows that did not change must not look like fresh ones.
+        toast.error('Could not refresh the responses', `The list is as it was before. ${e instanceof Error ? e.message : ''}`.trim());
       }
     } finally {
-      setIsRefreshing(false);
+      if (reloadingRef.current === fid) {
+        reloadingRef.current = null;
+        setIsRefreshing(false);
+      }
     }
   }, [formId, storageMode]);
 
@@ -337,6 +349,7 @@ function FormResponses() {
   // and wipe the draft IMMEDIATELY — never let decrypted state outlive the vault.
   useResetOnVaultGenerationChange(useCallback(() => {
     setIsEditModalOpen(false);
+    setConfirmDiscard(false);
     setSelectedResponse(null);
     setEditedAnswers({});
   }, []));
@@ -524,6 +537,18 @@ function FormResponses() {
     setEditedAnswers(response.answers && typeof response.answers === 'object' && !Array.isArray(response.answers) ? { ...response.answers } : {});
     setIsEditModalOpen(true);
   };
+
+  const editDirty = isEditModalOpen && !!selectedResponse && answersChanged(selectedResponse.answers, editedAnswers);
+  const closeEdit = () => {
+    if (isSaving) return;
+    if (editDirty) setConfirmDiscard(true); else setIsEditModalOpen(false);
+  };
+  useEffect(() => {
+    if (!editDirty) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [editDirty]);
 
   // Handle save edit
   const handleSaveEdit = async () => {
@@ -825,10 +850,12 @@ function FormResponses() {
 
   if (!form) {
     return (
-      <div className="min-h-screen flex items-center justify-center transition-colors">
+      <div className="min-h-screen transition-colors">
+        <Header title="Responses" />
         <EmptyState
           icon={Inbox}
           title="Form not found"
+          heading="h2"
           description="The form you're looking for doesn't exist or has been deleted."
           action={<Button onClick={() => navigate('/')}>Go to Home</Button>}
         />
@@ -849,7 +876,7 @@ function FormResponses() {
           // a phone-width header drops them rather than crowding the primary actions.
           <div className="flex gap-1.5 sm:gap-2">
             {storageMode === 'api' && (
-              <Button variant="outline" size="sm" onClick={reloadResponses} disabled={isRefreshing} title="Refresh responses">
+              <Button variant="outline" size="sm" onClick={() => { void reloadResponses(true); }} disabled={isRefreshing} title="Refresh responses">
                 <RefreshCw className={`h-4 w-4${isRefreshing ? ' animate-spin' : ''}`} />
                 <span className="ml-2 hidden @4xl/header:inline">Refresh</span>
               </Button>
@@ -1380,10 +1407,22 @@ function FormResponses() {
         )}
       </div>
 
+      {/* Before the edit dialog, so that closing both hands the focus back in order. */}
+      <ConfirmDialog
+        isOpen={confirmDiscard}
+        onClose={() => setConfirmDiscard(false)}
+        onConfirm={() => { setConfirmDiscard(false); setIsEditModalOpen(false); }}
+        title="Discard your changes?"
+        message="The changes you made to this response have not been saved."
+        confirmLabel="Discard changes"
+        cancelLabel="Keep editing"
+        variant="danger"
+      />
+
       {/* Edit Modal */}
       <Modal
         isOpen={isEditModalOpen}
-        onClose={() => setIsEditModalOpen(false)}
+        onClose={closeEdit}
         title="Edit Response"
         description="Modify the response data"
         size="lg"
@@ -1395,7 +1434,7 @@ function FormResponses() {
                 .filter((f) => !['welcome_screen', 'thank_you', 'statement', 'section'].includes(f.type))
                 .map((field) => (
                   <div key={field.id}>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1.5">
+                    <label id={`edit-${field.id}-label`} htmlFor={`edit-${field.id}`} className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1.5">
                       {field.label}
                     </label>
                     {renderEditField(
@@ -1403,13 +1442,13 @@ function FormResponses() {
                       editedAnswers[field.id],
                       (value) =>
                         setEditedAnswers((prev) => ({ ...prev, [field.id]: value })),
-                      { formId: form.id },
+                      { formId: form.id, inputId: `edit-${field.id}` },
                     )}
                   </div>
                 ))}
             </div>
             <div className="px-6 py-4 border-t border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-900/50 flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setIsEditModalOpen(false)}>
+              <Button variant="outline" onClick={closeEdit} disabled={isSaving}>
                 Cancel
               </Button>
               <Button onClick={handleSaveEdit} isLoading={isSaving}>

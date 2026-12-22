@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronRight, CircleCheck, Link2 } from 'lucide-react';
+import { useAuthStore } from '../../stores/authStore';
 import { nextStep } from './health';
 import { human, planError, type PlannedRoute, type SuiteApp, type SuiteRoute } from '../../lib/suites';
 
@@ -29,6 +30,8 @@ export function Load<T>({ fetch, children, label = 'suite' }: {
 }
 
 export function Title({ children, eyebrow, text }: { children: ReactNode; eyebrow: ReactNode; text?: string }) {
+  // Signed in, the workspace header above holds the page's h1.
+  const Heading = useAuthStore((state) => !!state.user) ? 'h2' : 'h1';
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true });
@@ -40,7 +43,7 @@ export function Title({ children, eyebrow, text }: { children: ReactNode; eyebro
   }, [children]);
   return <header className="su-title">
     <div className="su-eyebrow">{eyebrow}</div>
-    <h1 ref={ref} tabIndex={-1}>{children}</h1>
+    <Heading ref={ref} tabIndex={-1}>{children}</Heading>
     {text && <p>{text}</p>}
   </header>;
 }

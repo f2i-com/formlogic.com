@@ -32,6 +32,8 @@ export function AppDashboardHome({ dashboard }: { dashboard?: DashboardScreen })
 
   return (
     <>
+      {/* The built-in home names itself; a widget dashboard starts with its widgets. */}
+      {!!dashboard?.widgets?.length && <h1 className="sr-only">{config.app.name} dashboard</h1>}
       {isOwner && (
         <div className="max-w-6xl mb-2 flex justify-end">
           <button

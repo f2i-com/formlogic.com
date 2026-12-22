@@ -218,7 +218,7 @@ function FormCombobox({
           className="scrollbar-thin z-[200] overflow-y-auto rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-1 shadow-2xl shadow-gray-900/15 dark:shadow-black/50"
         >
           {results.length === 0 ? (
-            <li className="px-3 py-2 text-xs text-gray-400 dark:text-slate-500">No forms match "{query}".</li>
+            <li className="px-3 py-2 text-xs text-gray-500 dark:text-slate-400">No forms match "{query}".</li>
           ) : (
             results.map((f) => (
               <li key={f.id}>
@@ -439,7 +439,7 @@ function FlowCallInputIssues({ issues }: { issues: FlowCallIssue[] }) {
               ? 'text-red-600 dark:text-red-400'
               : issue.severity === 'warn'
                 ? 'text-amber-600 dark:text-amber-400'
-                : 'text-gray-400 dark:text-slate-500')
+                : 'text-gray-500 dark:text-slate-400')
           }
         >
           {issue.severity === 'info'
@@ -490,7 +490,7 @@ function TriggerInputsField({
         {rows.map((row, i) => (
           <div key={i} className="rounded-lg border border-gray-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-800/40 p-2 space-y-1.5">
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[11px] text-gray-400 dark:text-slate-500">$inputs.</span>
+              <span className="font-mono text-[11px] text-gray-500 dark:text-slate-400">$inputs.</span>
               <input
                 type="text"
                 value={row.name}
@@ -528,7 +528,7 @@ function TriggerInputsField({
       </button>
       {quickAdds.length > 0 && (
         <div className="mt-2">
-          <p className="mb-1 text-[10px] font-medium text-gray-400 dark:text-slate-500">Common call fields:</p>
+          <p className="mb-1 text-[10px] font-medium text-gray-500 dark:text-slate-400">Common call fields:</p>
           <div className="flex flex-wrap gap-1">
             {quickAdds.map((q) => (
               <button
@@ -580,13 +580,13 @@ function FiltersField({
   // to free text (an empty "Select a field…" dropdown reads as broken).
   const pickerFields = formFields && formFields.length > 0 ? formFields : null;
 
-  const tinyLabel = 'mb-0.5 block text-[10px] font-medium uppercase tracking-wide text-gray-400 dark:text-slate-500';
+  const tinyLabel = 'mb-0.5 block text-[10px] font-medium uppercase tracking-wide text-gray-500 dark:text-slate-400';
 
   return (
     <div className="block">
       <span className={LABEL_CLS}>{spec.label}</span>
       {rows.length === 0 && (
-        <p className="mb-1.5 text-[11px] text-gray-400 dark:text-slate-500">
+        <p className="mb-1.5 text-[11px] text-gray-500 dark:text-slate-400">
           No rules yet — every record comes back. Add one to find a specific
           record, e.g. field <span className="font-mono">phone</span>, condition{' '}
           <span className="italic">phone number matches</span>, value{' '}
@@ -1462,7 +1462,7 @@ export function NodeProperties({ nodeId, type, data, onPatch, onDelete, forms, c
             )}
             {spec.missing && Object.keys(data).length > 0 && (
               <div>
-                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">Stored configuration (read-only)</p>
+                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">Stored configuration (read-only)</p>
                 <pre className="scrollbar-thin max-h-64 overflow-auto rounded-lg bg-gray-100/80 px-2.5 py-2 font-mono text-[11px] leading-snug text-gray-600 dark:bg-slate-800/60 dark:text-slate-300">
                   {JSON.stringify(data, null, 2)}
                 </pre>

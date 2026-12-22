@@ -211,14 +211,14 @@ export function GenerateAppModal({ isOpen, onClose }: { isOpen: boolean; onClose
             <div className="text-xs text-gray-600 dark:text-slate-300">
               <p className="flex items-center gap-1.5 font-medium text-gray-500 dark:text-slate-400 mb-1"><GitBranch className="h-3.5 w-3.5" /> Links</p>
               {plan.relations.map((r, i) => (
-                <p key={i} className="ml-5">{titleOf(plan, r.from)} → {titleOf(plan, r.to)} <span className="text-gray-400 dark:text-slate-500">(“{r.label}”)</span></p>
+                <p key={i} className="ml-5">{titleOf(plan, r.from)} → {titleOf(plan, r.to)} <span className="text-gray-500 dark:text-slate-400">(“{r.label}”)</span></p>
               ))}
             </div>
           )}
           {plan.roles.length > 0 && (
             <p className="text-xs text-gray-600 dark:text-slate-300 flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-gray-400 dark:text-slate-500" /> {plan.roles.map((r) => `${r.name} (${r.level})`).join(' · ')}</p>
           )}
-          <p className="text-xs text-gray-400 dark:text-slate-500">Building generates each form with AI — this can take a minute or two.</p>
+          <p className="text-xs text-gray-500 dark:text-slate-400">Building generates each form with AI — this can take a minute or two.</p>
           <div className="flex items-center justify-between gap-2">
             <Button variant="ghost" size="sm" onClick={() => setStage('prompt')} leftIcon={<ArrowLeft className="h-4 w-4" />}>Edit prompt</Button>
             <div className="flex gap-2">
@@ -235,8 +235,8 @@ export function GenerateAppModal({ isOpen, onClose }: { isOpen: boolean; onClose
         <div className="py-10 flex flex-col items-center gap-3 text-center">
           <Loader2 className="h-8 w-8 animate-spin text-primary-500" />
           <p className="text-sm font-medium text-gray-900 dark:text-white">{progress?.message || 'Building your app…'}</p>
-          {progress?.total ? <p className="text-xs text-gray-400 dark:text-slate-500 tabular-nums">form {progress.current} of {progress.total}</p> : null}
-          <p className="text-xs text-gray-400 dark:text-slate-500">Please keep this open — it takes a minute or two.</p>
+          {progress?.total ? <p className="text-xs text-gray-500 dark:text-slate-400 tabular-nums">form {progress.current} of {progress.total}</p> : null}
+          <p className="text-xs text-gray-500 dark:text-slate-400">Please keep this open — it takes a minute or two.</p>
         </div>
       )}
 

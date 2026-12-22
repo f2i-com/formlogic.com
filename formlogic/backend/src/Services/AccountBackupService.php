@@ -72,9 +72,10 @@ final class AccountBackupService
     private array $config;
     private SqliteSnapshot $snapshots;
     private NativeAppService $native;
+    private NativeTableRecords $tableRecords;
 
     public function __construct(
-        MySQLConnection $mysql,
+        private MySQLConnection $mysql,
         private SQLiteConnection $sqlite,
         private FormService $formService,
         private AppService $appService,
@@ -94,6 +95,7 @@ final class AccountBackupService
         $this->logger = $logger ?? new NullLogger();
         $this->snapshots = $snapshotter ?? new SqliteSnapshot();
         $this->native = $native ?? new NativeAppService();
+        $this->tableRecords = new NativeTableRecords($this->pdo, $sqlite, $this->native);
         $this->config = $backupConfig + [
             'maxZipSize' => 200 * 1024 * 1024,
             'maxEntryBytes' => 256 * 1024 * 1024,
@@ -104,6 +106,12 @@ final class AccountBackupService
             'maxFlows' => 200,
             'maxBindings' => 400,
         ];
+    }
+
+    /** The records of forms kept in an app's database, as these backups read them. */
+    public function tableRecords(): NativeTableRecords
+    {
+        return $this->tableRecords;
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -319,6 +327,9 @@ final class AccountBackupService
                 foreach ($this->flowService->listBindings($id) as $b) {
                     $structure['appBindings'][] = $this->serializeBinding($b);
                 }
+                // The forms that keep their records in its database get them back when it is
+                // deleted (AppService::deleteApp), and go back to it with the app.
+                $structure['trash']['tableForms'] = $this->tableRecords->formsKeptBy($id);
                 break;
 
             case 'flow':
@@ -499,14 +510,41 @@ final class AccountBackupService
             foreach ($structure['forms'] as $bf) {
                 $formId = (string) $bf['id'];
                 if (!$this->sqlite->formDatabaseExists($formId)) {
-                    continue;
+                    if ($this->tableRecords->binding($formId) === null) {
+                        continue;
+                    }
+                    $this->sqlite->getFormDatabase($formId, true);
                 }
                 $staged = $stagingDir . '/' . hash('sha256', $formId) . '.sqlite';
+                // A form kept in an app's table has its records there: they are put into the copy
+                // in place of its own rows, which are the ones it had before the table was made.
+                $inTable = null;
+                $unread = null;
                 try {
-                    $snap = $this->snapshots->snapshot($this->sqlite->getFormDbPath($formId), $staged, ['responses']);
+                    $snap = $this->snapshots->snapshot($this->sqlite->getFormDbPath($formId), $staged, ['responses'], function (string $copy) use ($formId, $leaveOutStuckApps, &$inTable, &$unread): void {
+                        try {
+                            $inTable = $this->tableRecords->copyOver($formId, $copy);
+                        } catch (\Throwable $e) {
+                            // An account's backup goes on and says so. A copy of one thing that
+                            // leaves its records out is no copy of it.
+                            if (!$leaveOutStuckApps) {
+                                throw $e;
+                            }
+                            $unread = $e;
+                        }
+                    });
                 } catch (SqliteSnapshotException $e) {
                     $this->logger->error('Backup: SQLite snapshot failed', ['formId' => $formId, 'error' => $e->getMessage()]);
                     throw new \RuntimeException("Could not snapshot the database for form {$formId}: " . $e->getMessage(), 0, $e);
+                }
+                if ($unread !== null || $inTable === false) {
+                    $title = (string) ($bf['title'] ?? $formId);
+                    $warnings[] = $unread !== null
+                        ? "Form '{$title}' keeps its records in an app's database, which could not be read, so its current records are not in this backup."
+                        : "Form '{$title}' names an app's table that is no longer there, so this backup has only the records in the form's own database.";
+                    if ($unread !== null) {
+                        $this->logger->error('Backup: an app\'s table could not be read', ['formId' => $formId, 'error' => $unread->getMessage()]);
+                    }
                 }
                 // Counted from the COMPLETED snapshot so the manifest describes the
                 // archive, not whatever the live database held a moment later.
@@ -1379,6 +1417,8 @@ final class AccountBackupService
                 throw new \RuntimeException('Backup import failed and was rolled back: ' . $e->getMessage(), 0, $e);
             }
 
+            $this->reconnectToDatabases($structure, $maps, $userId, $serverHeld, $warnings);
+
             // ── Phase 3 (restore mode): re-sync links from SURVIVING forms into the
             // restored/re-attached ones. Failures degrade to a warning — the restored
             // data itself is intact, so tearing it back down would be worse.
@@ -1412,6 +1452,53 @@ final class AccountBackupService
         } finally {
             $zip->close();
             $this->removeDir($stagingDir);
+        }
+    }
+
+    /**
+     * Records are in each form's own database now. Those of an app that keeps them in one
+     * database of its own go back there, as turning that on moves them. A form that was
+     * connected to a table and is not again says so. Nothing here loses a record: what cannot
+     * be connected stays readable where it is.
+     *
+     * @param array{formIdMap: array<string,string>, appIdMap: array<string,string>} $maps
+     * @param list<string> $warnings
+     */
+    private function reconnectToDatabases(array $structure, array $maps, string $userId, bool $serverHeld, array &$warnings): void
+    {
+        $databases = new FormSqliteDatabaseService($this->mysql, $this->sqlite, $this->appService, $this->formService, $this->native);
+        foreach ($structure['apps'] as $ba) {
+            $appId = $maps['appIdMap'][(string) $ba['id']] ?? null;
+            if ($appId === null) {
+                continue;
+            }
+            try {
+                $isItself = $serverHeld && $appId === (string) $ba['id'];
+                if ($isItself && is_array($structure['trash']['tableForms'] ?? null)) {
+                    array_push($warnings, ...$databases->reconnectForms($appId, $userId, $structure['trash']['tableForms']));
+                }
+                $settings = $this->appService->getApp($appId)['settings'] ?? [];
+                $sharing = is_string($settings['sharedDatabaseAppId'] ?? null) && $settings['sharedDatabaseAppId'] !== ''
+                    ? $settings['sharedDatabaseAppId']
+                    : null;
+                // Not an app with code of its own, whose restored database has these tables
+                // already, and which would not know of others made beside them.
+                if (!empty($settings['unifiedSqlite']) && ($isItself || $this->describeNative($appId) === null)
+                    && ($sharing === null || $this->ownedAppExists($sharing, $userId))) {
+                    $databases->syncAppForms($appId, $userId);
+                }
+            } catch (\Throwable $e) {
+                $warnings[] = "The forms of app '" . ($ba['name'] ?? $appId) . "' keep their records themselves: they could not be moved to the app's database. Turn it on again in the app's settings.";
+                $this->logger->warning('Restore: forms were not connected to the app\'s database', ['appId' => $appId, 'error' => $e->getMessage()]);
+            }
+        }
+        foreach ($structure['forms'] as $bf) {
+            $formId = $maps['formIdMap'][(string) $bf['id']] ?? null;
+            if ($formId === null || !is_array($bf['settings']['nativeTableBinding'] ?? null)
+                || is_array($this->formService->getForm($formId)['settings']['nativeTableBinding'] ?? null)) {
+                continue;
+            }
+            $warnings[] = "Form '" . ($bf['title'] ?? $formId) . "' was connected to a table of an app's database. It is restored with its records, and is not connected to that table.";
         }
     }
 
@@ -1904,8 +1991,14 @@ final class AccountBackupService
                 // import before it is stored rather than being misread later.
                 CustomLogicSanitizer::assertSupportedLanguages($bf['customLogic'] ?? null);
                 $formSettings = is_array($bf['settings'] ?? null) ? $bf['settings'] : [];
+                // A form comes back to the table its records are kept in only as itself, from
+                // this server's own copy, and while the table is there. Any other keeps them itself.
+                $binding = $formSettings['nativeTableBinding'] ?? null;
+                if (!$opts['serverHeld'] || $newId !== (string) $bf['id'] || !is_array($binding) || !$this->tableRecords->isThere($newId, $userId, $binding)) {
+                    unset($formSettings['nativeTableBinding']);
+                }
                 if (!$opts['serverHeld']) {
-                    unset($formSettings['nativeTableBinding'], $formSettings['sharedDatabaseAppId']);
+                    unset($formSettings['sharedDatabaseAppId']);
                 }
                 $this->formService->createForm([
                     'id' => $newId,
@@ -2720,12 +2813,22 @@ final class AccountBackupService
         // the response_metadata PK rows cascade-deleted with the form, so they're
         // free, and surviving forms' linked_record answers still point at them.
         $responseIdMap = [];
+        $inTable = [];
+        $taken = $this->pdo->prepare('SELECT 1 FROM response_metadata WHERE id = ?');
         foreach ($stagedDbs as $oldFormId => $path) {
             $preserved = ($formIdMap[$oldFormId] ?? null) === $oldFormId;
+            // One back in its app's table has its records there, as they are now.
+            $inTable[$oldFormId] = $preserved && $this->tableRecords->binding((string) $oldFormId) !== null;
             $src = $this->openSqliteReadOnly($path);
             $responseIdMap[$oldFormId] = [];
             foreach ($src->query('SELECT id FROM responses')->fetchAll(PDO::FETCH_COLUMN) as $oldId) {
-                $responseIdMap[$oldFormId][(string) $oldId] = $preserved ? (string) $oldId : $this->generateUuid();
+                $keepsId = $preserved;
+                if ($keepsId && !$inTable[$oldFormId] && preg_match('/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i', (string) $oldId) !== 1) {
+                    // The key of a row of an app's table ("5"), which another form's record can have too.
+                    $taken->execute([(string) $oldId]);
+                    $keepsId = strlen((string) $oldId) <= 36 && $taken->fetchColumn() === false;
+                }
+                $responseIdMap[$oldFormId][(string) $oldId] = $keepsId ? (string) $oldId : $this->generateUuid();
             }
             unset($src);
         }
@@ -2734,6 +2837,12 @@ final class AccountBackupService
         $expectedLinks = [];
         foreach ($stagedDbs as $oldFormId => $path) {
             $newFormId = $formIdMap[$oldFormId];
+            if ($inTable[$oldFormId]) {
+                $held = (int) ($this->tableRecords->count($newFormId) ?: 0);
+                $this->pdo->prepare('UPDATE forms SET response_count = ?, updated_at = updated_at WHERE id = ?')->execute([$held, $newFormId]);
+                $responsesRestored += $held;
+                continue;
+            }
             $newFields = $this->formService->getForm($newFormId)['fields'] ?? [];
 
             // fieldId => old target form id, for the forms that link records.
@@ -2951,17 +3060,7 @@ final class AccountBackupService
             if (!$hasLinks) {
                 continue;
             }
-            $db = $this->sqlite->getFormDatabase($newFormId);
-            for ($offset = 0; ; $offset += 500) {
-                $rows = $db->query("SELECT id, answers FROM responses ORDER BY rowid LIMIT 500 OFFSET {$offset}")->fetchAll(PDO::FETCH_ASSOC);
-                if ($rows === []) {
-                    break;
-                }
-                foreach ($rows as $row) {
-                    $answers = json_decode((string) $row['answers'], true);
-                    $this->responseService->syncResponseLinks($newFormId, (string) $row['id'], $newFields, is_array($answers) ? $answers : []);
-                }
-            }
+            $this->syncFormLinks($newFormId, $newFields);
             $expected = $expectedLinks[$newFormId] ?? 0;
             if ($expected > 0) {
                 $countStmt = $this->pdo->prepare('SELECT COUNT(*) FROM response_links WHERE source_form_id = :f');
@@ -3141,20 +3240,41 @@ final class AccountBackupService
                 if (!$resync || !$this->sqlite->formDatabaseExists($fid)) {
                     continue;
                 }
-                $db = $this->sqlite->getFormDatabase($fid);
-                for ($o = 0; ; $o += 500) {
-                    $rows = $db->query("SELECT id, answers FROM responses ORDER BY rowid LIMIT 500 OFFSET {$o}")->fetchAll(PDO::FETCH_ASSOC);
-                    if ($rows === []) {
-                        break;
-                    }
-                    foreach ($rows as $row) {
-                        $answers = json_decode((string) $row['answers'], true);
-                        $this->responseService->syncResponseLinks($fid, (string) $row['id'], $fields, is_array($answers) ? $answers : []);
-                    }
-                }
+                $this->syncFormLinks($fid, $fields);
             }
             if (count($page) < 500) {
                 break;
+            }
+        }
+    }
+
+    /**
+     * Make response_links again from a form's records, wherever they are kept.
+     *
+     * @param array<int, array<string, mixed>> $fields
+     */
+    private function syncFormLinks(string $formId, array $fields): void
+    {
+        $records = [];
+        $inTable = $this->tableRecords->each($formId, static function (array $record) use (&$records): void {
+            $records[(string) $record['id']] = $record['answers'];
+        });
+        if ($inTable) {
+            // After the read, which holds the app's database: each link looks its target up.
+            foreach ($records as $id => $answers) {
+                $this->responseService->syncResponseLinks($formId, (string) $id, $fields, $answers);
+            }
+            return;
+        }
+        $db = $this->sqlite->getFormDatabase($formId);
+        for ($offset = 0; ; $offset += 500) {
+            $rows = $db->query("SELECT id, answers FROM responses ORDER BY rowid LIMIT 500 OFFSET {$offset}")->fetchAll(PDO::FETCH_ASSOC);
+            if ($rows === []) {
+                break;
+            }
+            foreach ($rows as $row) {
+                $answers = json_decode((string) $row['answers'], true);
+                $this->responseService->syncResponseLinks($formId, (string) $row['id'], $fields, is_array($answers) ? $answers : []);
             }
         }
     }

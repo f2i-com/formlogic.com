@@ -4,6 +4,8 @@ import {
   ArrowLeft,
   ChevronDown,
   Eye,
+  EyeOff,
+  FileQuestion,
   Settings,
   Plus,
   Code2,
@@ -51,6 +53,7 @@ import {
 import { cn } from '../lib/utils';
 import { Button } from '../components/ui/Button';
 import { LoadFailure } from '../components/ui/LoadFailure';
+import { EmptyState } from '../components/ui/EmptyState';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { DeleteFieldDialog } from '../components/builder/DeleteFieldDialog';
 import { IconPicker } from '../components/ui/IconPicker';
@@ -74,7 +77,7 @@ import { resolveBuilderChrome, type BuilderChromeTier } from '../components/buil
 import { BUILDER_FLOWS_W, BUILDER_SETTINGS_W, resolveBuilderLayout, sameResolvedBuilderLayout, type ResolvedBuilderLayout } from '../components/builder/builderLayout';
 import { FORM_SUBMITTED_EVENT } from '../components/builder/formFlowBindingsSerialize';
 import { demoApplyFormBindingOverlay, isDemoLocalId } from '../lib/demoLocal';
-import { flushDebouncedSave, flushFormSaves, discardPendingFormSaves, hasItsFields, useFormStore } from '../stores/formStore';
+import { flushDebouncedSave, flushFormSaves, discardPendingFormSaves, hasItsFields, markFormSaved, useFormStore } from '../stores/formStore';
 import { useVaultStore } from '../stores/vaultStore';
 import { VaultUnlockDialog } from '../components/vault/VaultUnlockDialog';
 import { useKeyboardShortcuts, type KeyboardShortcut } from '../hooks/useKeyboardShortcuts';
@@ -308,7 +311,7 @@ function BuilderSaveIndicator({
   }
 
   return (
-    <span role="status" aria-live="polite" aria-label={label} title={label} className="flex flex-none items-center gap-1 text-xs text-gray-400 dark:text-slate-500">
+    <span role="status" aria-live="polite" aria-label={label} title={label} className="flex flex-none items-center gap-1 text-xs text-gray-500 dark:text-slate-400">
       {icon}
       {isSaving && <span>Saving</span>}
     </span>
@@ -405,6 +408,8 @@ export default function FormBuilder() {
   // >0 swaps the plain confirm for the keep-data / delete-data choice.
   const [deleteUsage, setDeleteUsage] = useState<{ key: string; count: number } | null>(null);
   const [purgingField, setPurgingField] = useState(false);
+  const [confirmUnpublish, setConfirmUnpublish] = useState(false);
+  const [unpublishing, setUnpublishing] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   const headerWidthRef = useRef<number | null>(null);
   const [builderChrome, setBuilderChrome] = useState<BuilderChromeTier>(() => resolveBuilderChrome(null));
@@ -445,6 +450,7 @@ export default function FormBuilder() {
     reorderFields,
     selectedFieldId,
     setSelectedField,
+    setActiveForm,
     duplicateField,
     undoFields,
     redoFields,
@@ -526,6 +532,13 @@ export default function FormBuilder() {
     observer.observe(el);
     chromeObserverRef.current = observer;
   }, [applyBuilderChrome]);
+
+  // Which form is open here: a refresh of the forms list leaves its questions alone, and nothing
+  // selected in the last form stays selected in this one, where Delete would aim at it.
+  useEffect(() => {
+    setActiveForm(formId ?? null);
+    return () => setActiveForm(null);
+  }, [formId, setActiveForm]);
 
   // Load full form data (with fields) from API when entering the builder.
   // Track completion so a fresh/direct navigation (empty store) shows a loader
@@ -879,8 +892,8 @@ export default function FormBuilder() {
     openPreview(form.id);
   }, [form, openPreview]);
 
-  // Deletion is destructive (it also strips conditional logic / calculations on other
-  // fields that reference this one) and there's no in-session undo, so confirm first.
+  // Deletion also strips conditional logic / calculations on other fields that reference this
+  // one, which is easy to miss, so confirm first. Undo brings all of it back.
   const handleDeleteSelected = useCallback(() => {
     if (!form || !selectedFieldId) return;
     setPendingDeleteId(selectedFieldId);
@@ -1021,15 +1034,6 @@ export default function FormBuilder() {
     };
   }, [closeOverflowMenu, focusOverflowItem, showOverflowMenu]);
 
-  useEffect(() => {
-    // Only redirect once the load attempt has finished and the form is genuinely
-    // absent (a real 404 / no access) — not while the fetch is still in flight,
-    // which previously bounced direct/bookmarked builder links to /forms.
-    if (loadFinished && !form && formId) {
-      navigate(paths.formsHome());
-    }
-  }, [loadFinished, form, formId, navigate, paths]);
-
   // These must stay above the early return below so hook order is stable when
   // `form` transitions null -> loaded (or back, e.g. on delete). (Rules of Hooks)
   const handleUpdateField = useCallback((updates: Partial<FormField>) => {
@@ -1135,7 +1139,23 @@ export default function FormBuilder() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         {loadFinished ? (
-          <p className="text-slate-500">Form not found</p>
+          // Said here, where the link led. Moving on to Forms without a word left people looking
+          // there for a form that was gone, or for one that was only not answering.
+          <div>
+            <h1 className="sr-only">Form not opened</h1>
+            <EmptyState
+              icon={FileQuestion}
+              title="This form could not be opened"
+              heading="h2"
+              description="It may have been deleted, or your account may not have access to it. If your connection dropped, try again."
+              action={(
+                <div className="flex flex-wrap justify-center gap-2">
+                  <Button variant="outline" onClick={() => { setLoadedFor(undefined); setLoadAttempt((attempt) => attempt + 1); }}>Try again</Button>
+                  <Button onClick={() => navigate(paths.formsHome())}>{acting ? 'Back to the account' : 'Go to Forms'}</Button>
+                </div>
+              )}
+            />
+          </div>
         ) : (
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-400" aria-label="Loading form" />
         )}
@@ -1186,6 +1206,32 @@ export default function FormBuilder() {
     } finally {
       setRemovingScript(false);
       setConfirmRemoveScript(false);
+    }
+  };
+
+  // Change the title, script, theme… and send it now, so whoever asked can be told whether it
+  // arrived. Only this save decides that: a fields save that failed earlier has nothing to do
+  // with it. The save itself says why when it did not.
+  const saveNow = async (updates: Partial<typeof form>): Promise<boolean> => {
+    await updateForm(form.id, updates);
+    await flushDebouncedSave(form.id);
+    return !useFormStore.getState().saveErrors[form.id]?.includes('meta');
+  };
+
+  // The Forms list could take a form offline and the builder could not, so the page that says
+  // "Published" had no way back.
+  const unpublish = async () => {
+    setUnpublishing(true);
+    try {
+      if (await saveNow({ status: 'draft' })) {
+        toast.success('Form unpublished', 'Its link no longer opens the form. Publish it again at any time.');
+      } else {
+        useFormStore.getState().setFormLocal(form.id, { status: 'published' });
+        toast.error('Still published', 'The form could not be taken offline, so its link still works. Please try again.');
+      }
+    } finally {
+      setUnpublishing(false);
+      setConfirmUnpublish(false);
     }
   };
 
@@ -1249,6 +1295,7 @@ export default function FormBuilder() {
       fc.forgetFormKeys(form.id);
       const fieldsRevision = (res.body?.form as { fieldsRevision?: string } | undefined)?.fieldsRevision;
       useFormStore.getState().setFormLocal(form.id, { status: 'published', fieldsRevision });
+      markFormSaved(form.id);
       void loadFullForm(form.id, { force: true });
     } else {
       await updateForm(form.id, { status: 'published' });
@@ -1354,6 +1401,7 @@ export default function FormBuilder() {
     // Publishing a pack happens under the CALLER's marketplace identity — an admin
     // acting on someone else's form must not publish it as their own.
     ...(acting ? [] : [{ id: 'publish-pack', label: 'Publish as pack', icon: Package, onSelect: handlePublishPack }]),
+    ...(form.status === 'published' ? [{ id: 'unpublish', label: 'Unpublish', title: 'Take this form offline', icon: EyeOff, onSelect: () => setConfirmUnpublish(true) }] : []),
   ];
   const overflowSections: Array<{ id: string; label?: string; actions: BuilderHeaderAction[] }> = foldMiddleClusters
     ? [
@@ -1375,6 +1423,7 @@ export default function FormBuilder() {
     // builder, so the window scrolled, the bar went out of sight with it and no panel
     // scrolled on its own. dvh: what a phone shows with its toolbars out.
     <div className={`h-[calc(100dvh-var(--fl-demo-banner-h,0px))] flex flex-col overflow-hidden transition-[margin] duration-200 ${chatDockOffset ? 'mr-96' : ''}`}>
+      <h1 className="sr-only">Edit {localTitle || 'form'}</h1>
       {/* Header */}
       <header ref={observeHeader} className="@container/bar relative z-30 flex h-14 flex-shrink-0 items-center gap-2 border-b border-gray-200/80 bg-white/95 px-2 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/80 sm:px-3">
         <div data-bot-showcase="builder-header" className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2">
@@ -1513,7 +1562,7 @@ export default function FormBuilder() {
                 {overflowSections.map((section, index) => (
                   <div key={section.id} role="group" aria-label={section.label} className={cn(index > 0 && 'mt-1 border-t border-gray-100 pt-1 dark:border-slate-800')}>
                     {section.label && (
-                      <p aria-hidden="true" className="px-4 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+                      <p aria-hidden="true" className="px-4 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                         {section.label}
                       </p>
                     )}
@@ -1882,8 +1931,9 @@ export default function FormBuilder() {
             toast.error('Not supported on private forms', 'Logic scripts cannot run on end-to-end encrypted forms.');
             return;
           }
-          updateForm(form.id, { logicScript: script });
-          toast.success('Script saved', 'Your backend logic script has been saved');
+          void saveNow({ logicScript: script }).then((saved) => {
+            if (saved) toast.success('Script saved', 'Your backend logic script has been saved');
+          });
         }}
         formFields={form.fields.map((f) => ({ id: f.id, label: f.label, type: f.type }))}
         formId={form.id}
@@ -1930,13 +1980,7 @@ export default function FormBuilder() {
         theme={form.theme}
         formTitle={form.title}
         sectionTitles={(form.fields || []).filter((f) => f.type === 'section').map((f) => f.label).filter(Boolean)}
-        onSave={async (theme) => {
-          // Sent now, so the dialog can say whether it arrived. Only this save decides that:
-          // a fields save that failed earlier has nothing to do with the theme.
-          await updateForm(form.id, { theme });
-          await flushDebouncedSave(form.id);
-          return !useFormStore.getState().saveErrors[form.id]?.includes('meta');
-        }}
+        onSave={(theme) => saveNow({ theme })}
       />
 
       {/* §11B O5a (owner direction): the SAME floating chat lives here too — the builder
@@ -1966,7 +2010,7 @@ export default function FormBuilder() {
         onClose={closeModal}
         settings={form.settings}
         formId={form.id}
-        onSave={(settings) => updateForm(form.id, { settings })}
+        onSave={(settings) => saveNow({ settings })}
         isPrivate={storageMode === 'api' && !acting ? isPrivateForm : undefined}
         onEncryptionEnabled={() => {
           setPrivacy({ formId: form.id, private: true });
@@ -1998,7 +2042,7 @@ export default function FormBuilder() {
         onClose={() => setPendingDeleteId(null)}
         onConfirm={confirmDeleteField}
         title="Delete this field?"
-        message={`Delete "${form.fields.find((f) => f.id === pendingDeleteId)?.label || 'this field'}"? Any conditional logic or calculations on other fields that reference it are removed too. This can't be undone.`}
+        message={`Delete "${form.fields.find((f) => f.id === pendingDeleteId)?.label || 'this field'}"? Any conditional logic or calculations on other fields that reference it are removed too. Undo brings everything back.`}
         confirmLabel="Delete field"
         variant="danger"
       />
@@ -2012,6 +2056,16 @@ export default function FormBuilder() {
         onKeepData={keepDataHideField}
         onDeleteData={() => { void confirmDeleteFieldAndData(); }}
         isDeleting={purgingField}
+      />
+
+      <ConfirmDialog
+        isOpen={confirmUnpublish}
+        onClose={() => { if (!unpublishing) setConfirmUnpublish(false); }}
+        onConfirm={() => void unpublish()}
+        title="Take this form offline?"
+        message={`Anyone opening the link or embed for "${form.title || 'this form'}" will see that it isn't available until you publish it again. Responses already collected are kept.`}
+        confirmLabel="Unpublish"
+        isLoading={unpublishing}
       />
 
       {/* Preview chooser — shown when this form is published in 2+ apps */}

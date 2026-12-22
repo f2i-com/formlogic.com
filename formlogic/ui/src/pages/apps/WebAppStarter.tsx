@@ -61,14 +61,14 @@ export function WebAppStarter({ disabled, name, setName, framework, setFramework
               {item.value === 'react' ? <Atom className="size-5" /> : item.value === 'vue' ? 'V' : 'JS'}
             </span>
             <span className="text-xs font-semibold text-slate-900 dark:text-white @sm/create:text-sm">{item.name}</span>
-            <code className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 @sm/create:text-xs">{item.file}</code>
+            <code className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400 @sm/create:text-xs">{item.file}</code>
             {active && <Check aria-hidden="true" className="absolute right-2 top-2 size-4 text-primary-700 dark:text-primary-300" />}
           </label>;
         })}
       </div>
     </fieldset>
     <div>
-      <label htmlFor="softn-app-name" className="mb-2 block text-sm font-semibold text-slate-800 dark:text-slate-200">App name <span aria-hidden="true" className="font-normal text-slate-500">· optional</span></label>
+      <label htmlFor="softn-app-name" className="mb-2 block text-sm font-semibold text-slate-800 dark:text-slate-200">App name <span aria-hidden="true" className="font-normal text-slate-500 dark:text-slate-400">· optional</span></label>
       <Input id="softn-app-name" aria-label="App name" autoComplete="off" maxLength={120} value={name} placeholder={defaultName} onChange={event => setName(event.target.value)} disabled={disabled || !!opening} />
     </div>
     {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}

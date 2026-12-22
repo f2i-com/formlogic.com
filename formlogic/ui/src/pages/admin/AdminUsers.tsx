@@ -1,5 +1,5 @@
-import { useCallback, useState, type MouseEvent, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { api, type AdminUser } from '../../lib/api';
 import { formatDateTimeInZone, useAdminTimezone } from '../../lib/timezone';
@@ -18,6 +18,10 @@ const whenWider = '@xl/list:hidden @2xl/list:table-cell';
 const whenWidest = '@xl/list:hidden @3xl/list:table-cell';
 const pagerButton = 'inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-300 dark:hover:bg-slate-800 max-sm:h-11 max-sm:w-11';
 
+const FILTERS = [['', 'Everyone'], ['admins', 'Administrators'], ['online', 'Online now'], ['new', 'Joined this week'], ['cloud', 'Cloud access']] as const;
+const SORTS = [['', 'Newest first'], ['seen', 'Last seen'], ['records', 'Most records'], ['email', 'Email, A to Z']] as const;
+const select = 'h-10 rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 max-sm:h-11 max-sm:flex-1';
+
 /** A word after a user's name saying what kind of account it is. */
 function Mark({ tone, title, children }: { tone: string; title?: string; children: ReactNode }) {
   return <span title={title} className={cn('whitespace-nowrap rounded px-1 text-[10px] font-semibold leading-4', tone)}>{children}</span>;
@@ -25,15 +29,34 @@ function Mark({ tone, title, children }: { tone: string; title?: string; childre
 
 /**
  * /admin/users — the user directory (counts only, never record data).
- * A row opens the user's own PAGE at /admin/users/:userId.
+ * A row opens the user's own PAGE at /admin/users/:userId. The search, the filter and the page are
+ * in the address, so Back from a user returns to the list as it was.
  */
 export function AdminUsers() {
   const navigate = useNavigate();
   const tz = useAdminTimezone();
-  const [page, setPage] = useState(0);
-  const [search, setSearch] = useState('');
-  const fetchUsers = useCallback(() => api.adminListUsers(search, page + 1, PAGE_SIZE), [search, page]);
-  const { data, loading, error, refresh } = useAdminQuery(fetchUsers);
+  const [params, setParams] = useSearchParams();
+  const known = (name: string, options: ReadonlyArray<readonly [string, string]>) => options.some(([value]) => value === params.get(name)) ? params.get(name)! : '';
+  const filter = known('filter', FILTERS);
+  const sort = known('sort', SORTS);
+  const search = params.get('q') ?? '';
+  const page = Math.max(0, Math.floor(Number(params.get('page')) || 1) - 1);
+  const change = useCallback((next: Record<string, string>) => setParams((now) => {
+    const to = new URLSearchParams(now);
+    // Another search, filter or order starts from its first page.
+    for (const [name, value] of Object.entries({ page: '', ...next })) if (value) to.set(name, value); else to.delete(name);
+    return to;
+  }, { replace: true }), [setParams]);
+  const setPage = (to: number) => change({ page: to > 0 ? String(to + 1) : '' });
+  // What is typed, asked for once the typing pauses.
+  const [text, setText] = useState(search);
+  useEffect(() => {
+    if (text.trim() === search) return;
+    const timer = setTimeout(() => change({ q: text.trim() }), 250);
+    return () => clearTimeout(timer);
+  }, [text, search, change]);
+  const fetchUsers = useCallback(() => api.adminListUsers(search, page + 1, PAGE_SIZE, filter, sort), [search, page, filter, sort]);
+  const { data, loading, error, refresh } = useAdminQuery(fetchUsers, { keepWhileLoading: true });
   const rows = data?.users ?? [];
   const total = data?.total ?? 0;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -52,19 +75,19 @@ export function AdminUsers() {
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-slate-500" aria-hidden="true" />
           <input
             type="text"
-            value={search}
-            onChange={(e) => { setSearch(e.target.value); setPage(0); }}
-            placeholder="Search email or name…"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Search email, name or id…"
             aria-label="Search users"
             className={cn(
               'h-10 w-full rounded-lg border border-gray-300 bg-white pl-9 text-sm text-gray-900 placeholder:text-gray-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 max-sm:h-11',
-              search ? 'pr-9' : 'pr-3',
+              text ? 'pr-9' : 'pr-3',
             )}
           />
-          {search && (
+          {text && (
             <button
               type="button"
-              onClick={() => { setSearch(''); setPage(0); }}
+              onClick={() => { setText(''); change({ q: '' }); }}
               aria-label="Clear search"
               className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200 max-sm:h-9 max-sm:w-9"
             >
@@ -72,7 +95,14 @@ export function AdminUsers() {
             </button>
           )}
         </div>
-        <p className="text-sm text-gray-500 dark:text-slate-400">Find an account to manage access, view its resources, or restore a backup.</p>
+        <div className="flex flex-wrap gap-2 max-sm:w-full">
+          <select value={filter} onChange={(e) => change({ filter: e.target.value })} aria-label="Show" className={select}>
+            {FILTERS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+          <select value={sort} onChange={(e) => change({ sort: e.target.value })} aria-label="Order" className={select}>
+            {SORTS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </div>
       </div>
       {error && <AdminError message={error} onRetry={refresh} />}
 
@@ -99,7 +129,7 @@ export function AdminUsers() {
             )) : rows.length === 0 ? (
               <tr className="block @xl/list:table-row">
                 <td colSpan={7} className="block px-3 py-3 text-sm text-gray-500 dark:text-slate-400 @xl/list:table-cell">
-                  {error ? 'User list unavailable' : search ? 'No users match your search' : 'No users yet'}
+                  {error ? 'User list unavailable' : search ? 'No users match your search' : filter ? 'No users to show here' : 'No users yet'}
                 </td>
               </tr>
             ) : rows.map((u) => (

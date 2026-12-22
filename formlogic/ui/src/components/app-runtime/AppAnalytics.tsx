@@ -152,7 +152,7 @@ export function AppAnalytics() {
                         style={{ height: `${(d.count / maxCount) * 100}%`, backgroundColor: 'var(--app-primary)', opacity: 0.85 }}
                       />
                     </div>
-                    <span className="mt-1 text-[10px] leading-4 text-gray-400 dark:text-slate-500 truncate w-full text-center tabular-nums">
+                    <span className="mt-1 text-[10px] leading-4 text-gray-500 dark:text-slate-400 truncate w-full text-center tabular-nums">
                       {i % labelStep === 0 ? d.date.slice(5) : ' '}
                     </span>
                   </div>

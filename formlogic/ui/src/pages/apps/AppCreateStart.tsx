@@ -172,7 +172,6 @@ export function AppCreateStart() {
             next?.focus();
           }}>
           {builds.map(({type, label, mobileLabel, hint, icon: Icon}) => <Link key={type} to={`?type=${type}`} replace preventScrollReset
-            aria-label={label}
             aria-current={build === type ? 'page' : undefined}
             className={cn('group flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-1 text-xs transition-colors @md/create:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 @xl/create:justify-start @xl/create:gap-2.5 @xl/create:rounded-xl @xl/create:px-3 @xl/create:py-4 @3xl/create:px-4', build === type
               ? 'border-primary-300 bg-white text-primary-800 shadow-sm dark:border-primary-400/70 dark:bg-primary-500/15 dark:text-primary-200 @xl/create:bg-primary-50 @xl/create:ring-1 @xl/create:ring-primary-500/20'
@@ -181,7 +180,7 @@ export function AppCreateStart() {
               <Icon className="size-4 @xl/create:size-5" aria-hidden="true" />
             </span>
             <span className="min-w-0">
-              <span className="block font-semibold @xl/create:hidden">{mobileLabel}</span>
+              <span className="block font-semibold @xl/create:hidden">{mobileLabel}{mobileLabel !== label && <span className="sr-only"> ({label})</span>}</span>
               <span className="hidden text-sm font-semibold @xl/create:block">{label}</span>
               <span className="mt-0.5 hidden text-xs text-slate-600 dark:text-slate-400 @3xl/create:block">{hint}</span>
             </span>

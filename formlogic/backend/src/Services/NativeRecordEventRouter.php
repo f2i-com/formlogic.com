@@ -13,10 +13,13 @@ namespace FormLogic\Services;
  * RecordEventRouterWiringTest holds every dispatcher to it.
  *
  * - `fl-ai-…` bindings are App AI's (AppAiService::capture): a job the app's server wrote.
+ * - One `fl-run-…` entry names the flow run that wrote the record (FlowService::RUN_BINDING_PREFIX).
  * - Every other binding is a flow binding (FlowService::enqueueNativeRecordEvent).
- * - When a CloudFlowRunner is wired, newly queued runs whose flow is cloud-eligible
- *   (`execution_location = 'cloud'` or cloud-eligible `'auto'`) execute immediately, bounded by
- *   MAX_EVENT_FLOW_DEPTH so App -> DB -> Flow -> App cascades cannot infinite-loop.
+ * - When a CloudFlowRunner is wired, queued runs whose flow is cloud-eligible
+ *   (`execution_location = 'cloud'` or cloud-eligible `'auto'`) execute immediately, nested at
+ *   most MAX_EVENT_FLOW_DEPTH deep in one request. That bounds the request and not the chain: a
+ *   flow that writes the table it follows is queued again at the next dispatch, and it is the
+ *   run's lineage depth (FlowService::RUN_LINEAGE_MAX_DEPTH) that ends it.
  *
  * App AI's capture runs first and throws when it cannot record the job, so the event stays queued
  * for the next dispatch, flows included; a flow run is idempotent on the event id.
@@ -29,6 +32,10 @@ class NativeRecordEventRouter
     public const MAX_BACKEND_FLOW_TRIGGERS = 3;
 
     private static int $cascadeDepth = 0;
+    /** While drain works through the queue, the events its runs cause are queued, not run inside them. */
+    private bool $queueOnly = false;
+    /** How many events one app hands over at a time (NativeAppService::dispatchRecordEvents). */
+    private const DRAIN_BATCH = 100;
 
     public function __construct(
         private FlowService $flows,
@@ -49,17 +56,19 @@ class NativeRecordEventRouter
     {
         $ours = [];
         $flows = [];
+        $sourceRunId = null;
         foreach ($bindings as $binding) {
             if (is_string($binding) && str_starts_with($binding, AppAiService::BINDING_PREFIX)) $ours[] = $binding;
+            elseif (is_string($binding) && str_starts_with($binding, FlowService::RUN_BINDING_PREFIX)) $sourceRunId = substr($binding, strlen(FlowService::RUN_BINDING_PREFIX));
             else $flows[] = $binding;
         }
         $count = 0;
         if ($ours !== [] && $this->ai !== null) $count += $this->ai->capture($appId, $eventId, $event, $data, $ours, $readRow);
         if ($flows !== []) {
             $flowData = self::redactHiddenRecordColumns($data);
-            $enqueued = $this->flows->enqueueNativeRecordEvent($appId, $eventId, $event, $flowData, $flows);
-            $count += $enqueued;
-            if ($enqueued > 0 && $this->cloudRunner !== null && self::$cascadeDepth < self::MAX_EVENT_FLOW_DEPTH) {
+            $count += $this->flows->enqueueNativeRecordEvent($appId, $eventId, $event, $flowData, $flows, $sourceRunId);
+            // An event delivered again may find its runs queued by the first try and not yet run.
+            if ($this->cloudRunner !== null && !$this->queueOnly && self::$cascadeDepth < self::MAX_EVENT_FLOW_DEPTH) {
                 $this->runQueuedCloudEventFlows($eventId, $flows);
             }
         }
@@ -90,7 +99,7 @@ class NativeRecordEventRouter
     }
 
     /**
-     * Execute newly queued cloud-eligible runs created for a native record event. Best-effort per
+     * Execute queued cloud-eligible runs created for a native record event. Best-effort per
      * run: failures are recorded on the run row itself and never block outbox acknowledgment.
      *
      * @param list<mixed> $bindingIds
@@ -103,22 +112,96 @@ class NativeRecordEventRouter
         self::$cascadeDepth++;
         try {
             $queued = $this->flows->queuedCloudRunsForNativeEvent($eventId, $cleanIds);
-            foreach ($queued as $item) {
-                $flow = $item['flow'];
-                $run = $item['run'];
-                $ownerId = (string) ($flow['ownerUserId'] ?? '');
-                if ($ownerId === '' || ($run['id'] ?? '') === '') continue;
-                try {
-                    $this->cloudRunner->runQueuedRun((string) $run['id'], $flow, $ownerId, is_array($run['inputs'] ?? null) ? $run['inputs'] : []);
-                } catch (\Throwable $e) {
-                    error_log('NativeRecordEventRouter: cloud event flow run ' . $run['id'] . ' failed: ' . $e->getMessage());
-                }
-            }
+            foreach ($queued as $item) $this->runQueued($item);
         } catch (\Throwable $e) {
             error_log('NativeRecordEventRouter: cloud event flow dispatch failed: ' . $e->getMessage());
         } finally {
             self::$cascadeDepth = max(0, self::$cascadeDepth - 1);
         }
+    }
+
+    /** @param array{run: array<string, mixed>, flow: array<string, mixed>, binding: array<string, mixed>} $item */
+    private function runQueued(array $item): bool
+    {
+        $flow = $item['flow'];
+        $run = $item['run'];
+        $ownerId = (string) ($flow['ownerUserId'] ?? '');
+        if ($this->cloudRunner === null || $ownerId === '' || ($run['id'] ?? '') === '') return false;
+        try {
+            return $this->cloudRunner->runQueuedRun(
+                (string) $run['id'],
+                $flow,
+                $ownerId,
+                is_array($run['inputs'] ?? null) ? $run['inputs'] : [],
+                $run['event'] ?? null,
+                $item['binding'] ?? null
+            ) !== null;
+        } catch (\Throwable $e) {
+            error_log('NativeRecordEventRouter: cloud event flow run ' . $run['id'] . ' failed: ' . $e->getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Deliver what these apps' outboxes hold, run what the cloud can, and start over, since a run
+     * may have written more records: until nothing is left, or `$deadline` (a microtime) or
+     * `$maxRounds` is reached. Every app is delivered once whatever the time says, and a run that
+     * has started finishes, so a pass can outlast the deadline by one run. For
+     * bin/native-record-dispatch.php.
+     *
+     * @param list<string> $appIds
+     * @return array{delivered: array<string, int>, ran: int, failed: list<string>} events by app, runs
+     *         taken from the queue, and the apps whose events are still pending
+     */
+    public function drain(NativeAppService $native, array $appIds, float $deadline, int $maxRounds = 100): array
+    {
+        $delivered = [];
+        $failed = [];
+        $ran = 0;
+        $this->queueOnly = true;
+        try {
+            $due = $appIds;
+            for ($round = 0; $round < $maxRounds && $due !== []; $round++) {
+                $more = [];
+                foreach ($due as $appId) {
+                    if ($round > 0 && microtime(true) >= $deadline) break 2;
+                    try {
+                        $count = $native->dispatchRecordEvents($appId, $this->for($appId), self::DRAIN_BATCH);
+                    } catch (\Throwable $e) {
+                        error_log('NativeRecordEventRouter: record events pending for app ' . $appId . ': ' . $e->getMessage());
+                        $failed[] = $appId;
+                        continue;
+                    }
+                    if ($count > 0) $delivered[$appId] = ($delivered[$appId] ?? 0) + $count;
+                    if ($count >= self::DRAIN_BATCH) $more[] = $appId;
+                }
+                $taken = $this->runWaiting($deadline);
+                $ran += $taken;
+                $due = $taken > 0 ? array_values(array_diff($appIds, $failed)) : $more;
+            }
+        } finally {
+            $this->queueOnly = false;
+        }
+        return ['delivered' => $delivered, 'ran' => $ran, 'failed' => $failed];
+    }
+
+    /**
+     * Run the record-event runs that are waiting for the cloud, oldest first, until none is left
+     * or the time is up. A run the cloud cannot take stays queued for a client.
+     */
+    private function runWaiting(float $deadline): int
+    {
+        if ($this->cloudRunner === null) return 0;
+        $taken = 0;
+        $after = null;
+        while (microtime(true) < $deadline && ($page = $this->flows->waitingCloudRecordRuns(50, $after)) !== []) {
+            foreach ($page as $item) {
+                if (microtime(true) >= $deadline) break 2;
+                $after = ['createdAt' => $item['run']['createdAt'], 'id' => $item['run']['id']];
+                if ($this->runQueued($item)) $taken++;
+            }
+        }
+        return $taken;
     }
 
     /**

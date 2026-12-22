@@ -73,7 +73,7 @@ export function PermissionMatrix({ permissions, forms, onChange, disabled = fals
       <div>
         <h4 className="text-sm font-medium text-gray-700 dark:text-slate-300 mb-3">
           App-level permissions
-          {appLevelDisabled && <span className="ml-2 text-xs font-normal text-gray-400 dark:text-slate-500">(Owner only)</span>}
+          {appLevelDisabled && <span className="ml-2 text-xs font-normal text-gray-500 dark:text-slate-400">(Owner only)</span>}
         </h4>
         <div className="grid grid-cols-1 gap-3 @sm/perms:grid-cols-2 @2xl/perms:grid-cols-4">
           {APP_LEVEL_PERMISSIONS.map((perm) => (

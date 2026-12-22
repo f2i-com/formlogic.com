@@ -464,6 +464,15 @@ Error bodies use a consistent shape: `{ "error": true, "message": "…", "errors
   `responses:read`; a `responses:manage`-only key gets `{ "success": true, "id": "…" }`.
 - A successful API submission triggers the form's "new response" email notification and is recorded
   in the audit log, just like a browser submission.
+- `from` and `to` (a list, an app's records, analytics) are UTC: a day (`2026-06-30`), all of which
+  is meant, so `to` reaches its end, or a time (`2026-06-30 09:00:00`, or ISO 8601 with a zone, its
+  `+` sent as `%2B`). Anything else is `400`. Analytics asked for between two are of those days
+  alone, their totals and views included.
+- `answersGte.<field>` and `answersLte.<field>` are looked for in the whole form, before `limit`.
+- An `idempotencyKey` on `POST /flows/{flowId}/run` runs the flow once. Sent again with the same
+  `inputs`, it is answered with the run there was, however it ended (`"idempotent": true` for one
+  that ran in the cloud); with other inputs, `409` and `"conflict": true`; while it still runs,
+  `409` and `"processing": true`. A request that ran nothing (no credits left) leaves the key free.
 - A form whose records are kept in an app's own table (a form made from a hosted app's SQLite table)
   lists them by that table's columns: `status`, `from`/`to`, `answers.<field>`, `answersGte.<field>`,
   `answersLte.<field>`, `answersPhone.<field>`, `updatedSince`, `limit` and `offset` all apply. What
@@ -477,7 +486,9 @@ Error bodies use a consistent shape: `{ "error": true, "message": "…", "errors
   for any form: `412` with `code: "version_conflict"` when it has changed.
 - Such a form's answers are the table's values whole, in a list, one record and an export alike:
   a text however long, a number as a number, a binary value as `"[binary]"`, and bytes that are not
-  UTF-8 replaced. A record's `status` is its status column's value as text (`"2"` in a column of
+  UTF-8 replaced. A list or object a field holds (ticked boxes, a location, files) is given as one,
+  and a linked record's id is always text (`"5"`), though the table keeps it as a number; a number
+  is taken for one too. A record's `status` is its status column's value as text (`"2"` in a column of
   numbers), or `"submitted"` where the row has none; `status=` lists exactly the records given that
   status, and `status=submitted` the ones with none. A status given with a new record (an
   `onSubmit` script's, a batch import row's `status`) is written to that column only where it can

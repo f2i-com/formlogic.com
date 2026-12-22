@@ -4,10 +4,11 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({ status: vi.fn(), latest: vi.fn(), download: vi.fn(), apply: vi.fn(), rollback: vi.fn() }));
+const mocks = vi.hoisted(() => ({ status: vi.fn(), latest: vi.fn(), download: vi.fn(), apply: vi.fn(), rollback: vi.fn(), exportDb: vi.fn(), restoreDb: vi.fn() }));
 vi.mock('../../lib/api', () => ({ api: {
   adminUpgradeStatus: mocks.status, adminUpgradeLatest: mocks.latest,
   adminUpgradeDownload: mocks.download, adminUpgradeApply: mocks.apply, adminUpgradeRollback: mocks.rollback,
+  adminUpgradeExportDb: mocks.exportDb, adminUpgradeRestoreDb: mocks.restoreDb,
 } }));
 vi.mock('../../stores/toastStore', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('../../lib/timezone', () => ({ useAdminTimezone: () => 'UTC', formatDateTimeInZone: (date: string) => date }));
@@ -138,6 +139,26 @@ describe('rolling back', () => {
     await act(async () => inDialog('Roll back code')!.click());
     expect(mocks.rollback).toHaveBeenCalledWith(backup.id, false);
   });
+});
+
+it('runs one operation on the installation at a time, and keeps what became of it on the page', async () => {
+  const backup = { id: 'snap-1', version: '0.9.0', manual: false, hasCode: true, hasDatabase: true, sizeBytes: 1048576 };
+  mocks.status.mockResolvedValue({ data: { ...status, backups: [backup] } });
+  let finish!: (value: unknown) => void;
+  mocks.exportDb.mockReturnValue(new Promise((resolve) => { finish = resolve; }));
+  await mount();
+  const button = (label: string) => [...container.querySelectorAll('button')].find((el) => el.textContent === label)!;
+  await click('Export database now');
+  expect(container.textContent).toContain('Database export is running');
+  expect(button('Roll back code').disabled).toBe(true);
+  expect(button('Restore DB…').disabled).toBe(true);
+  await act(async () => finish({ data: { backupId: 'snap-2' } }));
+  expect(container.textContent).toContain('Database export finished');
+  expect(container.textContent).toContain('Backup snap-2 created.');
+  expect(button('Roll back code').disabled).toBe(false);
+  mocks.exportDb.mockResolvedValue({ error: 'The disk is full.' });
+  await click('Export database now');
+  expect(container.querySelector('[role="alert"]')?.textContent).toContain('The disk is full.');
 });
 
 it('shows an up-to-date state without offering an older release', async () => {

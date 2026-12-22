@@ -176,7 +176,7 @@ export function Dropdown({
             error && 'border-red-500'
           )}
         >
-          <span className={cn(!selectedOption && 'text-gray-400 dark:text-slate-500')}>
+          <span className={cn(!selectedOption && 'text-gray-500 dark:text-slate-400')}>
             {selectedOption ? (
               <span className="flex items-center gap-2">
                 {selectedOption.icon}

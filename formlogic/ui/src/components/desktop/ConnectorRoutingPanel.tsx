@@ -86,7 +86,7 @@ export function ConnectorRoutingPanel() {
           >
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium text-gray-900 dark:text-white">{a.connectorId}</p>
-              <p className="text-xs text-gray-400 dark:text-slate-500">app: {a.appName}</p>
+              <p className="text-xs text-gray-500 dark:text-slate-400">app: {a.appName}</p>
             </div>
             <select
               className="text-sm rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white px-2 py-1.5"

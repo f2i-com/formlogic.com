@@ -477,9 +477,9 @@ function SandboxFrame({
                 <Play className="h-7 w-7" />
               </div>
               <div className="max-w-lg space-y-1.5">
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                   {loading ? `Starting ${name} live sandbox…` : expired ? 'This temporary demo has expired.' : `Try ${name} live in a private sandbox`}
-                </h3>
+                </h2>
                 <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
                   Interact with the real app{activeBackend ? ' and its isolated temporary database' : ''} right here.
                   {sourceProtected

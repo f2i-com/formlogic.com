@@ -474,7 +474,7 @@ export function SchemaReviewStep({
                 </div>
                 <div>
                   <label htmlFor="map-display-col-2" className="mb-1 block text-xs font-medium text-gray-600 dark:text-slate-400">
-                    Second label <span className="font-normal text-gray-400">(optional)</span>
+                    Second label <span className="font-normal text-gray-500 dark:text-slate-400">(optional)</span>
                   </label>
                   <select
                     id="map-display-col-2"
@@ -742,7 +742,7 @@ export function SchemaReviewStep({
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 text-[11px] text-gray-800 transition hover:border-primary-300 hover:bg-primary-50/60 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-primary-500/40"
                 >
                   <span className="font-semibold">{rel.sourceTable.formTitle}</span>
-                  <span className="text-gray-400 dark:text-slate-500">·</span>
+                  <span className="text-gray-500 dark:text-slate-400">·</span>
                   <span>{rel.field.label}</span>
                   <ArrowRight className="h-3 w-3 text-primary-500" aria-hidden="true" />
                   <span className="font-semibold text-primary-700 dark:text-primary-300">

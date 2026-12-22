@@ -176,7 +176,7 @@ export function LinkedRecordSettings({
                   className={TICK_BOX}
                 />
                 <span className="text-gray-700 dark:text-slate-300">{field.label}</span>
-                <span className="text-xs text-gray-400 dark:text-slate-500">({field.type})</span>
+                <span className="text-xs text-gray-500 dark:text-slate-400">({field.type})</span>
               </label>
             ))}
           </div>
@@ -230,7 +230,7 @@ export function LinkedRecordSettings({
       {targetFormId && ownFields.length > 0 && (
         <div className="pt-3 border-t border-gray-100 dark:border-slate-800 space-y-2">
           <label className="block text-sm font-medium text-gray-700 dark:text-slate-300">
-            Match by field <span className="font-normal text-gray-400 dark:text-slate-500">(optional)</span>
+            Match by field <span className="font-normal text-gray-500 dark:text-slate-400">(optional)</span>
           </label>
           <p className="text-xs text-gray-500 dark:text-slate-400">
             Also relate records automatically when a field on this form equals a field on the
@@ -254,7 +254,7 @@ export function LinkedRecordSettings({
                 <option key={f.id} value={f.id}>{f.label}</option>
               ))}
             </select>
-            <span className="shrink-0 text-xs text-gray-400 dark:text-slate-500">equals</span>
+            <span className="shrink-0 text-xs text-gray-500 dark:text-slate-400">equals</span>
             <select
               value={properties.targetMatchField ?? properties.matchField ?? ''}
               onChange={(e) => onChange({ ...properties, targetMatchField: e.target.value || undefined })}
@@ -274,7 +274,7 @@ export function LinkedRecordSettings({
       {/* Related records grid — how these records appear on the TARGET record's page. */}
       {targetFormId && (
         <div className="pt-3 border-t border-gray-100 dark:border-slate-800 space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">On the linked record</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">On the linked record</p>
           <Switch
             checked={!(properties.relatedHidden ?? false)}
             onChange={(checked) => onChange({ ...properties, relatedHidden: !checked })}
@@ -310,7 +310,7 @@ export function LinkedRecordSettings({
                             className={TICK_BOX}
                           />
                           <span className="text-gray-700 dark:text-slate-300">{field.label}</span>
-                          <span className="text-xs text-gray-400 dark:text-slate-500">({field.type})</span>
+                          <span className="text-xs text-gray-500 dark:text-slate-400">({field.type})</span>
                         </label>
                       );
                     })}

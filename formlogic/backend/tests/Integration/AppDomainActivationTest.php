@@ -153,6 +153,30 @@ class AppDomainActivationTest extends TestCase
         $this->assertNotNull(self::$svc->resolveAppSlugByHost($d['normalizedDomain']));
     }
 
+    public function testCheckingALiveDomainAgainNeverTakesItOffline(): void
+    {
+        $gone = new class (self::$conn) extends AppDomainService {
+            protected function dnsTxtContains(string $name, string $needle, ?string &$error): bool
+            {
+                return false;
+            }
+            protected function probeTls(string $domain): string
+            {
+                return 'pending';
+            }
+        };
+        foreach (['0', '1'] as $strict) {
+            $this->setStrict($strict);
+            $d = $this->makeDomain();
+            self::$svc->verifyDomain($d['id'], $this->ownerId, true);
+            // Its TXT record has been tidied away since, and this handshake does not answer.
+            $this->assertSame('active', $gone->verifyDomain($d['id'], $this->ownerId)['status'], 'strict=' . $strict);
+            $this->assertNotNull(self::$svc->resolveLaunchConfig($d['domain']));
+        }
+        // One never proven still needs its record.
+        $this->assertSame('failed', $gone->verifyDomain($this->makeDomain()['id'], $this->ownerId)['status']);
+    }
+
     public function testUnknownDomainReturnsNotFound(): void
     {
         $res = self::$svc->verifyDomain('does-not-exist', $this->ownerId, true);

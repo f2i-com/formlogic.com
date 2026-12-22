@@ -42,3 +42,26 @@ it('wraps keyboard focus past hidden controls and recovers focus outside the pan
   act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true })));
   expect(document.activeElement?.id).toBe('last');
 });
+
+it('starts in the text field a dialog opens with, but not where that would raise a phone\'s keyboard', async () => {
+  const dialog = <Modal isOpen onClose={() => {}} title="Name it"><input id="name" /><button id="save">Save</button></Modal>;
+  const frame = () => act(async () => { await new Promise((resolve) => requestAnimationFrame(resolve)); });
+  const pointer = (fine: boolean) => vi.stubGlobal('matchMedia', (query: string) => ({ matches: fine && query === '(pointer: fine)', addEventListener() {}, removeEventListener() {} }));
+  pointer(true);
+  await act(async () => root.render(dialog));
+  await frame();
+  expect(document.activeElement?.id).toBe('name');
+  await act(async () => root.render(null));
+  pointer(false);
+  await act(async () => root.render(dialog));
+  await frame();
+  expect(document.activeElement?.id).not.toBe('name');
+  expect(document.querySelector('[role="dialog"]')!.contains(document.activeElement)).toBe(true);
+  // A field further down is not where it starts.
+  await act(async () => root.render(null));
+  pointer(true);
+  await act(async () => root.render(<Modal isOpen onClose={() => {}} title="Pick"><button id="pick">Pick</button><input id="later" /></Modal>));
+  await frame();
+  expect(document.activeElement?.id).not.toBe('later');
+  vi.unstubAllGlobals();
+});

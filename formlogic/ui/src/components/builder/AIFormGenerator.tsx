@@ -420,7 +420,7 @@ export function AIFormGenerator({ isOpen, onClose, onGenerate, existingFields, e
                   : 'Uses FormLogic’s hosted form generator and validated logic-generation path.'}
               </p>
               {!usesDesktopProvider && !desktopProvidersLoading && desktopProviders.length === 0 && (
-                <p className="mt-1 text-xs text-gray-400 dark:text-slate-500">
+                <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
                   {desktopProvidersError || 'Pair FormLogic Desktop and enable an OpenAI-compatible chat provider to use your own account.'}
                 </p>
               )}
@@ -515,7 +515,7 @@ export function AIFormGenerator({ isOpen, onClose, onGenerate, existingFields, e
                       browse to upload
                     </button>
                   </p>
-                  <p className="text-xs text-gray-400 dark:text-slate-500">PDF, Word documents, or images up to 10MB</p>
+                  <p className="text-xs text-gray-500 dark:text-slate-400">PDF, Word documents, or images up to 10MB</p>
                 </div>
               )}
               <input ref={fileInputRef} type="file" accept=".pdf,.doc,.docx,image/*" onChange={(e) => handleFileSelect(e, 'document')} className="hidden" />
@@ -576,7 +576,7 @@ export function AIFormGenerator({ isOpen, onClose, onGenerate, existingFields, e
                       upload an image
                     </button>
                   </p>
-                  <p className="text-xs text-gray-400 dark:text-slate-500">JPEG, PNG, GIF, or WebP up to 10MB</p>
+                  <p className="text-xs text-gray-500 dark:text-slate-400">JPEG, PNG, GIF, or WebP up to 10MB</p>
                 </div>
               )}
               <input ref={imageInputRef} type="file" accept="image/*" onChange={(e) => handleFileSelect(e, 'image')} className="hidden" />
@@ -609,7 +609,7 @@ export function AIFormGenerator({ isOpen, onClose, onGenerate, existingFields, e
       <div className="flex items-center justify-between gap-3 px-6 py-4 border-t border-gray-200 dark:border-slate-700">
         {usesHostedGeneration && isAvailable === false ? (
           <p className="text-xs text-amber-700 dark:text-amber-400 min-w-0 leading-snug">
-            {aiMessage || 'AI isn’t configured on this instance.'} <span className="text-gray-400 dark:text-slate-500">You can still build forms manually.</span>
+            {aiMessage || 'AI isn’t configured on this instance.'} <span className="text-gray-500 dark:text-slate-400">You can still build forms manually.</span>
           </p>
         ) : usesDesktopProvider ? (
           <p className="text-xs text-gray-500 dark:text-slate-400 min-w-0 leading-snug">

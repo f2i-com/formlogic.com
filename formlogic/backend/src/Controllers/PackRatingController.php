@@ -50,8 +50,18 @@ class PackRatingController
         }
 
         $body = $request->getParsedBody();
-        $rating = (int)($body['rating'] ?? 0);
+        $rating = is_scalar($body['rating'] ?? null) && !is_bool($body['rating'])
+            ? filter_var($body['rating'], FILTER_VALIDATE_INT) : false;
+        if ($rating === false) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'Rating must be a whole number from 1 to 5'], 400);
+        }
         $review = $body['review'] ?? null;
+        if ($review !== null && !is_string($review)) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'Review must be text'], 400);
+        }
+        if (mb_strlen($review ?? '') > 5000) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => 'Review must be 5000 characters or fewer'], 400);
+        }
 
         try {
             $result = $this->ratingService->ratePack($catalog['id'], $userId, $rating, $review);
@@ -61,7 +71,7 @@ class PackRatingController
 
             return $this->jsonResponse($response, ['success' => true, 'rating' => $result]);
         } catch (\RuntimeException $e) {
-            return $this->jsonResponse($response, ['error' => true, 'message' => $e->getMessage()], 400);
+            return $this->jsonResponse($response, ['error' => true, 'message' => $e->getMessage()], $e->getCode() === 403 ? 403 : 400);
         } catch (\Exception $e) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'Failed to submit rating'], 500);
         }

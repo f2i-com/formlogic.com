@@ -7,10 +7,13 @@
 import { useEffect, useState } from 'react';
 import { Wallet } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
+import { Input } from '../../components/ui/Input';
 import { Panel } from '../../components/ui/Panel';
 import { Switch } from '../../components/ui/Switch';
 import { api } from '../../lib/api';
 import { formatCents, type AppPaymentsAdminView, type AppPaymentsSiteSettings } from '../../lib/appPayments';
+import { formatDateTimeInZone, useAdminTimezone } from '../../lib/timezone';
 import { cn } from '../../lib/utils';
 import { toast } from '../../stores/toastStore';
 import { AdminError, AdminSpinner } from './adminUi';
@@ -18,10 +21,26 @@ import { LIST_BODY, LIST_BOX, LIST_CELL, LIST_HEAD, LIST_LABEL, LIST_ROW, LIST_T
 
 const field = 'mt-1 block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white max-sm:min-h-11';
 
+const draftOf = (s: AppPaymentsSiteSettings) => ({ enabled: s.enabled, packages: inDollars(s.packages), maxCharge: String(s.maxChargeCents), daily: String(s.dailyLimitCents) });
+/** The most one charge may be: what the server takes. */
+const MOST_CHARGE = 500;
+const inDollars = (cents: number[]) => cents.map((c) => (c / 100).toFixed(2)).join(', ');
+/** "$2.00" as 200, or null for what is not an amount. */
+const centsOf = (text: string) => {
+  const amount = Number(text.trim().replace(/^([+-]?)\$/, '$1'));
+  return text.trim() === '' || !Number.isFinite(amount) ? null : Math.round(amount * 100);
+};
+
 export function AdminAppPaymentsCard() {
+  const tz = useAdminTimezone();
   const [view, setView] = useState<AppPaymentsAdminView | null>(null);
-  const [draft, setDraft] = useState<AppPaymentsSiteSettings | null>(null);
-  const [packages, setPackages] = useState('');
+  // As typed: a number box rewritten on each key turned "200" into 1200 once it had been cleared.
+  const [draft, setDraft] = useState<{ enabled: boolean; packages: string; maxCharge: string; daily: string } | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [correcting, setCorrecting] = useState<{ walletId: string; name: string } | null>(null);
+  const [amount, setAmount] = useState('');
+  const [note, setNote] = useState('');
+  const [adjusting, setAdjusting] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -32,8 +51,8 @@ export function AdminAppPaymentsCard() {
       if (cancelled) return;
       if (result.error || !result.data) { setLoadError(result.error ?? 'Could not read this setting.'); return; }
       setView(result.data);
-      setDraft(result.data.settings);
-      setPackages(result.data.settings.packages.map((c) => (c / 100).toFixed(2)).join(', '));
+      // A correction reads this again for its new balance: settings being typed are left alone.
+      setDraft((typed) => typed ?? draftOf(result.data!.settings));
     });
     return () => { cancelled = true; };
   }, [attempt]);
@@ -41,30 +60,36 @@ export function AdminAppPaymentsCard() {
   if (loadError) return <Panel title="App payments" icon={<Wallet className="h-4 w-4" />}><AdminError message={loadError} onRetry={() => { setLoadError(null); setAttempt((n) => n + 1); }} /></Panel>;
   if (!view || !draft) return <Panel title="App payments" icon={<Wallet className="h-4 w-4" />}><AdminSpinner label="Loading app payments" /></Panel>;
 
+  const saved = draftOf(view.settings);
+  const dirty = (Object.keys(saved) as (keyof typeof saved)[]).some((key) => saved[key] !== draft[key]);
   const save = async () => {
-    const cents = packages.split(',').map((p) => Math.round(Number(p.trim().replace(/^\$/, '')) * 100)).filter((c) => Number.isFinite(c) && c > 0);
+    const offered = draft.packages.split(',').map((text) => text.trim()).filter(Boolean);
+    const wrong = offered.find((text) => (centsOf(text) ?? 0) <= 0);
+    const whole = (text: string) => /^\d+$/.test(text.trim()) ? Number(text) : 0;
+    const maxChargeCents = whole(draft.maxCharge); const dailyLimitCents = whole(draft.daily);
+    const said = wrong !== undefined ? `“${wrong}” is not an amount. Write the top-ups as dollars with commas between them, such as 2.00, 5.00.`
+      : offered.length === 0 ? 'Offer at least one top-up.'
+        : maxChargeCents < 1 || maxChargeCents > MOST_CHARGE ? `The most one charge may be is a whole number of cents from 1 to ${MOST_CHARGE}.`
+          : dailyLimitCents < 1 ? 'The daily limit is a whole number of cents, 1 or more.' : null;
+    setProblem(said);
+    if (said) return;
     setSaving(true);
-    const result = await api.adminPutAppPayments({ ...draft, packages: cents });
+    const result = await api.adminPutAppPayments({ ...view.settings, enabled: draft.enabled, packages: offered.map((text) => centsOf(text)!), maxChargeCents, dailyLimitCents });
     setSaving(false);
     if (result.error || !result.data) { toast.error('Not saved', result.error ?? ''); return; }
     setView(result.data);
-    setDraft(result.data.settings);
-    setPackages(result.data.settings.packages.map((c) => (c / 100).toFixed(2)).join(', '));
+    setDraft(draftOf(result.data.settings));
     toast.success('Saved');
   };
-  const adjust = async (walletId: string) => {
-    const amount = window.prompt('Credit (or, with a minus sign, debit) this wallet by how many dollars?');
-    if (amount === null || !amount.trim()) return;
-    const parsed = Number(amount.trim().replace(/^\$/, ''));
-    const cents = Math.round(parsed * 100);
-    if (!Number.isFinite(parsed) || cents === 0) {
-      toast.error('Invalid amount', 'Enter a non-zero dollar amount.');
-      return;
-    }
-    const note = window.prompt('Why? The note is kept on the wallet\'s ledger.');
-    if (note === null) return;
-    const result = await api.adminAdjustAppWallet(walletId, cents, note);
+  const correct = (walletId: string, name: string) => { setAmount(''); setNote(''); setCorrecting({ walletId, name }); };
+  const amountCents = centsOf(amount);
+  const adjust = async () => {
+    if (!correcting || !amountCents) return;
+    setAdjusting(true);
+    const result = await api.adminAdjustAppWallet(correcting.walletId, amountCents, note.trim());
+    setAdjusting(false);
     if (result.error) { toast.error('Not changed', result.error); return; }
+    setCorrecting(null);
     toast.success('Done', `The balance is now ${formatCents(result.data?.balanceCents ?? 0)}.`);
     setAttempt((n) => n + 1);
   };
@@ -75,31 +100,33 @@ export function AdminAppPaymentsCard() {
       className="@container"
       title="App payments"
       icon={<Wallet className="h-4 w-4" />}
-      description="Hosted web apps can charge their visitors a few cents (a download, say) from a balance the visitors top up through this site's PayPal. The money is the site's, so only administrators' apps take payments. Payments also need the Plans switch above, and are off whenever BETA_MODE is on."
+      description="Hosted web apps can charge their visitors a few cents (a download, say) from a balance the visitors top up through this site's PayPal. The money is the site's, so only administrators' apps take payments. Payments also need plans to be on, in Plans & AI, and are off whenever BETA_MODE is on."
     >
       <div className="space-y-4" data-testid="admin-app-payments">
         <Switch label="Apps may take payments" description="Each app's owner still turns them on for their app, at prices up to what it declares." checked={draft.enabled} onChange={(on) => setDraft({ ...draft, enabled: on })} />
         <div className="grid max-w-5xl items-start gap-3 @2xl:grid-cols-3">
           <label className="block text-sm"><span className="font-medium text-gray-700 dark:text-slate-300">Top-ups offered (dollars)</span>
-            <input className={field} value={packages} onChange={(e) => setPackages(e.target.value)} placeholder="2.00, 5.00, 10.00" />
+            <input className={field} value={draft.packages} onChange={(e) => setDraft({ ...draft, packages: e.target.value })} placeholder="2.00, 5.00, 10.00" />
             <span className="mt-1 block text-xs leading-5 text-gray-500 dark:text-slate-400">At least $2: PayPal&apos;s fixed fee makes less poor value.</span>
           </label>
           <label className="block text-sm"><span className="font-medium text-gray-700 dark:text-slate-300">Most one charge may be (cents)</span>
-            <input type="number" min={1} max={500} className={field} value={draft.maxChargeCents} onChange={(e) => setDraft({ ...draft, maxChargeCents: Math.max(1, Math.floor(Number(e.target.value) || 1)) })} />
+            <input type="number" min={1} max={MOST_CHARGE} className={field} value={draft.maxCharge} onChange={(e) => setDraft({ ...draft, maxCharge: e.target.value })} />
           </label>
           <label className="block text-sm"><span className="font-medium text-gray-700 dark:text-slate-300">Most one wallet may spend a day (cents)</span>
-            <input type="number" min={1} className={field} value={draft.dailyLimitCents} onChange={(e) => setDraft({ ...draft, dailyLimitCents: Math.max(1, Math.floor(Number(e.target.value) || 1)) })} />
+            <input type="number" min={1} className={field} value={draft.daily} onChange={(e) => setDraft({ ...draft, daily: e.target.value })} />
           </label>
         </div>
+        {problem && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{problem}</p>}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Button size="sm" isLoading={saving} onClick={() => void save()}>Save</Button>
+          <Button size="sm" isLoading={saving} disabled={!dirty} onClick={() => void save()}>Save</Button>
+          {dirty && <span className="text-xs text-amber-700 dark:text-amber-300">Unsaved changes</span>}
           <p className="text-sm tabular-nums text-gray-600 dark:text-slate-300">Topped up in all: {formatCents(view.totals.topupsCents)}. Spent: {formatCents(view.totals.spentCents)}.</p>
         </div>
         {view.held.length > 0 && (
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Wallets held</h3>
             <ul className={cn('mt-2 max-w-3xl text-sm text-gray-700 dark:text-slate-300', ROW_BOX)}>
-              {view.held.map((w) => <li key={w.walletId} className="flex items-center justify-between gap-2 px-3 py-1"><span className="min-w-0 tabular-nums [overflow-wrap:anywhere]">{w.appName ?? w.appId}: {formatCents(w.balanceCents)} ({w.status})</span><Button size="sm" variant="ghost" onClick={() => void adjust(w.walletId)}>Correct</Button></li>)}
+              {view.held.map((w) => <li key={w.walletId} className="flex items-center justify-between gap-2 px-3 py-1"><span className="min-w-0 tabular-nums [overflow-wrap:anywhere]">{w.appName ?? w.appId}: {formatCents(w.balanceCents)} ({w.status})</span><Button size="sm" variant="ghost" onClick={() => correct(w.walletId, w.appName ?? w.appId)}>Correct</Button></li>)}
             </ul>
           </div>
         )}
@@ -123,7 +150,7 @@ export function AdminAppPaymentsCard() {
                     <tr key={t.id} className={cn(LIST_ROW, 'grid grid-cols-2 items-start gap-x-3 gap-y-1.5')}>
                       <td className={cn(LIST_CELL, 'tabular-nums @xl/list:py-0.5 @xl/list:pl-3')}>
                         <span className={LIST_LABEL}>When</span>
-                        <span className="block whitespace-nowrap text-gray-700 dark:text-slate-300">{t.at.slice(0, 16)}</span>
+                        <span className="block text-gray-700 dark:text-slate-300">{formatDateTimeInZone(t.at, tz)}</span>
                         <span className="block text-xs leading-4 text-gray-500 dark:text-slate-400">{t.status}</span>
                       </td>
                       {/* (first on a card: the app names the card) */}
@@ -136,7 +163,7 @@ export function AdminAppPaymentsCard() {
                         <span className="block">{formatCents(t.amountCents)}</span>
                         {t.refundedCents > 0 && <span className="block text-xs leading-4 text-gray-500 dark:text-slate-400">({formatCents(t.refundedCents)} given back)</span>}
                       </td>
-                      <td className={cn(LIST_CELL, 'col-span-2 @xl/list:py-0.5 @xl/list:pr-2 @xl/list:text-right')}><Button size="sm" variant="ghost" onClick={() => void adjust(t.walletId)}>Correct</Button></td>
+                      <td className={cn(LIST_CELL, 'col-span-2 @xl/list:py-0.5 @xl/list:pr-2 @xl/list:text-right')}><Button size="sm" variant="ghost" onClick={() => correct(t.walletId, t.appName ?? t.appId)}>Correct</Button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -145,6 +172,21 @@ export function AdminAppPaymentsCard() {
           </div>
         )}
       </div>
+      <ConfirmDialog
+        isOpen={correcting !== null}
+        onClose={() => { if (!adjusting) setCorrecting(null); }}
+        onConfirm={() => void adjust()}
+        title={`Correct a wallet with ${correcting?.name ?? 'this app'}`}
+        message="Adds to the wallet's balance, or takes from it with a minus sign. No money moves at PayPal."
+        confirmLabel={amountCents ? `${amountCents < 0 ? 'Take' : 'Add'} ${formatCents(Math.abs(amountCents))}` : 'Correct'}
+        isLoading={adjusting}
+        confirmDisabled={!amountCents || note.trim() === ''}
+      >
+        <div className="space-y-3">
+          <Input label="Dollars" inputMode="decimal" value={amount} placeholder="0.50 or -0.50" onChange={(e) => setAmount(e.target.value)} error={amount.trim() !== '' && !amountCents ? 'Enter an amount other than zero, such as 0.50 or -0.50' : undefined} />
+          <Input label="Why" hint="Kept on the wallet's ledger." value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} />
+        </div>
+      </ConfirmDialog>
     </Panel>
   );
 }

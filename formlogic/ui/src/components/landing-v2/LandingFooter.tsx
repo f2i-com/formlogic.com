@@ -9,7 +9,7 @@ const SUPPORT_EMAIL = `mailto:support@${import.meta.env.VITE_PUBLIC_DOMAIN || 'f
 export function LandingFooter() {
   return (
     <>
-      <section className="lv2-cta">
+      <section className="lv2-cta" aria-label="Get started">
         <div className="lv2-container lv2-cta__inner">
           <div className="lv2-cta__text">
             <h2>Create your FormLogic workspace</h2>

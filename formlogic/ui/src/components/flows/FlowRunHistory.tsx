@@ -353,7 +353,7 @@ function RunRow({ run, nodeLabel, expanded, onToggle }: { run: FlowRunLog; nodeL
                 )}
                 {/* The raw code and message stay available — they are what a support
                     conversation needs, and an unmapped code must never vanish. */}
-                <p className="mt-0.5 font-mono text-[11px] text-gray-500 dark:text-slate-500">
+                <p className="mt-0.5 font-mono text-[11px] text-gray-500 dark:text-slate-400">
                   {run.error.code}: {run.error.message}
                 </p>
               </div>
@@ -404,7 +404,7 @@ function ChildRuns({ runId, level }: { runId: string; level: number }) {
   return (
     <div className={level === 0 ? 'mt-2 border-t border-gray-200/70 pt-2 dark:border-slate-700/50' : 'mt-1'}>
       {level === 0 && (
-        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
           Child runs ({total})
         </p>
       )}
@@ -419,8 +419,8 @@ function ChildRuns({ runId, level }: { runId: string; level: number }) {
             >
               {statusChip(child)}
               <span className="font-mono text-gray-600 dark:text-slate-300">{child.flow ?? child.flowDefinitionId}</span>
-              {child.callNodeId && <span className="text-gray-400 dark:text-slate-500">via {child.callNodeId}</span>}
-              <span className="ml-auto text-gray-400 dark:text-slate-500" title={formatAbsoluteTimeTitle(child.startedAt ?? child.createdAt)}>
+              {child.callNodeId && <span className="text-gray-500 dark:text-slate-400">via {child.callNodeId}</span>}
+              <span className="ml-auto text-gray-500 dark:text-slate-400" title={formatAbsoluteTimeTitle(child.startedAt ?? child.createdAt)}>
                 {formatRelativeTime(child.startedAt ?? child.createdAt)}{runDuration(child) !== '' && ` · ${runDuration(child)}`}
               </span>
             </button>
@@ -438,7 +438,7 @@ function ChildRuns({ runId, level }: { runId: string; level: number }) {
         ))}
       </ul>
       {total > children.length && (
-        <p className="mt-1 pl-2.5 text-[11px] text-gray-400 dark:text-slate-500">
+        <p className="mt-1 pl-2.5 text-[11px] text-gray-500 dark:text-slate-400">
           Showing {children.length} of {total} children
         </p>
       )}

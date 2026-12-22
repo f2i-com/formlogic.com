@@ -54,6 +54,19 @@ export function AdminUpgrade() {
   }, [syncExtensionsTouched]);
   useEffect(() => { load(); }, [load]);
 
+  // What was last done to the installation: these take a while and matter afterwards, and a toast
+  // is gone in seconds. One runs at a time.
+  const [operation, setOperation] = useState<{ name: string; state: 'running' | 'done' | 'failed'; text: string; at: string; reload?: boolean } | null>(null);
+  const running = operation?.state === 'running';
+  const operate = async (name: string, work: () => Promise<{ error?: string; text?: string; reload?: boolean }>) => {
+    if (running) return;
+    setOperation({ name, state: 'running', text: 'Keep this page open until it finishes.', at: new Date().toISOString() });
+    let result: { error?: string; text?: string; reload?: boolean };
+    try { result = await work(); } catch { result = { error: 'The connection was lost. Reload this page to see whether it finished.' }; }
+    setOperation({ name, state: result.error ? 'failed' : 'done', text: result.error ?? result.text ?? '', at: new Date().toISOString(), reload: result.reload });
+    load();
+  };
+
   const upload = async (file: File) => {
     setUploading(true);
     setJournal(null);
@@ -123,25 +136,32 @@ export function AdminUpgrade() {
     if (!rollbackId) return;
     const id = rollbackId;
     setRollbackId(null);
-    // Confirmed only when the dialog said what it would break.
-    const r = await api.adminUpgradeRollback(id, !!status?.backups.find((b) => b.id === id)?.rollbackWarning);
-    if (r.error || !r.data) toast.error('Rollback failed', r.error || 'Unexpected empty server response.');
-    else {
+    setJournal(null);
+    await operate('Code rollback', async () => {
+      // Confirmed only when the dialog said what it would break.
+      const r = await api.adminUpgradeRollback(id, !!status?.backups.find((b) => b.id === id)?.rollbackWarning);
+      if (r.error || !r.data) return { error: r.error || 'Unexpected empty server response.' };
       setJournal(r.data.journal);
-      toast.success(`Rolled back to v${r.data.restoredVersion}`);
-    }
-    load();
+      setUpgradedTo(null);
+      return { text: `The code is back at v${r.data.restoredVersion}. Reload this page to use its interface.`, reload: true };
+    });
   };
 
   const restoreDb = async () => {
     if (!restoreDbId) return;
     const id = restoreDbId;
     setRestoreDbId(null);
-    const r = await api.adminUpgradeRestoreDb(id);
-    if (r.error || !r.data) toast.error('Database restore failed', r.error || 'Unexpected empty server response.');
-    else toast.success('Database restored', `${r.data.statements.toLocaleString()} statements executed.`);
-    load();
+    await operate('Database restore', async () => {
+      const r = await api.adminUpgradeRestoreDb(id);
+      if (r.error || !r.data) return { error: r.error || 'Unexpected empty server response.' };
+      return { text: `Restored from ${id}: ${r.data.statements.toLocaleString()} statements ran.` };
+    });
   };
+  const exportDb = () => operate('Database export', async () => {
+    const r = await api.adminUpgradeExportDb();
+    if (r.error || !r.data) return { error: r.error || 'Unexpected empty server response.' };
+    return { text: `Backup ${r.data.backupId} created.` };
+  });
 
   if (!status) {
     return loadError
@@ -328,13 +348,14 @@ export function AdminUpgrade() {
                     !layout.supported ||
                     uploading ||
                     checking ||
+                    running ||
                     Boolean(status.extensions?.supported && syncExtensions && !status.extensions.licenseAccepted && !acceptExtensionLicense)
                   }
                   leftIcon={<Package className="h-4 w-4" />}
                 >
                   {applying ? 'Applying…' : `Install v${status.staged.version}`}
                 </Button>
-                <Button size="sm" variant="outline" disabled={uploading || applying} onClick={async () => { const result = await api.adminUpgradeDiscard(); if (result.error) toast.error('Could not discard package', result.error); load(); }}>Discard</Button>
+                <Button size="sm" variant="outline" disabled={uploading || applying || running} onClick={async () => { const result = await api.adminUpgradeDiscard(); if (result.error) toast.error('Could not discard package', result.error); load(); }}>Discard</Button>
               </div>
             </div>
           )}
@@ -363,17 +384,24 @@ export function AdminUpgrade() {
         icon={<Database className="h-4 w-4" />}
         actions={
           <Button size="sm" variant="outline" leftIcon={<DownloadCloud className="h-4 w-4" />}
-            onClick={async () => {
-              const r = await api.adminUpgradeExportDb();
-              if (r.error || !r.data) toast.error('Export failed', r.error || 'Unexpected empty server response.');
-              else toast.success('Database exported', `Backup ${r.data.backupId} created.`);
-              load();
-            }}>
+            isLoading={running && operation?.name === 'Database export'} disabled={running || applying} onClick={() => void exportDb()}>
             Export database now
           </Button>
         }
       >
         <div className="space-y-3">
+          {operation && (
+            <div role={operation.state === 'failed' ? 'alert' : 'status'} className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border px-3 py-2.5 text-sm ${operation.state === 'failed'
+              ? 'border-red-200 bg-red-50/60 text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200'
+              : operation.state === 'done' ? 'border-emerald-200 bg-emerald-50/80 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
+                : 'border-primary-200 bg-primary-50/50 text-gray-900 dark:border-primary-500/30 dark:bg-primary-500/10 dark:text-white'}`}>
+              <div className="min-w-0 flex-1 basis-56 [overflow-wrap:anywhere]">
+                <p className="font-medium">{operation.name} {operation.state === 'running' ? 'is running…' : operation.state === 'done' ? 'finished' : 'failed'} <span className="text-xs font-normal opacity-80">{operation.state === 'running' ? 'since ' : ''}{formatDateTimeInZone(operation.at, tz)}</span></p>
+                {operation.text && <p className="text-xs leading-5">{operation.text}</p>}
+              </div>
+              {operation.reload && <Button size="sm" onClick={() => void reloadOntoNewRelease()}>Reload now</Button>}
+            </div>
+          )}
           {status.backups.length === 0 ? (
             <p className={HELP}>No backups yet — one is created automatically before every upgrade.</p>
           ) : (
@@ -389,12 +417,12 @@ export function AdminUpgrade() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {b.hasCode && (
-                      <Button size="sm" variant="outline" disabled={!layout.supported} onClick={() => setRollbackId(b.id)} leftIcon={<History className="h-3.5 w-3.5" />}>
+                      <Button size="sm" variant="outline" disabled={!layout.supported || running || applying} onClick={() => setRollbackId(b.id)} leftIcon={<History className="h-3.5 w-3.5" />}>
                         Roll back code
                       </Button>
                     )}
                     {b.hasDatabase && (
-                      <Button size="sm" variant="outline" onClick={() => setRestoreDbId(b.id)}>Restore DB…</Button>
+                      <Button size="sm" variant="outline" disabled={running || applying} onClick={() => setRestoreDbId(b.id)}>Restore DB…</Button>
                     )}
                   </div>
                 </div>

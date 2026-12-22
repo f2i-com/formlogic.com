@@ -18,6 +18,12 @@ class PackCatalogService
     public const SOURCE_VISIBILITIES = ['open', 'private'];
     public const BILLING_MODELS = ['free', 'one_time', 'subscription'];
 
+    /** The most characters each text field of a listing holds. */
+    private const TEXT_LIMITS = ['name' => 255, 'description' => 5000, 'icon' => 50, 'category' => 100];
+    private const MAX_TAGS = 20;
+    /** Slugs that are pages of the catalogue's own address, or a demo that ships with the site. */
+    private const RESERVED_SLUGS = ['mine', 'facets', 'upload', 'publish-softn', 'seed', 'landing-pottery-studio'];
+
     private PDO $mysql;
 
     public function __construct(MySQLConnection $mysql)
@@ -68,7 +74,7 @@ class PackCatalogService
             WHERE $where");
         while (($row = $stmt->fetch(PDO::FETCH_ASSOC)) !== false) {
             if (isset($reserved[strtolower($row['slug'])])) continue;
-            $row['tags'] = json_decode($row['tags'] ?? '[]', true) ?: [];
+            $row['tags'] = self::storedTags($row['tags']);
             $collect($row, 'database');
         }
 
@@ -145,7 +151,7 @@ class PackCatalogService
         $visible = [];
         foreach ($rows as $row) {
             if ($itemType !== null && $itemType !== $row['itemType']) continue;
-            if (!isset($reservedSlugs[strtolower($row['slug'])])) $visible[] = ['category' => $row['category'], 'tags' => json_decode($row['tags'] ?? '[]', true) ?: []];
+            if (!isset($reservedSlugs[strtolower($row['slug'])])) $visible[] = ['category' => $row['category'], 'tags' => self::storedTags($row['tags'])];
         }
         if (!$softnOnly && ($itemType === null || $itemType === 'application_package')) {
             foreach ($folders['entries'] as $entry) $visible[] = $entry;
@@ -322,25 +328,21 @@ class PackCatalogService
         $catalogId = $this->generateUuid();
         $versionId = $this->generateUuid();
 
-        $slug = $metadata['slug'] ?? $this->generateSlug($metadata['name'] ?? 'pack');
-        $slug = $this->ensureUniqueSlug($slug);
-        $version = $metadata['version'] ?? '1.0.0';
+        $text = self::listingText(['name' => $metadata['name'] ?? 'Untitled Pack'] + $metadata);
+        $tags = self::listingTags($metadata['tags'] ?? null);
+        $version = self::listingVersion($metadata['version'] ?? '1.0.0');
+        $changelog = self::listingChangelog($metadata['changelog'] ?? 'Initial release');
         $packJson = $this->encodePackDataWithCap($packData);
 
         // item_type: validated against the fixed enum; anything unknown falls back to the default.
         $itemType = (isset($metadata['itemType']) && in_array($metadata['itemType'], self::ITEM_TYPES, true))
             ? $metadata['itemType'] : 'application_package';
-        $visibility = $metadata['visibility'] ?? 'public';
+        $visibility = self::listingVisibility($metadata['visibility'] ?? 'public');
         $sourceVisibility = (isset($metadata['sourceVisibility']) && in_array($metadata['sourceVisibility'], self::SOURCE_VISIBILITIES, true))
             ? $metadata['sourceVisibility'] : 'open';
         $billingModel = (isset($metadata['billingModel']) && in_array($metadata['billingModel'], self::BILLING_MODELS, true))
             ? $metadata['billingModel'] : 'free';
-        $priceCents = max(0, min(10_000_000, (int) ($metadata['priceCents'] ?? 0)));
-        if ($billingModel === 'free') {
-            $priceCents = 0;
-        } elseif ($priceCents === 0) {
-            $billingModel = 'free';
-        }
+        [$billingModel, $priceCents] = self::pricing($billingModel, $metadata['priceCents'] ?? 0);
         $currency = strtoupper(trim((string) ($metadata['currency'] ?? 'USD')));
         if (strlen($currency) !== 3 || !ctype_alpha($currency)) {
             $currency = 'USD';
@@ -357,6 +359,11 @@ class PackCatalogService
         // submit a package signature; when it does, SigningService::verify() will upgrade this to
         // 'verified'/'official' (spec §30.1).
         $trustLevel = $this->deriveTrustLevel($userId, $visibility);
+        // The site's own packs are listed under the same slugs as the bundled ones they mirror.
+        $slug = $this->ensureUniqueSlug(
+            $this->generateSlug($metadata['slug'] ?? '') ?: $this->generateSlug($text['name']) ?: 'pack',
+            $trustLevel === 'official' || ($metadata['bundled'] ?? false) === true
+        );
 
         $this->mysql->beginTransaction();
         try {
@@ -373,11 +380,11 @@ class PackCatalogService
                 'id' => $catalogId,
                 'slug' => $slug,
                 'publisher_id' => $userId,
-                'name' => $metadata['name'] ?? 'Untitled Pack',
-                'description' => $metadata['description'] ?? null,
-                'icon' => $metadata['icon'] ?? null,
-                'tags' => json_encode($metadata['tags'] ?? []),
-                'category' => $metadata['category'] ?? null,
+                'name' => $text['name'],
+                'description' => $text['description'] ?? null,
+                'icon' => $text['icon'] ?? null,
+                'tags' => json_encode($tags),
+                'category' => $text['category'] ?? null,
                 'item_type' => $itemType,
                 'trust_level' => $trustLevel,
                 'visibility' => $visibility,
@@ -404,7 +411,7 @@ class PackCatalogService
                 'id' => $versionId,
                 'catalog_id' => $catalogId,
                 'version' => $version,
-                'changelog' => $metadata['changelog'] ?? 'Initial release',
+                'changelog' => $changelog,
                 'pack_data' => $packJson,
                 'format_version' => $counts['formats'],
                 'form_count' => $formCount,
@@ -433,10 +440,8 @@ class PackCatalogService
         // Verify ownership
         $this->verifyOwnership($catalogId, $userId);
 
-        $version = trim($version);
-        if ($version === '') {
-            throw new \RuntimeException('Version is required');
-        }
+        $version = self::listingVersion($version);
+        $changelog = self::listingChangelog($changelog);
 
         // Pre-check uniqueness so a duplicate version (the publish dialog
         // pre-fills the pack's existing version, so this is likely) surfaces as a
@@ -579,50 +584,37 @@ class PackCatalogService
         $fields = [];
         $params = ['id' => $catalogId];
 
-        $fieldLimits = [
-            'name' => 255,
-            'description' => 2000,
-            'icon' => 64,
-            'category' => 100,
-        ];
-        foreach ($fieldLimits as $field => $maxLen) {
-            if (array_key_exists($field, $metadata)) {
-                $val = $metadata[$field];
-                if ($val !== null && !is_string($val)) {
-                    throw new \RuntimeException("Invalid {$field} value");
-                }
-                if (is_string($val)) {
-                    $val = trim($val);
-                    if ($field === 'name' && $val === '') {
-                        throw new \RuntimeException('Pack name cannot be empty');
-                    }
-                    if (mb_strlen($val) > $maxLen) {
-                        throw new \RuntimeException("Field '{$field}' exceeds maximum length of {$maxLen} characters");
-                    }
-                }
-                $fields[] = "{$field} = :{$field}";
-                $params[$field] = $val;
-            }
+        foreach (self::listingText($metadata) as $field => $val) {
+            $fields[] = "{$field} = :{$field}";
+            $params[$field] = $val;
         }
+        $stored = $this->mysql->prepare('SELECT trust_level, billing_model, price_cents FROM pack_catalog WHERE id = ?');
+        $stored->execute([$catalogId]);
+        $current = $stored->fetch(PDO::FETCH_ASSOC);
         if (array_key_exists('visibility', $metadata)) {
-            if (!is_string($metadata['visibility']) || !in_array($metadata['visibility'], ['public', 'private', 'unlisted'], true)) {
-                throw new \RuntimeException('Invalid visibility value');
-            }
+            $visibility = self::listingVisibility($metadata['visibility']);
             $fields[] = 'visibility = :visibility';
-            $params['visibility'] = $metadata['visibility'];
+            $params['visibility'] = $visibility;
+            // A private listing's trust level is 'private', and one no longer private has its publisher's
+            // again. Any other level stays: a 'verified' one was not derived here.
+            if ($visibility === 'private' || $current['trust_level'] === 'private') {
+                $fields[] = 'trust_level = :trust_level';
+                $params['trust_level'] = $this->deriveTrustLevel($userId, $visibility);
+            }
         }
 
         if (array_key_exists('sourceVisibility', $metadata) && in_array($metadata['sourceVisibility'], self::SOURCE_VISIBILITIES, true)) {
             $fields[] = 'source_visibility = :source_visibility';
             $params['source_visibility'] = $metadata['sourceVisibility'];
         }
-        if (array_key_exists('billingModel', $metadata) && in_array($metadata['billingModel'], self::BILLING_MODELS, true)) {
+        $billing = in_array($metadata['billingModel'] ?? null, self::BILLING_MODELS, true) ? $metadata['billingModel'] : null;
+        if ($billing !== null || array_key_exists('priceCents', $metadata)) {
+            $price = $metadata['priceCents'] ?? (int) $current['price_cents'];
+            // A price alone, on a listing that was free, is a listing now sold for it.
+            $billing ??= $current['billing_model'] === 'free' ? 'one_time' : $current['billing_model'];
             $fields[] = 'billing_model = :billing_model';
-            $params['billing_model'] = $metadata['billingModel'];
-        }
-        if (array_key_exists('priceCents', $metadata)) {
             $fields[] = 'price_cents = :price_cents';
-            $params['price_cents'] = max(0, min(10_000_000, (int) $metadata['priceCents']));
+            [$params['billing_model'], $params['price_cents']] = self::pricing($billing, $price);
         }
         if (array_key_exists('demoEnabled', $metadata)) {
             $fields[] = 'demo_enabled = :demo_enabled';
@@ -636,7 +628,7 @@ class PackCatalogService
 
         if (array_key_exists('tags', $metadata)) {
             $fields[] = "tags = :tags";
-            $params['tags'] = json_encode($metadata['tags']);
+            $params['tags'] = json_encode(self::listingTags($metadata['tags']));
         }
 
         if (empty($fields)) {
@@ -689,12 +681,18 @@ class PackCatalogService
     }
 
     /**
-     * Atomically increment download counter.
+     * Count a download or an install: once a day for each member, or each address when nobody is
+     * signed in, and never the publisher's own. The catalogue is ranked by this number, and
+     * downloading one pack over and over put it at the top.
      */
-    public function incrementDownloadCount(string $catalogId): void
+    public function countDownload(string $catalogId, ?string $viewerId, ?string $ip = null): void
     {
-        $stmt = $this->mysql->prepare("UPDATE pack_catalog SET download_count = download_count + 1 WHERE id = :id");
-        $stmt->execute(['id' => $catalogId]);
+        $who = $viewerId !== null && $viewerId !== '' ? "user:{$viewerId}" : 'ip:' . ($ip ?? '');
+        if ((new RateLimiter($this->mysql))->hit("pack_download:{$catalogId}:{$who}", 86400) !== 1) {
+            return;
+        }
+        $stmt = $this->mysql->prepare("UPDATE pack_catalog SET download_count = download_count + 1 WHERE id = :id AND publisher_id <> :viewer");
+        $stmt->execute(['id' => $catalogId, 'viewer' => $viewerId ?? '']);
     }
 
     /**
@@ -733,6 +731,21 @@ class PackCatalogService
     {
         $stmt = $this->mysql->prepare("SELECT * FROM pack_catalog WHERE slug = :slug AND status != 'archived'");
         $stmt->execute(['slug' => $slug]);
+        return $stmt->fetch() ?: null;
+    }
+
+    /**
+     * A listing no longer offered (archived, or made private) that this member holds an active
+     * licence for: theirs to install all the same.
+     */
+    public function getLicensedCatalog(string $slug, string $userId): ?array
+    {
+        $stmt = $this->mysql->prepare("
+            SELECT pc.* FROM pack_catalog pc
+            JOIN marketplace_licenses ml ON ml.catalog_id = pc.id
+            WHERE pc.slug = :slug AND ml.buyer_user_id = :user_id AND ml.status = 'active'
+        ");
+        $stmt->execute(['slug' => $slug, 'user_id' => $userId]);
         return $stmt->fetch() ?: null;
     }
 
@@ -789,6 +802,7 @@ class PackCatalogService
                 'category' => $entry['category'] ?? null,
                 'itemType' => $entry['itemType'] ?? null,
                 'visibility' => 'public',
+                'bundled' => true,
                 // A v2 aggregate carries its version in package.version, a v1 pack in packMeta;
                 // an explicit entry version wins over both so the loader can normalise.
                 'version' => $entry['version'] ?? ($entry['pack']['packMeta']['version'] ?? '1.0.0'),
@@ -829,6 +843,82 @@ class PackCatalogService
     }
 
     // --- Private helpers ---
+
+    /** The text fields a listing was given, trimmed, each within what it holds. */
+    private static function listingText(array $metadata): array
+    {
+        $clean = [];
+        foreach (self::TEXT_LIMITS as $field => $max) {
+            if (!array_key_exists($field, $metadata)) continue;
+            $value = $metadata[$field];
+            if ($value !== null && !is_string($value)) throw new \RuntimeException("Pack {$field} must be text");
+            if ($value !== null) $value = trim($value);
+            if ($field === 'name' && ($value ?? '') === '') throw new \RuntimeException('Pack name cannot be empty');
+            if (mb_strlen($value ?? '') > $max) throw new \RuntimeException("Pack {$field} must be {$max} characters or fewer");
+            $clean[$field] = $value;
+        }
+        return $clean;
+    }
+
+    /** @return list<string> */
+    private static function listingTags(mixed $tags): array
+    {
+        if (!is_array($tags ?? [])) throw new \RuntimeException('Tags must be a list');
+        $clean = [];
+        foreach ($tags ?? [] as $tag) {
+            if (!is_string($tag) || mb_strlen($tag = trim($tag)) > 100) throw new \RuntimeException('Each tag must be text of 100 characters or fewer');
+            if ($tag !== '') $clean[] = $tag;
+        }
+        $clean = array_values(array_unique($clean));
+        if (count($clean) > self::MAX_TAGS) throw new \RuntimeException('A pack can have at most ' . self::MAX_TAGS . ' tags');
+        return $clean;
+    }
+
+    /**
+     * Tags as they were stored. One listing whose tags were not a list stopped the whole catalogue's
+     * filters, so anything else here reads as no tags.
+     *
+     * @return list<string>
+     */
+    private static function storedTags(?string $json): array
+    {
+        $tags = json_decode($json ?? '[]', true);
+        return is_array($tags) ? array_values(array_filter($tags, 'is_string')) : [];
+    }
+
+    private static function listingVersion(mixed $version): string
+    {
+        if (!is_string($version)) throw new \RuntimeException('Version must be text');
+        $version = trim($version);
+        if ($version === '') throw new \RuntimeException('Version is required');
+        if (mb_strlen($version) > 50) throw new \RuntimeException('Version must be 50 characters or fewer');
+        return $version;
+    }
+
+    private static function listingChangelog(mixed $changelog): ?string
+    {
+        if ($changelog !== null && !is_string($changelog)) throw new \RuntimeException('Changelog must be text');
+        if (mb_strlen($changelog ?? '') > 10000) throw new \RuntimeException('Changelog must be 10000 characters or fewer');
+        return $changelog;
+    }
+
+    private static function listingVisibility(mixed $visibility): string
+    {
+        if (!in_array($visibility, ['public', 'private', 'unlisted'], true)) throw new \RuntimeException('Invalid visibility value');
+        return $visibility;
+    }
+
+    /**
+     * A free listing has no price, and one with no price is free: the two are stored as one.
+     *
+     * @return array{0: string, 1: int}
+     */
+    private static function pricing(string $billingModel, mixed $priceCents): array
+    {
+        if ($priceCents !== null && !is_numeric($priceCents)) throw new \RuntimeException('priceCents must be a number');
+        $priceCents = (int) max(0, min(10_000_000, $priceCents ?? 0));
+        return $billingModel === 'free' || $priceCents === 0 ? ['free', 0] : [$billingModel, $priceCents];
+    }
 
     /**
      * Server-derived trust level at publish time — NEVER from client input. A private listing is 'private';
@@ -933,7 +1023,7 @@ class PackCatalogService
             'icon' => $row['icon'],
             'screenshot' => $row['screenshot'] ?? null,
             'screenshots' => json_decode($row['screenshots'] ?? '[]', true) ?: [],
-            'tags' => json_decode($row['tags'] ?? '[]', true),
+            'tags' => self::storedTags($row['tags'] ?? null),
             'category' => $row['category'],
             // Marketplace artifact type + server-derived trust level (spec §30). Older rows created before
             // the columns existed decode to the enum defaults.
@@ -974,18 +1064,28 @@ class PackCatalogService
         $slug = strtolower(trim($name));
         $slug = preg_replace('/[^a-z0-9\s-]/', '', $slug);
         $slug = preg_replace('/[\s-]+/', '-', $slug);
-        return trim($slug, '-');
+        // Leaves room in the column for the number that tells two alike apart.
+        return trim(substr($slug, 0, 90), '-');
     }
 
-    private function ensureUniqueSlug(string $slug): string
+    /**
+     * A slug a bundled pack answers to is taken: that pack is what its address opens, so a member's
+     * listing there could not be seen, opened or changed.
+     */
+    private function ensureUniqueSlug(string $slug, bool $bundled = false): string
     {
+        $taken = array_fill_keys(self::RESERVED_SLUGS, true);
+        if (!$bundled) {
+            $folders = (new FolderPackCatalog())->load()['reserved'];
+            $taken += array_fill_keys($folders, true) + (new SoftnPackCatalog())->loadMeta($folders);
+        }
         $original = $slug;
         $counter = 1;
 
         while (true) {
             $stmt = $this->mysql->prepare("SELECT COUNT(*) FROM pack_catalog WHERE slug = :slug");
             $stmt->execute(['slug' => $slug]);
-            if ((int)$stmt->fetchColumn() === 0) {
+            if ((int)$stmt->fetchColumn() === 0 && !isset($taken[$slug])) {
                 return $slug;
             }
             $slug = $original . '-' . (++$counter);

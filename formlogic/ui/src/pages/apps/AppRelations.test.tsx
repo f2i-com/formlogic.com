@@ -231,3 +231,18 @@ it('checks ids with the pattern FormService uses', () => {
   const php = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../../../backend/src/Services/FormService.php'), 'utf8');
   expect(php).toContain("preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $id)");
 });
+
+describe('an app whose forms could not be read', () => {
+  it('offers another try, not the advice to add forms', async () => {
+    const forms = [{ formId: 'orders', displayName: 'Orders' }, { formId: 'customers', displayName: 'Customers' }];
+    server.forms.orders.fields = [link('customer')];
+    useAppStore.setState({ fetchAppForms: vi.fn().mockResolvedValueOnce(null).mockResolvedValue(forms) as never });
+    await mount(<MemoryRouter initialEntries={['/apps/a1/relations']}><Routes><Route path="/apps/:appId/relations" element={<AppRelationsManager />} /></Routes></MemoryRouter>);
+    expect(host!.textContent).toContain("We couldn't load this app's forms and relations");
+    expect(host!.textContent).not.toContain('No relations yet');
+    await act(async () => Array.from(host!.querySelectorAll('button')).find((b) => b.textContent === 'Try again')!.click());
+    await act(async () => { await new Promise((done) => setTimeout(done, 0)); });
+    expect(host!.textContent).not.toContain("We couldn't load");
+    expect(host!.textContent).toContain('1 relation across 2 forms');
+  });
+});

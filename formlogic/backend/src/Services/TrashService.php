@@ -104,6 +104,7 @@ final class TrashService
             throw $this->copyRefused('Nothing was deleted', $this->formTitle($formId), $e);
         }
         if ($pending === null) {
+            $table = $this->backup->tableRecords()->tableOf($formId);
             try {
                 $deleted = $this->formService->deleteForm($formId);
             } catch (FormDeletionIncompleteException $e) {
@@ -115,6 +116,11 @@ final class TrashService
                 // Hard delete with NO bin entry (empty draft): a private form's
                 // encryption rows have nothing to be restored for — purge them.
                 $this->formEncryptionLifecycle('purge', $formId);
+                try {
+                    $this->purgeTable($formId, $userId, $table);
+                } catch (\Throwable $e) {
+                    $this->logger->error('Trash: the table of a deleted form was not removed', ['formId' => $formId, 'error' => $e->getMessage()]);
+                }
             }
             return ['deleted' => $deleted, 'trashed' => false];
         }
@@ -146,6 +152,8 @@ final class TrashService
         if (!$app) {
             return false;
         }
+        // Before the copy is made, which can take a while, for a delete that is refused anyway.
+        $this->appService->assertDatabaseNotShared($appId);
         $pending = $this->capture('app', $appId, $userId, (string) ($app['name'] ?? 'App'), [
             'slug' => $app['slug'] ?? null,
         ]);
@@ -475,10 +483,14 @@ final class TrashService
         return ['item' => $this->formatItem($item), 'restored' => $summary];
     }
 
-    /** "Delete forever". False when the item doesn't exist or is mid-restore. */
-    public function purgeItem(string $trashId, string $userId): bool
+    /**
+     * "Delete forever". False when the item doesn't exist or is mid-restore.
+     *
+     * @param string|null $stays what is not deleted with it and why, for the person who asked
+     */
+    public function purgeItem(string $trashId, string $userId, ?string &$stays = null): bool
     {
-        $stmt = $this->pdo->prepare('SELECT zip_path, kind, original_id FROM trash_items WHERE id = :id AND user_id = :u AND ' . self::USABLE);
+        $stmt = $this->pdo->prepare('SELECT user_id, zip_path, kind, original_id, meta FROM trash_items WHERE id = :id AND user_id = :u AND ' . self::USABLE);
         $stmt->execute(['id' => $trashId, 'u' => $userId]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!is_array($row) || !is_string($row['zip_path'])) {
@@ -497,6 +509,7 @@ final class TrashService
         // both back (row + zip intact) instead of consuming the snapshot first.
         try {
             $this->eraseAppStorage($row);
+            $stays = $this->purgeFormTable($row);
             $this->pdo->beginTransaction();
             $this->purgeFormKeys($row);
             $this->pdo->prepare('DELETE FROM trash_items WHERE id = :id')->execute(['id' => $trashId]);
@@ -536,7 +549,7 @@ final class TrashService
     {
         $items = 0;
         // Not an item a restore has, unless the worker holding that claim died.
-        $stmt = $this->pdo->query('SELECT id, zip_path, kind, original_id FROM trash_items WHERE expires_at < NOW() AND ' . self::USABLE);
+        $stmt = $this->pdo->query('SELECT id, user_id, zip_path, kind, original_id, meta FROM trash_items WHERE expires_at < NOW() AND ' . self::USABLE);
         $claim = $this->pdo->prepare("UPDATE trash_items SET status = 'restoring', claimed_at = NOW() WHERE id = :id AND " . self::USABLE);
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
             // Claimed as purgeItem claims it: a restore may have taken the item since the SELECT.
@@ -549,6 +562,7 @@ final class TrashService
             // so the next cron run retries instead of losing the recovery data.
             try {
                 $this->eraseAppStorage($row);
+                $this->purgeFormTable($row);
                 $this->pdo->beginTransaction();
                 $this->purgeFormKeys($row);
                 $this->pdo->prepare('DELETE FROM trash_items WHERE id = :id')->execute(['id' => $row['id']]);
@@ -646,6 +660,34 @@ final class TrashService
     }
 
     /**
+     * A form is leaving the bin for good, and so do its records where an app's database kept
+     * them. Never for an id with a live form, whose records those are.
+     *
+     * @param array{kind?:string, original_id?:string, user_id?:string, meta?:string|null} $row
+     * @return string|null what stays, and why
+     */
+    private function purgeFormTable(array $row): ?string
+    {
+        if (($row['kind'] ?? '') !== 'form') {
+            return null;
+        }
+        $formId = (string) ($row['original_id'] ?? '');
+        $live = $this->pdo->prepare('SELECT 1 FROM forms WHERE id = :id');
+        $live->execute(['id' => $formId]);
+        if ($live->fetchColumn() !== false) {
+            return null;
+        }
+        $meta = json_decode((string) ($row['meta'] ?? ''), true);
+        return $this->purgeTable($formId, (string) ($row['user_id'] ?? ''), is_array($meta) && is_array($meta['table'] ?? null) ? $meta['table'] : null);
+    }
+
+    /** @param array<string, mixed>|null $table NativeTableRecords::tableOf() of the form while it was there */
+    private function purgeTable(string $formId, string $userId, ?array $table): ?string
+    {
+        return $table === null ? null : $this->backup->tableRecords()->dropTable($formId, $userId, $table);
+    }
+
+    /**
      * A bin item's form keys, as it goes. A worker that dies during an uninstall leaves an item for
      * a form that was never deleted: its keys are that live form's, and without them its records
      * can never be read again.
@@ -685,7 +727,8 @@ final class TrashService
         if (empty($form['fields']) && !$this->formHasResponses($formId)) {
             return null; // empty draft — hard-delete without a bin entry
         }
-        return $this->capture('form', $formId, $userId, (string) ($form['title'] ?? 'Form'), []);
+        $table = $this->backup->tableRecords()->tableOf($formId);
+        return $this->capture('form', $formId, $userId, (string) ($form['title'] ?? 'Form'), $table === null ? [] : ['table' => $table]);
     }
 
     /** @return array{zipTmp:string, row:array} */
@@ -834,6 +877,10 @@ final class TrashService
 
     private function formHasResponses(string $formId): bool
     {
+        $inTable = $this->backup->tableRecords()->count($formId);
+        if ($inTable !== false) {
+            return $inTable !== 0; // null is a table that could not be read: snapshot, as below
+        }
         if (!$this->sqlite->formDatabaseExists($formId)) {
             return false;
         }

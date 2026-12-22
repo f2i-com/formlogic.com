@@ -393,6 +393,8 @@ export interface FlowExecutorDeps {
     path: string;
     query?: Record<string, unknown>;
     body?: unknown;
+    /** The run making the call: runs its writes start descend from it (see submitResponse). */
+    flowRunId?: string;
   }): Promise<{ status: number; ok: boolean; body: unknown }>;
   /**
    * Read or write a record in a hosted app's SQLite database owned by the same account
@@ -407,6 +409,8 @@ export interface FlowExecutorDeps {
     q?: string;
     filter?: unknown;
     limit?: number;
+    /** The run writing the record: runs the write starts descend from it (see submitResponse). */
+    flowRunId?: string;
   }): Promise<unknown>;
   /**
    * Before a node calls a URL its flow names on the viewer's computer: throws unless the
@@ -1975,6 +1979,7 @@ export async function executeNode(ctx: FlowNodeContext): Promise<unknown> {
         path: path.startsWith('/') ? path : `/${path}`,
         query,
         body,
+        ...(ctx.runId ? { flowRunId: ctx.runId } : {}),
       });
     }
 
@@ -2035,6 +2040,7 @@ export async function executeNode(ctx: FlowNodeContext): Promise<unknown> {
         q,
         filter,
         limit,
+        ...(ctx.runId ? { flowRunId: ctx.runId } : {}),
       });
     }
 

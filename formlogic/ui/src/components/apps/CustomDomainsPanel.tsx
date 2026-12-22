@@ -29,9 +29,9 @@ function RoutingRecords({ domain }: { domain: AppDomain }) {
       <p className="font-medium mb-2 text-gray-700 dark:text-slate-300">Point the domain at this server:</p>
       {cname || a ? (
         <>
-          <div className="grid grid-cols-[auto,auto,1fr] gap-x-4 gap-y-1 font-mono whitespace-nowrap">
-            {cname && <><span className="text-gray-400">CNAME</span><span>{domain.domain}</span><span>{cname}</span></>}
-            {a && <><span className="text-gray-400">A</span><span>{domain.domain}</span><span>{a}</span></>}
+          <div className="grid grid-cols-[auto_auto_1fr] gap-x-4 gap-y-1 font-mono whitespace-nowrap">
+            {cname && <><span className="text-gray-500 dark:text-slate-400">CNAME</span><span>{domain.domain}</span><span>{cname}</span></>}
+            {a && <><span className="text-gray-500 dark:text-slate-400">A</span><span>{domain.domain}</span><span>{a}</span></>}
           </div>
           {cname && a && <p className="mt-2">Use one of these. A root domain can&rsquo;t have a CNAME, so it takes the A record.</p>}
         </>
@@ -618,10 +618,10 @@ export function CustomDomainsPanel({ appId, published = true, softn = false }: {
               {(d.status === 'pending' || d.status === 'failed') && (
                 <div className="mt-3 bg-gray-50 dark:bg-slate-800 rounded-lg p-3 text-xs text-gray-600 dark:text-slate-400 overflow-x-auto">
                   <p className="font-medium mb-2 text-gray-700 dark:text-slate-300">Add this DNS record, then click Verify:</p>
-                  <div className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1 font-mono whitespace-nowrap">
-                    <span className="text-gray-400">Type</span><span>{d.dns.type}</span>
-                    <span className="text-gray-400">Name</span><span>{d.dns.name}</span>
-                    <span className="text-gray-400">Value</span>
+                  <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-mono whitespace-nowrap">
+                    <span className="text-gray-500 dark:text-slate-400">Type</span><span>{d.dns.type}</span>
+                    <span className="text-gray-500 dark:text-slate-400">Name</span><span>{d.dns.name}</span>
+                    <span className="text-gray-500 dark:text-slate-400">Value</span>
                     <span className="flex items-center gap-2">
                       <span className="truncate">{d.dns.value}</span>
                       <button type="button" onClick={() => copyDns(d)} className="shrink-0 text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1">

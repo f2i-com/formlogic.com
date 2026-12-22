@@ -31,6 +31,9 @@ class AppService
      */
     private static function assertFits(mixed $name, mixed $description, string $what = 'App name'): void
     {
+        if (($name !== null && !is_string($name)) || ($description !== null && !is_string($description))) {
+            throw new \InvalidArgumentException($what . ' and description must be text');
+        }
         if (is_string($name) && mb_strlen($name) > self::MAX_NAME_CHARS) {
             throw new \InvalidArgumentException($what . ' must be ' . self::MAX_NAME_CHARS . ' characters or fewer');
         }
@@ -112,11 +115,24 @@ class AppService
 
     private PDO $mysql;
     private FormService $formService;
+    private ?NativeTableRecords $tableRecords = null;
 
     public function __construct(MySQLConnection $mysql, FormService $formService)
     {
         $this->mysql = $mysql->getConnection();
         $this->formService = $formService;
+    }
+
+    /** Where apps' own databases are, when it is not the server's usual place (tests). */
+    public function useTableRecords(NativeTableRecords $tableRecords): void
+    {
+        $this->tableRecords = $tableRecords;
+    }
+
+    /** The records of forms kept in an app's database. */
+    public function tableRecords(): NativeTableRecords
+    {
+        return $this->tableRecords ??= $this->formService->tableRecords(new NativeAppService());
     }
 
     /**
@@ -1033,7 +1049,7 @@ class AppService
         }
 
         if (isset($data['slug'])) {
-            $slug = strtolower(trim((string) $data['slug']));
+            $slug = is_string($data['slug']) ? strtolower(trim($data['slug'])) : '';
             if (!preg_match(self::SLUG_FORMAT, $slug)) {
                 throw new \InvalidArgumentException('Invalid slug — use lowercase letters, digits, and hyphens (start alphanumeric, max 61 chars)');
             }
@@ -1247,38 +1263,91 @@ class AppService
         return $versions;
     }
 
+    /**
+     * Refuses to delete an app whose database other apps keep their records in: they would open
+     * with none. Not once its storage is gone (an account being erased, an install being undone):
+     * nothing is left to keep for them.
+     *
+     * @throws \RuntimeException 409, naming them
+     */
+    public function assertDatabaseNotShared(string $appId): void
+    {
+        $owner = $this->mysql->prepare('SELECT owner_id FROM apps WHERE id = ?');
+        $owner->execute([$appId]);
+        $ownerId = $owner->fetchColumn();
+        $sharing = is_string($ownerId) ? $this->listSharedDatabaseConsumers($ownerId, $appId) : [];
+        $sharing = array_values(array_filter($sharing, static fn (array $app): bool => (string) $app['id'] !== $appId));
+        if ($sharing === [] || !$this->tableRecords()->hasDatabase($appId)) {
+            return;
+        }
+        $names = array_map(static fn (array $app): string => '"' . $app['name'] . '"', array_slice($sharing, 0, 5));
+        if (count($sharing) > 5) {
+            $names[] = (count($sharing) - 5) . ' more';
+        }
+        $last = array_pop($names);
+        throw new \RuntimeException(
+            'This app was not deleted: ' . ($names === [] ? $last . ' keeps its' : implode(', ', $names) . ' and ' . $last . ' keep their')
+            . ' records in its database. Delete ' . (count($sharing) === 1 ? 'that app' : 'those apps') . ' first, or give '
+            . (count($sharing) === 1 ? 'it' : 'them') . ' another database in Settings.',
+            409
+        );
+    }
+
+    /**
+     * Delete an app. Its forms stay, and so do their records: those kept in the app's database
+     * are copied back to each form first. Until the last moment every form reads the database it
+     * always did, so a copy that cannot be made refuses the delete with nothing changed.
+     *
+     * @throws \RuntimeException 409 when other apps keep records in its database, or a form's
+     *   records could not be copied back
+     */
     public function deleteApp(string $appId): bool
+    {
+        $this->assertDatabaseNotShared($appId);
+        $kept = $this->tableRecords()->formsKeptBy($appId);
+        $moved = [];
+        if ($kept !== [] && $this->tableRecords()->hasDatabase($appId)) {
+            foreach ($kept as $form) {
+                try {
+                    $moved[] = $this->tableRecords()->copyHome($form['formId']);
+                } catch (\Throwable $e) {
+                    error_log("AppService::deleteApp: records of form {$form['formId']} could not be copied from app {$appId}: " . $e->getMessage());
+                    throw new \RuntimeException('This app was not deleted: the records of "' . $form['title'] . '" are in its database, and could not be copied back to the form. Try again shortly.', 409, $e);
+                }
+            }
+        }
+
+        $deleted = $this->deleteAppRows($appId, array_column($kept, 'formId'));
+
+        foreach (array_filter($moved) as $binding) {
+            try {
+                $this->tableRecords()->settle($binding);
+            } catch (\Throwable $e) {
+                // The records are the form's own again; the nightly check sets the index and the count right.
+                error_log("AppService::deleteApp: form {$binding['formId']} was not settled after app {$appId}: " . $e->getMessage());
+            }
+        }
+        return $deleted;
+    }
+
+    /** @param list<string> $keptForms the forms that kept their records in its database, which go back to their own */
+    private function deleteAppRows(string $appId, array $keptForms): bool
     {
         $this->mysql->beginTransaction();
         try {
+            if ($keptForms !== []) {
+                $home = $this->mysql->prepare("UPDATE forms SET settings = JSON_REMOVE(settings, '$.nativeTableBinding'), updated_at = updated_at WHERE id = ?");
+                foreach ($keptForms as $formId) {
+                    $home->execute([$formId]);
+                }
+            }
+
             // Delete app_users first to avoid FK constraint with app_roles
             $stmt = $this->mysql->prepare("DELETE FROM app_users WHERE app_id = :app_id");
             $stmt->execute(['app_id' => $appId]);
 
-            // Purge inverse linked_record links for this app's forms before the
-            // cascade removes app_forms — response_links is keyed by form_id (not
-            // app_id), so it would otherwise leave stale inverse-lookup rows.
-            // ONLY for forms that exist in no OTHER app: forms can be shared across
-            // apps (the whole point of multi-app-over-shared-forms), so an
-            // unconditional purge would wipe the inverse lookups still needed by
-            // the surviving apps (mirrors the guard in removeFormFromApp).
-            $formStmt = $this->mysql->prepare(
-                "SELECT af.form_id FROM app_forms af
-                 WHERE af.app_id = :app_id
-                   AND NOT EXISTS (
-                       SELECT 1 FROM app_forms other
-                       WHERE other.form_id = af.form_id AND other.app_id != af.app_id
-                   )"
-            );
-            $formStmt->execute(['app_id' => $appId]);
-            $formIds = $formStmt->fetchAll(\PDO::FETCH_COLUMN);
-            if (!empty($formIds)) {
-                $placeholders = implode(',', array_fill(0, count($formIds), '?'));
-                $linkStmt = $this->mysql->prepare(
-                    "DELETE FROM response_links WHERE source_form_id IN ($placeholders) OR target_form_id IN ($placeholders)"
-                );
-                $linkStmt->execute([...$formIds, ...$formIds]);
-            }
+            // The links between its forms' records stay, as the forms and the records do: a
+            // form's own go when it is deleted (FormService::deleteForm).
 
             // Now delete the app (cascades to app_roles, app_forms, etc.)
             $stmt = $this->mysql->prepare("DELETE FROM apps WHERE id = :id");
@@ -1810,18 +1879,9 @@ class AppService
                    AND role_id IN (SELECT id FROM app_roles WHERE app_id = :app_id)"
             )->execute(['form_id' => $formId, 'app_id' => $appId]);
 
-            // Only purge response_links if the form no longer belongs to ANY app.
-            // response_links are global (no app_id column) and the same form can be
-            // shared across apps, so an unconditional delete would wipe the inverse
-            // relation lookups still needed by other apps that contain this form.
-            $stillUsed = $this->mysql->prepare("SELECT 1 FROM app_forms WHERE form_id = :fid LIMIT 1");
-            $stillUsed->execute(['fid' => $formId]);
-            if ($stillUsed->fetchColumn() === false) {
-                $cleanup = $this->mysql->prepare(
-                    "DELETE FROM response_links WHERE source_form_id = :fid OR target_form_id = :fid2"
-                );
-                $cleanup->execute(['fid' => $formId, 'fid2' => $formId]);
-            }
+            // The links between its records and others' stay: they are the records', which stay
+            // too. Dropped with the form's last app, they were never made again when it was
+            // attached to one, and every "related records" list stayed empty.
             $this->touchApp($appId);
         }
 

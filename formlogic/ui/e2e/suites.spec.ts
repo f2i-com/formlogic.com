@@ -134,7 +134,7 @@ for (const width of [360, 1440]) {
     await page.locator('.su-card[href="/suites/mining"]').click();
     for (const suite of [mine, ...all.filter(s => s !== mine)]) {
       if (suite !== mine) await page.goto('/suites/' + suite.slug);
-      await expect(page.locator('.su-title h1')).toHaveText(suite.name);
+      await expect(page.locator('.su-title :is(h1, h2)')).toHaveText(suite.name);
       await expect(page.locator('.su-scope').filter({ visible: true })).toHaveCount(suite.core.routes.length);
       await expect(page.locator('.su-check input:checked')).toHaveCount(suite.core.apps.length);
       await fits(page);
@@ -148,10 +148,10 @@ test('a demo can replace, combine, remove, restore and practise without authorit
   const log = await fixtures(page, 'demo');
   await page.setViewportSize({ width: 360, height: 844 });
   await page.goto('/suites/mining?presets=S12-M01,untrusted&businessId=private');
-  await expect(page.locator('.su-title h1')).toHaveText(mine.name);
+  await expect(page.locator('.su-title :is(h1, h2)')).toHaveText(mine.name);
   await page.getByText(/Start a different workflow/).click();
   await page.getByRole('button', { name: 'Start with Quarry and claims' }).press('Enter');
-  await expect(page.locator('.su-title h1')).toHaveText('Quarry and claims');
+  await expect(page.locator('.su-title :is(h1, h2)')).toHaveText('Quarry and claims');
   await page.getByRole('button', { name: 'Include Mine operations' }).click();
   await expect(page.getByRole('link', { name: 'Sign in to review installation' })).toHaveAttribute('href',
     '/login?redirect=' + encodeURIComponent('/suites/mining?presets=S12%2CS12-M01'));
@@ -279,7 +279,7 @@ test('a trial proposal needs host support and an explicit hospitality selection'
   const log = await fixtures(page, 'guest');
   await page.goto('/suites/hospitality?presets=S08%2CX002');
   const proposal = page.getByRole('checkbox', { name: catalogue.routes.X002.purpose });
-  await expect(page.locator('.su-title h1')).toHaveText(catalogue.suites.hospitality.name);
+  await expect(page.locator('.su-title :is(h1, h2)')).toHaveText(catalogue.suites.hospitality.name);
   await expect(proposal).toHaveCount(0);
   const suite = { ...catalogue.suites.hospitality, availableProposals: ['X002'] };
   await page.route('**/api/suites/hospitality', route => route.fulfill({ json: {

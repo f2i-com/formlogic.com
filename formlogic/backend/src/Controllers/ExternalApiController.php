@@ -506,7 +506,8 @@ class ExternalApiController
                     : ['index' => $index, 'success' => false, 'message' => 'Internal error processing response'];
             } catch (\RuntimeException | \InvalidArgumentException $e) {
                 $results[] = ['index' => $index, 'success' => false, 'message' => $e->getMessage()];
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
+                // An \Error too: the client has to hear which of the items before it were stored.
                 $results[] = ['index' => $index, 'success' => false, 'message' => 'Internal error processing response'];
             }
         }
@@ -672,7 +673,7 @@ class ExternalApiController
                 // Drop calculated/unknown-field answers before validating/persisting.
                 $data['answers'] = $this->sanitizeAnswers($form['fields'] ?? [], $data['answers']);
                 $data['answers'] = $this->responseService->normalizeAnswers($form['fields'] ?? [], $data['answers'], (string) ($form['id'] ?? ''));
-                $data['answers'] = $this->responseService->applyCalculatedFields($form['fields'] ?? [], $data['answers']);
+                $data['answers'] = $this->responseService->applyCalculatedFields($form['fields'] ?? [], $data['answers'], $existingAnswers);
                 // Owner programmatic update → owner attachment rules (FILE-PRIV-001).
                 $__fe = $this->responseService->validateFileAnswers($form['fields'] ?? [], $data['answers'], (string) ($form['id'] ?? ''), [
                     'isOwner' => true,
@@ -684,7 +685,11 @@ class ExternalApiController
                 if ($this->responseService->answersTooLarge($data['answers'])) {
                     return $this->jsonResponse($response, ['error' => true, 'message' => 'Submission is too large.'], 413);
                 }
-                $validationErrors = $this->validateAnswers($form['fields'] ?? [], $data['answers']);
+                $validationErrors = ResponseService::errorsOfEdit(
+                    $this->validateAnswers($form['fields'] ?? [], $data['answers']),
+                    $patch,
+                    fn (): array => $this->validateAnswers($form['fields'] ?? [], $existingAnswers)
+                );
                 foreach (array_keys(ResponseService::answerShapeProblems($data['answers'])) as $storedOnly) {
                     if (!array_key_exists($storedOnly, $patch)) {
                         unset($validationErrors[$storedOnly]);
@@ -787,7 +792,11 @@ class ExternalApiController
             'to' => $params['to'] ?? null,
         ];
 
-        $analytics = $this->responseService->getFormAnalytics($args['formId'], $options);
+        try {
+            $analytics = $this->responseService->getFormAnalytics($args['formId'], $options);
+        } catch (\FormLogic\Services\ResponseListRefused $e) {
+            return $this->jsonError($response, $e->getMessage(), 400, $e->errorCode);
+        }
         return $this->jsonResponse($response, ['analytics' => $analytics]);
     }
 
@@ -825,7 +834,7 @@ class ExternalApiController
         }
         $url = is_string($data['url'] ?? null) ? $data['url'] : '';
         $events = $data['events'] ?? [];
-        $description = is_string($data['description'] ?? null) ? $data['description'] : null;
+        $description = $data['description'] ?? null;
 
         if (empty($url) || !filter_var($url, FILTER_VALIDATE_URL)) {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'A valid URL is required'], 400);
@@ -835,11 +844,8 @@ class ExternalApiController
             return $this->jsonResponse($response, ['error' => true, 'message' => 'At least one event is required'], 400);
         }
 
-        $allowedEvents = ['response.created', 'response.updated', 'response.deleted', 'form.published'];
-        foreach ($events as $event) {
-            if (!in_array($event, $allowedEvents, true)) {
-                return $this->jsonResponse($response, ['error' => true, 'message' => "Invalid event: $event"], 400);
-            }
+        if (($problem = WebhookService::problemWith($data)) !== null) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => $problem], 400);
         }
 
         try {
@@ -885,12 +891,9 @@ class ExternalApiController
             if (!is_array($data['events']) || empty($data['events'])) {
                 return $this->jsonResponse($response, ['error' => true, 'message' => 'Events must be a non-empty array'], 400);
             }
-            $allowedEvents = ['response.created', 'response.updated', 'response.deleted', 'form.published'];
-            foreach ($data['events'] as $event) {
-                if (!in_array($event, $allowedEvents, true)) {
-                    return $this->jsonResponse($response, ['error' => true, 'message' => "Invalid event: $event"], 400);
-                }
-            }
+        }
+        if (($problem = WebhookService::problemWith($data)) !== null) {
+            return $this->jsonResponse($response, ['error' => true, 'message' => $problem], 400);
         }
 
         // Only allow known fields to prevent mass-assignment

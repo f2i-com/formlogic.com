@@ -345,7 +345,7 @@ export function AppLogicPanel({ appId, initialLogic, onDirtyChange }: {
           ) : (
             <>
               {/* App-level grants */}
-              <div className="grid grid-cols-1 sm:grid-cols-[1fr,auto] gap-x-4 gap-y-3 items-start">
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-x-4 gap-y-3 items-start">
                 <div>
                   <label htmlFor={appPermsId} className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1.5">App-wide permissions</label>
                   <input

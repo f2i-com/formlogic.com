@@ -52,16 +52,16 @@ class MarketplaceCommerceService
     {
         $stmt = $this->pdo->prepare(
             "SELECT ml.*,
-                    pc.slug AS catalog_slug,
-                    pc.name AS catalog_name,
+                    COALESCE(pc.slug, ml.catalog_slug) AS catalog_slug,
+                    COALESCE(pc.name, ml.catalog_name) AS catalog_name,
                     pc.item_type,
                     pc.source_visibility,
                     pc.billing_model,
                     pc.icon AS catalog_icon,
                     u.name AS seller_name
              FROM marketplace_licenses ml
-             JOIN pack_catalog pc ON pc.id = ml.catalog_id
-             JOIN users u ON u.id = ml.seller_user_id
+             LEFT JOIN pack_catalog pc ON pc.id = ml.catalog_id
+             LEFT JOIN users u ON u.id = ml.seller_user_id
              WHERE ml.buyer_user_id = :buyer_id AND ml.status = 'active'
              ORDER BY ml.created_at DESC"
         );
@@ -100,9 +100,10 @@ class MarketplaceCommerceService
         $byListingStmt->execute(['seller_id' => $sellerUserId]);
 
         $recentStmt = $this->pdo->prepare(
-            "SELECT ml.*, pc.slug AS catalog_slug, pc.name AS catalog_name, pc.item_type, u.name AS buyer_name
+            "SELECT ml.*, COALESCE(pc.slug, ml.catalog_slug) AS catalog_slug, COALESCE(pc.name, ml.catalog_name) AS catalog_name,
+                    pc.item_type, u.name AS buyer_name
              FROM marketplace_licenses ml
-             JOIN pack_catalog pc ON pc.id = ml.catalog_id
+             LEFT JOIN pack_catalog pc ON pc.id = ml.catalog_id
              JOIN users u ON u.id = ml.buyer_user_id
              WHERE ml.seller_user_id = :seller_id AND ml.status = 'active'
              ORDER BY ml.created_at DESC
@@ -192,15 +193,19 @@ class MarketplaceCommerceService
         $licenseId = $this->generateUuid();
         $licenseKey = 'FL-' . strtoupper(implode('-', str_split(bin2hex(random_bytes(8)), 4)));
 
+        // The listing's slug and name are copied: the licence outlives the listing and the seller's
+        // account, and still has to say what it is for.
         $ins = $this->pdo->prepare(
             "INSERT INTO marketplace_licenses
-                (id, catalog_id, buyer_user_id, seller_user_id, version_id, license_key, status, price_cents, currency, payment_provider, payment_ref)
+                (id, catalog_id, catalog_slug, catalog_name, buyer_user_id, seller_user_id, version_id, license_key, status, price_cents, currency, payment_provider, payment_ref)
              VALUES
-                (:id, :catalog_id, :buyer_id, :seller_id, :version_id, :license_key, 'active', :price_cents, :currency, :payment_provider, :payment_ref)"
+                (:id, :catalog_id, :catalog_slug, :catalog_name, :buyer_id, :seller_id, :version_id, :license_key, 'active', :price_cents, :currency, :payment_provider, :payment_ref)"
         );
         $ins->execute([
             'id' => $licenseId,
             'catalog_id' => $catalogId,
+            'catalog_slug' => $catalog['slug'] ?? null,
+            'catalog_name' => $catalog['name'] ?? null,
             'buyer_id' => $buyerUserId,
             'seller_id' => $sellerId,
             'version_id' => $latestVersion['id'] ?? null,
@@ -240,6 +245,12 @@ class MarketplaceCommerceService
             throw new RuntimeException('This listing does not have an installable SoftN package.', 404);
         }
 
+        // The app a plugin is to be attached to is checked before anything is licensed or installed.
+        $attachAppId = $itemType === 'plugin' && is_string($options['attachToAppId'] ?? null) ? trim($options['attachToAppId']) : '';
+        if ($attachAppId !== '' && ($this->apps->getApp($attachAppId)['ownerId'] ?? null) !== $buyerUserId) {
+            throw new RuntimeException('App not found or access denied.', 404);
+        }
+
         // Verify or auto-grant free license
         $license = $this->getActiveLicense($catalogId, $buyerUserId);
         $isOwner = ($catalog['publisher_id'] ?? '') === $buyerUserId;
@@ -267,7 +278,6 @@ class MarketplaceCommerceService
                 $bundle
             );
             $attached = null;
-            $attachAppId = is_string($options['attachToAppId'] ?? null) ? trim($options['attachToAppId']) : '';
             if ($attachAppId !== '' && !empty($installedPlugin['id'])) {
                 $attached = $this->memberPlugins->attachPluginToApp(
                     $buyerUserId,
@@ -279,7 +289,7 @@ class MarketplaceCommerceService
                     ]
                 );
             }
-            $this->catalog->incrementDownloadCount($catalogId);
+            $this->catalog->countDownload($catalogId, $buyerUserId);
             return [
                 'kind' => 'plugin',
                 'plugin' => $installedPlugin,
@@ -342,7 +352,7 @@ class MarketplaceCommerceService
             throw $e;
         }
 
-        $this->catalog->incrementDownloadCount($catalogId);
+        $this->catalog->countDownload($catalogId, $buyerUserId);
 
         return [
             'kind' => 'softn_app',
@@ -357,7 +367,8 @@ class MarketplaceCommerceService
     {
         return [
             'id' => (string) $row['id'],
-            'catalogId' => (string) $row['catalog_id'],
+            // Null once the listing, or its seller's account, has been deleted.
+            'catalogId' => $row['catalog_id'],
             'catalogSlug' => $row['catalog_slug'] ?? null,
             'catalogName' => $row['catalog_name'] ?? null,
             'catalogIcon' => $row['catalog_icon'] ?? null,
@@ -365,7 +376,7 @@ class MarketplaceCommerceService
             'sourceVisibility' => $row['source_visibility'] ?? 'open',
             'billingModel' => $row['billing_model'] ?? 'free',
             'buyerUserId' => (string) $row['buyer_user_id'],
-            'sellerUserId' => (string) $row['seller_user_id'],
+            'sellerUserId' => $row['seller_user_id'],
             'sellerName' => $row['seller_name'] ?? null,
             'licenseKey' => (string) $row['license_key'],
             'status' => (string) ($row['status'] ?? 'active'),

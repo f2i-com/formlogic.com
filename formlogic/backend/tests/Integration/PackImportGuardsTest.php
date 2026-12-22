@@ -9,12 +9,14 @@ use FormLogic\Database\MySQLConnection;
 use FormLogic\Database\SQLiteConnection;
 use FormLogic\Services\AppService;
 use FormLogic\Services\AppUserService;
+use FormLogic\Services\FolderPackCatalog;
 use FormLogic\Services\FormService;
 use FormLogic\Services\NativeAppService;
 use FormLogic\Services\PackService;
 use FormLogic\Services\SoftnPackCatalog;
 use PDO;
 use PHPUnit\Framework\TestCase;
+use Slim\Psr7\Factory\ServerRequestFactory;
 use Slim\Psr7\Response as SlimResponse;
 
 /** What an import refuses, and what it won't take from a pack. */
@@ -423,5 +425,218 @@ PHP;
             $native->remove($target);
             $apps->deleteApp($target);
         }
+    }
+
+    /** @return array{0: int, 1: array<string, mixed>} */
+    private function import(array $pack): array
+    {
+        $request = (new ServerRequestFactory())->createServerRequest('POST', '/api/packs/import')
+            ->withAttribute('userId', $this->userId)->withParsedBody(['pack' => $pack, 'approvedConnectorGrants' => []]);
+        $response = (new PackController(self::$packs))->import($request, new SlimResponse());
+        return [$response->getStatusCode(), json_decode((string) $response->getBody(), true)];
+    }
+
+    public function testAWrongTypeIsRefusedByNameBeforeAnythingIsMade(): void
+    {
+        $long = str_repeat('x', 400);
+        $whole = ['apps' => [['packAppId' => 'a1', 'name' => 'A1', 'forms' => [['packFormId' => 'f1']], 'roles' => [['name' => 'Crew', 'permissions' => []]]]]] + $this->pack();
+        $cases = [];
+        foreach ([7, ['x'], true, $long] as $bad) {
+            $cases[] = ['packMeta.id', ['packMeta', 'id'], $bad];
+            $cases[] = ['packMeta.name', ['packMeta', 'name'], $bad];
+            $cases[] = ['name', ['apps', 0, 'name'], $bad];
+            $cases[] = ['displayName', ['apps', 0, 'forms', 0, 'displayName'], $bad];
+            $cases[] = ['roles[0].name', ['apps', 0, 'roles', 0, 'name'], $bad];
+        }
+        foreach ([['x'], $long] as $bad) {
+            $cases[] = ['packMeta.version', ['packMeta', 'version'], $bad];
+            $cases[] = ['title', ['forms', 0, 'title'], $bad];
+        }
+        foreach (['x', 7, true] as $bad) {
+            $cases[] = ['fields', ['forms', 0, 'fields'], $bad];
+            $cases[] = ['fields[0]', ['forms', 0, 'fields', 0], $bad];
+            foreach (['settings', 'theme', 'customScreen'] as $key) $cases[] = [$key, ['forms', 0, $key], $bad];
+            foreach (['theme', 'customScreen', 'nativeProject'] as $key) $cases[] = [$key, ['apps', 0, $key], $bad];
+            foreach (['forms', 'roles'] as $key) $cases[] = [$key, ['apps', 0, $key], $bad];
+            $cases[] = ['permissions[0]', ['apps', 0, 'roles', 0, 'permissions', 0], $bad];
+        }
+        $cases[] = ['fields[0].id', ['forms', 0, 'fields', 0, 'id'], 7];
+        $cases[] = ['count', ['forms', 0, 'fields', 0, 'id'], 'count'];
+        $cases[] = ['packFormId', ['forms', 0, 'packFormId'], ['x']];
+        $cases[] = ['packAppId', ['apps', 0, 'packAppId'], ['x']];
+        $cases[] = ['apps', ['apps'], 'x'];
+        $cases[] = ['built-in', ['apps', 0, 'roles', 0, 'name'], 'admin'];
+        $cases[] = ["named 'crew'", ['apps', 0, 'roles', 1], ['name' => 'crew']];
+
+        foreach ($cases as [$named, $path, $bad]) {
+            $pack = $whole;
+            $at = &$pack;
+            foreach ($path as $key) $at = &$at[$key];
+            $at = $bad;
+            unset($at);
+            [$status, $answer] = $this->import($pack);
+            self::assertSame(400, $status, implode('.', $path) . ' ' . json_encode($bad) . ' ' . json_encode($answer));
+            self::assertStringContainsString($named, $answer['message']);
+        }
+        self::assertSame(0, $this->installations());
+        $forms = self::$pdo->prepare('SELECT COUNT(*) FROM forms WHERE user_id = ?');
+        $forms->execute([$this->userId]);
+        self::assertSame(0, (int) $forms->fetchColumn());
+    }
+
+    public function testWhatAnImportAlwaysTookIsStillTaken(): void
+    {
+        $pack = $this->pack(['description' => null, 'settings' => null, 'theme' => null, 'icon' => null, 'customScreen' => null]);
+        unset($pack['packMeta']['id']);
+        // No id, a name longer than the column the id goes in, and a number for a version.
+        $pack['packMeta'] = ['name' => str_repeat('n', 200), 'version' => 2, 'description' => null];
+        [$status, $answer] = $this->import($pack);
+        self::assertSame(201, $status, json_encode($answer));
+        [$status, $answer] = $this->import($pack);
+        self::assertSame(409, $status, json_encode($answer));
+    }
+
+    public function testEveryBundledPackInstalls(): void
+    {
+        $root = dirname(__DIR__, 2) . '/resources';
+        $folders = (new FolderPackCatalog())->load();
+        self::assertSame([], $folders['errors']);
+        $packs = array_column($folders['entries'], 'pack', 'id');
+        foreach ([...glob("$root/marketplace-packs/*.json"), ...glob("$root/sample-apps/*.json")] as $file) {
+            $data = json_decode((string) file_get_contents($file), true);
+            $packs[basename($file)] = $data['pack'] ?? $data;
+        }
+        $softn = new SoftnPackCatalog();
+        foreach (array_keys($softn->loadMeta($folders['reserved'])) as $slug) $packs[$slug] = $softn->buildInstallablePack($slug, 'bundle');
+        self::assertGreaterThan(60, count($packs));
+        foreach ($packs as $name => $pack) {
+            try {
+                PackService::validateForInstall($pack);
+            } catch (\Throwable $e) {
+                self::fail("$name: " . $e->getMessage());
+            }
+        }
+    }
+
+    /** @return array{0: PackService, 1: AppService, 2: NativeAppService} */
+    private function withStorage(): array
+    {
+        $native = new NativeAppService(sys_get_temp_dir() . '/fl-pack-db-' . bin2hex(random_bytes(6)));
+        $apps = new AppService(self::$mysql, self::$forms);
+        $apps->useTableRecords(self::$forms->tableRecords($native));
+        return [new PackService(self::$mysql, self::$forms, $apps, new AppUserService(self::$mysql), native: $native), $apps, $native];
+    }
+
+    public function testAnUninstallIsRefusedWhileAnotherAppKeepsItsRecordsInAnAppOfThePack(): void
+    {
+        [$packs, $apps, $native] = $this->withStorage();
+        $softn = (new SoftnPackCatalog())->buildInstallablePack('property-maintenance-softn', 'softn_only');
+        $installed = $packs->importPack($softn, $this->userId, approvedConnectorGrants: []);
+        $host = $installed['apps'][0]['id'];
+        $mine = $apps->createApp(['name' => 'My reports', 'settings' => ['sharedDatabaseAppId' => $host]], $this->userId)['id'];
+        $controller = new PackController($packs);
+        $request = (new ServerRequestFactory())->createServerRequest('DELETE', '/api/packs/x')->withAttribute('userId', $this->userId);
+        $uninstall = fn () => $controller->uninstall($request, new SlimResponse(), ['installationId' => $installed['installationId']]);
+
+        $refused = $uninstall();
+        self::assertSame(409, $refused->getStatusCode(), (string) $refused->getBody());
+        self::assertStringContainsString('My reports', json_decode((string) $refused->getBody(), true)['message']);
+        self::assertNotNull($apps->getApp($host));
+        self::assertTrue($native->hasManagedDatabase($host));
+        self::assertSame(1, $this->installations());
+
+        $apps->deleteApp($mine);
+        self::assertSame(200, $uninstall()->getStatusCode());
+        self::assertNull($apps->getApp($host));
+    }
+
+    public function testAPacksOwnAppsThatShareADatabaseGoTogether(): void
+    {
+        [$packs, $apps] = $this->withStorage();
+        $bundle = (new SoftnPackCatalog())->buildInstallablePack('property-maintenance-softn', 'bundle');
+        $installed = $packs->importPack($bundle, $this->userId, approvedConnectorGrants: []);
+        self::assertCount(2, $installed['apps']);
+        self::assertNotEmpty(array_filter($installed['apps'], fn (array $app) => isset($apps->getApp($app['id'])['settings']['sharedDatabaseAppId'])));
+
+        $result = $packs->uninstallPack($installed['installationId'], $this->userId);
+        self::assertSame(2, $result['appsDeleted']);
+        self::assertSame(count($installed['forms']), $result['formsDeleted']);
+        self::assertSame(0, $this->installations());
+    }
+
+    public function testAFormAnotherAppUsesOutlivesThePack(): void
+    {
+        $apps = new AppService(self::$mysql, self::$forms);
+        $pack = $this->pack();
+        $pack['forms'][] = ['packFormId' => 'f2', 'title' => 'F2', 'fields' => []];
+        $pack['apps'] = [['packAppId' => 'a1', 'name' => 'A1', 'forms' => [['packFormId' => 'f1'], ['packFormId' => 'f2']]]];
+        $installed = self::$packs->importPack($pack, $this->userId);
+        $mine = $apps->createApp(['name' => 'Mine'], $this->userId)['id'];
+        [$shared, $alone] = array_column($installed['forms'], 'id');
+        $apps->addFormToApp($mine, $shared);
+
+        $result = self::$packs->uninstallPack($installed['installationId'], $this->userId);
+
+        self::assertSame([1, 1, 1], [$result['appsDeleted'], $result['formsDeleted'], $result['formsKept']]);
+        self::assertNotNull(self::$forms->getForm($shared));
+        self::assertNull(self::$forms->getForm($alone));
+        $apps->deleteApp($mine);
+        self::$forms->deleteForm($shared);
+    }
+
+    public function testUninstallingAnAdoptedPackKeepsWhatWasThereBefore(): void
+    {
+        $apps = new AppService(self::$mysql, self::$forms);
+        $pack = $this->pack();
+        $pack['apps'] = [['packAppId' => 'a1', 'name' => 'A1', 'forms' => []]];
+        $form = self::$forms->createForm(['title' => 'F1', 'userId' => $this->userId, 'fields' => []])['id'];
+        $app = $apps->createApp(['name' => 'A1'], $this->userId)['id'];
+
+        $adopted = self::$packs->adoptExistingPack($pack, $this->userId);
+        self::assertTrue(self::$packs->getInstalledPacks($this->userId)[0]['adopted']);
+        $result = self::$packs->uninstallPack($adopted['installationId'], $this->userId);
+
+        self::assertSame([0, 0, 1], [$result['formsDeleted'], $result['appsDeleted'], $result['formsKept']]);
+        self::assertNotNull(self::$forms->getForm($form));
+        self::assertNotNull($apps->getApp($app));
+        self::assertSame(0, $this->installations());
+
+        // One adopted before that was recorded: its form is older than its installation.
+        $adopted = self::$packs->adoptExistingPack($pack, $this->userId);
+        $imported = self::$packs->importPack($this->pack(), $this->userId);
+        self::$pdo->exec('ALTER TABLE pack_installations DROP COLUMN adopted');
+        self::$pdo->prepare("UPDATE forms SET created_at = created_at - INTERVAL 3 DAY WHERE id = ?")->execute([$form]);
+        self::$mysql->runMigrations();
+        self::assertEquals([$adopted['installationId'] => true, $imported['installationId'] => false],
+            array_intersect_key(array_column(self::$packs->getInstalledPacks($this->userId), 'adopted', 'id'), [$adopted['installationId'] => 1, $imported['installationId'] => 1]));
+        self::$packs->uninstallPack($imported['installationId'], $this->userId);
+        $apps->deleteApp($app);
+        self::$forms->deleteForm($form);
+    }
+
+    public function testAPackWhoseAppWasDeletedInstallsAgain(): void
+    {
+        [$packs, $apps, $native] = $this->withStorage();
+        $pack = (new SoftnPackCatalog())->buildInstallablePack('property-maintenance-softn', 'softn_only');
+        $first = $packs->importPack($pack, $this->userId, approvedConnectorGrants: []);
+        $app = $first['apps'][0]['id'];
+        try {
+            $packs->importPack($pack, $this->userId, approvedConnectorGrants: []);
+            self::fail('It is installed');
+        } catch (\RuntimeException $e) {
+            self::assertSame(409, $e->getCode());
+        }
+
+        // In the recycle bin its storage stays, and so does its record: it can come back.
+        $apps->deleteApp($app);
+        $second = $packs->importPack($pack, $this->userId, approvedConnectorGrants: []);
+        self::assertSame(2, $this->installations());
+
+        $native->remove($app);
+        $apps->deleteApp($second['apps'][0]['id']);
+        $native->remove($second['apps'][0]['id']);
+        $third = $packs->importPack($pack, $this->userId, approvedConnectorGrants: []);
+        self::assertSame(1, $this->installations(), 'nothing is left of the others');
+        $packs->uninstallPack($third['installationId'], $this->userId);
     }
 }

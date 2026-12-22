@@ -261,48 +261,44 @@ class ResponseController
         }
 
         // Batch-load + build a display string per referenced record.
-        $displayCache = []; // targetFormId => responseId => ['id' => .., 'display' => ..]
+        $displayCache = []; // fieldId => responseId => ['id' => .., 'display' => ..]
         foreach ($refsByForm as $targetFormId => $idMap) {
-            $displayCache[$targetFormId] = [];
             $targetForm = $this->formService->getForm($targetFormId);
             // Cross-tenant guard: never resolve a form the requester doesn't own.
             if (!$targetForm || ($targetForm['userId'] ?? null) !== $userId) {
                 continue;
             }
 
-            // The display fields chosen on the linking field, else fall back to the first couple
-            // of text-ish fields on the target form.
-            $displayFieldIds = [];
-            foreach ($linkedFields as $field) {
-                if ($field['properties']['targetFormId'] === $targetFormId) {
-                    $displayFieldIds = $field['properties']['displayFieldIds'] ?? [];
-                    break;
-                }
-            }
-
             $targetResponses = $this->responseService->getResponsesByIds($targetFormId, array_values($idMap));
-            foreach ($targetResponses as $tr) {
-                $answers = $tr['answers'] ?? [];
-                $parts = [];
-                if (!empty($displayFieldIds)) {
-                    foreach ($displayFieldIds as $dfid) {
-                        $v = $answers[$dfid] ?? null;
-                        if ($v !== null && $v !== '') {
-                            $parts[] = is_array($v) ? implode(', ', $v) : (string) $v;
+            // Two fields can link to one form and name its records by other answers of theirs.
+            foreach ($linkedFields as $field) {
+                if ($field['properties']['targetFormId'] !== $targetFormId) {
+                    continue;
+                }
+                $displayFieldIds = $field['properties']['displayFieldIds'] ?? [];
+                foreach ($targetResponses as $tr) {
+                    $answers = $tr['answers'] ?? [];
+                    $parts = [];
+                    if (!empty($displayFieldIds)) {
+                        foreach ($displayFieldIds as $dfid) {
+                            $v = $answers[$dfid] ?? null;
+                            if ($v !== null && $v !== '') {
+                                $parts[] = is_array($v) ? implode(', ', $v) : (string) $v;
+                            }
+                        }
+                    } else {
+                        // No display fields configured — derive a smart label (prefers name fields,
+                        // first+last concat, etc.), falling back to the first text field.
+                        $guess = \FormLogic\Helpers\RecordLabel::guess($targetForm['fields'], $answers);
+                        if ($guess !== null && $guess !== '') {
+                            $parts[] = $guess;
                         }
                     }
-                } else {
-                    // No display fields configured — derive a smart label (prefers name fields,
-                    // first+last concat, etc.), falling back to the first text field.
-                    $guess = \FormLogic\Helpers\RecordLabel::guess($targetForm['fields'], $answers);
-                    if ($guess !== null && $guess !== '') {
-                        $parts[] = $guess;
-                    }
+                    $displayCache[$field['id']][$tr['id']] = [
+                        'id' => $tr['id'],
+                        'display' => implode(' - ', $parts) ?: ('Record ' . substr($tr['id'], 0, 8)),
+                    ];
                 }
-                $displayCache[$targetFormId][$tr['id']] = [
-                    'id' => $tr['id'],
-                    'display' => implode(' - ', $parts) ?: ('Record ' . substr($tr['id'], 0, 8)),
-                ];
             }
         }
 
@@ -323,11 +319,11 @@ class ResponseController
                 $miss = fn ($id) => ['id' => $id, 'display' => 'Record not found', 'targetFormId' => $targetFormId];
                 if (is_array($val)) {
                     $resolved[$field['id']] = array_map(
-                        fn ($id) => ($displayCache[$targetFormId][$id] ?? $miss($id)) + ['targetFormId' => $targetFormId],
+                        fn ($id) => ($displayCache[$field['id']][$id] ?? $miss($id)) + ['targetFormId' => $targetFormId],
                         array_values(array_filter($val, 'is_scalar'))
                     );
                 } else {
-                    $resolved[$field['id']] = ($displayCache[$targetFormId][$val] ?? $miss($val)) + ['targetFormId' => $targetFormId];
+                    $resolved[$field['id']] = ($displayCache[$field['id']][$val] ?? $miss($val)) + ['targetFormId' => $targetFormId];
                 }
             }
             if (!empty($resolved)) {
@@ -538,7 +534,15 @@ class ResponseController
         $ownsReservation = ($reserved['state'] === 'owner');
         $lease = $ownsReservation ? $reserved['lease'] : '';
 
-        $result = $this->runCreatePipeline($request, $formId, $data);
+        try {
+            $result = $this->runCreatePipeline($request, $formId, $data);
+        } catch (\Throwable $e) {
+            // Nothing was stored: held, the reservation refused every retry for ten minutes.
+            if ($ownsReservation) {
+                $this->idem()->release('form_submission_idempotency', $scope, $key, $lease);
+            }
+            throw $e;
+        }
 
         if ($ownsReservation) {
             $respId = ($result['status'] === 201) ? ($result['payload']['response']['id'] ?? null) : null;
@@ -1218,6 +1222,9 @@ class ResponseController
 
             case 'phone':
                 // Accept E.164 format (+[1-9]...) or legacy loose format (must contain at least 6 digits)
+                if (!is_string($value)) {
+                    return 'Invalid phone number format';
+                }
                 if (!preg_match('/^\+[1-9]\d{6,14}$/', $value) &&
                     !preg_match('/^[\d\s\-\+\(\)\.]+$/', $value)) {
                     return 'Invalid phone number format';
@@ -1249,9 +1256,7 @@ class ResponseController
                 break;
 
             case 'scale':
-                $properties = $field['properties'] ?? [];
-                $min = $properties['scaleStart'] ?? 1;
-                $max = $properties['scaleEnd'] ?? 10;
+                [$min, $max] = ResponseService::scaleRange($field);
                 if (!is_numeric($value) || $value < $min || $value > $max) {
                     return "Value must be between {$min} and {$max}";
                 }
@@ -1322,6 +1327,9 @@ class ResponseController
                 // a cache with the value (TypeError → 500 on the owner's responses
                 // list, the CSV export and the app record list — permanently).
                 foreach ((is_array($value) ? $value : [$value]) as $ref) {
+                    if (is_int($ref)) {
+                        continue; // stored as text, see ResponseService::beforeCalculation()
+                    }
                     if (!is_string($ref) || $ref === '' || strlen($ref) > 64 || !preg_match('/^[A-Za-z0-9_-]+$/', $ref)) {
                         return 'Invalid linked record reference';
                     }
@@ -1420,7 +1428,11 @@ class ResponseController
         if (isset($data['answers'])) {
             $data['answers'] = $this->sanitizeAnswers($form['fields'] ?? [], $data['answers']);
             $data['answers'] = $this->responseService->normalizeAnswers($form['fields'] ?? [], $data['answers'], $formId);
-            $data['answers'] = $this->responseService->applyCalculatedFields($form['fields'] ?? [], $data['answers']);
+            $data['answers'] = $this->responseService->applyCalculatedFields(
+                $form['fields'] ?? [],
+                $data['answers'],
+                $this->responseService->getResponse($formId, $responseId)['answers'] ?? []
+            );
             // Owner-authenticated update (authorizeFormAccess above): existing attachments
             // on THIS response stay valid; the owner may attach any of the form's files.
             $__fe = $this->responseService->validateFileAnswers($form['fields'] ?? [], $data['answers'], (string) ($form['id'] ?? ''), [
@@ -1522,6 +1534,11 @@ class ResponseController
 
         $formId = $args['formId'] ?? '';
         $q = $request->getQueryParams();
+        foreach (['targetFormId', 'displayFieldIds', 'searchFieldIds', 'q', 'ids'] as $name) {
+            if (isset($q[$name]) && !is_string($q[$name])) {
+                return $this->jsonResponse($response, ['error' => true, 'message' => "`$name` is one value"], 400);
+            }
+        }
         $targetFormId = $q['targetFormId'] ?? '';
         if ($targetFormId === '') {
             return $this->jsonResponse($response, ['error' => true, 'message' => 'targetFormId is required'], 400);
@@ -1717,7 +1734,7 @@ class ResponseController
             [$cfg, $columns] = RelatedRecords::fieldConfig($sourceForm, (string) $fieldId);
             if ($cfg['hidden']) { continue; }
 
-            $sourceResponses = $this->responseService->getResponsesByIds($sourceFormId, array_keys($g['ids']));
+            $sourceResponses = $this->responseService->getResponsesByIds($sourceFormId, array_map('strval', array_keys($g['ids'])));
             $records = RelatedRecords::buildRecords($sourceResponses, $sourceForm, $cfg['displayFieldIds'], $cfg['columnFieldIds']);
             if (empty($records)) { continue; }
 
@@ -1801,7 +1818,11 @@ class ResponseController
             'tzOffsetMinutes' => $queryParams['tzOffsetMinutes'] ?? null,
         ];
 
-        $analytics = $this->responseService->getFormAnalytics($formId, $options);
+        try {
+            $analytics = $this->responseService->getFormAnalytics($formId, $options);
+        } catch (ResponseListRefused $e) {
+            return $this->listRefused($response, $e);
+        }
 
         return $this->jsonResponse($response, ['analytics' => $analytics]);
     }
@@ -1860,6 +1881,14 @@ class ResponseController
             return $this->privateFormError($response, $e);
         }
         $this->audit($request, 'response.field_data_purge', 'form', (string) $args['formId'], ['fieldId' => $fieldId, 'purged' => $purged]);
+        if ($this->responseService->isNativeTableBound((string) $args['formId'])) {
+            $table = (string) ($form['settings']['nativeTableBinding']['table'] ?? '');
+            return $this->jsonResponse($response, [
+                'error' => true,
+                'code' => 'field_data_in_app_table',
+                'message' => 'The field is gone from the form, but its values are still in the table "' . $table . '" of the app\'s database. Clear its column there if they should go too.',
+            ], 409);
+        }
         return $this->jsonResponse($response, ['purged' => $purged]);
     }
 

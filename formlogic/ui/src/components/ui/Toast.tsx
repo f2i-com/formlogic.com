@@ -16,28 +16,28 @@ const styles = {
     iconBg: 'bg-green-100 dark:bg-green-500/10',
     icon: 'text-green-600 dark:text-green-400',
     title: 'text-green-900 dark:text-green-300',
-    message: 'text-green-700 dark:text-green-400/80',
+    message: 'text-green-700 dark:text-green-300',
   },
   error: {
     container: 'bg-white dark:bg-slate-900 border-red-200 dark:border-red-500/30 shadow-red-100/50 dark:shadow-red-500/5',
     iconBg: 'bg-red-100 dark:bg-red-500/10',
     icon: 'text-red-600 dark:text-red-400',
     title: 'text-red-900 dark:text-red-300',
-    message: 'text-red-700 dark:text-red-400/80',
+    message: 'text-red-700 dark:text-red-300',
   },
   warning: {
     container: 'bg-white dark:bg-slate-900 border-amber-200 dark:border-amber-500/30 shadow-amber-100/50 dark:shadow-amber-500/5',
     iconBg: 'bg-amber-100 dark:bg-amber-500/10',
     icon: 'text-amber-600 dark:text-amber-400',
     title: 'text-amber-900 dark:text-amber-300',
-    message: 'text-amber-700 dark:text-amber-400/80',
+    message: 'text-amber-700 dark:text-amber-300',
   },
   info: {
     container: 'bg-white dark:bg-slate-900 border-blue-200 dark:border-blue-500/30 shadow-blue-100/50 dark:shadow-blue-500/5',
     iconBg: 'bg-blue-100 dark:bg-blue-500/10',
     icon: 'text-blue-600 dark:text-blue-400',
     title: 'text-blue-900 dark:text-blue-300',
-    message: 'text-blue-700 dark:text-blue-400/80',
+    message: 'text-blue-700 dark:text-blue-300',
   },
 };
 

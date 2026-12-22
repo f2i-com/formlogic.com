@@ -74,7 +74,7 @@ function ImagePreview({ file }: { file: ScreenFile }) {
       <div className="text-center">
         <p className="text-sm font-medium text-gray-900 dark:text-white font-mono">{file.path}</p>
         <p className="mt-0.5 text-xs text-gray-500 dark:text-slate-400">{Math.max(1, Math.round(file.content.length / 1024))}KB stored as a data: URI</p>
-        <p className="mt-2 text-xs text-gray-400 dark:text-slate-500">
+        <p className="mt-2 text-xs text-gray-500 dark:text-slate-400">
           Use it in code: <code className="font-mono text-primary-600 dark:text-primary-400">{`import ${importName} from './${file.path}'`}</code> then <code className="font-mono text-primary-600 dark:text-primary-400">{`<img src={${importName}} />`}</code>
         </p>
       </div>
@@ -254,7 +254,7 @@ export function ScreenFilesEditor({ files, onChange, sdk }: { files: ScreenFile[
             <CodeEditor key={activeFile.path} value={activeFile.content} onChange={(v) => setContent(activeFile.path, v)} language={langOf(activeFile.path)} path={activeFile.path} sdk={sdk} />
           )
         ) : (
-          <div className="h-full flex items-center justify-center text-sm text-gray-400 dark:text-slate-500">No file selected</div>
+          <div className="h-full flex items-center justify-center text-sm text-gray-500 dark:text-slate-400">No file selected</div>
         )}
       </div>
       </div>

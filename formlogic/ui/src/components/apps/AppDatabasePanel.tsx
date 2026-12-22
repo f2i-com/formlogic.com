@@ -260,7 +260,26 @@ export function AppDatabasePanel({
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading database status…
         </div>
-      ) : !state ? null : !state.unifiedSqlite && !state.hasDatabase ? (
+      ) : !state ? null : state.databaseOwnerMissing ? (
+        <div role="alert" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-500/40 dark:bg-amber-500/10">
+          <p className="text-sm font-semibold text-amber-950 dark:text-amber-100">The app whose database this one used has been deleted</p>
+          <p className="mt-1 text-sm text-amber-900 dark:text-amber-200/90">
+            Forms bound to its tables cannot load or save records. If that app is still in your{' '}
+            <Link to="/trash" className="font-semibold underline">Recycle bin</Link>, restore it to bring them back.
+            Otherwise unlink it, then use a database of this app&apos;s own or connect another.
+          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-3"
+            onClick={() => void handleSaveSharedLink(null)}
+            isLoading={savingLink}
+            leftIcon={<Unlink className="h-3.5 w-3.5" />}
+          >
+            Unlink the deleted database
+          </Button>
+        </div>
+      ) : !state.unifiedSqlite && !state.hasDatabase ? (
         <div className="mt-4 space-y-4">
           <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/60 p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">
             <p className="text-sm font-medium text-emerald-950 dark:text-emerald-100">

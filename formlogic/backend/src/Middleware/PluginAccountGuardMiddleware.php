@@ -30,7 +30,12 @@ final class PluginAccountGuardMiddleware implements MiddlewareInterface
         $route = RouteContext::fromRequest($request)->getRoute();
         $pattern = $route?->getPattern() ?? '';
         $id = (string) ($route?->getArgument('id') ?? '');
-        if ($id === PluginService::SYSTEM_USER_ID && str_starts_with($pattern, '/api/admin/users/{id}')) {
+        // MySQL compares ids without regard to case or accents, so another spelling of this id finds
+        // the same account. An account's id is plain letters, digits and dashes; nothing else is one.
+        if (
+            str_starts_with($pattern, '/api/admin/users/{id}')
+            && (preg_match('/^[A-Za-z0-9-]+\z/', $id) !== 1 || strcasecmp($id, PluginService::SYSTEM_USER_ID) === 0)
+        ) {
             return self::refuse(404, 'User not found');
         }
         if ($id !== '' && str_starts_with($pattern, '/api/admin/apps/{id}') && strtoupper($request->getMethod()) !== 'GET') {

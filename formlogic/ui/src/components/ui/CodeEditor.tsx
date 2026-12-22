@@ -30,7 +30,7 @@ const MonacoEditorImpl = lazyWithRetry(() => import('./MonacoEditorImpl'));
 export function CodeEditor(props: CodeEditorProps) {
   return (
     <ErrorBoundary fallback={<div role="alert" className="flex h-full min-h-[200px] items-center justify-center p-4 text-center text-sm text-gray-500 dark:text-slate-400">The code editor couldn’t load. Reload this page to try again.</div>}>
-      <Suspense fallback={<div className="flex h-full min-h-[200px] items-center justify-center text-sm text-gray-400 dark:text-slate-500">Loading editor…</div>}>
+      <Suspense fallback={<div className="flex h-full min-h-[200px] items-center justify-center text-sm text-gray-500 dark:text-slate-400">Loading editor…</div>}>
         <MonacoEditorImpl {...props} />
       </Suspense>
     </ErrorBoundary>

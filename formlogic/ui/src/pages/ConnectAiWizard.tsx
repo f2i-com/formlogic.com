@@ -148,7 +148,7 @@ export default function ConnectAiWizard() {
               aria-current={step === i ? "step" : undefined}
               className={`rounded-xl border p-3 text-sm ${step === i ? "border-primary-500 bg-primary-50 text-primary-800 dark:bg-primary-900/30 dark:text-primary-200" : "border-gray-200 dark:border-slate-700"}`}
             >
-              <span className="block text-xs opacity-60">Step {i + 1}</span>
+              <span className="block text-xs font-normal opacity-80">Step {i + 1}</span>
               {label}
             </li>
           ))}

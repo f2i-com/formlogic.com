@@ -136,8 +136,9 @@ export function AppRuntimeShell({ children }: AppRuntimeShellProps) {
       setResettingSandbox(false);
     }
   };
+  // A labelled region, not a second <header>: on a phone the app's own header follows it.
   const unifiedCompanionBar = linkedSoftnSlug ? (
-    <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:px-4">
+    <section aria-label="Linked app" className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:px-4">
       <div className="flex min-w-0 items-center gap-2.5">
         {isOwner() && (
           <button
@@ -211,7 +212,7 @@ export function AppRuntimeShell({ children }: AppRuntimeShellProps) {
           </button>
         )}
       </div>
-    </header>
+    </section>
   ) : null;
   if (hideNav) {
     const path = location.pathname;
@@ -448,7 +449,7 @@ export function AppRuntimeShell({ children }: AppRuntimeShellProps) {
               className={cn(gi > 0 && (sidebarCollapsed ? 'mt-2 pt-2 border-t border-gray-100 dark:border-slate-800/80' : 'mt-4'))}
             >
               {!sidebarCollapsed && (
-                <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-500 select-none">
+                <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400 select-none">
                   {group.label}
                 </p>
               )}
@@ -615,7 +616,7 @@ export function AppRuntimeShell({ children }: AppRuntimeShellProps) {
                 'flex-1 flex flex-col items-center py-3 text-[11px] transition-colors duration-150 cursor-pointer',
                 isActive(item.id)
                   ? 'app-text-primary font-semibold'
-                  : 'text-gray-400 dark:text-slate-500'
+                  : 'text-gray-500 dark:text-slate-400'
               )}
             >
               {navIcon(item, cn('h-5 w-5 mb-0.5 motion-safe:transition-transform motion-safe:duration-200', isActive(item.id) && 'scale-110'))}
@@ -628,7 +629,7 @@ export function AppRuntimeShell({ children }: AppRuntimeShellProps) {
               aria-current={activeInOverflow ? 'page' : undefined}
               className={cn(
                 'flex-1 flex flex-col items-center py-3 text-[11px] transition-colors duration-150 cursor-pointer',
-                activeInOverflow ? 'app-text-primary font-semibold' : 'text-gray-400 dark:text-slate-500'
+                activeInOverflow ? 'app-text-primary font-semibold' : 'text-gray-500 dark:text-slate-400'
               )}
             >
               <MoreHorizontal className="h-5 w-5 mb-0.5" />
@@ -657,7 +658,7 @@ export function AppRuntimeShell({ children }: AppRuntimeShellProps) {
             <nav className="scrollbar-thin flex-1 p-2 overflow-y-auto">
               {navGroups.map((group, gi) => (
                 <div key={group.label} role="group" aria-label={group.label} className={cn(gi > 0 && 'mt-4')}>
-                  <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-500 select-none">
+                  <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-slate-400 select-none">
                     {group.label}
                   </p>
                   <div className="space-y-0.5">

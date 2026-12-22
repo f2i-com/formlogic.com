@@ -37,6 +37,12 @@ class PackRatingService
             throw new \RuntimeException('You cannot rate your own pack');
         }
 
+        // A pack is rated by the people who have it. A rating given earlier can still be changed: the
+        // pack may since have been uninstalled because of what it did.
+        if (!$this->hasPack($catalogId, $userId) && $this->getUserRating($catalogId, $userId) === null) {
+            throw new \RuntimeException('Install this pack before rating it', 403);
+        }
+
         // Atomic upsert to prevent race conditions with concurrent requests
         $ratingId = $this->generateUuid();
         $stmt = $this->mysql->prepare("
@@ -55,6 +61,30 @@ class PackRatingService
         // Retrieve the actual ID (may differ if it was an update)
         $existing = $this->getUserRating($catalogId, $userId);
         return ['id' => $existing['id'] ?? $ratingId, 'rating' => $rating, 'review' => $review];
+    }
+
+    /** Whether the member has the pack: installed as forms and apps, as an extension or a plugin, or licensed to them. */
+    private function hasPack(string $catalogId, string $userId): bool
+    {
+        $stmt = $this->mysql->prepare("
+            SELECT EXISTS (SELECT 1 FROM pack_installations WHERE catalog_id = :c1 AND user_id = :u1)
+                OR EXISTS (SELECT 1 FROM marketplace_licenses WHERE catalog_id = :c2 AND buyer_user_id = :u2 AND status = 'active')
+                OR EXISTS (SELECT 1 FROM member_plugins WHERE catalog_id = :c3 AND user_id = :u3)
+        ");
+        $stmt->execute(['c1' => $catalogId, 'u1' => $userId, 'c2' => $catalogId, 'u2' => $userId, 'c3' => $catalogId, 'u3' => $userId]);
+        if ((bool) $stmt->fetchColumn()) return true;
+
+        // An extension's installation keeps its package id, not the listing it came from.
+        $stmt = $this->mysql->prepare("
+            SELECT JSON_UNQUOTE(JSON_EXTRACT(pack_data, '$.package.id')) FROM pack_versions
+            WHERE catalog_id = :catalog_id AND format_version = 2 ORDER BY created_at DESC, id DESC LIMIT 1
+        ");
+        $stmt->execute(['catalog_id' => $catalogId]);
+        $packageId = $stmt->fetchColumn();
+        if (!is_string($packageId)) return false;
+        $stmt = $this->mysql->prepare('SELECT 1 FROM package_installations WHERE user_id = :user_id AND package_id = :package_id LIMIT 1');
+        $stmt->execute(['user_id' => $userId, 'package_id' => $packageId]);
+        return $stmt->fetchColumn() !== false;
     }
 
     /**

@@ -75,7 +75,7 @@ export function ExportDataMenu({ appId, appSlug, variant = 'platform' }: { appId
       {EXPORT_OPTIONS.map(({ format, label, hint, icon: Icon, developer }, i) => (
         <div key={format}>
         {developer && !EXPORT_OPTIONS[i - 1]?.developer && (
-          <p className="border-t border-gray-100 px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:border-slate-800 dark:text-slate-500">
+          <p className="border-t border-gray-100 px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:border-slate-800 dark:text-slate-400">
             For developers
           </p>
         )}
@@ -109,6 +109,7 @@ export function ExportDataMenu({ appId, appSlug, variant = 'platform' }: { appId
         disabled={exporting !== null}
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-label={exporting ? 'Exporting…' : 'Export data'}
         className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium border border-gray-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-900/50 text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 ${ring}`}
       >
         {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}

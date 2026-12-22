@@ -43,12 +43,12 @@ function PaletteDoc({ spec, anchor, degraded }: { spec: NodeSpec; anchor: DOMRec
     >
       <p className="text-xs font-semibold text-gray-900 dark:text-white">{spec.label}</p>
       <p className="mt-1 text-[11px] leading-snug text-gray-500 dark:text-slate-400">{spec.doc ?? spec.description}</p>
-      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-gray-400 dark:text-slate-500">
+      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-gray-500 dark:text-slate-400">
         <span><span className="font-medium text-gray-500 dark:text-slate-400">In:</span> {handleSummary(spec.inputs)}</span>
         <span><span className="font-medium text-gray-500 dark:text-slate-400">Out:</span> {handleSummary(spec.outputs)}</span>
       </div>
       {spec.output && (
-        <p className="mt-1.5 text-[10px] leading-snug text-gray-400 dark:text-slate-500">
+        <p className="mt-1.5 text-[10px] leading-snug text-gray-500 dark:text-slate-400">
           <span className="font-medium text-gray-500 dark:text-slate-400">Output:</span> {spec.output}
         </p>
       )}
@@ -496,7 +496,7 @@ export function NodePalette({ onAddNode, context = EMPTY_FLOW_EDITOR_CONTEXT, co
         )}
       >
         {grouped.length === 0 && visibleUserSections.length === 0 && (
-          <p className="px-1 text-xs text-gray-400 dark:text-slate-500">No steps match "{query}".</p>
+          <p className="px-1 text-xs text-gray-500 dark:text-slate-400">No steps match "{query}".</p>
         )}
         {/* The user's own groups come first: someone who bothered to organise their palette
             put the things they reach for most into it. */}

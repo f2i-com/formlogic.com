@@ -85,7 +85,7 @@ class AppAiService
     }
 
     /**
-     * App AI as a command-line script needs it (bin/native-record-dispatch.php, bin/app-ai-worker.php),
+     * App AI as a command-line script needs it (bin/app-ai-worker.php),
      * wired as the web container wires it. PlanService is left out: the site builds it with plans
      * never enforced (public/index.php), so the answer is the same.
      */

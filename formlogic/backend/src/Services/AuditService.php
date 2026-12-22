@@ -75,6 +75,92 @@ class AuditService
         $this->write($action, $resourceType, $resourceId, $userId, $ipAddress, $details);
     }
 
+    /**
+     * The log, newest first, for the administrators who answer for it. `who` is part of an account's
+     * email address, or any id: rows that account wrote, and rows about it.
+     *
+     * @return array{events: list<array<string, mixed>>, next: int|null}
+     */
+    public function recent(string $area = '', string $who = '', ?int $before = null, int $limit = 50): array
+    {
+        $limit = max(1, min(100, $limit));
+        $where = ['a.sequence_number IS NOT NULL'];
+        $params = [];
+        if ($area !== '') {
+            $where[] = 'a.action LIKE ?';
+            $params[] = addcslashes($area, '%_\\') . '.%';
+        }
+        if ($who !== '') {
+            $find = $this->mysql->prepare('SELECT id FROM users WHERE email LIKE ? OR id = ? LIMIT 50');
+            $find->execute(['%' . addcslashes($who, '%_\\') . '%', $who]);
+            $ids = array_values(array_unique([...array_map('strval', $find->fetchAll(PDO::FETCH_COLUMN)), substr($who, 0, 36)]));
+            $marks = implode(',', array_fill(0, count($ids), '?'));
+            $where[] = "(a.user_id IN ({$marks}) OR a.resource_id IN ({$marks}))";
+            array_push($params, ...$ids, ...$ids);
+        }
+        if ($before !== null) {
+            $where[] = 'a.sequence_number < ?';
+            $params[] = $before;
+        }
+        $stmt = $this->mysql->prepare(
+            'SELECT a.sequence_number, a.action, a.resource_type, a.resource_id, a.details, a.ip_address, UNIX_TIMESTAMP(a.created_at) AS at,
+                    a.user_id, actor.email AS actor_email, subject.email AS subject_email
+             FROM audit_log a
+             LEFT JOIN users actor ON actor.id = a.user_id
+             LEFT JOIN users subject ON subject.id = a.resource_id
+             WHERE ' . implode(' AND ', $where) . '
+             ORDER BY a.sequence_number DESC LIMIT ' . ($limit + 1)
+        );
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $more = count($rows) > $limit;
+        $rows = array_slice($rows, 0, $limit);
+        return [
+            'events' => array_map(static fn (array $r): array => [
+                'id' => (int) $r['sequence_number'],
+                'at' => gmdate('c', (int) $r['at']),
+                'action' => $r['action'],
+                'actor' => $r['user_id'] === null ? null : ['id' => $r['user_id'], 'email' => $r['actor_email']],
+                'resourceType' => $r['resource_type'],
+                'resourceId' => $r['resource_id'],
+                'subjectEmail' => $r['subject_email'],
+                'ip' => $r['ip_address'],
+                'details' => $r['details'] === null ? null : json_decode((string) $r['details'], true),
+            ], $rows),
+            'next' => $more ? (int) end($rows)['sequence_number'] : null,
+        ];
+    }
+
+    /** `details` is a TEXT column: 65,535 bytes, past which strict SQL refuses the whole row. */
+    private const MAX_DETAILS_BYTES = 60000;
+
+    /**
+     * The details as stored. Some of them repeat what a request carried, so they are never allowed to
+     * cost the row: one that would not fit, or is not text, is recorded as such instead of being lost.
+     *
+     * @param array<string, mixed> $details
+     */
+    private static function detailsJson(array $details): string
+    {
+        if ($details === []) {
+            return '';
+        }
+        $json = json_encode($details, JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR);
+        if (is_string($json) && strlen($json) <= self::MAX_DETAILS_BYTES) {
+            return $json;
+        }
+        $kept = [];
+        foreach ($details as $key => $value) {
+            if (count($kept) < 40 && (is_int($value) || is_bool($value) || (is_string($value) && strlen($value) <= 500))) {
+                $kept[mb_strcut(mb_scrub((string) $key), 0, 100)] = $value;
+            }
+        }
+        return (string) json_encode(
+            $kept + ['detailsTooLong' => is_string($json) ? strlen($json) : true],
+            JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR
+        );
+    }
+
     private function write(
         string $action,
         string $resourceType,
@@ -127,7 +213,7 @@ class AuditService
                 : self::GENESIS_HASH;
 
             // Use the same detailsJson for both hashing and storage
-            $detailsJson = !empty($details) ? json_encode($details) : '';
+            $detailsJson = self::detailsJson($details);
             $detailsForStorage = $detailsJson !== '' ? $detailsJson : null;
             $ipForHash = $ipAddress ?? '';
             $timestamp = date('Y-m-d H:i:s');

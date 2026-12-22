@@ -340,6 +340,12 @@ class FormService
         $this->storeOps = new StoreOpService($this->mysql);
     }
 
+    /** The records of forms kept in an app's database, read where these forms' own databases are. */
+    public function tableRecords(NativeAppService $native): NativeTableRecords
+    {
+        return new NativeTableRecords($this->mysql, $this->sqlite, $native);
+    }
+
     /**
      * Get all forms for a user (or all if no user specified)
      * Supports both offset-based and cursor-based pagination.
@@ -556,6 +562,7 @@ class FormService
         if (!is_string($id)) {
             throw new \InvalidArgumentException('Invalid form id');
         }
+        self::assertText($data);
         $now = date('Y-m-d H:i:s');
 
         // Check if form already exists
@@ -565,6 +572,12 @@ class FormService
             $userId = $data['userId'] ?? null;
             if (!$userId || ($existing['userId'] ?? null) !== $userId) {
                 throw new \RuntimeException('A form with this ID already exists');
+            }
+            // This is the call that hands over a whole form, and a page that only had a row of the
+            // forms list sent it with no fields: every question went. Emptying a form is an edit of
+            // it (updateForm), so here an empty list says nothing about the fields.
+            if (($data['fields'] ?? null) === [] && ($existing['fields'] ?? []) !== []) {
+                unset($data['fields']);
             }
             return $this->updateForm($id, $data);
         }
@@ -729,6 +742,16 @@ class FormService
         $stmt->closeCursor();
     }
 
+    /** @param array<string, mixed> $data */
+    private static function assertText(array $data): void
+    {
+        foreach (['title' => 'Form title', 'description' => 'Form description'] as $key => $label) {
+            if (isset($data[$key]) && !is_string($data[$key])) {
+                throw new \InvalidArgumentException($label . ' must be text');
+            }
+        }
+    }
+
     public function updateForm(string $formId, array $data, ?string $actorUserId = null): ?array
     {
         // Check form exists
@@ -737,6 +760,7 @@ class FormService
             return null;
         }
 
+        self::assertText($data);
         $encryptionSchema = $data['encryptionSchema'] ?? null;
         unset($data['encryptionSchema']);
         $fieldsProvided = isset($data['fields']);
@@ -1266,21 +1290,38 @@ class FormService
                 $logicScript = $this->replaceFieldIds($logicScript, $idMapping);
             }
 
+            // The table an app keeps the original's records in is the original's: a copy that kept
+            // the link listed those records as its own, and clearing the copy cleared them.
+            $settings = is_array($original['settings'] ?? null) ? $original['settings'] : [];
+            unset($settings['nativeTableBinding']);
+
+            $screen = is_array($original['customScreen'] ?? null) ? $original['customScreen'] : null;
             $newData = [
                 'id' => $newId,
                 'userId' => $userId ?? $original['userId'],
                 'title' => mb_substr($original['title'], 0, 248) . ' (Copy)',
                 'description' => $original['description'],
                 'status' => 'draft',
-                'settings' => $original['settings'],
+                'settings' => $settings,
                 'theme' => $original['theme'],
                 'logicScript' => $logicScript,
                 'logicPrompt' => $original['logicPrompt'] ?? null,
                 'icon' => $original['icon'] ?? null,
+                'customScreen' => $screen === null ? null : $this->copyNamingTheNewForm($screen, $formId, $newId, $idMapping),
+                'customLogic' => is_array($original['customLogic'] ?? null)
+                    ? $this->copyNamingTheNewForm($original['customLogic'], $formId, $newId, $idMapping)
+                    : null,
                 'fields' => $newFields,
             ];
 
             $result = $this->createForm($newData);
+            // createForm marks a screen as the owner's own work. A copy of someone else's keeps
+            // the limits the original runs under.
+            $trust = $screen['_trust'] ?? 'owner';
+            if ($result && $trust !== 'owner' && in_array($trust, ['verified', 'untrusted'], true)) {
+                $this->setCustomScreenTrust($newId, $trust, is_array($screen['_provenance'] ?? null) ? $screen['_provenance'] : []);
+                $result = $this->getForm($newId) ?? $result;
+            }
             $this->mysql->commit();
             return $result;
         } catch (\Exception $e) {
@@ -1430,16 +1471,47 @@ class FormService
     /**
      * Replace field ID references in an expression or script string.
      * Uses word-boundary matching to avoid partial replacements.
-     * Replaces longest IDs first to prevent substring conflicts.
+     * In one pass, so that an id just written is never taken for another field's old one: two
+     * fields that swap ids both came out as the same field.
      */
     private function replaceFieldIds(string $text, array $idMapping): string
     {
-        // Sort by key length descending to replace longest matches first
-        uksort($idMapping, fn($a, $b) => strlen($b) - strlen($a));
-        foreach ($idMapping as $oldId => $newId) {
-            $text = preg_replace('/\b' . preg_quote($oldId, '/') . '\b/', $newId, $text);
+        if ($idMapping === []) {
+            return $text;
         }
-        return $text;
+        $ids = array_map(static fn ($id): string => preg_quote((string) $id, '/'), array_keys($idMapping));
+        // The longest first: "a-b" is not the field "a".
+        usort($ids, static fn (string $a, string $b): int => strlen($b) <=> strlen($a));
+        return preg_replace_callback(
+            '/\b(?:' . implode('|', $ids) . ')\b/',
+            static fn (array $found): string => (string) $idMapping[$found[0]],
+            $text
+        ) ?? $text;
+    }
+
+    /**
+     * A form's screen or app logic as its copy holds it: field ids that changed are the copy's
+     * (a value that is one, and any named in code), and the form it names is the copy.
+     *
+     * @param array<array-key, mixed> $part
+     * @param array<string, string> $idMapping
+     * @return array<array-key, mixed>
+     */
+    private function copyNamingTheNewForm(array $part, string $formId, string $newId, array $idMapping): array
+    {
+        $isStyle = is_string($part['path'] ?? null) && str_ends_with(strtolower($part['path']), '.css');
+        foreach ($part as $key => $value) {
+            if (is_array($value)) {
+                $part[$key] = $this->copyNamingTheNewForm($value, $formId, $newId, $idMapping);
+            } elseif (is_string($value) && isset($idMapping[$value])) {
+                $part[$key] = $idMapping[$value];
+            } elseif (is_string($value)) {
+                $value = str_replace($formId, $newId, $value);
+                $isCode = in_array($key, ['html', 'js', 'ts', 'content', 'source', 'code'], true) && !$isStyle;
+                $part[$key] = $isCode ? $this->replaceFieldIds($value, $idMapping) : $value;
+            }
+        }
+        return $part;
     }
 
     /**

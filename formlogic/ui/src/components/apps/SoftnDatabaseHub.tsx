@@ -176,6 +176,8 @@ export function SoftnDatabaseHub({
   if (!isOwner || readOnly) return null;
 
   const isSharingAnother = !!linkState?.sharedDatabaseAppId && linkState.databaseOwner && linkState.databaseOwner.id !== app.id;
+  // The app whose database this one shares has been deleted.
+  const ownerMissing = !!linkState?.sharedDatabaseAppId && linkState.sharedDatabaseAppId !== app.id && !linkState.databaseOwner;
   const connectedCount = linkState?.connectedApps.length ?? 0;
   const linkedFormsCount = linkState?.linkedForms.length ?? 0;
 
@@ -617,6 +619,7 @@ export function SoftnDatabaseHub({
                     className="h-10 min-w-0 flex-1 cursor-pointer rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                   >
                     <option value="">Use {app.name}&rsquo;s own database</option>
+                    {ownerMissing && <option value={linkState.sharedDatabaseAppId ?? ''} disabled>Database of a deleted app</option>}
                     {(linkState?.eligibleTargets ?? []).map((t) => (
                       <option key={t.id} value={t.id}>
                         Share database of: {t.name} ({t.formDatabase ? 'Form App SQLite' : 'SoftN App'}{t.tables !== null ? ` · ${t.tables} tables` : ''})
@@ -638,7 +641,12 @@ export function SoftnDatabaseHub({
                     Other apps already connect to this app&rsquo;s database. Unlink them first if you want this app to point elsewhere.
                   </p>
                 )}
-                {isSharingAnother && (
+                {ownerMissing && (
+                  <p role="alert" className="mt-2 text-xs font-medium text-amber-800 dark:text-amber-300">
+                    The app whose database {app.name} used has been deleted. Restore it from the Recycle bin, or choose another database here.
+                  </p>
+                )}
+                {(isSharingAnother || ownerMissing) && (
                   <Button
                     size="sm"
                     variant="outline"
