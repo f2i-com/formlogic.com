@@ -6,7 +6,7 @@
       "guest-api.mjs": "b068b98b2da73efc5eff9326acef9dc97a4df2026586dfa7b604e11647871f21",
       "workloads.py": "4d8025124bba56004ea83e206d31aa7243e6d5c16ba1d8a52a4e3060f65c8be4",
       "InstalledScenarioFixture.php": "d2d3cb63b63e707a62de931f42a41b05124b4528bafa60984b5028cf7836867b",
-      "NativeAppService.php": "4c7b2d71f5355c9c1b4f13cdd5af85f1066736adb16b27a634ddf39089d4342e"
+      "NativeAppService.php": "7c686011fbccafb0de97160f2093c518ef33a6d2df8fde5bb391af182976c2ec"
     },
     "release": {
       "src/Services/Suites/SuiteBlueprint.php": "72aa123751e6cb78a1485ac94fbd14d7fdec276780ff2824ff9cbef198633df5",
@@ -38,39 +38,39 @@
       "test": "6cc895c4dca5fc08e485001a16bd3d56cbf0f514fbbda4002b8188b516d5752d"
     },
     "runtime": {
-      "LICENSE": "58551bf145e70cc54f76e849067576acdfa2c92c2fd69ab5dc33b8c6bd4e4d63",
-      "NOTICE": "c16b3e0c32a0043e1e16a98d18c1d0374139713261e68b6cd7798d2524c172eb",
-      "SOFTN-RUNNER-THIRD-PARTY-LICENSES.txt": "3a78fc1f7665cced2d5998ecfcd81efd13213b4a5437f034d47975e9fad13dc5",
-      "ZIPP-THIRD-PARTY-LICENSES.txt": "d446f547fb21b6d9d95d7e3df7de7da5489f16684ba4a9eaf289fbde6bfc9834",
       "bin/softn-runner-linux-x86_64": "8b29861abe26d2029e58e3ecf3b8a5ab4fd4b12d96540682a3b9dbe1dac6e012",
       "bin/softn-runner-windows-x86_64.exe": "c6bbd7733b434cbfc198a692e25656c7cc2efd455a836d86f16ac84eea8ade86",
       "container-backend.mjs": "73281b8ea1419d8893872c4410ccfdd6d5fce5bc97417e90c5f5c564da2fc431",
       "crypto.mjs": "8f0bf018975abbe7ca43e51026b96669632be5c904e904b59bcd881a9d85e6a0",
       "directive-prologue.mjs": "bc1689392701b25788a45a03c3a7be62e19b40d13fc5d84f158a634c60f77540",
       "host-protocol.json": "74bb077291ce87f84268a9cb0372025d3758165a08e137a14d0b58307bf6c2af",
+      "LICENSE": "58551bf145e70cc54f76e849067576acdfa2c92c2fd69ab5dc33b8c6bd4e4d63",
       "migrations.mjs": "a85a59b04c7b61420ddfc4b11144d015ae3cf1207818b3551473b06b2f1b856e",
+      "NOTICE": "c16b3e0c32a0043e1e16a98d18c1d0374139713261e68b6cd7798d2524c172eb",
       "provenance.json": "c85204b55eb4cd4184c3f71fc28b5dc15d21c24635c3dce226183b7b5f67472f",
       "record-events.mjs": "0062f0aceac3a965c4e7ef27b897ddc23bf0ae8b6c08ed53d2f265a5c7c6581e",
       "request-hook.mjs": "a697c6bd8be7d9333b1b95d1d6ff0c31d0b9e056a4b9e80c4314737e742c8da0",
       "request-worker.mjs": "035aa0944acd984f26ec24f05bfb01ecb1d67c140efba72aa0da2b6ee541b908",
       "runner.mjs": "a06525e985cc75d750868871b1bcfbf6d14a3bda7dab69c9cb68fe6d4ad2fa4d",
+      "SOFTN-RUNNER-THIRD-PARTY-LICENSES.txt": "3a78fc1f7665cced2d5998ecfcd81efd13213b4a5437f034d47975e9fad13dc5",
       "sql.mjs": "571dbec27043ee421393a8c8c8e4981f64bfc7b3046787f31c58432da90b662c",
       "time.mjs": "d54d59a0077921e213d8543b283b2c264da48fe9f462adbacee0751f62ab9e47",
-      "wasm/SOURCE.json": "231877bf76db38559850a92b86d3419ba17820f9965b39fbd38c1b0d28e0967e",
       "wasm/container/zipp-php.glue.js": "7fef00fbea2e95e4359832ec7fd2c940080e2084c2305e1f056aef72ca8d42b3",
       "wasm/container/zipp-php.wasm": "736dc83d641226fbeb329ba29e634a02e777d108fd491fd16a744f8fda4cc787",
       "wasm/container/zipp-rust.glue.js": "da4bf5b8f13df6995f8cf6b57fdb7dc7ed97d07392ffec0cb3dbfb3b8eb44574",
       "wasm/container/zipp-rust.wasm": "f49f6cb0ed807d614d009214c7aa0d1039903211d7f1e77b0fca17d3276a3871",
       "wasm/container/zipp-typescript.glue.js": "676f34b811b5d1da44f4528581602806b9157c78654f0780fe786e8c152b830e",
       "wasm/container/zipp-typescript.wasm": "21501070a5c86ae6683529f5c70faae42135a29d7ee14e41d198f8588ee526d0",
+      "wasm/SOURCE.json": "231877bf76db38559850a92b86d3419ba17820f9965b39fbd38c1b0d28e0967e",
       "wasm/zipp_wasm.mjs": "7339f5be8a833a241c6ca45ee3494c5061b450b8a319db7333a608a4bae1a08c",
       "wasm/zipp_wasm_bg.wasm": "73aec86a847ebc4288376e11c69581666bb5fbd3a6e01ceb77e13a30494b8bb8",
-      "wasm-host.mjs": "0b263503678e1f0aab22f4b219b0e031ffaf2a91d48003472c4fbc94d5b69ddc"
+      "wasm-host.mjs": "0b263503678e1f0aab22f4b219b0e031ffaf2a91d48003472c4fbc94d5b69ddc",
+      "ZIPP-THIRD-PARTY-LICENSES.txt": "d446f547fb21b6d9d95d7e3df7de7da5489f16684ba4a9eaf289fbde6bfc9834"
     }
   },
   "batches": [
     {
-      "driver": "091f6b589fd0e8c5e38f6325e797ec11a4d22a594bb6f67b5c77b87e87ee6225",
+      "driver": "b068b98b2da73efc5eff9326acef9dc97a4df2026586dfa7b604e11647871f21",
       "cases": [
         "FL-002",
         "FL-003",
@@ -89,9 +89,11 @@
         "FL-017",
         "FL-018",
         "FL-019",
+        "FL-020",
         "FL-024",
         "FL-027",
         "FL-029",
+        "FL-030",
         "FL-031",
         "FL-032",
         "FL-038",
@@ -246,6 +248,7 @@
         "S13",
         "S14",
         "S15",
+        "S16",
         "S17",
         "S18",
         "S19",
@@ -256,22 +259,8 @@
         "S24",
         "S25"
       ],
-      "retryRequired": [
-        "FL-020",
-        "FL-030",
-        "S16"
-      ],
-      "evidence": "8cafc8bc248d96be7912edfcd03bc6065ff88165af6e82d5e3bfa2b102d4cde4"
-    },
-    {
-      "driver": "b068b98b2da73efc5eff9326acef9dc97a4df2026586dfa7b604e11647871f21",
-      "cases": [
-        "FL-020",
-        "FL-030",
-        "S16"
-      ],
       "retryRequired": [],
-      "evidence": "8333cbbc1f58716d0040634533e241dde6dd015b83a19fcd6eb985bb605e3956"
+      "evidence": "d4913d71ef24ce01fb72355bc39e971c09bb939a589ae9598df7dac1de0d1581"
     }
   ],
   "counts": {

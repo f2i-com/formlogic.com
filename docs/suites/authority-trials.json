@@ -13,7 +13,7 @@
     "formlogic/backend/resources/suites/pack-pins.json": "e24cf8874341676c1dc93b02d849ac977e973f4a1cda96c0d80c53ca19d01212",
     "formlogic/backend/resources/workspace/suite-adapters.v1.json": "9b7cd0a9fdea918a7993bdd5519bc14a859cbd657826a30cfc72aaf6dcdccde5",
     "formlogic/backend/src/Services/AppUserService.php": "d73e804cba9e98f399d226521500cfaad311949bd2b2bd954d2ddfb7c9a08661",
-    "formlogic/backend/src/Services/NativeAppService.php": "4c7b2d71f5355c9c1b4f13cdd5af85f1066736adb16b27a634ddf39089d4342e",
+    "formlogic/backend/src/Services/NativeAppService.php": "7c686011fbccafb0de97160f2093c518ef33a6d2df8fde5bb391af182976c2ec",
     "formlogic/backend/src/Services/Suites/SuiteBlueprint.php": "af391dca460b502cbad28fefa2d36f7aac7b347ff704e5beb36500de363be47c",
     "formlogic/backend/src/Services/Suites/SuiteCatalogue.php": "5020bf7614b44817dbb104b9acc0832c4e4b12d119ce0bcef9305b4cc518368e",
     "formlogic/backend/src/Services/Suites/SuiteFailure.php": "b90c5add88e650e0c6709f0b0fe5d2258b49957c50baa53b81e7adb5d8f0846b",
