@@ -142,7 +142,8 @@ final class MarketplaceDemoPlanTest extends TestCase
         self::assertFalse($plan->setup('Sample')['seed_starter_kits']);
         $this->sandbox(['/api/setup' => [200, '{"demo_counts":{"events":3}}']])
             ->ensureBundledDemoInstalled($slug, $this->archive(), 'Sample');
-        self::assertSame([['/api/setup', $plan->setup('Sample')]], $this->calls);
+        // Set up once, then opened once as its owner.
+        self::assertSame([['/api/setup', $plan->setup('Sample')], ['/api/team', null]], $this->calls);
         $required = MarketplaceDemoPlan::resolve($slug, ['seed' => 'required', 'expectedRows' => ['events' => 3]]);
         self::assertArrayNotHasKey('seed_starter_kits', $required->setup('Sample'));
         self::assertArrayNotHasKey('load_demo', $required->setup('Sample'));
@@ -322,7 +323,22 @@ final class MarketplaceDemoPlanTest extends TestCase
         $id = $this->sandbox(['/api/sample/load' => [405, '']])->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop');
         self::assertSame(1, $this->removed);
         self::assertSame($id, $this->sandbox()->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop'));
-        self::assertSame(['/api/setup','/api/sample/load','/api/setup','/api/sample/load','/api/demo/load'], array_column($this->calls, 0));
+        self::assertSame(['/api/setup','/api/sample/load','/api/setup','/api/sample/load','/api/demo/load','/api/team'], array_column($this->calls, 0));
+    }
+
+    /** One prepared before templates were opened once, or that could not be opened then, is opened by the next preview. */
+    public function testAReadyTemplateIsOpenedAsItsOwnerOnceAndAFailureToIsTriedAgain(): void
+    {
+        $id = $this->sandbox(['/api/team' => [0, '']])->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop');
+        $opened = fn(): int => count(array_keys(array_column($this->calls, 0), '/api/team', true));
+        self::assertSame(1, $opened());
+        self::assertSame($id, $this->sandbox(['/api/team' => [500, '']])->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop'));
+        self::assertSame(2, $opened());
+        self::assertSame($id, $this->sandbox(['/api/team' => [404, '']])->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop'));
+        self::assertSame(3, $opened());
+        self::assertSame($id, $this->sandbox()->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop'));
+        self::assertSame(3, $opened());
+        self::assertSame(0, $this->removed);
     }
 
     public function testOptionalAbsentRoutesAndExplicitEmptyAreDistinct(): void
@@ -354,6 +370,35 @@ final class MarketplaceDemoPlanTest extends TestCase
         $body = (string) $res->getBody();
         self::assertStringNotContainsString('sensitive', $body);
         self::assertSame($code, json_decode($body, true)['code']);
+    }
+
+    /** What a visitor's own request in an open preview says: the service's refusals, and nothing internal. */
+    public function testAFailedPreviewRequestKeepsInternalWordsToTheLog(): void
+    {
+        $log = tempnam(sys_get_temp_dir(), 'fl-demo-log');
+        $before = ini_set('error_log', $log);
+        try {
+            foreach ([[new \PDOException('sensitive: no such table'), 500, false], [new \RuntimeException('sensitive path'), 500, false],
+                [new \RuntimeException('Sandbox session has expired.', 410), 410, true]] as [$error, $status, $said]) {
+                $catalog = $this->createMock(PackCatalogService::class);
+                $catalog->method('getCatalogBySlug')->willReturn(['demo_enabled' => 1]);
+                $sandbox = $this->createMock(MarketplaceSandboxService::class);
+                $sandbox->method('handleBackendRequest')->willThrowException($error);
+                $controller = new MarketplaceController(
+                    $catalog, $this->createMock(AppService::class), $this->createMock(NativeAppService::class),
+                    $sandbox, $this->createMock(MarketplaceCommerceService::class), $this->createMock(MemberPluginService::class)
+                );
+                $request = (new ServerRequestFactory())->createServerRequest('POST', 'https://example.test/')->withParsedBody(['token' => 't', 'path' => '/api/x']);
+                $res = $controller->demoBackendRequest($request, new Response(), ['slug' => 'shop']);
+                self::assertSame($status, $res->getStatusCode());
+                self::assertSame($said, str_contains((string) $res->getBody(), $error->getMessage()));
+                self::assertStringNotContainsString('sensitive', (string) $res->getBody());
+                self::assertSame(!$said, str_contains((string) file_get_contents($log), $error->getMessage()));
+            }
+        } finally {
+            ini_set('error_log', (string) $before);
+            unlink($log);
+        }
     }
 
     public static function errors(): array

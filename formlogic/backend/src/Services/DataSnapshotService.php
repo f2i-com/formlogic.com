@@ -433,12 +433,18 @@ final class DataSnapshotService
         if (!is_dir($dir)) {
             return;
         }
-        $it = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST,
-        );
-        foreach ($it as $item) {
-            $item->isDir() ? @rmdir($item->getPathname()) : @unlink($item->getPathname());
+        // Two requests can sweep the same ended snapshot at once: a folder the other one has just
+        // removed is no failure.
+        try {
+            $it = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
+                \RecursiveIteratorIterator::CHILD_FIRST,
+                \RecursiveIteratorIterator::CATCH_GET_CHILD,
+            );
+            foreach ($it as $item) {
+                $item->isDir() ? @rmdir($item->getPathname()) : @unlink($item->getPathname());
+            }
+        } catch (\UnexpectedValueException) {
         }
         @rmdir($dir);
     }
@@ -460,7 +466,7 @@ final class DataSnapshotService
                 continue;
             }
             $dir = $this->snapshotRoot . '/' . $entry;
-            if (is_dir($dir) && filemtime($dir) < time() - self::SNAPSHOT_TTL_SECONDS) {
+            if (is_dir($dir) && (@filemtime($dir) ?: PHP_INT_MAX) < time() - self::SNAPSHOT_TTL_SECONDS) {
                 $this->purgeSnapshotFiles($entry);
                 $this->artifacts->finishDelete($entry);
             }

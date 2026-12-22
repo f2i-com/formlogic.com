@@ -32,6 +32,45 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         $this->sandbox = new MarketplaceSandboxService($this->native, $this->tmpRoot . '/sandboxes', 'test-secret-key-for-unit-tests');
     }
 
+    /** Two previews opened at once both clear the sessions that have ended; neither may fail for it. */
+    public function testSessionsThatEndedAreClearedByTwoVisitorsAtOnce(): void
+    {
+        $root = $this->tmpRoot . '/sandboxes';
+        for ($i = 0; $i < 150; $i++) {
+            $dir = $root . '/sbx' . str_pad((string) $i, 24, '0', STR_PAD_LEFT);
+            mkdir($dir . '/private/data', 0700, true);
+            file_put_contents($dir . '/meta.json', '{"expiresAt":1}');
+            file_put_contents($dir . '/private/data/application.sqlite', 'x');
+        }
+        $autoload = var_export(dirname(__DIR__, 2) . '/vendor/autoload.php', true);
+        $go = $this->tmpRoot . '/go';
+        $code = 'require ' . $autoload . ';'
+            . '$s = new FormLogic\Services\MarketplaceSandboxService(new FormLogic\Services\NativeAppService('
+            . var_export($this->tmpRoot . '/native', true) . '), ' . var_export($root, true) . ', "test-secret-key-for-unit-tests");'
+            . 'echo "ready\n"; $until = microtime(true) + 60;'
+            . 'while (!is_file(' . var_export($go, true) . ')) { clearstatcache(); if (microtime(true) > $until) exit(2); }'
+            . '$s->sweepExpired(); echo "swept";';
+        $script = $this->tmpRoot . '/sweep.php';
+        file_put_contents($script, '<?php ' . $code);
+        $running = [];
+        for ($i = 0; $i < 3; $i++) {
+            $process = proc_open([PHP_BINARY, '-d', 'xdebug.mode=off', $script], [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
+            self::assertIsResource($process);
+            $running[] = [$process, $pipes[1]];
+        }
+        foreach ($running as [, $out]) self::assertSame("ready\n", fgets($out));
+        touch($go);
+        foreach ($running as [$process, $out]) {
+            $said = stream_get_contents($out);
+            fclose($out);
+            proc_close($process);
+            self::assertSame('swept', $said);
+        }
+        // What one of them could not remove while another had it open goes with the next.
+        $this->sandbox->sweepExpired();
+        self::assertSame([], glob($root . '/sbx*'));
+    }
+
     protected function tearDown(): void
     {
         if (is_dir($this->tmpRoot)) {

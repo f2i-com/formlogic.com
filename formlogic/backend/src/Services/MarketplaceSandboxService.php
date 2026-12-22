@@ -269,11 +269,15 @@ HTML;
             $previous = is_file($state) ? trim((string) file_get_contents($state)) : '';
             if ($this->native->project($demoAppId) !== null) {
                 if (in_array($previous, ['ready', 'unsupported', 'empty', 'partial', 'failed'], true)
-                    || ($previous === '' && $plan->revision() === '')) return $demoAppId;
+                    || ($previous === '' && $plan->revision() === '')) {
+                    if ($previous === 'ready') $this->openTemplate($demoAppId, $publicOrigin);
+                    return $demoAppId;
+                }
                 // Only our never-published disposable template is retried. Never seed a partial DB again.
                 if ($previous !== 'preparing') throw new MarketplaceDemoFailure('storage');
                 $this->native->remove($demoAppId);
             }
+            if (is_file($state . '-opened')) unlink($state . '-opened');
             if (!file_put_contents($state, 'preparing')) throw new MarketplaceDemoFailure('storage');
             try {
                 $status = $this->installTemplate($demoAppId, $archivePath, $businessName, $publicOrigin, $plan);
@@ -285,9 +289,32 @@ HTML;
                 throw new MarketplaceDemoFailure($e->getCode() === 429 ? 'busy' : 'failed');
             }
             if (!file_put_contents($state, $status)) throw new MarketplaceDemoFailure('storage');
+            if ($status === 'ready') $this->openTemplate($demoAppId, $publicOrigin);
             return $demoAppId;
         } finally {
             fclose($lock);
+        }
+    }
+
+    /**
+     * Open a prepared template once, as its owner. A business app loaded with sample data adds its
+     * owner to the team on their first request, and its page opens with several at once: in a
+     * visitor's fresh copy two of them tried to add the same person and one failed. Every copy
+     * made after this has the owner in it. An app without the path answers 404, which is as good.
+     */
+    private function openTemplate(string $demoAppId, string $publicOrigin): void
+    {
+        $opened = $this->templateState($demoAppId) . '-opened';
+        if (is_file($opened)) return;
+        try {
+            $this->native->ownedBy($demoAppId, self::DEMO_OWNER);
+            $reply = $this->native->containerRequest($demoAppId, [
+                'method' => 'GET', 'path' => '/api/team', 'query' => '', 'headers' => [], 'bodyBase64' => '',
+            ] + NativeAppService::containerAddress($publicOrigin), self::guestOwner($demoAppId));
+            if ((int) ($reply['status'] ?? 500) < 500 && ($reply['status'] ?? 0) !== 429) file_put_contents($opened, '1');
+        } catch (\Throwable $e) {
+            // The preview works without it; the next one tries again.
+            error_log('Marketplace sandbox template could not be opened: ' . $e->getMessage());
         }
     }
 
@@ -488,6 +515,8 @@ HTML;
             'renderMode' => $info['renderMode'],
             'expiresAt' => $expiresAt,
             'createdAt' => time(),
+            // To the fraction: which of several opened in one second came first.
+            'openedAt' => microtime(true),
             'visitor' => $visitor,
         ];
         file_put_contents($sessionDir . '/meta.json', json_encode($meta, JSON_THROW_ON_ERROR));
@@ -1743,13 +1772,12 @@ JS;
         }
     }
 
-    /** Lazily remove expired visitor sandbox directories. */
     /**
      * Remove every session that has ended, and answer the ones that have not. Called for each new
      * session and by the minute's dispatcher (bin/native-record-dispatch.php), so a visitor's
      * records don't stay until somebody else opens a demo.
      *
-     * @return array<string, array{visitor: ?string, usedAt: int}> by directory
+     * @return array<string, array{visitor: ?string, usedAt: int|float}> by directory
      */
     public function sweepExpired(): array
     {
@@ -1763,7 +1791,7 @@ JS;
                 $this->removeDirRecursive($dir);
                 continue;
             }
-            $used = [(int) ($meta['createdAt'] ?? 0)];
+            $used = [(float) ($meta['openedAt'] ?? $meta['createdAt'] ?? 0)];
             foreach (['/ui-state.json', '/private/data/application.sqlite', '/private/data/application.sqlite-wal'] as $file) {
                 $used[] = is_file($dir . $file) ? (int) @filemtime($dir . $file) : 0;
             }
@@ -1779,17 +1807,28 @@ JS;
         if (!$resolved || !$base || dirname($resolved) !== $base || !str_starts_with(basename($resolved), 'sbx')) {
             return;
         }
-        $it = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($resolved, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST
-        );
-        foreach ($it as $entry) {
-            if ($entry->isLink() || !$entry->isDir()) {
-                @unlink($entry->getPathname());
-            } else {
-                @rmdir($entry->getPathname());
+        // Two visitors who open a preview at once both clear the same ended sessions, and a folder
+        // the other one has just removed is no failure. What is left goes with the next sweep, so
+        // the session's own record, which says it has ended, is the last thing removed.
+        $record = $resolved . DIRECTORY_SEPARATOR . 'meta.json';
+        try {
+            $it = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($resolved, \FilesystemIterator::SKIP_DOTS),
+                \RecursiveIteratorIterator::CHILD_FIRST,
+                \RecursiveIteratorIterator::CATCH_GET_CHILD
+            );
+            foreach ($it as $entry) {
+                if ($entry->getPathname() === $record) continue;
+                if ($entry->isLink() || !$entry->isDir()) {
+                    @unlink($entry->getPathname());
+                } else {
+                    @rmdir($entry->getPathname());
+                }
             }
+        } catch (\UnexpectedValueException) {
         }
+        if (array_diff(@scandir($resolved) ?: [], ['.', '..', 'meta.json']) !== []) return;
+        @unlink($record);
         @rmdir($resolved);
     }
 }

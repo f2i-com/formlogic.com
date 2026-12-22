@@ -226,7 +226,14 @@ final class ContainerRequestAddressTest extends TestCase
             $this->assertSame(['localhost:8080', false], [$setUp['host'] ?? null, $setUp['https'] ?? null]);
         }
         $this->assertSame(['/api/setup', '/api/sample/load'], [$calls[2][2]['path'], $calls[3][2]['path']]);
-        $this->assertCount($fallback ? 5 : 4, $calls);
+        // One whose sample loaded is then opened once as its owner, counted and told the address too.
+        $opened = $fallback || $sampleStatus === 200;
+        $this->assertCount(($fallback ? 5 : 4) + ($opened ? 2 : 0), $calls);
+        if ($opened) {
+            [$owned, $open] = [$calls[count($calls) - 2], $calls[count($calls) - 1]];
+            $this->assertSame(['ownedBy', $demoAppId, MarketplaceSandboxService::DEMO_OWNER], $owned);
+            $this->assertSame(['containerRequest', 'GET', '/api/team', 'localhost:8080'], [$open[0], $open[2]['method'], $open[2]['path'], $open[2]['host'] ?? null]);
+        }
         if ($fallback) {
             $expected = array_replace($calls[3][2], ['path' => '/api/demo/load']);
             $this->assertSame(['containerRequest', $demoAppId, $expected], $calls[4]);

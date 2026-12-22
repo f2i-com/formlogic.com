@@ -393,7 +393,36 @@ class MarketplaceController
             return $this->jsonError($response->withHeader('Retry-After', '15'), 'The sandbox is busy.', 429, 'demo_capacity');
         }
         $status = in_array($failure->getCode(), [400,403,404,410,422], true) ? $failure->getCode() : 500;
+        if ($status === 500) self::logDemoFailure($failure);
         return $this->jsonError($response, 'This preview is unavailable.', $status, $status === 410 ? 'demo_expired' : 'demo_unavailable');
+    }
+
+    /**
+     * A failure while a preview is open. The service's own refusals carry a status and are said as
+     * they are; anything else can name tables, paths or the runtime, so a visitor gets general words.
+     *
+     * @param list<int> $said the statuses this route answers with the message
+     */
+    private function demoRequestFailure(Response $response, RuntimeException $failure, array $said): Response
+    {
+        if (in_array($failure->getCode(), $said, true)) {
+            return $this->jsonError($response, $failure->getMessage(), $failure->getCode());
+        }
+        self::logDemoFailure($failure);
+        return $this->jsonError($response, 'The preview could not finish this. Please try again.', 500);
+    }
+
+    /** The database's own words name tables and columns, and the request was not at fault. */
+    private function databaseFailure(Response $response, \PDOException $failure): Response
+    {
+        error_log('Marketplace database failure: ' . $failure->getMessage());
+        return $this->jsonError($response, 'The marketplace could not finish this. Please try again.', 500);
+    }
+
+    /** The visitor is told only that it failed, so the reason goes to the log. */
+    private static function logDemoFailure(\Throwable $failure): void
+    {
+        error_log('Marketplace preview failed: ' . get_class($failure) . ': ' . $failure->getMessage());
     }
 
     /**
@@ -465,7 +494,8 @@ class MarketplaceController
         } catch (RuntimeException $e) {
             // 429: every worker the site's demos may hold is busy rendering one (MarketplaceSandboxService::DEMO_OWNER).
             $status = in_array($e->getCode(), [400, 403, 404, 410, 429], true) ? $e->getCode() : 500;
-            $response->getBody()->write($e->getMessage());
+            if ($status === 500) self::logDemoFailure($e);
+            $response->getBody()->write($status === 500 ? 'This preview is unavailable.' : $e->getMessage());
             return $response->withStatus($status)->withHeader('Content-Type', 'text/plain; charset=utf-8')->withHeader('Cache-Control', 'no-store');
         }
     }
@@ -526,8 +556,7 @@ class MarketplaceController
             ]);
             return $this->jsonResponse($response->withHeader('Cache-Control', 'no-store'), $result);
         } catch (RuntimeException $e) {
-            $status = in_array($e->getCode(), [400, 403, 404, 410, 429], true) ? $e->getCode() : 500;
-            return $this->jsonError($response, $e->getMessage(), $status);
+            return $this->demoRequestFailure($response, $e, [400, 403, 404, 410, 429]);
         }
     }
 
@@ -589,8 +618,7 @@ class MarketplaceController
         } catch (InvalidArgumentException $e) {
             return $this->jsonError($response, $e->getMessage(), 400);
         } catch (RuntimeException $e) {
-            $status = in_array($e->getCode(), [400, 403, 404, 410, 422, 429], true) ? $e->getCode() : 500;
-            return $this->jsonError($response, $e->getMessage(), $status);
+            return $this->demoRequestFailure($response, $e, [400, 403, 404, 410, 422, 429]);
         }
     }
 
@@ -613,8 +641,7 @@ class MarketplaceController
         } catch (InvalidArgumentException $e) {
             return $this->jsonError($response, $e->getMessage(), 400);
         } catch (RuntimeException $e) {
-            $status = in_array($e->getCode(), [400, 403, 404, 410, 422], true) ? $e->getCode() : 500;
-            return $this->jsonError($response, $e->getMessage(), $status);
+            return $this->demoRequestFailure($response, $e, [400, 403, 404, 410, 422]);
         }
     }
 
@@ -640,8 +667,7 @@ class MarketplaceController
         } catch (InvalidArgumentException $e) {
             return $this->jsonError($response, $e->getMessage(), 400);
         } catch (RuntimeException $e) {
-            $status = in_array($e->getCode(), [400, 403, 404, 410, 422], true) ? $e->getCode() : 500;
-            return $this->jsonError($response, $e->getMessage(), $status);
+            return $this->demoRequestFailure($response, $e, [400, 403, 404, 410, 422]);
         }
     }
 
@@ -668,8 +694,7 @@ class MarketplaceController
         } catch (InvalidArgumentException $e) {
             return $this->jsonError($response, $e->getMessage(), 400);
         } catch (RuntimeException $e) {
-            $status = in_array($e->getCode(), [400, 403, 404, 410, 422], true) ? $e->getCode() : 500;
-            return $this->jsonError($response, $e->getMessage(), $status);
+            return $this->demoRequestFailure($response, $e, [400, 403, 404, 410, 422]);
         }
     }
 
@@ -696,8 +721,7 @@ class MarketplaceController
         } catch (InvalidArgumentException $e) {
             return $this->jsonError($response, $e->getMessage(), 400);
         } catch (RuntimeException $e) {
-            $status = in_array($e->getCode(), [400, 403, 404, 410, 422], true) ? $e->getCode() : 500;
-            return $this->jsonError($response, $e->getMessage(), $status);
+            return $this->demoRequestFailure($response, $e, [400, 403, 404, 410, 422]);
         }
     }
 
@@ -719,6 +743,8 @@ class MarketplaceController
         try {
             $license = $this->commerce->purchaseOrClaim($catalog, $userId, is_array($body) ? $body : []);
             return $this->jsonResponse($response, ['success' => true, 'license' => $license], 201);
+        } catch (\PDOException $e) {
+            return $this->databaseFailure($response, $e);
         } catch (RuntimeException $e) {
             $status = in_array($e->getCode(), [400, 402, 403, 404], true) ? $e->getCode() : 400;
             return $this->jsonError($response, $e->getMessage(), $status);
@@ -854,6 +880,8 @@ class MarketplaceController
                 ], 201);
             } catch (InvalidArgumentException $e) {
                 return $this->jsonError($response, $e->getMessage(), 400);
+            } catch (\PDOException $e) {
+                return $this->databaseFailure($response, $e);
             } catch (RuntimeException $e) {
                 $status = $e->getCode() === 409 || str_contains(strtolower($e->getMessage()), 'already installed') ? 409 : 400;
                 return $this->jsonError($response, $e->getMessage(), $status);
@@ -872,6 +900,8 @@ class MarketplaceController
             return $this->jsonResponse($response, ['success' => true] + $result, 201);
         } catch (InvalidArgumentException $e) {
             return $this->jsonError($response, $e->getMessage(), 400);
+        } catch (\PDOException $e) {
+            return $this->databaseFailure($response, $e);
         } catch (RuntimeException $e) {
             $status = in_array($e->getCode(), [400, 402, 403, 404, 409, 422], true) ? $e->getCode() : 400;
             $code = $status === 402 ? 'license_required' : null;
@@ -922,6 +952,8 @@ class MarketplaceController
         try {
             $plugin = $this->memberPlugins->updateMemberPlugin($userId, (string) ($args['id'] ?? ''), is_array($body) ? $body : []);
             return $this->jsonResponse($response, ['plugin' => $plugin]);
+        } catch (\PDOException $e) {
+            return $this->databaseFailure($response, $e);
         } catch (RuntimeException $e) {
             return $this->jsonError($response, $e->getMessage(), in_array($e->getCode(), [400, 403, 404], true) ? $e->getCode() : 400);
         }
@@ -937,6 +969,8 @@ class MarketplaceController
         try {
             $this->memberPlugins->uninstallMemberPlugin($userId, (string) ($args['id'] ?? ''));
             return $this->jsonResponse($response, ['success' => true]);
+        } catch (\PDOException $e) {
+            return $this->databaseFailure($response, $e);
         } catch (RuntimeException $e) {
             return $this->jsonError($response, $e->getMessage(), in_array($e->getCode(), [400, 403, 404], true) ? $e->getCode() : 400);
         }
@@ -959,6 +993,8 @@ class MarketplaceController
             return $this->jsonResponse($response, is_array($res['body']) ? $res['body'] : ['data' => $res['body']], $res['status']);
         } catch (InvalidArgumentException $e) {
             return $this->jsonError($response, $e->getMessage(), 400);
+        } catch (\PDOException $e) {
+            return $this->databaseFailure($response, $e);
         } catch (RuntimeException $e) {
             return $this->jsonError($response, $e->getMessage(), in_array($e->getCode(), [400, 403, 404, 422, 429], true) ? $e->getCode() : 500);
         }
@@ -975,6 +1011,8 @@ class MarketplaceController
             $attached = $this->memberPlugins->listAppPlugins($userId, (string) ($args['id'] ?? ''));
             $available = $this->memberPlugins->listMemberPlugins($userId);
             return $this->jsonResponse($response, ['plugins' => $attached, 'installedPlugins' => $available]);
+        } catch (\PDOException $e) {
+            return $this->databaseFailure($response, $e);
         } catch (RuntimeException $e) {
             return $this->jsonError($response, $e->getMessage(), in_array($e->getCode(), [403, 404], true) ? $e->getCode() : 400);
         }
@@ -994,6 +1032,8 @@ class MarketplaceController
         try {
             $attachment = $this->memberPlugins->attachPluginToApp($userId, (string) ($args['id'] ?? ''), trim($body['memberPluginId']), $body);
             return $this->jsonResponse($response, ['plugin' => $attachment], 201);
+        } catch (\PDOException $e) {
+            return $this->databaseFailure($response, $e);
         } catch (RuntimeException $e) {
             return $this->jsonError($response, $e->getMessage(), in_array($e->getCode(), [400, 403, 404], true) ? $e->getCode() : 400);
         }
@@ -1015,6 +1055,8 @@ class MarketplaceController
                 is_array($body) ? $body : []
             );
             return $this->jsonResponse($response, ['plugin' => $attachment]);
+        } catch (\PDOException $e) {
+            return $this->databaseFailure($response, $e);
         } catch (RuntimeException $e) {
             return $this->jsonError($response, $e->getMessage(), in_array($e->getCode(), [400, 403, 404], true) ? $e->getCode() : 400);
         }
@@ -1030,6 +1072,8 @@ class MarketplaceController
         try {
             $this->memberPlugins->detachPluginFromApp($userId, (string) ($args['id'] ?? ''), (string) ($args['pluginId'] ?? ''));
             return $this->jsonResponse($response, ['success' => true]);
+        } catch (\PDOException $e) {
+            return $this->databaseFailure($response, $e);
         } catch (RuntimeException $e) {
             return $this->jsonError($response, $e->getMessage(), in_array($e->getCode(), [400, 403, 404], true) ? $e->getCode() : 400);
         }
