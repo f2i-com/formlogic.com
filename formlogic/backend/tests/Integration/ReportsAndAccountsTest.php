@@ -157,6 +157,9 @@ final class ReportsAndAccountsTest extends E2eeTestCase
         $email = 'reset-' . bin2hex(random_bytes(6)) . '@test.local';
         $auth = $this->auth();
         $auth->register($email, 'a-strong-password-123');
+        // The count starts again at each quarter of an hour: not in the middle of these.
+        $left = 900 - time() % 900;
+        if ($left < 30) sleep($left + 1);
         for ($i = 0; $i < 12; $i++) {
             try {
                 $auth->login($email, 'wrong-guess', '198.51.100.' . $i);

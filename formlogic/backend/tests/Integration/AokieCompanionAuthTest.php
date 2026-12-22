@@ -212,10 +212,24 @@ final class AokieCompanionAuthTest extends TestCase
         }
     }
 
+    /** @var array<string, array{mixed, string|false}> what each name was before this class set it */
+    private static array $environment = [];
+
     private static function setEnvironment(string $name, string $value): void
     {
+        self::$environment[$name] ??= [$_ENV[$name] ?? null, getenv($name)];
         $_ENV[$name] = $value;
         putenv($name . '=' . $value);
+    }
+
+    /** The tests after this class read the same process's environment. */
+    public static function tearDownAfterClass(): void
+    {
+        foreach (self::$environment as $name => [$value, $process]) {
+            if ($value === null) unset($_ENV[$name]); else $_ENV[$name] = $value;
+            putenv($process === false ? $name : $name . '=' . $process);
+        }
+        self::$environment = [];
     }
 
     private static function decode(ResponseInterface $response): array
