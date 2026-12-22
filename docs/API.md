@@ -473,6 +473,8 @@ Error bodies use a consistent shape: `{ "error": true, "message": "…", "errors
   `inputs`, it is answered with the run there was, however it ended (`"idempotent": true` for one
   that ran in the cloud); with other inputs, `409` and `"conflict": true`; while it still runs,
   `409` and `"processing": true`. A request that ran nothing (no credits left) leaves the key free.
+  Both `409`s are for a run in the cloud: one queued for a computer or a browser is answered with the
+  run there was, whatever the inputs.
 - A form whose records are kept in an app's own table (a form made from a hosted app's SQLite table)
   lists them by that table's columns: `status`, `from`/`to`, `answers.<field>`, `answersGte.<field>`,
   `answersLte.<field>`, `answersPhone.<field>`, `updatedSince`, `limit` and `offset` all apply. What
