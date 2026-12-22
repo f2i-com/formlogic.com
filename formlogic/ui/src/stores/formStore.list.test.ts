@@ -178,12 +178,64 @@ describe('what happens here while the list is being read', () => {
     expect(held('f1')?.title).toBe('New name');
   });
 
+  it('also keeps a change pending before a list read that arrives after the save', async () => {
+    useFormStore.setState({ forms: [row('f1')] });
+    mocked.updateForm.mockResolvedValue({ data: { form: form('f1') } } as never);
+    await store().updateForm('f1', { title: 'Awaiting save' });
+    await refreshWhile(() => flushFormSaves('f1'), row('f1'));
+    expect(held('f1')?.title).toBe('Awaiting save');
+  });
+
+  it('keeps the last list and its edits when a later page fails to load', async () => {
+    const firstPage = Array.from({ length: 200 }, (_, n) => row('page-' + n));
+    useFormStore.setState({ forms: [...firstPage, row('last')] });
+    await store().updateForm('last', { title: 'Keep me' });
+    mocked.getForms.mockResolvedValueOnce({ data: { forms: firstPage } } as never)
+      .mockResolvedValueOnce({ error: 'Second page unavailable' } as never);
+    await store().refreshForms();
+    expect(store().error).toBeTruthy();
+    expect(held('last')?.title).toBe('Keep me');
+    mocked.updateForm.mockResolvedValue({ data: { form: form('last') } } as never);
+    await flushFormSaves('last');
+    expect(mocked.updateForm).toHaveBeenCalledWith('last', { title: 'Keep me' });
+  });
+
   it('leaves the forms alone when they moved to this device', async () => {
     useFormStore.setState({ forms: [form('f1')] });
     await refreshWhile(() => useFormStore.setState({ storageMode: 'local' }), row('f1'));
     expect(held('f1')?.fields).toHaveLength(3);
     expect(store().isLoading).toBe(false);
   });
+});
+
+it('keeps a rename when opening the form during its save, including the retry after a refusal', async () => {
+  useFormStore.setState({ forms: [row('f1')] });
+  let refuse!: () => void;
+  mocked.updateForm.mockImplementationOnce(() => new Promise(resolve => {
+    refuse = () => resolve({ error: 'Try again' } as never);
+  })).mockResolvedValue({ data: { form: form('f1') } } as never);
+  await store().updateForm('f1', { title: 'Keep me' });
+  const saving = flushFormSaves('f1');
+  await vi.waitFor(() => expect(refuse).toBeDefined());
+  await store().loadFullForm('f1');
+  refuse();
+  expect(await saving).toEqual({ ok: true });
+  expect(held('f1')).toMatchObject({ title: 'Keep me', fields: questions });
+  expect(mocked.updateForm).toHaveBeenNthCalledWith(2, 'f1', { title: 'Keep me' });
+});
+
+it('a simultaneous flush waits for the first save before reporting success', async () => {
+  useFormStore.setState({ forms: [row('f1')] });
+  let refuse!: () => void;
+  mocked.updateForm.mockImplementationOnce(() => new Promise(resolve => {
+    refuse = () => resolve({ error: 'Offline' } as never);
+  })).mockResolvedValue({ error: 'Still offline' } as never);
+  await store().updateForm('f1', { title: 'Pending' });
+  const first = flushFormSaves('f1');
+  await vi.waitFor(() => expect(refuse).toBeDefined());
+  const second = flushFormSaves('f1');
+  refuse();
+  expect(await Promise.all([first, second])).toEqual([{ ok: false }, { ok: false }]);
 });
 
 it('drops a form deleted somewhere else, and takes what else changed there', async () => {

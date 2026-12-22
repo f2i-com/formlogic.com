@@ -49,10 +49,10 @@ export function hasItsFields(form: Form): boolean {
  */
 function mergeFormList(
   rows: Form[],
-  before: Form[],
+  before: Pick<FormState, 'forms' | 'savingFormIds' | 'saveErrors'>,
   { forms: current, activeFormId, savingFormIds, saveErrors }: Pick<FormState, 'forms' | 'activeFormId' | 'savingFormIds' | 'saveErrors'>,
 ): Form[] {
-  const earlier = new Map(before.map(form => [form.id, form]));
+  const earlier = new Map(before.forms.map(form => [form.id, form]));
   const held = new Map(current.map(form => [form.id, form]));
   const listed = new Set(rows.map(row => row.id));
   const merged = rows
@@ -60,7 +60,10 @@ function mergeFormList(
     .map(row => {
       const mine = held.get(row.id);
       if (!mine) return row;
-      const unsaved = !!savingFormIds[row.id] || !!saveErrors[row.id]?.length;
+      // A save in progress when the read began may already have succeeded, leaving
+      // no error or pending flag, while the older list was on its way back.
+      const unsaved = !!savingFormIds[row.id] || !!saveErrors[row.id]?.length
+        || !!before.savingFormIds[row.id] || !!before.saveErrors[row.id]?.length;
       if (mine === earlier.get(row.id) && !unsaved && !(row.id === activeFormId && hasItsFields(mine))) return row;
       // Nobody edits the count here, so the list's is the newer one.
       return row.responseCount === undefined || row.responseCount === mine.responseCount ? mine : { ...mine, responseCount: row.responseCount };
@@ -87,9 +90,9 @@ async function fetchAllForms(): Promise<Form[] | null> {
   for (let offset = 0; offset < 100000; offset += PAGE) {
     const res = await api.getForms({ limit: PAGE, offset });
     if (res.error || !res.data) {
-      // First-page failure = API unavailable → signal caller to fall back; a later-page failure
-      // still returns what we already loaded.
-      return offset === 0 ? null : all;
+      // An incomplete list would look like the remaining forms were deleted.
+      // Leave the existing list and any edits intact until a complete read succeeds.
+      return null;
     }
     const batch = res.data.forms as Form[];
     all.push(...batch);
@@ -280,6 +283,10 @@ const defaultTheme: FormTheme = {
 // flushDebouncedSave can run it EARLY (preview must see the just-edited copy).
 const debounceTimers: Record<string, { timer: ReturnType<typeof setTimeout>; saveFn: () => unknown }> = {};
 
+// One queue per form and part. A debounce stops being pending when its timer
+// fires, but its request can still be running when Preview or Publish asks to flush.
+const saveTurns = new Map<string, Promise<boolean>>();
+
 function debouncedSave(formId: string, saveFn: () => void, delay = 1000) {
   if (debounceTimers[formId]) {
     clearTimeout(debounceTimers[formId].timer);
@@ -303,6 +310,7 @@ function clearDebounceTimer(formId: string) {
 
 export function clearAllDebounceTimers() {
   unsavedMeta.clear();
+  saveTurns.clear();
   for (const formId of Object.keys(debounceTimers)) {
     clearTimeout(debounceTimers[formId].timer);
     delete debounceTimers[formId];
@@ -324,7 +332,12 @@ export async function flushDebouncedSave(formId: string): Promise<void> {
     if (entry) {
       clearTimeout(entry.timer);
       delete debounceTimers[key];
-      pending.push(Promise.resolve().then(entry.saveFn).catch(() => {}));
+      // The callback registers the write synchronously, so a simultaneous flush
+      // can wait for the same request without sending it twice.
+      pending.push(Promise.resolve(entry.saveFn()).catch(() => {}));
+    } else {
+      const active = saveTurns.get(key);
+      if (active) pending.push(active);
     }
   }
   if (pending.length > 0) {
@@ -452,13 +465,13 @@ export const useFormStore = create<FormState>()(
         await get().loadFullForm(formId, { force: true, fieldsOnly: true });
         return false;
       }
-      const metaKeys = part === 'meta' ? [...(unsavedMeta.get(formId) ?? [])] : [];
-      if (part === 'meta') {
-        unsavedMeta.delete(formId);
-        if (metaKeys.length === 0) {
-          recordSaveResult(formId, part, true);
-          return true;
-        }
+      // A full form read can finish during the write. Keep the edited keys marked
+      // until acknowledged so the read cannot replace the values needed by Retry.
+      const dirty = part === 'meta' ? unsavedMeta.get(formId) : undefined;
+      const metaKeys = [...(dirty ?? [])];
+      if (part === 'meta' && metaKeys.length === 0) {
+        recordSaveResult(formId, part, true);
+        return true;
       }
       try {
         // E2EE (review 2026-07-22, blocker 2): field changes on a PUBLISHED private
@@ -500,7 +513,6 @@ export const useFormStore = create<FormState>()(
           if (result.code === 'manifest_invalid' && encryptionSchema) {
             import('../lib/crypto/formCrypto').then((fc) => fc.forgetFormKeys(formId)).catch(() => {});
           }
-          noteUnsavedMeta(formId, metaKeys);
           logger.error(`Failed to save form ${part} to server:`, result.error);
           toast.error('Failed to save changes', typeof result.error === 'string' ? result.error : 'Your changes may not be saved. Please try again.');
           recordSaveResult(formId, part, false);
@@ -517,11 +529,18 @@ export const useFormStore = create<FormState>()(
           const fc = await import('../lib/crypto/formCrypto');
           fc.forgetFormKeys(formId);
         }
+        if (dirty && dirty === unsavedMeta.get(formId)) {
+          // A later edit made while this request was pending has its own save.
+          const current = get().forms.find((f) => f.id === formId);
+          for (const key of metaKeys) {
+            if (current && current[key] === form[key]) dirty.delete(key);
+          }
+          if (!dirty.size) unsavedMeta.delete(formId);
+        }
         if (part === 'fields') keepFieldsRevision(formId, result.data?.form);
         recordSaveResult(formId, part, true);
         return true;
       } catch (error) {
-        noteUnsavedMeta(formId, metaKeys);
         logger.error(`Failed to save form ${part} to server:`, error);
         toast.error('Failed to save changes', 'Your changes may not be saved. Please try again.');
         recordSaveResult(formId, part, false);
@@ -533,11 +552,13 @@ export const useFormStore = create<FormState>()(
     // one sent before the last came back would be refused as if another tab had made it. The same
     // for the meta part: each sends only its own changes, so one that lands must not clear the
     // error of an earlier one that then fails.
-    const saveTurns = new Map<string, Promise<boolean>>();
     const saveFormPart = (formId: string, part: SavePart): Promise<boolean> => {
-      if (part !== 'fields' && part !== 'meta') return writeFormPart(formId, part);
       const key = `${formId}-${part}`;
-      const turn = (saveTurns.get(key) ?? Promise.resolve(true)).then(() => writeFormPart(formId, part));
+      const turn = (saveTurns.get(key) ?? Promise.resolve(true))
+        .then(() => writeFormPart(formId, part))
+        .finally(() => {
+          if (saveTurns.get(key) === turn) saveTurns.delete(key);
+        });
       saveTurns.set(key, turn);
       return turn;
     };
@@ -642,7 +663,7 @@ export const useFormStore = create<FormState>()(
             if (forms !== null) {
               // Keep any demo-created (browser-only) forms alongside the server's seeded forms.
               set({
-                forms: mergeFormList(forms, state.forms, get()),
+                forms: mergeFormList(forms, state, get()),
                 isLoading: false,
                 isInitialized: true,
                 error: null,
@@ -702,7 +723,7 @@ export const useFormStore = create<FormState>()(
             // Clear `error` on success: it is what the Dashboard and Forms list read to
             // decide between "you have no forms" and "we couldn't load them", so a
             // successful retry has to retract the failure.
-            set({ forms: mergeFormList(fetched, state.forms, get()), isLoading: false, error: null });
+            set({ forms: mergeFormList(fetched, state, get()), isLoading: false, error: null });
           } else {
             set({ error: 'Failed to load forms', isLoading: false });
           }
@@ -1051,7 +1072,9 @@ export const useFormStore = create<FormState>()(
           if (existing && existing.fields.length > 0 && !keepsLocalEdits) return existing;
         }
 
-        // Fetch full form (with fields) from API
+        // Capture keys still pending when the read began. Their writes can land
+        // before a stale response does. Also keep any changes made during the read.
+        const pendingAtRead = new Set(unsavedMeta.get(id));
         const gen = currentSessionGeneration();
         try {
           const result = await api.getForm(id);
@@ -1079,7 +1102,10 @@ export const useFormStore = create<FormState>()(
                 if (keepsLocalEdits) return { ...f, fields: fullForm.fields, _fieldsLoaded: true } as Form;
                 if (opts?.fieldsOnly) return { ...f, fields: fullForm.fields, fieldsRevision: fullForm.fieldsRevision, _fieldsLoaded: true } as Form;
                 // A name typed in the list and refused is only here, and Retry still has to send it.
-                const unsaved = Object.fromEntries([...(unsavedMeta.get(id) ?? [])].map((key) => [key, f[key]]));
+                const unsaved = Object.fromEntries(META_KEYS
+                  .filter(key => pendingAtRead.has(key) || unsavedMeta.get(id)?.has(key)
+                    || (existing && existing[key] !== f[key]))
+                  .map(key => [key, f[key]]));
                 return { ...f, ...fullForm, ...unsaved };
               };
               return {
