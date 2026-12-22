@@ -30,7 +30,7 @@ export const caterCraftPack: PackData = {
     name: 'CaterCraft — Catering & Event Orders',
     description:
       'Quote, plan, produce and deliver catering jobs: keep clients and a menu package library, move every job through the pipeline, run kitchen production by station, dispatch delivery runs and confirm dietary requirements — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['catering', 'events', 'kitchen', 'delivery', 'hospitality'],
   },
@@ -734,6 +734,7 @@ export const caterCraftPack: PackData = {
           name: 'Kitchen Lead',
           description: 'Runs production: works jobs and tasks, confirms dietary requirements, references the menu.',
           permissions: [
+            { packFormId: 'client', permission: 'view_all_responses' },
             { packFormId: 'menu-package', permission: 'view_all_responses' },
             { packFormId: 'catering-job', permission: 'view_all_responses' },
             { packFormId: 'catering-job', permission: 'edit_responses' },
@@ -749,6 +750,7 @@ export const caterCraftPack: PackData = {
           name: 'Delivery Driver',
           description: 'Sees confirmed jobs and updates the delivery runs they are on.',
           permissions: [
+            { packFormId: 'client', permission: 'view_all_responses' },
             { packFormId: 'catering-job', permission: 'view_all_responses' },
             { packFormId: 'delivery-run', permission: 'submit_responses' },
             { packFormId: 'delivery-run', permission: 'view_all_responses' },

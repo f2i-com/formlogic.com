@@ -73,6 +73,18 @@ final class AokieReceptionistUpgradeService
     ];
 
     /** Field types whose `options` an owner may have added choices to. */
+    /**
+     * Reports a later release corrected, as the earlier ones shipped them, by name. One an app still
+     * has exactly so is the pack's own and takes the correction; an edited one is the owner's.
+     * (Until 1.4.2 the revenue counted cancelled orders.)
+     */
+    private const FORMER_REPORTS = [
+        'Order revenue' => [
+            'description' => 'Total revenue captured through receptionist orders.',
+            'spec' => ['formId' => '@pack:orders', 'viz' => 'kpi', 'measure' => ['fn' => 'sum', 'field' => 'total']],
+        ],
+    ];
+
     private const OPTION_FIELD_TYPES = ['dropdown', 'multiple_choice', 'checkboxes', 'radio'];
 
     /**
@@ -914,7 +926,8 @@ final class AokieReceptionistUpgradeService
         }
 
         // Reports: the pack's set is installed when the app has none. An app
-        // with reports keeps them (they carry no pack identity to match on).
+        // with reports keeps them (they carry no pack identity to match on),
+        // but for one that is still word for word what an earlier release shipped.
         $packReports = is_array($packApp['reports'] ?? null) ? $packApp['reports'] : [];
         $currentReports = is_array($app['reports'] ?? null) ? $app['reports'] : [];
         if ($packReports !== []) {
@@ -924,6 +937,11 @@ final class AokieReceptionistUpgradeService
                     $plan['reportsAdded'][] = (string) ($report['name'] ?? '');
                 }
             } else {
+                $corrected = $this->correctedReports($packReports, $currentReports, $installed['formMap']);
+                if ($corrected['names'] !== []) {
+                    $plan['reports'] = $corrected['reports'];
+                    $plan['reportsAdded'] = $corrected['names'];
+                }
                 $names = array_map(static fn ($r): string => is_array($r) ? (string) ($r['name'] ?? '') : '', $currentReports);
                 foreach ($packReports as $report) {
                     if (!in_array((string) ($report['name'] ?? ''), $names, true)) {
@@ -933,6 +951,40 @@ final class AokieReceptionistUpgradeService
             }
         }
         return $plan;
+    }
+
+    /**
+     * The app's reports with each one that is still an earlier release's own replaced by the
+     * pack's corrected one, under the id it has (documents point at it).
+     *
+     * @param list<array<string,mixed>> $packReports
+     * @param array<int,mixed> $currentReports
+     * @param array<string,string> $formMap
+     * @return array{reports:array<int,mixed>,names:list<string>}
+     */
+    private function correctedReports(array $packReports, array $currentReports, array $formMap): array
+    {
+        $names = [];
+        foreach ($packReports as $packReport) {
+            $name = (string) ($packReport['name'] ?? '');
+            $former = self::FORMER_REPORTS[$name] ?? null;
+            if ($former === null) {
+                continue;
+            }
+            $was = $this->packs->resolvePackReports([$former + $packReport], $formMap)[0] ?? null;
+            $now = $this->packs->resolvePackReports([$packReport], $formMap)[0] ?? null;
+            foreach ($currentReports as $i => $report) {
+                if ($was === null || $now === null || !is_array($report) || ($report['name'] ?? null) !== $name) {
+                    continue;
+                }
+                $same = ['id' => $report['id'] ?? null];
+                if ($this->sameValue($same + $was, $report)) {
+                    $currentReports[$i] = $same + $now;
+                    $names[] = $name;
+                }
+            }
+        }
+        return ['reports' => $currentReports, 'names' => $names];
     }
 
     // ── Roles ───────────────────────────────────────────────────────────────

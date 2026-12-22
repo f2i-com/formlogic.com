@@ -16,7 +16,7 @@
       "id": "grillstack-burger-ops",
       "name": "GrillStack — Burger Shop Command Center",
       "description": "A burger shop command center: build the menu, run front-counter orders and kitchen tickets by station, keep prep and stock at par, roster the crew, and sign off the nightly close.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "burgers",
@@ -577,7 +577,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "order_total"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "cancelled"
+                    }
+                  ]
                 }
               },
               {
@@ -1911,7 +1918,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "order_total"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "cancelled"
+                    }
+                  ]
                 }
               },
               {
@@ -1971,6 +1985,13 @@
                     "fn": "sum",
                     "field": "order_total"
                   },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "cancelled"
+                    }
+                  ],
                   "seriesSort": "label",
                   "limit": 12
                 }
@@ -2345,14 +2366,21 @@
             "reportId": "revenue-total",
             "kind": "chart",
             "name": "Revenue",
-            "description": "Total revenue summed across all order totals.",
+            "description": "Total of all orders, leaving out cancelled ones.",
             "spec": {
               "formId": "@pack:order",
               "viz": "kpi",
               "measure": {
                 "fn": "sum",
                 "field": "order_total"
-              }
+              },
+              "filters": [
+                {
+                  "field": "status",
+                  "op": "ne",
+                  "value": "cancelled"
+                }
+              ]
             }
           },
           {
@@ -2481,7 +2509,7 @@
         "form:daily-close": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:grillstack": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "uvoXa2hhFzzUda0UklKzPGBuyzzYHOgxCwyLKQ5VJurNWao1bck9J/xM4cuc6c4PNJMafcuWDtS/WQk+gsULDQ=="
+      "signature": "W+NRrLtV6KXQqs5lv9B645sGr4iKzQ9ouSU2s2OB2cGVvNFwmadoDBsm3b511jaB1u2GrMmZQ+m4+XidfqaBBg=="
     }
   }
 }

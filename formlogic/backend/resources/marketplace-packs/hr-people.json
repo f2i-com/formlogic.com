@@ -17,7 +17,7 @@
       "id": "hr-people",
       "name": "HR & People Management",
       "description": "Complete human resources workflow covering recruitment, onboarding, leave management, performance reviews, expense claims, training requests, and exit interviews.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "hr",
@@ -1166,7 +1166,7 @@
         "packFormId": "leave-request",
         "title": "Leave Request",
         "icon": "Calendar",
-        "description": "Submit and track employee leave requests with automatic day calculation.",
+        "description": "Submit and track employee leave requests, with dates, days and a manager to approve them.",
         "settings": {
           "presentationMode": "both",
           "defaultPresentationMode": "focused",
@@ -2306,7 +2306,7 @@
         "packFormId": "expense-claim",
         "title": "Expense Claim",
         "icon": "Receipt",
-        "description": "Submit expense reimbursement claims with receipt uploads and automatic total calculation.",
+        "description": "Submit expense reimbursement claims with the amount, category and a photo of the receipt.",
         "settings": {
           "presentationMode": "both",
           "defaultPresentationMode": "focused",
@@ -3354,6 +3354,10 @@
             "description": "Department managers with access to team-related HR forms.",
             "permissions": [
               {
+                "packFormId": "job-application",
+                "permission": "view_all_responses"
+              },
+              {
                 "packFormId": "interview-scorecard",
                 "permission": "submit_responses"
               },
@@ -3581,7 +3585,7 @@
         "form:training-request": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:people-hub": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "zpPepxTrYUtfY/R2WqhvQNEaJ5U22Og+TtnXFvuJhEe89Rd3NF3KCcewMZhlKFc1Xz08/Hwa42Fv+3AMh+qTBw=="
+      "signature": "CXcTDImaFjhteBaWgSdaUrMfMr2au41BAwHCFfJoka6iPG5nsbjilfLp+3KGOay2Yfu2bThrJaXP1eKgo8q5Bg=="
     }
   }
 }

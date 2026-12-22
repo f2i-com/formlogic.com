@@ -30,7 +30,7 @@ export const cleanShiftPack: PackData = {
     name: 'CleanShift — Cleaning Business Scheduler',
     description:
       'A scheduler for residential and commercial cleaning businesses: keep client and access details, dispatch cleaning teams, run the daily job sheet, sign off quality checks, watch supply levels and resolve client issues — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['cleaning', 'scheduling', 'teams', 'quality', 'field-service'],
   },
@@ -348,7 +348,7 @@ export const cleanShiftPack: PackData = {
           cols: 12,
           widgets: [
             { id: 'k1', title: 'Total jobs', layout: { x: 0, y: 0, w: 4, h: 1 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'k2', title: 'Total revenue', layout: { x: 4, y: 0, w: 4, h: 1 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'kpi', measure: { fn: 'sum', field: 'price' } } },
+            { id: 'k2', title: 'Total revenue', layout: { x: 4, y: 0, w: 4, h: 1 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'kpi', measure: { fn: 'sum', field: 'price' }, filters: [{ field: 'status', op: 'eq', value: 'completed' }] } },
             { id: 'k3', title: 'Flagged issues', layout: { x: 8, y: 0, w: 4, h: 1 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'kpi', measure: { fn: 'count' }, filters: [{ field: 'status', op: 'eq', value: 'issue' }] } },
             { id: 'c1', title: 'Jobs by type', layout: { x: 0, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'bar', groupBy: { field: 'job_type', bucket: 'none' }, measure: { fn: 'count' }, seriesSort: 'value', sort: 'desc', limit: 8 } },
             { id: 'c2', title: 'Jobs by status', layout: { x: 6, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'donut', groupBy: { field: 'status', bucket: 'none' }, measure: { fn: 'count' }, limit: 6 } },
@@ -715,11 +715,11 @@ export const cleanShiftPack: PackData = {
           widgets: [
             { id: 'k1', title: 'Clients', layout: { x: 0, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:client', viz: 'kpi', measure: { fn: 'count' } } },
             { id: 'k2', title: 'Cleaning jobs', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'k3', title: 'Revenue', layout: { x: 6, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'kpi', measure: { fn: 'sum', field: 'price' } } },
+            { id: 'k3', title: 'Revenue', layout: { x: 6, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'kpi', measure: { fn: 'sum', field: 'price' }, filters: [{ field: 'status', op: 'eq', value: 'completed' }] } },
             { id: 'k4', title: 'Open issues', layout: { x: 9, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:client-issue', viz: 'kpi', measure: { fn: 'count' }, filters: [{ field: 'status', op: 'ne', value: 'resolved' }] } },
             { id: 'c1', title: 'Jobs scheduled over time', layout: { x: 0, y: 1, w: 8, h: 3 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'area', groupBy: { field: 'scheduled_date', bucket: 'month' }, measure: { fn: 'count' }, seriesSort: 'label', limit: 12 } },
             { id: 'c2', title: 'Jobs by status', layout: { x: 8, y: 1, w: 4, h: 3 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'donut', groupBy: { field: 'status', bucket: 'none' }, measure: { fn: 'count' }, limit: 6 } },
-            { id: 'c3', title: 'Revenue by team', layout: { x: 0, y: 4, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'bar', joins: [{ via: 'assigned_team', formId: '@pack:team', type: 'left' }], groupBy: { field: '@pack:team::team_name', bucket: 'none' }, measure: { fn: 'sum', field: 'price' }, seriesSort: 'value', sort: 'desc', limit: 8 } },
+            { id: 'c3', title: 'Revenue by team', layout: { x: 0, y: 4, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:cleaning-job', viz: 'bar', joins: [{ via: 'assigned_team', formId: '@pack:team', type: 'left' }], groupBy: { field: '@pack:team::team_name', bucket: 'none' }, measure: { fn: 'sum', field: 'price' }, filters: [{ field: 'status', op: 'eq', value: 'completed' }], seriesSort: 'value', sort: 'desc', limit: 8 } },
             { id: 'act1', title: 'Recent activity', layout: { x: 6, y: 4, w: 6, h: 3 }, kind: 'activity' },
             { id: 'a1', title: 'Quick actions', layout: { x: 0, y: 7, w: 12, h: 1 }, kind: 'actions' },
           ],
@@ -842,11 +842,11 @@ export const cleanShiftPack: PackData = {
           reportId: 'jobs-revenue',
           kind: 'chart' as const,
           name: 'Revenue',
-          description: 'Total revenue summed across all cleaning jobs.',
+          description: 'Total price of completed cleaning jobs.',
           spec: {
             formId: '@pack:cleaning-job',
             viz: 'kpi' as const,
-            measure: { fn: 'sum' as const, field: 'price' },
+            measure: { fn: 'sum' as const, field: 'price' }, filters: [{ field: 'status', op: 'eq' as const, value: 'completed' }],
           },
         },
         {

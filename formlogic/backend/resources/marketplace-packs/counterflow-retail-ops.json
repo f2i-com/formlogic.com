@@ -1,7 +1,7 @@
 {
   "id": "counterflow-retail-ops",
   "name": "CounterFlow — Retail Store Operations",
-  "description": "The operational layer around the till for boutiques and specialty retail: products and suppliers, stock movements, store tasks, staff and returns, with low-stock alerts and a stock-value estimate. Includes 6 forms and 1 app.",
+  "description": "The operational layer around the till for boutiques and specialty retail: products and suppliers, stock movements, store tasks, staff and returns, with reorder points and a stock-value estimate. Includes 6 forms and 1 app.",
   "tags": [
     "retail",
     "stock",
@@ -16,7 +16,7 @@
       "id": "counterflow-retail-ops",
       "name": "CounterFlow — Retail Store Operations",
       "description": "The operational side of a boutique, gift shop or pop-up around the POS: track products and stock levels, log every movement, run store tasks, manage the team and suppliers, and resolve returns — all linked together.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "retail",
@@ -2191,6 +2191,14 @@
             "description": "Works the counter: logs movements and returns, and picks up store tasks.",
             "permissions": [
               {
+                "packFormId": "supplier",
+                "permission": "view_all_responses"
+              },
+              {
+                "packFormId": "staff",
+                "permission": "view_all_responses"
+              },
+              {
                 "packFormId": "product",
                 "permission": "view_all_responses"
               },
@@ -2394,7 +2402,7 @@
         "form:return-issue": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:counterflow": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "cCmvZNKW587vIkBxClsipJs2rfTlDA4vsRawZcSSp4boE5jEu3KfVZ1H1DEVQI7UoAlD6EB8n+KRLe+xqrjBAA=="
+      "signature": "XEJy/s1HWgKQnfgbItyb620py5wLGQAUtsov0M675zOc6WgOsUOnfxiGchm8igCm1zK9l2W/hRZbEid/yLMiDw=="
     }
   }
 }

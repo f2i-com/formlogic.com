@@ -3,8 +3,8 @@
   "packMeta": {
     "id": "inventory-purchase-orders",
     "name": "Inventory & Purchase Orders",
-    "description": "Stock-control and purchasing operations: manage products and suppliers, raise purchase orders with line items, and log every stock movement — with low-stock and stock-value tracking, all linked together.",
-    "version": "1.0.0",
+    "description": "Stock-control and purchasing operations: manage products and suppliers, raise purchase orders with line items, and log every stock movement — with reorder points and stock value on each product, all linked together.",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "inventory",
@@ -702,7 +702,19 @@
                 "measure": {
                   "fn": "sum",
                   "field": "total"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  },
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "cancelled"
+                  }
+                ]
               }
             },
             {
@@ -789,6 +801,18 @@
                   "fn": "sum",
                   "field": "total"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  },
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "cancelled"
+                  }
+                ],
                 "seriesSort": "label",
                 "limit": 12
               }
@@ -1264,7 +1288,7 @@
     {
       "packAppId": "inventory",
       "name": "Inventory",
-      "description": "A stock-control and purchasing hub: track products, suppliers, purchase orders, line items and stock movements — with low-stock alerts and live stock value — from one dashboard.",
+      "description": "A stock-control and purchasing hub: track products, suppliers, purchase orders, line items and stock movements — with reorder points and stock value — from one dashboard.",
       "settings": {
         "icon": "Package"
       },
@@ -1432,6 +1456,18 @@
                   "fn": "sum",
                   "field": "total"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  },
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "cancelled"
+                  }
+                ],
                 "seriesSort": "label",
                 "limit": 12
               }
@@ -1646,6 +1682,10 @@
           "description": "Warehouse team who receive goods and log stock movements.",
           "permissions": [
             {
+              "packFormId": "supplier",
+              "permission": "view_all_responses"
+            },
+            {
               "packFormId": "product",
               "permission": "view_all_responses"
             },
@@ -1718,7 +1758,7 @@
           "reportId": "po-value-over-time",
           "kind": "chart",
           "name": "PO value over time",
-          "description": "Monthly trend of purchase order total value.",
+          "description": "Value of purchase orders by month, leaving out drafts and cancelled orders.",
           "spec": {
             "formId": "@pack:purchase-order",
             "viz": "line",
@@ -1730,6 +1770,18 @@
               "fn": "sum",
               "field": "total"
             },
+            "filters": [
+              {
+                "field": "status",
+                "op": "ne",
+                "value": "draft"
+              },
+              {
+                "field": "status",
+                "op": "ne",
+                "value": "cancelled"
+              }
+            ],
             "sort": "asc"
           }
         },

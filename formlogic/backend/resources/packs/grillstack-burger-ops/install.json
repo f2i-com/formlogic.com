@@ -4,7 +4,7 @@
     "id": "grillstack-burger-ops",
     "name": "GrillStack — Burger Shop Command Center",
     "description": "A burger shop command center: build the menu, run front-counter orders and kitchen tickets by station, keep prep and stock at par, roster the crew, and sign off the nightly close.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "burgers",
@@ -565,7 +565,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "order_total"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "cancelled"
+                  }
+                ]
               }
             },
             {
@@ -1899,7 +1906,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "order_total"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "cancelled"
+                  }
+                ]
               }
             },
             {
@@ -1959,6 +1973,13 @@
                   "fn": "sum",
                   "field": "order_total"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "cancelled"
+                  }
+                ],
                 "seriesSort": "label",
                 "limit": 12
               }
@@ -2333,14 +2354,21 @@
           "reportId": "revenue-total",
           "kind": "chart",
           "name": "Revenue",
-          "description": "Total revenue summed across all order totals.",
+          "description": "Total of all orders, leaving out cancelled ones.",
           "spec": {
             "formId": "@pack:order",
             "viz": "kpi",
             "measure": {
               "fn": "sum",
               "field": "order_total"
-            }
+            },
+            "filters": [
+              {
+                "field": "status",
+                "op": "ne",
+                "value": "cancelled"
+              }
+            ]
           }
         },
         {

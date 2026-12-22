@@ -30,7 +30,7 @@ export const fitStudioPack: PackData = {
     name: 'FitStudio — Personal Training & Gym Coaching',
     description:
       'A coaching manager for personal trainers, gyms and studios: keep client profiles and a trainer roster, book and track sessions, log progress assessments, run training programs, and record payments — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['fitness', 'training', 'coaching', 'gym', 'clients'],
   },
@@ -798,11 +798,11 @@ export const fitStudioPack: PackData = {
           reportId: 'revenue-total',
           kind: 'chart' as const,
           name: 'Total revenue',
-          description: 'Cumulative revenue summed across all payments.',
+          description: 'Total of the payments marked paid.',
           spec: {
             formId: '@pack:payment',
             viz: 'kpi' as const,
-            measure: { fn: 'sum' as const, field: 'amount' },
+            measure: { fn: 'sum' as const, field: 'amount' }, filters: [{ field: 'status', op: 'eq' as const, value: 'paid' }],
           },
         },
         {
@@ -847,7 +847,7 @@ export const fitStudioPack: PackData = {
             { kind: 'report' as const, reportId: 'sessions-by-type', caption: 'Session mix by type.' },
             { kind: 'report' as const, reportId: 'sessions-over-time', caption: 'Month-by-month session volume.' },
             { kind: 'report' as const, reportId: 'sessions-by-trainer', caption: 'Coaching load by trainer.' },
-            { kind: 'report' as const, reportId: 'revenue-total', caption: 'Total revenue across all payments.' },
+            { kind: 'report' as const, reportId: 'revenue-total', caption: 'Total of the payments marked paid.' },
             { kind: 'report' as const, reportId: 'clients-by-goal', caption: 'Client base by fitness goal.' },
           ],
         },

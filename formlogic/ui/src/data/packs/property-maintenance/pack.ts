@@ -30,7 +30,7 @@ export const propertyMaintenancePack: PackData = {
     name: 'Property Maintenance & Handyman',
     description:
       'A maintenance-request and work-order tracker for property managers and handymen: manage properties and tenants, log maintenance requests, schedule and track work orders, and record inspections — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['property', 'maintenance', 'handyman', 'jobs', 'landlord'],
   },
@@ -555,7 +555,7 @@ export const propertyMaintenancePack: PackData = {
         },
         {
           name: 'Landlord',
-          description: 'Property owners who log requests and review work on their properties.',
+          description: 'Property owners who log requests and follow the work. They see every property, tenant and work order in this app, not only their own.',
           permissions: [
             { packFormId: 'property', permission: 'submit_responses' },
             { packFormId: 'property', permission: 'view_all_responses' },

@@ -30,7 +30,7 @@ export const fleetFlowPack: PackData = {
     name: 'FleetFlow — Vehicle Fleet & Driver Log',
     description:
       'A fleet manager for small delivery fleets, trade crews, schools and community organisations: register vehicles and drivers, log trips with odometer and fuel, keep maintenance on schedule, and hold an incident register — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['fleet', 'vehicles', 'drivers', 'maintenance', 'logistics'],
   },
@@ -45,7 +45,7 @@ export const fleetFlowPack: PackData = {
       title: 'Vehicle',
       icon: 'Car',
       description:
-        'Register a vehicle with its rego, odometer and status, plus the rego and insurance expiry dates that drive compliance alerts.',
+        'Register a vehicle with its rego, odometer and status, plus the dates its rego and insurance expire.',
       settings: { ...defaultSettings },
       theme: { ...defaultTheme },
       fields: [
@@ -203,7 +203,7 @@ export const fleetFlowPack: PackData = {
       title: 'Driver',
       icon: 'UserCheck',
       description:
-        'Add a driver with contact details, licence class and the licence expiry date that drives renewal reminders.',
+        'Add a driver with contact details, licence class and the date the licence expires.',
       settings: { ...defaultSettings },
       theme: { ...defaultTheme },
       fields: [
@@ -1018,8 +1018,9 @@ export const fleetFlowPack: PackData = {
         },
         {
           name: 'Driver',
-          description: 'Drivers who log their own trips, view assigned vehicles and report incidents.',
+          description: 'Drivers who log trips and report incidents. They see every vehicle, driver, trip and incident in this app.',
           permissions: [
+            { packFormId: 'driver', permission: 'view_all_responses' },
             { packFormId: 'vehicle', permission: 'view_all_responses' },
             { packFormId: 'trip', permission: 'submit_responses' },
             { packFormId: 'trip', permission: 'view_all_responses' },
@@ -1032,6 +1033,7 @@ export const fleetFlowPack: PackData = {
           name: 'Workshop',
           description: 'Mechanics who manage maintenance jobs and review vehicles and incidents.',
           permissions: [
+            { packFormId: 'driver', permission: 'view_all_responses' },
             { packFormId: 'vehicle', permission: 'view_all_responses' },
             { packFormId: 'vehicle', permission: 'edit_responses' },
             { packFormId: 'maintenance', permission: 'submit_responses' },

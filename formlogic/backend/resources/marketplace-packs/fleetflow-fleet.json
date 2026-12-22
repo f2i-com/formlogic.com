@@ -1,7 +1,7 @@
 {
   "id": "fleetflow-fleet",
   "name": "FleetFlow — Vehicle Fleet & Driver Log",
-  "description": "A fleet and driver logbook for small fleets: track vehicles and drivers, log trips and fuel, schedule maintenance, and record incidents, with rego, insurance and licence expiry warnings. Includes 5 forms and 1 app.",
+  "description": "A fleet and driver logbook for small fleets: track vehicles and drivers, log trips and fuel, schedule maintenance, and record incidents, with rego, insurance and licence expiry dates. Includes 5 forms and 1 app.",
   "tags": [
     "fleet",
     "vehicles",
@@ -16,7 +16,7 @@
       "id": "fleetflow-fleet",
       "name": "FleetFlow — Vehicle Fleet & Driver Log",
       "description": "A fleet manager for small delivery fleets, trade crews, schools and community organisations: register vehicles and drivers, log trips with odometer and fuel, keep maintenance on schedule, and hold an incident register — all linked together.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "fleet",
@@ -31,7 +31,7 @@
         "packFormId": "vehicle",
         "title": "Vehicle",
         "icon": "Car",
-        "description": "Register a vehicle with its rego, odometer and status, plus the rego and insurance expiry dates that drive compliance alerts.",
+        "description": "Register a vehicle with its rego, odometer and status, plus the dates its rego and insurance expire.",
         "settings": {
           "presentationMode": "both",
           "defaultPresentationMode": "focused",
@@ -293,7 +293,7 @@
         "packFormId": "driver",
         "title": "Driver",
         "icon": "UserCheck",
-        "description": "Add a driver with contact details, licence class and the licence expiry date that drives renewal reminders.",
+        "description": "Add a driver with contact details, licence class and the date the licence expires.",
         "settings": {
           "presentationMode": "both",
           "defaultPresentationMode": "focused",
@@ -1798,8 +1798,12 @@
           },
           {
             "name": "Driver",
-            "description": "Drivers who log their own trips, view assigned vehicles and report incidents.",
+            "description": "Drivers who log trips and report incidents. They see every vehicle, driver, trip and incident in this app.",
             "permissions": [
+              {
+                "packFormId": "driver",
+                "permission": "view_all_responses"
+              },
               {
                 "packFormId": "vehicle",
                 "permission": "view_all_responses"
@@ -1830,6 +1834,10 @@
             "name": "Workshop",
             "description": "Mechanics who manage maintenance jobs and review vehicles and incidents.",
             "permissions": [
+              {
+                "packFormId": "driver",
+                "permission": "view_all_responses"
+              },
               {
                 "packFormId": "vehicle",
                 "permission": "view_all_responses"
@@ -2028,7 +2036,7 @@
         "form:incident": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:fleetflow": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "vHPGlgqxeTKfFM4dgCRzIfBAd7J2W0hneIrUIT3Yb9joDfNFqwW3+HgJJVRVUZ2qhH8co9CIZNDHPPg0q7akBg=="
+      "signature": "oXkizlWQmQ4Hoc0ck+NxmgZPRd6c/o90oeZmPZmYO/TwMees2ZqqRFwBmDchMN7vpSt6IFQuHGAGgIw6d5MjBw=="
     }
   }
 }

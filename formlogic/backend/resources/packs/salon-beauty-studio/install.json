@@ -4,7 +4,7 @@
     "id": "salon-beauty-studio",
     "name": "Hair Salon & Beauty Studio",
     "description": "A booking and client manager for a hair salon or beauty studio: keep client profiles, a service menu and stylist roster, book and track appointments, and record retail product sales — all linked together.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "salon",
@@ -819,7 +819,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "price"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "eq",
+                    "value": "completed"
+                  }
+                ]
               }
             },
             {
@@ -937,6 +944,13 @@
                   "fn": "sum",
                   "field": "price"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "eq",
+                    "value": "completed"
+                  }
+                ],
                 "seriesSort": "value",
                 "sort": "desc",
                 "limit": 8
@@ -1348,7 +1362,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "price"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "eq",
+                    "value": "completed"
+                  }
+                ]
               }
             },
             {
@@ -1493,6 +1514,13 @@
                   "fn": "sum",
                   "field": "price"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "eq",
+                    "value": "completed"
+                  }
+                ],
                 "seriesSort": "value",
                 "sort": "desc",
                 "limit": 8
@@ -1670,6 +1698,10 @@
           "description": "Stylists and therapists who view their appointments and update outcomes.",
           "permissions": [
             {
+              "packFormId": "stylist",
+              "permission": "view_all_responses"
+            },
+            {
               "packFormId": "client",
               "permission": "view_all_responses"
             },
@@ -1717,7 +1749,7 @@
           "reportId": "revenue-by-service",
           "kind": "chart",
           "name": "Revenue by service",
-          "description": "Total appointment revenue grouped by the linked service name.",
+          "description": "Takings from completed appointments, by service.",
           "spec": {
             "formId": "@pack:appointment",
             "viz": "bar",
@@ -1735,6 +1767,13 @@
               "fn": "sum",
               "field": "price"
             },
+            "filters": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "completed"
+              }
+            ],
             "seriesSort": "value",
             "sort": "desc"
           }
@@ -1760,14 +1799,21 @@
           "reportId": "total-revenue",
           "kind": "chart",
           "name": "Total revenue",
-          "description": "Cumulative revenue summed across all appointments.",
+          "description": "Total takings from completed appointments.",
           "spec": {
             "formId": "@pack:appointment",
             "viz": "kpi",
             "measure": {
               "fn": "sum",
               "field": "price"
-            }
+            },
+            "filters": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "completed"
+              }
+            ]
           }
         },
         {
@@ -1799,7 +1845,7 @@
             {
               "kind": "report",
               "reportId": "total-revenue",
-              "caption": "Total revenue across all appointments."
+              "caption": "Total takings from completed appointments."
             }
           ]
         }

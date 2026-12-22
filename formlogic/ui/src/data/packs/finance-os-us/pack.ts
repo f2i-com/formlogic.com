@@ -35,7 +35,7 @@ export const financeOsPack: PackData = {
     name: 'Finance OS (United States)',
     description:
       'A comprehensive United States-focused pack for financial advisors covering client onboarding, compliance, account transfers, and ongoing client management.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['finance', 'advisory', 'compliance', 'onboarding', 'wealth-management', 'united-states'],
   },
@@ -233,7 +233,7 @@ export const financeOsPack: PackData = {
           description: 'Weighted score (1-100) based on age, investment horizon, and risk tolerance.',
           required: false,
           properties: {
-            calculationExpression: 'Math.round((risk_tolerance * 5) + (time_horizon * 2) + ((120 - age) / 2))',
+            calculationExpression: 'Math.max(1, Math.min(100, Math.round(((risk_tolerance * 5) + (time_horizon * 2) + ((120 - age) / 2)) / 1.61)))',
           },
         },
         {
@@ -400,7 +400,7 @@ export const financeOsPack: PackData = {
           description: 'Weighted suitability score (1-100) based on age, income, net worth, tolerance, and horizon.',
           required: false,
           properties: {
-            calculationExpression: 'Math.round((loss_capacity * 5) + (time_horizon * 2) + ((120 - client_age) / 2))',
+            calculationExpression: 'Math.max(1, Math.min(100, Math.round(((loss_capacity * 5) + (time_horizon * 2) + ((120 - client_age) / 2)) / 1.61)))',
           },
         },
         {
@@ -779,6 +779,7 @@ export const financeOsPack: PackData = {
           id: 'fee_tier',
           type: 'dropdown',
           label: 'Fee Tier',
+          description: 'For your records. The fee below is worked out from the account value alone.',
           required: false,
           properties: {
             options: [
@@ -792,6 +793,7 @@ export const financeOsPack: PackData = {
           id: 'calculated_annual_fee',
           type: 'calculated',
           label: 'Calculated Annual Fee',
+          description: '1% of an account up to $500,000, 0.85% up to $1,000,000, and 0.7% above that.',
           required: false,
           properties: {
             calculationExpression: 'account_value <= 500000 ? (account_value * 0.01) : account_value <= 1000000 ? (account_value * 0.0085) : (account_value * 0.007)',
@@ -1668,6 +1670,7 @@ export const financeOsPack: PackData = {
         { packFormId: 'document-vault', displayName: 'Document Vault', sortOrder: 4, isVisible: true },
         { packFormId: 'w9-form', displayName: 'W-9 Form', sortOrder: 5, isVisible: true },
         { packFormId: 'beneficiary-designation', displayName: 'Beneficiary Designation', sortOrder: 6, isVisible: true },
+        { packFormId: 'power-of-attorney', displayName: 'Power of Attorney', sortOrder: 7, isVisible: true },
       ],
       roles: [
         {
@@ -1686,6 +1689,8 @@ export const financeOsPack: PackData = {
             { packFormId: 'w9-form', permission: 'view_own_responses' },
             { packFormId: 'beneficiary-designation', permission: 'submit_responses' },
             { packFormId: 'beneficiary-designation', permission: 'view_own_responses' },
+            { packFormId: 'power-of-attorney', permission: 'submit_responses' },
+            { packFormId: 'power-of-attorney', permission: 'view_own_responses' },
           ],
         },
         {
@@ -1704,6 +1709,8 @@ export const financeOsPack: PackData = {
             { packFormId: 'w9-form', permission: 'edit_responses' },
             { packFormId: 'beneficiary-designation', permission: 'view_all_responses' },
             { packFormId: 'beneficiary-designation', permission: 'edit_responses' },
+            { packFormId: 'power-of-attorney', permission: 'view_all_responses' },
+            { packFormId: 'power-of-attorney', permission: 'edit_responses' },
           ],
         },
         {
@@ -1734,6 +1741,10 @@ export const financeOsPack: PackData = {
             { packFormId: 'beneficiary-designation', permission: 'edit_responses' },
             { packFormId: 'beneficiary-designation', permission: 'delete_responses' },
             { packFormId: 'beneficiary-designation', permission: 'export_responses' },
+            { packFormId: 'power-of-attorney', permission: 'view_all_responses' },
+            { packFormId: 'power-of-attorney', permission: 'edit_responses' },
+            { packFormId: 'power-of-attorney', permission: 'delete_responses' },
+            { packFormId: 'power-of-attorney', permission: 'export_responses' },
           ],
         },
         {
@@ -1752,6 +1763,8 @@ export const financeOsPack: PackData = {
             { packFormId: 'w9-form', permission: 'view_own_responses' },
             { packFormId: 'beneficiary-designation', permission: 'submit_responses' },
             { packFormId: 'beneficiary-designation', permission: 'view_own_responses' },
+            { packFormId: 'power-of-attorney', permission: 'submit_responses' },
+            { packFormId: 'power-of-attorney', permission: 'view_own_responses' },
           ],
         },
       ],

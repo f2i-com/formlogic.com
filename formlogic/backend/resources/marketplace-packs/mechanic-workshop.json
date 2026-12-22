@@ -16,7 +16,7 @@
       "id": "mechanic-workshop",
       "name": "Mechanic Workshop Manager",
       "description": "Run an auto mechanic workshop end to end: manage customers and their vehicles, open and track job cards through the bay, log parts used, and raise invoices — all linked together.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "mechanic",
@@ -1152,7 +1152,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "total"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ]
                 }
               },
               {
@@ -1220,6 +1227,13 @@
                     "fn": "sum",
                     "field": "total"
                   },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ],
                   "seriesSort": "label",
                   "limit": 12
                 }
@@ -1480,7 +1494,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "total"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ]
                 }
               },
               {
@@ -1529,6 +1550,13 @@
                     "fn": "sum",
                     "field": "total"
                   },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ],
                   "seriesSort": "label",
                   "limit": 12
                 }
@@ -1900,7 +1928,7 @@
         "form:invoice": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:workshop": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "s4RaFhdP+I1qqdxPRt3DeEvWfU/fVEjOo+hR7g1nfAXJ1q1sO3yIFEwd78G6Pl8XALR7gHzp+W96T7iZZ21bCw=="
+      "signature": "FGexVnO6c8ef0vTN7fQlqCqYQU1kvVSVi7bZBdYRVhDLPG9KMnR7u9dmeDX6WK+8dCXWoG781be2ljrWVIdWBA=="
     }
   }
 }

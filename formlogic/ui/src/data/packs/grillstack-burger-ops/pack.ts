@@ -30,7 +30,7 @@ export const grillStackPack: PackData = {
     name: 'GrillStack — Burger Shop Command Center',
     description:
       'A burger shop command center: build the menu, run front-counter orders and kitchen tickets by station, keep prep and stock at par, roster the crew, and sign off the nightly close.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['burgers', 'kitchen', 'orders', 'restaurant', 'hospitality'],
   },
@@ -268,7 +268,7 @@ export const grillStackPack: PackData = {
           cols: 12,
           widgets: [
             { id: 'k1', title: 'Total orders', layout: { x: 0, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'sum', field: 'order_total' } } },
+            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'sum', field: 'order_total' }, filters: [{ field: 'status', op: 'ne', value: 'cancelled' }] } },
             { id: 'c1', title: 'By order type', layout: { x: 6, y: 0, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:order', viz: 'donut', groupBy: { field: 'order_type', bucket: 'none' }, measure: { fn: 'count' }, limit: 6 } },
             { id: 'c2', title: 'Orders by status', layout: { x: 0, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:order', viz: 'bar', groupBy: { field: 'status', bucket: 'none' }, measure: { fn: 'count' }, seriesSort: 'value', sort: 'desc', limit: 8 } },
             { id: 'l1', title: 'Recent orders', layout: { x: 6, y: 3, w: 6, h: 3 }, kind: 'list', list: { formId: '@pack:order', titleField: 'order_number', subtitleField: 'customer_name', limit: 6 } },
@@ -749,10 +749,10 @@ export const grillStackPack: PackData = {
           cols: 12,
           widgets: [
             { id: 'k1', title: 'Orders', layout: { x: 0, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'sum', field: 'order_total' } } },
+            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'sum', field: 'order_total' }, filters: [{ field: 'status', op: 'ne', value: 'cancelled' }] } },
             { id: 'k3', title: 'Kitchen tickets', layout: { x: 6, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:kitchen-ticket', viz: 'kpi', measure: { fn: 'count' } } },
             { id: 'k4', title: 'Stock lines', layout: { x: 9, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:prep-stock', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'c1', title: 'Revenue over time', layout: { x: 0, y: 1, w: 8, h: 3 }, kind: 'report', spec: { formId: '@pack:order', viz: 'area', groupBy: { field: '__submitted_at', bucket: 'month' }, measure: { fn: 'sum', field: 'order_total' }, seriesSort: 'label', limit: 12 } },
+            { id: 'c1', title: 'Revenue over time', layout: { x: 0, y: 1, w: 8, h: 3 }, kind: 'report', spec: { formId: '@pack:order', viz: 'area', groupBy: { field: '__submitted_at', bucket: 'month' }, measure: { fn: 'sum', field: 'order_total' }, filters: [{ field: 'status', op: 'ne', value: 'cancelled' }], seriesSort: 'label', limit: 12 } },
             { id: 'c2', title: 'Orders by type', layout: { x: 8, y: 1, w: 4, h: 3 }, kind: 'report', spec: { formId: '@pack:order', viz: 'donut', groupBy: { field: 'order_type', bucket: 'none' }, measure: { fn: 'count' }, limit: 6 } },
             { id: 'c3', title: 'Kitchen load by station', layout: { x: 0, y: 4, w: 8, h: 3 }, kind: 'report', spec: { formId: '@pack:kitchen-ticket', viz: 'bar', groupBy: { field: 'station', bucket: 'none' }, measure: { fn: 'count' }, seriesSort: 'value', sort: 'desc', limit: 8 } },
             { id: 'act1', title: 'Recent activity', layout: { x: 8, y: 4, w: 4, h: 3 }, kind: 'activity' },
@@ -878,11 +878,11 @@ export const grillStackPack: PackData = {
           reportId: 'revenue-total',
           kind: 'chart' as const,
           name: 'Revenue',
-          description: 'Total revenue summed across all order totals.',
+          description: 'Total of all orders, leaving out cancelled ones.',
           spec: {
             formId: '@pack:order',
             viz: 'kpi' as const,
-            measure: { fn: 'sum' as const, field: 'order_total' },
+            measure: { fn: 'sum' as const, field: 'order_total' }, filters: [{ field: 'status', op: 'ne' as const, value: 'cancelled' }],
           },
         },
         {

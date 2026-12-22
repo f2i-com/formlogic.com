@@ -150,7 +150,7 @@ final class AokieReceptionistUpgradeTest extends TestCase
         $dryRun = self::$upgrade->run($appId, $record, false);
         $this->assertSame('dry-run', $dryRun['mode']);
         $this->assertSame($oldVersion, $dryRun['installedVersion']);
-        $this->assertSame('1.4.1', $dryRun['packVersion']);
+        $this->assertSame('1.4.2', $dryRun['packVersion']);
         $this->assertFalse($dryRun['applied']);
         $this->assertTrue($dryRun['changes']['installationVersion']);
         if (version_compare($oldVersion, '1.2.0', '<')) {
@@ -197,7 +197,7 @@ final class AokieReceptionistUpgradeTest extends TestCase
         // One installation, now at the bundled version.
         $installations = self::$pdo->prepare('SELECT pack_version FROM pack_installations WHERE user_id = ? AND pack_id = ?');
         $installations->execute([$owner, AokieReceptionistUpgradeService::PACK_ID]);
-        $this->assertSame(['1.4.1'], $installations->fetchAll(PDO::FETCH_COLUMN));
+        $this->assertSame(['1.4.2'], $installations->fetchAll(PDO::FETCH_COLUMN));
 
         // The previous definition of each changed form is kept as a version.
         if ($order !== null) {
@@ -252,7 +252,17 @@ final class AokieReceptionistUpgradeTest extends TestCase
         $logic = $app['customLogic'];
         $logic['scripts'][] = ['id' => 'owner-script', 'hook' => 'onAppStart', 'runtime' => 'quickjs', 'source' => 'function run(ctx) { return {}; }'];
         $logic['permissions'][] = 'ui.navigate';
-        self::$apps->updateApp($appId, ['customLogic' => $logic]);
+        // The revenue report, changed to this year's: the owner's own now.
+        $reports = $app['reports'];
+        foreach ($reports as &$report) {
+            if ($report['name'] === 'Order revenue') {
+                $report['spec']['dateRange'] = ['preset' => 'this_year'];
+            }
+        }
+        unset($report);
+        self::$apps->updateApp($appId, ['customLogic' => $logic, 'reports' => $reports]);
+        $revenue = static fn (array $reports): array => array_column($reports, null, 'name')['Order revenue'];
+        $ownRevenue = $revenue(self::$apps->getApp($appId)['reports']);
 
         // Switched off by the operator: a flow and a binding.
         self::$pdo->prepare('UPDATE flow_definitions SET enabled = 0 WHERE app_id = ? AND slug = ?')->execute([$appId, 'callback-drain']);
@@ -286,6 +296,7 @@ final class AokieReceptionistUpgradeTest extends TestCase
         $this->assertSame(['received', 'draft', 'queued', 'sent', 'failed', 'unconfirmed', 'on_hold'], $status);
         $this->assertSame('on_hold', self::$responses->getResponse($formMap['sms-messages'], $onHold['id'])['answers']['status']);
 
+        $this->assertSame($ownRevenue, $revenue(self::$apps->getApp($appId)['reports']), 'an edited report stays as it is');
         $logic = self::$apps->getApp($appId)['customLogic'];
         $this->assertContains('owner-script', array_column($logic['scripts'], 'id'));
         $this->assertContains('ui.navigate', $logic['permissions']);

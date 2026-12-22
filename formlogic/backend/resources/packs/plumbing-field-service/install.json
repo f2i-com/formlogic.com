@@ -4,7 +4,7 @@
     "id": "plumbing-field-service",
     "name": "Plumbing & Trades Field Service",
     "description": "Field-service operations for a plumbing or trades business: manage customers, schedule and track jobs, log on-site work orders, raise invoices, and request parts and materials — all linked together.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "plumbing",
@@ -841,7 +841,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "total"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ]
               }
             },
             {
@@ -946,6 +953,13 @@
                   "fn": "sum",
                   "field": "total"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ],
                 "seriesSort": "label",
                 "limit": 12
               }
@@ -1431,7 +1445,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "total"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ]
               }
             },
             {
@@ -1473,6 +1494,13 @@
                   "fn": "sum",
                   "field": "total"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ],
                 "seriesSort": "label",
                 "limit": 12
               }
@@ -1806,7 +1834,14 @@
             "measure": {
               "fn": "sum",
               "field": "total"
-            }
+            },
+            "filters": [
+              {
+                "field": "status",
+                "op": "ne",
+                "value": "draft"
+              }
+            ]
           }
         },
         {

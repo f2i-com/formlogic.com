@@ -15,7 +15,7 @@
       "id": "finance-os-us",
       "name": "Finance OS (United States)",
       "description": "A comprehensive United States-focused pack for financial advisors covering client onboarding, compliance, account transfers, and ongoing client management.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "finance",
@@ -460,7 +460,7 @@
             "description": "Weighted score (1-100) based on age, investment horizon, and risk tolerance.",
             "required": false,
             "properties": {
-              "calculationExpression": "Math.round((risk_tolerance * 5) + (time_horizon * 2) + ((120 - age) / 2))"
+              "calculationExpression": "Math.max(1, Math.min(100, Math.round(((risk_tolerance * 5) + (time_horizon * 2) + ((120 - age) / 2)) / 1.61)))"
             }
           },
           {
@@ -866,7 +866,7 @@
             "description": "Weighted suitability score (1-100) based on age, income, net worth, tolerance, and horizon.",
             "required": false,
             "properties": {
-              "calculationExpression": "Math.round((loss_capacity * 5) + (time_horizon * 2) + ((120 - client_age) / 2))"
+              "calculationExpression": "Math.max(1, Math.min(100, Math.round(((loss_capacity * 5) + (time_horizon * 2) + ((120 - client_age) / 2)) / 1.61)))"
             }
           },
           {
@@ -1968,6 +1968,7 @@
             "id": "fee_tier",
             "type": "dropdown",
             "label": "Fee Tier",
+            "description": "For your records. The fee below is worked out from the account value alone.",
             "required": false,
             "properties": {
               "options": [
@@ -1993,6 +1994,7 @@
             "id": "calculated_annual_fee",
             "type": "calculated",
             "label": "Calculated Annual Fee",
+            "description": "1% of an account up to $500,000, 0.85% up to $1,000,000, and 0.7% above that.",
             "required": false,
             "properties": {
               "calculationExpression": "account_value <= 500000 ? (account_value * 0.01) : account_value <= 1000000 ? (account_value * 0.0085) : (account_value * 0.007)"
@@ -4354,6 +4356,12 @@
             "displayName": "Beneficiary Designation",
             "sortOrder": 6,
             "isVisible": true
+          },
+          {
+            "packFormId": "power-of-attorney",
+            "displayName": "Power of Attorney",
+            "sortOrder": 7,
+            "isVisible": true
           }
         ],
         "roles": [
@@ -4408,6 +4416,14 @@
               {
                 "packFormId": "beneficiary-designation",
                 "permission": "view_own_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
+                "permission": "submit_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
+                "permission": "view_own_responses"
               }
             ]
           },
@@ -4461,6 +4477,14 @@
               },
               {
                 "packFormId": "beneficiary-designation",
+                "permission": "edit_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
+                "permission": "view_all_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
                 "permission": "edit_responses"
               }
             ]
@@ -4564,6 +4588,22 @@
               {
                 "packFormId": "beneficiary-designation",
                 "permission": "export_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
+                "permission": "view_all_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
+                "permission": "edit_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
+                "permission": "delete_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
+                "permission": "export_responses"
               }
             ]
           },
@@ -4617,6 +4657,14 @@
               },
               {
                 "packFormId": "beneficiary-designation",
+                "permission": "view_own_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
+                "permission": "submit_responses"
+              },
+              {
+                "packFormId": "power-of-attorney",
                 "permission": "view_own_responses"
               }
             ]
@@ -5541,7 +5589,7 @@
         "app:onboarding-nav": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:transition-hub": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "IW1Mkm4Dp5V1gf/LTm0j/27uoqHbUsTMaSLeP8nwOgw/RHxEjAhogYzEBcgtaAwjfE4E5KXthEsVGf9qg5BbCA=="
+      "signature": "sOAaMJ6Wy6aYQESxXR45f7jZElouOXiRfySwuOmG60ignUsdAdGDOhdN3o6sthJchJVtworSMwYaGLVcMLBRAQ=="
     }
   }
 }

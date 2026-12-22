@@ -30,7 +30,7 @@ export const pawRoutePack: PackData = {
     name: 'PawRoute — Dog Walking & Pet Care',
     description:
       'A daily operations hub for a dog walking and pet care studio: keep client and pet profiles, roster your walkers and sitters, schedule walks and visits, and log incidents and care notes — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['pets', 'dog-walking', 'pet-care', 'scheduling', 'clients'],
   },
@@ -556,7 +556,7 @@ export const pawRoutePack: PackData = {
           cols: 12,
           widgets: [
             { id: 'k1', title: 'Total walks', layout: { x: 0, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'kpi', measure: { fn: 'sum', field: 'charge_amount' } } },
+            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'kpi', measure: { fn: 'sum', field: 'charge_amount' }, filters: [{ field: 'status', op: 'eq', value: 'completed' }] } },
             { id: 'k3', title: 'Completed', layout: { x: 6, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'kpi', measure: { fn: 'count' }, filters: [{ field: 'status', op: 'eq', value: 'completed' }] } },
             { id: 'k4', title: 'Avg charge', layout: { x: 9, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'kpi', measure: { fn: 'avg', field: 'charge_amount' } } },
             { id: 'c1', title: 'Walks by service', layout: { x: 0, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'bar', groupBy: { field: 'service_type', bucket: 'none' }, measure: { fn: 'count' }, seriesSort: 'value', sort: 'desc', limit: 8 } },
@@ -726,7 +726,7 @@ export const pawRoutePack: PackData = {
             { id: 'k1', title: 'Clients', layout: { x: 0, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:client', viz: 'kpi', measure: { fn: 'count' } } },
             { id: 'k2', title: 'Pets', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:pet', viz: 'kpi', measure: { fn: 'count' } } },
             { id: 'k3', title: 'Walks & visits', layout: { x: 6, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'k4', title: 'Revenue', layout: { x: 9, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'kpi', measure: { fn: 'sum', field: 'charge_amount' } } },
+            { id: 'k4', title: 'Revenue', layout: { x: 9, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'kpi', measure: { fn: 'sum', field: 'charge_amount' }, filters: [{ field: 'status', op: 'eq', value: 'completed' }] } },
             { id: 'a1', title: 'Quick actions', layout: { x: 0, y: 1, w: 12, h: 1 }, kind: 'actions' },
             { id: 'c1', title: 'Walks by service', layout: { x: 0, y: 2, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'bar', groupBy: { field: 'service_type', bucket: 'none' }, measure: { fn: 'count' }, seriesSort: 'value', sort: 'desc', limit: 8 } },
             { id: 'c2', title: 'Walk status share', layout: { x: 6, y: 2, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:walk', viz: 'donut', groupBy: { field: 'status', bucket: 'none' }, measure: { fn: 'count' }, limit: 6 } },
@@ -790,6 +790,7 @@ export const pawRoutePack: PackData = {
           name: 'Walker',
           description: 'Walkers and sitters in the field who run their walks and log care notes.',
           permissions: [
+            { packFormId: 'team-member', permission: 'view_all_responses' },
             { packFormId: 'client', permission: 'view_all_responses' },
             { packFormId: 'pet', permission: 'view_all_responses' },
             { packFormId: 'walk', permission: 'view_all_responses' },
@@ -856,11 +857,11 @@ export const pawRoutePack: PackData = {
           reportId: 'revenue-total',
           kind: 'chart' as const,
           name: 'Total revenue',
-          description: 'Total charge amount summed across all walks and visits.',
+          description: 'Total charged for completed walks and visits.',
           spec: {
             formId: '@pack:walk',
             viz: 'kpi' as const,
-            measure: { fn: 'sum' as const, field: 'charge_amount' },
+            measure: { fn: 'sum' as const, field: 'charge_amount' }, filters: [{ field: 'status', op: 'eq' as const, value: 'completed' }],
           },
         },
         {

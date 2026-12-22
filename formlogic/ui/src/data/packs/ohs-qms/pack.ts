@@ -35,7 +35,7 @@ export const ohsQmsPack: PackData = {
     name: 'OHS & Quality Management',
     description:
       'Comprehensive Occupational Health & Safety and Quality Management pack covering incident reporting, hazard identification, risk assessment, audits, corrective actions, non-conformances, training, and contractor management. Aligned with ISO 45001 and ISO 9001.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['ohs', 'whs', 'safety', 'quality', 'iso-45001', 'iso-9001', 'compliance', 'risk-management'],
   },
@@ -1321,12 +1321,12 @@ export const ohsQmsPack: PackData = {
           type: 'short_text',
           label: 'ABN',
           required: true,
-          properties: { placeholder: 'e.g. 12345678901' },
+          properties: { placeholder: 'e.g. 12 345 678 901' },
           validation: [
             {
               id: 'abn_pattern',
               type: 'pattern',
-              value: '^\\d{11}$',
+              value: '^\\d{2} ?\\d{3} ?\\d{3} ?\\d{3}$',
               message: 'Please enter a valid 11-digit ABN.',
             },
           ],
@@ -1698,6 +1698,8 @@ export const ohsQmsPack: PackData = {
         { packFormId: 'plant-equipment', displayName: 'Plant & Equipment', sortOrder: 6, isVisible: true },
         { packFormId: 'contractor-approval', displayName: 'Contractor Approval', sortOrder: 7, isVisible: true },
         { packFormId: 'training-record', displayName: 'Training Records', sortOrder: 8, isVisible: true },
+        // Not in the menu: an action item can name the audit it came from.
+        { packFormId: 'audit-report', displayName: 'Audit Reports', sortOrder: 9, isVisible: false },
       ],
       customScreen: {
         enabled: true,
@@ -1723,6 +1725,7 @@ export const ohsQmsPack: PackData = {
           name: 'Safety Officer',
           description: 'Safety team with full access to all OHS forms.',
           permissions: [
+            { packFormId: 'audit-report', permission: 'view_all_responses' },
             { packFormId: 'incident-report', permission: 'submit_responses' },
             { packFormId: 'incident-report', permission: 'view_all_responses' },
             { packFormId: 'incident-report', permission: 'edit_responses' },
@@ -1773,6 +1776,7 @@ export const ohsQmsPack: PackData = {
           name: 'Manager',
           description: 'Managers with view and edit access across all OHS forms.',
           permissions: [
+            { packFormId: 'audit-report', permission: 'view_all_responses' },
             { packFormId: 'incident-report', permission: 'submit_responses' },
             { packFormId: 'incident-report', permission: 'view_all_responses' },
             { packFormId: 'incident-report', permission: 'edit_responses' },
@@ -1885,6 +1889,9 @@ export const ohsQmsPack: PackData = {
         { packFormId: 'action-item', displayName: 'Action Items', sortOrder: 5, isVisible: true },
         { packFormId: 'training-record', displayName: 'Training Records', sortOrder: 6, isVisible: true },
         { packFormId: 'contractor-approval', displayName: 'Contractor Approval', sortOrder: 7, isVisible: true },
+        // Not in the menu: corrective actions and action items can name the incident or hazard they came from.
+        { packFormId: 'incident-report', displayName: 'Incident Report', sortOrder: 8, isVisible: false },
+        { packFormId: 'hazard-identification', displayName: 'Hazard Identification', sortOrder: 9, isVisible: false },
       ],
       customScreen: {
         enabled: true,
@@ -1910,6 +1917,8 @@ export const ohsQmsPack: PackData = {
           name: 'Quality Manager',
           description: 'Quality team with full access to all QMS forms.',
           permissions: [
+            { packFormId: 'incident-report', permission: 'view_all_responses' },
+            { packFormId: 'hazard-identification', permission: 'view_all_responses' },
             { packFormId: 'audit-report', permission: 'submit_responses' },
             { packFormId: 'audit-report', permission: 'view_all_responses' },
             { packFormId: 'audit-report', permission: 'edit_responses' },
@@ -1948,6 +1957,8 @@ export const ohsQmsPack: PackData = {
           name: 'Auditor',
           description: 'Internal or external auditors with audit and view access.',
           permissions: [
+            { packFormId: 'incident-report', permission: 'view_all_responses' },
+            { packFormId: 'hazard-identification', permission: 'view_all_responses' },
             { packFormId: 'audit-report', permission: 'submit_responses' },
             { packFormId: 'audit-report', permission: 'view_all_responses' },
             { packFormId: 'audit-report', permission: 'edit_responses' },

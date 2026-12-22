@@ -16,7 +16,7 @@
       "id": "clinic-appointment-intake",
       "name": "Clinic Appointment & Intake",
       "description": "A light front-desk toolkit for a small clinic: register patients, manage providers, book and track appointments, collect patient intake details and consent, and schedule follow-ups — all linked together on one dashboard. Administrative only; no diagnoses or treatment records.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "clinic",
@@ -1498,6 +1498,10 @@
             "description": "Clinicians who view their patients, appointments and intake, and log follow-ups.",
             "permissions": [
               {
+                "packFormId": "provider",
+                "permission": "view_all_responses"
+              },
+              {
                 "packFormId": "patient",
                 "permission": "view_all_responses"
               },
@@ -1637,7 +1641,7 @@
         "form:follow-up": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:front-desk": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "8IL2Qww7oGG8OzhXrpItc+WnyyhyaPvkJfHAkMtkI2I1+AD7riLupiS8EG+QGG/8jliZveThWuMuoEfelW3pDA=="
+      "signature": "Tzp6xaIVEFVcApNKcOHMvcq67RGy22NkIAfwTC4LrKz6k32My7dY1rSkdqiZtYoDbv0Oq+v1KQxjPqnOP05sBw=="
     }
   }
 }

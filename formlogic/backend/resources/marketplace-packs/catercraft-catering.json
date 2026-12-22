@@ -16,7 +16,7 @@
       "id": "catercraft-catering",
       "name": "CaterCraft — Catering & Event Orders",
       "description": "Quote, plan, produce and deliver catering jobs: keep clients and a menu package library, move every job through the pipeline, run kitchen production by station, dispatch delivery runs and confirm dietary requirements — all linked together.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "catering",
@@ -2070,6 +2070,10 @@
             "description": "Runs production: works jobs and tasks, confirms dietary requirements, references the menu.",
             "permissions": [
               {
+                "packFormId": "client",
+                "permission": "view_all_responses"
+              },
+              {
                 "packFormId": "menu-package",
                 "permission": "view_all_responses"
               },
@@ -2111,6 +2115,10 @@
             "name": "Delivery Driver",
             "description": "Sees confirmed jobs and updates the delivery runs they are on.",
             "permissions": [
+              {
+                "packFormId": "client",
+                "permission": "view_all_responses"
+              },
               {
                 "packFormId": "catering-job",
                 "permission": "view_all_responses"
@@ -2289,7 +2297,7 @@
         "form:dietary-requirement": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:catercraft": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "2rfCqEvPV6TbX4YeAM9InlbMKiJi2TnFlZny/+96pKdfiNHlEdGQRlcbMr18Pa0R2WLdkqptnwjmVPaXgzQ3BA=="
+      "signature": "QG0J+iRHOcUZOSdW0+T+1gL/dvn5VpBpGuGWTjGwZ7ZDt34euy871RSShuBmrXoZoZVsBn02B78jXkXKUDjNBA=="
     }
   }
 }

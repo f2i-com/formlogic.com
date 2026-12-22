@@ -4,7 +4,7 @@
     "id": "job-invoice-management",
     "name": "Job & Invoice Management",
     "description": "A universal job-to-quote-to-invoice-to-payment pipeline for any service business, covering clients, jobs, quotes, invoices, and payments with a live billing dashboard.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "invoicing",
@@ -958,7 +958,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "amount"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ]
               }
             },
             {
@@ -1026,6 +1033,13 @@
                   "fn": "sum",
                   "field": "amount"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ],
                 "seriesSort": "label",
                 "limit": 12
               }
@@ -1470,7 +1484,7 @@
           "reportId": "invoiced-by-client",
           "kind": "chart",
           "name": "Invoiced by client",
-          "description": "Total invoice amount grouped by client name.",
+          "description": "Total invoiced to each client, leaving out drafts.",
           "spec": {
             "formId": "@pack:invoice",
             "viz": "bar",
@@ -1488,6 +1502,13 @@
               "fn": "sum",
               "field": "amount"
             },
+            "filters": [
+              {
+                "field": "status",
+                "op": "ne",
+                "value": "draft"
+              }
+            ],
             "seriesSort": "value",
             "sort": "desc",
             "limit": 10
@@ -1497,7 +1518,7 @@
           "reportId": "revenue-over-time",
           "kind": "chart",
           "name": "Revenue over time",
-          "description": "Total invoiced amount by month.",
+          "description": "Amount invoiced by month, leaving out drafts.",
           "spec": {
             "formId": "@pack:invoice",
             "viz": "line",
@@ -1508,21 +1529,35 @@
             "measure": {
               "fn": "sum",
               "field": "amount"
-            }
+            },
+            "filters": [
+              {
+                "field": "status",
+                "op": "ne",
+                "value": "draft"
+              }
+            ]
           }
         },
         {
           "reportId": "total-invoiced",
           "kind": "chart",
           "name": "Total invoiced",
-          "description": "Sum of all invoice amounts raised.",
+          "description": "Total of all invoices, leaving out drafts.",
           "spec": {
             "formId": "@pack:invoice",
             "viz": "kpi",
             "measure": {
               "fn": "sum",
               "field": "amount"
-            }
+            },
+            "filters": [
+              {
+                "field": "status",
+                "op": "ne",
+                "value": "draft"
+              }
+            ]
           }
         },
         {
@@ -1618,7 +1653,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "amount"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ]
               }
             },
             {
@@ -1661,6 +1703,13 @@
                   "fn": "sum",
                   "field": "amount"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ],
                 "seriesSort": "label",
                 "limit": 12
               }

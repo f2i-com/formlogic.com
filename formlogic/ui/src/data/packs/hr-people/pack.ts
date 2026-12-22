@@ -30,7 +30,7 @@ export const hrPeoplePack: PackData = {
     name: 'HR & People Management',
     description:
       'Complete human resources workflow covering recruitment, onboarding, leave management, performance reviews, expense claims, training requests, and exit interviews.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['hr', 'people', 'recruitment', 'onboarding', 'leave', 'performance', 'expenses'],
   },
@@ -474,7 +474,7 @@ export const hrPeoplePack: PackData = {
       title: 'Leave Request',
       icon: 'Calendar',
       description:
-        'Submit and track employee leave requests with automatic day calculation.',
+        'Submit and track employee leave requests, with dates, days and a manager to approve them.',
       settings: { ...defaultSettings },
       theme: { ...defaultTheme },
       customScreen: {
@@ -894,7 +894,7 @@ export const hrPeoplePack: PackData = {
       title: 'Expense Claim',
       icon: 'Receipt',
       description:
-        'Submit expense reimbursement claims with receipt uploads and automatic total calculation.',
+        'Submit expense reimbursement claims with the amount, category and a photo of the receipt.',
       settings: { ...defaultSettings },
       theme: { ...defaultTheme },
       customScreen: {
@@ -1206,6 +1206,7 @@ export const hrPeoplePack: PackData = {
           name: 'Manager',
           description: 'Department managers with access to team-related HR forms.',
           permissions: [
+            { packFormId: 'job-application', permission: 'view_all_responses' },
             { packFormId: 'interview-scorecard', permission: 'submit_responses' },
             { packFormId: 'interview-scorecard', permission: 'view_own_responses' },
             { packFormId: 'employee-onboarding', permission: 'view_all_responses' },

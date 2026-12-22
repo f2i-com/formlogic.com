@@ -30,7 +30,7 @@ export const tutorTrackPack: PackData = {
     name: 'TutorTrack — Tutoring & Lessons Manager',
     description:
       'A tutoring and lessons manager for studios, music teachers, language teachers and coaching centres: keep a student roster and tutor bench, book and track lessons, record progress notes, and bill with invoices — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['tutoring', 'lessons', 'education', 'students', 'billing'],
   },
@@ -393,7 +393,7 @@ export const tutorTrackPack: PackData = {
             { id: 'k1', title: 'Total lessons', layout: { x: 0, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:lesson', viz: 'kpi', measure: { fn: 'count' } } },
             { id: 'k2', title: 'Completed', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:lesson', viz: 'kpi', measure: { fn: 'count' }, filters: [{ field: 'status', op: 'eq', value: 'completed' }] } },
             { id: 'k3', title: 'Scheduled', layout: { x: 6, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:lesson', viz: 'kpi', measure: { fn: 'count' }, filters: [{ field: 'status', op: 'eq', value: 'scheduled' }] } },
-            { id: 'k4', title: 'Fees billed', layout: { x: 9, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:lesson', viz: 'kpi', measure: { fn: 'sum', field: 'fee' } } },
+            { id: 'k4', title: 'Fees billed', layout: { x: 9, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:lesson', viz: 'kpi', measure: { fn: 'sum', field: 'fee' }, filters: [{ field: 'status', op: 'eq', value: 'completed' }] } },
             { id: 'c1', title: 'Lessons by subject', layout: { x: 0, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:lesson', viz: 'bar', groupBy: { field: 'subject', bucket: 'none' }, measure: { fn: 'count' }, seriesSort: 'value', sort: 'desc', limit: 8 } },
             { id: 'c2', title: 'Lessons over time', layout: { x: 6, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:lesson', viz: 'area', groupBy: { field: 'lesson_date', bucket: 'month' }, measure: { fn: 'count' }, seriesSort: 'label', limit: 12 } },
             { id: 'c3', title: 'Lessons by status', layout: { x: 0, y: 4, w: 4, h: 3 }, kind: 'report', spec: { formId: '@pack:lesson', viz: 'donut', groupBy: { field: 'status', bucket: 'none' }, measure: { fn: 'count' } } },
@@ -691,6 +691,7 @@ export const tutorTrackPack: PackData = {
           name: 'Tutor',
           description: 'Tutors who see their students and lessons, update outcomes and log progress notes.',
           permissions: [
+            { packFormId: 'tutor', permission: 'view_all_responses' },
             { packFormId: 'student', permission: 'view_all_responses' },
             { packFormId: 'lesson', permission: 'view_all_responses' },
             { packFormId: 'lesson', permission: 'edit_responses' },
@@ -740,11 +741,11 @@ export const tutorTrackPack: PackData = {
           reportId: 'lesson-revenue',
           kind: 'chart' as const,
           name: 'Lesson revenue',
-          description: 'Total fees summed across all lessons.',
+          description: 'Total fees for completed lessons.',
           spec: {
             formId: '@pack:lesson',
             viz: 'kpi' as const,
-            measure: { fn: 'sum' as const, field: 'fee' },
+            measure: { fn: 'sum' as const, field: 'fee' }, filters: [{ field: 'status', op: 'eq' as const, value: 'completed' }],
           },
         },
         {

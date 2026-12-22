@@ -16,7 +16,7 @@
       "id": "plumbing-field-service",
       "name": "Plumbing & Trades Field Service",
       "description": "Field-service operations for a plumbing or trades business: manage customers, schedule and track jobs, log on-site work orders, raise invoices, and request parts and materials — all linked together.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "plumbing",
@@ -853,7 +853,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "total"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ]
                 }
               },
               {
@@ -958,6 +965,13 @@
                     "fn": "sum",
                     "field": "total"
                   },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ],
                   "seriesSort": "label",
                   "limit": 12
                 }
@@ -1443,7 +1457,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "total"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ]
                 }
               },
               {
@@ -1485,6 +1506,13 @@
                     "fn": "sum",
                     "field": "total"
                   },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ],
                   "seriesSort": "label",
                   "limit": 12
                 }
@@ -1818,7 +1846,14 @@
               "measure": {
                 "fn": "sum",
                 "field": "total"
-              }
+              },
+              "filters": [
+                {
+                  "field": "status",
+                  "op": "ne",
+                  "value": "draft"
+                }
+              ]
             }
           },
           {
@@ -1864,7 +1899,7 @@
         "form:parts-request": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:field-service": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "+Qo9YSRlWtxIQ0s3x52rGMrkye9NO/xlPIXoACkbz/z562kSsDKiC4jNLIag70Uh+IQs3eu9U4zdKhiUoSc/Ag=="
+      "signature": "7Gq1JLgg3ORsYy0YFOCX+W0Ruaqz08FAEU16AyWQ4legqW4i1koNoB6TdSlv/ANXv9noaeMFTzHHJIqOLJ/+DQ=="
     }
   }
 }

@@ -16,7 +16,7 @@
       "id": "cleanshift-cleaning",
       "name": "CleanShift — Cleaning Business Scheduler",
       "description": "A scheduler for residential and commercial cleaning businesses: keep client and access details, dispatch cleaning teams, run the daily job sheet, sign off quality checks, watch supply levels and resolve client issues — all linked together.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "cleaning",
@@ -836,7 +836,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "price"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "completed"
+                    }
+                  ]
                 }
               },
               {
@@ -2022,7 +2029,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "price"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "completed"
+                    }
+                  ]
                 }
               },
               {
@@ -2125,6 +2139,13 @@
                     "fn": "sum",
                     "field": "price"
                   },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "completed"
+                    }
+                  ],
                   "seriesSort": "value",
                   "sort": "desc",
                   "limit": 8
@@ -2448,14 +2469,21 @@
             "reportId": "jobs-revenue",
             "kind": "chart",
             "name": "Revenue",
-            "description": "Total revenue summed across all cleaning jobs.",
+            "description": "Total price of completed cleaning jobs.",
             "spec": {
               "formId": "@pack:cleaning-job",
               "viz": "kpi",
               "measure": {
                 "fn": "sum",
                 "field": "price"
-              }
+              },
+              "filters": [
+                {
+                  "field": "status",
+                  "op": "eq",
+                  "value": "completed"
+                }
+              ]
             }
           },
           {
@@ -2551,7 +2579,7 @@
         "form:client-issue": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:cleanshift": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "4pUz0MDegs/+Au5FUqm1tyrQhBdp0kBZIy8bJMV593lRSuZ3I5xOwG/x1MHygrlhdNabyf7I/3B3GTTDEvIbAA=="
+      "signature": "G2EBXTUJnQGZ3qX4pbffjCdiDChspRTstlCcKHF6162DFXZ0z8Miea0EZOUpmoRaUFI8f9X+3o5Qaz6xfZg9CQ=="
     }
   }
 }

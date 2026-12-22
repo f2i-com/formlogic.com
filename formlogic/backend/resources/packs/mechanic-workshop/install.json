@@ -4,7 +4,7 @@
     "id": "mechanic-workshop",
     "name": "Mechanic Workshop Manager",
     "description": "Run an auto mechanic workshop end to end: manage customers and their vehicles, open and track job cards through the bay, log parts used, and raise invoices — all linked together.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "mechanic",
@@ -1140,7 +1140,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "total"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ]
               }
             },
             {
@@ -1208,6 +1215,13 @@
                   "fn": "sum",
                   "field": "total"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ],
                 "seriesSort": "label",
                 "limit": 12
               }
@@ -1468,7 +1482,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "total"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ]
               }
             },
             {
@@ -1517,6 +1538,13 @@
                   "fn": "sum",
                   "field": "total"
                 },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "draft"
+                  }
+                ],
                 "seriesSort": "label",
                 "limit": 12
               }

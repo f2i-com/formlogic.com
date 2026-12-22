@@ -4,7 +4,7 @@
     "id": "tutortrack-tutoring",
     "name": "TutorTrack — Tutoring & Lessons Manager",
     "description": "A tutoring and lessons manager for studios, music teachers, language teachers and coaching centres: keep a student roster and tutor bench, book and track lessons, record progress notes, and bill with invoices — all linked together.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "tutoring",
@@ -1054,7 +1054,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "fee"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "eq",
+                    "value": "completed"
+                  }
+                ]
               }
             },
             {
@@ -2166,6 +2173,10 @@
           "description": "Tutors who see their students and lessons, update outcomes and log progress notes.",
           "permissions": [
             {
+              "packFormId": "tutor",
+              "permission": "view_all_responses"
+            },
+            {
               "packFormId": "student",
               "permission": "view_all_responses"
             },
@@ -2243,14 +2254,21 @@
           "reportId": "lesson-revenue",
           "kind": "chart",
           "name": "Lesson revenue",
-          "description": "Total fees summed across all lessons.",
+          "description": "Total fees for completed lessons.",
           "spec": {
             "formId": "@pack:lesson",
             "viz": "kpi",
             "measure": {
               "fn": "sum",
               "field": "fee"
-            }
+            },
+            "filters": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "completed"
+              }
+            ]
           }
         },
         {

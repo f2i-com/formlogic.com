@@ -16,7 +16,7 @@
       "id": "sitepulse-site-diary",
       "name": "SitePulse — Construction Site Diary",
       "description": "A lightweight daily site diary for small builders and subcontractors: set up projects, log each day on site, keep a subbie register with insurance expiry, record deliveries, chase defects and get variations approved — all linked together.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "construction",
@@ -2194,7 +2194,7 @@
           },
           {
             "name": "Subcontractor",
-            "description": "Trades who view the jobs they are on and update the defects assigned to them.",
+            "description": "Trades who follow the jobs and update defects. They see every project, diary entry and defect in this app, not only theirs.",
             "permissions": [
               {
                 "packFormId": "project",
@@ -2383,7 +2383,7 @@
         "form:variation": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:sitepulse": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "x8LbOU40eRRqWFS/rUDphOfbIc6o/LuxCzQ8SI7qoxfw+w6g5ydYZn9FAMndIujq+HzR4xRRiz6l+BQXiv/JCQ=="
+      "signature": "I6K5lcpLgKoE0Wt/2zu7rfsxPx1TJXnOXtGWxQLHYBrPffc3IGOiwuh46c+dANGBNFSBWlDddjwzJr0jsvq9Ag=="
     }
   }
 }

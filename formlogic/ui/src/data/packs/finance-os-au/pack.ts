@@ -35,7 +35,7 @@ export const financeOsAuPack: PackData = {
     name: 'Finance OS (Australia)',
     description:
       'Comprehensive advisory workflow for Australian Financial Services Licensees (AFSLs), covering client onboarding, Best Interest Duty compliance, superannuation, and AUSTRAC requirements.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['finance', 'compliance', 'onboarding', 'wealth-management', 'australia', 'afsl'],
   },
@@ -135,7 +135,7 @@ export const financeOsAuPack: PackData = {
             {
               id: 'tfn_pattern',
               type: 'pattern',
-              value: '^\\d{3}-?\\d{3}-?\\d{3}$',
+              value: '^\\d{3}[- ]?\\d{3}[- ]?\\d{3}$',
               message: 'Please enter a valid TFN (e.g. 123-456-789).',
             },
           ],
@@ -233,7 +233,7 @@ export const financeOsAuPack: PackData = {
           description: 'Weighted score (1-100) based on age, investment horizon, and risk tolerance.',
           required: false,
           properties: {
-            calculationExpression: 'Math.round((risk_tolerance * 5) + (time_horizon * 2) + ((120 - age) / 2))',
+            calculationExpression: 'Math.max(1, Math.min(100, Math.round(((risk_tolerance * 5) + (time_horizon * 2) + ((120 - age) / 2)) / 1.61)))',
           },
         },
         {
@@ -391,7 +391,7 @@ export const financeOsAuPack: PackData = {
             'Weighted suitability score (1-100) based on age, income, net assets, tolerance, and horizon.',
           required: false,
           properties: {
-            calculationExpression: 'Math.round((loss_capacity * 5) + (time_horizon * 2) + ((120 - client_age) / 2))',
+            calculationExpression: 'Math.max(1, Math.min(100, Math.round(((loss_capacity * 5) + (time_horizon * 2) + ((120 - client_age) / 2)) / 1.61)))',
           },
         },
         {
@@ -811,13 +811,25 @@ export const financeOsAuPack: PackData = {
           },
         },
         {
+          id: 'fixed_annual_fee',
+          type: 'number',
+          label: 'Fixed Annual Fee (AUD)',
+          description: 'GST inclusive.',
+          required: true,
+          properties: { placeholder: '0', min: 0 },
+          conditionalLogic: {
+            expression: 'fee_type == "fixed" || fee_type == "combination"',
+            action: 'show',
+          },
+        },
+        {
           id: 'calculated_annual_fee',
           type: 'calculated',
           label: 'Calculated Annual Fee',
-          description: 'Tiered advisory fee based on portfolio value (GST inclusive).',
+          description: 'GST inclusive. A percentage fee is 1.1% of a portfolio up to $500,000, 0.88% up to $1,000,000, and 0.77% above that; a combination adds the fixed fee.',
           required: false,
           properties: {
-            calculationExpression: 'portfolio_value <= 500000 ? (portfolio_value * 0.011) : portfolio_value <= 1000000 ? (portfolio_value * 0.0088) : (portfolio_value * 0.0077)',
+            calculationExpression: '(fee_type == "percentage" ? 0 : (fixed_annual_fee || 0)) + (fee_type == "fixed" ? 0 : portfolio_value <= 500000 ? (portfolio_value * 0.011) : portfolio_value <= 1000000 ? (portfolio_value * 0.0088) : (portfolio_value * 0.0077))',
           },
         },
         {
@@ -995,21 +1007,6 @@ export const financeOsAuPack: PackData = {
           properties: { targetFormId: '@pack:au-client-intake' },
         },
         {
-          id: 'tfn',
-          type: 'short_text',
-          label: 'Tax File Number',
-          required: true,
-          properties: { placeholder: '###-###-###' },
-          validation: [
-            {
-              id: 'tfn_pattern',
-              type: 'pattern',
-              value: '^\\d{3}-?\\d{3}-?\\d{3}$',
-              message: 'Please enter a valid TFN (e.g. 123-456-789).',
-            },
-          ],
-        },
-        {
           id: 'tfn_exemption',
           type: 'dropdown',
           label: 'TFN Exemption',
@@ -1022,6 +1019,25 @@ export const financeOsAuPack: PackData = {
               { id: 'pensioner', label: 'Pensioner', value: 'pensioner' },
               { id: 'not_quoted', label: 'Not Quoted', value: 'not_quoted' },
             ],
+          },
+        },
+        {
+          id: 'tfn',
+          type: 'short_text',
+          label: 'Tax File Number',
+          required: true,
+          properties: { placeholder: '###-###-###' },
+          validation: [
+            {
+              id: 'tfn_pattern',
+              type: 'pattern',
+              value: '^\\d{3}[- ]?\\d{3}[- ]?\\d{3}$',
+              message: 'Please enter a valid TFN (e.g. 123-456-789).',
+            },
+          ],
+          conditionalLogic: {
+            expression: 'tfn_exemption == "none"',
+            action: 'show',
           },
         },
         {
@@ -1434,7 +1450,7 @@ export const financeOsAuPack: PackData = {
             {
               id: 'abn_pattern',
               type: 'pattern',
-              value: '^\\d{11}$',
+              value: '^\\d{2} ?\\d{3} ?\\d{3} ?\\d{3}$',
               message: 'Please enter a valid 11-digit ABN.',
             },
           ],
@@ -1463,7 +1479,7 @@ export const financeOsAuPack: PackData = {
             {
               id: 'to_abn_pattern',
               type: 'pattern',
-              value: '^\\d{11}$',
+              value: '^\\d{2} ?\\d{3} ?\\d{3} ?\\d{3}$',
               message: 'Please enter a valid 11-digit ABN.',
             },
           ],

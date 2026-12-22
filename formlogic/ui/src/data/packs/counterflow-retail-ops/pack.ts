@@ -30,7 +30,7 @@ export const counterFlowPack: PackData = {
     name: 'CounterFlow — Retail Store Operations',
     description:
       'The operational side of a boutique, gift shop or pop-up around the POS: track products and stock levels, log every movement, run store tasks, manage the team and suppliers, and resolve returns — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['retail', 'stock', 'store-ops', 'suppliers', 'tasks'],
   },
@@ -789,6 +789,8 @@ export const counterFlowPack: PackData = {
           name: 'Sales Assistant',
           description: 'Works the counter: logs movements and returns, and picks up store tasks.',
           permissions: [
+            { packFormId: 'supplier', permission: 'view_all_responses' },
+            { packFormId: 'staff', permission: 'view_all_responses' },
             { packFormId: 'product', permission: 'view_all_responses' },
             { packFormId: 'stock-movement', permission: 'submit_responses' },
             { packFormId: 'stock-movement', permission: 'view_all_responses' },

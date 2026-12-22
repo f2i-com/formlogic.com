@@ -94,7 +94,8 @@ final class FolderPackCatalogTest extends TestCase
                     $hosting->publish($id, $app['hostedProject'], 0);
                     $guide = $hosting->run($id, 'packGuide', [], 'review-user', false);
                     self::assertSame($app['name'], $guide['name']);
-                    self::assertCount(count($app['forms']), $guide['forms']);
+                    // The guide offers the forms in the app's menu; one there only for links to point at is not in it.
+                    self::assertCount(count(array_filter($app['forms'], static fn(array $form): bool => ($form['isVisible'] ?? true) !== false)), $guide['forms']);
                     self::assertArrayNotHasKey('actions', $hosting->get($id), 'Private action source must not reach runtime clients');
                     $hosting->remove($id);
                 }

@@ -16,7 +16,7 @@
       "id": "job-invoice-management",
       "name": "Job & Invoice Management",
       "description": "A universal job-to-quote-to-invoice-to-payment pipeline for any service business, covering clients, jobs, quotes, invoices, and payments with a live billing dashboard.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "invoicing",
@@ -970,7 +970,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "amount"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ]
                 }
               },
               {
@@ -1038,6 +1045,13 @@
                     "fn": "sum",
                     "field": "amount"
                   },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ],
                   "seriesSort": "label",
                   "limit": 12
                 }
@@ -1482,7 +1496,7 @@
             "reportId": "invoiced-by-client",
             "kind": "chart",
             "name": "Invoiced by client",
-            "description": "Total invoice amount grouped by client name.",
+            "description": "Total invoiced to each client, leaving out drafts.",
             "spec": {
               "formId": "@pack:invoice",
               "viz": "bar",
@@ -1500,6 +1514,13 @@
                 "fn": "sum",
                 "field": "amount"
               },
+              "filters": [
+                {
+                  "field": "status",
+                  "op": "ne",
+                  "value": "draft"
+                }
+              ],
               "seriesSort": "value",
               "sort": "desc",
               "limit": 10
@@ -1509,7 +1530,7 @@
             "reportId": "revenue-over-time",
             "kind": "chart",
             "name": "Revenue over time",
-            "description": "Total invoiced amount by month.",
+            "description": "Amount invoiced by month, leaving out drafts.",
             "spec": {
               "formId": "@pack:invoice",
               "viz": "line",
@@ -1520,21 +1541,35 @@
               "measure": {
                 "fn": "sum",
                 "field": "amount"
-              }
+              },
+              "filters": [
+                {
+                  "field": "status",
+                  "op": "ne",
+                  "value": "draft"
+                }
+              ]
             }
           },
           {
             "reportId": "total-invoiced",
             "kind": "chart",
             "name": "Total invoiced",
-            "description": "Sum of all invoice amounts raised.",
+            "description": "Total of all invoices, leaving out drafts.",
             "spec": {
               "formId": "@pack:invoice",
               "viz": "kpi",
               "measure": {
                 "fn": "sum",
                 "field": "amount"
-              }
+              },
+              "filters": [
+                {
+                  "field": "status",
+                  "op": "ne",
+                  "value": "draft"
+                }
+              ]
             }
           },
           {
@@ -1630,7 +1665,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "amount"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ]
                 }
               },
               {
@@ -1673,6 +1715,13 @@
                     "fn": "sum",
                     "field": "amount"
                   },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "draft"
+                    }
+                  ],
                   "seriesSort": "label",
                   "limit": 12
                 }
@@ -1760,7 +1809,7 @@
         "form:payment": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:billing-pipeline": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "aHaONUme4R5LMfs7sTj4lXOND04fE2JhZ8fP3Za7dDtNyi+T4Hqce5qPugdw6Fp/ZtEXjX4fK2wbNdqdhHtXAQ=="
+      "signature": "7TmqLiJWLTPEUjGaIizXf0myarktIu82g7ZojNNxqE9+0uU1dQqPIPd+RckFbNj1vPybo+XukhwXMJG7o1F8Cw=="
     }
   }
 }

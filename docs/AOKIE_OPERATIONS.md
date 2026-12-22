@@ -192,7 +192,7 @@ The caller needs a visible incoming number. Aokie checks the requested time and 
 
 ### Reserve equipment or a room in the business app
 
-Use Aokie Receptionist **1.4.1** and the updated OAIY, Aokie and FormLogic components together. Upgrade the business app to **1.1.0**. Set up a real active resource in that app first. Each dedicated desk offers one selection at a time. Choose a short, distinct name that callers can say.
+Use Aokie Receptionist **1.4.2** and the updated OAIY, Aokie and FormLogic components together. Upgrade the business app to **1.1.0**. Set up a real active resource in that app first. Each dedicated desk offers one selection at a time. Choose a short, distinct name that callers can say.
 
 In **Manage Aokie → Automatic appointments → Review appointment settings**, change **Booking type** from **Staff appointment** to **Reserve equipment for one day** or **Reserve a room directly**. Choose the resource from the app and any required person, project or group. Check **Name callers hear**, minutes and opening hours. Keep the business and OAIY computer in the same time zone. Save the appointment settings, then use **Receptionist Settings → Save & apply now**. Repeat after a rename or a change of assignment. Inactive or missing choices require review.
 

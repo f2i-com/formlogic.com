@@ -3438,7 +3438,7 @@ export const aokieReceptionistPack: PackData = {
     name: 'Aokie Receptionist',
     description:
       'An AI phone receptionist run by OAIY on your computer: OAIY\'s Front desk agent answers the calls through the Aokie Bluetooth phone bridge, call and SMS records land automatically, starter FormLogic Flows look up callers, record booking requests, summarise calls and draft SMS replies, and a Live Call screen gives the operator answer / hang-up / speak controls. Open this app anywhere to monitor it.',
-    version: '1.4.1',
+    version: '1.4.2',
     author: 'FormLogic',
     tags: ['receptionist', 'phone', 'aokie', 'desktop', 'flows'],
   },
@@ -3982,11 +3982,11 @@ export const aokieReceptionistPack: PackData = {
           cols: 12,
           widgets: [
             { id: 'k1', title: 'Orders', layout: { x: 0, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:orders', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:orders', viz: 'kpi', measure: { fn: 'sum', field: 'total' } } },
+            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:orders', viz: 'kpi', measure: { fn: 'sum', field: 'total' }, filters: [{ field: 'status', op: 'ne', value: 'cancelled' }] } },
             { id: 'k3', title: 'Avg order', layout: { x: 6, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:orders', viz: 'kpi', measure: { fn: 'avg', field: 'total' } } },
             { id: 'k4', title: 'Open orders', layout: { x: 9, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:orders', viz: 'kpi', measure: { fn: 'count' }, filters: [{ field: 'status', op: 'eq', value: 'new' }] } },
             { id: 'c1', title: 'By status', layout: { x: 0, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:orders', viz: 'bar', groupBy: { field: 'status', bucket: 'none' }, measure: { fn: 'count' }, seriesSort: 'value', sort: 'desc', limit: 6 } },
-            { id: 'c2', title: 'Revenue over time', layout: { x: 6, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:orders', viz: 'area', groupBy: { field: '__submitted_at', bucket: 'month' }, measure: { fn: 'sum', field: 'total' }, seriesSort: 'label', limit: 12 } },
+            { id: 'c2', title: 'Revenue over time', layout: { x: 6, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:orders', viz: 'area', groupBy: { field: '__submitted_at', bucket: 'month' }, measure: { fn: 'sum', field: 'total' }, filters: [{ field: 'status', op: 'ne', value: 'cancelled' }], seriesSort: 'label', limit: 12 } },
             { id: 'l1', title: 'Recent orders', layout: { x: 0, y: 4, w: 12, h: 3 }, kind: 'list', list: { formId: '@pack:orders', titleField: 'notes', subtitleField: 'status', limit: 6 } },
           ],
         },
@@ -4665,8 +4665,8 @@ export const aokieReceptionistPack: PackData = {
           reportId: 'order-revenue',
           kind: 'chart' as const,
           name: 'Order revenue',
-          description: 'Total revenue captured through receptionist orders.',
-          spec: { formId: '@pack:orders', viz: 'kpi' as const, measure: { fn: 'sum' as const, field: 'total' } },
+          description: 'Total of the orders taken by the receptionist, leaving out cancelled ones.',
+          spec: { formId: '@pack:orders', viz: 'kpi' as const, measure: { fn: 'sum' as const, field: 'total' }, filters: [{ field: 'status', op: 'ne' as const, value: 'cancelled' }] },
         },
         {
           reportId: 'follow-ups-by-status',

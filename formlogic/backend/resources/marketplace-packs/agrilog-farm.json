@@ -15,8 +15,8 @@
     "packMeta": {
       "id": "agrilog-farm",
       "name": "AgriLog — Farm Jobs & Harvest Tracker",
-      "description": "A whole-farm operations log for small farms: map your paddocks and their crops, schedule and track field jobs, tally every harvest load, keep a compliant chemical register with live withholding periods, and stay on top of machinery and its maintenance — all linked together.",
-      "version": "1.0.0",
+      "description": "A whole-farm operations log for small farms: map your paddocks and their crops, schedule and track field jobs, tally every harvest load, keep a chemical register with the end of each withholding period, and stay on top of machinery and its maintenance — all linked together.",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "farm",
@@ -1680,7 +1680,7 @@
       {
         "packAppId": "agrilog",
         "name": "AgriLog",
-        "description": "A farm operations hub: plan the week's jobs across your paddocks, tally harvest loads, keep the chemical register with live withholding periods, and stay on top of machinery service and maintenance — all from one dashboard.",
+        "description": "A farm operations hub: plan the week's jobs across your paddocks, tally harvest loads, keep the chemical register with the end of each withholding period, and stay on top of machinery service and maintenance — all from one dashboard.",
         "settings": {
           "icon": "Tractor"
         },
@@ -2271,7 +2271,7 @@
         "form:maintenance-log": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:agrilog": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "B3h9dBmh3TEkhOsM6RIKq6NZQHDTUC+lLIjj7fbO1zHBFCa5asyaRUerlKYmptormZnEjbR3552KxP+wgGcADQ=="
+      "signature": "xvV7UWZZ6PzyAo0T2FviJQVDSeQluRAtgmnUha49Q66i6qIO56TgsYYaMrqTa9F/XdKLYSf8a2e6LrCPOCpODg=="
     }
   }
 }

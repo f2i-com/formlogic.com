@@ -4,7 +4,7 @@
     "id": "venueops-venue-hire",
     "name": "VenueOps — Venue Hire & Booking Manager",
     "description": "Run a hire venue — halls, studios, sports courts and meeting rooms: list your spaces, take bookings, plan room setups, record payments and log incidents or damage, all linked together.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "venues",
@@ -2371,14 +2371,21 @@
           "reportId": "revenue-total",
           "kind": "chart",
           "name": "Revenue",
-          "description": "Total payment value recorded across all bookings.",
+          "description": "Total of the payments marked paid.",
           "spec": {
             "formId": "@pack:payment",
             "viz": "kpi",
             "measure": {
               "fn": "sum",
               "field": "amount"
-            }
+            },
+            "filters": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "paid"
+              }
+            ]
           }
         },
         {

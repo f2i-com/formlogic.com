@@ -30,7 +30,7 @@ export const brewDeskPack: PackData = {
     name: 'BrewDesk — Cafe & Barista Ops',
     description:
       'A cafe operations hub: take dine-in and takeaway orders, run the barista queue, keep beans and milk stocked to par, roster the crew, and ring off the daily close — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['cafe', 'coffee', 'orders', 'barista', 'hospitality'],
   },
@@ -259,7 +259,7 @@ export const brewDeskPack: PackData = {
           cols: 12,
           widgets: [
             { id: 'k1', title: 'Total orders', layout: { x: 0, y: 0, w: 4, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'k2', title: 'Revenue', layout: { x: 4, y: 0, w: 4, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'sum', field: 'total' } } },
+            { id: 'k2', title: 'Revenue', layout: { x: 4, y: 0, w: 4, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'sum', field: 'total' }, filters: [{ field: 'status', op: 'ne', value: 'cancelled' }] } },
             { id: 'k3', title: 'Served', layout: { x: 8, y: 0, w: 4, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'count' }, filters: [{ field: 'status', op: 'eq', value: 'served' }] } },
             { id: 'c1', title: 'Orders by status', layout: { x: 0, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:order', viz: 'bar', groupBy: { field: 'status', bucket: 'none' }, measure: { fn: 'count' }, seriesSort: 'value', sort: 'desc', limit: 6 } },
             { id: 'c2', title: 'Order types', layout: { x: 6, y: 1, w: 6, h: 3 }, kind: 'report', spec: { formId: '@pack:order', viz: 'donut', groupBy: { field: 'order_type', bucket: 'none' }, measure: { fn: 'count' }, limit: 5 } },
@@ -759,7 +759,7 @@ export const brewDeskPack: PackData = {
           cols: 12,
           widgets: [
             { id: 'k1', title: 'Orders taken', layout: { x: 0, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'count' } } },
-            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'sum', field: 'total' } } },
+            { id: 'k2', title: 'Revenue', layout: { x: 3, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:order', viz: 'kpi', measure: { fn: 'sum', field: 'total' }, filters: [{ field: 'status', op: 'ne', value: 'cancelled' }] } },
             { id: 'k3', title: 'On the rail', layout: { x: 6, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:barista-ticket', viz: 'kpi', measure: { fn: 'count' }, filters: [{ field: 'status', op: 'ne', value: 'ready' }] } },
             { id: 'k4', title: 'Stock to reorder', layout: { x: 9, y: 0, w: 3, h: 1 }, kind: 'report', spec: { formId: '@pack:stock-item', viz: 'kpi', measure: { fn: 'count' }, filters: [{ field: 'status', op: 'ne', value: 'ok' }] } },
             { id: 'c1', title: 'Orders over time', layout: { x: 0, y: 1, w: 8, h: 3 }, kind: 'report', spec: { formId: '@pack:order', viz: 'area', groupBy: { field: '__submitted_at', bucket: 'month' }, measure: { fn: 'count' }, seriesSort: 'label', limit: 12 } },

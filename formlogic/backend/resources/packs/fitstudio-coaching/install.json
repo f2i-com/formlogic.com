@@ -4,7 +4,7 @@
     "id": "fitstudio-coaching",
     "name": "FitStudio — Personal Training & Gym Coaching",
     "description": "A coaching manager for personal trainers, gyms and studios: keep client profiles and a trainer roster, book and track sessions, log progress assessments, run training programs, and record payments — all linked together.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "fitness",
@@ -2379,14 +2379,21 @@
           "reportId": "revenue-total",
           "kind": "chart",
           "name": "Total revenue",
-          "description": "Cumulative revenue summed across all payments.",
+          "description": "Total of the payments marked paid.",
           "spec": {
             "formId": "@pack:payment",
             "viz": "kpi",
             "measure": {
               "fn": "sum",
               "field": "amount"
-            }
+            },
+            "filters": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "paid"
+              }
+            ]
           }
         },
         {
@@ -2464,7 +2471,7 @@
             {
               "kind": "report",
               "reportId": "revenue-total",
-              "caption": "Total revenue across all payments."
+              "caption": "Total of the payments marked paid."
             },
             {
               "kind": "report",

@@ -30,7 +30,7 @@ export const venueOpsPack: PackData = {
     name: 'VenueOps — Venue Hire & Booking Manager',
     description:
       'Run a hire venue — halls, studios, sports courts and meeting rooms: list your spaces, take bookings, plan room setups, record payments and log incidents or damage, all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['venues', 'bookings', 'events', 'hire', 'facilities'],
   },
@@ -795,11 +795,11 @@ export const venueOpsPack: PackData = {
           reportId: 'revenue-total',
           kind: 'chart' as const,
           name: 'Revenue',
-          description: 'Total payment value recorded across all bookings.',
+          description: 'Total of the payments marked paid.',
           spec: {
             formId: '@pack:payment',
             viz: 'kpi' as const,
-            measure: { fn: 'sum' as const, field: 'amount' },
+            measure: { fn: 'sum' as const, field: 'amount' }, filters: [{ field: 'status', op: 'eq' as const, value: 'paid' }],
           },
         },
         {

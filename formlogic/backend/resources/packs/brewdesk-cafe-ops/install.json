@@ -4,7 +4,7 @@
     "id": "brewdesk-cafe-ops",
     "name": "BrewDesk — Cafe & Barista Ops",
     "description": "A cafe operations hub: take dine-in and takeaway orders, run the barista queue, keep beans and milk stocked to par, roster the crew, and ring off the daily close — all linked together.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "FormLogic",
     "tags": [
       "cafe",
@@ -559,7 +559,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "total"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "cancelled"
+                  }
+                ]
               }
             },
             {
@@ -2104,7 +2111,14 @@
                 "measure": {
                   "fn": "sum",
                   "field": "total"
-                }
+                },
+                "filters": [
+                  {
+                    "field": "status",
+                    "op": "ne",
+                    "value": "cancelled"
+                  }
+                ]
               }
             },
             {

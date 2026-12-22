@@ -30,7 +30,7 @@ export const sitePulsePack: PackData = {
     name: 'SitePulse — Construction Site Diary',
     description:
       'A lightweight daily site diary for small builders and subcontractors: set up projects, log each day on site, keep a subbie register with insurance expiry, record deliveries, chase defects and get variations approved — all linked together.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['construction', 'site-diary', 'builders', 'defects', 'projects'],
   },
@@ -751,7 +751,7 @@ export const sitePulsePack: PackData = {
         },
         {
           name: 'Subcontractor',
-          description: 'Trades who view the jobs they are on and update the defects assigned to them.',
+          description: 'Trades who follow the jobs and update defects. They see every project, diary entry and defect in this app, not only theirs.',
           permissions: [
             { packFormId: 'project', permission: 'view_all_responses' },
             { packFormId: 'site-diary', permission: 'view_all_responses' },

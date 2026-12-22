@@ -30,7 +30,7 @@ export const stayReadyPack: PackData = {
     name: 'StayReady — Short-Stay Turnover',
     description:
       'Run short-stay properties without the scramble: track bookings and guest stays, schedule cleaner turnovers between checkout and check-in, log condition inspections, and keep every property stocked and guest-ready.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['airbnb', 'short-stay', 'turnovers', 'cleaning', 'property'],
   },
@@ -771,6 +771,8 @@ export const stayReadyPack: PackData = {
           name: 'Cleaning Crew',
           description: 'Cleaners who work turnovers, log inspections and flag low supplies.',
           permissions: [
+            { packFormId: 'booking', permission: 'view_all_responses' },
+            { packFormId: 'cleaner', permission: 'view_all_responses' },
             { packFormId: 'property', permission: 'view_all_responses' },
             { packFormId: 'turnover', permission: 'view_all_responses' },
             { packFormId: 'turnover', permission: 'edit_responses' },

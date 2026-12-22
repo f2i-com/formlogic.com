@@ -30,7 +30,7 @@ export const clinicIntakePack: PackData = {
     name: 'Clinic Appointment & Intake',
     description:
       'A light front-desk toolkit for a small clinic: register patients, manage providers, book and track appointments, collect patient intake details and consent, and schedule follow-ups — all linked together on one dashboard. Administrative only; no diagnoses or treatment records.',
-    version: '1.0.0',
+    version: '1.0.1',
     author: 'FormLogic',
     tags: ['clinic', 'appointments', 'intake', 'patients', 'front-desk'],
   },
@@ -828,6 +828,7 @@ export const clinicIntakePack: PackData = {
           name: 'Provider',
           description: 'Clinicians who view their patients, appointments and intake, and log follow-ups.',
           permissions: [
+            { packFormId: 'provider', permission: 'view_all_responses' },
             { packFormId: 'patient', permission: 'view_all_responses' },
             { packFormId: 'appointment', permission: 'view_all_responses' },
             { packFormId: 'appointment', permission: 'edit_responses' },

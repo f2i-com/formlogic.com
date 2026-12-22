@@ -16,7 +16,7 @@
       "id": "pawroute-pet-care",
       "name": "PawRoute — Dog Walking & Pet Care",
       "description": "A daily operations hub for a dog walking and pet care studio: keep client and pet profiles, roster your walkers and sitters, schedule walks and visits, and log incidents and care notes — all linked together.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "pets",
@@ -1397,7 +1397,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "charge_amount"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "completed"
+                    }
+                  ]
                 }
               },
               {
@@ -2043,7 +2050,14 @@
                   "measure": {
                     "fn": "sum",
                     "field": "charge_amount"
-                  }
+                  },
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "completed"
+                    }
+                  ]
                 }
               },
               {
@@ -2347,6 +2361,10 @@
             "description": "Walkers and sitters in the field who run their walks and log care notes.",
             "permissions": [
               {
+                "packFormId": "team-member",
+                "permission": "view_all_responses"
+              },
+              {
                 "packFormId": "client",
                 "permission": "view_all_responses"
               },
@@ -2451,14 +2469,21 @@
             "reportId": "revenue-total",
             "kind": "chart",
             "name": "Total revenue",
-            "description": "Total charge amount summed across all walks and visits.",
+            "description": "Total charged for completed walks and visits.",
             "spec": {
               "formId": "@pack:walk",
               "viz": "kpi",
               "measure": {
                 "fn": "sum",
                 "field": "charge_amount"
-              }
+              },
+              "filters": [
+                {
+                  "field": "status",
+                  "op": "eq",
+                  "value": "completed"
+                }
+              ]
             }
           },
           {
@@ -2531,7 +2556,7 @@
         "form:incident": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:pawroute": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "sZnYYK/pkpYeVD00zfs6U70LPanAsHTlzjY0dPhZ1jB3y824tewnaTrLhBRWlcGaFsojU+NROogwzCPCQAZDDg=="
+      "signature": "9BIkscmt0Tyh7ksw7rWZ8odbR37H6xunBu75WoLL1FvwGz+rsFnLcUYwgqU4BjeIZ5I2NsNMkWpgs6UqlAAwDw=="
     }
   }
 }

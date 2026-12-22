@@ -17,7 +17,7 @@
       "id": "ohs-qms",
       "name": "OHS & Quality Management",
       "description": "Comprehensive Occupational Health & Safety and Quality Management pack covering incident reporting, hazard identification, risk assessment, audits, corrective actions, non-conformances, training, and contractor management. Aligned with ISO 45001 and ISO 9001.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FormLogic",
       "tags": [
         "ohs",
@@ -3071,13 +3071,13 @@
             "label": "ABN",
             "required": true,
             "properties": {
-              "placeholder": "e.g. 12345678901"
+              "placeholder": "e.g. 12 345 678 901"
             },
             "validation": [
               {
                 "id": "abn_pattern",
                 "type": "pattern",
-                "value": "^\\d{11}$",
+                "value": "^\\d{2} ?\\d{3} ?\\d{3} ?\\d{3}$",
                 "message": "Please enter a valid 11-digit ABN."
               }
             ]
@@ -3842,6 +3842,12 @@
             "displayName": "Training Records",
             "sortOrder": 8,
             "isVisible": true
+          },
+          {
+            "packFormId": "audit-report",
+            "displayName": "Audit Reports",
+            "sortOrder": 9,
+            "isVisible": false
           }
         ],
         "customScreen": {
@@ -4020,6 +4026,10 @@
             "description": "Safety team with full access to all OHS forms.",
             "permissions": [
               {
+                "packFormId": "audit-report",
+                "permission": "view_all_responses"
+              },
+              {
                 "packFormId": "incident-report",
                 "permission": "submit_responses"
               },
@@ -4183,6 +4193,10 @@
             "name": "Manager",
             "description": "Managers with view and edit access across all OHS forms.",
             "permissions": [
+              {
+                "packFormId": "audit-report",
+                "permission": "view_all_responses"
+              },
               {
                 "packFormId": "incident-report",
                 "permission": "submit_responses"
@@ -4410,6 +4424,18 @@
             "displayName": "Contractor Approval",
             "sortOrder": 7,
             "isVisible": true
+          },
+          {
+            "packFormId": "incident-report",
+            "displayName": "Incident Report",
+            "sortOrder": 8,
+            "isVisible": false
+          },
+          {
+            "packFormId": "hazard-identification",
+            "displayName": "Hazard Identification",
+            "sortOrder": 9,
+            "isVisible": false
           }
         ],
         "customScreen": {
@@ -4588,6 +4614,14 @@
             "description": "Quality team with full access to all QMS forms.",
             "permissions": [
               {
+                "packFormId": "incident-report",
+                "permission": "view_all_responses"
+              },
+              {
+                "packFormId": "hazard-identification",
+                "permission": "view_all_responses"
+              },
+              {
                 "packFormId": "audit-report",
                 "permission": "submit_responses"
               },
@@ -4721,6 +4755,14 @@
             "name": "Auditor",
             "description": "Internal or external auditors with audit and view access.",
             "permissions": [
+              {
+                "packFormId": "incident-report",
+                "permission": "view_all_responses"
+              },
+              {
+                "packFormId": "hazard-identification",
+                "permission": "view_all_responses"
+              },
               {
                 "packFormId": "audit-report",
                 "permission": "submit_responses"
@@ -4912,7 +4954,7 @@
         "app:safety-management": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6",
         "app:quality-compliance": "d9d78ba0048d8c8d8fffb3224cabd3bc3d11e40a97f89ae48f576ea7464501c6"
       },
-      "signature": "9Cy1pmn2F/CtwnFyIib5cog7a/UqR4Zlr9eTmG1qXmwz+1bFjBniR88TYzc36xl1UCoYC+IPM/TmNFvKp0tODg=="
+      "signature": "ULtt92M2NnE0t+zg/ch9njIL8LJIkd+TmNpB/dUFtEf/bBw8pM33e3he2q9+U0W6rtrwulRf8vwmQFHiav5qBA=="
     }
   }
 }
