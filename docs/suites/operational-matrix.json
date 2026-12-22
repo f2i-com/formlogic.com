@@ -18,7 +18,7 @@
     "scripts/suites/operations/collect.py": "7bc20225b58b23343268d2e79666836e7c266104aaf9fc03ea0ecdba48466231",
     "scripts/suites/operations/proof.py": "28074a8ad1ec822b0573424ad119ae1905acfc2e3454b3d935f1aa11e854816d",
     "docs/suites/suites.env.example": "ed15e7e7b95f2a1fbee8e5614fe76421014cb3d1894619d26f3dbf2acb2f9e65",
-    "docs/suites/release-37.json": "acfa96f07022dd63063e2343dfa3a7bc657ebfe3c526c28acd82dd4ba44eb076",
+    "docs/suites/release-37.json": "7a16e17ae11c3b47fb2f421a5ddea39b19b58820683bdd69a53a4fb78403b980",
     "docs/suites/progress.json": "ae41fd8414eff96a1be11afd21b7d9ba59b00b373f78b106f756947a4ccc141b",
     "docs/suites/inbox.json": "0b60ab87000dd0030485821143fbc6f7a89436f7a8f63343e6ad9748d0cd1f7b",
     "docs/suites/handoffs.json": "bb2a109c5672499f114b0bf11c65fa1405a314b81614e45470657529961e1fa1",

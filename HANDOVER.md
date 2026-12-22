@@ -24,6 +24,12 @@ Some terms used throughout:
 
 ## 1. Where things stand
 
+**Follow-up verification, 22 December 2026.** The owner chose to keep the existing business apps. Leave the 29 rebuilds on their separate local branch and leave the softn-Examples patch unapplied. Commit `4f5706c7` also fixes three form-saving regressions found during verification. The corrected UI passed 6,857 tests with 227 skipped, plus 30 focused desktop and phone checks.
+
+The release record and operational matrix were regenerated with the existing 281 packages. The suite catalogue CI checks passed locally. All 37 upgraded workflows passed the isolated upgrade and recovery trials and browser checks at 390 and 1,440 pixels. This leaves production permissions unchanged. Check the deployment manifest for the running revision.
+
+### Original audit snapshot
+
 | Work | Where it is | State |
 |---|---|---|
 | Audit fixes and improvements | `main`, five commits from `60e52a1d` to `62a09417` | Committed locally. Not pushed or deployed. |
@@ -45,16 +51,17 @@ For the complete file list, run `git diff --name-status 14e5a107 62a09417`.
 
 ## 2. What to do next
 
-1. **Decide on the business apps.** The suite checks pin the reviewed 1.0.0 apps, so new versions need the owner's approval. Once approved:
+For the current release, keep the existing application versions and follow section 3. The finance packs still need independent review of the risk scale, US suitability thresholds and US fee tiers.
+
+Only if the owner approves the separate 1.0.1 apps in a future release, repeat the following steps.
+
+1. **Update the business apps and reviewed pins.** The suite checks currently pin the reviewed 1.0.0 apps.
    1. Merge `business-apps-1.0.1` into `main`. It merges without conflicts.
    2. Run `php scripts/suites/pin-packs.php --projects=<folder with all 281 staged packs> --write`.
    3. Update `SuitePackage::DIGEST`, `REVIEWED_PINS` in `scripts/suites/release/build.py`, and any suite adapter that names a 1.0.0 business app. The two digests differ: the first is of `pack-pins.json`, and the second is of the pins in the site release, which include its upgraded apps. A server that lists owners in `SUITES_ROLLOUT` also needs the new pins digest in each rule.
    4. Repeat the suite trials.
 2. **Apply the source patch to softn-Examples.** `scripts/build-softn-business-packs.php` builds the apps from that repository, so without the patch the next rebuild brings the old faults back. Run `git apply --check` first; it passed when the patch was made.
-3. **Requalify `docs/suites/release-37.json`.** Do this after the decision in step 1, because the pack pins are one of its inputs. Until then, `python -B scripts/suites/progress.py --check` stops with "Candidate changed".
-4. **Push `main`.** If it is pushed before step 3, the backend CI job stops at that check, which comes before its PHP tests.
-5. **Deploy**, after reading section 3.
-6. **Ask a qualified person to check the finance packs.** The risk scale, the US suitability thresholds and the US fee tiers have not been checked against regulations.
+3. **Requalify `docs/suites/release-37.json` and regenerate the operational matrix.** The pack pins are a release input. Run `python -B scripts/suites/progress.py --check` and `python -B scripts/suites/operations/matrix.py --check` before pushing.
 
 ## 3. Before you deploy
 
