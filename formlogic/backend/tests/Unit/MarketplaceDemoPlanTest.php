@@ -326,6 +326,26 @@ final class MarketplaceDemoPlanTest extends TestCase
         self::assertSame(['/api/setup','/api/sample/load','/api/setup','/api/sample/load','/api/demo/load','/api/team'], array_column($this->calls, 0));
     }
 
+    public function testLegacyTemplateWithoutStateOpensOnceWithoutReseeding(): void
+    {
+        $this->installed = true;
+        $id = SoftnPackCatalog::demoAppIdFor('shop', $this->archive());
+        for ($i = 0; $i < 3; ++$i) {
+            self::assertSame($id, $this->sandbox()->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop'));
+        }
+        self::assertSame(['/api/team'], array_column($this->calls, 0));
+        self::assertSame(0, $this->removed);
+    }
+
+    public function testDeniedTeamRequestDoesNotMarkTemplateAsOpened(): void
+    {
+        $id = $this->sandbox(['/api/team' => [403, '']])->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop');
+        self::assertSame($id, $this->sandbox()->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop'));
+        self::assertSame($id, $this->sandbox()->ensureBundledDemoInstalled('shop', $this->archive(), 'Shop'));
+        self::assertSame(['/api/setup', '/api/sample/load', '/api/team', '/api/team'], array_column($this->calls, 0));
+        self::assertSame(0, $this->removed);
+    }
+
     /** One prepared before templates were opened once, or that could not be opened then, is opened by the next preview. */
     public function testAReadyTemplateIsOpenedAsItsOwnerOnceAndAFailureToIsTriedAgain(): void
     {

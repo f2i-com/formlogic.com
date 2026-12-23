@@ -270,7 +270,11 @@ HTML;
             if ($this->native->project($demoAppId) !== null) {
                 if (in_array($previous, ['ready', 'unsupported', 'empty', 'partial', 'failed'], true)
                     || ($previous === '' && $plan->revision() === '')) {
-                    if ($previous === 'ready') $this->openTemplate($demoAppId, $publicOrigin);
+                    // Unversioned templates created before state tracking also need their
+                    // owner prepared under this lock, before concurrent guest reads.
+                    if ($previous === 'ready' || $previous === '') {
+                        $this->openTemplate($demoAppId, $publicOrigin);
+                    }
                     return $demoAppId;
                 }
                 // Only our never-published disposable template is retried. Never seed a partial DB again.
@@ -311,7 +315,10 @@ HTML;
             $reply = $this->native->containerRequest($demoAppId, [
                 'method' => 'GET', 'path' => '/api/team', 'query' => '', 'headers' => [], 'bodyBase64' => '',
             ] + NativeAppService::containerAddress($publicOrigin), self::guestOwner($demoAppId));
-            if ((int) ($reply['status'] ?? 500) < 500 && ($reply['status'] ?? 0) !== 429) file_put_contents($opened, '1');
+            $status = (int) ($reply['status'] ?? 0);
+            if (($status >= 200 && $status < 300) || in_array($status, [404, 405], true)) {
+                file_put_contents($opened, '1');
+            }
         } catch (\Throwable $e) {
             // The preview works without it; the next one tries again.
             error_log('Marketplace sandbox template could not be opened: ' . $e->getMessage());
