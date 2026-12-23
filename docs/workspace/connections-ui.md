@@ -9,7 +9,7 @@ From `formlogic/ui` with the locked dependencies and Playwright Chromium availab
 ```sh
 node node_modules/vitest/vitest.mjs run src/components/apps/WorkspaceConnections.test.tsx
 node node_modules/eslint/bin/eslint.js scripts/workspace-ui src/components/apps/WorkspaceConnections.test.tsx
-node node_modules/typescript/bin/tsc -p tsconfig.test.json --pretty false
+npx --no-install tsc -p tsconfig.test.json --pretty false
 node scripts/workspace-ui/check.mjs
 ```
 

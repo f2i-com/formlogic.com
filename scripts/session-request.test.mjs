@@ -198,7 +198,13 @@ test('captured callers reach real CSRF middleware only with the configured Origi
     writeFileSync(path.join(output, 'captures.json'), JSON.stringify(captures, null, 2));
     writeFileSync(path.join(output, 'middleware.json'), JSON.stringify(receipt, null, 2));
     writeFileSync(path.join(output, 'bindings.json'), JSON.stringify([...touched].sort().map(source => ({ source, sha256: createHash('sha256').update(readFileSync(path.join(root, source))).digest('hex') })), null, 2));
-    const dependencies = ['typescript/package.json', 'typescript/lib/typescript.js', 'playwright-core/package.json', 'playwright-core/index.mjs', 'playwright-core/lib/coreBundle.js'];
-    writeFileSync(path.join(output, 'toolchain.json'), JSON.stringify({ node: process.version, typescript: JSON.parse(read('formlogic/ui/node_modules/typescript/package.json')).version, playwright: JSON.parse(read('formlogic/ui/node_modules/playwright-core/package.json')).version, dependencies: dependencies.map(dependency => ({ dependency, sha256: createHash('sha256').update(readFileSync(path.join(root, 'formlogic/ui/node_modules', dependency))).digest('hex') })) }, null, 2));
+    // The TypeScript 6 compatibility package delegates to @typescript/old.
+    // Record the parser that actually read the sources as well as its wrapper.
+    const dependencies = [
+      'typescript/package.json', 'typescript/lib/typescript.js',
+      '@typescript/old/package.json', '@typescript/old/lib/typescript.js',
+      'playwright-core/package.json', 'playwright-core/index.mjs', 'playwright-core/lib/coreBundle.js',
+    ];
+    writeFileSync(path.join(output, 'toolchain.json'), JSON.stringify({ node: process.version, typescript: ts.version, playwright: JSON.parse(read('formlogic/ui/node_modules/playwright-core/package.json')).version, dependencies: dependencies.map(dependency => ({ dependency, sha256: createHash('sha256').update(readFileSync(path.join(root, 'formlogic/ui/node_modules', dependency))).digest('hex') })) }, null, 2));
   }
 });

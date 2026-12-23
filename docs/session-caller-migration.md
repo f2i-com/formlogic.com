@@ -51,10 +51,12 @@ The prepared toolchain was Node 24.19.0, TypeScript 5.9.3 and Playwright 1.63.0;
 
 Affected TypeScript passes a strict no-emit check of the ten changed specs, shared helper and Playwright configuration. The broader check of all E2E `.ts` files reports six existing TS7006 errors in unchanged `aokie-receptionist.spec.ts` at lines 159, 161, 166, 175, 182 and 185. Full Playwright, the real smoke workflow, account seeding and hosted CI were not run.
 
-Both TypeScript checks use the UI working directory and:
+The current UI uses [Microsoft's side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-60). The npm alias `@typescript/native` provides the TypeScript 7 `tsc` executable. The `typescript` alias exposes the TypeScript 6 JavaScript API used by ESLint and the session capture tests. Keep both aliases until those consumers support the new API. Check the install with `npm ci --strict-peer-deps` and `npx --no-install tsc --version`.
+
+Run both TypeScript checks from `formlogic/ui`.
 
 ```sh
-node node_modules/typescript/bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --types node,vite/client --strict --skipLibCheck --allowImportingTsExtensions --jsx react-jsx --lib ES2022,DOM,DOM.Iterable <selected .ts files>
+npx --no-install tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution bundler --types node,vite/client --strict --skipLibCheck --allowImportingTsExtensions --jsx react-jsx --lib ES2022,DOM,DOM.Iterable <selected .ts files>
 ```
 
 Local evidence is under `scratch/evidence/session-callers/final/`: captured requests, middleware outcomes, raw source bindings, toolchain hashes, test receipt and TypeScript outcomes. Source parsing normalizes CRLF for portability; bindings hash the actual working bytes.
