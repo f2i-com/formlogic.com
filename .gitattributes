@@ -26,6 +26,9 @@ docs/connections/**/*.md text eol=lf
 docs/connections/explorer.html text eol=lf
 docs/connections/design/connections.csv -text
 formlogic/backend/resources/workspace/*.json text eol=lf
+# The connection ledger checks the exact bytes of these two review inputs.
+formlogic/ui/scripts/workspace-ui/connected.mjs text eol=lf
+scripts/connections/rebuild/003_workspace_assessments.sql text eol=lf
 
 # Offline suite releases and installation evidence are content-addressed.
 docs/suites/**/*.json text eol=lf
