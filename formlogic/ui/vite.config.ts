@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { replayKeepingUnanswered } from './src/lib/swReplay'
-import { isPublicFormNavigation } from './src/lib/swRoutes'
+import { replayKeepingUnanswered } from './src/lib/swReplay.ts'
+import { isPublicFormNavigation } from './src/lib/swRoutes.ts'
 
 // Baseline Content-Security-Policy for the app shell (E2EE plan §14 — a P3 gate).
 // Injected at BUILD time only: dev mode needs Vite's inline React-refresh preamble,
