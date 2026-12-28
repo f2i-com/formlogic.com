@@ -1,5 +1,5 @@
 // The app engine's brotli twin: dist/assets/zipp_wasm_bg-*.wasm.br beside each engine the build
-// emitted (ZIPP's primary engine, 6.58 MB at ZIPP v0.0.33, about 1.65 MB as brotli, and its web
+// emitted (ZIPP's primary engine, 4.4 MB at ZIPP v0.0.56, about 1.3 MB as brotli, and its web
 // variant). One file serves the whole site: the page downloads it once and gives it to the app
 // frame and to Builder and Studio, so it is worth compressing once, at the best quality, here,
 // rather than for every visitor at the lower quality a server can afford per request.

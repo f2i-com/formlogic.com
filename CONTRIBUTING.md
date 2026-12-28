@@ -19,13 +19,13 @@ Follow the [developer setup](formlogic/README.md#prerequisites) for PHP, MySQL a
 ```bash
 (cd formlogic/backend && composer install)
 (cd formlogic/ui && npm ci)
-SOFTN_RELEASE=v0.0.61 node scripts/fetch-softn-release.mjs
+SOFTN_RELEASE=v0.0.66 node scripts/fetch-softn-release.mjs
 node scripts/fetch-softn-release.mjs --check
 node scripts/fetch-bot-release.mjs
 node scripts/fetch-bot-release.mjs --check
 ```
 
-That SoftN release supplies ZIPP **v0.0.50**. Omit `SOFTN_RELEASE` to test the latest published version. The [SoftN release guide](docs/ecosystem/SOFTN_RELEASE.md) explains how CI freezes one release for a run. The optional guide's [bot.computer v1.7.0 and TTS v1.8.0 assets](formlogic/ui/src/lib/botRelease.json) are verified automatically by `npm run dev` and `npm run build`. Both fetchers support offline verification with `--check`.
+That SoftN release supplies ZIPP **v0.0.56**. Omit `SOFTN_RELEASE` to test the latest published version. The [SoftN release guide](docs/ecosystem/SOFTN_RELEASE.md) explains how CI freezes one release for a run. The optional guide's [bot.computer v1.7.0 and TTS v1.8.0 assets](formlogic/ui/src/lib/botRelease.json) are verified automatically by `npm run dev` and `npm run build`. Both fetchers support offline verification with `--check`.
 
 ## Checks before pushing
 
