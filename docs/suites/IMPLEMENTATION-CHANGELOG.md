@@ -1,5 +1,21 @@
 # Suite implementation changelog
 
+## Requalified on SoftN 0.0.66
+
+29 December 2026. Local work only, on disposable workspaces with synthetic data. No deployment, activation or grant.
+
+SoftN 0.0.66 (ZIPP 0.0.56) installs every SQLite trigger an app declares. The earlier engine left some out: FL-202 received 2 of its 11. It also applies declared migrations before the app starts and records them in `_softn_migrations`. Two test fixtures broke an FL-202 rule that is now enforced, because they added a selection to a gallery that was already locked. They now add it while the gallery is published and lock the gallery afterwards, as the app does. The native upgrade rehearsal reads both migration tables. No app, adapter or permission changed.
+
+| Record | Repeated on the new runtime |
+| --- | --- |
+| [Media reviews](../connections/reviews/media.json) | 23 tests, 1,142 assertions |
+| [Limited connections](inbox.json) | 380 routes, 555 tests, 548 checks, 37,381 assertions |
+| [Refused routes](unavailable.json) | 25 tests, 1,481 assertions |
+| [Release 37](release-37.json) | 96 tests, 5,019 assertions, 51 populated stores, 37 native upgrade cycles and 25 owner browser paths at 390 and 1440 pixels |
+| [Handoff browsers](paired-browser.json) | 20 paths, repeated because the page loading in `App.tsx` changed |
+
+The [operational reviews](operational-reviews.json) describe a separate release build with its own copies of these files, so they were not repeated.
+
 ## Website update after qualification
 
 On 22 December 2026 the owner authorised a push to GitHub and a website update. [Build 2026-12-22.16](site-16.json) preserves the existing access settings, all 37 upgraded apps and SoftN 0.0.62. The qualification history below predates that update.

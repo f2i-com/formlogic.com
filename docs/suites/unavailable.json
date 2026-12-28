@@ -130,7 +130,7 @@
     "formlogic/backend/tests/Integration/HireConnectionsTest.php": "d7c48a3a9b7b46dcd444f0df49b39bb555ba21ac105a426656fb73447e8c03c4",
     "formlogic/backend/tests/Integration/HireHostChecks.php": "a8cf335561c4933245936350149d131e866661e260dd2c3696f9f979c5e469a3",
     "formlogic/backend/tests/Integration/MaterialsEvidenceTest.php": "00a816bd94df8762e0b0a08d56837ecc9fab63944a411ac016f41d505bc383f6",
-    "formlogic/backend/tests/Integration/MediaFixture.php": "1fed750a2eaa9465e62a41145b3a98a2c788abdc6601c6b08b0d9214f73dff38",
+    "formlogic/backend/tests/Integration/MediaFixture.php": "e19d95ffe50552b422d4dbd88cc9fef0bd5b53e3c6e9ea0f1f895272f1306fef",
     "formlogic/backend/tests/Integration/MediaRoutesTest.php": "ca790d3c0b7ad2143d2b80eaeade062a50f9da13ae51e024387b5e297f1f56be",
     "formlogic/backend/tests/Integration/OperationsReaderTest.php": "7c6947a9e0a86e3516e4ed61836679cfaefc4ceedccade257c7e33b58394796a",
     "formlogic/backend/tests/Integration/RequestEvidenceTest.php": "6a5e14b9527c9b94c41a6b526aa4bd82253b569be85fa927090e8c80ee54da51",

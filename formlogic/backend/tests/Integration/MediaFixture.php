@@ -115,10 +115,12 @@ trait MediaFixture
         } elseif ($id==='C253' || $id==='C424') {
             $src('packages','package',['package_code'=>'P01','name'=>$name]);
             $src('sessions','session',['session_code'=>'S01','package_id'=>'package','client_name'=>$name,'session_title'=>$name,'shoot_date'=>$day,'status'=>'editing']);
-            $src('galleries','gallery',['gallery_code'=>'G01','session_id'=>'session','title'=>$name,'status'=>'locked','locked_at'=>$stamp]);
+            // The app takes a selection only while its gallery is published, and locks the gallery after.
+            $src('galleries','gallery',['gallery_code'=>'G01','session_id'=>'session','title'=>$name,'status'=>'published']);
             $src('previews','preview',['preview_code'=>'PR01','gallery_id'=>'gallery','original_filename'=>$name]);
             $src('selections',$id==='C253'?'src':'selection',['selection_code'=>'SL01','gallery_id'=>'gallery','preview_id'=>'preview',
                 'selection_tier'=>'extra','approval_status'=>'approved','approved_at'=>$stamp]);
+            $this->seed($s,"UPDATE galleries SET status='locked',locked_at=?",[$stamp]);
             if ($id==='C424') $src('edits','src',['edit_code'=>'E01','gallery_id'=>'gallery','selection_id'=>'selection',
                 'preview_id'=>'preview','original_filename'=>$name,'status'=>'approved']);
         } elseif ($id==='C254') {

@@ -84,7 +84,7 @@ final class AuthorityFixtures
                 $names=$origin->query("SELECT name FROM sqlite_master WHERE type='table' AND name NOT GLOB 'sqlite_*'
                     AND name NOT GLOB 'suite_*' AND name NOT IN ('app_migrations','settings','idempotency_keys',
                         'van_route_receipts','audit_log') ORDER BY name")->fetchAll(PDO::FETCH_COLUMN);
-                $passes=[];
+                $passes=$locked=[];
                 foreach ($names as $table) {
                     self::check(preg_match('/^[a-z_0-9]+$/D',$table)===1,"Unsafe fixture name $table");
                     $rows=$origin->query("SELECT * FROM $table")->fetchAll(PDO::FETCH_ASSOC);
@@ -106,11 +106,19 @@ final class AuthorityFixtures
                             $passes[]=[$row['target_pass_id'],$row['id']];
                             $row['target_pass_id']=null;
                         }
+                        // FL-202 takes a selection only while its gallery is published.
+                        if ($id==='C253' && $table==='galleries' && $row['status']!=='published') {
+                            $locked[]=[$row['status'],$row['id']];
+                            $row['status']='published';
+                        }
                         $insert->execute(array_values($row));
                     }
                 }
                 foreach ($passes as $pass) {
                     $db->prepare('UPDATE deliveries SET target_pass_id=? WHERE id=?')->execute($pass);
+                }
+                foreach ($locked as $gallery) {
+                    $db->prepare('UPDATE galleries SET status=? WHERE id=?')->execute($gallery);
                 }
                 self::check(!$db->query('PRAGMA foreign_key_check')->fetch() &&
                     ($stock ? (int)$db->query('PRAGMA user_version')->fetchColumn()===2 :

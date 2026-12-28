@@ -103,9 +103,10 @@ function stateTrial(NativeAppService $native,string $app,?array $reference=null)
             $original=$reference['records'][$table]['keys']??$keys;
             ensureTrial($keys && !array_diff($original,$keys),'missing original column '.$table);
             $fields=implode(',',array_map('tableQuote',$original));
-            // The sole expected append to an original table is the migration log.
+            // The sole expected append to an original table is a migration log: the app's own,
+            // or from SoftN 0.0.63 the host's, which applies declared migrations before the app starts.
             // Keep existing receipts byte-for-byte and verify the new ones below.
-            $filter=$table==='app_migrations' && $reference?' WHERE version<='.(int)$reference['schema']:'';
+            $filter=in_array($table,['app_migrations','_softn_migrations'],true) && $reference?' WHERE version<='.(int)$reference['schema']:'';
             $rows=$db->query("SELECT $fields FROM $name".$filter)->fetchAll(PDO::FETCH_NUM);
             $signatures=array_map(static fn($row)=>hash('sha256',serialize($row)),$rows);
             sort($signatures);
@@ -115,6 +116,10 @@ function stateTrial(NativeAppService $native,string $app,?array $reference=null)
         }
         if (in_array('app_migrations',$tables,true)) {
             $state['migrations']=$db->query('SELECT version,filename,checksum,applied_at FROM app_migrations ORDER BY version')
+                ->fetchAll(PDO::FETCH_ASSOC);
+        }
+        if (in_array('_softn_migrations',$tables,true)) {
+            $state['hostMigrations']=$db->query('SELECT version,file AS filename,checksum,applied_at FROM _softn_migrations ORDER BY version')
                 ->fetchAll(PDO::FETCH_ASSOC);
         }
         return $state;
@@ -179,9 +184,12 @@ try {
         }
     }
     $receipts=[];
-    foreach ($after['migrations']??[] as $m) {
-        if ($m['version']>$before['schema']) $receipts[$m['version']]=[$m['filename'],$m['checksum']];
+    foreach ([...$after['migrations']??[],...$after['hostMigrations']??[]] as $m) {
+        if ($m['version']<=$before['schema']) continue;
+        ensureTrial(!isset($receipts[$m['version']]),'migration applied twice');
+        $receipts[$m['version']]=[basename($m['filename']),$m['checksum']];
     }
+    ksort($receipts);
     ensureTrial($receipts===$expected,'migration receipts do not match guest source');
     $result['verifiedMigrations']=array_keys($receipts);
     $result['stage']='optimistic lock';

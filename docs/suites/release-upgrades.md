@@ -14,6 +14,12 @@ All 37 changed packages in candidate inventory `36206798c08a661f4bc64b52864570b6
 
 After correcting version history warnings, a separate run repeated the native upgrade cycle with explicit checks before and after going back. FL-125 reported both new migration files, FL-117 reported its single new file and FL-001 reported no new file. The second report is in `.git/workspace/native-upgrade-warnings/results.json`. The other 34 apps were checked before the display change.
 
+## Repeated on 29 December 2026 with SoftN 0.0.66
+
+All 37 packages completed the same cycle again on SoftN 0.0.66 (ZIPP 0.0.56) with the same 33 receipts. The report is in `.git/workspace/native-upgrade-softn-0.0.66/results.json`.
+
+From SoftN 0.0.63 the host applies the migrations a package declares in `databases[0].migrations` before its PHP starts, and records them in `_softn_migrations`. The app's own `app_migrations` table keeps its earlier receipts. The runner accepts a new receipt in either table, compares the filename and checksum with the candidate's source, and refuses a migration recorded in both.
+
 ## Run locally
 
 Use the reviewed public inventory in `.git/workspace/live7/catalogue` and a guarded release builder output in `.git/workspace/rc37`. From the repository root, choose a fresh output directory for each run.
