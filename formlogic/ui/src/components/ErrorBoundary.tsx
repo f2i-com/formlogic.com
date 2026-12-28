@@ -1,7 +1,8 @@
 import { Component, type ReactNode } from 'react';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { AlertTriangle, RefreshCw, WifiOff } from 'lucide-react';
 import { Button } from './ui/Button';
 import { logger } from '../lib/logger';
+import { NotKeptOffline } from '../lib/lazyWithRetry';
 
 interface Props {
   children: ReactNode;
@@ -40,17 +41,23 @@ export class ErrorBoundary extends Component<Props, State> {
         return this.props.fallback;
       }
 
+      const offline = this.state.error instanceof NotKeptOffline;
+      const Mark = offline ? WifiOff : AlertTriangle;
       return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-950 p-4">
           <div className="max-w-md w-full bg-white dark:bg-slate-900 rounded-xl shadow-lg dark:shadow-slate-900/50 p-8 text-center border border-transparent dark:border-slate-800">
-            <div className="w-16 h-16 bg-red-100 dark:bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <AlertTriangle className="h-8 w-8 text-red-600 dark:text-red-400" />
+            <div className={offline
+              ? 'w-16 h-16 bg-amber-100 dark:bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-6'
+              : 'w-16 h-16 bg-red-100 dark:bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6'}>
+              <Mark className={offline ? 'h-8 w-8 text-amber-600 dark:text-amber-400' : 'h-8 w-8 text-red-600 dark:text-red-400'} />
             </div>
             <h1 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-              Something went wrong
+              {offline ? 'You’re offline' : 'Something went wrong'}
             </h1>
             <p className="text-gray-600 dark:text-slate-400 mb-6">
-              An unexpected error occurred. Please try again or refresh the page.
+              {offline
+                ? 'This page needs a connection the first time it is opened on this device. Reconnect, then try again.'
+                : 'An unexpected error occurred. Please try again or refresh the page.'}
             </p>
             {this.state.error && import.meta.env.DEV && (
               <details className="mb-6 text-left">

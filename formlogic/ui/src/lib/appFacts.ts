@@ -1,7 +1,7 @@
 // What a list of apps says of one app beyond its name and status: who can use it and what it
 // holds. The table and the cards of the apps list say the same words.
 import type { App, AppSummary } from '../types/app';
-import { isSoftnApp } from './softnApps';
+import { isSoftnApp } from './hostedAppPaths';
 import { formatBytes } from './utils';
 
 /** Forms-first apps can also have an installed web project. Web apps acquire form tools

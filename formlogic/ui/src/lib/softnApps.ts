@@ -8,12 +8,7 @@ import { appArchiveKind, createSiteProject, importSiteBuild, siteOf, type AppArc
 import { useAppStore } from '../stores/appStore';
 import type { App, AppSettings } from '../types/app';
 import { softnWorkspacePath, type SoftnSection } from './hostedAppPaths';
-export { SOFTN_SECTIONS, softnWorkspacePath, type SoftnSection } from './hostedAppPaths';
-
-/** Whether the app is a hosted SoftN app (created as one, or marked so later). */
-export function isSoftnApp(app: Pick<App, 'settings'> | null | undefined): boolean {
-  return app?.settings?.softnApp === true;
-}
+export { isSoftnApp, SOFTN_SECTIONS, softnWorkspacePath, type SoftnSection } from './hostedAppPaths';
 
 /**
  * The App Studio is for forms apps. An address of it that names a SoftN app (an old link, a

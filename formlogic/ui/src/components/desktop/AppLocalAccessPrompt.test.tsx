@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   __resetAppLocalAccessForTests,
   appMayUseThisComputer,
@@ -25,6 +25,8 @@ async function ask(): Promise<{ answer: Promise<boolean> }> {
   await act(async () => {
     answer = appMayUseThisComputer();
   });
+  // The first request loads the dialog.
+  await act(async () => { await vi.dynamicImportSettled(); });
   return { answer };
 }
 

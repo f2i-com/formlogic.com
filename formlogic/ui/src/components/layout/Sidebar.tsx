@@ -23,7 +23,7 @@ import { cn } from '../../lib/utils';
 import { useUIStore } from '../../stores/uiStore';
 import { useFormStore } from '../../stores/formStore';
 import { useAuthStore } from '../../stores/authStore';
-import { useAppStore } from '../../stores/appStore';
+import { openAppList, useAppStore } from '../../stores/appStore';
 import { Button } from '../ui/Button';
 import { Logo } from '../ui/Logo';
 import { AppTile } from '../apps/AppTile';
@@ -56,7 +56,6 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
   const userId = useAuthStore(s => s.user?.id);
   const isAdmin = useAuthStore((s) => !!s.user?.isAdmin);
   const apps = useAppStore((s) => s.apps);
-  const fetchApps = useAppStore((s) => s.fetchApps);
   const navigate = useNavigate();
   const location = useLocation();
   const [query, setQuery] = useState('');
@@ -101,7 +100,7 @@ export function Sidebar({ floating = false, placementControl }: { floating?: boo
   };
 
   // Refresh the apps list once per mount so new/renamed apps appear without a reload.
-  useEffect(() => { void fetchApps(); }, [fetchApps]);
+  useEffect(() => { void openAppList(); }, []);
 
   // The app whose workspace/studio the user is currently inside (if any).
   const activeAppId =

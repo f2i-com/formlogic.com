@@ -1,5 +1,5 @@
 import { SuiteLink } from '../components/suites/SuiteLink';
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { Suspense, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 
@@ -41,7 +41,6 @@ import {
 import { Popover } from '../components/ui/Popover';
 import { Header } from '../components/layout/Header';
 import { PageBody } from '../components/layout/PageBody';
-import { DemoCatalogue, DemoNavigation } from '../components/demo/DemoCatalogue';
 import { useStarredApps, starredFirst } from '../hooks/useStarredApps';
 import { AppsTable } from '../components/apps/AppsTable';
 import { Card, CardContent } from '../components/ui/Card';
@@ -54,21 +53,31 @@ import { useFormStore } from '../stores/formStore';
 import { toast } from '../stores/toastStore';
 import { useResponseStore } from '../stores/responseStore';
 import { useAuthStore } from '../stores/authStore';
-import { useAppStore } from '../stores/appStore';
+import { openAppList, useAppStore } from '../stores/appStore';
 import { api } from '../lib/api';
 import { loadUiCache, saveUiCache } from '../lib/uiCache';
 import { loadAppGroupsCache, fetchAppGroups, type AppGroup } from '../lib/appGroups';
 import { actionsMenuPosition, isMenuScroll, moveMenuFocus } from '../lib/actionsMenu';
 import { isDemoLocalId } from '../lib/demoLocal';
 import { cn, formatBytes, formatRelativeTime, sanitizeFilename, parseServerDate } from '../lib/utils';
-import { EmbedModal, PackImportModal, useFormPreview } from '../components/builder';
+import { lazyWithRetry } from '../lib/lazyWithRetry';
+import { useFormPreview } from '../components/builder/useFormPreview';
 import { WelcomeModal } from '../components/onboarding/WelcomeModal';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
-import { CreateBand } from '../components/chat/CreateBand';
 import { PrivateLockBadge } from '../components/forms/PrivateLockBadge';
 import { useCreateFormFlow } from '../hooks/useCreateFormFlow';
 import type { AppSummary } from '../types/app';
 import type { Form } from '../types/form';
+
+// Each is opened from a menu. Through the builder's index they brought the whole form editor to Home.
+const EmbedModal = lazyWithRetry(() => import('../components/builder/EmbedModal').then(m => ({ default: m.EmbedModal })));
+const PackImportModal = lazyWithRetry(() => import('../components/builder/PackImportModal').then(m => ({ default: m.PackImportModal })));
+// Below the page's own content, and drawn once it knows whether an AI can answer: it brings the
+// AI providers and the computer's encrypted tunnel, which nothing else on Home uses.
+const CreateBand = lazyWithRetry(() => import('../components/chat/CreateBand').then(m => ({ default: m.CreateBand })));
+// The demo account's alone.
+const DemoCatalogue = lazyWithRetry(() => import('../components/demo/DemoCatalogue').then(m => ({ default: m.DemoCatalogue })));
+const DemoNavigation = lazyWithRetry(() => import('../components/demo/DemoCatalogue').then(m => ({ default: m.DemoNavigation })));
 
 interface DashboardStats {
   totalResponses: number;
@@ -995,9 +1004,9 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
   useEffect(() => {
     if (storageMode !== 'api') return;
     let current = true;
-    void fetchApps().finally(() => { if (current) setAppsAsked(true); });
+    void openAppList().finally(() => { if (current) setAppsAsked(true); });
     return () => { current = false; };
-  }, [storageMode, fetchApps]);
+  }, [storageMode]);
   const hasApps = storageMode === 'api' && apps.length > 0;
   const appsKnown = storageMode !== 'api' || appsAsked || hasApps;
   const stars = useStarredApps(user?.id);
@@ -1271,22 +1280,27 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
               return lb - la;
             })
             .slice(0, 5);
+          const activityOfForm = new Map(serverForms.map((form, i) => [form.id, analyticsResults[i]]));
           const recentResults = await Promise.all(
-            formsWithResponses.map((f) =>
-              api.getResponses(f.id, { limit: 1 }).then((res) => ({ f, res })).catch(() => null)
-            )
+            formsWithResponses.map(async (f): Promise<RecentSubmission[] | null> => {
+              const row = (id: string, submittedAt: string) => ({ id, formId: f.id, formTitle: f.title, submittedAt });
+              // The activity names the newest response. A server from before it did, and a form kept
+              // in an app's own table, are asked for that form's list.
+              const known = activityOfForm.get(f.id);
+              if (known?.lastResponseId && known.lastResponseAt) return [row(known.lastResponseId, known.lastResponseAt)];
+              const res = await api.getResponses(f.id, { limit: 1 }).catch(() => null);
+              return res?.data?.responses?.map((resp) => row(resp.id, resp.submittedAt)) ?? null;
+            })
           );
           if (cancelled) return;
-          const merged = recentResults.flatMap((r, index) =>
-            r && r.res.data?.responses
-              ? r.res.data.responses.map((resp) => ({ id: resp.id, formId: r.f.id, formTitle: r.f.title, submittedAt: resp.submittedAt }))
-              : (cached?.data.recent ?? []).filter((row) => row.formId === formsWithResponses[index].id)
+          const merged = recentResults.flatMap((rows, index) =>
+            rows ?? (cached?.data.recent ?? []).filter((row) => row.formId === formsWithResponses[index].id)
           );
-          if (recentResults.some((r) => !r?.res.data?.responses)) setStatsFailed(true);
+          if (recentResults.some((rows) => !rows)) setStatsFailed(true);
           const recent = latestByForm(merged);
           setApiRecent(recent);
           setStatsReady(true);
-          if (analyticsFailures === 0 && recentResults.every((r) => r?.res.data?.responses)) {
+          if (analyticsFailures === 0 && recentResults.every((rows) => rows)) {
             statsShownFor.current = user.id;
             saveUiCache<DashboardStatsCache>('dashboard-stats', user.id, {
               totalResponses,
@@ -1470,7 +1484,7 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
           layout exactly when the content box was 704px — 219px tracks, with app names and
           "12 forms · published" both truncated to nothing. Size against the real box. */}
       <PageBody className="@container/dash flex-1">
-        {user?.isDemo && <DemoNavigation installed />}
+        {user?.isDemo && <Suspense fallback={null}><DemoNavigation installed /></Suspense>}
         {!user?.isDemo && storageMode === 'api' && <SuiteLink dashboard />}
 
         {(formsFailed || statsFailed) && (
@@ -1947,7 +1961,7 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
         </div>
         {/* Keep recent work together. The optional composer follows it so a late
             AI readiness check never shifts a row out from under the cursor. */}
-        {storageMode === 'api' && !showGettingStarted && <CreateBand />}
+        {storageMode === 'api' && !showGettingStarted && <Suspense fallback={null}><CreateBand /></Suspense>}
         {showMfaNudge && (
           <aside aria-label="Account security" className="mt-6 grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 border-t border-slate-200 pt-4 dark:border-slate-800 @2xl/dash:flex @2xl/dash:items-center">
             <ShieldCheck className="mt-0.5 size-5 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" />
@@ -1965,13 +1979,15 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
 
       {/* Embed Modal */}
       {embedModalForm && (
-        <EmbedModal
-          isOpen={true}
-          onClose={() => setEmbedModalForm(null)}
-          formId={embedModalForm.id}
-          formTitle={embedModalForm.title}
-          formStatus={embedModalForm.status}
-        />
+        <Suspense fallback={null}>
+          <EmbedModal
+            isOpen={true}
+            onClose={() => setEmbedModalForm(null)}
+            formId={embedModalForm.id}
+            formTitle={embedModalForm.title}
+            formStatus={embedModalForm.status}
+          />
+        </Suspense>
       )}
 
       {/* First-run welcome */}
@@ -1988,11 +2004,11 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
       {newFormPicker}
 
       {/* Pack Import Modal */}
-      <PackImportModal
-        isOpen={showPackImport}
-        onClose={() => setShowPackImport(false)}
-      />
-
+      {showPackImport && (
+        <Suspense fallback={null}>
+          <PackImportModal isOpen onClose={() => setShowPackImport(false)} />
+        </Suspense>
+      )}
 
       {/* Delete Confirmation */}
       <ConfirmDialog

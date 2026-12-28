@@ -84,6 +84,14 @@ export function forServer(form: Form): Partial<Form> {
   return withoutFields;
 }
 
+/** What the session's first load put in the store, and when. */
+let firstLoad: { forms: Form[]; at: number } | null = null;
+
+/** Whether the list is still that first load's, made a moment ago: the page it opened onto has it new. */
+export function formsJustLoaded(): boolean {
+  return firstLoad !== null && firstLoad.forms === useFormStore.getState().forms && Date.now() - firstLoad.at < 5000;
+}
+
 async function fetchAllForms(): Promise<Form[] | null> {
   const PAGE = 200;
   const all: Form[] = [];
@@ -651,35 +659,27 @@ export const useFormStore = create<FormState>()(
         set({ isLoading: true, error: null, ...(state.forms.length === 0 ? { saveErrors: {} } : {}) });
 
         try {
-          // Check if API is available
-          const healthResult = await api.healthCheck();
+          // Load ALL forms from API (paged) so My Forms' per-app grouping sees every form. The read
+          // says by itself whether the server is there: asking /health first only put it off.
+          const forms = await fetchAllForms();
           if (!isSessionGenerationCurrent(gen)) return;
-          const apiAvailable = !healthResult.error && healthResult.data?.status === 'ok';
-
-          if (apiAvailable) {
-            // Load ALL forms from API (paged) so My Forms' per-app grouping sees every form.
-            const forms = await fetchAllForms();
-            if (!isSessionGenerationCurrent(gen)) return;
-            if (forms !== null) {
-              // Keep any demo-created (browser-only) forms alongside the server's seeded forms.
-              set({
-                forms: mergeFormList(forms, state, get()),
-                isLoading: false,
-                isInitialized: true,
-                error: null,
-              });
-              return;
-            }
-            // fetchAllForms() returned null: the READ FAILED. In cloud mode the persist
-            // layer holds no forms, so falling through silently leaves forms: [] with no
-            // error — indistinguishable from a brand-new account, and the Dashboard duly
-            // showed a first-time-user hero to an owner whose 47 forms had just failed to
-            // load. Record the failure so consumers can tell "empty" from "broken".
-            set({ error: 'Failed to load forms', isLoading: false, isInitialized: true });
+          if (forms !== null) {
+            // Keep any demo-created (browser-only) forms alongside the server's seeded forms.
+            set({
+              forms: mergeFormList(forms, state, get()),
+              isLoading: false,
+              isInitialized: true,
+              error: null,
+            });
+            firstLoad = { forms: get().forms, at: Date.now() };
             return;
           }
-
-          set({ isLoading: false, isInitialized: true, error: 'Failed to load forms' });
+          // fetchAllForms() returned null: the READ FAILED. In cloud mode the persist
+          // layer holds no forms, so falling through silently leaves forms: [] with no
+          // error — indistinguishable from a brand-new account, and the Dashboard duly
+          // showed a first-time-user hero to an owner whose 47 forms had just failed to
+          // load. Record the failure so consumers can tell "empty" from "broken".
+          set({ error: 'Failed to load forms', isLoading: false, isInitialized: true });
         } catch (error) {
           if (!isSessionGenerationCurrent(gen)) return;
           logger.error('Failed to initialize form store:', error);

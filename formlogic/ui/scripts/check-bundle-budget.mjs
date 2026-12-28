@@ -10,7 +10,7 @@ import { dirname, resolve, basename } from 'node:path';
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const KB = (b) => Math.round(b / 1024);
-const INITIAL_BUDGET_KB = 1400; // generous raw-bytes cap for the critical-path JS
+const INITIAL_BUDGET_KB = 900; // raw-bytes cap for the critical-path JS (about 775 KB when it was set)
 
 let html;
 try {

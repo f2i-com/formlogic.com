@@ -174,6 +174,10 @@ Work top to bottom before exposing the app publicly. Most of these live in
       and that page can fail against the new server. An administrator's two-factor setup answers
       "out of date" or "Incorrect password" without asking for a password. Purge those addresses
       and reload.
+- [ ] On Cloudflare, **Caching > Configuration > Browser Cache TTL** is **Respect Existing Headers**.
+      Any other value replaces a shorter one the site sends, `no-cache` included, so browsers would
+      hold `index.html` and `sw.js` for that long. The site's own headers say what to keep: a file
+      named after its content for a year, and those entry files not at all.
 
 ---
 

@@ -121,8 +121,10 @@ describe('what a reload would cost', () => {
 
   it('keeps a page while there is no network to reload from', async () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
-    const { loadChunk } = await freshPage();
-    await expect(loadChunk(() => Promise.reject(missing))).rejects.toBe(missing);
+    const { loadChunk, NotKeptOffline } = await freshPage();
+    const refused = await loadChunk(() => Promise.reject(missing)).catch((error: unknown) => error);
+    expect(refused, 'and says the connection is why').toBeInstanceOf(NotKeptOffline);
+    expect((refused as Error).cause).toBe(missing);
     expect(reload).not.toHaveBeenCalled();
   });
 });

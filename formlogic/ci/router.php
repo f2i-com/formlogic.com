@@ -109,7 +109,9 @@ if (preg_match('#^/(hosted-runtime|app-editors|zipp)/#i', $uri)) {
             if ($sandbox !== '') header('Cache-Control: no-cache, no-transform');
         }
         // A ZIPP folder is named by its engine, so its files never change.
-        if (stripos($relPath, '/zipp/') === 0) header('Cache-Control: public, max-age=31536000, immutable');
+        // So is a build file named after its content (.htaccess IS_HASHED_FILE).
+        if (stripos($relPath, '/zipp/') === 0
+            || preg_match('#^/(hosted-runtime/assets|app-editors/[^/]+/assets)/[^/]+-[A-Za-z0-9_-]{8}\.[a-z0-9]+$#', $relPath)) header('Cache-Control: public, max-age=31536000, immutable');
         header('Content-Length: ' . filesize($candidate));
         readfile($candidate);
         return true;

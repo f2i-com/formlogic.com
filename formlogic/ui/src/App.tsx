@@ -3,19 +3,7 @@ import { BrowserRouter, Outlet, Routes, Route, Navigate, useLocation, useNavigat
 import { isFormLogicMainHost } from './client-runtime/detectEnvironment';
 import { isPublicPath } from './lib/publicPaths';
 import { pagePlace } from './lib/pagePlace';
-import { AppShell } from './components/layout/AppShell';
-// Landing stays eager so the unauthenticated marketing page paints immediately;
-// the authed pages below are lazy so unauthenticated visitors don't download the
-// whole dashboard (and its heavy icon/motion deps) before seeing the landing.
-import { Landing } from './pages/Landing';
 import { NotFound } from './pages/NotFound';
-import { OpenInApp } from './pages/OpenInApp';
-import { DeviceCheck } from './pages/DeviceCheck';
-import { DownloadPage } from './pages/DownloadPage';
-import { LegalPage } from './pages/LegalPage';
-import { AcceptInvite } from './pages/AcceptInvite';
-import { ForgotPassword } from './pages/ForgotPassword';
-import { ResetPassword } from './pages/ResetPassword';
 import { SignedInRedirect } from './components/auth/SignedInRedirect';
 import { useAuthStore } from './stores/authStore';
 import { useFormStore } from './stores/formStore';
@@ -24,19 +12,35 @@ import { useAppStore } from './stores/appStore';
 import { ToastContainer } from './components/ui/Toast';
 import { AppLocalAccessPrompt } from './components/desktop/AppLocalAccessPrompt';
 import { BotGuideGate } from './components/guide/BotGuideGate';
-import { SyncConflictDialog } from './components/sync/SyncConflictDialog';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ThemeManager } from './components/ui/ThemeManager';
 import { lazyWithRetry } from './lib/lazyWithRetry';
+import { readCsrfToken } from './lib/csrf';
 import { restorePlatformHead } from './lib/domainHead';
+
+// The landing page and Home are each other's dead weight, so neither is in the first download:
+// startFirstPage() asks for the one this visit opens on as the app starts.
+const loadLanding = () => import('./pages/Landing');
+const loadAppShell = () => import('./components/layout/AppShell');
+const loadDashboard = () => import('./pages/Dashboard');
+const Landing = lazyWithRetry(() => loadLanding().then(m => ({ default: m.Landing })));
+const AppShell = lazyWithRetry(() => loadAppShell().then(m => ({ default: m.AppShell })));
+const Dashboard = lazyWithRetry(() => loadDashboard().then(m => ({ default: m.Dashboard })));
 
 const HostedAppPage = lazyWithRetry(() => import('./pages/apps/HostedAppPage'));
 const NativeAppPage = lazyWithRetry(() => import('./pages/apps/NativeAppPage'));
 
 // Lazy load pages for better performance
-const Dashboard = lazyWithRetry(() => import('./pages/Dashboard').then(m => ({ default: m.Dashboard })));
 const FormsList = lazyWithRetry(() => import('./pages/FormsList').then(m => ({ default: m.FormsList })));
 const Settings = lazyWithRetry(() => import('./pages/Settings').then(m => ({ default: m.Settings })));
+const OpenInApp = lazyWithRetry(() => import('./pages/OpenInApp').then(m => ({ default: m.OpenInApp })));
+const DeviceCheck = lazyWithRetry(() => import('./pages/DeviceCheck').then(m => ({ default: m.DeviceCheck })));
+const DownloadPage = lazyWithRetry(() => import('./pages/DownloadPage').then(m => ({ default: m.DownloadPage })));
+const LegalPage = lazyWithRetry(() => import('./pages/LegalPage').then(m => ({ default: m.LegalPage })));
+const AcceptInvite = lazyWithRetry(() => import('./pages/AcceptInvite').then(m => ({ default: m.AcceptInvite })));
+const ForgotPassword = lazyWithRetry(() => import('./pages/ForgotPassword').then(m => ({ default: m.ForgotPassword })));
+const ResetPassword = lazyWithRetry(() => import('./pages/ResetPassword').then(m => ({ default: m.ResetPassword })));
+const SyncConflictDialog = lazyWithRetry(() => import('./components/sync/SyncConflictDialog').then(m => ({ default: m.SyncConflictDialog })));
 const TrashPage = lazyWithRetry(() => import('./pages/TrashPage').then(m => ({ default: m.TrashPage })));
 // Platform admin panel — routed pages under /admin/* (AdminLayout guards non-admins)
 const AdminLayout = lazyWithRetry(() => import('./pages/admin/AdminLayout').then(m => ({ default: m.AdminLayout })));
@@ -156,12 +160,38 @@ function LoadingFallback() {
   );
 }
 
+/**
+ * Whether the site's own "/" is the landing page whatever the session check answers: this browser
+ * keeps no account, or the demo's, and has no session's CSRF cookie, which is set and cleared with
+ * the session's own. Wrong only where that cookie can't be read (an API on another domain) and the
+ * kept account was cleared: the landing page then gives way to Home when the answer comes.
+ */
+function opensOnLanding(): boolean {
+  if (getLaunchHost()) return false;
+  const user = useAuthStore.getState().user;
+  return user ? !!user.isDemo : readCsrfToken() === null;
+}
+
+/** Ask for the page this visit opens on now, beside the session check, and not once it has answered. */
+function startFirstPage(): void {
+  const path = window.location.pathname;
+  if ((path !== '/' && path !== '/dashboard') || getLaunchHost()) return;
+  // The check first: over HTTP/1.1 it would stand in line behind every file asked for below.
+  void useAuthStore.getState().initialize();
+  const parts: (() => Promise<unknown>)[] = path === '/' && opensOnLanding() ? [loadLanding] : [loadAppShell, loadDashboard];
+  // A part that fails to load is asked for again, and reported, by the page that needs it.
+  for (const part of parts) part().catch(() => {});
+}
+startFirstPage();
+
 function AppInitializer({ children }: { children: React.ReactNode }) {
   const initializeAuth = useAuthStore((state) => state.initialize);
   const initializeForms = useFormStore((state) => state.initialize);
   const isAuthInitialized = useAuthStore((state) => state.isInitialized);
   const user = useAuthStore((state) => state.user);
   const theme = useUIStore((state) => state.theme);
+  const { pathname } = useLocation();
+  const [landingFirst] = useState(opensOnLanding);
 
   useEffect(() => {
     // Sync theme with HTML document
@@ -241,8 +271,10 @@ function AppInitializer({ children }: { children: React.ReactNode }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthInitialized, user?.id, initializeForms]);
 
-  // Show loading while initializing
-  if (!isAuthInitialized) {
+  // Nothing that belongs to an account is drawn before the session is confirmed. The landing page
+  // holds nothing of the kind, so a visitor does not wait for the answer. Only there: signing in
+  // while the check is still out would leave its answer, and with it `isInitialized`, unread.
+  if (!isAuthInitialized && !(landingFirst && pathname === '/')) {
     return <LoadingFallback />;
   }
 
@@ -647,6 +679,14 @@ function RootGate() {
   return launchHost ? <DomainLaunchRouter host={launchHost}><AppRoutes /></DomainLaunchRouter> : <AppRoutes />;
 }
 
+/** The dialog is loaded with the first conflict, and stays for its own closing. */
+function SyncConflictGate() {
+  const conflicts = useFormStore((state) => !!state.syncConflicts?.length);
+  const [needed, setNeeded] = useState(conflicts);
+  if (conflicts && !needed) setNeeded(true);
+  return needed ? <React.Suspense fallback={null}><SyncConflictDialog /></React.Suspense> : null;
+}
+
 /** Only an administrator loads the confirmation dialog. */
 function AdminConfirmGate() {
   const isAdmin = useAuthStore((state) => !!state.user?.isAdmin);
@@ -666,7 +706,7 @@ export default function App() {
             </React.Suspense>
           </RouteErrorBoundary>
           <ToastContainer />
-          <SyncConflictDialog />
+          <SyncConflictGate />
           <AppLocalAccessPrompt />
           <AdminConfirmGate />
           <BotGuideGate />

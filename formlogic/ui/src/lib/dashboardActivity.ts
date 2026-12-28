@@ -1,7 +1,8 @@
 import { api, type FormAnalytics } from './api';
 import { mapConcurrent } from './mapConcurrent';
 
-type Activity = Pick<FormAnalytics, 'totalResponses' | 'lastResponseAt' | 'responsesByDate'>;
+/** `lastResponseId` names the newest response. A server from before it, or a single form's analytics, has none. */
+export type Activity = Pick<FormAnalytics, 'totalResponses' | 'lastResponseAt' | 'responsesByDate'> & { lastResponseId?: string | null };
 
 // Stay below the server's 32-file limit and common request-line size limits.
 const BATCH_SIZE = 32;

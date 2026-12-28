@@ -49,6 +49,20 @@ interface AppState {
   deleteRole: (appId: string, roleId: string) => Promise<boolean>;
 }
 
+/** The list as the server last gave it, and when. */
+let lastRead: { apps: AppListItem[]; gen: number; at: number } | null = null;
+
+/**
+ * For a page as it opens. The app's start, the sidebar and Home each ask for the list within a
+ * moment of each other: one that is still as the server gave it that lately is not read again.
+ */
+export function openAppList(): Promise<void> {
+  const { apps, error, fetchApps } = useAppStore.getState();
+  const justRead = lastRead !== null && lastRead.apps === apps && !error
+    && isSessionGenerationCurrent(lastRead.gen) && Date.now() - lastRead.at < 5000;
+  return justRead ? Promise.resolve() : fetchApps();
+}
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => {
@@ -86,6 +100,7 @@ export const useAppStore = create<AppState>()(
               set({ error: result.error });
             } else {
               set({ apps: result.data?.apps ?? [] });
+              lastRead = { apps: get().apps, gen, at: Date.now() };
             }
           } catch (e) {
             if (!isSessionGenerationCurrent(gen)) return;

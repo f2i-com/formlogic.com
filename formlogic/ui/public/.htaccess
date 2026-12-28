@@ -243,6 +243,14 @@ Options -Indexes
   <FilesMatch "^domain-head\.js$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # A build file named after its content (name-XXXXXXXX.js, as the bundler writes it) never changes
+  # under that name, so a browser keeps it and does not ask again. By its path: only these folders
+  # hold such files, and the runtime's others (assets/core-runtime/, assets/container-runtime/) are
+  # not named that way. Not `always`, so a 404 is never kept. The second line is the engine's
+  # brotli twin, which is reached by a rewrite.
+  SetEnvIf Request_URI "^/(assets|hosted-runtime/assets|app-editors/[^/]+/assets)/[^/]+-[A-Za-z0-9_-]{8}\.[a-z0-9]+$" IS_HASHED_FILE
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IS_HASHED_FILE
+  Header set Cache-Control "public, max-age=31536000, immutable" env=REDIRECT_IS_HASHED_FILE
   # The custom-screen sandbox host is unhashed and must always revalidate without CDN transforms.
   <FilesMatch "^screen-host\.html$">
     Header set Cache-Control "no-cache, no-transform"
@@ -259,9 +267,9 @@ Options -Indexes
 # ============================================================================
 # Compression.
 #
-# The expression sandbox (assets/zipp_wasm_bg-*.wasm) is 6.28 MB uncompressed and
-# ~1.57 MB with Brotli (ZIPP v0.0.35) — it is mostly a table-driven interpreter, which is exactly
-# what a compressor eats. Served without Content-Encoding it is a 6.28 MB download
+# The expression sandbox (assets/zipp_wasm_bg-*.wasm) is 4.4 MB uncompressed and
+# ~1.3 MB with Brotli (ZIPP v0.0.56) — it is mostly a table-driven interpreter, which is exactly
+# what a compressor eats. Served without Content-Encoding it is a 4.4 MB download
 # for anyone who opens a form with a calculated field, a conditional rule or a
 # validation rule.
 #
@@ -275,6 +283,10 @@ Options -Indexes
 # Brotli is listed first: where both are enabled Apache honours the client's
 # Accept-Encoding preference, and every browser that offers `br` prefers it.
 #
+# A script goes by either name: a recent Apache's own mime.types says text/javascript (2.4.65 does),
+# an older one application/javascript. With only the older name here, a recent Apache sent every
+# script of the site at its full size, about four times what it is compressed.
+#
 # Deliberately NOT compressed: images, video, audio, woff2 fonts and archives are
 # already compressed. Running them through again costs CPU per request and
 # usually makes them slightly larger.
@@ -283,14 +295,14 @@ Options -Indexes
   <IfModule mod_brotli.c>
     AddOutputFilterByType BROTLI_COMPRESS \
       text/html text/plain text/css text/xml text/csv \
-      application/javascript application/json application/manifest+json \
+      text/javascript application/javascript application/json application/manifest+json \
       application/wasm application/xml image/svg+xml
   </IfModule>
 
   <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE \
       text/html text/plain text/css text/xml text/csv \
-      application/javascript application/json application/manifest+json \
+      text/javascript application/javascript application/json application/manifest+json \
       application/wasm application/xml image/svg+xml
   </IfModule>
 </IfModule>

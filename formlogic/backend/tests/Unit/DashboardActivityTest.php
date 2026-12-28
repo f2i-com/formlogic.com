@@ -101,7 +101,7 @@ final class DashboardActivityTest extends TestCase
         $response = $this->request(['ids' => $ids]);
         self::assertSame(200, $response->getStatusCode());
         self::assertSame(['activity' => ['mine' => [
-            'totalResponses' => 7, 'lastResponseAt' => null, 'responsesByDate' => [],
+            'totalResponses' => 7, 'lastResponseAt' => null, 'lastResponseId' => null, 'responsesByDate' => [],
         ]]], json_decode((string) $response->getBody(), true, flags: JSON_THROW_ON_ERROR));
 
         $other = $this->request(['ids' => ['mine', 'missing']], 'bob');
@@ -124,7 +124,7 @@ final class DashboardActivityTest extends TestCase
 
         self::assertSame(200, $response->getStatusCode());
         self::assertSame(['activity' => ['empty' => [
-            'totalResponses' => 0, 'lastResponseAt' => null, 'responsesByDate' => [],
+            'totalResponses' => 0, 'lastResponseAt' => null, 'lastResponseId' => null, 'responsesByDate' => [],
         ]]], json_decode((string) $response->getBody(), true, flags: JSON_THROW_ON_ERROR));
         self::assertFalse($this->sqlite->formDatabaseExists('empty'));
     }
@@ -165,7 +165,12 @@ final class DashboardActivityTest extends TestCase
                 ['date' => $yesterday->format('Y-m-d'), 'count' => 2],
             ],
         ];
-        self::assertSame(['activity' => ['mine' => $expected]], json_decode((string) $response->getBody(), true, flags: JSON_THROW_ON_ERROR));
+        $activity = json_decode((string) $response->getBody(), true, flags: JSON_THROW_ON_ERROR)['activity'];
+        // The newest one's name, for Home's link to it, and nothing of what it says.
+        self::assertSame('response-0', $activity['mine']['lastResponseId']);
+        self::assertSame($this->responses->getFormResponses('mine', ['limit' => 1])[0]['id'], $activity['mine']['lastResponseId']);
+        unset($activity['mine']['lastResponseId']);
+        self::assertSame(['mine' => $expected], $activity);
         $analytics = $this->responses->getFormAnalytics('mine', ['tzOffsetMinutes' => $offset]);
         foreach ($expected as $key => $value) {
             self::assertSame($value, $analytics[$key], $key);

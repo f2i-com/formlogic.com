@@ -3,6 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { ErrorBoundary } from './ErrorBoundary';
+import { NotKeptOffline } from '../lib/lazyWithRetry';
 
 vi.mock('../lib/logger', () => ({ logger: { error: vi.fn() } }));
 
@@ -31,6 +32,22 @@ afterEach(async () => {
 function Failing({ message }: { message: string }): never {
   throw new Error(message);
 }
+
+function Unkept(): never {
+  throw new NotKeptOffline(new Error('Failed to fetch dynamically imported module'));
+}
+
+it('says a page this device has not kept needs a connection', async () => {
+  await act(async () => root.render(<ErrorBoundary><Unkept /></ErrorBoundary>));
+  expect(host.querySelector('h1')?.textContent).toBe('You’re offline');
+  expect(host.textContent).toContain('needs a connection the first time it is opened on this device');
+  expect(host.textContent).not.toContain('Something went wrong');
+});
+
+it('keeps the general message for any other failure', async () => {
+  await act(async () => root.render(<ErrorBoundary><Failing message="boom" /></ErrorBoundary>));
+  expect(host.querySelector('h1')?.textContent).toBe('Something went wrong');
+});
 
 // React.lazy keeps its rejected import, so rendering the same tree again can only fail again, and
 // the words differ per browser. Firefox and WebKit have their own, and a chunk's CSS has another.

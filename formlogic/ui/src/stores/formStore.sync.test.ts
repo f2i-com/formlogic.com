@@ -405,7 +405,7 @@ describe('initialize when the API does not answer', () => {
 
   it('records the failure in cloud mode', async () => {
     useFormStore.setState({ storageMode: 'api' });
-    vi.mocked(api.healthCheck).mockResolvedValueOnce({ error: 'Failed to fetch' } as never);
+    vi.mocked(api.getForms).mockResolvedValueOnce({ error: 'Failed to fetch' } as never);
 
     await useFormStore.getState().initialize();
 
@@ -413,15 +413,28 @@ describe('initialize when the API does not answer', () => {
     expect(useFormStore.getState().isInitialized).toBe(true);
   });
 
+  it('asks for the cloud forms at once, with no other request in front', async () => {
+    useFormStore.setState({ storageMode: 'api', forms: [] });
+    vi.mocked(api.healthCheck).mockClear();
+    vi.mocked(api.getForms).mockClear();
+
+    const loading = useFormStore.getState().initialize();
+    expect(api.getForms).toHaveBeenCalledTimes(1);
+    await loading;
+
+    expect(api.healthCheck).not.toHaveBeenCalled();
+    expect(useFormStore.getState().error).toBeNull();
+  });
+
   it('makes device forms ready immediately without waiting for the network', async () => {
     useFormStore.setState({ storageMode: 'local' });
-    vi.mocked(api.healthCheck).mockClear();
+    vi.mocked(api.getForms).mockClear();
 
     const ready = useFormStore.getState().initialize();
     expect(useFormStore.getState().isInitialized).toBe(true);
     expect(useFormStore.getState().isLoading).toBe(false);
     await ready;
-    expect(api.healthCheck).not.toHaveBeenCalled();
+    expect(api.getForms).not.toHaveBeenCalled();
 
     expect(useFormStore.getState().error).toBeNull();
   });

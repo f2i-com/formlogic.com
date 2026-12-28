@@ -6,6 +6,7 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { replayKeepingUnanswered } from './src/lib/swReplay.ts'
+import { serverOnlyFiles } from './src/lib/swPrecache.ts'
 import { isPublicFormNavigation } from './src/lib/swRoutes.ts'
 
 // Baseline Content-Security-Policy for the app shell (E2EE plan §14 — a P3 gate).
@@ -94,6 +95,7 @@ export default defineConfig(({ mode }) => {
   const apiProxyTarget = env.VITE_API_PROXY_TARGET === 'off'
     ? undefined
     : env.VITE_API_PROXY_TARGET || (mode === 'development' ? 'http://127.0.0.1:8080' : undefined)
+  let leftOut: ReadonlySet<string> = new Set()
   return {
   server: {
     watch: { ignored: ['**/public/extensions/**'] },
@@ -172,6 +174,15 @@ export default defineConfig(({ mode }) => {
         },
       ],
     },
+    {
+      // Before VitePWA, which writes the service worker once the bundle is on disk.
+      name: 'server-only-files',
+      apply: 'build',
+      generateBundle(_, bundle) {
+        leftOut = serverOnlyFiles(Object.values(bundle).flatMap((file) => file.type === 'chunk'
+          ? [{ ...file, css: file.viteMetadata?.importedCss ?? [] }] : []))
+      },
+    },
     VitePWA({
       // Dev-only escape hatch: VITE_NO_PWA=1 fully disables the SW (no registration, no
       // caching) so local test builds aren't served stale or intercepted by the SW.
@@ -217,7 +228,7 @@ export default defineConfig(({ mode }) => {
         // screen-host.html stays out too: its FRESH response headers (frame-ancestors scope in
         // .htaccess) are load-bearing, and a precached copy would pin stale ones.
         // The zipp expression engine (ZIPP's javascript-python-base module, installed from
-        // the Softn release) is 6.28 MB at ZIPP v0.0.35 and is only needed by a form that
+        // the Softn release) is 4.4 MB at ZIPP v0.0.56 and is only needed by a form that
         // actually HAS logic (a calculated field, a conditional rule, a validation
         // expression). Precaching it would make every visitor pay for it at
         // service-worker install — including the majority who never open such a
@@ -225,8 +236,13 @@ export default defineConfig(({ mode }) => {
         //   TRADE-OFF, stated plainly: a visitor who has never loaded the engine and
         //   is ALREADY offline cannot evaluate form logic. Previously the engine was
         //   0.79 MB and fit inside the precache, so that case worked. Buying it back
-        //   would cost every visitor 6.58 MB up front, which is the worse trade.
+        //   would cost every visitor those 4.4 MB up front, which is the worse trade.
+        //
+        // The pages that are nothing without the server are left out as well, by the build's own
+        // graph (`leftOut`, from src/lib/swPrecache.ts), and kept once opened by the /assets/ rule below.
         globIgnores: [
+          // The backend, where it is copied in beside the build (see emptyOutDir below).
+          'api/**',
           // Activation loads the guide, AIML and speech files, even on returning visits.
           'bot/**',
           '**/BotComputerGuide-*.js',
@@ -248,6 +264,7 @@ export default defineConfig(({ mode }) => {
           '**/screen-host.html',
           '**/zipp_wasm_bg-*.wasm',
         ],
+        manifestTransforms: [(manifest) => ({ manifest: manifest.filter(({ url }) => !leftOut.has(url)) })],
         navigateFallback: '/index.html',
         // SPA fallback for all client routes (the whole app is one SPA), except
         // the API and the sandboxed custom-screen host document (a REAL file the
@@ -346,6 +363,22 @@ export default defineConfig(({ mode }) => {
               },
             },
           },
+          // The rest of the build's scripts and styles, as pages ask for them (globIgnores above).
+          // Named after their content, so what is kept is never stale. The editor's workers are
+          // megabytes each and are left to the browser's own cache.
+          {
+            urlPattern: ({ sameOrigin, url }) =>
+              sameOrigin && /^\/assets\/[^/]+-[\w-]{8}\.(?:js|css)$/.test(url.pathname) && !/\.worker-/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'formlogic-build-cache',
+              expiration: {
+                maxEntries: 200,
+                maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
+                purgeOnQuotaError: true,
+              },
+            },
+          },
           // Static image assets ONLY on this origin. Excludes /api/ (case-insensitive) and skips
           // any response marked private or no-store so private uploads are never cached.
           {
@@ -409,10 +442,11 @@ export default defineConfig(({ mode }) => {
           groups: [
             { name: 'react', test: /[/\\]node_modules[/\\](react|react-dom|react-router|react-router-dom|scheduler)[/\\]/, priority: 20 },
             { name: 'motion', test: /[/\\]node_modules[/\\](framer-motion|motion-dom|motion-utils)[/\\]/ },
-            // lucide-react is intentionally NOT chunked here: icons are now imported
-            // by explicit name (see lib/iconUtils.ts) so they tree-shake and fold
-            // into the component chunks that use them. A dedicated chunk would have
-            // re-bundled the whole ~1,500-icon set.
+            // The icons more than one page draws, together: each is a few hundred bytes, and left
+            // to themselves every one became a file of its own, a hundred requests on Home. They
+            // are imported by name (see lib/iconUtils.ts), so this holds the icons in use and not
+            // the whole ~1,500-icon set.
+            { name: 'icons', test: /[/\\]node_modules[/\\]lucide-react[/\\]/, minShareCount: 2 },
             { name: 'dnd', test: /[/\\]node_modules[/\\]@dnd-kit[/\\](core|sortable|utilities)[/\\]/ },
           ],
         },

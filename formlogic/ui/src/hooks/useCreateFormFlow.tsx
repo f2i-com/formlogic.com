@@ -1,11 +1,14 @@
-import { useState, useRef } from 'react';
+import { Suspense, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useFormStore } from '../stores/formStore';
 import { useVaultStore } from '../stores/vaultStore';
 import { toast } from '../stores/toastStore';
-import { TemplateSelector } from '../components/builder';
+import { lazyWithRetry } from '../lib/lazyWithRetry';
 import type { FormTemplate } from '../data/formTemplates';
 import type { FormTheme } from '../types/form';
+
+// The picker is on every page that can make a form, and its templates are loaded by opening it.
+const TemplateSelector = lazyWithRetry(() => import('../components/builder/TemplateSelector').then(m => ({ default: m.TemplateSelector })));
 
 /**
  * Shared "Create New Form" flow. Every entry point ("New Form" / "Create Form" / the
@@ -25,6 +28,7 @@ export function useCreateFormFlow() {
   const { createForm, addFields, updateFormTheme, setActiveForm } = useFormStore();
   const vaultStatus = useVaultStore((s) => s.status);
   const [open, setOpen] = useState(false);
+  const [opened, setOpened] = useState(false);
   const [creating, setCreating] = useState(false);
   const creatingRef = useRef(false); // guard against a double-tap creating two drafts
 
@@ -83,15 +87,17 @@ export function useCreateFormFlow() {
     }
   };
 
-  const newFormPicker = (
-    <TemplateSelector
-      isOpen={open}
-      onClose={() => { if (!creatingRef.current) setOpen(false); }}
-      onSelectTemplate={handleSelect}
-      canMakePrivate={vaultStatus === 'unlocked'}
-      isCreating={creating}
-    />
-  );
+  const newFormPicker = opened ? (
+    <Suspense fallback={null}>
+      <TemplateSelector
+        isOpen={open}
+        onClose={() => { if (!creatingRef.current) setOpen(false); }}
+        onSelectTemplate={handleSelect}
+        canMakePrivate={vaultStatus === 'unlocked'}
+        isCreating={creating}
+      />
+    </Suspense>
+  ) : null;
 
-  return { openNewForm: () => setOpen(true), newFormPicker };
+  return { openNewForm: () => { setOpened(true); setOpen(true); }, newFormPicker };
 }

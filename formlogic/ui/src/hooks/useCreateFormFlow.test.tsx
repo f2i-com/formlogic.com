@@ -51,7 +51,7 @@ vi.mock('../stores/toastStore', () => ({
 }));
 
 // The picker is reduced to a button that selects "blank + private".
-vi.mock('../components/builder', () => ({
+vi.mock('../components/builder/TemplateSelector', () => ({
   TemplateSelector: ({ onSelectTemplate }: { onSelectTemplate: (t: null, makePrivate: boolean, name?: string) => void }) => (
     <button data-testid="pick-private" onClick={() => onSelectTemplate(null, true, 'Customer enquiries')} />
   ),
@@ -67,8 +67,8 @@ import { useCreateFormFlow } from './useCreateFormFlow';
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
 function Harness() {
-  const { newFormPicker } = useCreateFormFlow();
-  return <>{newFormPicker}</>;
+  const { openNewForm, newFormPicker } = useCreateFormFlow();
+  return <><button data-testid="new-form" onClick={openNewForm} />{newFormPicker}</>;
 }
 
 async function flush(): Promise<void> {
@@ -81,13 +81,17 @@ describe('useCreateFormFlow private fail-closed', () => {
   let container: HTMLDivElement;
   let root: Root;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks();
     createFormMock.mockResolvedValue({ id: 'f-new', title: 'Untitled Form', fields: [] });
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
     act(() => root.render(<Harness />));
+    expect(container.querySelector('[data-testid="pick-private"]')).toBeNull();
+    // Opening it is what loads the picker.
+    await act(async () => container.querySelector<HTMLButtonElement>('[data-testid="new-form"]')!.click());
+    await act(async () => { await vi.dynamicImportSettled(); });
   });
 
   afterEach(() => {

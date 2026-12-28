@@ -3,9 +3,6 @@ import { api, type PackCatalogBrowseResult } from '../lib/api';
 import '../styles/landing-v2.css';
 import '../styles/landing-refresh.css';
 import '../styles/landing-guides.css';
-import { StarterExamples } from '../components/landing/StarterExamples';
-import { LiveDemoSection } from '../components/landing/LiveDemoSection';
-import { FormExamplesSection } from '../components/landing/FormExamplesSection';
 import { AokieSpotlight } from '../components/landing-v2/AokieSpotlight';
 import { ProductTour } from '../components/landing-v2/ProductTour';
 import { DesktopSpotlight } from '../components/landing-v2/DesktopSpotlight';
@@ -17,6 +14,7 @@ import { PortableAppsSpotlight } from '../components/landing-v2/PortableAppsSpot
 import { PricingSection } from '../components/landing-v2/PricingSection';
 import { useLandingFonts, useLandingFragment, useReveal } from '../components/landing-v2/hooks';
 import { usePublicConfig } from '../hooks/usePublicConfig';
+import { loadChunk } from '../lib/lazyWithRetry';
 
 export function Landing() {
   useLandingFonts();
@@ -24,19 +22,25 @@ export function Landing() {
   useReveal();
   const { betaMode: beta, demoEnabled } = usePublicConfig();
   const [catalogue, setCatalogue] = useState<PackCatalogBrowseResult | null>();
+  const [sections, setSections] = useState<typeof import('../components/landing/catalogueSections') | null>(null);
 
   // One small request supplies both the live count and genuine, public app links.
   // Self-hosted catalogues may have different apps or no demo workspace at all.
+  // The sections it fills are far below the first screen and bring the icons every pack may name,
+  // so they are loaded beside it, once the page's own first words are up.
   useEffect(() => {
     let active = true;
-    void api.browsePacks({ itemType: 'softn_app', sort: 'popular', limit: 3 }).then(({ data }) => {
-      if (active) setCatalogue(data ?? null);
+    const browse = api.browsePacks({ itemType: 'softn_app', sort: 'popular', limit: 3 }).then(({ data }) => data ?? null, () => null);
+    void Promise.all([browse, loadChunk(() => import('../components/landing/catalogueSections'))]).then(([found, loaded]) => {
+      if (!active) return;
+      setCatalogue(found);
+      setSections(loaded);
     }).catch(() => { if (active) setCatalogue(null); });
     return () => { active = false; };
   }, []);
 
   return (
-    <div className="lv2">
+    <div className="lv2 fl-home">
       <a href="#main-content" className="fl-skip">Skip to content</a>
       <LandingNav />
       <main id="main-content">
@@ -45,11 +49,11 @@ export function Landing() {
         <AokieSpotlight />
         <SampleWorkspace />
         <div id="live-demo" data-bot-showcase="live-demo" className="lv2-band--alt lv2-demo-band">
-          {catalogue?.softnOnly ? <StarterExamples examples={catalogue.packs} /> :
-            catalogue !== undefined && <LiveDemoSection examples={catalogue?.packs} />}
+          {sections && (catalogue?.softnOnly ? <sections.StarterExamples examples={catalogue.packs} /> :
+            <sections.LiveDemoSection examples={catalogue?.packs} />)}
         </div>
-        {catalogue !== undefined && !catalogue?.softnOnly && (
-          <div data-bot-showcase="form-examples" className="lv2-band lv2-demo-band"><FormExamplesSection /></div>
+        {sections && !catalogue?.softnOnly && (
+          <div data-bot-showcase="form-examples" className="lv2-band lv2-demo-band"><sections.FormExamplesSection /></div>
         )}
         <div data-bot-showcase="portable-apps"><PortableAppsSpotlight /></div>
         <div data-bot-showcase="desktop"><DesktopSpotlight /></div>

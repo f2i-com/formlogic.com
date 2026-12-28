@@ -4358,7 +4358,23 @@ class ResponseService
         $binding = $this->nativeTableBridge?->resolveBinding($formId);
         $count = $this->countIn($formId, $binding);
         $times = $count > 0 ? $this->responseTimes($formId, $binding, self::minutesAhead($offset)) : null;
-        return ['totalResponses' => $count, 'lastResponseAt' => $times['last'] ?? null, 'responsesByDate' => $times['days'] ?? []];
+        $last = $times['last'] ?? null;
+        return [
+            'totalResponses' => $count,
+            'lastResponseAt' => $last,
+            // Home links the newest response of its latest forms. Null for an app's own table, whose
+            // rows the bridge names: Home then asks for that form's list, as it always did.
+            'lastResponseId' => $last !== null && $binding === null ? $this->latestResponseId($formId) : null,
+            'responsesByDate' => $times['days'] ?? [],
+        ];
+    }
+
+    /** The response that heads the form's own list (buildResponsesOrderBy). */
+    private function latestResponseId(string $formId): ?string
+    {
+        $id = $this->sqlite->getFormDatabase($formId)
+            ->query('SELECT id FROM responses ORDER BY submitted_at DESC LIMIT 1')->fetchColumn();
+        return is_string($id) && $id !== '' ? $id : null;
     }
 
     /** The caller sends its minutes ahead of UTC; 0 for what is no time zone's. */

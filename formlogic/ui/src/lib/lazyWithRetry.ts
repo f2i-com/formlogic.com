@@ -40,6 +40,14 @@ function reloadForStaleChunk(): boolean {
 /** Never settles: what renders in the moment before a reload is the loading state, not an error. */
 const untilReloaded = <T,>() => new Promise<T>(() => {});
 
+/** A part of the site this browser has not kept, asked for with no connection (lib/swPrecache.ts). */
+export class NotKeptOffline extends Error {
+  constructor(cause: unknown) {
+    super('This part of the site has not been opened on this device before, and there is no connection.', { cause });
+    this.name = 'NotKeptOffline';
+  }
+}
+
 /**
  * An import, with any failure treated as a stale chunk. The words aren't worth reading: they differ
  * between Chromium, Firefox and WebKit, and again for a chunk's CSS. A module that throws as it loads
@@ -50,7 +58,7 @@ export function loadChunk<T>(factory: () => Promise<T>): Promise<T> {
     (mod) => mod ?? untilReloaded<T>(), // Nothing is what the listener below makes of a failure it took.
     (error: unknown) => {
       if (reloadForStaleChunk()) return untilReloaded<T>();
-      throw error;
+      throw navigator.onLine === false ? new NotKeptOffline(error) : error;
     }
   );
 }

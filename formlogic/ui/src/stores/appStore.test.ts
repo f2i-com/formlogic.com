@@ -8,6 +8,7 @@ vi.mock('../lib/api', () => ({
     isDemoMode: vi.fn(() => false),
     isAdminActing: vi.fn(() => false),
     createForm: vi.fn(async () => ({ data: { form: {} } })),
+    getApps: vi.fn(async () => ({ data: { apps: [{ id: 'a1' }], count: 1 } })),
     getAppRoles: vi.fn(),
     getAppForms: vi.fn(),
     addAppForm: vi.fn(async () => ({ data: { forms: [{}] } })),
@@ -18,7 +19,8 @@ vi.mock('./toastStore', () => ({
 }));
 
 import { api } from '../lib/api';
-import { useAppStore } from './appStore';
+import { bumpSessionGeneration } from '../lib/sessionGeneration';
+import { openAppList, useAppStore } from './appStore';
 import { useFormStore } from './formStore';
 
 const row = { id: 'f1', title: 'Intake', status: 'published', fields: [], fieldCount: 3, settings: {}, theme: {} } as unknown as Form;
@@ -58,4 +60,27 @@ it('tells roles and forms that could not be read from an app that has none', asy
   const { fetchRoles, fetchAppForms } = useAppStore.getState();
   expect([await fetchRoles('a1'), await fetchAppForms('a1')]).toEqual([null, null]);
   expect([await fetchRoles('a1'), await fetchAppForms('a1')]).toEqual([[], []]);
+});
+
+it('reads the list once for the pages that open together, and again when it is changed, old, unread or another account’s', async () => {
+  const reads = () => vi.mocked(api.getApps).mock.calls.length;
+  await useAppStore.getState().fetchApps();
+  await openAppList();
+  expect(reads()).toBe(1);
+  await useAppStore.getState().fetchApps();
+  expect(reads()).toBe(2);
+  useAppStore.setState((s) => ({ apps: [...s.apps] }));
+  await openAppList();
+  expect(reads()).toBe(3);
+  const later = Date.now() + 6000;
+  const clock = vi.spyOn(Date, 'now').mockReturnValue(later);
+  await openAppList();
+  clock.mockRestore();
+  expect(reads()).toBe(4);
+  useAppStore.setState({ error: 'Failed to fetch apps' });
+  await openAppList();
+  expect(reads()).toBe(5);
+  bumpSessionGeneration();
+  await openAppList();
+  expect(reads()).toBe(6);
 });

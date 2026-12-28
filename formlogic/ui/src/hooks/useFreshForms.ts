@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { api } from '../lib/api';
-import { useFormStore } from '../stores/formStore';
+import { formsJustLoaded, useFormStore } from '../stores/formStore';
 
 /**
  * Read the forms list again each time a page that shows it is opened. The store loads it once per
@@ -13,6 +13,6 @@ export function useFreshForms(): void {
     if (api.isDemoMode()) return;
     const { isInitialized, isLoading, refreshForms } = useFormStore.getState();
     // The first load of the session is a read of its own, and just as new.
-    if (isInitialized && !isLoading) void refreshForms();
+    if (isInitialized && !isLoading && !formsJustLoaded()) void refreshForms();
   }, []);
 }

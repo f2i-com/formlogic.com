@@ -34,6 +34,13 @@ const DEFAULTS: PublicConfig = {
 };
 
 let cached: PublicConfig | null = null;
+/** The read on its way: parts of one page that mount together ask once (the landing page has two). */
+let reading: ReturnType<typeof api.healthCheck> | null = null;
+
+function readHealth(): ReturnType<typeof api.healthCheck> {
+  reading ??= api.healthCheck().finally(() => { reading = null; });
+  return reading;
+}
 
 export function usePublicConfig(): PublicConfig {
   // Only advertise the workspace demo when the current server confirms it.
@@ -41,7 +48,7 @@ export function usePublicConfig(): PublicConfig {
   useEffect(() => {
     /* Refresh on mount so admin edits appear without restarting the SPA. */
     let active = true;
-    api.healthCheck()
+    readHealth()
       .then((res) => {
         if (!active) return;
         cached = {

@@ -8,7 +8,6 @@ import { AppNavigationProvider } from './AppNavigationContext';
 import { MobileNav } from './MobileNav';
 import { DemoBanner } from './DemoBanner';
 import { DesktopConnectionPopover } from '../desktop/DesktopConnectionPopover';
-import { SiteChatWidget } from '../chat/SiteChatWidget';
 import { InlineChatMount } from '../chat/inlineChat';
 import { useChatDockOffset } from '../chat/useChatDockOffset';
 import { useUIStore } from '../../stores/uiStore';
@@ -22,6 +21,8 @@ import { WorkspaceSearchAction } from './workspaceSearchAction';
 import { appSectionAt } from './appSectionNavigation';
 
 const WorkspaceSearch = lazyWithRetry(() => import('./WorkspaceSearch'));
+// The chat and its engine were half of what this shell brought, and the page under it needs neither.
+const SiteChatWidget = lazyWithRetry(() => import('../chat/SiteChatWidget').then(m => ({ default: m.SiteChatWidget })));
 
 export function AppShell() {
   const { sidebarCollapsed, sidebarFloating, sidebarEdge, isMobile, setIsMobile } = useUIStore();
@@ -195,7 +196,7 @@ export function AppShell() {
       {/* Floating Site Chat (plan Phase 6): launcher bottom-right, draggable panel /
           mobile bottom sheet. Also fixed z-40, under the z-50 banners; renders nothing
           when signed out. */}
-      <SiteChatWidget inlineTarget={inlineChatTarget} launcherInNav={chatInNav} />
+      <Suspense fallback={null}><SiteChatWidget inlineTarget={inlineChatTarget} launcherInNav={chatInNav} /></Suspense>
       {canSearch && searchLocation === location.key && (
         <Suspense fallback={null}>
           <WorkspaceSearch onClose={() => setSearchLocation(null)} />

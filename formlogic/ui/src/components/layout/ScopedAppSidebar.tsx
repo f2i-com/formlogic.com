@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { AppTile } from '../apps/AppTile';
 import { listedStatus } from '../../lib/appStatus';
-import { isSoftnApp, softnWorkspacePath } from '../../lib/softnApps';
+import { isSoftnApp, softnWorkspacePath } from '../../lib/hostedAppPaths';
 import { cn } from '../../lib/utils';
 import { useAppStore } from '../../stores/appStore';
 import { followAppLink, type AppSidebarNavigation } from './useAppSectionSidebar';

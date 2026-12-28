@@ -6,9 +6,10 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Form } from '../types/form';
+import type { Activity } from '../lib/dashboardActivity';
 
 const server = vi.hoisted(() => ({ forms: [] as unknown[] }));
-const readDashboardActivity = vi.hoisted(() => vi.fn(async (ids: string[]) => ids.map(() => ({ totalResponses: 4, lastResponseAt: null, responsesByDate: [] }))));
+const readDashboardActivity = vi.hoisted(() => vi.fn(async (ids: string[]): Promise<Activity[]> => ids.map(() => ({ totalResponses: 4, lastResponseAt: null, responsesByDate: [] }))));
 vi.mock('../lib/dashboardActivity', () => ({ readDashboardActivity }));
 vi.mock('../lib/api', () => {
   const known: Record<string, unknown> = {
@@ -81,6 +82,19 @@ it('keeps the figures of a moment ago while the counts agree, and asks again whe
   server.forms = [row('f1', 'Intake', 5)];
   await visit();
   expect(readDashboardActivity).toHaveBeenCalledTimes(2);
+});
+
+it('links the newest response from the figures, and reads a list only where they do not name it', async () => {
+  server.forms = [row('f1', 'Intake', 4), row('f2', 'Kept in a table', 2)];
+  readDashboardActivity.mockResolvedValueOnce([
+    { totalResponses: 4, lastResponseAt: '2026-12-02 09:00:00', lastResponseId: 'r-newest', responsesByDate: [] },
+    { totalResponses: 2, lastResponseAt: '2026-12-01 09:00:00', lastResponseId: null, responsesByDate: [] },
+  ]);
+  vi.mocked(api.getResponses).mockResolvedValueOnce({ data: { responses: [{ id: 'r-listed', submittedAt: '2026-12-01 09:00:00' }] } } as never);
+  await visit();
+  expect(vi.mocked(api.getResponses).mock.calls).toEqual([['f2', { limit: 1 }]]);
+  const kept = Object.entries(localStorage).map(([, value]) => String(value)).find((value) => value.includes('r-newest'));
+  expect(kept).toContain('r-listed');
 });
 
 it('takes the keyboard into a form’s menu, round it, and back to its button', async () => {

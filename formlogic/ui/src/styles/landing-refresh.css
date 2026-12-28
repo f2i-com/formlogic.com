@@ -79,3 +79,17 @@
 
 /* Marketplace is a theme-following content page, including while signed out. */
 .lv2.fl-marketplace { background:var(--lv2-band-alt); color:var(--lv2-ink); }
+
+/* What is far below the first screen is laid out when it is scrolled near, so the first words wait
+   for less. It starts below #live-demo: skipped any higher, that link stopped under the header. The
+   height is a stand-in until a section has been drawn once. */
+.fl-home > main > :nth-child(n + 6),
+.fl-home > footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
+
+@media print {
+  .fl-home > main > :nth-child(n + 6),
+  .fl-home > footer { content-visibility: visible; }
+}

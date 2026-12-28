@@ -67,7 +67,7 @@ cd formlogic.com/formlogic
 bash install.sh
 ```
 
-For the SoftN version recorded in this checkout, use `SOFTN_RELEASE=v0.0.61 bash install.sh`. With no override, the script resolves the latest published SoftN release.
+For the SoftN version recorded in this checkout, use `SOFTN_RELEASE=v0.0.66 bash install.sh`. With no override, the script resolves the latest published SoftN release.
 
 The installer runs Composer, creates missing configuration files and generates `JWT_SECRET`, `AUDIT_HMAC_KEY` and `DATA_ENCRYPTION_KEY` for a new backend. It sets up the MySQL database when a password is provided. If you skip that step, configure the database and credentials in `backend/.env` before starting the API.
 
@@ -137,14 +137,14 @@ Keep the default `VITE_API_URL=/api` for development and same-domain production.
 
 #### 5. Hosted app runtime
 
-From `formlogic/ui/`, install SoftN before running Vite, tests or a production build. The [compatibility manifest](../docs/ecosystem/compatibility-manifest.json) records SoftN **v0.0.61** with ZIPP **v0.0.50**. The command below selects that release for a POSIX shell or Git Bash.
+From `formlogic/ui/`, install SoftN before running Vite, tests or a production build. The [compatibility manifest](../docs/ecosystem/compatibility-manifest.json) records SoftN **v0.0.66** with ZIPP **v0.0.56**. The command below selects that release for a POSIX shell or Git Bash.
 
 ```bash
-SOFTN_RELEASE=v0.0.61 node ../../scripts/fetch-softn-release.mjs
+SOFTN_RELEASE=v0.0.66 node ../../scripts/fetch-softn-release.mjs
 node ../../scripts/fetch-softn-release.mjs --check
 ```
 
-In PowerShell, set `$env:SOFTN_RELEASE = 'v0.0.61'` on its own line, then run `node ../../scripts/fetch-softn-release.mjs` and repeat with `--check`. Leave `SOFTN_RELEASE` unset to follow the latest published release.
+In PowerShell, set `$env:SOFTN_RELEASE = 'v0.0.66'` on its own line, then run `node ../../scripts/fetch-softn-release.mjs` and repeat with `--check`. Leave `SOFTN_RELEASE` unset to follow the latest published release.
 
 The fetcher verifies the archive, engine, protocols and adapter. It installs the browser engine under `ui/vendor/`, hosted runtime and editors under `ui/public/`, native backend modules under `backend/resources/softn-native/` and the generated AI reference under `backend/resources/`. The check runs offline.
 
@@ -290,6 +290,8 @@ map $uri $formlogic_cache {
     /sw.js           "no-cache";
     /registerSW.js   "no-cache";
     /domain-head.js  "no-cache";
+    # A build file named after its content never changes, so a browser keeps it.
+    "~^/(assets|hosted-runtime/assets|app-editors/[^/]+/assets)/[^/]+-[A-Za-z0-9_-]{8}\.[a-z0-9]+$" "public, max-age=31536000, immutable";
 }
 
 # Redirect all plain HTTP to HTTPS.
@@ -310,15 +312,15 @@ server {
     root /var/www/formlogic/ui/dist;
     index index.html;
 
-    # The app engine (assets/zipp_wasm_bg-*.wasm, 6.6 MB) has a brotli twin the build wrote beside
-    # it (.wasm.br, about 1.7 MB), as the bundled .htaccess sends it. brotli_static is the ngx_brotli
+    # The app engine (assets/zipp_wasm_bg-*.wasm, 4.4 MB) has a brotli twin the build wrote beside
+    # it (.wasm.br, about 1.3 MB), as the bundled .htaccess sends it. brotli_static is the ngx_brotli
     # module (Debian and Ubuntu: libnginx-mod-http-brotli-static), and nginx refuses to start on a
     # directive it does not know, so it waits here for that module: uncomment it then. Until then
     # gzip compresses the engine, and the rest, per request.
     # brotli_static on;
     gzip on;
     gzip_vary on;
-    gzip_types text/css application/javascript application/json application/manifest+json application/wasm image/svg+xml;
+    gzip_types text/css text/javascript application/javascript application/json application/manifest+json application/wasm image/svg+xml;
 
 
     # nginx stops at 1 MB unless told. The app keeps ordinary requests far below this, and grants
@@ -346,6 +348,7 @@ server {
     # app shell it is an HTML "script", and a CDN keeps that under the script's name.
     location ^~ /assets/ {
         try_files $uri =404;
+        add_header Cache-Control $formlogic_cache;
         add_header X-Content-Type-Options "nosniff" always;
     }
 
@@ -368,6 +371,7 @@ server {
     # The app editors are framed by the shell, and by nothing else.
     location ^~ /app-editors/ {
         try_files $uri $uri/ =404;
+        add_header Cache-Control $formlogic_cache;
         add_header X-Frame-Options "SAMEORIGIN" always;
         add_header Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" always;
     }
@@ -375,6 +379,7 @@ server {
     # Static hosted runtime only; do not apply permissive CORS to /api.
     location ^~ /hosted-runtime/ {
         try_files $uri $uri/ =404;
+        add_header Cache-Control $formlogic_cache;
         add_header Access-Control-Allow-Origin "*" always;
         add_header X-Content-Type-Options "nosniff" always;
     }
