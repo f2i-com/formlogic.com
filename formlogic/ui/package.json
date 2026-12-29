@@ -43,8 +43,8 @@
     "esbuild-wasm": "^0.28.2",
     "fflate": "^0.8.4",
     "framer-motion": "^15.0.3",
-    "libsodium-wrappers-sumo": "^0.8.4",
-    "lucide-react": "^1.94.0",
+    "libsodium-wrappers-sumo": "^0.9.0",
+    "lucide-react": "^1.96.0",
     "monaco-editor": "^0.58.0",
     "preact": "^10.29.7",
     "qrcode.react": "^4.2.0",
@@ -55,7 +55,7 @@
     "tailwind-merge": "^3.7.3",
     "tweetnacl": "^1.0.3",
     "uuid": "^14.0.3",
-    "zustand": "^5.1.0"
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
