@@ -852,12 +852,19 @@ HTML;
 
     /**
      * Build the strict Content-Security-Policy for a marketplace demo iframe response.
+     *
+     * It names the frame's own address in seven places. An http source covers the same address over
+     * https as well, so one is enough: with both, an app with a long name took the headers past 4 KB,
+     * and a proxy in front of the site (nginx, as it comes) answers 502 for that. The scheme cannot be
+     * read from $origin, which says https for any production site. With a port both are named, because
+     * Chrome then takes an http source for http only.
      */
     public static function demoFramePolicy(string $origin, string $framePrefix, string $demoApiPrefix): string
     {
         $host = (string) preg_replace('~^[a-z][a-z0-9+.-]*://~i', '', $origin);
-        $ownFrame = "http://{$host}{$framePrefix} https://{$host}{$framePrefix}";
-        $ownDemoApi = "http://{$host}{$demoApiPrefix} https://{$host}{$demoApiPrefix}";
+        $address = static fn(string $path): string => "http://{$host}{$path}" . (str_contains($host, ':') ? " https://{$host}{$path}" : '');
+        $ownFrame = $address($framePrefix);
+        $ownDemoApi = $address($demoApiPrefix);
         return implode('; ', [
             'sandbox allow-scripts allow-forms',
             "default-src 'none'",

@@ -375,6 +375,21 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         self::assertSame('no-referrer', $response->getHeaderLine('Referrer-Policy'));
     }
 
+    public function testTheDemoPolicyStaysSmallForAnAppWithALongName(): void
+    {
+        $demoApiPrefix = '/api/packs/catalog/' . str_repeat('long-name-', 8) . '/demo/';
+        $framePrefix = "{$demoApiPrefix}frame/sbx0123456789abcdef01234567-1999999999-0123456789abcdef0123456789abcdef/";
+        $policy = MarketplaceSandboxService::demoFramePolicy('https://formlogic.example', $framePrefix, $demoApiPrefix);
+
+        // A proxy such as nginx refuses headers over 4 KB in all; the others need about 1 KB.
+        self::assertLessThan(2500, strlen($policy));
+        // One http source also covers https, for a site served either way.
+        self::assertStringNotContainsString('https://formlogic.example', $policy);
+        self::assertStringContainsString("script-src http://formlogic.example{$framePrefix} 'unsafe-inline'", $policy);
+        self::assertStringContainsString("connect-src http://formlogic.example{$demoApiPrefix};", $policy);
+        self::assertStringContainsString("base-uri http://formlogic.example{$framePrefix};", $policy);
+    }
+
     public function testPrivateSourceListingRefusesDownloadToNonPublisher(): void
     {
         $catalogService = $this->createMock(PackCatalogService::class);
