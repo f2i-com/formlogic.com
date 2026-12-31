@@ -4,7 +4,7 @@ import { ArrowRight, Check, ChevronRight, Layers, LayoutGrid, Play, SlidersHoriz
 import { api } from '../../lib/api';
 import { coerceHeroContent, DEFAULT_HERO } from './heroSlides';
 import { useAuthStore } from '../../stores/authStore';
-import '../../styles/landing-hero.css';
+import './styles';
 import { AokieDemo } from './AokieDemo';
 
 /**

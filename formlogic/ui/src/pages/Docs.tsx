@@ -10,8 +10,7 @@ import { LandingFooter } from '../components/landing-v2/LandingFooter';
 import { useLandingFonts } from '../components/landing-v2/hooks';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { productScreenshot } from '../lib/productScreenshots';
-import '../styles/landing-v2.css';
-import '../styles/landing-refresh.css';
+import '../components/landing-v2/styles';
 import '../styles/docs.css';
 
 // Shares the landing page's display/mono/gradient chrome so docs feel part of the brand.

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { FormLogicMark } from './shared';
 import { GITHUB_URL } from './stats';
+import './styles';
 
 const SUPPORT_EMAIL = `mailto:support@${import.meta.env.VITE_PUBLIC_DOMAIN || 'formlogic.com'}`;
 

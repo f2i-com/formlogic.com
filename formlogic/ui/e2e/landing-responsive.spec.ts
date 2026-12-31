@@ -87,6 +87,24 @@ test('the landing demo link has a useful destination when the site has no live d
   await expect(page.getByRole('article').first().getByRole('link').first()).toBeVisible();
 });
 
+test('every public page opened on its own has the same styled header', async ({ page }) => {
+  await page.setViewportSize({ width: 1360, height: 900 });
+  const header = async (path: string) => {
+    // A full load each time, so no page is dressed by styles another one brought.
+    await page.goto(path);
+    const brand = page.locator('.lv2-nav__brand');
+    await expect(brand).toBeVisible();
+    return brand.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const mark = el.querySelector('.lv2-mark__tile')!.getBoundingClientRect();
+      return { left: Math.round(box.left), markWidth: Math.round(mark.width), markHeight: Math.round(mark.height) };
+    });
+  };
+  const home = await header('/');
+  expect(home.markWidth).toBeGreaterThan(15);
+  for (const path of ['/industries', '/suites', '/packs', '/docs']) expect(await header(path), path).toEqual(home);
+});
+
 test('keyboard users can inspect a product screenshot and open its guide', async ({ page }) => {
   await page.goto('/#product');
   const tabs = page.getByRole('tablist', { name: 'Product tour' });

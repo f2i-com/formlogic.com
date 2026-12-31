@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, type PackCatalogBrowseResult } from '../lib/api';
-import '../styles/landing-v2.css';
-import '../styles/landing-refresh.css';
-import '../styles/landing-guides.css';
+import '../components/landing-v2/styles';
 import { AokieSpotlight } from '../components/landing-v2/AokieSpotlight';
 import { ProductTour } from '../components/landing-v2/ProductTour';
 import { DesktopSpotlight } from '../components/landing-v2/DesktopSpotlight';

@@ -28,8 +28,7 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
-import '../styles/landing-v2.css';
-import '../styles/landing-refresh.css';
+import '../components/landing-v2/styles';
 import './PackGalleryPage.css';
 import { MarketplaceLayout } from '../components/layout/MarketplaceLayout';
 import { PageBody } from '../components/layout/PageBody';

@@ -6,7 +6,7 @@ import { GITHUB_URL } from './stats';
 import { useUIStore } from '../../stores/uiStore';
 import { useAuthStore } from '../../stores/authStore';
 import { BotGuideToggle } from '../guide/BotGuideToggle';
-import '../../styles/landing-hero.css';
+import './styles';
 
 /**
  * GitHub's mark (Primer Octicons `mark-github`, MIT). lucide 1.x dropped every
