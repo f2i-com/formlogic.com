@@ -479,11 +479,6 @@ final class SoftnPackCatalog
         }
         $softnPackAppId = (string) ($meta['softnPackAppId'] ?? ($slug . '-app'));
         $formsPackAppId = (string) ($meta['formsPackAppId'] ?? ($slug . '-forms'));
-        // An installed app keeps the icon its listing has, unless its definition brings one. With
-        // none it was a letter in the owner's list, the same letter for the app and its reports.
-        foreach ($install['apps'] ?? [] as $i => $app) {
-            if (is_string($meta['icon'] ?? null)) $install['apps'][$i]['settings']['icon'] ??= $meta['icon'];
-        }
 
         if ($mode === 'softn_only') {
             $softnApp = null;
@@ -560,6 +555,21 @@ final class SoftnPackCatalog
         }
         $name = is_string($options['name'] ?? null) ? trim($options['name']) : '';
         if ($name !== '' && isset($pack['apps'][0])) $pack['apps'][0]['name'] = mb_substr($name, 0, 120);
+        return $pack;
+    }
+
+    /**
+     * The same pack, its apps given the icon of the listing they were chosen by. With none, the
+     * owner's list showed a letter, the same one for the app and its reports.
+     * Suites install the pack as it was reviewed, so this is only for a member's own install.
+     */
+    public function withListingIcon(array $pack, string $slug): array
+    {
+        $icon = $this->getMeta($slug)['icon'] ?? null;
+        if (!is_string($icon)) return $pack;
+        foreach (array_keys($pack['apps'] ?? []) as $i) {
+            $pack['apps'][$i]['settings']['icon'] ??= $icon;
+        }
         return $pack;
     }
 

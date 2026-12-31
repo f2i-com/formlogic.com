@@ -19,10 +19,27 @@ final class InstalledAppIconTest extends TestCase
         $icon = $catalog->getMeta($slug)['icon'] ?? null;
         self::assertIsString($icon);
 
-        $installed = $catalog->buildInstallablePack($slug, $mode, $target)['apps'];
+        $reviewed = $catalog->openInstall($slug, $mode, $target, []);
+        $installed = $catalog->withListingIcon($reviewed, $slug);
 
-        self::assertCount($apps, $installed);
-        foreach ($installed as $app) self::assertSame($icon, $app['settings']['icon'] ?? null);
+        self::assertCount($apps, $installed['apps']);
+        foreach ($installed['apps'] as $i => $app) {
+            self::assertSame($icon, $app['settings']['icon'] ?? null);
+            // A suite takes the pack as it was reviewed, and refuses a setting it does not know.
+            self::assertArrayNotHasKey('icon', $reviewed['apps'][$i]['settings']);
+        }
+    }
+
+    public function testAnIconTheAppBringsIsKept(): void
+    {
+        $pack = ['apps' => [['settings' => ['icon' => 'Wrench']], ['settings' => []]]];
+        $catalog = new SoftnPackCatalog();
+        $icon = $catalog->getMeta('property-maintenance-softn')['icon'];
+
+        $apps = $catalog->withListingIcon($pack, 'property-maintenance-softn')['apps'];
+
+        self::assertSame(['Wrench', $icon], array_column(array_column($apps, 'settings'), 'icon'));
+        self::assertSame($pack, $catalog->withListingIcon($pack, 'no-such-listing'));
     }
 
     /** @return array<string, array{string, ?string, int}> */

@@ -853,7 +853,7 @@ class MarketplaceController
                     return $this->jsonError($response, 'Bundled SoftN pack could not be loaded.', 404);
                 }
                 $imported = $this->packs->importPack(
-                    $packData, $userId, approvedConnectorGrants: [],
+                    $this->softnCatalog->withListingIcon($packData, $slug), $userId, approvedConnectorGrants: [],
                     linkFormsTargetId: $mode === 'link_forms' ? $targetAppId : null
                 );
                 $softnApp = null;
