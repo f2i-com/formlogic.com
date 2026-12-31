@@ -65,14 +65,18 @@ export type SessionTeardownReason = 'logout' | 'session-expired' | 'account-dele
 
 const SESSION_CHANNEL = 'formlogic-session';
 const SESSION_TRANSITION_KEY = 'formlogic-session-transition';
-type SessionMessage = { type?: string; reason?: string; userId?: unknown; revision?: unknown; ordered?: unknown };
+type SessionMessage = { type?: string; reason?: string; userId?: unknown; revision?: unknown; ordered?: unknown; found?: unknown };
 let lastHandledTransition: string | null = null;
 let unconfirmedMemberOwner: string | null = null;
 
-/** Ordering metadata only: never a credential and never used to hydrate a user. */
-function publishSessionTransition(type: 'fl-teardown' | 'fl-session-transition', userId: string | null, reason?: SessionTeardownReason): void {
+/**
+ * Ordering metadata only: never a credential and never used to hydrate a user.
+ * `found`: a tab found this member signed in as it started. The session is the one it was, so a
+ * tab that has the same member, or is still finding out, has nothing to stop.
+ */
+function publishSessionTransition(type: 'fl-teardown' | 'fl-session-transition', userId: string | null, reason?: SessionTeardownReason, found = false): void {
   const revision = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
-  const message = { type, userId, revision, ordered: true, ...(reason ? { reason } : {}) };
+  const message = { type, userId, revision, ordered: true, ...(reason ? { reason } : {}), ...(found ? { found } : {}) };
   lastHandledTransition = revision;
   try { localStorage.setItem(SESSION_TRANSITION_KEY, JSON.stringify(message)); }
   catch { message.ordered = false; } // Do not let an older retained marker suppress this boundary.
@@ -552,7 +556,7 @@ export const useAuthStore = create<AuthState>()(
               isLoading: false,
               isInitialized: true,
             });
-            if (state.user?.id !== result.data.user.id) publishSessionTransition('fl-session-transition', result.data.user.id);
+            if (state.user?.id !== result.data.user.id) publishSessionTransition('fl-session-transition', result.data.user.id, undefined, true);
           }
         } catch {
           if (!isSessionGenerationCurrent(generation)) return;
@@ -756,6 +760,12 @@ useAuthStore.subscribe((state) => {
 // expiry, account deletion), clear THIS tab's stores too — without re-broadcasting.
 // An expiry there is an expiry here (queued submissions kept); anything else is a remote
 // teardown, which forgets the account's queued submissions as a sign-out does.
+//
+// The boundary also cancels a startup check that is still out in this tab (initialize drops an
+// answer from before it), and nothing is drawn until that check has settled. So a tab that was
+// starting has to be settled here: after a sign-in it asks again, and after a sign-out it is
+// signed out. That one does not ask: the tab signing out says so before the server has ended the
+// session, which would still answer with the member who is leaving.
 export async function handleSessionBroadcast(data: SessionMessage | null): Promise<void> {
   if (!data || (data.type !== 'fl-teardown' && data.type !== 'fl-session-transition')) return;
   if (typeof data.revision === 'string') {
@@ -766,10 +776,14 @@ export async function handleSessionBroadcast(data: SessionMessage | null): Promi
     } catch { /* Without shared ordering metadata, a matching teardown is conservative. */ }
     lastHandledTransition = data.revision;
   } else if (data.type === 'fl-session-transition') return;
+  const starting = !useAuthStore.getState().isInitialized;
   const user = useAuthStore.getState().user;
   if (data.type === 'fl-session-transition') {
     if (typeof data.userId !== 'string' || data.userId.length === 0) return;
     const signedIn = data.userId;
+    // Several tabs opened together each find the member and say so. Taken as a sign-in, that
+    // stopped the others reading their forms and left them on this device's storage.
+    if (data.found === true && (user?.id === signedIn || (user === null && starting))) return;
     if (user === null || user.id === signedIn) {
       if (unconfirmedMemberOwner !== signedIn) unconfirmedMemberOwner = null;
       // Refetch admission, never install the broadcast's claimed identity.
@@ -778,6 +792,7 @@ export async function handleSessionBroadcast(data: SessionMessage | null): Promi
         useAuthStore.setState({ isLoading: false, error: null });
         settleDeviceForms(signedIn, true); // the tab it happened in has settled storage
       });
+      if (starting) void useAuthStore.getState().initialize();
       return;
     }
   } else if (user !== null && typeof data.userId === 'string' && data.userId !== user.id) return;
@@ -788,15 +803,17 @@ export async function handleSessionBroadcast(data: SessionMessage | null): Promi
     const leaving = typeof data.userId === 'string' ? data.userId : unconfirmedMemberOwner;
     if (leaving && data.reason !== 'session-expired') void clearNativeMemberStorage(leaving);
     if (leaving === unconfirmedMemberOwner) unconfirmedMemberOwner = null;
-    withMemoryOnlyPersistence(() => useAuthStore.setState({ isLoading: false, error: null }));
+    withMemoryOnlyPersistence(() => useAuthStore.setState({ isLoading: false, error: null, ...(starting && { isInitialized: true }) }));
     return;
   }
   // Captured before the store forgets it. A tab from before the id was sent names none.
   const userId = user.id;
   api.setAuthenticated(false);
   api.setDemoMode(false);
-  withMemoryOnlyPersistence(() => useAuthStore.setState({ user: null, error: null, isLoading: false }));
+  const askAgain = starting && data.type === 'fl-session-transition';
+  withMemoryOnlyPersistence(() => useAuthStore.setState({ user: null, error: null, isLoading: false, ...(starting && !askAgain && { isInitialized: true }) }));
   await teardownUserSession(userId, data.reason === 'session-expired' ? 'session-expired' : 'remote-teardown', false, true);
+  if (askAgain) void useAuthStore.getState().initialize();
 }
 
 // Whose OAIY token and allowed apps this page uses. The shared demo account never keeps either.

@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid';
 import type { Form, FormField, FormSettings, FormTheme } from '../types/form';
 import { api } from '../lib/api';
 import { besideDeviceForms, frozenWhileActing } from '../lib/adminFrozenStorage';
-import { currentSessionGeneration, isSessionGenerationCurrent } from '../lib/sessionGeneration';
+import { currentSessionGeneration, currentSessionOwner, isSessionGenerationCurrent } from '../lib/sessionGeneration';
 import { logger } from '../lib/logger';
 import { isReservedExpressionName } from '../lib/utils';
 import { toast } from './toastStore';
@@ -156,6 +156,11 @@ export function generateFieldId(label: string, existingIds: string[]): string {
 
 // Storage mode: 'local' for localStorage, 'api' for backend
 type StorageMode = 'local' | 'api';
+
+/** Where this browser was last told to keep the forms; null when nobody has said. */
+function savedStorageMode(): string | null {
+  try { return localStorage.getItem('formlogic_storage_mode'); } catch { return null; }
+}
 
 // The independently-debounced slices of a form's server save (debounce key `${formId}-${part}`).
 export type SavePart = 'fields' | 'settings' | 'theme' | 'meta';
@@ -640,8 +645,14 @@ export const useFormStore = create<FormState>()(
       saveErrors: {} as Record<string, SavePart[]>,
 
       initialize: async () => {
+        if (get().isInitialized || get().isLoading) return;
+        // This tab read where the forms are kept as it was loaded. Another tab of the account may
+        // have moved them to the cloud since, which is where a signed-in account starts: this one
+        // would go on with the device's list, empty, and its forms would seem gone.
+        if (get().storageMode === 'local' && currentSessionOwner() !== null && savedStorageMode() === 'api') {
+          set({ storageMode: 'api', saveErrors: {} });
+        }
         const state = get();
-        if (state.isInitialized || state.isLoading) return;
 
         // Local forms have already been restored by the persist middleware.
         // An anonymous health check here could outlive sign-in, leaving the
@@ -1689,7 +1700,7 @@ export const useFormStore = create<FormState>()(
         return (state) => {
           // Restore storage mode from localStorage without triggering initialize()
           // (initialization is handled by AppInitializer after auth is ready)
-          const savedMode = localStorage.getItem('formlogic_storage_mode');
+          const savedMode = savedStorageMode();
           if (state) {
             useFormStore.setState({
               forms: dedupeFormsById(state.forms ?? []),

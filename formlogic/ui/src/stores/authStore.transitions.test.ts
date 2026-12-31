@@ -180,3 +180,66 @@ it('remote cleanup locks this tab vault without broadcasting a second lock to th
   expect(calls.vaultState).toHaveBeenCalledWith({ status: 'unknown', vault: null });
   expect(calls.lockVault).not.toHaveBeenCalled();
 });
+
+// Each tab asks who is signed in as it starts, and draws nothing until it knows.
+const startUp = () => {
+  const answers: ((value: unknown) => void)[] = [];
+  calls.getMe.mockImplementation(() => new Promise(resolve => { answers.push(resolve); }));
+  const pending = useAuthStore.getState().initialize();
+  return { answers, pending };
+};
+const announce = async (message: Record<string, unknown>) => { localStorage.setItem(KEY, JSON.stringify(message)); await handle(message); };
+
+it.each([['no saved member', null], ['the same saved member', 'b'], ['another saved member', 'a']])('a sign-in in another tab while this one starts, with %s, is followed by its own check', async (_name, saved) => {
+  useAuthStore.setState({ user: saved ? user(saved) : null, isInitialized: false });
+  const { answers, pending } = startUp();
+  await announce({ type: 'fl-session-transition', userId: 'b', revision: `startup-${saved}` });
+  answers[0]({ error: 'Session changed' }); await pending; // the check it cancelled
+  expect(answers).toHaveLength(2);
+  expect(useAuthStore.getState()).toMatchObject({ isInitialized: false, isLoading: true });
+  answers[1]({ data: { user: user('b') } });
+  await vi.waitFor(() => expect(useAuthStore.getState()).toMatchObject({ isInitialized: true, isLoading: false, user: { id: 'b' } }));
+});
+
+it('a tab that finds a member as it starts says that it found them, and a sign-in does not', async () => {
+  useAuthStore.setState({ user: null, isInitialized: false });
+  calls.getMe.mockResolvedValue({ data: { user: user('b') } });
+  await useAuthStore.getState().initialize();
+  calls.login.mockResolvedValue({ data: { user: user('c') } });
+  await useAuthStore.getState().login('c@example.test', 'synthetic-password');
+  expect(messages).toMatchObject([{ userId: 'b', found: true }, { userId: 'c' }]);
+  expect(messages[1]).not.toHaveProperty('found');
+});
+
+it.each([['starting', null], ['starting', 'b'], ['started', 'b']])('a member found by another tab stops nothing in a %s tab that has %s', async (stage, saved) => {
+  const starting = stage === 'starting';
+  useAuthStore.setState({ user: saved ? user(saved) : null, isInitialized: !starting });
+  const started = starting ? startUp() : null;
+  const generation = currentSessionGeneration();
+  await announce({ type: 'fl-session-transition', userId: 'b', revision: `found-${stage}-${saved}`, found: true });
+  expect(currentSessionGeneration()).toBe(generation);
+  if (!started) return;
+  started.answers[0]({ data: { user: user('b') } }); await started.pending;
+  expect(started.answers).toHaveLength(1);
+  expect(useAuthStore.getState()).toMatchObject({ isInitialized: true, user: { id: 'b' } });
+});
+
+it('a member found by another tab still signs out a tab that has someone else', async () => {
+  await announce({ type: 'fl-session-transition', userId: 'b', revision: 'found-other', found: true });
+  expect(useAuthStore.getState().user).toBeNull();
+});
+
+it.each([['no saved member', null], ['a saved member', 'a']])('a sign-out in another tab while this one starts, with %s, leaves it started and signed out', async (_name, saved) => {
+  useAuthStore.setState({ user: saved ? user(saved) : null, isInitialized: false });
+  const { answers, pending } = startUp();
+  await announce({ type: 'fl-teardown', userId: 'a', reason: 'logout', revision: `startup-out-${saved}` });
+  answers[0]({ data: { user: user('a') } }); await pending; // sent before the sign-out: not to be believed
+  // Not asked again: the tab that signs out says so before the server has ended the session.
+  expect(answers).toHaveLength(1);
+  expect(useAuthStore.getState()).toMatchObject({ user: null, isInitialized: true, isLoading: false });
+});
+
+it('a started tab does not ask again when a sign-in is announced', async () => {
+  await announce({ type: 'fl-session-transition', userId: 'a', revision: 'already-started' });
+  expect(calls.getMe).not.toHaveBeenCalled();
+});
