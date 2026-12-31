@@ -4,7 +4,7 @@ import { getLucideIcon } from '../../lib/iconUtils';
 /**
  * Pack catalog icon. First-party packs ship flat lucide icon NAMES ('Scissors', 'Wrench', …);
  * third-party publishers may still supply an emoji string — render it as text in that case.
- * No icon at all falls back to the generic Package glyph.
+ * No icon at all, or a name this build doesn't draw, falls back to the generic Package glyph.
  */
 export function PackIcon({
   icon,
@@ -21,7 +21,7 @@ export function PackIcon({
     // eslint-disable-next-line react-hooks/static-components
     return <Icon className={className} aria-hidden="true" />;
   }
-  if (icon) {
+  if (icon && !/^[A-Za-z][\w-]*$/.test(icon)) {
     return <span className={emojiClassName} aria-hidden="true">{icon}</span>;
   }
   return <Package className={className} aria-hidden="true" />;
