@@ -99,3 +99,45 @@ for (const width of [360, 390, 768, 1440]) {
     expect(await page.pageErrors()).toEqual([]);
   });
 }
+
+test('an app that ships as TypeScript runs in the preview', async ({ page }) => {
+  // The page as MarketplaceSandboxService serves it (testAnAppShippedAsTypeScriptIsServedWithWhatRunsIt), under
+  // the frame's own policy, with the script the site's build wrote.
+  const script = readFileSync(new URL('../../backend/resources/source-app-preview.js', import.meta.url), 'utf8');
+  const source = JSON.stringify({ entries: ['app/main.tsx'], files: {
+    'app/main.tsx': `import React from 'react';\nimport { createRoot } from 'react-dom/client';\nimport { Counter } from './Counter';\ncreateRoot(document.getElementById('root')!).render(<React.StrictMode><Counter start={2} /></React.StrictMode>);`,
+    'app/Counter.tsx': `import { useState } from 'react';\nimport type { Props } from './types';\nimport './look.css';\nexport function Counter<T extends Props>({ start }: T) { const [n, setN] = useState<number>(start); return <button onClick={() => setN(v => v + 1)}>{"Loads: " + n}</button>; }`,
+    'app/types.ts': 'export interface Props { start: number }',
+  } }).replaceAll('<', '\\u003C');
+  const demo = '/packs/catalog/' + slug + '/demo';
+  const framePath = '/api' + demo + '/frame/source/';
+  await page.route('**/api/**', async route => {
+    const url = new URL(route.request().url());
+    const path = url.pathname.replace(/^.*\/api/, '');
+    if (path === '/auth/me') return route.fulfill({ status: 401, json: { message: 'Sign in' } });
+    if (path === '/packs/catalog/' + slug) return route.fulfill({ json: { pack } });
+    if (path === demo + '/session') return route.fulfill({ json: {
+      slug, token: 'source', frameSignal: 1, expiresAt: new Date(Date.now() + 1_800_000).toISOString(), seedStatus: 'ready',
+      renderMode: 'sandbox_web', hasBackend: true, backendRuntime: 'php', framePath,
+    } });
+    if (path.endsWith('/__fl_source_app.js')) return route.fulfill({ contentType: 'text/javascript', body: script });
+    if (path.endsWith('/app/look.css')) return route.fulfill({ contentType: 'text/css', body: 'button { letter-spacing: 3px }' });
+    if (path.startsWith(demo + '/frame/')) {
+      const own = url.origin + framePath;
+      return route.fulfill({
+        contentType: 'text/html',
+        headers: { 'Content-Security-Policy': `sandbox allow-scripts allow-forms; default-src 'none'; script-src ${own} 'unsafe-inline'; style-src ${own} 'unsafe-inline'; base-uri ${own}` },
+        body: `<!doctype html><html><head><base href="${framePath}"></head><body><div id="root"></div><script type="application/json" id="fl-source-app">${source}</script><script defer src="__fl_source_app.js"></script></body></html>`,
+      });
+    }
+    return route.fulfill({ json: { apps: [], forms: [], ratings: [], notices: [], installations: [], packs: [] } });
+  });
+  await page.goto('/packs/' + slug);
+  await page.getByRole('button', { name: 'Launch Live Sandbox' }).click();
+  const button = page.frameLocator('iframe').getByRole('button', { name: /^Loads:/ });
+  await expect(button).toHaveText('Loads: 2');
+  await button.click();
+  await expect(button).toHaveText('Loads: 3');
+  await expect(button).toHaveCSS('letter-spacing', '3px');
+  expect(await page.pageErrors()).toEqual([]);
+});

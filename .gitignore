@@ -42,6 +42,8 @@ formlogic/backend/storage/booking-test/
 /formlogic/backend/storage/native-app-uploads/
 
 /formlogic/ui/public/app-editors/
+# Written by every site build: formlogic/ui/scripts/build-source-app-preview.mjs.
+/formlogic/backend/resources/source-app-preview.js
 /formlogic/ui/public/.app-editors-*/
 # Speech assets for the optional guide are installed by scripts/fetch-bot-release.mjs.
 /formlogic/ui/public/bot/tts.wasm

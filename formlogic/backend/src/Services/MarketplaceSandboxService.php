@@ -62,6 +62,9 @@ class MarketplaceSandboxService
 })();</script>
 HTML;
 
+    /** Where a preview's frame finds the script that runs an app shipped as source. */
+    private const SOURCE_APP_SCRIPT = '__fl_source_app.js';
+
     private const WEB_MIME = [
         'html' => 'text/html; charset=utf-8',
         'htm' => 'text/html; charset=utf-8',
@@ -669,12 +672,26 @@ HTML;
             return $this->formatWebResponse($rel, $bytes, $publicOrigin, $slug, $token, $frameBase);
         }
 
+        // What compiles and runs an app that ships as source (withSourceApp).
+        if ($cleanPath === self::SOURCE_APP_SCRIPT) {
+            $script = @file_get_contents(dirname(__DIR__, 2) . '/resources/source-app-preview.js');
+            return $script === false
+                ? ['status' => 404, 'contentType' => 'text/plain; charset=utf-8', 'body' => 'Not found.', 'isHtml' => false]
+                : ['status' => 200, 'contentType' => self::WEB_MIME['js'], 'body' => $script, 'isHtml' => false];
+        }
+
         // Root HTML SoftN web app (`index.html` + `app.js` + `styles.css` + `assets/*`)
         $manifest = json_decode((string) ($files['manifest.json'] ?? '{}'), true);
         $entryHtml = is_array($manifest) && is_string($manifest['main'] ?? null) ? $manifest['main'] : 'index.html';
         $rel = $cleanPath === '' ? $entryHtml : $cleanPath;
         if ($rel === 'index.html' || !str_contains(basename($rel), '.')) {
             $files = CatalogueBrand::preview($slug, $files);
+        }
+
+        // A listing that keeps its source private is not handed over file by file: its owner publishes a built app.
+        if (($catalog['source_visibility'] ?? 'open') !== 'private' && is_string($files[$entryHtml] ?? null)
+            && ($rel === $entryHtml || !str_contains(basename($rel), '.'))) {
+            $files[$entryHtml] = self::withSourceApp($files[$entryHtml], $files);
         }
 
         if (isset($files[$rel]) && !self::isForbiddenWebPath($rel)) {
@@ -1190,6 +1207,40 @@ async function sandboxFetch(path, options = {}) {
 export const api = { fetch: sandboxFetch };
 export default api;
 JS;
+    }
+
+    /**
+     * SoftN compiles an installed app that ships as TypeScript or JSX. This frame serves an app's own files
+     * and a browser runs neither, so a page whose scripts are source gets them as data, with the script that
+     * compiles and links them (ui/src/source-app-preview). Any other page is returned as it was.
+     *
+     * @param array<string, mixed> $files
+     */
+    private static function withSourceApp(string $html, array $files): string
+    {
+        $entries = [];
+        $marker = '<!--fl-source-app-->';
+        $page = (string) preg_replace_callback(
+            '~<script\b[^>]*\bsrc\s*=\s*(["\'])(?:\./|/)?([^"\':?#]+\.(?:[mc]?tsx?|jsx))\1[^>]*>\s*</script>~i',
+            static function (array $m) use (&$entries, $marker): string {
+                $entries[] = $m[2];
+                return count($entries) === 1 ? $marker : '';
+            },
+            $html
+        );
+        if ($entries === []) {
+            return $html;
+        }
+        $sources = array_filter($files, static fn(mixed $body, string $path): bool => is_string($body)
+            && preg_match('~\.(?:[mc]?[jt]sx?|json)$~i', $path) === 1
+            && !self::isForbiddenWebPath($path), ARRAY_FILTER_USE_BOTH);
+        $data = json_encode(
+            ['entries' => $entries, 'files' => (object) $sources],
+            JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG
+        );
+        // Deferred, as the module scripts it stands for were: the page is there before the app looks for it.
+        return str_replace($marker, '<script type="application/json" id="fl-source-app">' . $data . '</script>'
+            . '<script defer src="' . self::SOURCE_APP_SCRIPT . '"></script>', $page);
     }
 
     /** Format a sanitized web asset or HTML page for `sandbox_web` mode. */

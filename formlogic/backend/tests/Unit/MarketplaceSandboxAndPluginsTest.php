@@ -244,6 +244,52 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         self::assertSame('Sandbox widget', $list['body']['items'][0]['title']);
     }
 
+    public function testAnAppShippedAsTypeScriptIsServedWithWhatRunsIt(): void
+    {
+        $files = [
+            'manifest.json' => json_encode(['id' => 'source.demo', 'name' => 'Source', 'version' => '1.0.0', 'kind' => 'web', 'main' => 'index.html']),
+            'index.html' => '<!doctype html><html><head><title>Source</title></head><body><div id="root"></div>'
+                . "\n" . '<script type="module" src="./app/main.tsx"></script></body></html>',
+            'app/main.tsx' => "import { label } from './label';\nconst end = '</script><b>\u{2713}</b>';\nexport default <p>{label}{end}</p>;",
+            'app/label.ts' => 'export const label: string = "On the page";',
+            'app/look.css' => 'p { color: red }',
+        ];
+        if ($this->native->available()) {
+            // With a server of its own, as nearly every such app has.
+            $files += ['server/list.json' => '{"SECRET_BACKEND":1}'] + NativeAppService::starterProject('Source', 'cat-source-1', 'javascript')['files'];
+            $files['manifest.json'] = NativeAppService::starterProject('Source', 'cat-source-1', 'javascript')['files']['manifest.json'];
+            unset($files['app.js']);
+        }
+        $installed = $this->sandbox->installPrivateBundle('cat-source-1', ['home' => true, 'version' => 0, 'access' => 'members', 'files' => $files, 'assets' => []]);
+        $catalog = ['id' => 'cat-source-1', 'slug' => 'source', 'demo_enabled' => 1, 'demo_app_id' => $installed['demoAppId']];
+        $token = $this->sandbox->createSession($catalog)['token'];
+        $get = fn(array $listing, string $path): array => $this->sandbox->renderFrame($listing, $token, $path, 'https://forms.example.test');
+
+        $page = $get($catalog, '');
+        self::assertSame(200, $page['status']);
+        self::assertStringNotContainsString('src="./app/main.tsx"', $page['body']);
+        self::assertStringContainsString('</script><script defer src="__fl_source_app.js"></script></body>', $page['body']);
+        self::assertSame(1, preg_match('~<script type="application/json" id="fl-source-app">([^<]*)</script>~', $page['body'], $m), 'the source must not be able to close its own element');
+        $app = json_decode($m[1], true, 8, JSON_THROW_ON_ERROR);
+        self::assertSame(['app/main.tsx'], $app['entries']);
+        self::assertSame(['app/label.ts' => $files['app/label.ts'], 'app/main.tsx' => $files['app/main.tsx']], [...['app/label.ts' => null, 'app/main.tsx' => null], ...$app['files']]);
+        self::assertCount(2, $app['files'], 'only what the page itself runs is sent');
+        self::assertStringNotContainsString('SECRET_BACKEND', $page['body']);
+        self::assertStringNotContainsString('server/', $m[1]);
+        self::assertSame($page['body'], $get($catalog, 'jobs/7')['body'], 'a screen of the app opened by its address is the same page');
+
+        $script = $get($catalog, '__fl_source_app.js');
+        // Written by the site's build, which a checkout that only runs these tests has not had.
+        $built = is_file(dirname(__DIR__, 2) . '/resources/source-app-preview.js');
+        self::assertSame($built ? 200 : 404, $script['status']);
+        self::assertSame($built ? 'text/javascript; charset=utf-8' : 'text/plain; charset=utf-8', $script['contentType']);
+
+        // Its owner said nobody is to be given the source.
+        $private = $get($catalog + ['source_visibility' => 'private'], '');
+        self::assertStringNotContainsString('fl-source-app', $private['body']);
+        self::assertStringNotContainsString('On the page', $private['body']);
+    }
+
     /** @return array<string, mixed> a listing whose demo is a page with no backend */
     private function pageListing(): array
     {
