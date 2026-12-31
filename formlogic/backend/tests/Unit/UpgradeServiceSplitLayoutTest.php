@@ -18,13 +18,16 @@ final class UpgradeServiceSplitLayoutTest extends TestCase
     private string $api;
     private string $web;
     private string $keyPair;
-    private ?string $oldOverride;
+    /** @var array<string,?string> */
+    private array $oldEnv = [];
     private UpgradeService $service;
 
     protected function setUp(): void
     {
-        $this->oldOverride = $_ENV['FORMLOGIC_WEB_ROOT'] ?? null;
-        unset($_ENV['FORMLOGIC_WEB_ROOT']);
+        foreach (['FORMLOGIC_WEB_ROOT', 'UPGRADE_SITE_FILES_DIR', 'UPGRADE_SITE_FILES_REVISION'] as $name) {
+            $this->oldEnv[$name] = $_ENV[$name] ?? null;
+            unset($_ENV[$name]);
+        }
         $this->site = sys_get_temp_dir() . '/formlogic-upgrade-' . bin2hex(random_bytes(8));
         $this->api = $this->site . '/api';
         $this->web = $this->site . '/public';
@@ -62,10 +65,12 @@ final class UpgradeServiceSplitLayoutTest extends TestCase
 
     protected function tearDown(): void
     {
-        if ($this->oldOverride === null) {
-            unset($_ENV['FORMLOGIC_WEB_ROOT']);
-        } else {
-            $_ENV['FORMLOGIC_WEB_ROOT'] = $this->oldOverride;
+        foreach ($this->oldEnv as $name => $value) {
+            if ($value === null) {
+                unset($_ENV[$name]);
+            } else {
+                $_ENV[$name] = $value;
+            }
         }
         $files = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($this->site, \FilesystemIterator::SKIP_DOTS),
@@ -107,6 +112,36 @@ final class UpgradeServiceSplitLayoutTest extends TestCase
                 'signature' => base64_encode(sodium_crypto_sign_detached($manifest, sodium_crypto_sign_secretkey($this->keyPair))),
             ], JSON_THROW_ON_ERROR),
         ];
+    }
+
+    /** @param array<string,array{0:string,1:?string}> $files path => [this site's bytes, the release's or null] */
+    private function siteFiles(array $files, array $expects = []): void
+    {
+        $sha = static fn (?string $bytes): ?string => $bytes === null ? null : hash('sha256', $bytes);
+        $list = json_encode([
+            'files' => array_map(static fn (array $file): array => ['sha256' => $sha($file[0]), 'replaces' => $sha($file[1])], $files),
+            'expects' => array_map($sha, $expects),
+        ], JSON_THROW_ON_ERROR);
+        $this->write($this->site . '/own', array_map(static fn (array $file): string => $file[0], $files) + ['site-files.json' => $list]);
+        $_ENV['UPGRADE_SITE_FILES_DIR'] = $this->site . '/own';
+        $_ENV['UPGRADE_SITE_FILES_REVISION'] = $sha($list);
+    }
+
+    /** The update is refused with the site open and every file as it was. */
+    private function assertRefused(callable $update, string $message): void
+    {
+        try {
+            $update();
+            self::fail('The update should have been refused.');
+        } catch (\RuntimeException $error) {
+            self::assertStringContainsString($message, $error->getMessage());
+            self::assertStringContainsString('Nothing was changed.', $error->getMessage());
+        }
+        self::assertSame('old API', file_get_contents($this->api . '/public/index.php'));
+        self::assertSame('old UI', file_get_contents($this->web . '/index.html'));
+        self::assertSame('1.0.0', $this->service->currentVersion());
+        self::assertFileDoesNotExist($this->api . '/storage/maintenance.json');
+        self::assertDirectoryDoesNotExist($this->api . '/storage/backups');
     }
 
     private function stage(): array
@@ -197,6 +232,88 @@ final class UpgradeServiceSplitLayoutTest extends TestCase
         self::assertFileDoesNotExist($this->api . '/engine-identity.json');
         self::assertFileDoesNotExist($this->web . '/assets/new.js');
         self::assertFileDoesNotExist($this->web . '/manifest.json');
+    }
+
+    public function testAnUpdateKeepsTheFilesASiteHasItsOwnVersionOf(): void
+    {
+        // Extra.php was in the last release and is not in this one, so only the site's list keeps it.
+        $this->write($this->api, $this->manifest('1.0.0', [
+            'index.html' => 'old UI', 'api/public/index.php' => 'old API', 'api/src/Old.php' => 'old endpoint',
+            'api/src/Extra.php' => 'once shipped',
+        ]) + ['src/New.php' => 'site edit', 'src/Extra.php' => 'site edit', 'resources/suites/pins.json' => 'older pins']);
+        $this->siteFiles([
+            'api/src/New.php' => ['site version', 'new endpoint'],
+            'api/src/Extra.php' => ['site extra', null],
+            'api/resources/suites/pins.json' => ['site pins', null],
+        ], ['api/database/schema.sql' => 'schema']);
+        $stage = $this->stage();
+        self::assertSame(3, $stage['siteFiles']);
+        $result = $this->service->apply('admin', false, $stage['packageId'], $stage['digest'], extensionOptions: ['syncExtensions' => false]);
+        self::assertContains("This site's own files kept (3)", $result['journal']);
+        self::assertSame('2.0.0', $this->service->currentVersion());
+        self::assertSame('new API', file_get_contents($this->api . '/public/index.php'));
+        self::assertSame('site version', file_get_contents($this->api . '/src/New.php'));
+        self::assertSame('site extra', file_get_contents($this->api . '/src/Extra.php'));
+        self::assertSame('site pins', file_get_contents($this->api . '/resources/suites/pins.json'));
+        self::assertSame('private', file_get_contents($this->api . '/.env'));
+        self::assertSame('live data', file_get_contents($this->api . '/storage/forms/site.sqlite'));
+        // The next update is measured against the release's own list of files, not the site's.
+        $manifest = json_decode(file_get_contents($this->api . '/manifest.json'), true);
+        self::assertSame(hash('sha256', 'new endpoint'), $manifest['files']['api/src/New.php']);
+
+        $this->service->rollback($result['backupId'], 'admin');
+        self::assertSame('site edit', file_get_contents($this->api . '/src/New.php'));
+        self::assertSame('older pins', file_get_contents($this->api . '/resources/suites/pins.json'));
+    }
+
+    public function testAReleaseThatChangesASitesOwnFilesIsRefusedBeforeAnythingChanges(): void
+    {
+        $this->siteFiles([
+            'api/src/New.php' => ['site version', 'an earlier endpoint'],
+            'api/VERSION.txt' => ['x', null],
+        ]);
+        $this->assertRefused(fn () => $this->stage(), 'cannot keep its own version of api/VERSION.txt');
+        $this->siteFiles(['api/src/New.php' => ['site version', 'an earlier endpoint']]);
+        $this->assertRefused(fn () => $this->stage(), 'FormLogic 2.0.0 changes files this site keeps its own version of, or relies on: api/src/New.php.');
+        self::assertNull($this->service->stagedInfo());
+        // A release that starts to ship a file the site added, and one that changes what it relies on.
+        $this->siteFiles(['api/src/New.php' => ['site version', null]]);
+        $this->assertRefused(fn () => $this->stage(), 'api/src/New.php');
+        $this->siteFiles(['api/src/Extra.php' => ['site extra', null]], ['api/database/schema.sql' => 'an earlier schema']);
+        $this->assertRefused(fn () => $this->stage(), 'api/database/schema.sql');
+
+        // The list can change between the two buttons.
+        unset($_ENV['UPGRADE_SITE_FILES_DIR']);
+        $stage = $this->stage();
+        self::assertSame(0, $stage['siteFiles']);
+        $this->siteFiles(['api/src/New.php' => ['site version', 'an earlier endpoint']]);
+        $this->assertRefused(fn () => $this->apply($stage), 'api/src/New.php');
+    }
+
+    public function testASitesOwnFilesMustBeTheOnesItsListNames(): void
+    {
+        $this->siteFiles(['api/src/New.php' => ['site version', 'new endpoint']]);
+        $stage = $this->stage();
+        $this->write($this->site . '/own', ['api/src/New.php' => 'something else']);
+        $this->assertRefused(fn () => $this->apply($stage), 'is missing or has changed');
+        $_ENV['UPGRADE_SITE_FILES_REVISION'] = str_repeat('0', 64);
+        $this->assertRefused(fn () => $this->apply($stage), 'UPGRADE_SITE_FILES_REVISION');
+        $_ENV['UPGRADE_SITE_FILES_DIR'] = $this->site . '/missing';
+        $this->assertRefused(fn () => $this->apply($stage), 'cannot be read');
+        foreach (['api/.env', 'api/storage/forms/site.sqlite', 'api/public/index.php', 'api/src/../.env', 'api/src/.hidden', 'index.html'] as $path) {
+            $this->siteFiles([$path => ['x', null]]);
+            $this->assertRefused(fn () => $this->apply($stage), "cannot keep its own version of {$path}");
+        }
+    }
+
+    public function testAnUpdateSaysWhenTheWebServerRulesChange(): void
+    {
+        $this->write($this->api, $this->manifest('1.0.0', ['index.html' => 'old UI', 'api/public/index.php' => 'old API',
+            '.htaccess' => 'old routing', 'zipp/.htaccess' => 'new zipp']));
+        $stage = $this->stage();
+        $journal = implode("\n", $this->service->apply('admin', false, $stage['packageId'], $stage['digest'], extensionOptions: ['syncExtensions' => false])['journal']);
+        self::assertStringContainsString('changes the web server rules (.htaccess)', $journal);
+        self::assertStringNotContainsString("site's own files", $journal);
     }
 
     public function testLegacyReleaseInventoryMovesBehindPublicAndStaysThereOnRollback(): void

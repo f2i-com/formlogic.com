@@ -135,6 +135,43 @@ A SoftN app left open from before v0.1.24 goes on saving to localStorage. Reload
 has opened the app on v0.1.24, that tab reads IndexedDB, and what the old tab saves after that is not
 seen there.
 
+### Keeping your own version of a backend file
+
+An update replaces every file the release ships, so an edited one goes back to the release's version.
+A site that needs its own version of some backend files can list them, and the updater puts them back
+as part of the update. Keep them in a folder outside the site that the web server can read and cannot
+write to, laid out as in the release, beside a `site-files.json`:
+
+```json
+{
+  "files": {
+    "api/src/Services/Example.php": { "sha256": "<your file>", "replaces": "<the release's file>" },
+    "api/src/Services/Extra.php": { "sha256": "<your file>", "replaces": null }
+  },
+  "expects": { "api/src/Services/Other.php": "<the release's file>" }
+}
+```
+
+Every value is a SHA-256. `replaces` is the release file yours was made from, as listed in that
+release's `manifest.json`, or `null` for a file the release does not have. `expects` is optional and
+names release files yours depend on. Only files under `api/src/` and `api/resources/` can be listed.
+Then set both of these in `api/.env`:
+
+```
+UPGRADE_SITE_FILES_DIR=/var/lib/formlogic/site-files
+UPGRADE_SITE_FILES_REVISION=<SHA-256 of site-files.json>
+```
+
+**Download and verify** compares the list with the new release, and **Install** does so again. If the
+release changes a file you replace or depend on, or the folder does not match its list, the update is
+refused with the names of the files and nothing is changed. Bring your version up to date with that
+release, change the list and the revision, and try again.
+
+This covers updates from the admin panel. After replacing files by hand, copy yours back too.
+
+If a release changes `.htaccess`, the update's log says so. A server that keeps its own copy of those
+rules (nginx, or an Apache site file) needs the same change made there.
+
 The manual paths below remain fully supported and are what the wizard automates.
 
 ## Official release requirements

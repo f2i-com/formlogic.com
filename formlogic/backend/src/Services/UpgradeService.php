@@ -252,6 +252,7 @@ class UpgradeService
                 $zip->close();
 
                 $report = $this->verifyPackageTree($dir, $trustedManifest);
+                $siteFiles = $this->siteFiles($dir, $report['version']);
 
                 $info = [
                     'packageId' => $packageId,
@@ -259,6 +260,7 @@ class UpgradeService
                     'version' => $report['version'],
                     'integrity' => $report['integrity'],
                     'verifiedFiles' => $report['verifiedFiles'],
+                    'siteFiles' => count($siteFiles),
                     'currentVersion' => $this->currentVersion(),
                     'isDowngrade' => version_compare($this->normalizeVersion($report['version']), $this->normalizeVersion($this->currentVersion()), '<'),
                     'stagedAt' => gmdate('c'),
@@ -591,6 +593,7 @@ class UpgradeService
             if (!$allowDowngrade && version_compare($this->normalizeVersion($report['version']), $this->normalizeVersion($this->currentVersion()), '<')) {
                 throw new DowngradeNotConfirmedException('This package is older than the running version. Confirm the downgrade to install it.');
             }
+            $siteFiles = $this->siteFiles($staging, $report['version']);
             $this->assertRoomFor($staging);
 
             $journal = [];
@@ -635,6 +638,12 @@ class UpgradeService
                 $journal[] = "Backend files applied ({$counts} files)";
                 $removed = $this->deleteStale($this->apiRoot, "{$staging}/api", self::PROTECTED_API_PATHS, $shipped['api']);
                 $journal[] = "Stale backend files removed ({$removed})";
+                foreach ($siteFiles as $rel => $file) {
+                    $this->copyEntry($file, "{$this->apiRoot}/{$rel}", 0750);
+                }
+                if ($siteFiles !== []) {
+                    $journal[] = "This site's own files kept (" . count($siteFiles) . ')';
+                }
                 // The one file under api/storage a release owns: storage/.htaccess, which keeps
                 // the directory from being served over HTTP. Nothing is copied into storage/
                 // (above), so an install from before that file existed would never get it. It
@@ -650,6 +659,12 @@ class UpgradeService
                 [$counts, $removed] = $this->installWebFiles($staging, $layout, $shipped);
                 $journal[] = "Frontend files applied ({$counts} files)";
                 $journal[] = "Stale frontend files removed ({$removed})";
+                $rules = array_filter(DeploymentLayout::ROUTING_FILES, static fn (string $rel): bool =>
+                    isset($shipped['hashes'][$rel]) && $shipped['hashes'][$rel] !== @hash_file('sha256', "{$staging}/{$rel}"));
+                if ($rules !== []) {
+                    $journal[] = 'This release changes the web server rules (' . implode(', ', $rules)
+                        . '). If this server keeps its own copy of them, make the same change there';
+                }
                 if ($shipped['api'] === [] && $shipped['web'] === []) {
                     $journal[] = 'This install has no manifest.json, so no old files were removed';
                 }
@@ -1150,6 +1165,65 @@ class UpgradeService
             }
         }
         return $shipped;
+    }
+
+    /**
+     * The backend files this site keeps its own version of (docs/UPGRADING.md), checked against a
+     * package before anything is changed. Only someone with access to the server can name them:
+     * the folder comes from .env, and the revision holds its list to the one that was reviewed.
+     *
+     * Each entry says which release file it stands in for, and `expects` which others it was
+     * written against. A package that changes any of those is refused whole: putting an old
+     * copy over new code could break the site, and leaving it out would drop what it does.
+     *
+     * @return array<string,string> path within api/ => the file to put there
+     */
+    private function siteFiles(string $package, string $version): array
+    {
+        $dir = rtrim(trim((string) ($_ENV['UPGRADE_SITE_FILES_DIR'] ?? '')), '/\\');
+        if ($dir === '') {
+            return [];
+        }
+        $bytes = (string) @file_get_contents("{$dir}/site-files.json");
+        $revision = strtolower(trim((string) ($_ENV['UPGRADE_SITE_FILES_REVISION'] ?? '')));
+        if (!hash_equals(hash('sha256', $bytes), $revision)) {
+            throw new \RuntimeException("The list of this site's own files cannot be read, or is not the one UPGRADE_SITE_FILES_REVISION names. Nothing was changed.");
+        }
+        $list = json_decode($bytes, true);
+        if (!is_array($list) || !is_array($list['files'] ?? null) || $list['files'] === [] || !is_array($list['expects'] ?? [])) {
+            throw new \RuntimeException("The list of this site's own files is malformed. Nothing was changed.");
+        }
+
+        $files = [];
+        $changed = [];
+        $inPackage = static fn (string $rel): ?string => is_file("{$package}/{$rel}") ? (hash_file('sha256', "{$package}/{$rel}") ?: '') : null;
+        foreach ($list['files'] as $rel => $file) {
+            // Code and its data only: never settings, storage, the front controller or vendor code.
+            if (!preg_match('~^api/(?:src|resources)(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$~D', (string) $rel)
+                || !is_array($file) || !is_string($file['sha256'] ?? null) || !array_key_exists('replaces', $file)) {
+                throw new \RuntimeException("This site cannot keep its own version of {$rel}. Nothing was changed.");
+            }
+            $path = "{$dir}/{$rel}";
+            if ($this->hasLink($dir, $rel) || !is_file($path) || hash_file('sha256', $path) !== $file['sha256']) {
+                throw new \RuntimeException("This site's own version of {$rel} is missing or has changed. Nothing was changed.");
+            }
+            if ($inPackage($rel) !== $file['replaces']) {
+                $changed[] = $rel;
+            }
+            $files[substr($rel, 4)] = $path;
+        }
+        foreach ($list['expects'] ?? [] as $rel => $sha) {
+            if ($inPackage((string) $rel) !== $sha) {
+                $changed[] = (string) $rel;
+            }
+        }
+        if ($changed !== []) {
+            $more = count($changed) - 3;
+            throw new \RuntimeException("FormLogic {$version} changes files this site keeps its own version of, or relies on: "
+                . implode(', ', array_slice($changed, 0, 3)) . ($more > 0 ? " and {$more} more" : '')
+                . ". The site's own files need updating for that version first. Nothing was changed.");
+        }
+        return $files;
     }
 
     private function matchesReleaseFile(string $root, string $name, array $hashes): bool
