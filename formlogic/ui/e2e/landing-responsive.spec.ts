@@ -83,7 +83,8 @@ test('the landing demo link has a useful destination when the site has no live d
   // Featured shortcuts only appear when those packs aren't already at the top.
   await expect(page).toHaveURL(/\/packs$/);
   await expect(page.getByRole('searchbox', { name: 'Search marketplace' })).toBeVisible();
-  await expect(page.getByRole('article').first().getByRole('link')).toBeVisible();
+  // The app's own link; a card also links to its tags.
+  await expect(page.getByRole('article').first().getByRole('link').first()).toBeVisible();
 });
 
 test('keyboard users can inspect a product screenshot and open its guide', async ({ page }) => {

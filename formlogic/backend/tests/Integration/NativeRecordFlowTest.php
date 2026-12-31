@@ -217,7 +217,11 @@ final class NativeRecordFlowTest extends TestCase
 
         $this->addLoad('Canola');
         $this->assertCount(1, $this->rows('notes'));
-        $this->assertSame(['cancelled', 'done'], array_column($this->runs('note-canola'), 'status'), 'in the order they were queued');
+        // Both can be queued in the same second, and then nothing stored says which came first.
+        $statuses = array_column($this->runs('note-canola'), 'status', 'id');
+        $this->assertSame('cancelled', $statuses[$run['id']] ?? null, 'the first run stays cancelled');
+        unset($statuses[$run['id']]);
+        $this->assertSame(['done'], array_values($statuses));
     }
 
     public function testAConditionThatFailsOrNeverEndsCancelsTheRun(): void

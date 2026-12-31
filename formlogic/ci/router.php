@@ -148,6 +148,25 @@ if ($uri !== '/') {
     $root = realpath($dist);
     $file = $root !== false ? realpath($root . $uri) : false;
     if ($root !== false && $file !== false && str_starts_with($file, $root . DIRECTORY_SEPARATOR) && is_file($file)) {
+        // A player moves to another place in a recording by asking for the bytes from there. Apache answers
+        // that; the built-in server sends the whole file again, and the browser goes back to the start.
+        $size = (int) filesize($file);
+        if (preg_match('#\.mp3$#i', $file) && preg_match('/^bytes=(\d+)-(\d*)$/D', $_SERVER['HTTP_RANGE'] ?? '', $range)) {
+            $from = (int) $range[1];
+            $to = $range[2] === '' ? $size - 1 : min((int) $range[2], $size - 1);
+            if ($from > $to) {
+                http_response_code(416);
+                header("Content-Range: bytes */$size");
+                return true;
+            }
+            http_response_code(206);
+            header('Content-Type: audio/mpeg');
+            header('Accept-Ranges: bytes');
+            header("Content-Range: bytes $from-$to/$size");
+            header('Content-Length: ' . ($to - $from + 1));
+            echo file_get_contents($file, false, null, $from, $to - $from + 1);
+            return true;
+        }
         return false;
     }
 }

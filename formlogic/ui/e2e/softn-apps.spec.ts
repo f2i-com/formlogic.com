@@ -21,7 +21,7 @@ import { openAppSection } from './app-sections';
  * Runs against the seeded golden-path account (E2E_EMAIL / E2E_PASSWORD); each test creates its
  * own apps and deletes them.
  */
-import { expect, test, type BrowserContext, type Locator, type Page, type Route } from '@playwright/test';
+import { expect, test, type BrowserContext, type FrameLocator, type Locator, type Page, type Route } from '@playwright/test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
 import { tmpdir } from 'node:os';
@@ -196,6 +196,17 @@ async function watchStudioBuild(page: Page, request: string, heading: string, ch
   await expect(page.getByText('Saved. The preview shows your changes.', { exact: true })).toBeVisible({ timeout: 60000 });
 }
 
+/** In Builder's window for a new app: the small counting app, in the framework's own component file. */
+async function createSmallApp(builder: Page | FrameLocator, card: RegExp, file: string) {
+  const chooser = builder.getByRole('dialog', { name: 'Create a new app', exact: true });
+  await chooser.getByRole('button', { name: card }).click();
+  await chooser.getByRole('group', { name: 'Start with', exact: true })
+    .getByRole('radio', { name: new RegExp('^A small app.* ' + file.replace('.', '\\.') + '$') }).check();
+  await chooser.getByRole('button', { name: 'Create app', exact: true }).click();
+}
+/** A file in an editor's list: the row's name goes on to name its menu. */
+const fileRow = (editor: FrameLocator, path: string) => editor.getByRole('treeitem', { name: new RegExp('^' + path.replace('.', '\\.') + '\\b') });
+
 test.describe('hosted web apps', () => {
   test('Builder can start a React project inside the host and install it back into the app', async ({ page, context }) => {
     test.setTimeout(120_000);
@@ -213,10 +224,7 @@ test.describe('hosted web apps', () => {
     await expect(editor.getByRole('button', { name: 'Save changes', exact: true })).toBeEnabled({ timeout: 45_000 });
     const frame = editor.frameLocator('iframe');
     await frame.getByRole('button', { name: 'New', exact: true }).click();
-    const chooser = frame.getByRole('dialog');
-    await chooser.getByRole('button', { name: 'React', exact: true }).click();
-    await chooser.getByRole('radio', { name: 'JSX App.jsx' }).check();
-    await chooser.getByRole('button', { name: 'Create app', exact: true }).click();
+    await createSmallApp(frame, /^Ratio Bar/, 'App.jsx');
     await expect.poll(() => previewText(frame.locator('body'), '#metric')).toBe('Rounds completed');
     await editor.getByRole('button', { name: 'Save changes', exact: true }).click();
     await expect(editor).toHaveCount(0, { timeout: 45_000 });
@@ -230,14 +238,17 @@ test.describe('hosted web apps', () => {
   });
 
   for (const component of [
-    { starter: 'React JSX', path: 'App.jsx', metric: 'Rounds completed' },
-    { starter: 'Vue SFC', path: 'App.vue', metric: 'Pages read' },
+    { starter: 'React JSX', card: /^Ratio Bar/, path: 'App.jsx', metric: 'Rounds completed' },
+    { starter: 'Vue SFC', card: /^Swatchbook/, path: 'App.vue', metric: 'Pages read' },
   ]) for (const kind of ['Visual Builder', 'AI Studio']) test(`an embedded ${kind} edit updates the installed ${component.starter} component`, async ({ page, context }, info) => {
     test.setTimeout(150_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.goto('/app-editors/studio/index.html');
-    await page.getByRole('button', { name: 'Create ' + component.starter + ' starter', exact: true }).click();
-    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export bundle', exact: true }).click()]);
+    await page.goto('/app-editors/builder/index.html');
+    await page.getByRole('button', { name: 'More choices', exact: true }).click();
+    await createSmallApp(page, component.card, component.path);
+    await page.getByRole('toolbar', { name: 'Project', exact: true }).getByRole('button', { name: 'Download .softn', exact: true }).click();
+    const save = page.getByRole('dialog', { name: 'Download .softn', exact: true });
+    const [download] = await Promise.all([page.waitForEvent('download'), save.getByRole('button', { name: 'Download .softn', exact: true }).click()]);
     const archive = info.outputPath('component.zip');
     await download.saveAs(archive);
     const files = unzipSync(readFileSync(archive));
@@ -268,14 +279,13 @@ test.describe('hosted web apps', () => {
       const filesPanel = frame.getByRole('button', { name: 'Files', exact: true });
       if (await filesPanel.getAttribute('aria-pressed') !== 'true') await filesPanel.click();
       await frame.getByRole('treeitem', { name: new RegExp('^' + component.path + ',') }).click();
-      await frame.getByRole('button', { name: 'Edit ' + component.path + ' by hand', exact: true }).click();
     } else {
-      await frame.getByRole('treeitem', { name: component.path, exact: true }).click();
+      await fileRow(frame, component.path).click();
     }
     const field = frame.getByRole('textbox', { name: 'Edit ' + component.path, exact: true });
     const title = 'Updated ' + component.metric.toLowerCase();
     await field.fill((await field.inputValue()).replace(component.metric, title));
-    if (kind === 'AI Studio') await frame.getByRole('button', { name: 'Save & preview', exact: true }).click();
+    if (kind === 'AI Studio') await frame.getByRole('button', { name: 'Save', exact: true }).click();
     await editor.getByRole('button', { name: 'Save changes', exact: true }).click();
     await expect(page.getByText('Saved. The preview shows your changes.', { exact: true })).toBeVisible({ timeout: 45000 });
     await expect.poll(heading, { timeout: 45000 }).toBe(title);
@@ -392,7 +402,7 @@ test.describe('hosted web apps', () => {
     await expect(editor.getByRole('button', { name: 'Save changes', exact: true })).toBeEnabled({ timeout: 90000 });
     const frame = page.frameLocator('iframe[title="App visual editor"]');
     await frame.getByRole('button', { name: 'Code', exact: true }).click();
-    await frame.getByRole('treeitem', { name: 'index.html', exact: true }).click();
+    await fileRow(frame, 'index.html').click();
     const source = frame.getByRole('textbox', { name: 'Page source', exact: true });
     await source.fill((await source.inputValue()).replace('Add item</button>', 'Save a recipe</button>'));
     await editor.getByRole('button', { name: 'Save changes', exact: true }).click();
