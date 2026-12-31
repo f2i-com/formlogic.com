@@ -64,11 +64,18 @@ final class CatalogueBrandTest extends TestCase
             $_ENV['PUBLISHED_SOFTN_PACKS_REVISION'] = '';
             $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = $staged;
             $entries = (new SoftnPackCatalog())->loadMeta();
-            self::assertCount($staged ? 281 : 29, $entries);
+            self::assertCount($staged ? 500 : 29, $entries);
             $brand = ['primary' => '#ffFFff', 'secondary' => '#141418', 'logo' => self::png()];
             foreach ($entries as $slug => $meta) {
                 $project = NativeAppService::extractProjectFromArchive($meta['_archivePath']);
                 $bare = NativeAppService::clientFiles($project);
+                if (!isset(CataloguePresentation::registry()[$slug])) {
+                    // No reviewed palette: the app is shown as published, and its owner is offered no colours.
+                    self::assertNull(CatalogueBrand::options($bare), $slug);
+                    self::assertSame($bare, CatalogueBrand::preview($slug, $bare), $slug);
+                    self::assertSame($bare, CatalogueBrand::render($bare, $brand), $slug);
+                    continue;
+                }
                 $installed = CataloguePresentation::decorate($slug, $bare);
                 $preview = CatalogueBrand::preview($slug, $bare);
                 self::assertStringContainsString('fl-demo:design', $preview['index.html']);

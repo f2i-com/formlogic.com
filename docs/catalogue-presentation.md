@@ -14,8 +14,8 @@ Visitors can see the chosen design when they open the app. Only owners can save 
 
 ## Maintaining the directory
 
-* Add the app slug to the appropriate industry in `formlogic/backend/resources/catalogue-industries.json`. There are 25 industries. The legacy Business apps category link still finds the 29 original bundles.
-* Add phrases people use for the task to `catalogue-search.json`. Each entry contributes to the pack's existing tags. Search considers the name, slug, description, category, industry and tags. Try “hairdressing” to find Salon Studio.
+* Add a new app to its industry in `formlogic/backend/resources/catalogue-additions.json`, with the phrases people use for the task. There are 25 industries, described in `catalogue-industries.json`. That file and `catalogue-search.json` hold the 281 apps the suites were reviewed against, and the suite release is built from them, so leave their listings as they are. The legacy Business apps category link still finds the 29 original bundles.
+* Each search phrase is added to the pack's existing tags. Search considers the name, slug, description, category, industry and tags. Try “hairdressing” to find Salon Studio.
 * The dashboard and public gallery use the same search, industry, category and tag filters. The gallery API returns a separate summary for each result. Check `demoEnabled` on the summary when qualifying a pack.
 * The demo session limit is 15 starts per minute. Frame requests for JavaScript and CSS use a separate allowance of 450 per minute. Pages and backend actions keep their existing limit of 180 per minute.
 
@@ -25,7 +25,7 @@ Visitors can see the chosen design when they open the app. Only owners can save 
 
 Each app also has a dedicated screen stylesheet in `formlogic/backend/resources/catalogue-styles/<slug>.css`. It is included only for that slug. Shared styles cover common controls. `CatalogueBrand` validates `settings.softnBrand`, derives contrast colours and applies the app's overrides to the admitted runtime response. No source or archive is rewritten when an owner changes their colours. No original upload or SVG markup is stored. Rebuild the palette inventory with `node scripts/catalogue-palettes.mjs` after changing a design’s base colours or palette recipes.
 
-Run the following checks from the repository root with UI and backend dependencies installed. The staged directory contains the 250 numbered project folders plus DogWalking and FoodOrders. Each has a pack directory with the reviewed archive. Without the environment variable the PHP tests exercise the 29 bundled apps.
+Run the following checks from the repository root with UI and backend dependencies installed. The staged directory contains the 469 numbered project folders plus DogWalking and FoodOrders. Each has a pack directory with the reviewed archive. Without the environment variable the PHP tests exercise the 29 bundled apps. FL-251 to FL-469 bring their own design: they have no reviewed styles or palettes, so they are shown and installed as published, and **App colours and logo** is not offered for them.
 
 ```powershell
 $env:FORMLOGIC_CATALOGUE_PROJECTS = (Resolve-Path .git/workspace/staged).Path

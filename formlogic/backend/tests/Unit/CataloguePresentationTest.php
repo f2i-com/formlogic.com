@@ -41,10 +41,17 @@ final class CataloguePresentationTest extends TestCase
             $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = $staged;
             $catalogue = new SoftnPackCatalog();
             $entries = $catalogue->loadMeta();
-            self::assertCount($staged === '' ? 29 : 281, $entries);
+            self::assertCount($staged === '' ? 29 : 500, $entries);
+            $reviewed = CataloguePresentation::registry();
             foreach ($entries as $slug => $meta) {
                 $project = NativeAppService::extractProjectFromArchive($meta['_archivePath']);
                 $files = $project['files'];
+                if (!isset($reviewed[$slug])) {
+                    // Apps added after the reviewed 281 bring their own design, and are installed as they were published.
+                    self::assertSame($files, CataloguePresentation::decorate($slug, $files), $slug);
+                    self::assertSame($project, $catalogue->buildInstallablePack($slug, 'softn_only')['apps'][0]['nativeProject'], $slug);
+                    continue;
+                }
                 $styled = CataloguePresentation::decorate($slug, $files);
                 self::assertStringContainsString('data-fl-guest=', $styled['index.html'], $slug);
                 self::assertStringContainsString('data-fl-app="' . $slug . '"', $styled['index.html']);

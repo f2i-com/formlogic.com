@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 use Slim\Psr7\Factory\ServerRequestFactory;
 use Slim\Psr7\Response;
 
-/** Set FORMLOGIC_CATALOGUE_PROJECTS to a staged release to include the 252 external projects. */
+/** Set FORMLOGIC_CATALOGUE_PROJECTS to a staged release to include the 471 external projects. */
 final class CatalogueCoverageTest extends TestCase
 {
     private array $env;
@@ -30,7 +30,7 @@ final class CatalogueCoverageTest extends TestCase
         $_ENV['SOFTN_CATALOG_ONLY'] = 'false';
         $_ENV['PUBLISHED_SOFTN_PACKS_REVISION'] = '';
         $_ENV['PUBLISHED_SOFTN_PACKS_DIR'] = $staged;
-        $this->expected = $staged === '' ? 29 : 281;
+        $this->expected = $staged === '' ? 29 : 500;
     }
 
     protected function tearDown(): void
@@ -43,6 +43,16 @@ final class CatalogueCoverageTest extends TestCase
         $dir = dirname(__DIR__, 2) . '/resources/';
         $guides = json_decode((string)file_get_contents($dir . 'catalogue-industries.json'), true, 16, JSON_THROW_ON_ERROR);
         $terms = json_decode((string)file_get_contents($dir . 'catalogue-search.json'), true, 8, JSON_THROW_ON_ERROR);
+        // The suites are reviewed against these 281; apps added since are in a file of their own.
+        self::assertCount(281, $terms);
+        self::assertSame(281, array_sum(array_map(static fn(array $group): int => count($group['listings']), $guides)));
+        $added = json_decode((string)file_get_contents($dir . 'catalogue-additions.json'), true, 8, JSON_THROW_ON_ERROR);
+        self::assertSame([], array_diff_key($added, $guides), 'an addition names an industry there is no guide for');
+        foreach ($added as $key => $apps) {
+            array_push($guides[$key]['listings'], ...array_keys($apps));
+            self::assertSame([], array_intersect_key($apps, $terms));
+            $terms += $apps;
+        }
         self::assertCount(25, $guides);
         self::assertCount(25, array_unique(array_column($guides, 'category')));
         $seen = [];
@@ -59,7 +69,7 @@ final class CatalogueCoverageTest extends TestCase
                 self::assertNotContains('turnkey', $guide['tags']);
             }
         }
-        self::assertCount(281, $seen);
+        self::assertCount(500, $seen);
         self::assertSame([], array_diff_key($terms, $seen));
         self::assertSame([], IndustryDirectory::listing('unreviewed-catalogue-pack'));
     }
@@ -69,19 +79,25 @@ final class CatalogueCoverageTest extends TestCase
         $catalogue = new SoftnPackCatalog();
         $entries = $catalogue->loadMeta();
         self::assertCount($this->expected, $entries);
+        $added = array_merge(...array_values(json_decode((string)file_get_contents(
+            dirname(__DIR__, 2) . '/resources/catalogue-additions.json'), true, 8, JSON_THROW_ON_ERROR)));
         $groups = IndustryDirectory::browse(null, $catalogue)['groups'];
         self::assertSame($this->expected, array_sum(array_column($groups, 'count')));
         foreach ($entries as $slug => $meta) {
             $listing = SoftnPackCatalog::listing($meta);
             $summary = SoftnPackCatalog::summary($meta);
-            self::assertSame($meta['shortName'], $listing['name'], $slug);
+            // Six pilot archives carry generated labels in their name and tags, and the listing leaves them out.
+            $pilot = preg_match('/^(FL-\d{3}) · (.+)$/u', $meta['shortName'], $label) === 1;
+            self::assertSame($pilot ? $label[2] : $meta['shortName'], $listing['name'], $slug);
+            $generated = $pilot ? [$label[1], strtolower($label[1]), 'softn', 'sqlite', 'shared-database'] : [];
             self::assertNotSame('Business apps', $listing['category'], $slug);
-            if (!empty($meta['_published'])) self::assertSame($meta['category'], $listing['category'], $slug);
+            // An added app is filed under the industry it was put in, whatever its own manifest calls it.
+            if (!empty($meta['_published']) && !isset($added[$slug])) self::assertSame($meta['category'], $listing['category'], $slug);
             self::assertSame($listing['industry'], $summary['industry']);
             self::assertSame($listing['tags'], $summary['tags']);
             self::assertSame($listing['category'], $summary['category']);
             self::assertNotEmpty($listing['tags']);
-            self::assertSame([], array_diff($meta['tags'], $listing['tags']));
+            self::assertSame([], array_diff($meta['tags'], $listing['tags'], $generated), $slug);
             self::assertTrue(CatalogueDiscovery::matches($listing, [
                 'industry' => $listing['industry']['slug'], 'category' => $listing['category'],
                 'search' => IndustryDirectory::listing($slug)['tags'][0],

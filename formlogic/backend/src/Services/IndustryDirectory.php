@@ -48,7 +48,28 @@ final class IndustryDirectory
     private static function definitions(): array
     {
         static $definitions = null;
-        return $definitions ??= json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/resources/catalogue-industries.json'), true, 32, JSON_THROW_ON_ERROR);
+        if ($definitions === null) {
+            $definitions = self::resource('catalogue-industries');
+            foreach (self::additions() as $id => $apps) {
+                array_push($definitions[$id]['listings'], ...array_keys($apps));
+            }
+        }
+        return $definitions;
+    }
+
+    /**
+     * Apps added since the 281 that the suites were reviewed against: industry => slug => search phrases.
+     * They have a file of their own because the suite release is built from the listings in the other one.
+     */
+    private static function additions(): array
+    {
+        static $additions = null;
+        return $additions ??= self::resource('catalogue-additions');
+    }
+
+    private static function resource(string $name): array
+    {
+        return json_decode((string) file_get_contents(dirname(__DIR__, 2) . "/resources/$name.json"), true, 32, JSON_THROW_ON_ERROR);
     }
 
     public static function listing(string $slug): array
@@ -57,8 +78,7 @@ final class IndustryDirectory
         // Adding a category or tag to a publisher's manifest cannot put it in a guide.
         static $index = null;
         if ($index === null) {
-            $terms = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/resources/catalogue-search.json'),
-                true, 8, JSON_THROW_ON_ERROR);
+            $terms = array_merge(self::resource('catalogue-search'), ...array_values(self::additions()));
             $index = [];
             foreach (self::definitions() as $id => $group) {
                 foreach ($group['listings'] as $app) {
