@@ -6,6 +6,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../../lib/api';
+import { useAppStore } from '../../stores/appStore';
 import { useToastStore } from '../../stores/toastStore';
 import type { FlowBinding, FlowDefinition } from '../../types/flows';
 import { FlowsWorkspace } from './FlowsWorkspace';
@@ -49,6 +50,7 @@ async function renderWorkspace(flows: FlowDefinition[], bindings?: Partial<FlowB
 
 beforeEach(() => {
   h.duplicate = null;
+  useAppStore.setState({ apps: [] });
 });
 
 afterEach(() => {

@@ -20,7 +20,7 @@ vi.mock('./toastStore', () => ({
 
 import { api } from '../lib/api';
 import { bumpSessionGeneration } from '../lib/sessionGeneration';
-import { openAppList, useAppStore } from './appStore';
+import { openAppList, readAppList, useAppStore } from './appStore';
 import { useFormStore } from './formStore';
 
 const row = { id: 'f1', title: 'Intake', status: 'published', fields: [], fieldCount: 3, settings: {}, theme: {} } as unknown as Form;
@@ -83,4 +83,16 @@ it('reads the list once for the pages that open together, and again when it is c
   bumpSessionGeneration();
   await openAppList();
   expect(reads()).toBe(6);
+});
+
+it('hands the list it read to a reader that keeps something of it, and fails when it was not read', async () => {
+  useAppStore.setState({ apps: [], error: null }); await useAppStore.getState().fetchApps(true);
+  const reads = vi.mocked(api.getApps).mock.calls.length;
+  expect((await readAppList()).map(app => app.id)).toEqual(['a1']);
+  expect(vi.mocked(api.getApps).mock.calls).toHaveLength(reads);
+  bumpSessionGeneration();
+  vi.mocked(api.getApps).mockResolvedValueOnce({ error: 'offline' } as never);
+  await expect(readAppList()).rejects.toThrow('offline');
+  vi.mocked(api.getApps).mockImplementationOnce(async () => { bumpSessionGeneration(); return { data: { apps: [], count: 0 } } as never; });
+  await expect(readAppList()).rejects.toThrow('session changed');
 });

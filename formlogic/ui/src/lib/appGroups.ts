@@ -2,6 +2,7 @@
 // groups while refreshing form membership.
 import { api } from './api';
 import { loadUiCache, saveUiCache } from './uiCache';
+import { readAppList } from '../stores/appStore';
 
 export interface AppGroup {
   id: string;
@@ -22,9 +23,7 @@ export function loadAppGroupsCache(userId: string | null | undefined): AppGroup[
 
 /** Fetch every app's identity + member form ids, refreshing the per-user cache. */
 export async function fetchAppGroups(userId: string | null | undefined): Promise<AppGroup[]> {
-  const res = await api.getApps();
-  if (res.error) throw new Error(res.error);
-  const apps = (res.data?.apps || []) as Array<{
+  const apps = await readAppList() as Array<{
     id: string;
     name: string;
     slug?: string | null;

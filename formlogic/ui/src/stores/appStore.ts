@@ -63,6 +63,16 @@ export function openAppList(): Promise<void> {
   return justRead ? Promise.resolve() : fetchApps();
 }
 
+/** The same list for a reader that keeps what it makes of it: it fails when the list was not read. */
+export async function readAppList(): Promise<AppListItem[]> {
+  const session = currentSessionGeneration();
+  await openAppList();
+  const { apps, error } = useAppStore.getState();
+  if (!isSessionGenerationCurrent(session)) throw new Error('The session changed while the apps were read.');
+  if (error) throw new Error(error);
+  return apps;
+}
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => {

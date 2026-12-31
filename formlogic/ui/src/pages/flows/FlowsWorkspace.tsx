@@ -28,6 +28,7 @@ import {
   demoUpdateFlow,
   mergeFlowOverlay,
 } from '../../lib/demoLocal';
+import { readAppList } from '../../stores/appStore';
 import { toast } from '../../stores/toastStore';
 import { FlowEditor } from '../../components/flows/editor/FlowEditor';
 import type { CloudRunFeedback, FlowExecutionLocation } from '../../components/flows/editor/executionLocation';
@@ -241,17 +242,15 @@ export function FlowsWorkspace() {
     setLoadError(null);
     try {
       const demo = api.isDemoMode();
-      const [wsRes, appsRes, formsRes, flowOverlay] = await Promise.all([
+      const [wsRes, appList, formsRes, flowOverlay] = await Promise.all([
         api.listWorkspaceFlows({ scope: 'all' }),
-        api.getApps(),
+        readAppList(),
         api.getForms({ limit: 500 }),
         demo ? demoReadFlowOverlay() : Promise.resolve(null),
       ]);
       if (wsRes.error || !wsRes.data) throw new Error(typeof wsRes.error === 'string' ? wsRes.error : 'Failed to load workspace flows');
-      if (appsRes.error || !appsRes.data) throw new Error(typeof appsRes.error === 'string' ? appsRes.error : 'Failed to load apps');
       if (formsRes.error || !formsRes.data) throw new Error(typeof formsRes.error === 'string' ? formsRes.error : 'Failed to load forms');
 
-      const appList = appsRes.data.apps;
       const bundledAll = wsRes.data.scope === 'all';
 
       let rawWorkspaceFlows: FlowDefinition[];

@@ -8,7 +8,7 @@ import { AppsTable } from '../../components/apps/AppsTable';
 import { appSortOptions, sortedApps, type AppSort } from '../../components/apps/appSort';
 import { appTools, holds, who } from '../../lib/appFacts';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { useAppStore } from '../../stores/appStore';
+import { openAppList, useAppStore } from '../../stores/appStore';
 import { useAuthStore } from '../../stores/authStore';
 import { appClickPath, appDataLink, appSettingsPath } from '../../lib/appNavigation';
 import { Header } from '../../components/layout/Header';
@@ -102,9 +102,7 @@ export function AppsDashboard() {
     return () => stop.abort();
   }, [apps.length]);
 
-  useEffect(() => {
-    fetchApps();
-  }, [fetchApps]);
+  useEffect(() => { void openAppList(); }, []);
 
   // Fetch installed packs on mount
   useEffect(() => {
