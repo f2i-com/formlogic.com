@@ -3,6 +3,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { Header } from './Header';
 import { LandingNav } from '../landing-v2/LandingNav';
 import { LandingFooter } from '../landing-v2/LandingFooter';
+import { useLandingFonts } from '../landing-v2/hooks';
 
 /** Shared catalogue chrome, including loading and unavailable-detail states.
     Signed in, the catalogue is a workspace page: the three optional props are that page's
@@ -20,7 +21,13 @@ export function MarketplaceLayout({ children, title = 'Templates', back, actions
       <Header title={title} back={back} actions={actions} />
       {children}
     </div>
-  ) : (
+  ) : <PublicMarketplace>{children}</PublicMarketplace>;
+}
+
+function PublicMarketplace({ children }: { children: ReactNode }) {
+  // The public site's typeface. Without it these pages were set in whatever the device had.
+  useLandingFonts();
+  return (
     <div className="lv2 fl-marketplace @container/packs min-h-screen overflow-x-clip bg-white text-gray-900 dark:bg-slate-950 dark:text-slate-50">
       <a href="#marketplace-content" className="fl-skip">Skip to templates</a>
       <LandingNav />

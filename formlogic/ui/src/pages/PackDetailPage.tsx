@@ -937,8 +937,10 @@ function PackDetailContent() {
   );
 
   const taskDetails = <>
-    {pack.industry && <div><SuiteLink industry={pack.industry.slug} /></div>}
-    {pack.industry && <Link to={'/industries/' + pack.industry.slug + filters} className="inline-flex min-h-10 items-center gap-1 font-medium text-sm text-primary-700 hover:underline dark:text-primary-300">{pack.industry.name} apps <ArrowRight className="size-4" aria-hidden="true" /></Link>}
+    {pack.industry && <div className="flex flex-wrap items-center gap-x-5">
+      <SuiteLink industry={pack.industry.slug} />
+      <Link to={'/industries/' + pack.industry.slug + filters} className="inline-flex min-h-10 items-center gap-1 font-medium text-sm text-primary-700 hover:underline dark:text-primary-300">{pack.industry.name} apps <ArrowRight className="size-4" aria-hidden="true" /></Link>
+    </div>}
     {pack.task ? <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
       <p className="text-base font-medium">{pack.task.summary}</p>
       <ul className="ml-5 list-disc">{pack.task.outputs.map(item => <li key={item}>{item}</li>)}</ul>
@@ -1359,6 +1361,10 @@ function PackDetailContent() {
     );
   }
 
+  // With no number to show, the box round the numbers and the buttons was half empty.
+  const hasStats = pack.ratingCount > 0 || pack.downloadCount > 0 || !!pack.nodeCount
+    || (!isSoftnMarketplaceItem && (pack.formCount > 0 || pack.appCount > 0));
+
   // ── The public marketplace page ────────────────────────────────────────────────────────────
   return (
     <MarketplaceLayout>
@@ -1410,7 +1416,7 @@ function PackDetailContent() {
         {taskDetails}
         {/* Stats + install. Zero-value social proof stays hidden: no star row or
             download count until the pack has actually been rated/installed. */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-gray-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 sm:p-5">
+        <div className={cn('flex flex-wrap items-center gap-x-6 gap-y-3', hasStats && 'rounded-2xl border border-gray-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60 sm:p-5')}>
           {pack.ratingCount > 0 && (
             <div className="flex items-center gap-2">
               {renderStars(Math.round(pack.avgRating))}
@@ -1446,11 +1452,11 @@ function PackDetailContent() {
               <span>{plural(pack.nodeCount, 'flow node')}</span>
             </div>
           )}
-          <div className="hidden flex-1 sm:block" />
-          <div className="flex flex-wrap items-center justify-end gap-2 max-sm:w-full max-sm:[&>button]:flex-auto">
-            {demoButtons}
-            {sourcesButton}
+          {hasStats && <div className="hidden flex-1 sm:block" />}
+          <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:[&>*]:flex-auto max-sm:[&_button]:w-full">
             {installButton}
+            {sourcesButton}
+            {demoButtons}
           </div>
         </div>
 
