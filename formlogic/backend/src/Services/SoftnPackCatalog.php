@@ -479,6 +479,11 @@ final class SoftnPackCatalog
         }
         $softnPackAppId = (string) ($meta['softnPackAppId'] ?? ($slug . '-app'));
         $formsPackAppId = (string) ($meta['formsPackAppId'] ?? ($slug . '-forms'));
+        // An installed app keeps the icon its listing has, unless its definition brings one. With
+        // none it was a letter in the owner's list, the same letter for the app and its reports.
+        foreach ($install['apps'] ?? [] as $i => $app) {
+            if (is_string($meta['icon'] ?? null)) $install['apps'][$i]['settings']['icon'] ??= $meta['icon'];
+        }
 
         if ($mode === 'softn_only') {
             $softnApp = null;
