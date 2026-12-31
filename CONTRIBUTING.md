@@ -66,9 +66,11 @@ manifests when upstream publishes a patched version.
 [Upstream advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) ·
 [Pinned patch](https://github.com/ryotsu-kankichi/secured-picomatch/commit/3ab5a7627d480259e3d9ca67fbc14c125d374f0e)
 
-Workbox Build uses an override for `glob@14.0.6` to pick up the cancellation
-fix. Remove the override once Workbox accepts the patched major itself.
-[Glob advisory](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)
+Workbox Build uses an override for `glob@15.0.14` to pick up the cancellation
+and ignore-pattern fixes. Remove the override once Workbox accepts the patched
+major itself.
+[Cancellation advisory](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) ·
+[Ignore advisory](https://github.com/advisories/GHSA-ph72-6qx5-m2gq)
 
 The responsive checks start an isolated production preview at `http://127.0.0.1:4173`. They cover desktop and mobile navigation, App Studio, forms, automations, account and admin pages, public docs, the marketplace and the voice guide.
 
