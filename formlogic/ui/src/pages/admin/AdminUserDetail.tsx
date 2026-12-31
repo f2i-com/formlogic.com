@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Archive, ArrowLeft, Boxes, Cpu, FileJson, FileText, History, KeyRound, LogOut, Recycle, ShieldCheck, Workflow } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
@@ -17,6 +17,24 @@ import { counted } from './adminHealth';
 import { HELP, LINK_ROW, ROW_BOX, TOOL_ROW } from '../../components/ui/listLook';
 import { useAdminQuery } from './useAdminQuery';
 import { AdminAccountTools } from './AdminAccountTools';
+
+const ROWS_AT_FIRST = 10;
+
+/** What the account owns, the first rows of it: hundreds of forms left the panels after them out of reach. */
+function OwnedRows<T>({ items, what, children }: { items: T[]; what: string; children: (item: T) => ReactNode }) {
+  const [all, setAll] = useState(false);
+  if (items.length === 0) return <p className={HELP}>None</p>;
+  return (
+    <>
+      <div className={ROW_BOX}>{(all ? items : items.slice(0, ROWS_AT_FIRST)).map(children)}</div>
+      {items.length > ROWS_AT_FIRST && (
+        <Button size="sm" variant="ghost" className="mt-2" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? 'Show fewer' : `Show all ${items.length} ${what}`}
+        </Button>
+      )}
+    </>
+  );
+}
 
 /**
  * /admin/users/:userId — one user's page: profile + counters, admin grant/
@@ -271,9 +289,7 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
             </Panel>
 
             <Panel title={`Apps (${user.apps.length})`} icon={<Boxes className="h-4 w-4" />}>
-              {user.apps.length === 0 ? <p className={HELP}>None</p> : (
-                <div className={ROW_BOX}>
-                  {user.apps.map((a) => (
+              <OwnedRows items={user.apps} what="apps">{(a) => (
                     <Link key={a.id} to={`/admin/apps/${a.id}/settings`} className={LINK_ROW}>
                       <span className="flex items-baseline justify-between gap-3">
                         <span className="min-w-0 text-sm font-medium text-gray-900 [overflow-wrap:anywhere] dark:text-white">{a.name}</span>
@@ -290,27 +306,21 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
                         </>}
                       </span>
                     </Link>
-                  ))}
-                </div>
-              )}
+              )}</OwnedRows>
             </Panel>
 
             <Panel title={`Forms (${user.forms.length})`} icon={<FileText className="h-4 w-4" />}>
-              {user.forms.length === 0 ? <p className={HELP}>None</p> : (
-                <div className={ROW_BOX}>
-                  {user.forms.map((f) => (
+              <OwnedRows items={user.forms} what="forms">{(f) => (
                     <Link key={f.id} to={`/admin/builder/${f.id}`} className={LINK_ROW}>
                       <span className="flex items-baseline justify-between gap-3">
                         <span className="min-w-0 text-sm font-medium text-gray-900 [overflow-wrap:anywhere] dark:text-white">{f.title}</span>
                         <span className="flex-none text-xs text-gray-500 dark:text-slate-400">{f.status}</span>
                       </span>
                       <span className="block text-xs leading-5 text-gray-500 dark:text-slate-400">
-                        {f.responseCount === null ? '? records' : counted(f.responseCount, 'record')}{f.apps ? ` · in ${f.apps}` : ''}
+                        {f.responseCount === null ? 'Records not counted yet' : counted(f.responseCount, 'record')}{f.apps ? ` · in ${f.apps}` : ''}
                       </span>
                     </Link>
-                  ))}
-                </div>
-              )}
+              )}</OwnedRows>
             </Panel>
 
             <Panel title={`Flows (${user.flows.length})`} icon={<Workflow className="h-4 w-4" />}
@@ -319,9 +329,7 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
                   Open flows workspace
                 </Button>
               )}>
-              {user.flows.length === 0 ? <p className={HELP}>None</p> : (
-                <div className={ROW_BOX}>
-                  {user.flows.map((f) => (
+              <OwnedRows items={user.flows} what="flows">{(f) => (
                     <Link key={f.id} to={`/admin/users/${userId}/flows?flow=${encodeURIComponent(f.id)}`} className={LINK_ROW}>
                       <span className="flex items-baseline justify-between gap-3">
                         <span className="min-w-0 text-sm font-medium text-gray-900 [overflow-wrap:anywhere] dark:text-white">{f.name}</span>
@@ -331,9 +339,7 @@ function AdminUserDetailPage({ userId }: { userId: string }) {
                         {f.appName ? `app: ${f.appName}` : 'workspace'} · v{f.version}
                       </span>
                     </Link>
-                  ))}
-                </div>
-              )}
+              )}</OwnedRows>
             </Panel>
 
             <Panel title="Recycle bin" icon={<Recycle className="h-4 w-4" />}

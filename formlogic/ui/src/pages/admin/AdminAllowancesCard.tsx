@@ -15,6 +15,9 @@ import { toast } from '../../stores/toastStore';
 import { AdminError, AdminSpinner } from './adminUi';
 import { ROW_BOX } from '../../components/ui/listLook';
 
+/** The cap that stands for no cap at all. */
+const UNLIMITED = -1;
+
 interface AllowanceRow {
   plan: string;
   metric: string;
@@ -86,8 +89,8 @@ export function AdminAllowancesCard() {
     // '' (e.g. a number input that rejected the keystrokes) must not silently become 0.
     const trimmed = row.monthlyValue.trim();
     const monthlyValue = trimmed === '' ? NaN : Number(trimmed);
-    if (!Number.isInteger(monthlyValue) || monthlyValue < 0) {
-      toast.error('Invalid monthly value', 'Enter a whole number of 0 or more.');
+    if (!Number.isInteger(monthlyValue) || monthlyValue < UNLIMITED) {
+      toast.error('Invalid monthly value', 'Enter a whole number of 0 or more, or -1 for no limit.');
       return;
     }
     patchRow(rowKey(row), { saving: true });
@@ -106,7 +109,7 @@ export function AdminAllowancesCard() {
     <Panel
       title="AI & credits allowances"
       icon={<Sparkles className="h-4 w-4" />}
-      description="Monthly caps for metered AI and cloud-flow usage, per plan. A disabled metric is never blocked; changes apply on Save."
+      description="Monthly caps for metered AI and cloud-flow usage, per plan. Enter -1 for no limit. A disabled metric is never blocked; changes apply on Save."
     >
       <div className="space-y-3">
         {rows === null && !loadError && <AdminSpinner label="Loading AI allowances" />}
@@ -126,12 +129,12 @@ export function AdminAllowancesCard() {
                 <div key={key} data-allowance={key} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-1.5">
                   <div className="min-w-0 flex-1 basis-36">
                     <p className="text-sm font-medium text-gray-900 dark:text-white capitalize">{row.plan}</p>
-                    <p className="text-xs text-gray-500 dark:text-slate-400">{metricLabel(row.metric)}</p>
+                    <p className="text-xs text-gray-500 dark:text-slate-400">{metricLabel(row.metric)}{Number(row.monthlyValue || 0) === UNLIMITED ? ' · No limit' : ''}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <input
                       type="number"
-                      min={0}
+                      min={UNLIMITED}
                       step={1}
                       aria-label={`Monthly value for ${row.plan} ${row.metric}`}
                       value={row.monthlyValue}

@@ -5,6 +5,7 @@ import { deferEffect } from "../../lib/deferredEffect";
 import { announceSiteAiChanged, onSiteAiChanged } from "../../lib/siteAiEvents";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
+import { Textarea } from "../../components/ui/Textarea";
 import { Panel } from "../../components/ui/Panel";
 import { AdminSiteAiDesktop } from "./AdminSiteAiDesktop";
 
@@ -119,16 +120,18 @@ export function AdminPlansCard() {
                   setPlans({ ...plans, paidName: e.target.value })
                 }
               />
-              <Input
+              <Textarea
                 label="Free plan description"
+                rows={3}
                 value={plans.freeDescription}
                 maxLength={300}
                 onChange={(e) =>
                   setPlans({ ...plans, freeDescription: e.target.value })
                 }
               />
-              <Input
+              <Textarea
                 label="Paid plan description"
+                rows={3}
                 value={plans.paidDescription}
                 maxLength={300}
                 onChange={(e) =>

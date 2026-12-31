@@ -169,6 +169,20 @@ describe('AdminAllowancesCard', () => {
     expect(adminPutAllowanceMock).toHaveBeenCalledWith({ plan: 'cloud', metric: 'ai_messages', monthlyValue: 500, enabled: false });
   });
 
+  it('says a cap of -1 is no limit, and saves its row', async () => {
+    const enterprise = { plan: 'enterprise', metric: 'ai_messages', monthlyValue: -1 };
+    adminListAllowancesMock.mockResolvedValue({ data: { allowances: [{ ...enterprise, enabled: true }] } });
+    adminPutAllowanceMock.mockResolvedValue({ data: { allowance: { ...enterprise, enabled: false } } });
+    await mount();
+    const row = rowOf(container!, 'enterprise');
+    expect(row.textContent).toContain('No limit');
+    await act(async () => { row.querySelector<HTMLButtonElement>('button[role="switch"]')!.click(); });
+    await act(async () => { Array.from(row.querySelectorAll('button')).find((b) => b.textContent === 'Save')!.click(); });
+    await flush();
+    expect(adminPutAllowanceMock).toHaveBeenCalledWith({ ...enterprise, enabled: false });
+    expect(toastError).not.toHaveBeenCalled();
+  });
+
   it('keeps the row dirty and toasts when the save fails', async () => {
     adminListAllowancesMock.mockResolvedValue({
       data: { allowances: [{ plan: 'cloud', metric: 'ai_messages', monthlyValue: 500, enabled: true }] },

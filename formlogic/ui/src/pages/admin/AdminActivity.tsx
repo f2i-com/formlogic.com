@@ -127,7 +127,7 @@ export function AdminActivity() {
                       {details.length > 0 && <span className="line-clamp-2 text-xs leading-5 text-gray-500 [overflow-wrap:anywhere] dark:text-slate-400" title={details.join('\n')}>{details.join(' · ')}</span>}
                     </th>
                     <td className={cn(LIST_CELL, 'order-3 text-xs @xl/list:py-2 @xl/list:align-top')}>
-                      <span className={LIST_LABEL}>Who</span>{e.actor ? <Account id={e.actor.id} email={e.actor.email} /> : <span className="text-gray-500 dark:text-slate-400">Nobody signed in</span>}
+                      <span className={LIST_LABEL}>Who</span>{e.actor ? <Account id={e.actor.id} email={e.actor.email} /> : <span className="text-gray-500 dark:text-slate-400">Not signed in</span>}
                     </td>
                     <td className={cn(LIST_CELL, 'order-4 col-span-2 text-xs @xl/list:py-2 @xl/list:pr-3 @xl/list:align-top')}>
                       <span className={LIST_LABEL}>Account</span>
