@@ -1997,6 +1997,7 @@ function WorkspaceHome({ initialPanel = null }: { initialPanel?: HomePanel | nul
         onBlank={onWelcomeBlank}
         onTemplate={onWelcomeTemplate}
         onAI={onWelcomeAI}
+        onMarketplace={() => { dismissWelcome(); navigate('/packs'); }}
         onApp={() => { dismissWelcome(); navigate('/apps/new'); }}
       />
 

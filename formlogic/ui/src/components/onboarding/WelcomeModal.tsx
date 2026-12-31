@@ -1,4 +1,4 @@
-import { FilePlus2, LayoutTemplate, Sparkles, ArrowRight } from 'lucide-react';
+import { FilePlus2, LayoutTemplate, Sparkles, Store, ArrowRight } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import { useAiAvailable } from '../../hooks/useAiAvailable';
 
@@ -8,11 +8,14 @@ interface WelcomeModalProps {
   onBlank: () => void;
   onTemplate: () => void;
   onAI: () => void;
+  /** The marketplace: a finished app instead of a first form. */
+  onMarketplace: () => void;
   /** Create an app or upload an existing project as a ZIP. */
   onApp?: () => void;
 }
 
 const PATHS = [
+  { key: 'marketplace', icon: Store, title: 'Choose a ready-made app', desc: 'Find one for your trade and try it before you install it.' },
   { key: 'blank', icon: FilePlus2, title: 'Start from scratch', desc: 'A blank form — drag in fields and make it yours.' },
   { key: 'template', icon: LayoutTemplate, title: 'Use a template', desc: 'Begin from a ready-made form and tweak it.' },
   { key: 'ai', icon: Sparkles, title: 'Generate with AI', desc: 'Describe what you need in plain English.' },
@@ -20,11 +23,11 @@ const PATHS = [
 
 /**
  * First-run welcome shown to brand-new users (no forms yet). Orients them and routes to one of the
- * three ways to create their first form, so the dashboard isn't an intimidating blank slate.
+ * ways to begin, so the dashboard isn't an intimidating blank slate.
  * Dismissal is persisted by the caller so returning users aren't nagged.
  */
-export function WelcomeModal({ isOpen, onClose, onBlank, onTemplate, onAI, onApp }: WelcomeModalProps) {
-  const handlers: Record<string, () => void> = { blank: onBlank, template: onTemplate, ai: onAI };
+export function WelcomeModal({ isOpen, onClose, onBlank, onTemplate, onAI, onMarketplace, onApp }: WelcomeModalProps) {
+  const handlers: Record<string, () => void> = { marketplace: onMarketplace, blank: onBlank, template: onTemplate, ai: onAI };
   // Hide the "Generate with AI" path when the in-app AI is off (AI_ENABLED=false) or unconfigured.
   const aiAvailable = useAiAvailable();
   const paths = PATHS.filter((p) => p.key !== 'ai' || aiAvailable);
@@ -35,11 +38,11 @@ export function WelcomeModal({ isOpen, onClose, onBlank, onTemplate, onAI, onApp
       onClose={onClose}
       size="lg"
       title="Welcome to FormLogic 👋"
-      description="Let's build your first form — it takes about a minute. Pick how you'd like to start:"
+      description="Pick how you'd like to start. You can do the others at any time."
     >
       {/* Modal body has no padding of its own — give the content room to breathe. */}
       <div className="p-6 sm:p-8">
-        <div className={`grid gap-4 ${paths.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+        <div className={`grid gap-4 ${paths.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
           {paths.map(({ key, icon: Icon, title, desc }) => (
             <button
               key={key}
